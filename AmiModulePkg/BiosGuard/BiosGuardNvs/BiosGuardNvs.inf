@@ -1,0 +1,55 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+#*************************************************************************
+#<AMI_FHDR_START>
+#
+# Name: BiosGuardNvs.inf
+#
+# Description: BiosGuardNvs for Tool interface
+#
+#<AMI_FHDR_END>
+#*************************************************************************
+
+[Defines]
+  INF_VERSION    = 0x00010005
+  BASE_NAME      = BiosGuardNvs
+  FILE_GUID      = 84E7016D-1EB8-4637-B01E-9EED018C7AE0
+  MODULE_TYPE    = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT    = InstallBiosGuardNvsEntry
+
+[Sources]
+  BiosGuardNvs.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec #LibGetDsdt
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiDriverEntryPoint
+  DebugLib
+  BiosGuardNvsLib
+  AmiBiosGuardMiscLib
+  AmiDxeLib # LibGetDsdt
+
+[Guids]
+  gEfiEndOfDxeEventGroupGuid
+
+[Protocols]
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiAcpiTableProtocolGuid
+  gEdkiiVariableLockProtocolGuid
+
+[Depex]
+  gEfiVariableArchProtocolGuid AND
+  gEfiVariableWriteArchProtocolGuid
+

@@ -1,0 +1,2 @@
+
+#define NEC_WLAN_DIDVID_LIST  

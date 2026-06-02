@@ -1,0 +1,102 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name: FitTable.sdl
+#
+# Description: SDL file for FitTable
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+        Name  = "FIT_TABLE_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable FIT_TABLE_SUPPORT in Project"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+        Master = Yes
+End
+
+INFComponent
+        Name  = "FitTable"
+        File  = "FitTable.inf"
+        Package  = "AmiChipsetModulePkg"
+        ModuleTypes  = "USER_DEFINED"
+        Skip_Packaging = Yes
+End
+
+
+FFS_FILE
+        Name = "FitTable"
+        FD_AREA = "FV_DATA"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/FitTable/FitTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum" 
+        Apriori_Index  = "1"       
+End
+
+INFComponent
+        Name  = "FitTableBak"
+        File  = "FitTableBak.inf"
+        Package  = "AmiChipsetModulePkg"
+        ModuleTypes  = "USER_DEFINED"
+        Skip_Packaging = Yes
+        Token = "BOOT_GUARD_BUILD_TIME_BACKUP" "=" "1"
+End
+
+FFS_FILE
+        Name = "FitTableBak"
+        FD_AREA = "FV_DATA_BACKUP"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/FitTable/FitTableBakFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum" 
+        Apriori_Index  = "1" 
+        Token = "BOOT_GUARD_BUILD_TIME_BACKUP" "=" "1"
+End
+
+TOKEN
+        Name  = "FIT_FIXED_UCODE"
+        Value  = "0xFFFFFFFF"
+        Help  = "The fixed microcode for backup FIT."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Token = "BOOT_GUARD_BUILD_TIME_BACKUP" "=" "1"
+End
+
+FFS_FILE
+        Name  = "Microcode"
+        FD_AREA  = "FV_DATA"
+        FILE_Stmt  = "AmiChipsetModulePkg/FIT/FitTable/FitMicrocodeFdfFileStatement.txt"
+        Token = "MICROCODE_SPLIT_BB_UPDATE" "=" "0" 
+End
+
+PATH
+     Name  = "FitTable_DIR"
+     Help  = "Path to default Platform Bios Guard Signing Key.\User may change this path to point to another location of FW Key."
+End
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

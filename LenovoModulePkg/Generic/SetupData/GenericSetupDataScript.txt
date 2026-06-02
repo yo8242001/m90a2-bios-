@@ -1,0 +1,123 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#
+#**********************************************************************
+# $Header:$
+#
+# $Revision: 01$
+#
+# $Date: 2016/05/27$
+#**********************************************************************
+# Revision History
+# ----------------
+# $Log: $
+# 
+#**********************************************************************
+#<AMI_KJ_AWK_START>
+#
+# Name: GenericSetupDataScript.txt
+#
+# Description: it is a script used by gawk tool, it used to transform
+#              the original SETUP_DATA to SETUP_DATA that read easily.
+#
+# Variable Desc:
+#     IsSetup: it is 1 when parse SETUP_DATA Struct.
+#     Offset: Current Variable Offset of SETUP_DATA.
+#
+# Limits: 
+#      1) The Type that the script can parse is [ UINT8 / UINT16 / UINT32
+#         UINT64 ], if the type of variable isn't one of those, the script
+#         may encouter error.
+#      2) if the variable is array like as UINT8 abc[5], it can parse normally,
+#         but if the variable is array like as UINT8 abc [ 5 ], it may encouter
+#         error.
+#
+# Assumption: SETUP_DATA begin with { and end with }. the first struct of
+#             Setup.Types file is SETUP_DATA.
+#
+#<AMI_KJ_AWK_END>
+#**********************************************************************
+
+function CalcOffset(Str, Size, Offset)
+{
+    if( match(Str, /\[/) != 0 ){
+        ArrayBeg = match(Str, /\[/);
+        ArrayLen = match(Str, /\]/) - match(Str, /\[/);
+        ArrayNumStr = substr(Str, ArrayBeg+1, ArrayLen);
+        ArrayNum = strtonum(ArrayNumStr);
+        Offset += Size * ArrayNum;
+    }
+    else
+        Offset += Size;
+    
+    return Offset
+}
+
+BEGIN{ IsSetup=0; Offset=0; print "typedef struct {" }
+{
+
+    #
+    # show the begin of SETUP_DATA struct
+    #
+    if( match($2, "Numlock") != 0 ){
+        IsSetup = 1; 
+    }
+
+    #
+    # the statement followed by this comment is used to parse the STRUCT of
+    # original SETUP_DATA. the current type it can parse inclue UINT8 / UINT16 /
+    # UINT32 / UINT16. it include four branch, only one branch can be run for
+    # one record.
+    #    
+    if( IsSetup==1 && match($0, /UINT/) ){
+        newstr = sprintf("    %-8s%-52s// 0x%X", $1, $2, Offset);
+        print newstr;
+
+        if( $1 == "UINT8" )
+            Offset = CalcOffset($0, 1, Offset);
+        if( $1 == "UINT16" )
+            Offset = CalcOffset($0, 2, Offset);
+        if( $1 == "UINT32" )
+            Offset = CalcOffset($0, 4, Offset);
+        if( $1 == "UINT64" )
+            Offset = CalcOffset($0, 8, Offset);
+    }
+
+    #
+    # show the end of SETUP_DATA struct
+    #
+    if( IsSetup==1 && ( match($0, "}") != 0 ) ){
+        IsSetup = 0;
+        print $0;
+        exit; 
+    }
+}
+END{  print "";
+      newstr = sprintf("// SIZEOF SETUP_DATA: 0x%X", Offset);
+      print newstr;
+}
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

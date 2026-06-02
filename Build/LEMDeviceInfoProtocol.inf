@@ -1,0 +1,72 @@
+ #**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LEMDeviceInfoProtocol
+  FILE_GUID                      = CCB16BA4-B0D5-401a-B047-E091B1C6467B
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = LEMDeviceInfoProtocolEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../LenovoBoardPkg\MiscFunction/Fan.c
+  ../LenovoModulePkg\Protocol\LEMDeviceInfoProtocol/LEMDeviceInfoProtocol.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  
+  
+[Protocols]
+  gLEMDeviceInfoProtocolGuid
+  
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+  
+  
+[Packages] 
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+  
+  
+[Depex.common.DXE_DRIVER]
+  TRUE
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+ 
+

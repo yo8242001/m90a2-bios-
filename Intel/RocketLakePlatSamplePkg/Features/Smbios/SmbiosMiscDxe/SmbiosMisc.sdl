@@ -1,0 +1,20 @@
+TOKEN
+    Name  = "SmbiosMisc_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Smbios Misc support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SmbiosMisc"
+    File  = "SmbiosMiscDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+    Name  = "SmbiosMisc"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakePlatSamplePkg.SmbiosMisc"
+End

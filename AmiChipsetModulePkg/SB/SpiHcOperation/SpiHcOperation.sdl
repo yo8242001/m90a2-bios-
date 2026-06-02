@@ -1,0 +1,25 @@
+TOKEN
+    Name  = "SpiHcOperation_SUPPORT"
+    Value  = "1"
+    Help  = "SPI HC Operation Support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "MAX_SPI_BUS"
+    Value  = "sizeof(gPciSpiDeviceList)/sizeof(PCI_SPI_DEVICE_INFO)"
+    Help  = "The maximum number of SPI Controllers. Ex: sizeof(gPciSpiDeviceList)/sizeof(PCI_SPI_DEVICE_INFO)"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "SpiHcOperation"
+    File  = "SpiHcOperation.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+

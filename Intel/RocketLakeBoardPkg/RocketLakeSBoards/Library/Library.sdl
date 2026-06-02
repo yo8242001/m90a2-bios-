@@ -1,0 +1,54 @@
+TOKEN
+    Name = "BoardPkg_RocketLakeSBoards_Library_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable BoardPkg RocketLakeSBoards Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "RklSBaseMultiBoardAcpiTableLib"
+    File  = "BoardAcpiLib/BaseMultiBoardAcpiSupportLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+INFComponent
+    Name  = "DxeRklSMultiBoardInitLib"
+    File  = "BoardInitLib/Dxe/DxeMultiBoardInitlib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakeBoardPkg.DxeRklSMultiBoardInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "MinPlatformPkg.PlatformInitDxe"
+End
+
+INFComponent
+    Name  = "PeiRklSMultiBoardInitLib"
+    File  = "BoardInitLib/Pei/PeiMultiBoardInitPostMemLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakeBoardPkg.PeiRklSMultiBoardInitLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MinPlatformPkg.PlatformInitPostMem"
+End
+
+INFComponent
+    Name  = "PeiTglHMultiBoardInitPreMemLib"
+    File  = "BoardInitLib/Pei/PeiMultiBoardInitPreMemLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakeBoardPkg.PeiTglHMultiBoardInitPreMemLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MinPlatformPkg.PlatformInitPreMem"
+End

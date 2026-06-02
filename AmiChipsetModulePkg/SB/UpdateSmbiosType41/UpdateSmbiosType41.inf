@@ -1,0 +1,44 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UpdateSmbiosType41
+  FILE_GUID                      = EA067D5D-56FD-4B00-B79A-352AFF8F2BD6
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = UpdateSmbiosType41EntryPoint
+
+[Sources]
+  UpdateSmbiosType41.c
+  UpdateSmbiosType41.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  MemoryAllocationLib
+  PcdLib
+  BaseLib
+  DebugLib
+  AmiOemSmbiosType41Lib
+  
+[Guids]
+
+[Protocols]
+  gAmiSmbiosProtocolGuid
+  gEfiPciIoProtocolGuid
+  
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+
+[Depex]
+  gAmiSmbiosProtocolGuid 
+

@@ -1,0 +1,46 @@
+TOKEN
+	Name  = "CustomImgRoundBtnControlBin_SUPPORT"
+	Value  = "1"
+    Help  = "Switch for Enabling CustomImgRoundBtnControl support in the project"
+    TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomImgRoundBtnControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "CUSTOM_IMG_ROUND_BTN_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_IMG_ROUND_BTN_CONTROL_DIR)/CustomImgRoundBtnControlDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, CreateCCustomImgRoundBtnControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_IMG_ROUND_BTN_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_17"
+    Help  = ""
+    TokenType = Expression   
+    TargetH = Yes   
+End

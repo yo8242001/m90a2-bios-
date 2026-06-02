@@ -1,0 +1,37 @@
+TOKEN
+	Name  = "OemSioLib_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemSioLib support in Project"
+	TokenType = Boolean
+End
+
+PATH
+    Name = "OEM_SIO_LIB_DIR"
+End
+
+INFComponent
+	Name  = "OemSioLib"
+	File  = "OemSioLib.inf"
+    Package  = "OemPkg"
+	Token = "OemSioLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "OemSioLib"
+    Instance  = "OemPkg.OemSioLib"
+    Token = "OemSioLib_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "OemPkg/Include/Library/OemSioLib.h"
+    Parent = "AMI_CSP_LIB_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+    Token = "OemSioLib_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "OemSioLib"
+    Parent  = "AMI_CSP_LIBRARIES"
+    InvokeOrder = AfterParent
+    Token = "OemSioLib_SUPPORT" "=" "1"
+End

@@ -1,0 +1,68 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AssetIDDxe
+  FILE_GUID                      = 0D58AE36-31AF-4cf3-A74D-74891A1597F2
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = AssetIDDxeEntry
+ 
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]
+  AssetIDDxe.c
+
+[LibraryClasses]
+  AmiDxeLib
+  OEMEMLib
+  UefiDriverEntryPoint
+
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+
+[Guids]  
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+  
+[Protocols]
+  gAssetIDProtocolGuid
+
+[Depex]
+  TRUE
+  
+  

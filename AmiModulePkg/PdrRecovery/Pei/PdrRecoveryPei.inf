@@ -1,0 +1,47 @@
+#//***********************************************************************
+#//*                                                                     *
+#//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#//*                                                                     *
+#//*      All rights reserved. Subject to AMI licensing agreement.       *
+#//*                                                                     *
+#//***********************************************************************
+
+[Defines]
+    INF_VERSION         = 0x00010005
+    BASE_NAME           = PdrRecoveryPei
+    FILE_GUID           = CFE5D9E8-8AFE-4516-8CC3-96405CFAD0C8
+    MODULE_TYPE         = PEIM
+    VERSION_STRING      = 1.0
+    ENTRY_POINT         = PdrRecoveryPeiEntry
+
+[Sources]
+    PdrRecoveryPei.c
+    PdrRecoveryPei.h
+    ForcePdrRecovery.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    DebugLib
+    HobLib
+    PeimEntryPoint
+    PeiServicesLib
+    AmiFlashLib
+
+[Ppis]
+    gEfiPeiBootInRecoveryModePpiGuid
+    gEfiPeiDeviceRecoveryModulePpiGuid
+
+[Guids]
+    gBlockDeviceCapsuleGuid
+
+[Pcd]
+    gAmiModulePkgTokenSpaceGuid.PcdRecoveryImageSize
+
+[Depex]
+    gEfiPeiMemoryDiscoveredPpiGuid

@@ -1,0 +1,27 @@
+TOKEN
+	Name  = "OemSetupValuePeiLib_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemSetupValuePeiLib support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PATH
+	Name  = "OemSetupValuePeiLib_DIR"
+End
+
+LibraryMapping
+    Class  = "AmiOemSetupValueHookPeiLib"
+    Instance  = "OemPkg.OemSetupValuePeiLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "OemSetupValuePeiLib"
+    File  = "OemSetupValuePeiLib.inf"
+    Package  = "OemPkg"
+End

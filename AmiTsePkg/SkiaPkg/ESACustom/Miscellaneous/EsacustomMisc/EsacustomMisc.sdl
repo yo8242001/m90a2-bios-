@@ -1,0 +1,64 @@
+TOKEN
+	Name  = "EsacustomMisc_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable EsacustomMisc support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+    TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "EsacustomMisc_DIR"
+End
+
+ELINK
+    Name  = "$(EsacustomMisc_DIR)/EsacustomMisc.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EsacustomMisc_DIR)/EsacustomMisc.h"
+    Parent  = "AMITSE_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EsacustomMisc_DIR)/EsacustomMisc.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "EsacustomMisc"
+	File  = "EsacustomMisc.inf"
+	Package  = "SkiaPkg"
+	PreProcess = Yes
+End
+
+#####################################################################################################################################
+ELINK
+	Name  = "ESACUSTOM_MISC_PROTOCOL_ELINK"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gLenovoKeyboardLayoutProtocolGuid"
+    Parent  = "ESACUSTOM_MISC_PROTOCOL_ELINK"
+    InvokeOrder = AfterParent
+    Token = "ESACUSTOM_OEM_KEYBOARD_LAYOUT_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "ESACUSTOM_MISC_GUID_ELINK"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gLenovoGlobalVariableGuid"
+    Parent  = "ESACUSTOM_MISC_GUID_ELINK"
+    InvokeOrder = AfterParent
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+#####################################################################################################################################

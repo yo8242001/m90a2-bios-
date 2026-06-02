@@ -1,0 +1,61 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  BASE_NAME                      = CertificateStorageSmm
+  FILE_GUID                      = 25BB7F51-752C-491E-BCB1-55EA608B3197
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  ENTRY_POINT                    = CertificateStorageSmmEntry
+
+[Sources]
+  CertificateStorageSmm.c
+  CertificateStorageSmm.h
+  CertificateStorageCommon.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  CryptoPkg/CryptoPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec ## Some lenovo's protocol header require this
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiBufferValidationLib
+  SmmServicesTableLib
+  MemoryAllocationLib
+  BaseCryptLib
+  AmiFlashLib
+  DebugLib
+  PcdLib
+  RngLib
+  AmiMsftIntrinsicsLib
+
+[Protocols]
+  gEfiSmmVariableProtocolGuid
+  gEfiSmmCommunicationProtocolGuid
+  gEfiSmmSwDispatch2ProtocolGuid
+  gEdkiiSmmExitBootServicesProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+  gEfiLEMPostFlagSmmProtocolGuid
+  
+[Guids]
+
+[Depex]
+  gEfiSmmSwDispatch2ProtocolGuid
+
+[Pcd]
+  gLenovoPkgTokenSpaceGuid.PcdMaxCertSlotForNormalOperation
+  gLenovoPkgTokenSpaceGuid.PcdMaxCertSlotForOverwriteOperation
+  gAmiModulePkgTokenSpaceGuid.AmiPcdFlashPropertyMask

@@ -1,0 +1,549 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "PTID.aml",
+  "SSDT",
+  0x02,
+  "TrmRef",
+  "PtidDevc",
+  0x1000
+  )
+
+{
+  Scope(\_SB)
+  {
+    
+    
+    
+    
+
+    
+    External(\_SB.PC00.LPCB.H_EC.ECAV, IntObj)
+    
+    External(\_SB.PDTS)  
+    External(\_SB.PC00.LPCB.H_EC.GTVR)    
+    External(\_SB.PC00.LPCB.H_EC.TSR1)    
+    External(\_SB.PC00.LPCB.H_EC.TSR2)    
+    External(\_SB.PC00.LPCB.H_EC.TSR3)    
+    External(\_SB.PC00.LPCB.H_EC.TSR4)    
+    External(\_SB.PC00.LPCB.H_EC.TSR5)    
+    External(\_SB.PC00.LPCB.H_EC.PMAX)    
+    External(\_SB.PC00.LPCB.H_EC.PPDT)    
+    External(\_SB.PC00.LPCB.H_EC.PECH)    
+    External(\_TZ.TZ00._TMP)              
+
+    
+    External(\_SB.PC00.LPCB.H_EC.CPUP)    
+    External(\_SB.PC00.LPCB.H_EC.BPWR)    
+    External(\_SB.PC00.LPCB.H_EC.PPWR)    
+    External(\_SB.PC00.LPCB.H_EC.B1DC)    
+    External(\_SB.PC00.LPCB.H_EC.B1RC)    
+    External(\_SB.PC00.LPCB.H_EC.B1FC)    
+    External(\_SB.PC00.LPCB.H_EC.B1FV)    
+    External(\_SB.PC00.LPCB.H_EC.B1DI)    
+    External(\_SB.PC00.LPCB.H_EC.B1CI)    
+    External(\_SB.PC00.LPCB.H_EC.B2RC)    
+    External(\_SB.PC00.LPCB.H_EC.B2FC)    
+    External(\_SB.PC00.LPCB.H_EC.B2FV)    
+    External(\_SB.PC00.LPCB.H_EC.B2DI)    
+    External(\_SB.PC00.LPCB.H_EC.B2CI)    
+    External(\_SB.PC00.LPCB.H_EC.BMAX)    
+    External(\_SB.PC00.LPCB.H_EC.B2ML)    
+    External(\_SB.PC00.LPCB.H_EC.B2MH)    
+
+    
+    External(\_SB.PC00.LPCB.H_EC.PENV)    
+    External(\_SB.PC00.LPCB.H_EC.CFSP)    
+    External(\_SB.PC00.LPCB.H_EC.CFS2)    
+    External(\_SB.PC00.LPCB.H_EC.MFSP)    
+    
+    External(\_SB.PC00.LPCB.H_EC.MMTL)    
+    External(\_SB.PC00.LPCB.H_EC.MGTD)    
+    External(\_SB.PC00.LPCB.H_EC.MCTD)    
+    External(\_SB.PC00.LPCB.H_EC.MPOL)    
+    External(\_SB.PC00.LPCB.H_EC.MGPL)    
+    External(\_SB.PC00.LPCB.H_EC.MCPL)    
+    External(\_SB.PC00.LPCB.H_EC.MMPL)    
+    
+    External(\_SB.PC00.LPCB.H_EC.NMTL)    
+    External(\_SB.PC00.LPCB.H_EC.NGTD)    
+    External(\_SB.PC00.LPCB.H_EC.NCTD)    
+    External(\_SB.PC00.LPCB.H_EC.NPOL)    
+    External(\_SB.PC00.LPCB.H_EC.NGPL)    
+    External(\_SB.PC00.LPCB.H_EC.NCPL)    
+    
+    External(\_SB.PC00.LPCB.H_EC.TMPL)    
+    
+    External(\_SB.PC00.LPCB.H_EC.MDT0)
+    
+    External(\_SB.PC00.LPCB.H_EC.CMDR)
+    
+    External(\_SB.PC00.LPCB.H_EC.PCAD)
+    External(\_SB.PC00.LPCB.H_EC.PEWL)
+    External(\_SB.PC00.LPCB.H_EC.PWRL)
+    External(\_SB.PC00.LPCB.H_EC.PECD)
+    External(\_SB.PC00.LPCB.H_EC.PEHI)
+    External(\_SB.PC00.LPCB.H_EC.PECI)
+    External(\_SB.PC00.LPCB.H_EC.PEPL)
+    External(\_SB.PC00.LPCB.H_EC.PEPM)
+    External(\_SB.PC00.LPCB.H_EC.PWFC)
+    External(\_SB.PC00.LPCB.H_EC.PECC)
+    External(\_SB.PC00.LPCB.H_EC.PDT0)
+    External(\_SB.PC00.LPCB.H_EC.PDT1)
+    External(\_SB.PC00.LPCB.H_EC.PDT2)
+    External(\_SB.PC00.LPCB.H_EC.PDT3)
+    External(\_SB.PC00.LPCB.H_EC.PRFC)
+    External(\_SB.PC00.LPCB.H_EC.PRS0)
+    External(\_SB.PC00.LPCB.H_EC.PRS1)
+    External(\_SB.PC00.LPCB.H_EC.PRS2)
+    External(\_SB.PC00.LPCB.H_EC.PRS3)
+    External(\_SB.PC00.LPCB.H_EC.PRS4)
+    External(\_SB.PC00.LPCB.H_EC.PRCS)
+    External(\_SB.PC00.LPCB.H_EC.PEC0)
+    External(\_SB.PC00.LPCB.H_EC.PEC1)
+    External(\_SB.PC00.LPCB.H_EC.PEC2)
+    External(\_SB.PC00.LPCB.H_EC.PEC3)
+
+    External(\_SB.PC00.LPCB.H_EC.ECMD, MethodObj)
+    External(\_SB.PC00.LPCB.H_EC.ECRD, MethodObj)
+    External(\_SB.PC00.LPCB.H_EC.ECWT, MethodObj)
+
+    External(\PAMT)
+    External(\TSDB)
+
+    Device(PTID)
+    {
+      Name(_HID, EISAID("INT340E"))
+      Name(_CID, EISAID("PNP0C02"))
+      Name(IVER, 0x00030000)      
+      Name(_STA, 0x0F)
+
+      Method(TSDL)
+      {
+        If(LEqual(TSDB,1))
+        {
+          Return(TSD2)
+        }
+        Return(TSD1) 
+      }
+
+      
+      Name(TSD1, Package()
+      { 
+        0x00000000, "CPU Core 0 DTS", 
+        0x00000000, "CPU Core 1 DTS", 
+        0x00000000, "CPU Core 2 DTS", 
+        0x00000000, "CPU Core 3 DTS", 
+        0x00000000, "CPU Core Package DTS", 
+        0x00000003, "DIMM0_hotspot_U4C1",
+        0x00000003, "DIMM1_hotspot_Q4D1",
+        0x00000003, "IMVP_conn_Q7C1",
+        0x00000003, "board_hotspot1_U3G3",
+        0x00000003, "board_hotspot2_Q3G1",
+        0x00000000, "CPU Package Temperature",
+        0x00000005, "PCH DTS Temperature from PCH",
+        0x00000000, "CPU PECI reading",
+        0x00000005, "SA DTS Temperature from PCH",
+        0x00000002, "TZ00 _TMP",
+        0x00000003, "SDRAM_hotspot_RT5B1",
+        0x00000003, "NGFF_slot_RT6G1",
+        0x00000003, "IMVP_conn_RT7D1",
+        0x00000003, "board_hotspot3_RT8F1"
+      })
+
+      
+      Name(TSD2, Package()
+      { 
+        0x00000000, "CPU Core 0 DTS", 
+        0x00000000, "CPU Core 1 DTS", 
+        0x00000000, "CPU Core 2 DTS", 
+        0x00000000, "CPU Core 3 DTS", 
+        0x00000000, "CPU Core Package DTS", 
+        0x00000003, "A-Skin Hotspot U21",
+        0x00000003, "A-Skin Hotspot U21 IR",
+        0x00000003, "B-Skin Hotspot U1",
+        0x00000003, "B-Skin Hotspot U1 IR",
+        0x00000000, "CPU Package Temperature",
+        0x00000005, "PCH DTS Temperature from PCH",
+        0x00000000, "CPU PECI reading",
+        0x00000005, "SA DTS Temperature from PCH",
+        0x00000002, "TZ00 _TMP",
+        0x00000003, "SoC VR Thermsitor RT11",
+        0x00000003, "Memory Thermistor RT9",
+        0x00000003, "GNSS Board Ambient Thermistor R4",
+        0x00000003, "System VR Thermistor RT10",
+        0x00000003, "A-Skin MipiCam Thermistor RT8"
+      })
+
+      Name(PSDL, Package()
+      { 
+        0x0000000B,       "Platform Power (mW)",
+        0x0000000B,       "Brick Power cW(100ths)",
+        0x0000000B,       "Battery Discharge Power cW(100ths)",
+        0x0000000B,       "Platform Average Power (mW)",
+        0x0000000B,       "Brick Average Power cW(0.01)",
+        0x0000000B,       "Battery Discharge Average Power cW(0.01)",
+        0x0000000C,       "Battery 1 Design Capacity (mWh)",
+        0x0000000C,       "Battery 1 Remaining Capacity (mWh)",
+        0x0000000C,       "Battery 1 Full Charge Capacity (mWh)",
+        0x0000000C,       "Battery 1 Full Resolution Voltage (mV)",
+        0x0000000C,       "Battery 1 Full Resolution Discharge Current (mA)",
+        0x0000000C,       "Battery 1 Full Resolution Charge Current (mA)",
+        0x0000000C,       "Battery 2 Remaining Capacity (mWh)",
+        0x0000000C,       "Battery 2 Full Charge Capacity (mWh)",
+        0x0000000C,       "Battery 2 Full Resolution Voltage (mV)",
+        0x0000000C,       "Battery 2 Full Resolution Discharge Current (mA)",
+        0x0000000C,       "Battery 2 Full Resolution Charge Current (mA)",
+        0x0000000C,       "Battery Pack 1 maximum power (mW)",
+        0x0000000C,       "Battery Pack 2 maximum power (mW)"
+      })
+
+      Method(OSDL)
+      {
+        If(LEqual(TSDB,1))
+        {
+          Return(OSD2)
+        }
+          Return(OSD1) 
+      }
+
+      
+      Name(OSD1, Package()
+      { 
+        0x00000004, "CPU Fan Duty Cycle", "RAW",
+        0x00000004, "CPU Fan #1 Speed", "RPM",
+        0x00000003, "Skin Temp 0", "RAW",
+        0x00000003, "Thermistor 1 ", "RAW",
+        0x00000003, "Thermistor 2 ", "RAW",
+        0x00000003, "Thermistor 3 ", "RAW",
+        0x00000003, "Thermistor 4 ", "RAW"
+      })
+
+      
+      Name(OSD2, Package()
+      { 
+        0x00000004, "CPU Fan Duty Cycle", "RAW",
+        0x00000004, "CPU Fan #1 Speed", "RPM",
+        0x00000003, "Skin Temp 0", "RAW",
+        0x00000003, "Thermistor 1 ", "RAW",
+        0x00000003, "Thermistor 2 ", "RAW",
+        0x00000003, "Thermistor 3 ", "RAW",
+        0x00000003, "Thermistor 4 ", "RAW",
+        0x00000003, "Thermistor 5 ", "RAW"
+      })
+
+
+      Method(TSDD, 0, Serialized)
+      {
+          If(LEqual(TSDB,1)){
+            Name (TMPX, Package() {
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000})
+
+            Store(Add(Multiply(\_SB.PDTS, 10), 2732), Local0)
+            Store(Local0, Index(TMPX, 0))
+            Store(Local0, Index(TMPX, 1))
+            Store(Local0, Index(TMPX, 2))
+            Store(Local0, Index(TMPX, 3))
+            Store(Local0, Index(TMPX, 4))
+            If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+            {
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR2)), 2732), Index(TMPX, 6))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR3)), 2732), Index(TMPX, 7))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR4)), 2732), Index(TMPX, 8))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR5)), 2732), Index(TMPX, 9))
+              Store(Add(Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PMAX)), 10), 2732), Index(TMPX, 9))
+              Store(Add(Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PPDT)), 10), 2732), Index(TMPX, 10))
+              Store(Add(Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PECH)), 10), 2732), Index(TMPX, 11))
+            }
+            Store(\_TZ.TZ00._TMP, Index(TMPX, 13))
+            Return(TMPX)
+          }
+            Name (TMPV, Package() {
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000,
+              0x80000000,0x80000000,0x80000000,0x80000000})
+
+            Store(Add(Multiply(\_SB.PDTS, 10), 2732), Local0)
+            Store(Local0, Index(TMPV, 0))
+            Store(Local0, Index(TMPV, 1))
+            Store(Local0, Index(TMPV, 2))
+            Store(Local0, Index(TMPV, 3))
+            Store(Local0, Index(TMPV, 4))
+            If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+            {
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR1)), 2732), Index(TMPV, 5))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR2)), 2732), Index(TMPV, 6))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR3)), 2732), Index(TMPV, 7))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR4)), 2732), Index(TMPV, 8))
+              Store(Add(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR5)), 2732), Index(TMPV, 9))
+
+              Store(Add(Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PMAX)), 10), 2732), Index(TMPV, 10))
+              Store(Add(Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PPDT)), 10), 2732), Index(TMPV, 11))
+              Store(Add(Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PECH)), 10), 2732), Index(TMPV, 12))
+            }
+            Store(\_TZ.TZ00._TMP, Index(TMPV, 14))
+            Return(TMPV)
+      } 
+
+      Method(PSDD, 0, Serialized)
+      {
+        Name (PWRV, Package() {
+          0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,
+          0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,
+          0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000,0x80000000
+        })
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.CPUP)), Index(PWRV, 0))
+        Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.BPWR)), 10, Index(PWRV, 1))
+        Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PPWR)), 10, Index(PWRV, 2))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1DC)), Index(PWRV, 6))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1RC)), Index(PWRV, 7))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)), Index(PWRV, 8))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FV)), Index(PWRV, 9))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1DI)), Index(PWRV, 10))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1CI)), Index(PWRV, 11))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2RC)), Index(PWRV, 12))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2FC)), Index(PWRV, 13))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2FV)), Index(PWRV, 14))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2DI)), Index(PWRV, 15))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2CI)), Index(PWRV, 16))
+        
+        
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.BMAX)), Local0)
+        If(Local0){ 
+          Not(Or(0xFFFF0000,Local0,Local0),Local0) 
+          Multiply(Add(1,Local0,Local0),10,Local0) 
+        }
+        Store(Local0,Index(PWRV, 17))
+        
+        Add(ShiftLeft(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2MH)), 8),\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B2ML)),Local0) 
+        If(Local0){ 
+          Not(Or(0xFFFF0000,Local0,Local0),Local0) 
+          Multiply(Add(1,Local0,Local0),10,Local0) 
+        }
+         Store(Local0,Index(PWRV, 18))
+        }
+        Return (PWRV)
+      }
+
+      Method(OSDD, 0, Serialized)
+      {
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+            If(LEqual(TSDB,1))
+            {
+              Name (OSD2, Package () {0x80000000, 0x80000000, 0x80000000, 0x80000000, 0x80000000, 0x80000000,
+                0x80000000, 0x80000000})
+              Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), Index(OSD2, 0))
+              Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.CFSP)), Index(OSD2, 1))
+              Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR3)), Index(OSD2, 2))
+              Return(OSD2)
+            }
+              Name (OSD1, Package () {0x80000000, 0x80000000, 0x80000000, 0x80000000, 0x80000000,
+                0x80000000, 0x80000000})
+              Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), Index(OSD1, 0))
+              Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.CFSP)), Index(OSD1, 1))
+              Return(OSD1) 
+        }
+        Return(Package(){})
+      }
+
+      Method (SDSP)
+      {
+        Return(10)      
+      }
+
+      
+      Name(PADA, Package()
+      {
+        0x01,              
+        0xFFFFFFFF,        
+        0xFFFFFFFF,        
+        26,                
+        0xFFFFFFFF,        
+        0xFFFFFFFF,        
+        0xFFFFFFFF,        
+        0xFFFFFFFF,        
+        0xFFFFFFFF,        
+        0xFFFFFFFF         
+      })
+
+      
+      Name(PADD, Package()
+      {
+        0x02,        
+        0x6A4,       
+        0x6A0,       
+        26,          
+        0x62,        
+        0x63,        
+        0x60,        
+        0x61,        
+        0x65,        
+        0x64         
+      })
+
+      Method (PADT)
+      {
+        If(PAMT) {
+          Return (PADA)
+        }
+        Return (PADD)
+      }
+
+      Method (RPMD, 0, Serialized)
+      {
+        Name (MTMP, Buffer(26) {})
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PCAD)), Index(MTMP,6))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEWL)), Index(MTMP,7))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PWRL)), Index(MTMP,8))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PECD)), Index(MTMP,9))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEHI)), Index(MTMP,10))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PECI)), Index(MTMP,11))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEPL)), Index(MTMP,12))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEPM)), Index(MTMP,13))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PWFC)), Index(MTMP,14))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PECC)), Index(MTMP,15))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PDT0)), Index(MTMP,16))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PDT1)), Index(MTMP,17))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PDT2)), Index(MTMP,18))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PDT3)), Index(MTMP,19))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRFC)), Index(MTMP,20))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRS0)), Index(MTMP,21))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRS1)), Index(MTMP,22))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRS2)), Index(MTMP,23))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRS3)), Index(MTMP,24))
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRS4)), Index(MTMP,25))
+        }
+        Return (MTMP)
+      }
+
+      Method (WPMD,1)
+      {
+        If (LNotEqual(Sizeof(Arg0), 26)) {
+          Return (0xFFFFFFFF)
+        }
+
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,6)), RefOf(\_SB.PC00.LPCB.H_EC.PCAD))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,7)), RefOf(\_SB.PC00.LPCB.H_EC.PEWL))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,8)), RefOf(\_SB.PC00.LPCB.H_EC.PWRL))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,9)), RefOf(\_SB.PC00.LPCB.H_EC.PECD))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,10)), RefOf(\_SB.PC00.LPCB.H_EC.PEHI))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,11)), RefOf(\_SB.PC00.LPCB.H_EC.PECI))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,12)), RefOf(\_SB.PC00.LPCB.H_EC.PEPL))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,13)), RefOf(\_SB.PC00.LPCB.H_EC.PEPM))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,14)), RefOf(\_SB.PC00.LPCB.H_EC.PWFC))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,15)), RefOf(\_SB.PC00.LPCB.H_EC.PECC))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,16)), RefOf(\_SB.PC00.LPCB.H_EC.PDT0))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,17)), RefOf(\_SB.PC00.LPCB.H_EC.PDT1))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,18)), RefOf(\_SB.PC00.LPCB.H_EC.PDT2))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,19)), RefOf(\_SB.PC00.LPCB.H_EC.PDT3))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,20)), RefOf(\_SB.PC00.LPCB.H_EC.PRFC))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,21)), RefOf(\_SB.PC00.LPCB.H_EC.PRS0))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,22)), RefOf(\_SB.PC00.LPCB.H_EC.PRS1))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,23)), RefOf(\_SB.PC00.LPCB.H_EC.PRS2))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,24)), RefOf(\_SB.PC00.LPCB.H_EC.PRS3))
+          \_SB.PC00.LPCB.H_EC.ECWT(DeRefOf(Index(Arg0,25)), RefOf(\_SB.PC00.LPCB.H_EC.PRS4))
+          \_SB.PC00.LPCB.H_EC.ECMD (0x67)
+        }
+        Return (0)
+      }
+
+      Method (ISPC)
+      {
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          \_SB.PC00.LPCB.H_EC.ECMD (0x65)
+        }
+        Return (0)
+      }
+
+      Method (ENPC)
+      {
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          \_SB.PC00.LPCB.H_EC.ECMD (0x66)
+        }
+        Return (0)
+      }
+
+      Method (RPCS)
+      {
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PRCS)), Local0)
+        }
+        Return (Local0)
+      }
+
+      Method (RPEC)
+      {
+        Store(0,Local0)
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEC0)), Local1)
+          Or(Local0,Local1,Local0)
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEC1)), Local1)
+          Or(Local0,ShiftLeft(Local1,8),Local0)
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEC2)), Local1)
+          Or(Local0,ShiftLeft(Local1,16),Local0)
+          Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PEC3)), Local1)
+          Or(Local0,ShiftLeft(Local1,24),Local0)
+        }
+        return (Local0)
+      }
+
+    } 
+  } 
+} 

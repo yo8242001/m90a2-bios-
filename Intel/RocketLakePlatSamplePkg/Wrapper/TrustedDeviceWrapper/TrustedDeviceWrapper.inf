@@ -1,0 +1,57 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TrustedDeviceWrapper
+  FILE_GUID                      = 18ada37c-6478-4cf1-8e11-df1866b51244
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = NULL
+
+[Sources]
+  TrustedDeviceWrapper.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  SecurityPkg/SecurityPkg.dec
+  MinPlatformPkg/MinPlatformPkg.dec
+
+[Pcd]
+  gEfiSecurityPkgTokenSpaceGuid.PcdSkipOpalPasswordPrompt
+  gMinPlatformPkgTokenSpaceGuid.PcdTrustedConsoleInputDevicePath
+  gMinPlatformPkgTokenSpaceGuid.PcdTrustedConsoleOutputDevicePath
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  UefiLib
+  UefiBootManagerLib
+  PlatformBootManagerLib
+  UefiBootServicesTableLib
+  DebugLib
+  HobLib
+  MemoryAllocationLib
+  DxeAsfLib
+  BaseMemoryLib
+  BaseLib
+  PcdLib
+
+[Protocols]
+  gTrustedDeviceSetupMainProtocolGuid
+  gEfiPciIoProtocolGuid
+  gAmtWrapperProtocolGuid
+  gAlertStandardFormatProtocolGuid
+  gEfiStorageSecurityCommandProtocolGuid
+
+[Guids]
+  gChassisIntrudeDetHobGuid
+

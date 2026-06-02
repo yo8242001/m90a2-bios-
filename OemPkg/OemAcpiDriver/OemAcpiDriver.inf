@@ -1,0 +1,64 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+## @file
+#
+##
+[Defines]
+  INF_VERSION                    = 0x00010005
+  VERSION_STRING                 = 1.0
+  BASE_NAME                      = OemAcpiDriver
+  FILE_GUID                      = 307F86DA-031F-4527-8EC4-2AE82DDFC086
+  MODULE_TYPE                    = DXE_DRIVER
+  ENTRY_POINT                    = OemAcpiDriverEntry
+
+[Sources]
+  OemAcpiDriver.h
+  OemAcpiDriver.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  Intel\RocketLakePlatSamplePkg\PlatformPkg.dec
+  
+[LibraryClasses]  
+  AmiDxeLib
+  AmiCspLib
+  SbGetSetupData
+  UefiDriverEntryPoint
+ 
+[Protocols]
+  gEfiPciIoProtocolGuid 
+  
+[Guids]
+  gPchSetupVariableGuid
+  
+[Depex.common.DXE_DRIVER]
+  gEfiAcpiSupportGuid
+
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************

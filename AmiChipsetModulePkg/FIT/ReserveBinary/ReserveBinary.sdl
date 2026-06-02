@@ -1,0 +1,219 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name: ReserveBinary.sdl
+#
+# Description: SDL file for ReserveBinary
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+        Name  = "RESERVE_BINARY_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable RESERVE_BINARY_SUPPORT in Project"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+        Master = Yes
+End
+
+FFS_FILE
+        Name = "ReserveBpmTable"
+        FD_AREA = "FV_BB"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/BpmTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"      
+End
+
+FFS_FILE
+        Name = "ReserveKmTable"
+        FD_AREA = "FV_BB"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/KmTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"        
+End
+
+INFComponent
+        Name  = "ReserveBootGuardSaveResigndata"
+        File  = "ReserveBootGuardSaveResigndata.inf"
+        Package  = "AmiChipsetModulePkg"
+        ModuleTypes  = "USER_DEFINED"
+        Token = "INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+        Name  = "ReserveBootGuardSaveResigndata"
+        FD_AREA  = "FV_BB"
+        INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardSaveResigndata"
+        Rule_Override  = "UncompressedBinaryNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+        Name  = "ReserveBootGuardSaveResigndata"
+        FD_AREA  = "FV_BB_AFTER_MEMORY"
+        INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardSaveResigndata"
+        Rule_Override  = "UncompressedBinaryNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT" "=" "1"
+        Token = "FV_BB_AFTER_MEMORY_SIZE" "!=" "0"
+End
+
+FFS_FILE
+        Name  = "ReserveBootGuardSaveResigndata"
+        FD_AREA  = "FV_DATA"
+        INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardSaveResigndata"
+        Rule_Override  = "UncompressedBinaryNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT" "=" "1"
+        Token = "FV_DATA_SIZE" "!=" "0"
+End
+
+INFComponent
+        Name  = "ReserveBootGuardFvMainHashKey"
+        File  = "ReserveBootGuardFvMainHashKey.inf"
+        Package  = "AmiChipsetModulePkg"
+        ModuleTypes  = "USER_DEFINED"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"        
+End
+
+FFS_FILE
+        Name  = "ReserveBootGuardFvMainHashKey"
+        FD_AREA  = "FV_BB"
+        INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardFvMainHashKey"
+        Rule_Override  = "UncompressedBinaryNoChecksum"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+INFComponent
+        Name  = "ReserveBootGuardFvBbAfterMemKey"
+        File  = "ReserveBootGuardFvBbAfterMemKey.inf"
+        Package  = "AmiChipsetModulePkg"
+        ModuleTypes  = "USER_DEFINED"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+        Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"          
+End
+
+FFS_FILE
+        Name = "FvBbAfterMemInfo"
+        FD_AREA = "FV_BB_AFTER_MEMORY"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/FvBbAfterMemInfoFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+        Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+        Token = "FV_BB_VERIFY_FV_AFTER_MEMORY_METHOD" "=" "0"
+End
+
+FFS_FILE
+        Name  = "ReserveBootGuardFvBbAfterMemKey"
+        FD_AREA  = "FV_BB"
+        INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardFvBbAfterMemKey"
+        Rule_Override  = "UncompressedBinaryNoChecksum"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+        Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"  
+End
+
+INFComponent
+        Name  = "ReserveBootGuardFvArea"
+        File  = "ReserveBootGuardFvArea.inf"
+        Package  = "AmiChipsetModulePkg"
+        ModuleTypes  = "USER_DEFINED"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+        Token = "FV_BB_VERIFY_FV_AREA" "=" "1"
+End
+
+FFS_FILE
+        Name  = "ReserveBootGuardFvArea"
+        FD_AREA  = "FV_BB"
+        INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardFvArea"
+        Rule_Override  = "UncompressedBinaryNoChecksum"
+        Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+        Token = "FV_BB_VERIFY_FV_AREA" "=" "1"
+End
+
+PATH
+     Name  = "ReserveBinary_DIR"
+     Help  = "Path to default Platform Bios Guard Signing Key.\User may change this path to point to another location of FW Key."
+End
+
+TOKEN
+        Name = "RESERVE_BPM_BIN_SIZE"
+        Value = "0x500 - 0x18 + 0"
+        Help = "Size of the ReserveBpmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+End
+
+TOKEN
+        Name = "RESERVE_BPM_BIN_SIZE"
+        Value = "0x600 - 0x18 + 0"
+        Help = "Size of the ReserveBpmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"       
+End
+
+TOKEN
+        Name = "RESERVE_KM_BIN_SIZE"
+        Value = "0x400 + 0"
+        Help = "Size of the ReserveKmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+End
+
+TOKEN
+        Name = "RESERVE_KM_BIN_SIZE"
+        Value = "0x400 + 0"
+        Help = "Size of the ReserveKmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+End
+
+TOKEN
+        Name = "RESERVE_KM_BIN_SIZE"
+        Value = "0x700 + 0"
+        Help = "Size of the ReserveKmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+        Token = "KM_KEY_MANIFEST_ID2" "!=" "0"
+End
+
+TOKEN
+        Name = "RESERVE_KM_BIN_SIZE"
+        Value = "0x1000 + 0"
+        Help = "Size of the ReserveKmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+        Token = "KM_KEY_MANIFEST_ID2" "!=" "0"
+        Token = "KM_KEY_MANIFEST_ID3" "!=" "0"
+End
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

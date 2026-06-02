@@ -1,0 +1,32 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UpdateSerial_NUM
+  FILE_GUID                      = F193C257-3CB5-4d90-A694-2E371082E116
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = UpdateSerial_NUM_EntryPoint
+  
+[Sources]
+  UpdateSerial_NUM.c
+  UpdateSerial_NUM.h
+  
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  
+[Protocols]
+  gAmiSmbiosProtocolGuid
+  
+[Guids]
+  gAmiTseSetupVarGuid
+
+[Depex.common.DXE_DRIVER]
+  gAmiSmbiosProtocolGuid       

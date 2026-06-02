@@ -1,0 +1,148 @@
+TOKEN
+    Name  = "AmiHidPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmiHidPkg support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "AmiHidPkg_Library_DIR"
+    Path  = "AmiHidPkg/Library"
+End
+
+INFComponent
+    Name  = "HidKeyboardDxe"
+    File  = "Drivers/HidKeyboardDxe/HidKeyboardDxe.inf"
+    Package  = "AmiHidPkg"
+    PreProcess = Yes
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "HidAbsolutePointer"
+    File  = "Drivers/HidAbsolutePointer/HidAbsolutePointer.inf"
+    Package  = "AmiHidPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "HidSimplePointer"
+    File  = "Drivers/HidSimplePointer/HidSimplePointer.inf"
+    Package  = "AmiHidPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "HidServiceDxe"
+    File  = "HidServiceDxe/HidServiceDxe.inf"
+    Package  = "AmiHidPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "BaseHidParseReportLib"
+    File  = "BaseHidParseReportLib/BaseHidParseReportLib.inf"
+    Package  = "AmiHidPkg"
+    Path  = "AmiHidPkg_Library_DIR"
+End
+
+LibraryMapping
+    Class  = "BaseHidParseReportLib"
+    Instance  = "AmiHidPkg.BaseHidParseReportLib"
+End
+
+ELINK
+    Name  = "Hid_Packages_List"
+    Help  = "List of Packages, that will go into Packages section"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiCompatibilityPkg/AmiCompatibilityPkg.dec"
+    Parent  = "Hid_Packages_List"
+    InvokeOrder = AfterParent
+    Token = "AmiCompatibilityPkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "Hid_Protocols_List"
+    Help  = "List of Packages, that will go into Protocol section"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gAmiEfiKeycodeProtocolGuid"
+    Parent  = "Hid_Protocols_List"
+    InvokeOrder = AfterParent
+    Token = "AmiCompatibilityPkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "-D AMI_KEYCODE_SUPPORT"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    Token = "AmiCompatibilityPkg_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "AmiHidPkg_DEBUG_MESSAGES"
+    Value  = "0"
+    Help  = "Enables/disables debug messages for AmiHidPkg"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiHidPkg.HidKeyboardDxe"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiHidPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiHidPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiHidPkg.HidAbsolutePointer"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiHidPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiHidPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiHidPkg.HidSimplePointer"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiHidPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiHidPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiHidPkg.HidServiceDxe"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiHidPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiHidPkg_DEBUG_MESSAGES" "=" "0"
+End

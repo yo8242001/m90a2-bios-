@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "PlatSamplePkg_Tsn_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform Tsn support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiTsnFvLib"
+    File  = "PeiTsnFvLib/PeiTsnFvLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiTsnFvLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiTsnFvLib"
+    ModuleTypes  = "PEIM"
+End

@@ -1,0 +1,679 @@
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define MAIN_FORM_SET
+#define ADVANCED_FORM_SET
+#define CHIPSET_FORM_SET
+#define SECURITY_FORM_SET
+#define BOOT_FORM_SET
+#define EXIT_FORM_SET
+#define FORM_SET_FORM
+#define FORM_SET_ITEM
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_VARSTORE
+  
+     
+     
+     
+#endif 
+#ifdef FORM_SET_GOTO
+  
+  
+     
+     
+#endif 
+#ifdef FORM_SET_FORM
+ 
+   
+
+  
+  
+  #ifndef DEBUG_ONEOF_OSDEBUGPORT 
+      #define DEBUG_ONEOF_OSDEBUGPORT \
+      oneof varid     = PCH_SETUP.OsDebugPort,\
+    prompt      = STRING_TOKEN(STR_DEBUG_PORT),\
+    help        = STRING_TOKEN(STR_DEBUG_PORT_HELP),\
+    default     = 0, defaultstore = MyStandardDefault,\
+    option text = STRING_TOKEN(STR_DEBUG_PORT_LEGACY_UART), value = 0, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_DEBUG_PORT_SERIALIO_UART2), value = 3, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef DEBUG_ONEOF_KERNELDEBUGPATCH 
+      #define DEBUG_ONEOF_KERNELDEBUGPATCH \
+      oneof varid = SETUP_DATA.KernelDebugPatch,\
+    prompt    = STRING_TOKEN(STR_KERNEL_DEBUG_PATCH),\
+    help      = STRING_TOKEN(STR_KERNEL_DEBUG_PATCH_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+  #ifndef DEBUG_ONEOF_PLATFORMDEBUGCONSENT 
+      #define DEBUG_ONEOF_PLATFORMDEBUGCONSENT \
+      oneof varid = SI_SETUP.PlatformDebugConsent,\
+\
+    questionid =  AUTO_ID(PLATFORM_DEBUG_CONSENT_KEY),\
+    prompt   = STRING_TOKEN(STR_PLATFORM_DEBUG_CONSENT_STRING),\
+    help     = STRING_TOKEN(STR_PLATFORM_DEBUG_CONSENT_STRING_HELP),\
+\
+    default     = 0x0, defaultstore = MyStandardDefault,\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;\
+\
+    option text = STRING_TOKEN(STR_PDC_ENABLED_USB2_DBC_STRING), value = 5, flags = RESET_REQUIRED | INTERACTIVE;\
+    option text = STRING_TOKEN(STR_PDC_ENABLED_DCI_OOB_STRING), value = 2, flags = RESET_REQUIRED | INTERACTIVE;\
+    option text = STRING_TOKEN(STR_PDC_ENABLED_2_WIRE_DCI_OOB_STRING), value = 6, flags = RESET_REQUIRED | INTERACTIVE;\
+    option text = STRING_TOKEN(STR_PDC_ENABLED_USB3_DBC_STRING), value = 3, flags = RESET_REQUIRED | INTERACTIVE;\
+    option text = STRING_TOKEN(STR_PDC_ENABLED_XDP3_STRING), value = 4, flags = RESET_REQUIRED | INTERACTIVE;\
+    option text = STRING_TOKEN(STR_PDC_MANUAL_STRING), value = 7, flags = RESET_REQUIRED | INTERACTIVE;\
+  endoneof;
+      #endif
+
+
+  
+        
+        
+
+ 
+   
+
+  #ifndef DEBUG_ONEOF_DCIUSB3TYPECUFPDBG 
+      #define DEBUG_ONEOF_DCIUSB3TYPECUFPDBG \
+      oneof varid  = PCH_SETUP.DciUsb3TypecUfpDbg,\
+    prompt   = STRING_TOKEN(STR_PCH_USB3_TC_UFP_DBG_PROMPT),\
+    help     = STRING_TOKEN(STR_PCH_USB3_TC_UFP_DBG_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_PCH_DEBUG_NO_CHANGE), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+   
+     
+      #ifndef DEBUG_ONEOF_DCIEN 
+      #define DEBUG_ONEOF_DCIEN \
+      oneof varid  = PCH_SETUP.DciEn,\
+        prompt   = STRING_TOKEN(STR_PCH_DCI_EN_PROMPT),\
+        help     = STRING_TOKEN(STR_PCH_DCI_EN_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef DEBUG_ONEOF_DCIDBCMODE 
+      #define DEBUG_ONEOF_DCIDBCMODE \
+      oneof varid  = PCH_SETUP.DciDbcMode,\
+        prompt   = STRING_TOKEN(STR_PCH_DCI_DBC_MODE_PROMPT),\
+        help     = STRING_TOKEN(STR_PCH_DCI_DBC_MODE_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PCH_DCI_DBC_MODE_USB2), value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PCH_DCI_DBC_MODE_USB3), value = 2, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PCH_DCI_DBC_MODE_BOTH), value = 3, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PCH_DEBUG_NO_CHANGE), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef DEBUG_ONEOF_DCIMODPHYPG 
+      #define DEBUG_ONEOF_DCIMODPHYPG \
+      oneof varid  = PCH_SETUP.DciModphyPg,\
+        prompt   = STRING_TOKEN(STR_PCH_DCI_MODPHY_PG_PROMPT),\
+        help     = STRING_TOKEN(STR_PCH_DCI_MODPHY_PG_PROMPT_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+    #ifndef DEBUG_ONEOF_PCHTRACEHUBMODE 
+      #define DEBUG_ONEOF_PCHTRACEHUBMODE \
+      oneof varid  = PCH_SETUP.PchTraceHubMode,\
+\
+    questionid =  AUTO_ID(PCH_TRACE_HUB_MODE_KEY),\
+      prompt   = STRING_TOKEN(STR_PCH_TRACE_HUB_PROMPT),\
+      help     = STRING_TOKEN(STR_TRACE_HUB_MODE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_TRACE_HUB_TARGET_DEBUGGER), value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_TRACE_HUB_HOST_DEBUGGER), value = 2, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+     
+      #ifndef DEBUG_ONEOF_PCHTRACEHUBMEMREG0SIZE 
+      #define DEBUG_ONEOF_PCHTRACEHUBMEMREG0SIZE \
+      oneof varid  = PCH_SETUP.PchTraceHubMemReg0Size,\
+        prompt   = STRING_TOKEN(STR_PCH_TRACE_HUB_MEM_REGION_0_SIZE),\
+        help     = STRING_TOKEN(STR_TRACE_HUB_MEM_REGION_0_HELP),\
+        option text = STRING_TOKEN(STR_TRACE_HUB_NONE),  value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_1MB),   value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_8MB),   value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_64MB),  value = 3, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_128MB), value = 4, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_256MB), value = 5, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_512MB), value = 6, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef DEBUG_ONEOF_PCHTRACEHUBMEMREG1SIZE 
+      #define DEBUG_ONEOF_PCHTRACEHUBMEMREG1SIZE \
+      oneof varid  = PCH_SETUP.PchTraceHubMemReg1Size,\
+        prompt   = STRING_TOKEN(STR_PCH_TRACE_HUB_MEM_REGION_1_SIZE),\
+        help     = STRING_TOKEN(STR_TRACE_HUB_MEM_REGION_1_HELP),\
+        option text = STRING_TOKEN(STR_TRACE_HUB_NONE),  value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_1MB),   value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_8MB),   value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_64MB),  value = 3, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_128MB), value = 4, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_256MB), value = 5, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_TRACE_HUB_512MB), value = 6, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+    
+
+     
+      #ifndef DEBUG_ONEOF_CPUTRACEHUBMODE 
+      #define DEBUG_ONEOF_CPUTRACEHUBMODE \
+      oneof varid  = SA_SETUP.CpuTraceHubMode,\
+      questionid =  AUTO_ID(CPU_TRACE_HUB_MODE_KEY),\
+\
+        prompt     = STRING_TOKEN (STR_CPU_TRACE_HUB_PROMPT),\
+        help       = STRING_TOKEN (STR_TRACE_HUB_MODE_HELP),\
+        option text = STRING_TOKEN (STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_TARGET_DEBUGGER), value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_HOST_DEBUGGER),  value = 2, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+    
+     
+      #ifndef DEBUG_ONEOF_CPUTRACEHUBMEMREG0SIZE 
+      #define DEBUG_ONEOF_CPUTRACEHUBMEMREG0SIZE \
+      oneof varid  = SA_SETUP.CpuTraceHubMemReg0Size,\
+        prompt     = STRING_TOKEN (STR_CPU_TRACE_HUB_MEM_REGION_0_SIZE),\
+        help       = STRING_TOKEN (STR_TRACE_HUB_MEM_REGION_0_HELP),\
+        option text = STRING_TOKEN (STR_TRACE_HUB_NONE),  value = 0x0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_1MB),   value = 0x1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_8MB),   value = 0x2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_64MB),  value = 0x3, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_128MB), value = 0x4, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_256MB), value = 0x5, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_TRACE_HUB_512MB), value = 0x6, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef DEBUG_ONEOF_CPUTRACEHUBMEMREG1SIZE 
+      #define DEBUG_ONEOF_CPUTRACEHUBMEMREG1SIZE \
+      oneof varid  = SA_SETUP.CpuTraceHubMemReg1Size,\
+          prompt     = STRING_TOKEN (STR_CPU_TRACE_HUB_MEM_REGION_1_SIZE),\
+          help       = STRING_TOKEN (STR_TRACE_HUB_MEM_REGION_1_HELP),\
+          option text = STRING_TOKEN (STR_TRACE_HUB_NONE),  value = 0x0, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN (STR_TRACE_HUB_1MB),   value = 0x1, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN (STR_TRACE_HUB_8MB),   value = 0x2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN (STR_TRACE_HUB_64MB),  value = 0x3, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN (STR_TRACE_HUB_128MB), value = 0x4, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN (STR_TRACE_HUB_256MB), value = 0x5, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN (STR_TRACE_HUB_512MB), value = 0x6, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+    
+   
+
+   
+    #ifndef DEBUG_ONEOF_DEBUGINTERFACEENABLE 
+      #define DEBUG_ONEOF_DEBUGINTERFACEENABLE \
+      oneof varid   = CPU_SETUP.DebugInterfaceEnable,\
+      prompt      = STRING_TOKEN(STR_DEBUG_MSR_INTERFACE_PROMPT),\
+      help        = STRING_TOKEN(STR_DEBUG_MSR_INTERFACE_PROMPT_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED_STRING),  value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_CPU_DEBUG_NO_CHANGE), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+     
+      #ifndef DEBUG_ONEOF_DEBUGINTERFACELOCKENABLE 
+      #define DEBUG_ONEOF_DEBUGINTERFACELOCKENABLE \
+      oneof varid   = CPU_SETUP.DebugInterfaceLockEnable,\
+        prompt      = STRING_TOKEN(STR_DEBUG_MSR_INTERFACE_LOCK_PROMPT),\
+        help        = STRING_TOKEN(STR_DEBUG_MSR_INTERFACE_LOCK_PROMPT_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags =  RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+    
+   
+  #ifndef DEBUG_ONEOF_PCHENABLEDBCOBS 
+      #define DEBUG_ONEOF_PCHENABLEDBCOBS \
+      oneof varid = PCH_SETUP.PchEnableDbcObs,\
+    prompt   = STRING_TOKEN(STR_PCH_USB_OC_OVERRIDE_FOR_DBC),\
+    help     = STRING_TOKEN(STR_PCH_USB_OC_OVERRIDE_FOR_DBC_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+   
+    #ifndef DEBUG_ONEOF_PROCESSORTRACEMEMSIZE 
+      #define DEBUG_ONEOF_PROCESSORTRACEMEMSIZE \
+      oneof varid   = CPU_SETUP.ProcessorTraceMemSize,\
+      prompt      = STRING_TOKEN(STR_PROC_TRACE_MEM_SIZE_PROMPT),\
+      help        = STRING_TOKEN(STR_PROC_TRACE_MEM_SIZE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0xFF, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_4KB), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_8KB), value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_16KB), value = 2, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_32KB), value = 3, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_64KB), value = 4, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_128KB), value = 5, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_256KB), value = 6, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_512KB), value = 7, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_1MB), value = 8, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_2MB), value = 9, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_4MB), value = 10, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_8MB), value = 11, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_16MB), value = 12, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_32MB), value = 13, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_64MB), value = 14, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_128MB), value = 15, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+   
+            
+    #ifndef DEBUG_ONEOF_PROCESSORTRACEENABLE 
+      #define DEBUG_ONEOF_PROCESSORTRACEENABLE \
+      oneof varid   = CPU_SETUP.ProcessorTraceEnable,\
+      prompt      = STRING_TOKEN(STR_PROC_TRACE_ENABLE_PROMPT),\
+      help        = STRING_TOKEN(STR_PROC_TRACE_ENABLE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED_STRING),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags =  RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+
+    #ifndef DEBUG_ONEOF_PROCESSORTRACEOUTPUTSCHEME 
+      #define DEBUG_ONEOF_PROCESSORTRACEOUTPUTSCHEME \
+      oneof varid   = CPU_SETUP.ProcessorTraceOutputScheme,\
+      prompt      = STRING_TOKEN(STR_PROC_TRACE_OUTPUT_SCHEME_PROMPT),\
+      help        = STRING_TOKEN(STR_PROC_TRACE_OUTPUT_SCHEME_HELP),\
+      option text = STRING_TOKEN(STR_SINGLE_RANGE_OUTPUT),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_TOPA_OUTPUT),  value = 1, flags =  RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef DEBUG_ONEOF_SMMPROCTRACEENABLE 
+      #define DEBUG_ONEOF_SMMPROCTRACEENABLE \
+      oneof varid   = CPU_SETUP.SmmProcTraceEnable,\
+      prompt      = STRING_TOKEN (STR_SMM_PROC_TRACE_ENABLE_PROMPT),\
+      help        = STRING_TOKEN (STR_SMM_PROC_TRACE_ENABLE_HELP),\
+      option text = STRING_TOKEN (STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_ENABLED),   value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+
+  #ifndef DEBUG_ONEOF_JTAGC10POWERGATEDISABLE 
+      #define DEBUG_ONEOF_JTAGC10POWERGATEDISABLE \
+      oneof varid   = CPU_SETUP.JtagC10PowerGateDisable,\
+    prompt      = STRING_TOKEN(STR_JTAG_C10_POWER_GATE),\
+    help        = STRING_TOKEN(STR_JTAG_C10_POWER_GATE_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef DEBUG_ONEOF_THREESTRIKECOUNTERDISABLE 
+      #define DEBUG_ONEOF_THREESTRIKECOUNTERDISABLE \
+      oneof varid     = CPU_SETUP.ThreeStrikeCounterDisable,\
+      prompt      = STRING_TOKEN(STR_THREE_STRIKE_PROMPT),\
+      help        = STRING_TOKEN(STR_THREE_STRIKE_PROMPT_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED),  value = 1, flags =  RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+    #ifndef DEBUG_ONEOF_ENABLECRASHLOG 
+      #define DEBUG_ONEOF_ENABLECRASHLOG \
+      oneof varid  = SETUP_DATA.EnableCrashLog,\
+      prompt      = STRING_TOKEN(STR_CRASH_LOG_PROMPT),\
+      help        = STRING_TOKEN(STR_CRASH_LOG_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+    #ifndef DEBUG_ONEOF_CRASHLOGONALLRESET 
+      #define DEBUG_ONEOF_CRASHLOGONALLRESET \
+      oneof varid  = SETUP_DATA.CrashLogOnAllReset,\
+      prompt      = STRING_TOKEN(STR_COLLECT_CRASH_LOG_ON_ALL_RESET_PROMPT),\
+      help        = STRING_TOKEN(STR_COLLECT_CRASH_LOG_ON_ALL_RESET_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+
+   
+    #ifndef DEBUG_ONEOF_CRASHLOGCLEARENABLE 
+      #define DEBUG_ONEOF_CRASHLOGCLEARENABLE \
+      oneof varid  = SETUP_DATA.CrashLogClearEnable,\
+      prompt      = STRING_TOKEN(STR_CRASH_LOG_CLEAR_ENABLE_PROMPT),\
+      help        = STRING_TOKEN(STR_CRASH_LOG_CLEAR_ENABLE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+  #ifndef DEBUG_ONEOF_PMCDBGMSGEN 
+      #define DEBUG_ONEOF_PMCDBGMSGEN \
+      oneof varid  = PCH_SETUP.PmcDbgMsgEn,\
+    prompt      = STRING_TOKEN(STR_PMC_DEBUG_MESSAGE_ENABLE_PROMPT),\
+    help        = STRING_TOKEN(STR_PMC_DEBUG_MESSAGE_ENABLE_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+   
+    #ifndef DEBUG_ONEOF_DELAYEDAUTHENTICATIONMODE 
+      #define DEBUG_ONEOF_DELAYEDAUTHENTICATIONMODE \
+      oneof varid = ME_SETUP_STORAGE.DelayedAuthenticationMode,\
+      prompt    = STRING_TOKEN(STR_DELAYED_AUTHENTICATION_MODE_PROMPT),\
+      help      = STRING_TOKEN(STR_DELAYED_AUTHENTICATION_MODE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+ 
+
+#endif 
+#endif 
+#undef FORM_SET_ITEM
+#undef FORM_SET_FORM
+#undef EXIT_FORM_SET
+#undef BOOT_FORM_SET
+#undef SECURITY_FORM_SET
+#undef CHIPSET_FORM_SET
+#undef ADVANCED_FORM_SET
+#undef MAIN_FORM_SET
+
+#endif
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_VARSTORE
+  varstore SI_SETUP,
+    key   = AUTO_ID(SI_SETUP_ID),
+    name  = SiSetup,
+    guid  = SI_SETUP_GUID;
+#endif 
+#ifdef FORM_SET_GOTO
+  
+  goto DEBUG_FORM_ID,
+    prompt  = STRING_TOKEN(STR_DEBUG_FORM),
+    help    = STRING_TOKEN(STR_DEBUG_FORM_HELP);
+#endif 
+#ifdef FORM_SET_FORM
+form formid = AUTO_ID(DEBUG_FORM_ID),
+  title     = STRING_TOKEN(STR_DEBUG_FORM);
+
+  SUBTITLE(STRING_TOKEN(STR_DEBUG_FORM))
+  SEPARATOR
+        DEBUG_ONEOF_OSDEBUGPORT
+
+
+        DEBUG_ONEOF_KERNELDEBUGPATCH
+
+        DEBUG_ONEOF_PLATFORMDEBUGCONSENT
+
+
+  goto ADVANCED_DEBUG_FORM_ID,
+       prompt = STRING_TOKEN(STR_ADVANCED_DEBUG_FORM),
+       help = STRING_TOKEN(STR_ADVANCED_DEBUG_FORM_HELP);
+endform;
+form formid   = AUTO_ID(ADVANCED_DEBUG_FORM_ID),
+  title         = STRING_TOKEN(STR_ADVANCED_DEBUG_FORM);
+
+        DEBUG_ONEOF_DCIUSB3TYPECUFPDBG
+
+  grayoutif NOT ideqval SI_SETUP.PlatformDebugConsent == 7;
+    suppressif ideqval SI_SETUP.PlatformDebugConsent == 0;
+            DEBUG_ONEOF_DCIEN
+
+
+            DEBUG_ONEOF_DCIDBCMODE
+
+            DEBUG_ONEOF_DCIMODPHYPG
+
+    endif; 
+          DEBUG_ONEOF_PCHTRACEHUBMODE
+
+
+    suppressif ideqval PCH_SETUP.PchTraceHubMode == 0;
+            DEBUG_ONEOF_PCHTRACEHUBMEMREG0SIZE
+
+            DEBUG_ONEOF_PCHTRACEHUBMEMREG1SIZE
+
+    endif;
+
+    suppressif (ideqval CPU_SETUP_VOLATILE_DATA.CpuFamilyModel == CPU_FM_CML_DT_HALO);
+            DEBUG_ONEOF_CPUTRACEHUBMODE
+
+    endif;
+    suppressif ideqval SA_SETUP.CpuTraceHubMode == 0;
+            DEBUG_ONEOF_CPUTRACEHUBMEMREG0SIZE
+
+
+      suppressif ideqval CPU_SETUP.DebugCpuDisabled == 1;
+              DEBUG_ONEOF_CPUTRACEHUBMEMREG1SIZE
+
+      endif;
+    endif;
+  endif; 
+
+  suppressif  ideqval SETUP_CPU_FEATURES.DebugInterfaceSupported == 0;
+          DEBUG_ONEOF_DEBUGINTERFACEENABLE
+
+    suppressif  ideqval CPU_SETUP.DebugInterfaceEnable == 2;
+            DEBUG_ONEOF_DEBUGINTERFACELOCKENABLE
+
+    endif;
+  endif; 
+        DEBUG_ONEOF_PCHENABLEDBCOBS
+
+
+  suppressif  ideqval SETUP_CPU_FEATURES.ProcTraceSupported == 0;
+          DEBUG_ONEOF_PROCESSORTRACEMEMSIZE
+
+  endif;
+  suppressif  ideqval SETUP_CPU_FEATURES.ProcTraceSupported == 0
+           OR ideqval CPU_SETUP.ProcessorTraceMemSize == 0xFF;
+          DEBUG_ONEOF_PROCESSORTRACEENABLE
+
+
+          DEBUG_ONEOF_PROCESSORTRACEOUTPUTSCHEME
+
+          DEBUG_ONEOF_SMMPROCTRACEENABLE
+
+  endif;
+
+        DEBUG_ONEOF_JTAGC10POWERGATEDISABLE
+
+
+        DEBUG_ONEOF_THREESTRIKECOUNTERDISABLE
+
+
+          DEBUG_ONEOF_ENABLECRASHLOG
+
+  suppressif  ideqval SETUP_DATA.EnableCrashLog == 0;
+          DEBUG_ONEOF_CRASHLOGONALLRESET
+
+  endif;
+
+  suppressif  ideqval SETUP_DATA.EnableCrashLog == 0;
+          DEBUG_ONEOF_CRASHLOGCLEARENABLE
+
+  endif;
+        DEBUG_ONEOF_PMCDBGMSGEN
+
+
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+          DEBUG_ONEOF_DELAYEDAUTHENTICATIONMODE
+
+  endif; 
+endform; 
+
+#endif 
+#endif 
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_VARSTORE
+   
+        
+       
+       
+#endif 
+#ifdef FORM_SET_GOTO
+  
+   
+       
+         
+#endif 
+#ifdef FORM_SET_FORM
+   
+        
+
+  
+  
+  DEBUG_ONEOF_OSDEBUGPORT
+
+
+  DEBUG_ONEOF_KERNELDEBUGPATCH
+
+  DEBUG_ONEOF_PLATFORMDEBUGCONSENT
+
+
+   
+         
+         
+
+     
+            
+
+  DEBUG_ONEOF_DCIUSB3TYPECUFPDBG
+
+       
+        
+      DEBUG_ONEOF_DCIEN
+
+
+      DEBUG_ONEOF_DCIDBCMODE
+
+      DEBUG_ONEOF_DCIMODPHYPG
+
+     
+    DEBUG_ONEOF_PCHTRACEHUBMODE
+
+
+        
+      DEBUG_ONEOF_PCHTRACEHUBMEMREG0SIZE
+
+      DEBUG_ONEOF_PCHTRACEHUBMEMREG1SIZE
+
+    
+
+        
+      DEBUG_ONEOF_CPUTRACEHUBMODE
+
+    
+        
+      DEBUG_ONEOF_CPUTRACEHUBMEMREG0SIZE
+
+
+          
+        DEBUG_ONEOF_CPUTRACEHUBMEMREG1SIZE
+
+      
+    
+   
+
+       
+    DEBUG_ONEOF_DEBUGINTERFACEENABLE
+
+         
+      DEBUG_ONEOF_DEBUGINTERFACELOCKENABLE
+
+    
+   
+  DEBUG_ONEOF_PCHENABLEDBCOBS
+
+
+       
+    DEBUG_ONEOF_PROCESSORTRACEMEMSIZE
+
+  
+       
+               
+    DEBUG_ONEOF_PROCESSORTRACEENABLE
+
+
+    DEBUG_ONEOF_PROCESSORTRACEOUTPUTSCHEME
+
+    DEBUG_ONEOF_SMMPROCTRACEENABLE
+
+  
+
+  DEBUG_ONEOF_JTAGC10POWERGATEDISABLE
+
+
+  DEBUG_ONEOF_THREESTRIKECOUNTERDISABLE
+
+
+    DEBUG_ONEOF_ENABLECRASHLOG
+
+       
+    DEBUG_ONEOF_CRASHLOGONALLRESET
+
+  
+
+       
+    DEBUG_ONEOF_CRASHLOGCLEARENABLE
+
+  
+  DEBUG_ONEOF_PMCDBGMSGEN
+
+
+      
+    DEBUG_ONEOF_DELAYEDAUTHENTICATIONMODE
+
+   
+ 
+
+#endif 
+#endif 
+
+#endif

@@ -1,0 +1,75 @@
+TOKEN
+    Name = "LEM_DEBUG_ENABLE"
+    Value = "0"
+    TokenType = Boolean
+    Help = "DO NOT ENABLE IT WHEN BIOS FORMAL RELEASE\n1 to enable LENOVO module debug, 0 to disable LENOVO module debug\nIt set FIFO in SerialIo.c file to make serial work\n"
+    TargetH = Yes
+    Master = Yes
+End
+
+# SerialPortLib can't be xxxSerialPortLibNULL.inf in Build\Platform.dsc
+# SerialOutput function must present in Build\Token.mak
+
+#make sure "STRING_STATUS_SUPPORT" = "1"
+#TOKEN
+#    Name  = "STRING_STATUS_SUPPORT"
+#    Value  = "1"
+#    Help  = "Enables/Disables all string-based status code routines \defined by the ReportStringStatus eLink"
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+
+# PLEASE Make sure the COM port can output message
+#TOKEN
+#    Name  = "DEBUG_COM_PORT_ADDR"
+#    Value  = "0x2F8"
+#    Help  = "COM Port address the debugger uses. "
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "SUPPRESS_PRINT"
+#    Value  = "0"
+#    Help  = "A switch to supress TSE Debug messages."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name = "LEM_DEBUG"
+    Value = "_DEBUG"
+    TokenType = Expression
+    TargetH = Yes
+    Help = "Set it to debug code\n"
+End
+
+PcdMapping
+    Name = "PcdDebugPropertyMask"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    Value = "0x0F"
+    Length = 0
+    Offset = 0
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name = "PcdDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    Value = "0x80400046"
+    Length = 0
+    Offset = 0
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    Value = "0x80400046"
+    Offset = 0
+    Length = 0
+    TargetDSC = Yes
+End

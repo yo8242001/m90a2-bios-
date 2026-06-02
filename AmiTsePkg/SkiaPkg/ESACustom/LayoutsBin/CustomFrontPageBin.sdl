@@ -1,0 +1,299 @@
+TOKEN
+	Name  = "CustomFrontPageBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling CustomFrontPageBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "CUSTOM_FRONTPAGE_BIN_DIR"
+End
+
+
+MODULE
+    Help  = "Includes CustomFrontPageBin.mak to Project"
+    File  = "CustomFrontPageBin.mak"
+End
+
+ELINK
+	Name  = "CustomFrontPage"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "CustomFrontPageEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FreeCustomFrontPageTreeNodes,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ShowCustomFrontpageAsStartingPage,"
+    Parent  = "ShowSetupStartingPage,"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ShowCustomFrontpageAsStartingPage,"
+    Parent  = "ShowSetupStartingPageHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "CUSTOMFRONTPAGE_INIT_FOCUS_NODE_ID"
+    Value  = "NodeID_CustomFrontPage_BtnEntry" #No focused item on sight by default
+    Help  = "The initial focused item's NodeID"
+    TokenType = Expression   
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CUSTOMFRONTPAGE_INIT_FOCUS_VIEW_TYPE"
+    Value  = "Non_Hii_View_Type_CustomFrontPage_Entry_Button" #No focused item on sight by default
+    Help  = "The initial focused item's ViewType"
+    TokenType = Expression   
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "{{0,L'Q'}, EFI_RIGHT_CONTROL_PRESSED | EFI_LEFT_CONTROL_PRESSED, HandleComboKeyCtrlQ, 0 },{{0,L'q'}, EFI_RIGHT_CONTROL_PRESSED | EFI_LEFT_CONTROL_PRESSED, HandleComboKeyCtrlQ, 0 },"
+    Parent  = "HOTKEY_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_PAGE_CONTAINER, 0, NodeID_CustomFrontPage_Page, DisplayID_CustomFrontPage_Page},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BG, DisplayID_CustomFrontPage_BG},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Logo, DisplayID_CustomFrontPage_Logo},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Logo_ODM, DisplayID_CustomFrontPage_Logo_ODM},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_ENTRY_BUTTON, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BtnEntry, DisplayID_CustomFrontPage_BtnEntry},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CustomFrontPage_ExitBtnCallback, STR_CUSTOMFRONTPAGE_EXIT, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BtnExit, DisplayID_CustomFrontPage_BtnExit},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_CPU_Image, DisplayID_CustomFrontPage_BiosInfo_CPU_Image},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_THREEBLOCKSTEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_CPU_Info, DisplayID_CustomFrontPage_BiosInfo_CPU_Info},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_GPU_Image, DisplayID_CustomFrontPage_BiosInfo_GPU_Image},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_THREEBLOCKSTEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_GPU_Info, DisplayID_CustomFrontPage_BiosInfo_GPU_Info},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_BIOSVersion_Image, DisplayID_CustomFrontPage_BiosInfo_BIOSVersion_Image},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_THREEBLOCKSTEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_BIOSVersion_Info, DisplayID_CustomFrontPage_BiosInfo_BIOSVersion_Info},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_SN_Image, DisplayID_CustomFrontPage_BiosInfo_SN_Image},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_THREEBLOCKSTEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BiosInfo_SN_Info, DisplayID_CustomFrontPage_BiosInfo_SN_Info},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LEGEND1TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Legend1_Title, DisplayID_CustomFrontPage_Legend1_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LEGEND1CONTENT, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Legend1_Content, DisplayID_CustomFrontPage_Legend1_Content},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LEGEND2TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Legend2_Title, DisplayID_CustomFrontPage_Legend2_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LEGEND2CONTENT, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Legend2_Content, DisplayID_CustomFrontPage_Legend2_Content},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LEGEND3TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Legend3_Title, DisplayID_CustomFrontPage_Legend3_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LEGEND3CONTENT, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_Legend3_Content, DisplayID_CustomFrontPage_Legend3_Content},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_PMODE_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_PMode_Title, DisplayID_CustomFrontPage_PMode_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_PMODE_INTE, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_PMode_Intelligent, DisplayID_CustomFrontPage_PMode_Intelligent},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_PMODE_PERF, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_PMode_Perform, DisplayID_CustomFrontPage_PMode_Perform},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_PMODE_SAV, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_PMode_Saving, DisplayID_CustomFrontPage_PMode_Saving},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_PMODE_FULL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_PMode_Full, DisplayID_CustomFrontPage_PMode_Full},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_PMODE_CTRLQ, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_PMode_CtrlQString, DisplayID_CustomFrontPage_PMode_CtrlQString},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_BOOTDEVICE_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BootDevice_Title, DisplayID_CustomFrontPage_BootDevice_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, GUI_DATA_SRC_TYPE_OPTION_LIST, GUI_VIEW_CUSTOM_ORDERED_LIST_CONTROL_CONTAINER_2, NodeID_CustomFrontPage_Page,NodeID_CustomFrontPage_BootDevice_OLC, DisplayID_CustomFrontPage_BootDevice_OLC},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CustomFrontPage_LegacyBtnCallback, STR_CUSTOMFRONTPAGE_BOOTDEVICE_LEGACY, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BootDevice_LegacyBtn, DisplayID_CustomFrontPage_BootDevice_LegacyBtn},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_CPU_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_CPU_Title, DisplayID_CustomFrontPage_CPU_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_RADIOGROUP_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_CPU_Selection, DisplayID_CustomFrontPage_CPU_Selection},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_RAM_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_RAM_Title, DisplayID_CustomFrontPage_RAM_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_RADIOGROUP_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_RAM_Selection, DisplayID_CustomFrontPage_RAM_Selection},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_CUSTOMFRONTPAGE_LED_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_LED_Title, DisplayID_CustomFrontPage_LED_Title},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_RADIOGROUP_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_LED_Selection, DisplayID_CustomFrontPage_LED_Selection},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CustomFrontPage_MoreSettingsBtnCallback, STR_CUSTOMFRONTPAGE_MORESETTINGS, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_CustomFrontPage_Page, NodeID_CustomFrontPage_BtnMoreSettings, DisplayID_CustomFrontPage_BtnMoreSettings},"
+    Parent  = "CUSTOM_FRONTPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+

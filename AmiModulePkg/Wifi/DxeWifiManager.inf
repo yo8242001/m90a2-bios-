@@ -1,0 +1,71 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  The driver is for Wi-Fi automatic connection and management.
+#
+##
+
+[Defines]
+    INF_VERSION       = 0x00010005
+    BASE_NAME         = DxeWifiManager
+    FILE_GUID         = BCECAD77-6299-415D-AE48-733C45476891
+    MODULE_TYPE       = UEFI_DRIVER
+    VERSION_STRING    = 1.0
+    ENTRY_POINT       = WifiManagerDriverEntry
+
+[Sources]
+    WifiAutoConnect.c
+    WifiAutoConnect.h
+    DxeWifiManagerDriver.c
+    DxeWifiManagerDriver.h
+    WifiManagerImpl.c
+    WifiManagerImpl.h
+    AmiWifiManagerProtocol.h
+
+[Packages]
+    AmiModulePkg/AmiModulePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+
+[LibraryClasses]
+    DebugLib
+    WifiMiscLib
+    WifiCfgRwLib
+    UefiLib
+    PrintLib
+    BaseMemoryLib
+    MemoryAllocationLib
+    UefiDriverEntryPoint
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+    $(ADDITIONAL_WIFI_LIBRARY)
+
+[Protocols]
+    gEfiWiFi2ProtocolGuid
+    gEfiSupplicantProtocolGuid
+    gEfiAdapterInformationProtocolGuid
+    gEfiEapConfigurationProtocolGuid
+
+[Guids]
+    gEfiAdapterInfoMediaStateGuid
+
+[BuildOptions]
+    MSFT:DEBUG_*_*_CC_FLAGS = /Z7 /Gm-
+
+[Depex]
+    gEfiVariableArchProtocolGuid AND
+    gEfiVariableWriteArchProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

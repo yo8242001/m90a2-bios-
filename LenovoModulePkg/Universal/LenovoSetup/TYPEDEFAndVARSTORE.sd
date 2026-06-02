@@ -1,0 +1,448 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\TYPEDEFAndVARSTORE.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\TYPEDEFAndVARSTORE.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: TYPEDEFAndVARSTORE.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+
+#ifdef FORM_SET_TYPEDEF
+    #include "Token.h"
+    #include "GenericVar.h"
+    
+    #include "LEMHddSecurity.h"
+    #include "FingerPrintVar.h"
+    #include "NOLVar.h"
+    #include "Guid\OemExBootOrderGuid.h"
+    
+    #include "SetupLoadDefault.h"
+    #include "LEMPostFlag.h"
+
+    #include <PasswordOperPrivilege.h>
+
+//NVMe Password >>
+#if LEMNvmeSecurity_SUPPORT
+    #include "LenovoModulePkg\Universal\LEMNvmeSecurity\NvmeSecuritySetup\NvmeSecuritySetup.h"
+    #include "LenovoModulePkg\Universal\LEMNvmeSecurity\LEMNVMeDynamicSetup\LEMNVMeDynamicSetup.h"
+#endif
+//NVMe Password <<
+    
+#if LEM_NetworkSetup_Support
+    #include <NetworkStackSetup.h>
+    #include "AmiNetworkPkg\Include\Guid\TlsAuthConfigHii.h"
+    #include "AmiNetworkPkg\UefiNetworkStack\Common\HttpBootDxe\HttpBootConfigNVDataStruc.h"
+    #include "NetworkSetup.h"
+#endif  //#if LEM_NetworkSetup_Support
+
+    typedef struct {
+        UINT8       FdcCtrl;
+    }SETUP_FDC_CTRL;
+    
+    typedef struct {
+        UINT8       OA21Markerflag;
+    }OA21_MARKER; 
+    
+#if EFI_SPECIFICATION_VERSION >= 0x2000A
+    typedef struct {
+        UINT8           ALARM_Wake;
+        UINT8           AlarmWeek;
+//LEM_D20120523_YS_NewWakeup >>>
+        UINT8           UserDefineAlarmSunday;
+        UINT8           UserDefineAlarmMonday;
+        UINT8           UserDefineAlarmTuesday;
+        UINT8           UserDefineAlarmWednesday;
+        UINT8           UserDefineAlarmThursday;
+        UINT8           UserDefineAlarmFriday;
+        UINT8           UserDefineAlarmSaturday;
+        EFI_HII_TIME    RTCWAKETIME1;            
+//LEM_D20120523_YS_NewWakeup <<<
+        UINT8           RTCStartupSequence;
+        EFI_HII_TIME    RTCWAKETIME;
+        EFI_HII_DATE    RTCWAKEDATE;
+    } RTC_WAKE_DATA;
+#else
+    typedef struct {
+        UINT8       ALARM_Wake;
+        UINT8       AlarmWeek;
+        UINT8       RTCStartupSequence;
+        UINT16      AlarmYear;
+        UINT8       AlarmMonth;
+        UINT8       AlarmDay;
+        UINT8       AlarmHour;
+        UINT8       AlarmMinute;
+        UINT8       AlarmSecond;
+    } RTC_WAKE_DATA;
+    
+    
+#endif  //#if EFI_SPECIFICATION_VERSION >= 0x2000A
+
+    typedef struct {
+            UINT8   LSEItemCtrl;
+    }LSE_SHOW_STYLE;
+    
+#endif  //#ifdef FORM_SET_TYPEDEF
+
+#ifdef FORM_SET_VARSTORE
+
+    varstore SETUP_LOAD_DEFAULT_VAR,
+        key   = AUTO_ID(SETUP_LOAD_DEFAULT_KEY),
+        name  = SLD_Flag,
+        guid  = SETUP_LOAD_DEFAULT_VAR_GUID;
+
+    varstore LEM_EDU_SUPPORT,
+        key   = AUTO_ID(LENEDU_SUPPORT_KEY),
+        name  = LEMEDUSUPPORT,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+            
+    varstore SETUP_FDC_CTRL,
+        key   = AUTO_ID(FDC_CTRL_ID),
+        name  = SetupFdcCtrl,
+        guid  = SIO_VAR_GUID;
+        
+    varstore OA21_MARKER,
+        key   = AUTO_ID(OA21_MARKER_ID),
+        name  = OA21Marker,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore SMBIOS_MANUFACTURE_MODE,
+        key   = AUTO_ID(SMBIOS_MFG_MODE_KEY_ID),
+        name  = LEMManufactureMode,
+        guid  = EFI_MANUFACTURE_MODE_VAR_GUID;
+
+    varstore LEM_PRODUCT_TYPE,
+        key   = AUTO_ID(LENOVO_PRODUCT_TYPE_KEY_ID),
+        name  = LenovoProductType,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+
+    varstore ESCKEYPRESS_FLAG,
+        key   = AUTO_ID(ESC_KEY_PRESSSED_KEY_ID),
+        name  = SetupPwdEscPressed,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+
+    varstore PORT_PRESENT_VAR,
+        key   = AUTO_ID(SATA_PORT_PRESENT_KEY_ID),
+        name  = PortPresentVarName,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+
+    varstore PCIE_PORT_PRESENT_VAR,
+        key   = AUTO_ID(PCIE_PORT_PRESENT_KEY_ID),
+        name  = PciePortPresentVarName,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore PCIE_DEVICE_TOTAL_NUM_VAR,
+        key   = AUTO_ID(PCIE_AND_NVME_TOTAL_NUM_KEY_ID),
+        name  = PcieDeviceTotalNumVarName,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)        
+    varstore VMD_PRESENT_VAR,
+        key   = AUTO_ID(VMD_PRESENT_KEY_ID),
+        name  = VMDPresentVarName,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore VMD_NVME_DEVICE_TOTAL_NUM_VAR,
+        key   = AUTO_ID(VMD_NVME_DEVICE_TOTAL_NUM_KEY_ID),
+        name  = VMDNVMeDeviceTotalNumVarName,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+#endif
+        
+    varstore RTC_WAKE_DATA,
+        key   = AUTO_ID (RTC_WAKE_DATA_KEY),
+        name = RtcWakeData,
+        guid = SETUP_GUID;
+        
+//HddSec Dynamic Setup Start
+    varstore LEM_HDD_SECURITY_CONFIG_ALL,
+        key   = AUTO_ID(LEM_HDD_SECURITY_CONFIG_ALL_KEY),
+        name  = LEMHDDSecConfig,
+        guid  = LEM_HDD_SECURITY_CONFIG_VAR_GUID;
+    
+    varstore LEM_HDDSEC_SETUP,
+        varid = LEM_HDDSEC_SETUP_VARIABLE_ID,
+        name  = LEMHddSecSetup,
+        guid  = LEM_HDD_SECURITY_CONFIG_VAR_GUID;
+        
+//    varstore STORE_ESCKEYPRESS_FLAG,
+//        key   = AUTO_ID(STORE_ESCKEYPRESS_FLAG_KEY),
+//        name  = ESCKeyPressFlag,
+//        guid  = LEM_HDD_SECURITY_CONFIG_VAR_GUID;     
+        
+//NVMe Password >>
+#if LEMNvmeSecurity_SUPPORT
+    varstore LEM_NVME_SECURITY_CONFIG_ALL,
+        key   = AUTO_ID(LEM_NVME_SECURITY_CONFIG_ALL_KEY),
+        name  = LEMNvmeSecConfig,
+        guid  = LEM_NVME_SECURITY_CONFIG_VAR_GUID;
+                
+    varstore LEM_NVMESEC_SETUP,
+        varid = LEM_NVMESEC_SETUP_VARIABLE_ID,
+        name  = LEMNvmeSecSetup,
+        guid  = LEM_NVME_SECURITY_CONFIG_VAR_GUID;
+#endif
+//NVMe Password <<
+//HddSec Dynamic Setup End
+        
+    varstore FINGER_PRINT_VAR,
+        key   = AUTO_ID(FINGER_PRINT_VAR_KEY),
+        name  = FingerprintVar,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+
+    varstore COMPUTRACE_STATE,
+        key   = AUTO_ID(COMPUTRACE_STATE_KEY),
+        name  = CptState,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore ABT_SETUP_DATA,
+        key   = AUTO_ID(ABT_SETUP_DATA_KEY),
+        name  = AbtSetup,
+        guid  = ABT_SETUP_DATA_GUID;
+
+    varstore COMPUTRACE_DATA,
+        key   = AUTO_ID(COMPUTRACE_DATA_KEY),
+        name  = ComputraceDataFlag,
+        guid  = COMPUTRACE_DATA_GUID;
+                
+    varstore ERROR_MANAGER,
+        key = ERROR_MANAGER_KEY_ID,
+        name = ErrorManager,
+        guid = ERROR_MANAGER_GUID;
+            
+//    varstore NOL_SETUP,
+//        key   = AUTO_ID(NOL_SETUP_KEY),
+//        name  = NOLSetup,
+//        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+    
+    // Varstore 1
+    varstore EX_PRIMARY_BOOT_SEQUENCE, 
+        key = AUTO_ID(EX_PRIMARY_BOOT_SEQUENCE_KEY), 
+        name  = ExPrimaryBootSequence, 
+        guid  = EX_BOOT_MANAGER_GUID;
+        
+    // Varstore 2
+    varstore EX_ERROR_BOOT_SEQUENCE, 
+        key = AUTO_ID(EX_ERROR_BOOT_SEQUENCE_KEY), 
+        name  = ExErrorBootSequence, 
+        guid  = EX_BOOT_MANAGER_GUID;
+        
+    // Varstore 3
+    varstore EX_AUTOMATIC_BOOT_SEQUENCE, 
+        key = AUTO_ID(EX_AUTOMATIC_BOOT_SEQUENCE_KEY), 
+        name  = ExAutomaticBootSequence, 
+        guid  = EX_BOOT_MANAGER_GUID;
+        
+    // Varstore 4
+    varstore EX_MANUFACTURE_BOOT_SEQUENCE, 
+        key = AUTO_ID(EX_MANUFACTURE_BOOT_SEQUENCE_KEY), 
+        name  = ExManufactureBootSequence, 
+        guid  = EX_BOOT_MANAGER_GUID;
+        
+    // Varstore 1    
+    varstore EX_PRIMARY_BOOT_ORDER, 
+        key = AUTO_ID(EX_PRIMARY_BOOT_ORDER_KEY), 
+        name  = ExPrimaryBootOrder, 
+        guid  = EX_BOOT_MANAGER_GUID;
+    
+    varstore EX_DISABLED_PRIMARY_BOOT_ORDER, 
+        key = AUTO_ID(EX_HIDDEN_PRIMARY_BOOT_ORDER_KEY_ID), 
+        name  = ExDisabledPrimaryBootOrder, 
+        guid  = EX_DISABLED_BOOT_MANAGER_GUID;
+
+    // Varstore 2
+    varstore EX_ERROR_BOOT_ORDER, 
+        key = AUTO_ID(EX_ERROR_BOOT_ORDER_KEY), 
+        name  = ExErrorBootOrder, 
+        guid  = EX_BOOT_MANAGER_GUID;
+    
+    varstore EX_DISABLED_ERROR_BOOT_ORDER, 
+        key = AUTO_ID(EX_HIDDEN_ERROR_BOOT_ORDER_KEY), 
+        name  = ExDisabledErrorBootOrder, 
+        guid  = EX_DISABLED_BOOT_MANAGER_GUID;
+            
+    // Varstore 3
+    varstore EX_AUTOMATIC_BOOT_ORDER, 
+        key = AUTO_ID(EX_AUTOMATIC_BOOT_ORDER_KEY), 
+        name  = ExAutomaticBootOrder, 
+        guid  = EX_BOOT_MANAGER_GUID;
+    
+    varstore EX_DISABLED_AUTOMATIC_BOOT_ORDER, 
+        key = AUTO_ID(EX_HIDDEN_AUTOMATIC_BOOT_ORDER_KEY), 
+        name  = ExDisabledAutomaticBootOrder, 
+        guid  = EX_DISABLED_BOOT_MANAGER_GUID;
+
+    // Varstore 4
+    varstore EX_MANUFACTURE_BOOT_ORDER, 
+        key = AUTO_ID(EX_MANUFACTURE_BOOT_ORDER_KEY), 
+        name  = ExManufactureBootOrder, 
+        guid  = EX_BOOT_MANAGER_GUID;
+
+    varstore EX_DISABLED_MANUFACTURE_BOOT_ORDER, 
+        key = AUTO_ID(EX_HIDDEN_MANUFACTURE_BOOT_ORDER_KEY), 
+        name  = ExDisabledManufactureBootOrder, 
+        guid  = EX_DISABLED_BOOT_MANAGER_GUID;
+        
+    varstore LSE_SHOW_STYLE,
+        key   = AUTO_ID(LSE_SHOW_STYLE_ID),
+        name  = LSEItemCtrl,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore DUST_FILTER_ALERT_SUPPORTED,
+        key   = AUTO_ID(DUST_FILTER_ALERT_KEY_ID),
+        name  = DustFilterAlertSupportedVar,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+
+//    varstore LEM_PCIE_NVME_DEV,
+//        key   = AUTO_ID(LEM_PCIE_NVME_DEV_ID),
+//        name  = LemPcieNvmeDevVar,
+//        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore AMI_SETUP_FORMSET_VAR,
+        key   = AUTO_ID(AMI_SETUP_FORMSET_VAR_ID),
+        name  = AmiSetupFormSetVar,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+	
+    varstore SYS_EVT_LOG_STYLE,
+        key   = AUTO_ID(SYS_EVENT_LOG_ID),
+        name  = LemSysEventLogStyle,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore ROM_HOLE_LOGO_STYLE,
+        key   = AUTO_ID(ROM_HOLE_LOGO_ID),
+        name  = RomholeLogoStyle,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+//LEM_Customized_PostLogo_MOD >>
+    varstore LNV_OEMLOGO_DATA,
+        key   = AUTO_ID(LNV_OEMLOGO_DATA_ID),
+        name  = LnvOemLogoData,
+        guid  = LNV_OEMLOGO_DATA_GUID;    
+    
+//    varstore LNV_OEMLOGO_SECURITY,
+//        key   = AUTO_ID(LNV_OEMLOGO_SECURITY_ID),
+//        name  = LnvSecData,
+//        guid  = LNV_OEMLOGO_SECURITY_GUID;     
+    
+//LEM_Customized_PostLogo_MOD <<
+    
+    varstore LEM_DEVICE_PRINTED_VAR,
+        key   = AUTO_ID(LEM_DEVICE_PRINTED_VAR_ID),
+        name  = LEMDevicePrintedVar,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+        
+    varstore LEM_POSTFLAG,
+        key   = AUTO_ID(LEM_POSTFLAG_SETUP_DATA_ID),
+        name  = LEMPostFlagSetupData,
+        guid  = LENOVO_GLOBAL_VARIABLE_GUID;
+   
+#if LEM_NetworkSetup_Support
+    //EIP575215 >>>
+    //efivarstore NETWORK_STACK,
+    //    attribute = 07, // BS+RT+NV
+    //    name  = NetworkStackVar,
+    //    guid  = NETWORK_STACK_GUID;
+    //EIP575215 <<<
+   
+    varstore HTTP_BOOT_CONFIG_IFR_NVDATA,
+        key   = AUTO_ID(HTTP_BOOT_CONFIG_IFR_NVDATA_ID),
+        name  = HTTP_BOOT_CONFIG_IFR_NVDATA,
+        guid  = HTTP_BOOT_CONFIG_GUID;
+
+    varstore POST_STATIC_SETUP,
+        key = AUTO_ID(POST_STATIC_SETUP_ID),
+        name = PostStaticSetup,
+        guid = POST_STATIC_SETUP_GUID ;
+#endif  //#if LEM_NetworkSetup_Support
+
+    varstore PASS_OPERATION_PRIVILEGE ,
+        key = AUTO_ID(PASS_OPER_PRIVILEGE_ID) ,
+        name = PassOperPrivilege ,
+        guid = PASS_OPER_PRIVILEGE_GUID ;
+        
+    varstore LNV_ANY_PASSWORD_PRESENT ,
+        key = AUTO_ID(LNV_ANY_PASSWORD_PRESENT_ID) ,
+        name = LnvAnyPasswordPresentVar ,
+        guid = LENOVO_GLOBAL_VARIABLE_GUID ;
+        
+    varstore LEM_SETUP_MFGDONE ,
+        key = AUTO_ID(LEM_SETUP_MFGDONE_ID) ,
+        name = LemSetupMFGDoneVar ,
+        guid = LENOVO_GLOBAL_VARIABLE_GUID ;
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID >>*
+    varstore LEM_DM_VAR,
+        key   = AUTO_ID(LEM_DM_VAR_ID),
+        name  = EDUCSMCtrl,
+        guid  = LNV_DM_VAR_GUID;
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID <<*
+
+    varstore DEFAULT_UEFI_CA_PRESENT ,
+        key = AUTO_ID(DEFAULT_UEFI_CA_PRESENT_ID) ,
+        name = DefaultUefiCaInDbVar ,
+        guid = LENOVO_GLOBAL_VARIABLE_GUID ;
+
+#endif  //#ifdef FORM_SET_VARSTORE
+
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

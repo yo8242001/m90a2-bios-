@@ -1,0 +1,138 @@
+TITLE	SHADOWINT15.ASM -- OEM INTERRUPT IMPLEMENTATION EXAMPLE
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+;
+include token.equ
+
+
+CSMOEM_CSEG SEGMENT PARA PUBLIC 'CODE' USE16
+	ASSUME cs:CSMOEM_CSEG, ds:CSMOEM_CSEG
+
+.386p
+
+OldIntHandler	LABEL DWORD
+	IntOfsSav	dw	0
+	IntSegSav	dw	0
+
+;<AMI_FHDR_START>
+;---------------------------------------------------------------------------
+;
+; Name:		ShadowINT15Proc
+;
+; Description:	SHADOW INT15 function implememtation
+;
+;---------------------------------------------------------------------------
+;<AMI_FHDR_END>
+
+
+ShadowINT15Proc PROC NEAR PUBLIC
+
+    cmp     ax, 0f800h
+    je      CheckShadowFunction
+
+    jmp     DWORD PTR cs:[OldIntHandler]
+
+CheckShadowFunction:
+    cmp     bl, 00h	
+    jne     Wr_Re_Enable	
+    mov     ax, 5555h	;Support shadow
+    jmp     exit
+;------------------------------------------------------
+Wr_Re_Enable:
+    cmp     bl, 01h
+    jne     Re_enable_Wr_disable
+    ;;Trap SMI to shadow swsmi.
+    mov     dx, MKF_SW_SMI_IO_ADDRESS
+    mov     al, MKF_Shadow_SW_SMI_VALUE
+    out     dx, al    
+    cmp     eax, 0aaaaaaaah
+    je      success
+    jmp     nosuccess
+;------------------------------------------------------
+Re_enable_Wr_disable:
+    cmp     bl, 02h
+    jne     exit
+    ;;Trap SMI to shadow swsmi.
+    mov     dx, MKF_SW_SMI_IO_ADDRESS
+    mov     al, MKF_Shadow_SW_SMI_VALUE
+    out     dx, al    
+    cmp     eax,12345678h
+    je      success
+    jmp     nosuccess
+;------------------------------------------------------
+nosuccess:
+    mov     ax,0EEEEh
+    stc
+    jmp exit
+;------------------------------------------------------
+success:
+    clc
+;----------------------------------------------------------
+exit:
+    nop
+    retf 2
+ShadowINT15Proc ENDP
+
+CSMOEM_CSEG ENDS
+
+END
+
+;******************************************************************************
+;******************************************************************************
+;**                                                                          **
+;**  (C)Copyright 2001-2007, American Megatrends Software(KunShan) Co.,Ltd.  **
+;**                                                                          **
+;**                           All Rights Reserved.                           **
+;**                                                                          **
+;**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+;**                                                                          **
+;**                         Phone (86)-512-57360204                          **
+;**                                                                          **
+;******************************************************************************
+;******************************************************************************

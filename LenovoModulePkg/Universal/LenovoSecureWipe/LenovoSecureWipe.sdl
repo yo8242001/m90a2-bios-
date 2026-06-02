@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "LenovoSecureWipe_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LenovoSecureWipe support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "POPUP_MENU_SECURE_WIPE"
+    Value  = "1"
+    Help  = "Main switch to enable LenovoSecureWipe POPUP Menu"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "LoadSecureWipeImage"
+    File  = "LoadSecureWipeImage/LoadSecureWipeImage.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+FFS_FILE
+    Name  = "InstallSecureWipeImage"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LenovoSecureWipe\InstallSecureWipeImage.txt"
+End

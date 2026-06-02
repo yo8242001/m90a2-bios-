@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<dependencies>
+<component refname="AmiCompatibilityPkg">
+<mandatory>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;5.004_IntelFrameworkPkg_02"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;5.004_MdeModulePkg_09"/>
+<dependency dependency_refName="IntelFrameworkModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkModulePkg;5.004_IntelFrameworkModulePkg_2"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_22"/>
+<dependency dependency_refName="AmiModulePkg.Bds" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Bds;Bds_08"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="AmiTsePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiTsePkg;AmiTsePkg_2_20_1270"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="CSM" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Csm;Csm_7.76_06.00"/>
+<dependency dependency_refName="USB" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Usb;AmiUsb_16"/>
+<dependency dependency_refName="ArmPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/ArmPkg;ArmPkg_03"/>
+<dependency dependency_refName="AmiModulePkg.PciBus" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/PCI;PciBus_17"/>
+</optional>
+<incompatible>
+<dependency dependency_refName="AmiModulePkg.Terminal" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Terminal/;Terminal_05"/>
+<dependency dependency_refName="AmiModulePkg.GenericSio" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/GenericSio;5.004_GenericSio_02"/>
+<dependency dependency_refName="FastBoot" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/FastBoot;5.004_FastBoot_00"/>
+<dependency dependency_refName="AmiModulePkg.ACPI" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/ACPI;ACPI_08"/>
+<dependency dependency_refName="AmiModulePkg.Fid" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Fid;Fid_02"/>
+<dependency dependency_refName="Smbios" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Smbios;Smbios_04"/>
+<dependency dependency_refName="AmiModulePkg.IdeBusSrc" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/IdeBus/;5.004_IdeBus_02"/>
+<dependency dependency_refName="AHCI" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AHCI;5.004_AHCI_04"/>
+<dependency dependency_refName="AtaPassThru" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AtaPassThru;5.004_AtaPassThru_02"/>
+<dependency dependency_refName="HddSMART" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/HddSMART/;5.004_HddSMART_01"/>
+<dependency dependency_refName="HddSecurity" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/HddSecurity/;5.004_HddSecurity_06"/>
+<dependency dependency_refName="Acoustic" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/HddAcoustic/;5.004_HddAcoustic_03"/>
+<dependency dependency_refName="HDDTemperature" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/HddTemperature;5.004_HDDTemperature_01"/>
+<dependency dependency_refName="OpalSecurity" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/OpalSecurity/;5.004_OpalSecurity_01"/>
+<dependency dependency_refName="ScsiPassThruAtapi" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/ScsiPassThruAtapi;5.004_ScsiPassThruAtapi_01"/>
+<dependency dependency_refName="AmiModulePkg.PciBus" operator="&lt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/PCI;PCI_08"/>
+</incompatible>
+</component>
+<component refname="MdePkg">
+<mandatory>
+<dependency dependency_refName="AmiPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiPkg;AmiPkg_27"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="AMITSE" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Binary/Modules/AMITSE;5.004_AmiTse_2_15_1237"/>
+<dependency dependency_refName="MdeModulePkg.DevicePath" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/DevicePath;DevicePath_02"/>
+<dependency dependency_refName="CSM" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Csm;Csm_7.78_08"/>
+<dependency dependency_refName="AHCI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AHCI;AHCI_14"/>
+<dependency dependency_refName="MdeModulePkg.Pcd" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Pcd;PCD_06"/>
+<dependency dependency_refName="AmiNetworkPkg.UefiNetworkStack" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/UefiNetworkStack;UefiNetworkStack_25"/>
+<dependency dependency_refName="UefiCpuPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/UefiCpuPkg;UefiCpuPkg_10"/>
+<dependency dependency_refName="AmiModulePkg.ACPI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/ACPI;ACPI_19"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_36"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_52"/>
+<dependency dependency_refName="TCG2" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/TCG2;TCG2_24"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_22.1"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="MdeModulePkg.Pcd" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Pcd;PCD_08.1"/>
+<dependency dependency_refName="MdeModulePkg.Foundation" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Foundation;Foundation_20.1"/>
+<dependency dependency_refName="AmiNetworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiNetworkPkg;AmiNetworkPkg_32"/>
+<dependency dependency_refName="AmiNetworkPkg.UefiNetworkStack" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/UefiNetworkStack;UefiNetworkStack_32"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="IntelFrameworkModulePkg">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_21"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.Bds">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="IntelFrameworkModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkModulePkg;5.004_IntelFrameworkModulePkg_2"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;5.004_IntelFrameworkPkg_02"/>
+<dependency dependency_refName="AMITSE" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Binary/Modules/AMITSE;5.004_AmiTse_2_15_1237"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_14"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_48"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.ConSplitter">
+<mandatory>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_11"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_06"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_15"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_46"/>
+<dependency dependency_refName="AmiModulePkg.GraphicsConsole" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Console/GraphicsConsole;GraphicsConsole_17"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.Fid">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;5.004_AmiModulePkg_15"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_18"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_06"/>
+<dependency dependency_refName="AmiModulePkg.ACPI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/ACPI;ACPI_07"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.GraphicsConsole">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_18"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_46"/>
+<dependency dependency_refName="AmiModulePkg.ConSplitter" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Console/ConSplitter;ConSplitter_19"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_06"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.RomLayout">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_22"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_05"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_15"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;IntelFrameworkPkg_04"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="IntelFrameworkModulePkg.DataHub">
+<mandatory>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;5.004_MdeModulePkg_09"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;5.004_IntelFrameworkPkg_02"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_13"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.Capsule">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_24"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_25"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="UefiCpuPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/UefiCpuPkg;UefiCpuPkg_05"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.Foundation">
+<mandatory>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_23.1"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_22.1"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_52"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="AmiModulePkg.Recovery" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Recovery;5.009_Recovery_02"/>
+<dependency dependency_refName="AmiModulePkg.RomLayout" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/RomLayout;RomLayout_02"/>
+<dependency dependency_refName="UefiCpuPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/UefiCpuPkg;UefiCpuPkg_13"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.Ebc">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_22.1"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_23.1"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.Pcd">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_22"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.SecurityStub">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_05"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;5.004_MdeModulePkg_10"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_42"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="UefiCpuPkg.CpuIo">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_14.1"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.SmmLockBox">
+<mandatory>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_21"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_21"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="FLASH_COMBINED_SOURCE">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_52"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AMIAFUProtocol">
+<mandatory>
+<dependency dependency_refName="Ofbd" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Ofbd;OFBD_05"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="OFBD_SECURE_FLASH" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/OfbdSecureFlash;5.005_OfbdSecureFlash_002"/>
+<dependency dependency_refName="SecureFlashMod" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/SecureFlash;5.004_SecureFlash_09"/>
+<dependency dependency_refName="AmiCryptoPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;5_004.CryptoPkg_020"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="AhciRecovery">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_19"/>
+<dependency dependency_refName="AmiModulePkg.Recovery" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Recovery;Recovery_11"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_49"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiChipsetErrorLogPkg">
+<mandatory/>
+<optional>
+<dependency dependency_refName="GenericElog" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/GenericElog;5.006_GenericElog_00"/>
+<dependency dependency_refName="AmiGpnvErrorLoggingPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiGpnvErrorLoggingPkg;AmiGpnvErrorLoggingPkg_05"/>
+<dependency dependency_refName="GpnvErrorLogging" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/GpnvErrorLogging;GpnvErrorLogging_07"/>
+<dependency dependency_refName="AmiIpmiPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiIpmiPkg;5.008_AmiIpmiPkg_08"/>
+<dependency dependency_refName="AmiIpmiPkg.Ipmi" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Ipmi;5.008_Ipmi_09"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="AmiCompatibilityPkg.Setup">
+<mandatory>
+<dependency dependency_refName="MdeModulePkg.HiiDatabase" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/HiiDatabase;HiiDatabase_02"/>
+<dependency dependency_refName="AmiTsePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiTsePkg;5.004_AmiTse_2_16_1243"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_21"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_07"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_16"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_11"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="SecureBoot" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/SecureBoot;SecureBoot_16"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="AmiCryptoPkg">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_18"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+</mandatory>
+<optional/>
+<incompatible>
+<dependency dependency_refName="SecureBoot" operator="=" sspath="SS: AptioV;$/AptioV/Source/Modules/SecureBoot;SecureBoot_20"/>
+</incompatible>
+</component>
+<component refname="AmiI2cHid">
+<mandatory>
+<dependency dependency_refName="AmiI2cPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiI2cPkg;AmiI2cPkg_02"/>
+<dependency dependency_refName="AmiHidPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiHidPkg;AmiHidPkg_02"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiIntelCpuPkg.Microcode">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_18"/>
+<dependency dependency_refName="IntelFrameworkModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkModulePkg;IntelFrameworkModulePkg_04"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_20"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.BcpBootOrder">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.Bds" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Bds;Bds_05"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;IntelFrameworkPkg_04"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_06"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_23"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_18"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.FmpCapsuleUpdate">
+<mandatory>
+<dependency dependency_refName="AmiTsePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiTsePkg;AmiTsePkg_2_19_1269"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_36"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_52"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_22.1"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.OemActivation">
+<mandatory>
+<dependency dependency_refName="SMIFlash" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/SmiFlash;5.001_SmiFlash_03"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="AmiModulePkg.ACPI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/ACPI;ACPI_17"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_58"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.RestoreSpecialBootOptions">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.Bds" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Bds;5.004_Bds_01"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.RsdpPlus">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.ACPI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/ACPI;5.004_ACPI_02"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;5.004_AmiModulePkg_15"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;5.004_IntelFrameworkPkg_02"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="AmiTsePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiTsePkg;5.004_AmiTse_13"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="CSM" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Csm;5.004_CSM_01"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.SmiVariable">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;5.004_MdeModulePkg_09"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_58"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.TpmFwUpd">
+<mandatory>
+<dependency dependency_refName="TCG2" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/TCG2;TCG2_14"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.TseDefaultBootOrder">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;5.004_IntelFrameworkPkg_02"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_23"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_06"/>
+<dependency dependency_refName="AMITSE" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Binary/Modules/AMITSE;5.004_AmiTse_13"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.Usb">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg.Setup" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Setup;Setup_04"/>
+<dependency dependency_refName="AmiModulePkg.Bds" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Bds;Bds_12"/>
+<dependency dependency_refName="AmiModulePkg.ConSplitter" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Console/ConSplitter;ConSplitter_06"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_36"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_15"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_19"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.Wifi">
+<mandatory>
+<dependency dependency_refName="AMITSE" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Binary/Modules/AMITSE;AMITSE_2_18_1264"/>
+<dependency dependency_refName="AmiNetworkPkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/AmiNetworkPkg;AmiNetworkPkg_28"/>
+<dependency dependency_refName="AmiNetworkPkg.UefiNetworkStack" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/UefiNetworkStack;UefiNetworkStack_28"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_18"/>
+<dependency dependency_refName="CryptoPkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/CryptoPkg;CryptoPkg_32.01"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_45"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.Recovery">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_30"/>
+<dependency dependency_refName="IntelFrameworkModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkModulePkg;IntelFrameworkModulePkg_10"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;IntelFrameworkPkg_09"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_15"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_19"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_54"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="AmiModulePkg.OemActivation" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/OemActivation;OemActivation_11"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="AmiModulePkg.RuntimeSmm">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_07"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_18"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.SingleSegmentPciCfg2">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="AmiSecureBootPkg">
+<mandatory/>
+<optional/>
+<incompatible>
+<dependency dependency_refName="AmiCryptoPkg" operator="=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_29"/>
+<dependency dependency_refName="AmiCryptoPkg" operator="=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_38"/>
+</incompatible>
+</component>
+<component refname="AtaPassThru">
+<mandatory/>
+<optional>
+<dependency dependency_refName="AmiModulePkg.IdeBusSrc" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/IdeBus;IdeBus_08"/>
+<dependency dependency_refName="AHCI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AHCI;AHCI_21"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="CSM">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.NVRAM" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/NvRam;NVRAM_04"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="IntelFrameworkPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/IntelFrameworkPkg;5.004_IntelFrameworkPkg_02"/>
+<dependency dependency_refName="AHCI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AHCI;AHCI_14"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_15"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_18"/>
+<dependency dependency_refName="MdeModulePkg.Pcd" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Pcd;PCD_06"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_50"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="EnhancePeiVariable">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.NVRAM" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/NvRam;NVRAM_07"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="FlashSmi">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.FlashDriver" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/FlashDriver;5.004_FlashDriver_01"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_25"/>
+<dependency dependency_refName="MdeModulePkg.Foundation" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Foundation;Foundation_08"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_13"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="FmpDevicePkg">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_19"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_20"/>
+<dependency dependency_refName="CryptoPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/CryptoPkg;CryptoPkg_30"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="GenericElog">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;5.004_AmiModulePkg_15"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="MdeModulePkg.Esrt">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg.Bds" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Bds;Bds_10"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_19"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="NvmeRecovery">
+<mandatory>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_19"/>
+<dependency dependency_refName="AmiModulePkg.Recovery" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Recovery;Recovery_11"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_49"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="AhciRecovery" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AHCIRecovery;AhciRecovery_04"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="OFBD_SECURE_FLASH">
+<mandatory>
+<dependency dependency_refName="Ofbd" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Ofbd;OFBD_16"/>
+<dependency dependency_refName="SecureFlashMod" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/SecureFlash;SecureFlash_13"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="Ofbd">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_08"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_38"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_28"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="OfbdMeud">
+<mandatory>
+<dependency dependency_refName="Ofbd" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Ofbd;5.001_OFBD_03"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_28"/>
+<dependency dependency_refName="SmiFlash" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/SmiFlash;SmiFlash_20"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_08"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_52"/>
+<dependency dependency_refName="FLASH_COMBINED_SOURCE" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Hardware/Flash/Flash;Flash_30"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="OpalSecurity">
+<mandatory/>
+<optional>
+<dependency dependency_refName="AmiModulePkg.IdeBusSrc" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/IdeBus;IdeBus_08"/>
+<dependency dependency_refName="AHCI" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/AHCI;AHCI_12"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_32"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="PauseKey">
+<mandatory>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_20"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_28"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_09"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_13"/>
+<dependency dependency_refName="AmiModulePkg.ConSplitter" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Console/ConSplitter;Consplitter_08"/>
+<dependency dependency_refName="AmiModulePkg.Bds" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Bds;Bds_16"/>
+<dependency dependency_refName="AmiModulePkg.Ps2Ctl" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/PS2CTL;Ps2Ctl_10"/>
+<dependency dependency_refName="AmiTsePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiTsePkg;AmiTsePkg_2_20_1270"/>
+<dependency dependency_refName="AmiModulePkg.Usb" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/Usb;AmiUsb_21"/>
+<dependency dependency_refName="AMITSE" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Binary/Modules/AMITSE;AMITSE_2_20_1270"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="RandomNumberGen">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_13"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="SecureBoot">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_26"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_19"/>
+<dependency dependency_refName="AmiModulePkg.NVRAM" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Modules/NvRam;NVRAM_08"/>
+<dependency dependency_refName="AmiCryptoPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_42"/>
+<dependency dependency_refName="AmiSecureBootPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiSecureBootPkg;AmiSecureBootPkg_10"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="SecureBootCertificates">
+<mandatory>
+<dependency dependency_refName="SecureBoot" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/SecureBoot;SecureBoot_23"/>
+<dependency dependency_refName="SecVariables" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables;Variables_34.1"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="SecureFlashMod">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;5.004_AmiModulePkg_15"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_13"/>
+<dependency dependency_refName="AmiCryptoPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_42"/>
+</mandatory>
+<optional/>
+<incompatible>
+<dependency dependency_refName="AmiCryptoPkg" operator="=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_026"/>
+<dependency dependency_refName="AmiCryptoPkg" operator="=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_38"/>
+</incompatible>
+</component>
+<component refname="ShellBinPkg">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_13"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="SmiFlash">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_58"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_08"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;AmiCompatibilityPkg_28"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="Smm">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;5.004_AmiModulePkg_15"/>
+<dependency dependency_refName="AmiCompatibilityPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiCompatibilityPkg;5.004_AmiCompatibilityPkg_13"/>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;5.004_MdePkg_04"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="SmmConfidentialMemModule">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_14"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/MdeModulePkg;5.004_MdeModulePkg_09"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="StdLib">
+<mandatory>
+<dependency dependency_refName="MdePkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_10"/>
+<dependency dependency_refName="MdeModulePkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/MdeModulePkg;MdeModulePkg_14"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="CryptoPkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/CryptoPkg;CryptoPkg_28"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="Whea">
+<mandatory>
+<dependency dependency_refName="AmiModulePkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_27"/>
+<dependency dependency_refName="AmiWheaPkg" operator="&gt;=" sspath="SS: AptioV;$/AptioV/Source/Interfaces/AmiWheaPkg;AmiWheaPkg_02"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+<component refname="BiosConfigPreserveBin">
+<mandatory>
+<dependency dependency_refName="Ofbd" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/Ofbd;OFBD_11"/>
+<dependency dependency_refName="AmiCryptoPkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_028"/>
+<dependency dependency_refName="AmiModulePkg.SmiVariable" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/SmiVariable;SmiVariable_02"/>
+<dependency dependency_refName="SmiFlash" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/SmiFlash;SmiFlash_22"/>
+<dependency dependency_refName="PldmLibraryPkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/PldmPkg;PldmLibraryPkg_08"/>
+</mandatory>
+<optional>
+<dependency dependency_refName="SecureFlashMod" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/SecureFlash;SecureFlash_15"/>
+<dependency dependency_refName="OFBD_SECURE_FLASH" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/OfbdSecureFlash;5.005_OfbdSecureFlash_004"/>
+<dependency dependency_refName="AmiIpmiPkg.Ipmi" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/Ipmi;Ipmi_18"/>
+<dependency dependency_refName="AmiIpmiPkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/AmiIpmiPkg;AmiIpmiPkg_16"/>
+<dependency dependency_refName="AmiIpmi2Pkg.Ipmi2" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Modules/Ipmi2;Ipmi2_04"/>
+<dependency dependency_refName="AmiIpmi2Pkg" operator="&gt;=" sspath="SS: APTIOV;$/AptioV/Source/Interfaces/AmiIpmi2Pkg;AmiIpmi2Pkg_04"/>
+</optional>
+<incompatible/>
+</component>
+<component refname="BiosConfigPreserveSrc">
+<mandatory>
+<dependency dependency_refName="BiosConfigPreserveBin" operator="&gt;=" sspath="SS: AptioV_1;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"/>
+</mandatory>
+<optional/>
+<incompatible/>
+</component>
+</dependencies>

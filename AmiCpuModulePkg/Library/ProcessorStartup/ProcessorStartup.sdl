@@ -1,0 +1,155 @@
+TOKEN
+    Name  = "ProcessorStartup_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SecCore support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "PROCESSOR_STARTUP_PATH"
+End
+
+MODULE
+    Help  = "Includes ProcessorStartup.mak to Project"
+    File  = "ProcessorStartup.mak"
+End
+
+LibraryMapping
+    Class  = "AmiSecPlatformLib"
+    Instance  = "AmiCpuModulePkg.ProcessorStartup"
+End
+
+INFComponent
+    Name  = "ProcessorStartup"
+    File  = "ProcessorStartup.inf"
+    Package  = "AmiCpuModulePkg"
+    ModuleTypes  = "SEC"
+    PreProcess = Yes
+End
+
+ELINK
+    Name  = "SEC_CORE_FILES"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "SecCoreLGcc.S"
+    Parent  = "SEC_CORE_FILES"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "SecCoreL.asm"
+    Parent  = "SEC_CORE_FILES"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "EKERNEL_BOOT"
+    Path  = "Build"
+    File  = "SecCore.asm"
+End
+
+TOKEN
+    Name  = "PEI_CACHE_FLASH_ENABLED"
+    Value  = "1"
+    Help  = "Enable caching the flash during PEI."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_BASE"
+    Value  = "0xffffffff - $(FV_BB_SIZE) + 1"
+    Help  = "Code Cache Base Address."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CODE_CACHE_BASE_ADDRESS"
+    Value  = "$(FV_BB_BASE)"
+    Help  = "Code Cache Base Address."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+SEGMENT
+    Name  = "_TEXT_PROTECTED_MODE"
+    Format  = "SEGMENT PARA PUBLIC 'CODE' USE32"
+End
+
+ELINK
+    Name  = "SecPlatformLibEntry"
+    Segment  = "_TEXT_PROTECTED_MODE"
+    Help  = "SEC Core Init"
+    mSTART  = "mSTART_PROC_NEAR"
+    mBODY  = "mBODY_JMP_PROC_NEAR"
+    mEND  = "mEND_PROC_WITH_JMP_NEAR"
+    mEXTERN  = "mEXTERN_NEAR"
+    SrcFile  = "Build/SecCore.asm"
+    InvokeOrder = TableFunction
+    OutBOOT = Yes
+End
+
+ELINK
+    Name  = "SECCoreAtPowerOn"
+    Segment  = "_TEXT_PROTECTED_MODE"
+    Help  = "SEC Core Init"
+    mSTART  = "mSTART_PROC_NEAR"
+    mBODY  = "mBODY_JMP_PROC_NEAR"
+    mEND  = "mEND_PROC_WITH_JMP_NEAR"
+    mEXTERN  = "mEXTERN_NEAR"
+    SrcFile  = "Build/SecCore.asm"
+    InvokeOrder = TableFunction
+    OutBOOT = Yes
+End
+
+ELINK
+    Name  = "BeforeSECEntry"
+    Segment  = "_TEXT_PROTECTED_MODE"
+    Help  = "SEC Core Init"
+    mSTART  = "mSTART_PROC_NEAR"
+    mBODY  = "mBODY_JMP_PROC_NEAR"
+    mEND  = "mEND_PROC_WITH_JMP_NEAR"
+    mEXTERN  = "mEXTERN_NEAR"
+    SrcFile  = "Build/SecCore.asm"
+    InvokeOrder = TableFunction
+    OutBOOT = Yes
+End
+
+#Sample E-link
+#ELINK
+#    Name  = "SecRcEntry"
+#    Parent  = "SecPlatformLibEntry"
+#    Help  = "Reference code"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "SecElinkFuncs"
+    InvokeOrder = ReplaceParent
+End
+
+#Always InvokeOrder = AfterParent
+#ELINK
+#    Name  = "TestFunc,"
+#    Parent  = "SecElinkFuncs"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "SecAdditionalPpis"
+    InvokeOrder = ReplaceParent
+End
+
+OUTPUTREGISTER
+    Name  = "SEC_PLATFORM_LIB_ENTRY_ELINK"
+    Path  = "Build/"
+    File  = "SecCoreLGcc.S"
+    Template  = "SecPlatformLibElinksGcc.txt"
+End

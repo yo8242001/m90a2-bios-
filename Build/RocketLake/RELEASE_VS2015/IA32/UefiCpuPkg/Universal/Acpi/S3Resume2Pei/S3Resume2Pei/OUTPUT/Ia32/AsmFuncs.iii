@@ -1,0 +1,35 @@
+;------------------------------------------------------------------------------ ;
+; Copyright (c) 2016, Intel Corporation. All rights reserved.<BR>
+; SPDX-License-Identifier: BSD-2-Clause-Patent
+;
+; Module Name:
+;
+;   AsmFuncs.Asm
+;
+; Abstract:
+;
+;   Assembly function to set segment selectors.
+;
+; Notes:
+;
+;------------------------------------------------------------------------------
+
+SECTION .text
+
+;------------------------------------------------------------------------------
+; void
+; __cdecl
+; AsmSetDataSelectors (
+;    UINT16   SelectorValue
+;   );
+;------------------------------------------------------------------------------
+global _AsmSetDataSelectors
+_AsmSetDataSelectors:
+  mov     eax, [esp + 4]
+o16 mov     ds, ax
+o16 mov     es, ax
+o16 mov     fs, ax
+o16 mov     gs, ax
+o16 mov     ss, ax
+  ret
+

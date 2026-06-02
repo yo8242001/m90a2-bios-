@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "JHI_ENABLE"
+    Value  = "1"
+    Help  = "Main switch to enable Jhi support in Project, refer to JHI_ENABLE in PlatformPkgConfig.dsc."
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "JhiDxe"
+    File  = "Dxe/JhiDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DxeJhiSupportLib"
+    File  = "DxeJhiSupportLib/DxeJhiSupportLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeJhiSupportLib"
+    Instance  = "ClientOneSiliconPkg.DxeJhiSupportLib"
+    ModuleTypes="DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER SMM_CORE"
+End

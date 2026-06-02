@@ -1,0 +1,631 @@
+TOKEN
+	Name  = "ErrorMessage_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable ErrorMessage support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "ERROR_MESSAGE_DIR"
+End
+
+MODULE
+    Help  = "Includes ErrorMessage.mak into project"
+    Path  = "$(ERROR_MESSAGE_DIR)"
+    File  = "ErrorMessage.mak"
+End
+
+ELINK
+    Name  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ERROR_MESSAGE_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ERROR_MESSAGE_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ERROR_MESSAGE_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ERROR_MESSAGE_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ERROR_MESSAGE_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ERROR_MESSAGE_DEPEX"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gLenovoGlobalSmiFlashSaveVarGuid"
+    Parent  = "ERROR_MESSAGE_GUIDS"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+	Name  = "ERROR_LOG_SUB_FUNCTION"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	Token = "ErrorLogSubFunction_SUPPORT" "=" "1"
+End
+
+INFComponent
+	Name  = "ErrorMessage"
+	File  = "../../../Build/ErrorMessage.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "UnauthorBIOSSetFlag"
+	File  = "UnauthorBIOSSetFlag.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "BASE"
+	Token = "UnauthorBIOSSetFlag_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.UnauthorBIOSSetFlag"
+    Override  = "AmiModulePkg.SmiFlash"
+End
+
+ELINK
+	Name  = "BeforeSetAfuFlag,"
+	Parent  = "SMIFlashPreUpdateList"
+	Token = "UnauthorBIOSUpdate_Error_Detect" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "AfterSetAfuFlag,"
+	Parent  = "SMIFlashEndUpdateList"
+	Token = "UnauthorBIOSUpdate_Error_Detect" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLenovoGlobalSmiFlashSaveVarGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "$(ERROR_MESSAGE_DIR)/ErrorMessageTse.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ShowPostErrorMessage,"
+	Parent  = "ShowPostScreenInfo,"
+	InvokeOrder = AfterParent
+End
+##EIP580229>>++
+ELINK
+    Name  = "$(ERROR_MESSAGE_DIR)/ErrorMessageEsa.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "EsaShowPostErrorMessage,"
+    Parent  = "HandleErrorMessageHotkey,"
+    InvokeOrder = AfterParent
+End
+##EIP580229<<++
+ELINK
+	Name  = "HandleErrorMessageHotkey,"
+	Parent  = "PostManagerHandShakeHook,"
+	Help  = "[Mod]LEM_D20150921_FL_PostScreen+;"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "gLEMPostErrorDetectGuid"
+	Parent  = "ADDITIONAL_AMITSE_Guids"
+	InvokeOrder = AfterParent	
+End
+
+ELINK
+	Name  = "gEfiManufactureModeVarGuid"
+	Parent  = "ADDITIONAL_AMITSE_Guids"
+	InvokeOrder = AfterParent	
+End
+
+INFComponent
+	Name  = "F2HotKeyAndCorrectPassClr0199"
+	File  = "F2HotKeyAndCorrectPassClr0199.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+TOKEN
+    Name  = "POSTF2HotKeyAndCorrectPassClear0199"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "At POST if Press F2 and input correct password can clear 0199 error message"
+End
+
+INFComponent
+    Name  = "ErrorMessageStatusCode"
+    File  = "ErrorMessageStatusCode.inf"
+    ModuleTypes  = "BASE"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.ErrorMessageStatusCode"
+    Override  = "AmiModulePkg.StatusCodeDxe"
+End
+
+ELINK
+    Name  = "ErrorMessageSimpleStatus,"
+    Parent  = "DxeReportSimpleStatus"
+    Help  = "This is a list of checkpoint routines. \The child eLink must be in the following format: 'FunctionName,'"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "Microcode_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "L_Intel_Platform" "=" "1"
+End
+
+TOKEN
+    Name  = "Microcode_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "L_Intel_Platform" "=" "1"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "Manufacture_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Chassis_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Chassis_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "Config_Change_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Config_Change_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "KB_Disk_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "KB_Disk_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "FAN_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MemorySize_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MemorySize_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "STUCK_KEY_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Boot_Option_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PWD_Exceeded_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PWD_Exceeded_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "AssetId_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "UnauthorBIOSUpdate_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "UnauthorSecDataChange_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "UnauthorSecDataChange_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "TPM_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LENTCPA_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TPM_Error_Detect"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "If is consumer product , don't support this error!"
+    Token = "LENTCPA_SUPPORT" "=" "1"
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "WLN_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "To prevent unsupported Wireless LAN installed and run on the system"
+End
+
+TOKEN
+    Name  = "UnauthorBIOSSetFlag_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable UnauthorBIOSSetFlag support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PSU_OverLoad_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Detect whether DXE_LEGACY_OPROM_NO_SPACE Error happened, Only for LNV_PRODUCT_WS "
+    Token = "LNV_PRODUCT_TYPE" "=" "4"
+End
+
+TOKEN
+    Name  = "OPROM_NO_SPACE_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Detect whether DXE_LEGACY_OPROM_NO_SPACE Error happened"
+End
+
+TOKEN
+    Name  = "PCI_BUS_OUT_OF_RESOURCES_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Detect whether DXE_LEGACY_OPROM_NO_SPACE Error happened"
+End
+
+TOKEN
+    Name  = "DustFilterAlert_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Detect whether Dust Filter Alert Error happened"
+End
+
+TOKEN
+    Name  = "SetupDataIntegrity_Error_Detect"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Detect whether Setup Data Integrity Error happened"
+End
+
+#-----------------------------------------------------------------------------------
+#------------------------   PROGRAM_ERROR_MESSAGE_FUNCTIONS   ----------------------
+#-----------------------------------------------------------------------------------
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0167, CheckCPUMicrocodeError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "Microcode_Error_Detect" "=" "1"
+    Token = "L_Intel_Platform" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x00CE, CheckMachineTypeAndSerialNumber), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "Manufacture_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0211, CheckKBDiskError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "KB_Disk_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0135, CheckFanFail), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "FAN_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0164, CheckMemoryConfigurationChanged), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "MemorySize_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x1762, CheckATAConfigChangeError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "Config_Change_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK((UINT16)(-1), CheckBootOptionError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "Boot_Option_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0176, CheckChassisIntrusionDetect), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "Chassis_Error_Detect" "=" "1"
+    Token = "LemChassisIntrusio_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0199, CheckSecurityPasswordError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "PWD_Exceeded_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0198, CheckUnauthorBIOSUpdatedError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "UnauthorBIOSUpdate_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0197, CheckUnauthorSecDataChangedError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "UnauthorSecDataChange_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0162, CheckSetupDataChecksumError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "SetupCheckSum_SUPPORT" "=" "1"
+    Token = "SetupDataIntegrity_Error_Detect" "=" "1"
+End
+
+#ELINK
+#    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0302, checkTPMPostErr), "
+#    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+#    InvokeOrder = AfterParent
+#    Token = "TPM_Error_Detect" "=" "1"
+#End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0301, checkTPMPresent), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "TPM_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x1802, CheckWLNFail), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "WLN_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x8997, CheckPSUOverloadError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "PSU_OverLoad_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x8998, CheckOpROMNoSpaceError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "OPROM_NO_SPACE_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x8999, CheckPciBusOutofResourcesError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "PCI_BUS_OUT_OF_RESOURCES_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x00AA, DustFilterAlert), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "DustFilterAlert_Error_Detect" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x0177, TPMFWSwitchErrorDetect), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "EzFmpFwUpdOpt_SUPPORT" "=" "1"
+End
+
+INFComponent
+	Name  = "SetupDataChecksumErr"
+	File  = "SetupDataChecksumErr.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "SetupCheckSum_SUPPORT" "=" "1"
+    Token = "SetupDataIntegrity_Error_Detect" "=" "1"
+End

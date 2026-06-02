@@ -1,0 +1,46 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+	INF_VERSION = 0x00010015
+	VERSION_STRING = 1.0
+	BASE_NAME = AmiTxtDxe
+	FILE_GUID = 87D402CD-8B07-4B93-B38B-F8799F28B033
+    MODULE_TYPE = DXE_DRIVER
+	ENTRY_POINT = AmiTxtDxeEntry
+	
+[Sources]
+  AmiTxtDxe.c
+  AmiTxtDxe.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiCpuModulePkg/AmiCpuModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  BaseLib
+  DebugLib
+  IoLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DebugLib
+  HobLib
+
+[Guids]
+  gTxtInfoHobGuid
+  gSinitModuleGuid
+  gCpuSetupVariableGuid
+
+[Protocols]
+  gEfiFirmwareVolume2ProtocolGuid
+
+[Depex]
+  gEfiVariableArchProtocolGuid      AND
+  gEfiVariableWriteArchProtocolGuid

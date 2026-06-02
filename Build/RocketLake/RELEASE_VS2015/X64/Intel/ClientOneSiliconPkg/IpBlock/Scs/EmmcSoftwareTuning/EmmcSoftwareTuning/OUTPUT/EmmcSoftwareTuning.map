@@ -1,0 +1,145 @@
+ EmmcSoftwareTuning
+
+ Timestamp is 69fc3042 (Thu May  7 14:25:06 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000154H .text                   CODE
+ 0001:00000154 00001551H .text$mn                CODE
+ 0002:00000000 00000070H .data                   DATA
+ 0002:00000070 00000020H .rdata                  DATA
+ 0002:00000090 00000030H .bss                    DATA
+ 0002:000000c0 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 0000012cH .pdata                  DATA
+ 0004:00000000 0000011cH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000000260     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002a0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       CpuPause                   00000000000002c0     BaseLib:CpuPause.obj
+ 0001:00000070       AsmReadTsc                 00000000000002d0     BaseLib:ReadTsc.obj
+ 0001:00000080       AsmWbinvd                  00000000000002e0     BaseLib:Wbinvd.obj
+ 0001:00000090       AsmCpuidEx                 00000000000002f0     BaseLib:CpuIdEx.obj
+ 0001:000000c0       AsmCpuid                   0000000000000320     BaseLib:CpuId.obj
+ 0001:000000f0       EnableInterrupts           0000000000000350     BaseLib:EnableInterrupts.obj
+ 0001:00000100       DisableInterrupts          0000000000000360     BaseLib:DisableInterrupts.obj
+ 0001:00000110       AsmReadEflags              0000000000000370     BaseLib:ReadEflags.obj
+ 0001:00000120       AsmReadCr0                 0000000000000380     BaseLib:ReadCr0.obj
+ 0001:00000130       AsmWriteCr0                0000000000000390     BaseLib:WriteCr0.obj
+ 0001:00000140       AsmWriteCr4                00000000000003a0     BaseLib:WriteCr4.obj
+ 0001:00000150       AsmReadCr4                 00000000000003b0     BaseLib:ReadCr4.obj
+ 0001:00000154       _ModuleEntryPoint          00000000000003b4 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000168       ProcessLibraryConstructorList 00000000000003c8 f   EmmcSoftwareTuning:AutoGen.obj
+ 0001:00000928       EmmcSoftwareTuningEntryPoint 0000000000000b88 f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:000012b8       EmmcInitializeCard         0000000000001518 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00001534       EfiGetSystemConfigurationTable 0000000000001794 f   UefiLib:UefiLib.obj
+ 0001:00001594       GetHobList                 00000000000017f4 f   DxeHobLib:HobLib.obj
+ 0001:000015c4       GetFirstGuidHob            0000000000001824 f   DxeHobLib:HobLib.obj
+ 0001:00001614       InternalAcpiDelay          0000000000001874 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001674       MicroSecondDelay           00000000000018d4 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000000       gEmmcDxeConfigGuid         0000000000001920     EmmcSoftwareTuning:AutoGen.obj
+ 0002:00000010       gEfiS3SaveStateProtocolGuid 0000000000001930     EmmcSoftwareTuning:AutoGen.obj
+ 0002:00000020       gEfiHobListGuid            0000000000001940     EmmcSoftwareTuning:AutoGen.obj
+ 0002:00000030       gScsEmmcSoftwareTuningProtocolGuid 0000000000001950     EmmcSoftwareTuning:AutoGen.obj
+ 0002:00000040       gPchPolicyProtocolGuid     0000000000001960     EmmcSoftwareTuning:AutoGen.obj
+ 0002:00000050       gEfiDxeServicesTableGuid   0000000000001970     EmmcSoftwareTuning:AutoGen.obj
+ 0002:00000060       mFrequencyHobGuid          0000000000001980     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000090       gST                        00000000000019b0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000098       gBS                        00000000000019b8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000a0       mHobList                   00000000000019c0     DxeHobLib:HobLib.obj
+ 0002:000000a8       gDS                        00000000000019c8     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:000000b0       S3SaveState                00000000000019d0     DxeS3BootScriptLibS3SaveStateProtocol:S3BootScriptLibS3SaveStateProtocol.obj
+ 0002:000000b8       mSoftwareTuningProtocol    00000000000019d8     <common>
+
+ entry point at        0001:00000154
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000027a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000028a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000000293     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000a5       AsmCpuidEx.0               0000000000000305     BaseLib:CpuIdEx.obj
+ 0001:000000ac       AsmCpuidEx.1               000000000000030c     BaseLib:CpuIdEx.obj
+ 0001:000000b3       AsmCpuidEx.2               0000000000000313     BaseLib:CpuIdEx.obj
+ 0001:000000bc       AsmCpuidEx.3               000000000000031c     BaseLib:CpuIdEx.obj
+ 0001:000000cf       AsmCpuid.0                 000000000000032f     BaseLib:CpuId.obj
+ 0001:000000d4       AsmCpuid.1                 0000000000000334     BaseLib:CpuId.obj
+ 0001:000000db       AsmCpuid.2                 000000000000033b     BaseLib:CpuId.obj
+ 0001:000000e4       AsmCpuid.3                 0000000000000344     BaseLib:CpuId.obj
+ 0001:00000224       EmmcSearchForBoundary      0000000000000484 f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:000002d4       EmmcTestRead               0000000000000534 f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:0000032c       EmmcTestWrite              000000000000058c f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:0000037c       EmmcFindOptimalTxValue     00000000000005dc f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:0000047c       EmmcFindOptimalDlls        00000000000006dc f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:000005a0       EmmcTuneHs400              0000000000000800 f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:000006c8       EmmcTuningSetUpBootScript  0000000000000928 f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:000008dc       EmmcSetTunedDllWithS3BootScript 0000000000000b3c f   EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0001:00000ae0       EmmcReset                  0000000000000d40 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00000b6c       EmmcWaitForCommandComplete 0000000000000dcc f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00000c28       EmmcWaitForTransferComplete 0000000000000e88 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00000ce4       SendCommand                0000000000000f44 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00000f20       EmmcSendCommand            0000000000001180 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00000f9c       EmmcSwitchBusTiming        00000000000011fc f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00001074       EmmcSwitchBusWidth         00000000000012d4 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:00001104       SetClockFrequency          0000000000001364 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0001:000011c0       EmmcSwitchToHs400          0000000000001420 f   EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000001a80     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000001a8c     EmmcSoftwareTuning:AutoGen.obj
+ 0003:00000018       $pdata$EmmcSearchForBoundary 0000000000001a98     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:00000024       $pdata$EmmcTestRead        0000000000001aa4     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:00000030       $pdata$EmmcTestWrite       0000000000001ab0     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:0000003c       $pdata$EmmcFindOptimalTxValue 0000000000001abc     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:00000048       $pdata$EmmcFindOptimalDlls 0000000000001ac8     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:00000054       $pdata$EmmcTuneHs400       0000000000001ad4     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:00000060       $pdata$EmmcTuningSetUpBootScript 0000000000001ae0     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:0000006c       $pdata$EmmcSoftwareTuningEntryPoint 0000000000001aec     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0003:00000078       $pdata$EmmcReset           0000000000001af8     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:00000084       $pdata$EmmcWaitForCommandComplete 0000000000001b04     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:00000090       $pdata$EmmcWaitForTransferComplete 0000000000001b10     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:0000009c       $pdata$SendCommand         0000000000001b1c     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000a8       $pdata$EmmcSendCommand     0000000000001b28     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000b4       $pdata$EmmcSwitchBusTiming 0000000000001b34     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000c0       $pdata$EmmcSwitchBusWidth  0000000000001b40     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000cc       $pdata$SetClockFrequency   0000000000001b4c     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000d8       $pdata$EmmcSwitchToHs400   0000000000001b58     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000e4       $pdata$EmmcInitializeCard  0000000000001b64     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0003:000000f0       $pdata$EfiGetSystemConfigurationTable 0000000000001b70     UefiLib:UefiLib.obj
+ 0003:000000fc       $pdata$GetHobList          0000000000001b7c     DxeHobLib:HobLib.obj
+ 0003:00000108       $pdata$GetFirstGuidHob     0000000000001b88     DxeHobLib:HobLib.obj
+ 0003:00000114       $pdata$InternalAcpiDelay   0000000000001b94     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:00000120       $pdata$MicroSecondDelay    0000000000001ba0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000001bc0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$GetFirstGuidHob    0000000000001bc0     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$GetHobList         0000000000001bc0     DxeHobLib:HobLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000001bc8     EmmcSoftwareTuning:AutoGen.obj
+ 0004:00000014       $unwind$EmmcReset          0000000000001bd4     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:00000014       $unwind$EmmcSearchForBoundary 0000000000001bd4     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:0000002c       $unwind$EmmcTestRead       0000000000001bec     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:00000034       $unwind$EmmcTestWrite      0000000000001bf4     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:00000034       $unwind$EmmcSwitchBusWidth 0000000000001bf4     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:0000003c       $unwind$EmmcFindOptimalTxValue 0000000000001bfc     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:0000004c       $unwind$EmmcFindOptimalDlls 0000000000001c0c     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:0000005c       $unwind$EmmcTuneHs400      0000000000001c1c     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:0000006c       $unwind$EmmcTuningSetUpBootScript 0000000000001c2c     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:00000084       $unwind$EmmcSoftwareTuningEntryPoint 0000000000001c44     EmmcSoftwareTuning:EmmcSoftwareTuning.obj
+ 0004:00000094       $unwind$EmmcWaitForCommandComplete 0000000000001c54     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:00000094       $unwind$EmmcWaitForTransferComplete 0000000000001c54     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:00000094       $unwind$EmmcSwitchToHs400  0000000000001c54     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:000000a8       $unwind$SendCommand        0000000000001c68     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:000000c4       $unwind$EmmcSendCommand    0000000000001c84     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:000000d8       $unwind$EmmcSwitchBusTiming 0000000000001c98     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:000000e0       $unwind$SetClockFrequency  0000000000001ca0     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:000000e0       $unwind$InternalAcpiDelay  0000000000001ca0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:000000f0       $unwind$EmmcInitializeCard 0000000000001cb0     EmmcSoftwareTuning:EmmcCardCommunication.obj
+ 0004:0000010c       $unwind$EfiGetSystemConfigurationTable 0000000000001ccc     UefiLib:UefiLib.obj
+ 0004:00000114       $unwind$MicroSecondDelay   0000000000001cd4     DxeAcpiTimerLib:AcpiTimerLib.obj

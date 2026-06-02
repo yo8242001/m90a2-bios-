@@ -1,0 +1,197 @@
+ BiosGuardVerifyRomImage
+
+ Timestamp is 69fc3017 (Thu May  7 14:24:23 2026)
+
+ Preferred load address is 00000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000160H .text                   CODE
+ 0001:00000160 000043d2H .text$mn                CODE
+ 0002:00000000 000001a0H .data                   DATA
+ 0002:000001a0 000003c0H .rdata                  DATA
+ 0002:00000560 0000005cH .bss                    DATA
+ 0002:000005bc 00000070H .rdata$zzzdbg           DATA
+
+  Address         Publics by Value              Rva+Base       Lib:Object
+
+ 0000:00000000       ___guard_fids_count        00000000     <absolute>
+ 0000:00000000       ___guard_iat_table         00000000     <absolute>
+ 0000:00000000       ___guard_iat_count         00000000     <absolute>
+ 0000:00000000       ___guard_longjmp_count     00000000     <absolute>
+ 0000:00000000       ___guard_fids_table        00000000     <absolute>
+ 0000:00000000       ___guard_longjmp_table     00000000     <absolute>
+ 0000:00000000       ___guard_flags             00000000     <absolute>
+ 0000:00000000       ___dynamic_value_reloc_table 00000000     <absolute>
+ 0001:00000000       _InternalMemCopyMem        00000240     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       _InternalMemZeroMem        00000280     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       _InternalMathDivRemU64x64  000002a0     BaseLib:DivU64x64Remainder.obj
+ 0001:000000e0       _InternalMemSetMem         00000320     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000100       _InternalMemCompareMem     00000340     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:00000120       _InternalMemSetMem64       00000360     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:00000140       _InternalMemSetMem32       00000380     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:00000160       __ModuleEntryPoint         000003a0 f   PeimEntryPoint:PeimEntryPoint.obj
+ 0001:000001cd       _VerifyMe                  0000040d f   BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0001:000002de       _BiosGuardFindCapHdrFFS    0000051e f   BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0001:00000365       _CancelFlashUpdate         000005a5 f   BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0001:000003bf       _BiosGuardVerifyCapsule    000005ff f   BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0001:00000442       _GetHobList                00000682 f   PeiHobLib:HobLib.obj
+ 0001:0000046d       _GetNextHob                000006ad f   PeiHobLib:HobLib.obj
+ 0001:00000490       _GetNextGuidHob            000006d0 f   PeiHobLib:HobLib.obj
+ 0001:000004bf       _GetPcdPpiPointer          000006ff f   PeiPcdLib:PeiPcdLib.obj
+ 0001:000004d6       _LibPcdGet32               00000716 f   PeiPcdLib:PeiPcdLib.obj
+ 0001:000004de       _LibPcdSet32S              0000071e f   PeiPcdLib:PeiPcdLib.obj
+ 0001:000004e6       _CopyMem                   00000726 f   BaseMemoryLibRepStr:CopyMemWrapper.obj
+ 0001:0000050d       _CompareGuid               0000074d f   BaseMemoryLibRepStr:MemLibGuid.obj
+ 0001:00000531       _PeiServicesLocatePpi      00000771 f   PeiServicesLib:PeiServicesLib.obj
+ 0001:00000562       _PeiServicesAllocatePages  000007a2 f   PeiServicesLib:PeiServicesLib.obj
+ 0001:00000591       _BIOS_Verify256            000007d1 f   AmiBiosGuardVerifyRomPeiLib:AmiBiosGuardVerifyRomPeiLib.obj
+ 0001:0000068e       _BgHashFwRomMapImage       000008ce f   AmiBiosGuardVerifyRomPeiLib:AmiBiosGuardVerifyRomPeiLib.obj
+ 0001:00000800       _AmiBiosGuardVerifiyBiosImage 00000a40 f   AmiBiosGuardVerifyRomPeiLib:AmiBiosGuardVerifyRomPeiLib.obj
+ 0001:000009b7       _VerifyFwRevision          00000bf7 f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:00000a5a       _IsFwCapHdrValid           00000c9a f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:00000ad7       _FindCapHdrFFS             00000d17 f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:00000b5c       _HashFwRomMapImage         00000d9c f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:00000d01       _VerifyFwCertPkcs7         00000f41 f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:00000e4a       _VerifyFwCertRsa2048Sha256 0000108a f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:0000100a       _VerifyFwImage             0000124a f   VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0001:00001179       _InternalMathDivRemU64x32  000013b9 f   BaseLib:DivU64x32Remainder.obj
+ 0001:00001196       _SetMem                    000013d6 f   BaseMemoryLibRepStr:SetMemWrapper.obj
+ 0001:000011aa       _CompareMem                000013ea f   BaseMemoryLibRepStr:CompareMemWrapper.obj
+ 0001:000011d0       _DebugCodeEnabled          00001410 f   PeiAmiDebugLib:PeiAmiDebugLib.obj
+ 0001:000011d3       _MemCmp                    00001413 f   AmiPeiLib:Memory.obj
+ 0001:00001235       _FindNextHobByType         00001475 f   AmiPeiLib:Misc.obj
+ 0001:0000126c       _IsAmiCapsuleOnDiskUpdate  000014ac f   OEMEMLibPei:OEMEMLibPei.obj
+ 0001:000012e2       _AmiCryptLibAfterMem       00001522 f   PeiCryptLib:PeiCryptLibInit.obj
+ 0001:00001349       _AmiPeiCryptLibConstructor 00001589 f   PeiCryptLib:PeiCryptLibInit.obj
+ 0001:00001387       _GetCRmmPtr                000015c7 f   PeiCryptLib:PeiCryptLibInit.obj
+ 0001:00001390       _InitCRmm                  000015d0 f   PeiCryptLib:Memalloc.obj
+ 0001:000013b7       _ResetCRmm                 000015f7 f   PeiCryptLib:Memalloc.obj
+ 0001:000013f6       _amicrypt_free             00001636 f   PeiCryptLib:Memalloc.obj
+ 0001:00001451       _amicrypt_malloc           00001691 f   PeiCryptLib:Memalloc.obj
+ 0001:000014ea       _amicrypt_realloc          0000172a f   PeiCryptLib:Memalloc.obj
+ 0001:0000153a       _os_zalloc                 0000177a f   PeiCryptLib:Memalloc.obj
+ 0001:00001540       _memset                    00001780     AmiPeiLib:MemSet.obj
+ 0001:0000154a       _MemSetAsm                 0000178a f   AmiPeiLib:MemSet.obj
+ 0001:000015a0       _MemCpyAsm                 000017e0 f   AmiPeiLib:MemCpy.obj
+ 0001:000015a0       _memcpy                    000017e0 f   AmiPeiLib:MemCpy.obj
+ 0001:000015a0       _MemCpy32                  000017e0 f   AmiPeiLib:MemCpy.obj
+ 0001:00001640       _EnableLongMode            00001880 f   AmiPeiLib:EnableLongMode.obj
+ 0001:000016ae       _crypto_import_rsa2048_public_key 000018ee f   PeiCryptLib:RSAKeyImport.obj
+ 0001:00001768       _Sha256Final               000019a8 f   PeiCryptLib:BaseCryptLib.obj
+ 0001:0000177d       _Sha256GetContextSize      000019bd f   PeiCryptLib:BaseCryptLib.obj
+ 0001:00001781       _Sha256Init                000019c1 f   PeiCryptLib:BaseCryptLib.obj
+ 0001:0000178e       _Sha256Update              000019ce f   PeiCryptLib:BaseCryptLib.obj
+ 0001:000017a8       _crypto_rsa_exptmod        000019e8 f   PeiCryptLib:rsa.obj
+ 0001:0000187e       _crypto_rsa_free           00001abe f   PeiCryptLib:rsa.obj
+ 0001:000018a2       _crypto_rsa_get_modulus_len 00001ae2 f   PeiCryptLib:rsa.obj
+ 0001:000018b0       _bignum_cmp                00001af0 f   PeiCryptLib:bignum.obj
+ 0001:000018b5       _bignum_deinit             00001af5 f   PeiCryptLib:bignum.obj
+ 0001:000018cc       _bignum_exptmod            00001b0c f   PeiCryptLib:bignum.obj
+ 0001:0000191c       _bignum_get_unsigned_bin   00001b5c f   PeiCryptLib:bignum.obj
+ 0001:0000196c       _bignum_get_unsigned_bin_len 00001bac f   PeiCryptLib:bignum.obj
+ 0001:0000198a       _bignum_init               00001bca f   PeiCryptLib:bignum.obj
+ 0001:000019b3       _bignum_set_unsigned_bin   00001bf3 f   PeiCryptLib:bignum.obj
+ 0001:00001a0f       _fast_mp_montgomery_reduce 00001c4f f   PeiCryptLib:bignum.obj
+ 0001:00004295       _sha256_done               000044d5 f   PeiCryptLib:sha256.obj
+ 0001:00004389       _sha256_init               000045c9 f   PeiCryptLib:sha256.obj
+ 0001:000043d0       _sha256_process            00004610 f   PeiCryptLib:sha256.obj
+ 0001:00004488       __aulldiv                  000046c8 f   IntrinsicLib:Aulldiv.obj
+ 0001:000044b8       __aulldvrm                 000046f8 f   IntrinsicLib:Aulldvrm.obj
+ 0002:00000090       _gEfiHashAlgorithmSha256Guid 00004810     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:000000a0       _gEfiCertSha256Guid        00004820     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:000000b0       _gEfiCertPkcs7Guid         00004830     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:000000c0       _gFWCapsuleGuid            00004840     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:000000d0       _gEfiCertX509Guid          00004850     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:000000e0       _gEfiPeiMemoryDiscoveredPpiGuid 00004860     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:000000f0       _gEfiHashAlgorithmSha384Guid 00004870     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000100       _gPRKeyGuid                00004880     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000110       _gEfiHashAlgorithmSha512Guid 00004890     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000120       _gAmiDigitalSignaturePPIGuid 000048a0     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000130       _gPcdPpiGuid               000048b0     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000150       _FWCapsuleGuid             000048d0     BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0002:00000520       __gPcd_FixedAtBuild_AmiPcdCpMaxHeapSize 00004ca0     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000524       _gEfiCertRsa2048Guid       00004ca4     BiosGuardVerifyRomImage:AutoGen.obj
+ 0002:00000534       ??_C@_05GPCLILN@1AWUT?$AA@ 00004cb4     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:000005b8       _gPeiServices              00004d38     <common>
+
+ entry point at        0001:00000160
+
+ Static symbols
+
+ 0001:0000001a       _InternalMemCopyMem.0      0000025a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000026       @CopyBackward              00000266     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002d       @CopyBytes                 0000026d     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000076       _InternalMathDivRemU64x64.0 000002b6     BaseLib:DivU64x64Remainder.obj
+ 0001:0000007b       _@DivRemU64x64             000002bb     BaseLib:DivU64x64Remainder.obj
+ 0001:0000008e       _@DivRemU64x64.1           000002ce     BaseLib:DivU64x64Remainder.obj
+ 0001:000000bb       @TooLarge                  000002fb     BaseLib:DivU64x64Remainder.obj
+ 0001:000000c6       @Correct                   00000306     BaseLib:DivU64x64Remainder.obj
+ 0001:000000d1       @Return                    00000311     BaseLib:DivU64x64Remainder.obj
+ 0001:00000131       _InternalMemSetMem64.0     00000371     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:00001540       $$000000                   00001780     AmiPeiLib:MemSet.obj
+ 0001:000015a0       $$000000                   000017e0     AmiPeiLib:MemCpy.obj
+ 0001:00001640       $$000000                   00001880     AmiPeiLib:EnableLongMode.obj
+ 0001:00001bee       _fast_s_mp_mul_digs        00001e2e f   PeiCryptLib:bignum.obj
+ 0001:00001d5f       _fast_s_mp_sqr             00001f9f f   PeiCryptLib:bignum.obj
+ 0001:00001eee       _mp_2expt                  0000212e f   PeiCryptLib:bignum.obj
+ 0001:00001f31       _mp_add                    00002171 f   PeiCryptLib:bignum.obj
+ 0001:00001f84       _mp_clamp                  000021c4 f   PeiCryptLib:bignum.obj
+ 0001:00001faa       _mp_clear                  000021ea f   PeiCryptLib:bignum.obj
+ 0001:00001fdf       _mp_cmp                    0000221f f   PeiCryptLib:bignum.obj
+ 0001:0000200e       _mp_cmp_d                  0000224e f   PeiCryptLib:bignum.obj
+ 0001:00002033       _mp_cmp_mag                00002273 f   PeiCryptLib:bignum.obj
+ 0001:00002089       _mp_copy                   000022c9 f   PeiCryptLib:bignum.obj
+ 0001:000020e4       _mp_count_bits             00002324 f   PeiCryptLib:bignum.obj
+ 0001:0000210a       _mp_div                    0000234a f   PeiCryptLib:bignum.obj
+ 0001:00002592       _mp_div_2d                 000027d2 f   PeiCryptLib:bignum.obj
+ 0001:000026d8       _mp_exch                   00002918 f   PeiCryptLib:bignum.obj
+ 0001:00002704       _mp_exptmod_fast           00002944 f   PeiCryptLib:bignum.obj
+ 0001:00002c44       _mp_grow                   00002e84 f   PeiCryptLib:bignum.obj
+ 0001:00002ca1       _mp_init                   00002ee1 f   PeiCryptLib:bignum.obj
+ 0001:00002cfb       _mp_init_copy              00002f3b f   PeiCryptLib:bignum.obj
+ 0001:00002d19       _mp_init_size              00002f59 f   PeiCryptLib:bignum.obj
+ 0001:00002dc0       _mp_lshd                   00003000 f   PeiCryptLib:bignum.obj
+ 0001:00002e2a       _mp_mod                    0000306a f   PeiCryptLib:bignum.obj
+ 0001:00002ea1       _mp_mod_2d                 000030e1 f   PeiCryptLib:bignum.obj
+ 0001:00002f2d       _mp_montgomery_calc_normalization 0000316d f   PeiCryptLib:bignum.obj
+ 0001:00002fac       _mp_mul                    000031ec f   PeiCryptLib:bignum.obj
+ 0001:00003015       _mp_mul_2                  00003255 f   PeiCryptLib:bignum.obj
+ 0001:000030a6       _mp_mul_2d                 000032e6 f   PeiCryptLib:bignum.obj
+ 0001:0000317a       _mp_mul_d                  000033ba f   PeiCryptLib:bignum.obj
+ 0001:0000321f       _mp_mulmod                 0000345f f   PeiCryptLib:bignum.obj
+ 0001:00003279       _mp_reduce                 000034b9 f   PeiCryptLib:bignum.obj
+ 0001:000033b3       _mp_reduce_2k_l            000035f3 f   PeiCryptLib:bignum.obj
+ 0001:00003458       _mp_reduce_2k_setup_l      00003698 f   PeiCryptLib:bignum.obj
+ 0001:000034ad       _mp_rshd                   000036ed f   PeiCryptLib:bignum.obj
+ 0001:000034fe       _mp_set                    0000373e f   PeiCryptLib:bignum.obj
+ 0001:00003527       _mp_sqr                    00003767 f   PeiCryptLib:bignum.obj
+ 0001:00003560       _mp_sub                    000037a0 f   PeiCryptLib:bignum.obj
+ 0001:000035b6       _mp_to_unsigned_bin        000037f6 f   PeiCryptLib:bignum.obj
+ 0001:00003630       _mp_zero                   00003870 f   PeiCryptLib:bignum.obj
+ 0001:00003653       _s_mp_add                  00003893 f   PeiCryptLib:bignum.obj
+ 0001:0000374e       _s_mp_exptmod              0000398e f   PeiCryptLib:bignum.obj
+ 0001:00003c5f       _s_mp_mul_digs             00003e9f f   PeiCryptLib:bignum.obj
+ 0001:00003db3       _s_mp_mul_high_digs        00003ff3 f   PeiCryptLib:bignum.obj
+ 0001:00003ef5       _s_mp_sqr                  00004135 f   PeiCryptLib:bignum.obj
+ 0001:00004041       _s_mp_sub                  00004281 f   PeiCryptLib:bignum.obj
+ 0001:0000410c       _sha256_compress           0000434c f   PeiCryptLib:sha256.obj
+ 0001:00004488       $$000000                   000046c8     IntrinsicLib:Aulldiv.obj
+ 0001:000044b8       $$000000                   000046f8     IntrinsicLib:Aulldvrm.obj
+ 0001:000044c2       __@DivRemU64x64            00004702 f   IntrinsicLib:Aulldvrm.obj
+ 0001:00004517       __@DivRemU64x32            00004757 f   IntrinsicLib:Aulldvrm.obj
+ 0002:00000000       _MemoryAvailableNotify     00004780     PeiCryptLib:PeiCryptLibInit.obj
+ 0002:00000010       _gEfiTime                  00004790     PeiCryptLib:TimeWrapper.obj
+ 0002:00000020       _CumulativeDays            000047a0     PeiCryptLib:TimeWrapper.obj
+ 0002:00000140       _FwCapFfsGuid              000048c0     BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0002:00000160       _FwCapSectionGuid          000048e0     BiosGuardVerifyRomImage:BiosGuardVerifyRomImage.obj
+ 0002:00000170       _FidSectionGuid            000048f0     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:00000180       _gFwCapFfsGuid             00004900     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:00000190       _gFwCapSectionGuid         00004910     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:000001a0       _K                         00004920     PeiCryptLib:sha256.obj
+ 0002:000002a0       _K                         00004a20     PeiCryptLib:sha512.obj
+ 0002:00000560       _gpAmiSigPPI               00004ce0     AmiBiosGuardVerifyRomPeiLib:AmiBiosGuardVerifyRomPeiLib.obj
+ 0002:00000564       _gHashNumElem              00004ce4     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:00000568       _gAddrList                 00004ce8     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:0000056c       _gLenList                  00004cec     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:00000570       _gpAmiSigPPI               00004cf0     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj
+ 0002:00000578       _gHashDB                   00004cf8     VerifyFwCapsulePeiLib:VerifyFwCapsule.obj

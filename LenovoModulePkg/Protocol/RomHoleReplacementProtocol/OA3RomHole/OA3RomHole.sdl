@@ -1,0 +1,63 @@
+TOKEN
+	Name  = "OA3RomHole_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable OA3RomHole support in Project"
+End
+
+PATH
+    Name  = "OA3_ROMHOLE_DATA_DIR"
+End
+
+TOKEN
+    Name  = "MSDM_ROM_HOLE_SIZE"
+    Value  = "0x31"
+    Help  = "size of MSDM rom hole"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_ROM_HOLE_MSDM_GUID"
+    Value  = "{0x05ca020A, 0x0fc1, 0x11dc, 0x90, 0x11, 0x00, 0x17, 0x31, 0x53, 0xeb, 0xa8}"
+    Help  = "OEM ROM HOLE 0 GUID."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+INFComponent
+    Name  = "OA3RomHole"
+    File  = "OA3RomHole.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Skip_Packaging = Yes
+End
+
+FFS_FILE
+    Name  = "OA3RomHoleBinDesc"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\OA3RomHole\OA3RomHoleBinDesc.txt"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+
+FFS_FILE
+    Name  = "OA3RomHoleBinDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\OA3RomHole\OA3RomHoleBinDesc.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+
+FFS_FILE
+    Name  = "OA3RomHoleBinDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvCsmCompressed"'
+    FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\OA3RomHole\OA3RomHoleBinDesc.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "CRB_LAST_FFS_SUPPORT" "=" "1"
+End
+

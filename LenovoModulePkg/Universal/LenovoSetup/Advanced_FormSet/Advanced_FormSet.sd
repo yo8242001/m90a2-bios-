@@ -1,0 +1,158 @@
+//*****************************************************************************
+//*****************************************************************************
+//**                                                                         **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd  **
+//**                                                                         **
+//**                           All Rights Reserved.                          **
+//**                                                                         **
+//**  Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                          Jiangsu, China 215301                          **
+//**                                                                         **
+//**                         Phone (86)-512-57360204                         **
+//**                                                                         **
+//*****************************************************************************
+//*****************************************************************************
+
+/** @file
+  Setup page for Advanced
+**/
+
+//**********************************************************************
+//                              Advanced
+//**********************************************************************
+#ifdef ADVANCED_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+    //
+    // Define controls to be added to the Advanced page of the formset
+    //
+#if defined DustFilterAlert_SUPPORT && DustFilterAlert_SUPPORT == 1
+    //Dust Filer Alert
+    suppressif NOT ideqval DUST_FILTER_ALERT_SUPPORTED.Supported == 1;
+    grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        oneof varid  = SETUP_DATA.DustFilterAlter,
+            prompt      = STRING_TOKEN(STR_DUST_FILTER_ALERT_ERROR),
+            help        = STRING_TOKEN(STR_DUST_FILTER_ALERT_ERROR_HELP),
+            default     = LEM_SETUP_DEFAULT_DUST_FILTER,
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_DISABLED ),  value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+    endif ;
+    endif;  //garyoutif
+    endif;  //suppressif
+#endif
+
+#if defined HddPreDelay_SUPPORT && HddPreDelay_SUPPORT == 1
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid     = SETUP_DATA.HDDPreDelayTime,
+                prompt      = STRING_TOKEN(STR_HDD_PRE_DELAY),
+                help        = STRING_TOKEN(STR_HDD_PRE_DELAY_HELP),
+                default     = LEM_SETUP_DEFAULT_HDD_PRE_DELAY,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED| MANUFACTURING;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_3S), value = 3, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_6S), value = 6, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_9S), value = 9, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_12S), value = 12, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_15S), value = 15, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_21S), value = 21, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_HDD_PRE_DELAY_30S), value = 30, flags = RESET_REQUIRED;
+            endoneof;
+        endif ;
+        endif;
+#endif  //#if defined HddPreDelay_SUPPORT && HddPreDelay_SUPPORT == 1
+
+// EIP567547 Advanced Page Setup Layout >> ++
+//EIP576368 [USI][Lenovo-AIO][M90a2] ME Flash Descriptor Override BIOS Item need to Hide >>*
+    suppressif TRUE; //EIP580735 Hide "ME Flash Descriptor Override" BIOS Item*
+        oneof varid  = SETUP_DATA.MeFlashDescriptorOverride,
+            prompt      = STRING_TOKEN(ME_FLASH_DESCRIPTOR_OVERRIDE_SETUP),
+            help        = STRING_TOKEN(ME_FLASH_DESCRIPTOR_OVERRIDE_SETUP_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_DISABLED ),  value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+    endif;
+//EIP576368 [USI][Lenovo-AIO][M90a2] ME Flash Descriptor Override BIOS Item need to Hide <<*   
+// EIP567547 Advanced Page Setup Layout << ++
+
+//Setup layout spec v1.2 update >>--
+//        SEPARATOR
+//-        //Lenovo_Innovation_Odometer >>>
+//-        suppressif ideqval LEM_SETUP_MFGDONE.MFGDone == 1; //This Item need to be hidden after MFGDone had been set.
+//-            oneof varid = SETUP_DATA.LNVOdometer,
+//-                prompt = STRING_TOKEN(STR_LNV_ODOMETER),
+//-                help = STRING_TOKEN(STR_LNV_ODOMETER_HELP),
+//-                option text = STRING_TOKEN(STR_ENABLE),  value = 1, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//-                option text = STRING_TOKEN(STR_DISABLE), value = 0, flags = RESET_REQUIRED;
+//-            endoneof;
+//-        endif;      
+//-        //Lenovo_Innovation_Odometer <<<
+//Setup layout spec v1.2 update <<--
+
+//EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function >>++    
+#if defined (LenovoSelfHealing_SUPPORT) && (LenovoSelfHealing_SUPPORT == 1)
+	//Lenovo_Innovation_Selfhealing >>>
+        suppressif TRUE; //For debug purpose, default Hidden
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+           oneof varid = SETUP_DATA.LNVSelfHealing,
+                prompt = STRING_TOKEN(STR_LNV_SELF_HEALING),
+                help = STRING_TOKEN(STR_LNV_SELF_HEALING_HELP),
+                option text = STRING_TOKEN(STR_ENABLE),  value = 1, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLE), value = 0, flags = RESET_REQUIRED;
+            endoneof;
+        endif;  
+        endif;		
+	//Lenovo_Innovation_Selfhealing <<<
+#endif	//#if defined (LenovoSelfHealing_SUPPORT) && (LenovoSelfHealing_SUPPORT == 1)
+//EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function <<++
+#endif  //#ifdef FORM_SET_ITEM
+
+#ifdef LEM_FORM_SET_GOTO
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu >>++
+#if defined OemPkg_Setup_SUPPORT && OemPkg_Setup_SUPPORT == 1
+        goto CPU_SETUP_PAGE_FORM_ID, 
+              prompt  = STRING_TOKEN(CPU_SETUP_PAGE),
+              help    = STRING_TOKEN(CPU_SETUP_PAGE_HELP),
+              flags  = 0;
+//EIP603695 [USI][Lenovo-AIO][M930z2] ME Menu Was Missing under Setup Menu >>*              
+//EIP593806 [Lenovo][USI][M90a-2]In M838z2, "Intel(R) Manageability" page need be hidden >>*             
+//#if defined Project_Type && Project_Type == 0    
+      suppressif ideqvallist SETUP_DATA.OemBoardID == 2 OR ideqval SETUP_DATA.OemBoardID == 4;           
+        goto MANAGEABILITY_SETUP_FORM_ID, 
+              prompt  = STRING_TOKEN(MANAGEABILITY_SETUP),
+              help    = STRING_TOKEN(MANAGEABILITY_SETUP_HELP),
+              flags  = 0;
+      endif;
+//#endif
+//EIP593806 [Lenovo][USI][M90a-2]In M838z2, "Intel(R) Manageability" page need be hidden <<*  
+//EIP603695 [USI][Lenovo-AIO][M930z2] ME Menu Was Missing under Setup Menu <<*
+        //goto INTEL_SGX_FORM_ID, 
+        //      prompt  = STRING_TOKEN(INTEL_SGX),
+        //      help    = STRING_TOKEN(INTEL_SGX_HELP),
+        //      flags  = 0, key = AUTO_ID(INTEL_SGX_FORM_KEY);     
+#endif                    
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu <<++
+#endif  //#ifdef FORM_SET_GOTO
+
+#ifdef FORM_SET_FORM
+
+#endif  //#ifdef FORM_SET_FORM
+
+#endif // ADVANCED_FORM_SET
+
+//*****************************************************************************
+//*****************************************************************************
+//**                                                                         **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd  **
+//**                                                                         **
+//**                           All Rights Reserved.                          **
+//**                                                                         **
+//**  Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                          Jiangsu, China 215301                          **
+//**                                                                         **
+//**                         Phone (86)-512-57360204                         **
+//**                                                                         **
+//*****************************************************************************
+//*****************************************************************************

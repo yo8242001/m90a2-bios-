@@ -1,0 +1,41 @@
+TOKEN
+    Name  = "Ish_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Ish LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiIshInitLibVer2"
+    File  = "PeiIshInitLib/PeiIshInitLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiIshInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiIshInitLibVer2"
+End
+
+INFComponent
+    Name  = "PeiIshLibVer2"
+    File  = "PeiIshLib/PeiIshLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiIshLib"
+    Instance  = "ClientOneSiliconPkg.PeiIshLibVer2"
+End
+
+INFComponent
+    Name  = "PeiIshPolicyLib"
+    File  = "PeiIshPolicyLib/PeiIshPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiIshPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiIshPolicyLib"
+    ModuleTypes  = "PEIM"
+End

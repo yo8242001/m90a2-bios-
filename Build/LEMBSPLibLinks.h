@@ -1,0 +1,3 @@
+#define CHECK_USB_PORT_STATE_LIST CheckUSBConnectStatus,
+#define CHECK_AC_BATTERY_LOW_FUNC_LIST 
+

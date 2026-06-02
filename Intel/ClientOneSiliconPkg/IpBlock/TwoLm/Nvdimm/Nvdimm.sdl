@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "Nvdimm_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Nvdimm support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "NfitDxe"
+    File  = "Dxe/NfitDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  ="DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "NfitSmm"
+    File  = "Smm/NvdimmSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  ="DXE_SMM_DRIVER"
+End

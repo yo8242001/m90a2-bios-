@@ -1,0 +1,1777 @@
+TOKEN
+    Name  = "AmiChipsetModulePkg_NB_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmiChipsetModulePkg - NorthBridge support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Chipset NB Module Path and Makefile Configuration =============="
+    TokenType = Expression
+End
+
+PATH
+    Name  = "NB_DIR"
+    Path  = "AmiChipsetModulePkg/NB"
+End
+
+PATH
+    Name  = "NB_LIBRARY_DIR"
+    Path  = "AmiChipsetModulePkg/Library"
+End
+
+PATH
+    Name  = "NB_INCLUDE_DIR"
+    Path  = "AmiChipsetModulePkg/Include"
+End
+
+PATH
+    Name  = "NB_LIBRARY_INCLUDE_DIR"
+    Path  = "AmiChipsetModulePkg/Include/Library"
+End
+
+PATH
+    Name  = "NB_INIT_DIR"
+    Path  = "AmiChipsetModulePkg/NB/NbInit"
+End
+
+PATH
+    Name  = "NB_LEGACYROM_DIR"
+    Path  = "AmiChipsetModulePkg/LegacyRom"
+End
+
+MODULE
+    Help  = "Includes Nb.mak to Project"
+    File  = "Nb.mak"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== NB Pci Device Configuration =============="
+    TokenType = Expression
+End
+
+PCIDEVICE
+    Title  = "PciRoot"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x7877f"
+    Dev_type  = "RootBridge"
+    Bus  = 00h
+    Dev  = 00h
+    Fun  = 00h
+    BridgeBusNum  = "00h"
+    SleepNum  = 01h
+    ASLdeviceName  = "PC00"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    FixedBus = Yes
+    PCIExpress = Yes
+End
+
+PCIDEVICE
+    Title  = "PEG Root Port D1F0"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "Pci2PciBridge"
+    Bus  = 00h
+    Dev  = 01h
+    Fun  = 00h
+    BridgeBusNum  = "01h"
+    SleepNum  = 01h
+    ASLdeviceName  = "PEG1"
+    IntA =  LNKA; 16
+    IntB =  LNKB; 17
+    IntC =  LNKC; 18
+    IntD =  LNKD; 19
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    FixedBus = Yes
+    PCIExpress = Yes
+End
+
+PCIDEVICE
+    Title  = "PEG Root Port D1F1"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "Pci2PciBridge"
+    Bus  = 00h
+    Dev  = 01h
+    Fun  = 01h
+    BridgeBusNum  = "02h"
+    SleepNum  = 01h
+    ASLdeviceName  = "PEG2"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    FixedBus = Yes
+    PCIExpress = Yes
+End
+
+PCIDEVICE
+    Title  = "PEG Root Port D1F2"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "Pci2PciBridge"
+    Bus  = 00h
+    Dev  = 01h
+    Fun  = 02h
+    BridgeBusNum  = "03h"
+    SleepNum  = 01h
+    ASLdeviceName  = "PEG3"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    FixedBus = Yes
+    PCIExpress = Yes
+End
+
+PCIDEVICE
+    Title  = "IGFX"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 02h
+    Fun  = 00h
+    SleepNum  = 01h
+    ROMFile  = "AmiChipsetModulePkg/LegacyRom/Vbios/ICL_VBios.dat"
+    IntA =     LNKA; 16
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    OptionROM = Yes
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+    LegacyRom = Yes
+    InitRoutine  = "CspNbPciInitPciRoot"
+    FFSFileName  = "ROM Storage"
+    ROMSectionGuid  = "c5a4306e-e247-4ecd-a9d8-5b1985d3dcda"
+End
+
+PCIDEVICE
+    Title  = "IGFX GOP Driver"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 02h
+    Fun  = 00h
+    SleepNum  = 01h
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+    Token = "BINARIES_UEFIDRIVER_GOP_SUPPORT" "=" "1"
+End
+
+PCIDEVICE
+    Title  = "SA Thermal Device"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 04h
+    Fun  = 00h
+    SleepNum  = 01h
+    IntA =  LNKA; 16
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+End
+
+PCIDEVICE
+    Title  = "SA IPU Device"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 05h
+    Fun  = 00h
+    SleepNum  = 01h
+    IntA =  LNKA; 16
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+End
+
+PCIDEVICE
+    Title  = "PEG Root Port D6F0"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "Pci2PciBridge"
+    Bus  = 00h
+    Dev  = 06h
+    Fun  = 00h
+    BridgeBusNum  = "01ch"
+    SleepNum  = 01h
+    IntA =  LNKA; 16
+    IntB =  LNKB; 17
+    IntC =  LNKC; 18
+    IntD =  LNKD; 19    
+    ASLdeviceName  = "PEG0"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    FixedBus = Yes
+    PCIExpress = Yes
+End
+
+PCIDEVICE
+    Title  = "ITBT PCIE Root Port"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 07h
+    Fun  = 00h
+    SleepNum  = 01h
+    IntA =  LNKA; 16
+    IntB =  LNKB; 17
+    IntC =  LNKC; 18
+    IntD =  LNKD; 19
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+End
+
+PCIDEVICE
+    Title  = "SA GNA Device"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 08h
+    Fun  = 00h
+    SleepNum  = 01h
+    IntA =  LNKA; 16
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+End
+
+PCIDEVICE
+    Title  = "SA XHCI XDCI Device"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 0Dh
+    Fun  = 00h
+    SleepNum  = 01h
+    IntA =  LNKA; 16
+    IntB =  LNKB; 17
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+End
+
+PCIDEVICE
+    Title  = "PEG Port Slot2 x4"
+    Parent  = "PEG Root Port D1F2"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 00h
+    Slot  = 013h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLdeviceName  = "PEGP"
+    IntA =  LNKC; 18
+    IntB =  LNKD; 19
+    IntC =  LNKA; 16
+    IntD =  LNKB; 17
+    DeviceType = Slot
+    PCIBusSize = 32bit
+    ROMMain = No
+    InitRoutine  = "CspNbPciInitPegSlots"
+End
+
+PCIDEVICE
+    Title  = "PEG Port Slot x16"
+    Parent  = "PEG Root Port D1F0"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 00h
+    Slot  = 010h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLdeviceName  = "PEGP"
+    IntA =  LNKA; 16
+    IntB =  LNKB; 17
+    IntC =  LNKC; 18
+    IntD =  LNKD; 19
+    DeviceType = Slot
+    PCIBusSize = 32bit
+    ROMMain = No
+    InitRoutine  = "CspNbPciInitPegSlots"
+End
+
+PCIDEVICE
+    Title  = "PEG Port Slot x8"
+    Parent  = "PEG Root Port D1F1"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 00h
+    Slot  = 011h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLdeviceName  = "PEGP"
+    IntA =  LNKB; 17
+    IntB =  LNKC; 18
+    IntC =  LNKD; 19
+    IntD =  LNKA; 16
+    DeviceType = Slot
+    PCIBusSize = 32bit
+    ROMMain = No
+    InitRoutine  = "CspNbPciInitPegSlots"
+End
+
+PCIDEVICE
+    Title  = "PEG Port Slot x4"
+    Parent  = "PEG Root Port D6F0"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 00h
+    Slot  = 012h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLdeviceName  = "PEGP"
+    IntA =  LNKA; 16
+    IntB =  LNKB; 17
+    IntC =  LNKC; 18
+    IntD =  LNKD; 19
+    DeviceType = Slot
+    PCIBusSize = 32bit
+    ROMMain = No
+    PCIExpress = Yes
+    InitRoutine  = "CspNbPciInitPegSlots"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "PEI_MRC_BASE_MEMORY_TEST_ENABLE"
+    Value  = "0"
+    Help  = "Enable/Disable Mrc base memory test."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "On - Off"
+End
+
+TOKEN
+    Name  = "NB_TEMPLATE_VER"
+    Value  = "0008"
+    Help  = "North Bridge Template Version Number.\ DO NOT CHANGE THIS VALUE"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "INCLUDE_NB_ASM_FILE_IN_SEC"
+    Value  = "1"
+    Help  = "Includes an ASM file and an eLink in SEC build process for NB code modification:"
+    TokenType = Boolean
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "ENABLE_NB_DMI_GEN2_IN_SEC"
+    Value  = "0"
+    Help  = "Enabel an NB DMI GEN2 in SEC program."
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Multiple VBIOS and GOP Vbt Data Loading Method =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "MULTIPLE_VBIOS_AND_VBT_SUPPORT"
+    Value  = "1"
+    Help  = "[1] - all VBIOS and VBT include / [0] - By select Token CRB_BOARD"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetFDF = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "INTEL_VBIOS_BINARY"
+    Value  = "AmiChipsetModulePkg/LegacyRom/Vbios/ICL_VBios.dat"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "VbiosFdfFileStatements"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "AmiChipsetModulePkg/LegacyRom/Vbios/VbiosFdfFileStatements.txt"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== NB Specific Tokens =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "PEBS"
+    Value  = "$(PCIEX_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "PCIEX_LENGTH_BIT_SETTING"
+    Value  = "0x4"
+    Help  = "PCI 0:0:0:60 PCIEXBAR bits [2:0] - PCI express size, 0x0 is 256MB, 0x2 is 128MB, 0x4 is 64MB"
+    TokenType = Integer
+    Token = "PCIEX_LENGTH" "=" "0x04000000"
+End
+
+TOKEN
+    Name  = "NCPU"
+    Value  = "8"
+    Help  = "NOTE: If systen has one HT cpu the value has to be 2 and so on...\"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1- number of cpu in the system "
+End
+
+TOKEN
+    Name  = "PEI_MIN_MEMORY_SIZE"
+    Value  = "0x10000000"
+    Help  = "Minimum memory required for PEI currently 128 MB"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_DMI_ASPM_SUPPORT"
+    Value  = "3"
+    Help  = "0 : L0s and L1 don't support.\1 : L0s support.\2 : L1 support.\3 : L0s and L1 support."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MEMORY_ARRAY_NUM"
+    Value  = "1"
+    Help  = "No of Memory Array"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DIMM_SLOT_NUM"
+    Value  = "16"
+    Help  = "No of DIMM slots"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_EP_BASE_ADDRESS"
+    Value  = "0xFEDA1000"
+    Help  = "\(G)MCH Egress Port Base Address (D0:F0:Rx40). 4KB non-Conflicting Address Space Required."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_EDRAM_BASE_ADDRESS"
+    Value  = "0xFED80000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_MCH_BASE_ADDRESS"
+    Value  = "0xFED10000"
+    Help  = "\(G)MCH Memory Mapped Register Range Base Address (D0:F0:Rx48). 16KB non-Conflicting Address Space Required."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MCH_BASE_ADDRESS"
+    Value  = "$(NB_MCH_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MCHB"
+    Value  = "$(NB_MCH_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "MCH_LENGTH"
+    Value  = "0x10000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MCHL"
+    Value  = "$(MCH_LENGTH)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "EP_BASE_ADDRESS"
+    Value  = "0xFEDA1000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EGPB"
+    Value  = "$(EP_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "EP_LENGTH"
+    Value  = "0x1000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EGPL"
+    Value  = "$(EP_LENGTH)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "NB_DMI_BASE_ADDRESS"
+    Value  = "0xFEDA0000"
+    Help  = "\Root Complex Register Range Base Address (D0:F0:Rx68). 4KB non-Conflicting Address Space Required."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DMIB"
+    Value  = "$(NB_DMI_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "DMI_LENGTH"
+    Value  = "0x1000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DMIL"
+    Value  = "$(DMI_LENGTH)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "NB_VTD_BASE_ADDRESS"
+    Value  = "0xFED90000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VTD_LENGTH"
+    Value  = "0x4000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VTBS"
+    Value  = "$(NB_VTD_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "VTLN"
+    Value  = "$(VTD_LENGTH)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "ENABLE_CLEAR_IGFX_FRAME_BUFFER"
+    Value  = "0"
+    Help  = "Enable or disable Clear Legacy IGFX FrameBuffer for Intel high resolution workaround."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_TEMP_MMIO_BASE"
+    Value  = "0xAF000000"
+    Help  = "A Temporal MMIO Base Address for GttMmAdr.\Its length is $(NB_TEMP_MMIO_SIZE) bytes from 0xAF000000 to 0xB0000000."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_TEMP_MMIO_SIZE"
+    Value  = "0x1000000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ENABLE_ABOVE_4G_MEM_DURING_BIOS_POST"
+    Value  = "1"
+    Help  = "Enable or disable the above 4G memory during BIOS post."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Memory Down and SMBus Address Configuration =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "MRC_MEMORY_DOWN_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "-D MEM_DOWN_FLAG"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "MRC_MEMORY_DOWN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_DQS_MAP_CPU2DRAM_SUPPORT"
+    Value  = "0"
+    Help  = "Support DQS byte swizzling passing for Memory Down Device"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MRC_MEMORY_DOWN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_DQ_MAP_CPU2DRAM_SUPPORT"
+    Value  = "0"
+    Help  = "Support DQ byte mapping to CMD/CTL/CLK for Memory Down Device"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MRC_MEMORY_DOWN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_RCOMP_SUPPORT"
+    Value  = "0"
+    Help  = "Support RCOMP data passing for Memory Down Device."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MRC_MEMORY_DOWN_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiOemSystemMemoryTable"
+    Path  = "Build"
+    File  = "AmiOemSystemMemoryTable.h"
+    Template  = "Library/NbSystemMemoryConfigLib/NbSystemMemoryTable.txt"
+End
+
+INFComponent
+    Name  = "NbSystemMemoryConfigLib"
+    File  = "NbSystemMemoryConfigLib/NbSystemMemoryConfigLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+LibraryMapping
+    Class  = "NbSystemMemoryConfigLib"
+    Instance  = "AmiChipsetModulePkg.NbSystemMemoryConfigLib"
+    ModuleTypes  = "PEIM"
+End
+
+TOKEN
+    Name  = "NB_OEM_DQS_MAP_CPU2DRAM"
+    Value  = "{0}"
+    Help  = "DQS byte swizzling between CPU and DRAM. Format: {{Channel 0[8]}, {Channel 1[8]}}"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_OEM_DQS_MAP_CPU2DRAM"
+    Value  = "{{ 0, 1, 3, 2, 4, 5, 6, 7 }, { 1, 0, 4, 5, 2, 3, 6, 7 }}"
+    Help  = "DQS byte swizzling between CPU and DRAM. Format: {{Channel 0[8]}, {Channel 1[8]}}"
+    TokenType = Expression
+    Token = "OEM_DQS_MAP_CPU2DRAM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_OEM_DQ_MAP_CPU2DRAM_MAP"
+    Value  = "{0}"
+    Help  = "DQ byte mapping to CMD/CTL/CLK, from the CPU side. Format: {{Channel 0[6][2]}, {Channel 1[6][2]}}"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_OEM_DQ_MAP_CPU2DRAM_MAP"
+    Value  = "{{{ 0x0F, 0xF0 }, { 0x0F, 0xF0 }, { 0xFF, 0x00 }, { 0x00, 0x00 }, { 0x00, 0x00 }, { 0x00, 0x00 }}, {{ 0x0F, 0xF0 }, { 0x0F, 0xF0 }, { 0xFF, 0x00 }, { 0x00, 0x00 }, { 0x00, 0x00 }, { 0x00, 0x00 }}}"
+    Help  = "DQ byte mapping to CMD/CTL/CLK, from the CPU side. Format: {{Channel 0[6][2]}, {Channel 1[6][2]}}"
+    TokenType = Expression
+    Token = "OEM_DQ_MAP_CPU2DRAM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_OEM_RCOMP_TARGET_CML"
+    Value  = "{0}"
+    Help  = "RCOMP target values for RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk. Format: {RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk}"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_OEM_RCOMP_TARGET_CML"
+    Value  = "{ 60, 26, 20, 20, 26 }"
+    Help  = "RCOMP target values for RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk. Format: {RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk}"
+    TokenType = Expression
+    Token = "OEM_RCOMP_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_OEM_RCOMP_TARGET_RKL"
+    Value  = "{0}"
+    Help  = "RCOMP target values for RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk. Format: {RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk}"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_OEM_RCOMP_TARGET_RKL"
+    Value  = "{ 0, 0, 0, 0, 0 }"
+    Help  = "RCOMP target values for RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk. Format: {RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk}"
+    TokenType = Expression
+    Token = "OEM_RCOMP_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_OEM_DIMM0_SPD_DATA"
+#    Value  = "{0x23, 0x11, 0x0C, 0x02, 0x85, 0x21, 0x00, 0x08, 0x00, 0x60, 0x00, 0x03, 0x01, 0x03, 0x00, 0x00, 0x48, 0x00, 0x05, 0xFF, 0x92, 0x55, 0x00, 0x00, 0x8C, 0x00, 0x90, 0xA8, 0x90, 0xA0, 0x05, 0xD0, 0x02, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x00, 0x00, 0x00, 0x00, 0x7F, 0x00, 0x00, 0x00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x55, 0x00, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}"
+    Value  = "{0x23, 0x11, 0x0C, 0x02, 0x85, 0x21, 0x00, 0x08, 0x00, 0x60, 0x00, 0x03, 0x01, 0x03, 0x00, 0x00, 0x00, 0x00, 0x05, 0x0D, 0xF8, 0xFF, 0x2B, 0x00, 0x6E, 0x6E, 0x6E, 0x11, 0x00, 0x6E, 0xF0, 0x0A, 0x20, 0x08, 0x00, 0x05, 0x0A, 0xA8, 0x14, 0x28, 0x28, 0x00, 0x78, 0x00, 0x14, 0x3C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x16, 0x36, 0x16, 0x36, 0x16, 0x36, 0x16, 0x36, 0x00, 0x00, 0x16, 0x36, 0x16, 0x36, 0x16, 0x36, 0x16, 0x36, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x11, 0x01, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xD8, 0x53, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x2C, 0x0F, 0x19, 0x43, 0x24, 0x8B, 0x40, 0xE0, 0x38, 0x41, 0x54, 0x46, 0x31, 0x47, 0x36, 0x34, 0x41, 0x5A, 0x2D, 0x33, 0x47, 0x32, 0x4A, 0x31, 0x20, 0x20, 0x20, 0x20, 0x31, 0x80, 0x2C, 0x4A, 0x44, 0x50, 0x41, 0x4E, 0x43, 0x41, 0x51, 0x30, 0x30, 0x31, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}"
+    Help  = "SPD data {0-511} = {Offset0, Offset1, Offset2, Offset3, ....}, {0} = Slot not support."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "{0-511}"
+End
+
+TOKEN
+    Name  = "NB_OEM_DIMM1_SPD_DATA"
+    Value  = "{0}"
+    Help  = "SPD data {0-511} = {Offset0, Offset1, Offset2, Offset3, ....}, {0} = Slot not support."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "{0-511}"
+End
+
+TOKEN
+    Name  = "NB_OEM_DIMM2_SPD_DATA"
+    Value  = "{0}"
+    Help  = "SPD data {0-511} = {Offset0, Offset1, Offset2, Offset3, ....}, {0} = Slot not support."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "{0-511}"
+End
+
+TOKEN
+    Name  = "NB_OEM_DIMM3_SPD_DATA"
+    Value  = "{0}"
+    Help  = "SPD data {0-511} = {Offset0, Offset1, Offset2, Offset3, ....}, {0} = Slot not support."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "{0-511}"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Hybrid Memory Down Configuration =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_DIMM_SMBUS_ADDRESS_OVERRIDE"
+    Value  = "0"
+    Help  = "Override Dimm smbus address\1 : Support Hybrid Memory Down.\ Note: Implementing a mix of DRAM devices may cause serious signal integrity and functional issues."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_DIMM0_SMBUS_ADDRESS"
+    Value  = "0A0h"
+    Help  = "DIMM Channel A - Socket 0, Activate by Token NB_DIMM_SMBUS_ADDRESS_OVERRIDE\If DIMM is Memory down or Slot not support, please set to 0."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_DIMM1_SMBUS_ADDRESS"
+    Value  = "0A2h"
+    Help  = "DIMM Channel A - Socket 1, Activate by Token NB_DIMM_SMBUS_ADDRESS_OVERRIDE\If DIMM is Memory down or Slot not support, please set to 0."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_DIMM2_SMBUS_ADDRESS"
+    Value  = "0A4h"
+    Help  = "DIMM Channel B - Socket 0, Activate by Token NB_DIMM_SMBUS_ADDRESS_OVERRIDE\If DIMM is Memory down or Slot not support, please set to 0."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_DIMM3_SMBUS_ADDRESS"
+    Value  = "0A6h"
+    Help  = "DIMM Channel B - Socket 1, Activate by Token NB_DIMM_SMBUS_ADDRESS_OVERRIDE\If DIMM is Memory down or Slot not support, please set to 0."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== IGFX Setup data Type Tokens =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IGFX_LCD_PANEL_TYPE"
+    Value  = "0x80"
+    Help  = "IGFX LCD panel type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_LCD_PANEL_SCALING"
+    Value  = "0x81"
+    Help  = "IGFX LCD panel scaling type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_BOOT_TYPE"
+    Value  = "0x82"
+    Help  = "IGFX boot type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_BACKLIGHT_TYPE"
+    Value  = "0x83"
+    Help  = "IGFX Get Inverter Type and Polarity for Backlight type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_LFP_PANEL_COLOR_DEPTH_TYPE"
+    Value  = "0x84"
+    Help  = "IGFX LFP Panel Color Depth type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_EDP_ACTIVE_LFP_CONFIG_TYPE"
+    Value  = "0x85"
+    Help  = "IGFX Active LCD flat panel(LFP) config type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_PRIMARY_DISPLAY_TYPE"
+    Value  = "0x86"
+    Help  = "IGFX Primary Display config type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_DISPLAY_PIPE_B_TYPE"
+    Value  = "0x87"
+    Help  = "IGFX Display Pipe B device type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+#TOKEN
+#   Name  = "IGFX_SDVO_PANEL_TYPE"
+#   Value  = "0x88"
+#   Help  = "IGFX SDVO Panel type"
+#   TokenType = Integer
+#   TargetH = Yes
+#End
+
+TOKEN
+    Name  = "IGFX_DISP_DDI_TYPE"
+    Value  = "0x89"
+    Help  = "IGFX SDVO Panel type"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IGFX_DGPU_DISPLAY_DUPLICATE"
+    Value  = "0"
+    Help  = "It's only for UEFI ROM.\0 : Disable IGFX and dGPU display duplicate.\ 1 : Enable IGFX and dGPU display duplicate."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "On - Off"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== NB PCI DEVICES SSID TABLE SAMPLE =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_PCI_DEVICES_SSID_TABLE"
+    Value  = "{(UINT64)NB_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_IGD_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_PCIEBRNx16_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_PCIEBRNx8_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_PCIEBRNx4_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_IMGU_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_SA_THERMAL_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_SA_CHAP_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)NB_GMM_BUS_DEV_FUN, (UINT32)-1}, {(UINT64)-1, (UINT32)-1}"
+    Help  = "List of PCI device's Sub-System ID in the following format:\{Device#1 Bus/Device/Function, Device#1 Sub-ID}, {Device#2 Bus/Device/Function, Device#2 Sub-ID}...\The format of the PCI bus/device/function is followed by EFI_PCI_CONFIGURATION_ADDRESS.\If the value of Sub-ID is -1, that means BIOS will use PCI Vendor-ID and Device-ID instead.\The last structure {(UINT64)-1, (UINT32)-1} is end of the table, don't remove it!"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== SHADOW RAM SETTING =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_F0000_PAM0"
+    Value  = "0"
+    Help  = "0: Didable. 1: Read Only. 2: Write Only. 3: R/W Enable."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - 3"
+End
+
+TOKEN
+    Name  = "NB_E0000_PAM5"
+    Value  = "0"
+    Help  = "0: Didable. 1: Read Only. 2: Write Only. 3: R/W Enable."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - 3"
+End
+
+TOKEN
+    Name  = "NB_E8000_PAM6"
+    Value  = "0"
+    Help  = "0: Didable. 1: Read Only. 2: Write Only. 3: R/W Enable."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - 3"
+End
+
+TOKEN
+    Name  = "=============== NB SMI SETTING =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NB_ERROR_LOG_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_PCIE_ERROR_LOG_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "NB_ERROR_LOG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_ECC_ERROR_LOG_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "NB_ERROR_LOG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ECC_MULTI_BIT_TYPE_HANG"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "NB_ECC_ERROR_LOG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ECC_MULTI_BIT_TYPE_NMI_NOW"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ECC_MULTI_BIT_TYPE_HANG" "=" "0"
+    Token = "NB_ECC_ERROR_LOG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PCIE_GENERATE_NMI_NOW"
+    Value  = "1"
+    Help  = "0: Disable ElogGenerateNmiNow() function in PCIE type/ 1: Enable ElogGenerateNmiNow() function in PCIE type"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "NB_PCIE_ERROR_LOG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_SWSMI"
+    Value  = "0xb0"
+    Help  = "Value to write into SMI command register to generate software SMI for NB"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0xB0 - 0xB6"
+End
+
+TOKEN
+    Name  = "NB_SWSMI_IGFX_GET_SETUP"
+    Value  = "$(NB_SWSMI)"
+    Help  = "Value to write into SMI command register to generate software SMI for NB"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0xB0 - 0xB6"
+End
+
+TOKEN
+    Name  = "NB_SMM_ACCESS2_PROTOCOL_SUPPORT"
+    Value  = "0"
+    Help  = "This Boolean token indicates that if enable this token SmmAccess2 protocol is implement by North Bridge. Intel SA RC has supported it in SmmAccessDriver.c."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Update Memory SMBIOS SETTING =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "UpdateMemoryRecord_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable UpdateMemoryRecord support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "SMBIOS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TYPE16_STRUCTURE"
+    Value  = "0"
+    Help  = "ON  -> Physical Memory Array Information structure will be present\OFF -> Physical Memory Array Information structure will not be present"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SMBIOS_PARTITION_ROW_POSITION"
+    Value  = "0xFF"
+    Help  = "Position of the referenced Memory Device in a row of the address partition. If the position is unknown, the field contains FFh."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== NorthBridge Global eLink Porting Hooks for PciBus =============="
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "ANY_PCI_DEV_CALLBACK(0xFFFF, 0xFFFF, NBProtectedPciDevice),"
+    Help  = "ANY_PCI_DEV_CALLBACK(VendorId, DeviceId, Callback), if VendorId and DeviceId set 0xFFFF, it means all devices will execute."
+    Parent  = "AMI_ANY_DEV_HOOK_PCI_DEVICE_SKIP"
+    Type  = "InitList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ANY_PCI_DEV_CALLBACK(0xFFFF, 0xFFFF, NBProgramPciDevice),"
+    Help  = "ANY_PCI_DEV_CALLBACK(VendorId, DeviceId, Callback), if VendorId and DeviceId set 0xFFFF, it means all devices will execute."
+    Parent  = "AMI_ANY_DEV_HOOK_PCI_DEVICE_PROGRAM"
+    Type  = "InitList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ANY_PCI_DEV_CALLBACK(0xFFFF, 0xFFFF, NBUpdatePciDeviceAttributes),"
+    Help  = "ANY_PCI_DEV_CALLBACK(VendorId, DeviceId, Callback), if VendorId and DeviceId set 0xFFFF, it means all devices will execute."
+    Parent  = "AMI_ANY_DEV_HOOK_PCI_DEVICE_ATTRIBUTES"
+    Type  = "InitList"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.AmiNbMiscLib"
+    Override  = "AmiModulePkg.PciDxeInit"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== PEG InitRoutine Function Configuration =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "AUTO_ENABLE_ABOVE_4G_PCI_DECODE_IN_OUT_OF_RESOURCES"
+    Value  = "1"
+    Help  = "Main switch to enable auto enabling PCI above 4G support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "BoardPciRes_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NB_PEG_InitRoutine_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Nb OEM Pci Device InitRoutine (AptioV style) in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "NbPciDeviceInitRoutineLib"
+    File  = "NbPciDeviceInitRoutineLibNull/NbPciDeviceInitRoutineLibNull.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+    Token = "NB_PEG_InitRoutine_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "NbPciDeviceInitRoutineLib"
+    File  = "NbPciDeviceInitRoutineLib/NbPciDeviceInitRoutineLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+    Token = "NB_PEG_InitRoutine_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.NbPciDeviceInitRoutineLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.PciDxeInit"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+ELINK
+    Name  = "NbConfigurationList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NbSetupCallbacks,"
+    Parent  = "NbConfigurationList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiNbMiscLib"
+    Parent  = "AMI_CSP_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiShadowLib"
+    Parent  = "AMI_CSP_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/Include/Library/AmiNbMiscLib.h"
+    Parent  = "AMI_CSP_LIB_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/Include/Library/AmiShadowLib.h"
+    Parent  = "AMI_CSP_LIB_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#   Name  = "NbRuntimeShadowRamWrite,"
+#   Parent  = "RuntimeShadowRamWrite"
+#   InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "NBGetPlatformHandle,"
+    Parent  = "CSM_GET_PLATFORM_HANDLE_FUNCTIONS"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "NB_SETUP_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "SECNB_EarlyInit"
+    Parent  = "SecPlatformLibEntry"
+    Help  = "CRB Early Init in SEC (before Cache as memory enabling)"
+    Token = "INCLUDE_NB_ASM_FILE_IN_SEC" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress"
+    Parent  = "AMI_CSP_PCD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength"
+    Parent  = "AMI_CSP_PCD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PlatformOverrideGuidsforNb"
+    InvokeOrder = ReplaceParent
+    Token = "Platform_Driver_Override_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "{0x634E8DB5,0xC432,0x43BE,0xA6,0x53,0x9C,0xA2,0x92,0x2C,0xC4,0x58},"
+    Parent  = "PlatformOverrideGuidsforNb"
+    Help  = "FFS Guid of Nvme Driver"
+    InvokeOrder = AfterParent
+    Token = "Platform_Driver_Override_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "NbRaidGetDriver"
+    Parent  = "PLATFORM_DRIVER_OVERRIDE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "Platform_Driver_Override_SUPPORT" "=" "1"    
+End
+
+OUTPUTREGISTER
+    Name  = "NbElinkList"
+    Path  = "Build"
+    File  = "NbElinks.h"
+    Template  = "Elink/NbElinks.txt"
+End
+
+INFComponent
+    Name  = "NBPEI"
+    File  = "NB/NbInit/NbPei.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "NBDXE"
+    File  = "NB/NbInit/NbDxe.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "NbSmi"
+    File  = "NB/NbInit/NbSmi.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+#
+# Intel SA RC 0.9 supports gEfiLegacyRegion2ProtocolGuid.
+#
+INFComponent
+    Name  = "LegacyRegionDxe"
+    File  = "NB/LegacyRegionDxe/LegacyRegionDxe.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "UpdateMemoryRecord"
+    File  = "NB/UpdateMemoryRecord/UpdateMemoryRecord.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "UpdateMemoryRecord_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "NbSecLib"
+    File  = "Library/NbSecLib/NbSecLib.inf"
+    Package  = "AmiChipsetModulePkg"
+End
+
+INFComponent
+    Name  = "NbPciDxeInitLib"
+    File  = "NbPciDxeInitLib/NbPciDxeInitLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "AmiNbBdsLib"
+    File  = "AmiNbBdsLib/AmiNbBdsLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.AmiNbBdsLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+ELINK
+    Name  = "StartIgdController,"
+    Parent  = "ConnectRootBridgeHandlesBeforeEndOfDxe,"
+    Token  = "AmiPciBus_SUPPORT" "=" "1"
+    InvokeOrder  = AfterParent
+End
+
+INFComponent
+    Name  = "AmiNbMiscLib"
+    File  = "AmiNbMiscLib/AmiNbMiscLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "AmiRtErrorLoggingLib"
+    File  = "AmiRtErrorLoggingLib/AmiRtErrorLoggingLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmiShadowLib"
+    File  = "AmiShadowLib/AmiShadowLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "NbCsmDxeLib"
+    File  = "NbCsmDxeLib/NbCsmDxeLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "NB_SETUP_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "NbGetSetupData"
+    File  = "NbGetSetupData/NbGetSetupData.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "NbLinkLib"
+    File  = "NbLinkLib/NbLinkLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "MultipleVBiosVbtLib"
+    File  = "MultipleVBiosVbtLib/MultipleVBiosVbtLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "NbPlatformOverrideLib"
+    File  = "NbPlatformOverrideLib/NbPlatformOverrideLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path  = "NB_LIBRARY_DIR"
+    Token = "Platform_Driver_Override_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.NbPciDxeInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.PciDxeInit"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.NbCsmDxeLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.CsmDxe"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "NB_SETUP_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.NbSecLib"
+    Override  = "UefiCpuPkg.SecCore"
+End
+
+LibraryMapping
+    Class  = "NbGetSetupData"
+    Instance  = "AmiChipsetModulePkg.NbGetSetupData"
+End
+
+LibraryMapping
+    Class  = "NbLinkLib"
+    Instance  = "AmiChipsetModulePkg.NbLinkLib"
+End
+
+LibraryMapping
+    Class  = "AmiNbMiscLib"
+    Instance  = "AmiChipsetModulePkg.AmiNbMiscLib"
+End
+
+LibraryMapping
+    Class  = "AmiRtErrorLoggingLib"
+    Instance  = "AmiChipsetModulePkg.AmiRtErrorLoggingLib"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.AmiRtErrorLoggingLib"
+    Override  = "AmiChipsetModulePkg.NbSmi"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1" 
+End
+
+LibraryMapping
+    Class  = "AmiShadowLib"
+    Instance  = "AmiChipsetModulePkg.AmiShadowLib"
+End
+
+LibraryMapping
+    Class  = "MultipleVBiosVbtLib"
+    Instance  = "AmiChipsetModulePkg.MultipleVBiosVbtLib"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.NbPlatformOverrideLib"
+    Override  = "AmiModulePkg.Bds"
+    Token = "Platform_Driver_Override_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdPciExpressBaseAddress"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(PCIEX_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdMchBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(NB_MCH_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdMchMmioSize"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(MCH_LENGTH)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdTemporaryPciExpressRegionLength"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(PCIEX_LENGTH)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPciExpressRegionLength"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Uint32"
+    Value  = "$(PCIEX_LENGTH)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPciExpressRegionLength"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint32"
+    Value  = "$(PCIEX_LENGTH)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdDmiBaseAddress"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(NB_DMI_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdEpBaseAddress"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(NB_EP_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdGttMmAddress"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(PCIEX_BASE_ADDRESS) - 0x11000000"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdGmAdrAddress"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(PCIEX_BASE_ADDRESS) - 0x10000000"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdIntelGraphicsVBiosFileGuid"
+    GuidSpace  = "gAmiChipsetModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Pointer"
+    Value  = "{0x56, 0x66, 0x64, 0x76, 0xF0, 0x48, 0x14, 0x48, 0xB9, 0x88, 0x6B, 0x74, 0xB3, 0xD8, 0x14, 0xA6}"
+    Offset  = 00h
+    Length  = 10h
+    TargetDSC = Yes
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdIntelGraphicsVbtFileGuid"
+    GuidSpace  = "gIntelSiliconPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Pointer"
+    Value  = "{0xE7, 0x32, 0xB1, 0xDC, 0xD2, 0x27, 0xFF, 0x40, 0x9C, 0x3F, 0x9F, 0x28, 0x0B, 0x3D, 0x10, 0xF5}"
+    Offset  = 00h
+    Length  = 10h
+    TargetDSC = Yes
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdCmlVbtFileGuid"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Pointer"
+    Value  = "{0x88, 0xfc, 0xc0, 0x94, 0x78, 0x5c, 0x2f, 0x45, 0xb8, 0x75, 0x43, 0xa8, 0x71, 0x22, 0xc4, 0x6e}"
+    Offset  = 00h
+    Length  = 10h
+    TargetDSC = Yes
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Reserve CSP North-Bridge Resources =============="
+    TokenType = Expression
+End
+
+RSVCHIPSET
+    Name  = "PCI express MMIO resource"
+    BASEADDR  = "$(PCIEX_BASE_ADDRESS)"
+    LENGTH  = "$(PCIEX_LENGTH)"
+    TYPE  = "EfiGcdMemoryTypeMemoryMappedIo"
+    ATTRIBUTES  = "0x8000000000000001"
+    Help  = "( EFI_MEMORY_UC | EFI_MEMORY_RUNTIME )"
+End
+
+RSVCHIPSET
+    Name  = "Local APICs dedicated Space"
+    BASEADDR  = "$(LOCAL_APIC_BASE)"
+    LENGTH  = "0x00001000"
+    TYPE  = "EfiGcdMemoryTypeMemoryMappedIo"
+    ATTRIBUTES  = "0x8000000000000001"
+    Help  = "( EFI_MEMORY_UC | EFI_MEMORY_RUNTIME )"
+End
+
+RSVCHIPSET
+    Name  = "Egress Port Base Address Region"
+    BASEADDR  = "$(NB_EP_BASE_ADDRESS)"
+    LENGTH  = "0x00001000"
+    TYPE  = "EfiGcdMemoryTypeMemoryMappedIo"
+    ATTRIBUTES  = "0x0000000000000001"
+    Help  = "( EFI_MEMORY_UC )"
+End
+
+RSVCHIPSET
+    Name  = "MCH Memory Mapped Base Address Region"
+    BASEADDR  = "$(NB_MCH_BASE_ADDRESS)"
+    LENGTH  = "$(MCH_LENGTH)"
+    TYPE  = "EfiGcdMemoryTypeMemoryMappedIo"
+    ATTRIBUTES  = "0x0000000000000001"
+    Help  = "( EFI_MEMORY_UC )"
+End
+
+RSVCHIPSET
+    Name  = "Root Complex Base Address Region"
+    BASEADDR  = "$(NB_DMI_BASE_ADDRESS)"
+    LENGTH  = "$(DMI_LENGTH)"
+    TYPE  = "EfiGcdMemoryTypeMemoryMappedIo"
+    ATTRIBUTES  = "0x0000000000000001"
+    Help  = "( EFI_MEMORY_UC )"
+End
+
+RSVCHIPSET
+    Name  = "Edram Base Address Region"
+    BASEADDR  = "$(NB_EDRAM_BASE_ADDRESS)"
+    LENGTH  = "0x00004000"
+    TYPE  = "EfiGcdMemoryTypeMemoryMappedIo"
+    ATTRIBUTES  = "0x0000000000000001"
+    Help  = "( EFI_MEMORY_UC )"
+End
+
+RSVCHIPSET
+    Name  = "Here Goes Reserved IO Space - IO Used for PCI Config access"
+    BASEADDR  = "0xcf8"
+    LENGTH  = "0x8"
+    TYPE  = "EfiGcdIoTypeIo"
+    ATTRIBUTES  = "-1"
+End
+

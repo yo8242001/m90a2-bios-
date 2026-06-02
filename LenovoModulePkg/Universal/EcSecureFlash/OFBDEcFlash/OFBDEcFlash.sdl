@@ -1,0 +1,56 @@
+TOKEN
+	Name  = "OFBDEcFlash_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OFBDEcFlash support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "EC_FW_LENGTH"
+	Value  = "0x40000"
+	Help  = "NEED OEM+ODM Porting!!! ;total EC FW SIZE ,0x1000 4K; 0x10000 64K; 0x40000 256K"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "EC_SIGNED_FW_LENGTH"
+	Value  = "$(EC_FW_LENGTH) + 0x1000"
+	Help  = "Add Digital Signature; 0x1000"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "EC_DIGITAL_SIGNATURE_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "OFBD_EC_FLASH_DIR"
+End
+
+ELINK
+	Name  = "gLenovoEcSecureFlashSmmProtocolGuid"
+	Parent  = "AMI_OFBD_PROTOCOLS"
+	InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "gLenovoEcSecureFlashSmmProtocolGuid"
+#	Parent  = "AMI_OFBD_DEPEX"
+#	InvokeOrder = AfterParent
+#End
+
+ELINK
+	Name  = "AmiCspLib"
+	Parent  = "AMI_OFBD_LIBRARIES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(EC_SECURE_FLASH_DIR)/EcSecureRW.c"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+

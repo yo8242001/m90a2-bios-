@@ -1,0 +1,57 @@
+## @file
+#  Standard C++ library: Miscelaneous implementations.
+#
+#TODO: Update copyright
+#  Copyright (c) 2010 - 2011, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.
+#
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LibCpp
+  FILE_GUID                      = 8f1ba7f3-bdef-4661-96d3-185e4a64254d
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = LibCpp
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF ARM
+#
+
+[Sources]
+  memory.cpp
+[Packages]
+  StdLib/StdLib.dec
+  MdePkg/MdePkg.dec
+# $$RG$$ modified begin
+#  EmbeddedPkg/EmbeddedPkg.dec
+# $$RG$$ modified end
+
+[LibraryClasses]
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  LibStdLib
+# $$RG$$ modified begin
+  PrintLib
+# $$RG$$ modified end
+
+################################################################
+#
+# The Build Options, below, are only used when building the C library.
+# DO NOT use them when building your application!
+# Nasty things could happen if you do.
+#
+[BuildOptions]
+  MSFT:*_*_IA32_CC_FLAGS = /GL-
+  GCC:*_*_*_CC_FLAGS = -fno-rtti -fpermissive -fno-exceptions -nodefaultlibs 

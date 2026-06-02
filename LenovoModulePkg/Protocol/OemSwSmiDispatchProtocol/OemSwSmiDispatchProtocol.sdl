@@ -1,0 +1,31 @@
+TOKEN
+	Name  = "OemSwSmiDispatchProtocol_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable OemSwSmiDispatchProtocol support in Project"
+End
+
+PATH
+	Name  = "OEM_SWSMI_DISPATCH_PROTOCOL_DIR"
+End
+
+MODULE
+	Help  = "Includes OemSwSmi.mak to Project"
+	File  = "OemSwSmi.Mak"
+End
+
+ELINK
+	Name  = "OEM_SWSMI_VALUES_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+
+INFComponent
+    Name  = "OemSwSmiDispatchProtocol"
+    File  = "OemSwSmiDispatchProtocol.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes = "DXE_SMM_DRIVER"
+End

@@ -1,0 +1,29 @@
+TOKEN
+	Name  = "PapForPopupMenu_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable PapForPopupMenu support in Project"
+End
+
+PATH
+    Name  = "PAP_FOR_POPUP_MENU_DIR"
+    Help  = "Path to Pap for Popupmenu dir"
+End
+
+ELINK
+	Name  = "CheckPapBeforePopupMenu,"
+	Parent  = "DrawPopupMenuHook,"
+    Priority = 0
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(PAP_FOR_POPUP_MENU_DIR)/PapForPopupMenu.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+

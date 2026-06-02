@@ -1,0 +1,42 @@
+#***********************************************************************
+#*                                                                     *
+#*                  Copyright (c) 1985-2020, AMI.                      *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ExBootOptionFilter
+  FILE_GUID                      = a6defa11-3a8b-4237-8798-9f74193dd527
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  LIBRARY_CLASS                  = ExBootOptionFilter
+ 
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]
+  ExBootOptionFilter.c
+
+[LibraryClasses]
+  AmiDxeLib
+
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+
+[Protocols]
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiDevicePathProtocolGuid
+  
+[Depex]
+  TRUE

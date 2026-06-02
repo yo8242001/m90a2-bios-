@@ -1,0 +1,34 @@
+TOKEN
+  Name  = "HDP_BACKUP_TO_NVRAM_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable HDDPasswordChecking support in Project"
+  TokenType = Boolean
+  TargetH = Yes
+  TargetMAK = Yes
+  Master = Yes
+End
+
+PATH
+  Name  = "HDP_BACKUP_TO_NVRAM_DIR"
+End
+
+INFComponent
+    Name  = "HdpBackupToNvram"
+    File  = "HdpBackupToNvram.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "{ 0xaed61b08, 0xbb98, 0x482d, 0xab, 0x1d, 0xbd, 0xf9, 0x6d, 0x2, 0x2b, 0xb },"
+    Parent  = "SMIFlashSaveGuidsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7"
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+
+ELINK
+    Name  = '{L"*", {0xaed61b08, 0xbb98, 0x482d, 0xab, 0x1d, 0xbd, 0xf9, 0x6d, 0x2, 0x2b, 0xb}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End

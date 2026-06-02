@@ -1,0 +1,93 @@
+TOKEN
+    Name  = "RKL_Corporate_A_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "BUILD_NON_PRODUCTION" "=" "1"
+End
+
+PATH
+    Name  = "RKL_Corporate_A_DIR"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)"
+    Parent  = "ROMIMAGE_BUILD_PATHS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)$(PATH_SLASH)RKL_Corporate_A.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "<=" "0x13"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)$(PATH_SLASH)RKL_Corporate_A_TraceHub.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "CRB_BOARD" "<=" "0x13"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)$(PATH_SLASH)RKL_Corporate_OC_A.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x14"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)$(PATH_SLASH)RKL_Corporate_WS_A.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x15"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)$(PATH_SLASH)RKL_Corporate_AMTServer_A.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Token = "CRB_BOARD" "=" "0x15"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_A_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Corporate_FWUpdate_Enable" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_OC_A_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Corporate_FWUpdate_Enable" "=" "1"
+    Token = "CRB_BOARD" "=" "0x14"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_WS_A_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Corporate_FWUpdate_Enable" "=" "1"
+    Token = "CRB_BOARD" "=" "0x15"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_AMTServer_A_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Corporate_FWUpdate_Enable" "=" "1"
+    Token = "CRB_BOARD" "=" "0x15"
+End

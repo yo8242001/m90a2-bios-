@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "Smbus_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Smbus RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SmbusDxe"
+    File  = "Dxe/SmbusDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SmbusSmm"
+    File  = "Smm/SmbusSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

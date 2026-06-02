@@ -1,0 +1,70 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+#
+# This file contains code for North Bridge SMI initialization in the DXE stage.
+#
+
+[Defines]
+  INF_VERSION                     = 0x00010005
+  BASE_NAME                       = NbSmi
+  FILE_GUID                       = D933DEDE-0260-4e76-A7D9-2F9F2440E5A5
+  MODULE_TYPE                     = DXE_SMM_DRIVER
+  VERSION_STRING                  = 1.0
+  PI_SPECIFICATION_VERSION        = 0x0001000A
+  ENTRY_POINT                     = InitializeNbSmm
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#
+#
+
+[Sources]
+  NbSmi.c
+  NbSmi.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  Build/ChipsetReference.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  CrbPkg/CrbPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  PciLib
+  UefiDriverEntryPoint
+  AmiChipsetIoLib
+  AmiNbMiscLib
+  CpuPlatformLib
+
+[Protocols]
+  gEfiSmmSwDispatch2ProtocolGuid
+  gEfiSmmSxDispatch2ProtocolGuid
+  gEfiSmmCpuProtocolGuid
+  gNbErrorLogDispatchProtocolGuid
+  gPchTcoSmiDispatchProtocolGuid
+
+[Guids]
+  gSaSetupVariableGuid
+
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmCpuProtocolGuid         AND
+  gEfiSmmBase2ProtocolGuid       AND
+  gEfiSmmSwDispatch2ProtocolGuid AND
+  gPchTcoSmiDispatchProtocolGuid
+
+[Pcd]
+  gBoardModuleTokenSpaceGuid.PcdDDISelection

@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "PlatSamplePkg_SubRegion_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform SubRegion support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiSubRegionLib"
+    File  = "PeiSubRegionLib/PeiSubRegionLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiSubRegionLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiSubRegionLib"
+    ModuleTypes  = "PEIM"
+End

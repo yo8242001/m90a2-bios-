@@ -1,0 +1,67 @@
+TOKEN
+    Name  = "OemDxe_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OemBoardDxe support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PATH
+    Name  = "OEM_DXE_DIR"
+End
+
+INFComponent
+    Name  = "OemDxe"
+    File  = "OemDxe.inf"
+    Package  = "OemPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+#EIP574499 [USI][Lenovo-AIO][M90a-2] Add support "Detect Power Adaptor" function. >>+
+
+TOKEN
+    Name  = "ADAPTER_DETECT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "To prevent unsupported Adapter Power installed and run on the system"
+End
+
+ELINK
+	Name  = "$(OEM_DXE_DIR)/AdapterDetect.c"
+	Parent  = "ERROR_MESSAGE_SOURCES"
+	InvokeOrder = AfterParent
+    Token = "ADAPTER_DETECT" "=" "1"
+End
+
+ELINK
+    Name  = "LEM_ERROR_MESSAGE_FUNCTION_CALLBACK(0x1803, CheckAdapterError), "
+    Parent  = "PROGRAM_ERROR_MESSAGE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Token = "ADAPTER_DETECT" "=" "1"
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "ERROR_MESSAGE_PACKAGES"
+    InvokeOrder = AfterParent
+    Token = "ADAPTER_DETECT" "=" "1"
+End
+
+ELINK
+    Name  = "OemPkg/OemPkg.dec"
+    Parent  = "ERROR_MESSAGE_PACKAGES"
+    InvokeOrder = AfterParent
+    Token = "ADAPTER_DETECT" "=" "1"
+End
+
+ELINK
+    Name  = "gCpuInfoProtocolGuid"
+    Parent  = "ERROR_MESSAGE_PROTOCOLS"
+    InvokeOrder = AfterParent
+    Token = "ADAPTER_DETECT" "=" "1"
+End
+#EIP574499 [USI][Lenovo-AIO][M90a-2] Add support "Detect Power Adaptor" function. <<+

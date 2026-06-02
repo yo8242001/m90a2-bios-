@@ -1,0 +1,22 @@
+PATH
+    Name  = "LEM_POSTFLAG_SETUP_DATA_DIR"
+End
+
+ELINK
+    Name  = "$(LEM_POSTFLAG_SETUP_DATA_DIR)/LEMPostFlagSetupData.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitLEMPostFlagSetupData,"
+    Parent  = "ProcessEnterSetup,"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "LenovoSetupUpdateDefaultsHook,"
+#    Parent  = "LoadedConfigDefaultsHook,"
+#    InvokeOrder = AfterParent
+#End
+

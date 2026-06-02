@@ -1,0 +1,27 @@
+TOKEN
+    Name  = "ComputraceBds_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes	
+    Token = "Computrace_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "CptBds"
+    File  = "ComputraceBds.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+ELINK
+    Name  = "CptBdsEntry,"
+    Parent  = "LEMAllDriversConnectedEventHookList"
+    Priority = 5
+    InvokeOrder = AfterParent
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.CptBds"
+    Override  = "LenovoModulePkg.LEMAllDriversConnectedEventHook"
+End

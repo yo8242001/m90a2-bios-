@@ -1,0 +1,45 @@
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = RuntimeNvramHook
+MODULE_TYPE = BASE
+LIBRARY_CLASS = FlashInterface
+
+
+[Sources]
+RuntimeNvramHook.c
+FlashLibHelper.c
+Wrapper.c
+FakeNvramVar.h
+../flashvar.c
+$(FlashLibHooksElinkFiles)
+
+[LibraryClasses]
+AmiDxeLib
+UefiLib
+
+
+[Protocols]
+gFlashProtocolGuid
+gEfiCpuArchProtocolGuid
+
+[Guids]
+gEfiFirmwareFileSystemGuid
+gEfiFirmwareFileSystem2Guid
+gAmiSmbiosNvramGuid
+
+[Packages]
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+AmiCryptoPkg/AmiCryptoPkg.dec
+MdePkg/MdePkg.dec
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+
+
+[Depex]
+gFlashProtocolGuid
+AND
+gEfiCpuArchProtocolGuid

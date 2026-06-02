@@ -1,0 +1,53 @@
+#  gEfiLegacyBiosProtocolGuid
+
+
+[Defines]
+INF_VERSION = 0x00010015
+VERSION_STRING = 1.0
+BASE_NAME = EsaBin
+MODULE_TYPE = DXE_DRIVER
+LIBRARY_CLASS = EsaBin
+
+[Sources]
+EsaBin.c
+EsaTokens.c
+ImageDecoder.h
+
+
+[LibraryClasses]
+Uefi21Bin
+ImageDecoder
+DebugLib
+
+[Protocols]
+gEfiUnicodeCollation2ProtocolGuid
+gEfiUnicodeCollationProtocolGuid
+gEfiOEMBadgingProtocolGuid
+gEfiSimpleFileSystemProtocolGuid
+gEfiUnicodeCollation2ProtocolGuid
+gEfiUnicodeCollationProtocolGuid
+gEfiBlockIoProtocolGuid
+gEfiFirmwareVolumeProtocolGuid
+gEfiSimpleTextInProtocolGuid
+gEfiLoadedImageProtocolGuid
+gEfiDriverHealthProtocolGuid
+
+[Guids]
+gEfiConsoleOutDeviceGuid
+
+[Packages]
+AmiTsePkg/AmiTsePkg.dec
+AmiTsePkg/AmiTsePrivatePkg.dec
+AmiTsePkg/SkiaPkg/SkiaPkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+MdePkg/MdePkg.dec
+AmiModulePkg/AmiModulePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+
+[BuildOptions]
+MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50
+GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50
+
+

@@ -1,0 +1,62 @@
+TOKEN
+	Name  = "Flash_Keep_SpecialItems_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "KEEP_SPECIALITEMS_DIR"
+End
+
+INFComponent
+    Name  = "FlashKeepSpecialItems"
+    File  = "FlashKeepSpecialItems.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.FlashKeepSpecialItems"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+ELINK
+    Name  = "PreserveSpecialItems,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreSpecialItems,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "SaveBootSequenceVar,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_SETUP_SAMPLE_TEST"
+    Value  = "0"
+    Help  = "Test BIOS Setting preserve Function"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "RestoreBootSequenceVar,"
+    Parent  = "SMIFlashEndUpdateList"
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End

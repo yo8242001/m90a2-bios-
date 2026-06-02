@@ -1,0 +1,185 @@
+/** @file
+
+@copyright
+  INTEL CONFIDENTIAL
+  Copyright 2014 - 2020 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_TYPEDEF
+  #include <IccSetupData.h>
+#endif // End of FORM_SET_TYPEDEF
+
+#ifdef FORM_SET_VARSTORE
+  varstore ICC_SETUP_DATA,
+    key   = AUTO_ID(ICC_SETUP_DATA_ID),
+    name  = IccAdvancedSetupDataVar,
+    guid  = INTEL_ICC_GUID;
+#endif // End of FORM_SET_VARSTORE
+
+#ifdef FORM_SET_GOTO
+  // Define goto commands for the forms defined in this file
+  goto ICC_FORM_ID,
+    prompt  = STRING_TOKEN(STR_BCLK_FORM),
+    help    = STRING_TOKEN(STR_BCLK_FORM);
+#endif // End of FORM_SET_GOTO
+
+#ifdef FORM_SET_FORM
+// AMI_OVERRIDE_END <<< For AMI setup style
+
+// AMI_OVERRIDE_START >>> generate AutoId
+    form formid = AUTO_ID(ICC_FORM_ID),
+// AMI_OVERRIDE_END <<< generate AutoId
+    title = STRING_TOKEN(STR_BCLK_FORM);
+
+    SEPARATOR
+    //
+    //  PCH/CSME BCLK options
+    //
+    grayoutif ideqval ICC_SETUP_DATA.ShowProfile == DONT_DISPLAY;
+    numeric varid = ICC_SETUP_DATA.Profile,
+        prompt    = STRING_TOKEN(STR_ICC_PROFILE),
+        help      = STRING_TOKEN(STR_ICC_PROFILE_HELP),
+        flags     = RESET_REQUIRED | INTERACTIVE,
+// AMI_OVERRIDE_START >>> generate AutoId        
+        key       = AUTO_ID(KEY_ICC_PROFILE),
+// AMI_OVERRIDE_END <<< generate AutoId        
+        minimum   = 0,
+        maximum   = 15,
+        step      = 1,
+        default   = 0,
+    endnumeric;
+    endif;
+
+    //
+    // CLOCK 2 SETTINGS
+    //
+    SUBTITLE(STRING_TOKEN(STR_ICC_CLOCK1_TITLE))
+      text
+          help   = STRING_TOKEN(STR_EMPTY),
+          text   = STRING_TOKEN(STR_ICC_CLOCK_DEFAULT_SETTINGS),
+          text   = STRING_TOKEN(STR_ICC_CLOCK1_DEFAULT_TEXT),
+          flags  = 0, key = 0;
+
+    text
+        help   = STRING_TOKEN(STR_EMPTY),
+        text   = STRING_TOKEN(STR_ICC_CLOCK_FREQ_RANGE),
+        text   = STRING_TOKEN(STR_ICC_CLOCK1_FREQ_RANGE_TEXT),
+        flags  = 0, key = 0;
+
+    text
+        help   = STRING_TOKEN(STR_EMPTY),
+        text   = STRING_TOKEN(STR_ICC_CLOCK_MAX_SPREAD),
+        text   = STRING_TOKEN(STR_ICC_CLOCK1_MAX_SPREAD_TEXT),
+        flags  = 0, key = 0;
+
+    text
+        help   = STRING_TOKEN(STR_EMPTY),
+        text   = STRING_TOKEN(STR_ICC_CLOCK_SPREAD_ADJUSTMENTS),
+        text   = STRING_TOKEN(STR_ICC_CLOCK1_SPREAD_ADJUSTMENTS_TEXT),
+        flags  = 0, key = 0;
+
+    grayoutif ideqval ICC_SETUP_DATA.ShowFrequency == DONT_DISPLAY;
+      numeric varid = ICC_SETUP_DATA.Frequency,
+          prompt    = STRING_TOKEN(STR_ICC_CLOCK_FREQUENCY),
+          help      = STRING_TOKEN(STR_ICC_CLOCK_FREQUENCY_HELP),
+// APTIOV_OVERRIDE_RC_START : [RKL] Review OC code.
+// EIP580060
+          flags     = RESET_REQUIRED | INTERACTIVE,
+// APTIOV_OVERRIDE_RC_END
+// AMI_OVERRIDE_START >>> generate AutoId                
+          key       = AUTO_ID(KEY_ICC_FREQ2),
+// AMI_OVERRIDE_END <<< generate AutoId                
+          minimum   = 0,
+          maximum   = 65535,
+          step      = 1,
+          default   = 0, //this value is ignored, default values are retrieved from C code
+      endnumeric;
+
+      oneof varid     = SA_SETUP.BclkChangeWarmReset,
+        prompt      = STRING_TOKEN(STR_ICC_BCLK_CHANGE_WARMRESET),
+        help        = STRING_TOKEN(STR_ICC_BCLK_CHANGE_WARMRESET_HELP),
+        option text = STRING_TOKEN(STR_ENABLED), value = OPTION_ENABLED, flags = DEFAULT | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DISABLED), value = OPTION_DISABLED, flags = RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval SA_SETUP.BclkChangeWarmReset == 1;
+        oneof varid     = SA_SETUP.BclkChangeContinues,
+            prompt      = STRING_TOKEN(STR_ICC_BCLK_CHANGE_CONTINUES),
+            help        = STRING_TOKEN(STR_ICC_BCLK_CHANGE_CONTINUES_HELP),
+            option text = STRING_TOKEN(STR_BCLK_CHANGE_REAL_TIME), value = ICC_BCLK_REAL_TIME, flags = DEFAULT;
+            option text = STRING_TOKEN(STR_BCLK_CHANGE_PERM_NO_RESET), value = ICC_BCLK_PERM_NO_WR, flags = 0;
+        endoneof;
+      endif;
+    endif;
+
+    grayoutif ideqval ICC_SETUP_DATA.ShowSpread == DONT_DISPLAY;
+      numeric varid = ICC_SETUP_DATA.Spread,
+          prompt    = STRING_TOKEN(STR_ICC_CLOCK_SPREAD_PERCENT1),
+          help      = STRING_TOKEN(STR_ICC_CLOCK_SPREAD_PERCENT_HELP),
+// APTIOV_OVERRIDE_RC_START : [RKL] Review OC code.
+// EIP580060
+          flags     = RESET_REQUIRED | INTERACTIVE,
+// APTIOV_OVERRIDE_RC_END
+// AMI_OVERRIDE_START >>> generate AutoId                
+          key       = AUTO_ID(KEY_ICC_SPREAD2),
+// AMI_OVERRIDE_END <<< generate AutoId                
+          minimum   = 0,
+          maximum   = 255,
+          step      = 1,
+          default   = 0, //this value is ignored, default values are retrieved from C code
+      endnumeric;
+    endif;
+
+    SEPARATOR
+
+  // Questions that provide default values for some vaiables used in suppressifs
+    suppressif TRUE;
+
+      numeric varid = ICC_SETUP_DATA.ShowFrequency,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+      numeric varid = ICC_SETUP_DATA.ShowSpread,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+      numeric varid = ICC_SETUP_DATA.ShowProfile,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+      numeric varid = ICC_SETUP_DATA.AllowAdvancedOptions,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+    endif;
+
+  endform;
+// AMI_OVERRIDE_START >>> For AMI setup style
+#endif // End of FORM_SET_FORM
+#endif // End of ADVANCED_FORM_SET
+// AMI_OVERRIDE_END <<< For AMI setup style

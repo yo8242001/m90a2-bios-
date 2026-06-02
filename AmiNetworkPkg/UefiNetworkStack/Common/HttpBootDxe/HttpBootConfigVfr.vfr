@@ -1,0 +1,76 @@
+/** @file
+  VFR file used by the HTTP Boot configuration component.
+
+  Copyright (c) 2016 - 2018, Intel Corporation. All rights reserved.<BR>
+
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+
+**/
+
+#include "HttpBootConfigNVDataStruc.h"
+//Lenovo_eModule_Files_Override START
+#ifndef DEL_FORM_ID
+#define DEL_FORM_ID 0x2001
+#endif
+#ifndef SETUP_FORM_SET_GUID
+#define SETUP_FORM_SET_GUID    { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }
+#endif
+//Lenovo_eModule_Files_Override END
+
+formset
+  guid   = HTTP_BOOT_CONFIG_GUID,
+  title  = STRING_TOKEN(STR_LEM_HTTP_BOOT_CONFIG_FORM_TITLE), //Lenovo_eModule_Files_Override
+  help   = STRING_TOKEN(STR_HTTP_BOOT_CONFIG_FORM_HELP),
+
+  varstore HTTP_BOOT_CONFIG_IFR_NVDATA,
+    name = HTTP_BOOT_CONFIG_IFR_NVDATA,
+    guid = HTTP_BOOT_CONFIG_GUID;
+
+  form formid = FORMID_MAIN_FORM,
+    title  = STRING_TOKEN(STR_LEM_HTTP_BOOT_CONFIG_FORM_TITLE); //Lenovo_eModule_Files_Override
+
+    string  varid   = HTTP_BOOT_CONFIG_IFR_NVDATA.Description,
+            prompt  = STRING_TOKEN(STR_BOOT_DESCRIPTION_PROMPT),
+//          help    = STRING_TOKEN(STR_NULL_STRING),           //EIP580255 [Lenovo][USI][M90a Gen2 SDV FVT Win10 20H2]Input the description help message lost menu string --
+            help    = STRING_TOKEN(STR_BOOT_DESCRIPTION_HELP), //EIP580255 [Lenovo][USI][M90a Gen2 SDV FVT Win10 20H2]Input the description help message lost menu string ++
+//EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module >>++
+            flags   = INTERACTIVE,
+            key     = KEY_INITIATOR_DESCRIPTION,
+//EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module <<++
+            minsize = DESCRIPTION_STR_MIN_SIZE,
+            maxsize = DESCRIPTION_STR_MAX_SIZE,
+    endstring;
+//  grayoutif TRUE; //EIP580258 [Lenovo][USI][M90a Gen2 SDV FVT Win10 20H2]In FR/RU/Chinese language, Internet Protocol only show IPV4--
+    oneof varid  = HTTP_BOOT_CONFIG_IFR_NVDATA.IpVersion,
+          prompt = STRING_TOKEN(STR_HTTP_BOOT_IP_VERSION_PROMPT),
+          help   = STRING_TOKEN(STR_HTTP_BOOT_IP_VERSION_HELP),
+          option text = STRING_TOKEN(STR_HTTP_BOOT_IP_VERSION_4),   value = HTTP_BOOT_IP_VERSION_4,   flags = DEFAULT;
+          option text = STRING_TOKEN(STR_HTTP_BOOT_IP_VERSION_6),   value = HTTP_BOOT_IP_VERSION_6,   flags = 0;
+    endoneof;
+//  endif; //EIP580258 [Lenovo][USI][M90a Gen2 SDV FVT Win10 20H2]In FR/RU/Chinese language, Internet Protocol only show IPV4--
+    string  varid   = HTTP_BOOT_CONFIG_IFR_NVDATA.Uri,
+            prompt  = STRING_TOKEN(STR_BOOT_URI_PROMPT),
+            help    = STRING_TOKEN(STR_BOOT_URI_HELP),
+            flags   = INTERACTIVE,
+            key     = KEY_INITIATOR_URI,
+            minsize = URI_STR_MIN_SIZE,
+            maxsize = URI_STR_MAX_SIZE,
+    endstring;
+
+//Lenovo_eModule_Files_Overrides START
+//
+// Lenovo need support the HTTP boot and need customize the HTTP UI, change the file to
+// meet the LENOVO request.
+// Please refer to the specification <<Lenovo Desktop Cloud Boot Design Specification, Revision 1.4, 3.1.3 HTTPs Boot Configuration>>
+// Please refer to the specification <<Lenovo BIOS Setup Layout Multi-Language V3.3_20190312_UPDATED>>
+//
+    subtitle text = STRING_TOKEN(STR_LEM_EMPTY);
+
+    goto formsetguid = SETUP_FORM_SET_GUID,\
+        formid = DEL_FORM_ID, question = 0,\
+        prompt = STRING_TOKEN(STR_LEM_DEL_BOOT_OPTION),
+        help = STRING_TOKEN(STR_LEM_DEL_BOOT_OPTION_HELP);
+//Lenovo_eModule_Files_Overrides END
+  endform;
+
+endformset;

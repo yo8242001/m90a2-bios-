@@ -1,0 +1,119 @@
+TOKEN
+	Name  = "messageboxBin_SUPPORT"
+	Value  = "1"
+	TargetMAK = Yes
+    TargetH = Yes
+	Help  = "Switch for Enabling messagebox_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "messagebox"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "Non_Hii_View_Type_MsgBox_Page,"
+	Parent  = "ESA_POPUP_PAGES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "Non_Hii_View_Type_MsgBox_Page,"
+	Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "{NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0, MSGBOX_PAGE,DisplayID_MsgBox_Page},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE,MSGBOX_BG_IMAGE, DisplayID_MsgBox_BGImage},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE, MSGBOX_IMAGE1,DisplayID_MsgBox_Image1},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE,MSGBOX_IMAGE2, DisplayID_MsgBox_Image2},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,MSGBOX_PAGE,MSG_BOX_TITLE,DisplayID_MsgBox_Title},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+ELINK
+	Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,MSGBOX_PAGE,MSG_BOX_DISPLAY_TEXT,DisplayID_MsgBox_Text},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+ELINK
+	Name  = "{	MsgBoxOkCallbackHook, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, MSGBOX_PAGE,MSG_BOX_BUTTON_YES_TEXT,DisplayID_MsgBox_ButtonYes},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	MsgBoxOkCallbackHook, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, MSGBOX_PAGE,MSG_BOX_BUTTON_OK_TEXT,DisplayID_MsgBox_ButtonOk},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{	MsgBoxCancelCallbackHook, STR_CTRL_CANCEL,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, MSGBOX_PAGE, MSG_BOX_BUTTON_NO_TEXT, DisplayID_MsgBox_ButtonNo},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{MsgBoxOkCallbackHook, STR_CTRL_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, MSGBOX_PAGE, MSG_BOX_BUTTON_CUSTOM_NODE_ID, DisplayID_MsgBox_ButtonCustom},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{MsgBoxOkCallbackHook, STR_CTRL_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, MSGBOX_PAGE, MSG_BOX_BUTTON_CUSTOM_NODE_ID1, DisplayID_MsgBox_ButtonCustom1},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, MSGBOX_PAGE, MSGBOX_LEGEND_TEXT, DisplayID_MsgBox_Legend},"
+	Parent  = "MESSAGE_BOX_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+INFComponent
+	Name  = "messagebox"
+	File  = "messageboxBin.inf"
+	Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "messagebox"
+	Instance  = "SkiaPkg.messagebox"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End

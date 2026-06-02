@@ -1,0 +1,105 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = AmiI2cPkg
+  PACKAGE_GUID                   = bd37a1e6-2d04-4fa1-bf97-87dbeed12884
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include
+  Include/Protocol
+  ../Build
+
+[Protocols]
+  # Include/Protocol/AmiI2cDevicePolicy.h
+  gAmiI2cDevicePolicyProtocolGuid = { 0x223C5153, 0x6FF2, 0x4A12, { 0xBE, 0x4F, 0x13, 0xC5, 0x50, 0x67, 0xFB, 0x5E } }
+  gAmiI2cMasterServiceBindingProtocolGuid = { 0x72C8B294, 0x1CD0, 0x47E5, { 0xA4, 0x7F, 0x40, 0xC0, 0xE5, 0xD4, 0x53, 0x18 } }
+  gAmiI2cBusConfnMgmtServiceBindingProtocolGuid = { 0x83899F0B, 0xC087, 0x4538, { 0x8D, 0x5E, 0xB8, 0x2B, 0x41, 0x2E, 0xD5, 0xB1 } }
+
+[Guids]
+  ## I2c Host device Path GUID
+  gAmiI2cHostDevicePathGuid = { 0xB1B8B47D, 0xA43C, 0x4F13, { 0xBA, 0xA5, 0x22, 0x23, 0x40, 0xE5, 0x1E, 0x30 } }
+
+  ## I2c Pkg token space GUID
+  gAmiI2cPkgTokenSpaceGuid = { 0x5AF26777, 0x6199, 0x499B, { 0xBE, 0xD5, 0xD1, 0xDA, 0xAC, 0xC5, 0xB5, 0xA7 } }
+
+  ## Ami I2c Device 1 GUID
+  gAmiI2cDev1Guid  = { 0xFDB3F414, 0xC0F5, 0x4389, { 0x99, 0xF9, 0xFF, 0xB5, 0xFC, 0xBD, 0x6E, 0x9C } }
+
+  ## Ami I2c Device 1 GUID
+  gAmiI2cDev2Guid  = { 0xFCAC212A, 0x61ED, 0x40BE, { 0x8C, 0x63, 0x3B, 0xB4, 0x24, 0xC8, 0xF8, 0xA5 } }
+
+  ## Ami I2c Device 3 GUID
+  gAmiI2cDev3Guid  = { 0xE6401FC3, 0xC686, 0x41F1, { 0x9F, 0xB6, 0xB7, 0xB1, 0x3A, 0xD3, 0x98, 0xE1 } }
+
+[PcdsFeatureFlag]
+  # Ami I2c Device 1 support
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1Support|FALSE|BOOLEAN|0x00000001
+  # Ami I2c Device 2 support
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2Support|FALSE|BOOLEAN|0x00000002
+  # Ami I2c Device 3 support
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3Support|FALSE|BOOLEAN|0x00000003
+
+[PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
+
+  # I2C Controller Index, base 0
+  # I2C Device Index, base 1
+  # I2cController[0] ---------------- BUS -----------------
+  #                     |                           |
+  #                     |                           |
+  #                  ----------                  ----------
+  #                  |        |                  |        |
+  #                  | Device |                  | Device |    .........
+  #                  |        |                  |        |
+  #                  ----------                  ----------
+  #
+  # I2cController[1] ---------------- BUS -----------------
+  #                     |                           |
+  #                     |                           |
+  #                  ----------                  ----------
+  #                  |        |                  |        |
+  #                  | Device |                  | Device |   .........
+  #                  |        |                  |        |
+  #                  ----------                  ----------
+  #
+  # I2cController[2] ---------------- BUS -----------------
+  #                     |                           |
+  #                     |                           |
+  #                  ----------                  ----------
+  #                  |        |                  |        |
+  #                  | Device |                  | Device |   .........
+  #                  |        |                  |        |
+  #                  ----------                  ----------
+
+  # Ami I2c Device 1 configure
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1ControllerIndex|0x00|UINT32|0x10000100
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1BusConfiguration|0x00|UINT32|0x10000101
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1SlaveAddress|0x00|UINT32|0x10000102
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1HidAddress|0x00|UINT16|0x10000103
+
+  # Ami I2c Device 2 configure
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2ControllerIndex|0x00|UINT32|0x10000200
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2BusConfiguration|0x0|UINT32|0x10000201
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2SlaveAddress|0x00|UINT32|0x10000202
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2HidAddress|0x00|UINT16|0x10000203
+
+  # Ami I2c Device 3 configure
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3ControllerIndex|0x00|UINT32|0x10000300
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3BusConfiguration|0x0|UINT32|0x10000301
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3SlaveAddress|0x00|UINT32|0x10000302
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3HidAddress|0x00|UINT16|0x10000303
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

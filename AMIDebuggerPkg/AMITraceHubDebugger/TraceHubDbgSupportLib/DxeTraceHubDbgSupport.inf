@@ -1,0 +1,62 @@
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************
+
+## @file DxeAmiTraceHubDebugSupport.inf
+#  INF Component of AmiTraceHub Dxe DebugAgent Lib 
+##
+
+[Defines]
+  INF_VERSION             = 0x00010005
+  BASE_NAME               = DxeTraceHubDbgSupport
+  FILE_GUID               = B7ED98CA-699E-4DE0-8ABD-C0AC3A545ED9
+  MODULE_TYPE             = DXE_DRIVER
+  VERSION_STRING          = 0.1
+  LIBRARY_CLASS           = DebugSupportLib|DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_APPLICATION
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Sources]
+  DxeTraceHubDbgSupport.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  IoLib
+  HobLib
+  TraceHubDbgrLib
+  DebugLib
+  CommonTraceHubSupportLib
+  
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************

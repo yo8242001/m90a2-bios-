@@ -1,0 +1,37 @@
+TOKEN
+    Name = "FspInit_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspInit support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FspInitPreMem"
+    File  = "Pei/FspInitPreMem.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "FspInit"
+    File  = "Pei/FspInit.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "CpuPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPolicyLib"
+    Override  = "ClientOneSiliconPkg.FspInit"
+End
+
+INFComponent
+    Name  = "FspS3Notify"
+    File  = "Pei/FspS3Notify.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+End
+

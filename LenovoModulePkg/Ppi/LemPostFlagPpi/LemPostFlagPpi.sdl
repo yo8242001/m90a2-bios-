@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "LemPostFlagPpi_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable LemPostFlagPpi support in Project"
+End
+
+PATH
+    Name  = "LEM_POSTFLAG_DIR"
+End
+
+INFComponent
+    Name  = "LemPostFlagPpi"
+    File  = "LemPostFlagPpi.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+#FFS_FILE
+#    Name  = "LemPostFlagPpi"
+#    FD_AREA  = "FV_BB"
+#    INFComponent  = "LenovoModulePkg.LemPostFlagPpi"
+#    Apriori_Index  = "0"
+#End
+
+INFComponent
+    Name  = "SyncUpNvramToPostFlag"
+    File  = "SyncUpNvramToPostFlag.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "PEIM"
+End

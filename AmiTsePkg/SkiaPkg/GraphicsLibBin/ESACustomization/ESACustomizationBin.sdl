@@ -1,0 +1,94 @@
+TOKEN
+	Name  = "ESACustomizationBin"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Help  = "ESACustomization Infrastructure"
+	TokenType = Boolean
+	Master = Yes
+End
+
+#INFComponent
+#	Name  = "ESACustomization"
+#	File  = "ESACustomizationBin.inf"
+#	Package  = "SkiaPkg"
+#    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+#End
+
+#LibraryMapping
+#	Class  = "ESACustomization"
+#	Instance  = "SkiaPkg.ESACustomization"
+#End
+
+ELINK
+    Name  = "ESACustomization"
+    Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "ESA_CUSTOMIZATION_DIR"
+End
+
+ELINK
+    Name  = "ESA_CUSTOM_AUTOID_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name = "ESA_CUSTOM_BASE"
+    Value  = "20000"
+    TokenType = Integer
+    TargetMak = Yes
+END
+
+ELINK
+    Name="MENU_DISPLAY_LIST"
+    InvokeOrder=ReplaceParent
+End
+
+ELINK
+    Name  = "{SETUP_FORM_SET_GUID,MAIN_MAIN, DisplayID_MainButton },"
+    Parent  = "MENU_DISPLAY_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{SETUP_FORM_SET_GUID,ADVANCED_MAIN, DisplayID_AdvancedButton },"
+    Parent  = "MENU_DISPLAY_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{SETUP_FORM_SET_GUID,CHIPSET_MAIN, DisplayID_ChipsetButton },"
+    Parent  = "MENU_DISPLAY_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{SETUP_FORM_SET_GUID,BOOT_MAIN, DisplayID_BootButton },"
+    Parent  = "MENU_DISPLAY_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{SETUP_FORM_SET_GUID,SECURITY_MAIN, DisplayID_SecurityButton },"
+    Parent  = "MENU_DISPLAY_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{SETUP_FORM_SET_GUID,EXIT_MAIN, DisplayID_ExitButton },"
+    Parent  = "MENU_DISPLAY_LIST"
+    InvokeOrder = AfterParent
+End

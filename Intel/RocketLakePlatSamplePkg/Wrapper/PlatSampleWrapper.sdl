@@ -1,0 +1,91 @@
+TOKEN
+    Name = "PlatSampleWrapper_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable PlatSample Wrapper support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "PLAT_SAMPLE_WRAPPER_DIR"
+End
+
+PcdMapping
+    Name  = "PcdCpuApInitTimeOutInMicroSeconds"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "50000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuMaxLogicalProcessorNumber"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT32"
+    Value  = "64"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuMaxLogicalProcessorNumber"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "20"
+    TargetDSC = Yes
+    Token = "!FSP_WRAPPER_ENABLE" "|" "AMI_FSP_API_MODE_ENABLE"
+End
+
+PcdMapping
+    Name  = "PcdCpuApLoopMode"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT8"
+    Value  = "2"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuApLoopMode"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT8"
+    Value  = "2"
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiSmbiosPlatformInfoDefault"
+    Path  = "Build"
+    File  = "AmiSmbiosPlatformInfoDefault.h"
+    Template  = "Include/AmiSmbiosPlatformInfoDefaultSample.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiWrapperSetup"
+    Path  = "Build"
+    File  = "AmiWrapperSetup.h"
+    Template  = "Include/AmiWrapperSetup.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiFmpSupportLib"
+    Path  = "Build"
+    File  = "AmiFmpSupportLib.h"
+    Template  = "Include/Library/AmiFmpSupportLib.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiFmpCapsuleFileLib"
+    Path  = "Build"
+    File  = "AmiFmpCapsuleFileLib.h"
+    Template  = "Include/Library/AmiFmpCapsuleFileLib.h"
+End

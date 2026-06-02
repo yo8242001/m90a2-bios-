@@ -1,0 +1,104 @@
+TOKEN
+    Name  = "PlatSamplePkg_CapsuleUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform CapsuleUpdate support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FwUpdateLib"
+    File  = "Library/FwUpdateLib/FwUpdateLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "FwUpdateLib"
+    Instance  = "RocketLakePlatSamplePkg.FwUpdateLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+#======     FMP ME Confing   ==========
+
+TOKEN
+    Name  = "FMP_DEVICE_DXE_ME_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "FmpDeviceDxeMe"
+    File  = "FmpDxe/FmpDxe.inf"
+    Package  = "FmpDevicePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path = "FMPDEVICEPKG_DIR" 
+    FILE_GUID = "0eab05c1-766a-4805-a039-3081de0210c7"
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "{ 0x0EAB05C1, 0x766A, 0x4805, { 0xA0, 0x39, 0x30, 0x81, 0xDE, 0x02, 0x10, 0xC7 } }"
+    Parent  = "AmiEsrtCapsuleGuids"
+    InvokeOrder = AfterParent
+    Help  = "FILE_GUID of FmpDeviceDxeMe(FmpDxe/FmpDxe.inf)"    
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceImageIdName"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "L'RocketLake BIOS System Firmware Device'"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceBuildTimeLowestSupportedVersion"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceProgressWatchdogTimeInSeconds"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFmpDeviceProgressColor"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x007F007F"
+    Override  = "FmpDevicePkg.FmpDeviceDxeMe"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name = "PcdSystemFirmwareFmpSupportedMode"
+    GuidSpace = "gPlatformModuleTokenSpaceGuid"
+    PcdType = "PcdsPatchableInModule"
+    Value  = "0xFF"
+    DataType = "UINT8"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name = "PcdMeResiliencyEnable"
+    GuidSpace = "gPlatformModuleTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    DataType = "BOOLEAN"
+    TargetDSC = Yes
+End

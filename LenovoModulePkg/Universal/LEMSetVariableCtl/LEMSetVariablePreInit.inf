@@ -1,0 +1,38 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LEMSetVariablePreInit
+  FILE_GUID                      = 21729246-5DF1-46a1-A5C6-2484BCD706FB
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = LEMSetVariablePreInitEntry  
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Sources]
+  LEMSetVariablePreInit.c
+  LEMSetVariableCtlCommon.c
+  LEMSetVariableCtl.h
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+
+[Guids] 
+  
+[Protocols]
+  
+[Depex.common.DXE_DRIVER]
+  TRUE

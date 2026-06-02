@@ -1,0 +1,27 @@
+<component>
+	name = "SoftKbd"
+	category = eModule
+	Rank = 32
+	LocalRoot = "AmiModulePkg\SoftKbd\"
+	RefName = "SoftKbd"
+[INF]
+"SoftKbd.inf"
+"SoftKbdFont1.inf"
+"SoftKbdFont2.inf"
+"SoftKbdFont3.inf"
+"SoftKbdFont4.inf"
+[files]
+"SoftKbd.sdl"	
+"SoftKbd.chm"	
+[parts]
+"AmiTseSoftKbd"
+"SoftKbdProtocols"
+"SoftKbdRestore"
+"SoftKbdLayoutImages"
+[dependency]
+MouseDriver >= "SS: AptioV;$/AptioV/Source/Modules/MouseDriver;MouseDriver_03"
+AMITSE >= "SS: AptioV;$/AptioV/Binary/Modules/AMITSE;AmiTse_2_17_1249"
+[dependency.incompatible]
+AMITSE = "SS: AptioV;$/AptioV/Binary/Modules/AMITSE;AMITSE_2_19_1269"
+AMITSE = "SS: AptioV;$/AptioV/Binary/Modules/AMITSE;AMITSE_2_19_1268"
+<endComponent>

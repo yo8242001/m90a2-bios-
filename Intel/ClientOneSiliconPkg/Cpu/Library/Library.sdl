@@ -1,0 +1,164 @@
+TOKEN
+    Name  = "Cpu_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Cpu Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiCpuPolicyLib"
+    File  = "PeiCpuPolicyLib/PeiCpuPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPolicyLib"
+End
+
+LibraryMapping
+    Class  = "CpuPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPolicyLib"
+    Override  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmBootGuardLib"
+    File  = "PeiDxeSmmBootGuardLib/PeiDxeSmmBootGuardLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "BootGuardLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmBootGuardLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuMailboxLib"
+    File  = "PeiDxeSmmCpuMailboxLib/PeiDxeSmmCpuMailboxLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuMailboxLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuMailboxLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuPlatformLib"
+    File  = "PeiDxeSmmCpuPlatformLib/PeiDxeSmmCpuPlatformLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuPlatformLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuPlatformLib"
+End
+
+INFComponent
+    Name  = "PeiDxeTxtLib"
+    File  = "PeiDxeTxtLib/PeiDxeTxtLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TxtLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeTxtLib"
+End
+
+#INFComponent
+#    Name  = "PeiDxeTxtLibNull"
+#    File  = "PeiDxeTxtLibNull/PeiDxeTxtLibNull.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "TxtLib"
+#    Instance  = "ClientOneSiliconPkg.PeiDxeTxtLibNull"
+#End
+
+INFComponent
+    Name  = "SecCpuLib"
+    File  = "SecCpuLib/SecCpuLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SecCpuLib"
+    Instance  = "ClientOneSiliconPkg.SecCpuLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "SecCpuLibFsp"
+    File  = "SecCpuLib/SecCpuLibFsp.inf"
+    Package  = "ClientOneSiliconPkg"  
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SecCpuLib"
+    Instance  = "ClientOneSiliconPkg.SecCpuLibFsp"
+    Arch  = "IA32"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SmmCpuFeaturesLib"
+    File  = "SmmCpuFeaturesLib/SmmCpuFeaturesLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmmCpuFeaturesLib"
+    Instance  = "ClientOneSiliconPkg.SmmCpuFeaturesLib"
+End
+
+#
+# PCD setting for SecCpuLib
+#
+TOKEN
+    Name  = "NEM_CODE_CACHE_OFFSET"
+    Value  = "$(CODE_CACHE_BASE_ADDRESS) - $(FLASH_ADDRESS)"
+    Help  = "Code Cache Base offset."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"            
+End
+
+PcdMapping
+    Name  = "PcdBiosAreaBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBiosSize"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdNemCodeCacheBase"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(NEM_CODE_CACHE_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"            
+End

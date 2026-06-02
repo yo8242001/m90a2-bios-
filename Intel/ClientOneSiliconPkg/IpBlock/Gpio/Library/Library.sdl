@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "Gpio_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Gpio Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseGpioCheckConflictLib"
+    File  = "BaseGpioCheckConflictLib/BaseGpioCheckConflictLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioCheckConflictLib"
+    Instance  = "ClientOneSiliconPkg.BaseGpioCheckConflictLib"
+End
+
+INFComponent
+    Name  = "BaseGpioCheckConflictLibNull"
+    File  = "BaseGpioCheckConflictLibNull/BaseGpioCheckConflictLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmGpioLib"
+    File  = "PeiDxeSmmGpioLib/PeiDxeSmmGpioLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmGpioLib"
+End

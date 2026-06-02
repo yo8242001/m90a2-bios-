@@ -1,0 +1,54 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FvNetworkDxe
+  FILE_GUID                      = 7C820E3D-C3F7-42c1-A022-7FE434A87DFB
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = FvNetworkDxeEntryPoint
+
+[Sources]
+  CrbFvNetworkDxe.c
+  CrbFvNetworkDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec 
+  CrbPkg/CrbPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  $(FV_NETWORK_PKG)
+
+[LibraryClasses]  
+  UefiDriverEntryPoint
+  DxeServicesTableLib
+  AmiDxeLib
+  UefiLib
+  PcdLib
+  DebugLib
+  FvNetworkDxeLib
+
+[Protocols]
+
+[PcdEx]
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkBaseAddress
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkSize
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkPublishFlag
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkbePublishedFlag
+
+[Guids] 
+  gEfiNetworkStackSetupGuid
+  gSetupVariableGuid
+  
+[Depex]
+  $(FV_NETWORK_DEPEX)
+  TRUE
+

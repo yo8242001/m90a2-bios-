@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Fusa_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Fusa LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiFusaLibNull"
+    File  = "PeiFusaLibNull/PeiFusaLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiFusaLib"
+    Instance  = "ClientOneSiliconPkg.PeiFusaLibNull"
+End
+
+INFComponent
+    Name  = "PeiFusaPolicyLibNull"
+    File  = "PeiFusaPolicyLibNull/PeiFusaPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiFusaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiFusaPolicyLibNull"
+End

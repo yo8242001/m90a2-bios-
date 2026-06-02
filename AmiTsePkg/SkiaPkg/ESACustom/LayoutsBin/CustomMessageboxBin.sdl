@@ -1,0 +1,270 @@
+TOKEN
+	Name  = "CustomMessageboxBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling CustomMessageboxBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "CUMSTOM_MSGBOX_BIN_DIR"
+End
+
+TOKEN
+	Name  = "messagebox_SUPPORT"
+	Value  = "0"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling messagebox_SUPPORT support in the project"
+	TokenType = Boolean
+End
+
+TOKEN
+    Name  = "messageboxBin_SUPPORT"
+    Value  = "0"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Help  = "Switch for Enabling messagebox_SUPPORT support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+	Name  = "messagebox"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+    Disable = YES
+End
+
+ELINK
+	Name  = "CustomMessagebox"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_MsgBox_Page,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_MsgBox_Page,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MSG_BOX_ATTRIBUTE_LIST,"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0, MSGBOX_PAGE,DisplayID_MsgBox_Page},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE,MSGBOX_BG_IMAGE, DisplayID_MsgBox_BGImage},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE, MSGBOX_IMAGE1,DisplayID_MsgBox_Image1},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE, NodeID_MsgBox_Image3,DisplayID_MsgBox_Image3},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_CUSTOM_IMAGE_CONTROL,MSGBOX_PAGE,MSGBOX_IMAGE2, DisplayID_MsgBox_Image2},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE,NodeID_MsgBox_Image4, DisplayID_MsgBox_Image4},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE,NodeID_MsgBox_Image5, DisplayID_MsgBox_Image5},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_ASSOCIATE_CONTROL,MSGBOX_PAGE,MSG_BOX_TITLE,DisplayID_MsgBox_Title},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0, 0,GUI_VIEW_IMAGE_CONTROL, MSGBOX_PAGE, MSGBOX_SEPARATOR, DisplayID_MsgBox_Separator},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER,MSGBOX_PAGE,NodeID_MessgeBox_VC,DisplayID_MessgeBox_VC},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_MessgeBox_VC,MSG_BOX_DISPLAY_TEXT,DisplayID_MsgBox_Text},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,MSGBOX_PAGE,MSG_BOX_DISPLAY_TEXT2,DisplayID_MsgBox_Text2},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{  MsgBoxOkCallbackHook, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE,MSG_BOX_BUTTON_YES_TEXT,DisplayID_MsgBox_ButtonYes},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{  MsgBoxOkCallbackHook, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE,MSG_BOX_BUTTON_OK_TEXT,DisplayID_MsgBox_ButtonOk},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{  MsgBoxCancelCallbackHook, STR_CTRL_CANCEL,GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE, MSG_BOX_BUTTON_NO_TEXT, DisplayID_MsgBox_ButtonNo},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+#Lenovo_eModule_Files_Override Start
+#-    Name  = "{MsgBoxOkCallbackHook, STR_CTRL_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE, MSG_BOX_BUTTON_CUSTOM_NODE_ID, DisplayID_MsgBox_ButtonCustom},"
+    Name  = "{MsgBoxOkCallbackHook, STR_CTRL_OK, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE, MSG_BOX_BUTTON_CUSTOM_NODE_ID, DisplayID_MsgBox_ButtonCustom},"
+#Lenovo_eModule_Files_Override End
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+#Lenovo_eModule_Files_Override Start
+#-    Name  = "{MsgBoxOkCallbackHook, STR_CTRL_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE, MSG_BOX_BUTTON_CUSTOM_NODE_ID1, DisplayID_MsgBox_ButtonCustom1},"
+    Name  = "{MsgBoxCancelCallbackHook, STR_CTRL_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE, MSG_BOX_BUTTON_CUSTOM_NODE_ID1, DisplayID_MsgBox_ButtonCustom1},"
+#Lenovo_eModule_Files_Override End
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{  MsgBoxCancelCallbackHook, STR_CTRL_CANCEL,GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, MSGBOX_PAGE, MSGBOX_BUTTON_CUSTOM_NODE_ID2, DisplayID_MsgBox_ButtonCustom2},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, MSGBOX_PAGE, MSGBOX_LEGEND_TEXT, DisplayID_MsgBox_Legend},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,MSGBOX_PAGE,NodeID_MsgBox_Image6, DisplayID_MsgBox_Image6},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_CUSTOM_IMAGE_CONTROL,MSGBOX_PAGE,NodeID_MsgBox_Image7, DisplayID_MsgBox_Image7},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_ASSOCIATE_CONTROL,MSGBOX_PAGE,NodeID_MsgBox_ErrorText,DisplayID_MsgBox_ErrorText},"
+    Parent  = "MESSAGE_BOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+###############
+
+ELINK #1
+    Name  = "SAVE_AND_EXIT_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #2
+    Name  = "DISCARD_AND_EXIT_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #3
+    Name  = "SAVE_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #4
+    Name  = "DISCARD_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #5
+    Name  = "RESTORE_DEFAULTS_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #6
+    Name  = "SAVE_USER_DEFAULTS_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #7
+    Name  = "RESTORE_USER_DEFAULTS_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #8
+    Name  = "SAVE_AND_RESET_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK #9
+    Name  = "DISCARD_AND_RESET_VALUE,"
+    Parent  = "MSGBOX_CALLBACK_TYPE_USE_QUESTION_MARK_LIST"
+    InvokeOrder = AfterParent
+End
+###############

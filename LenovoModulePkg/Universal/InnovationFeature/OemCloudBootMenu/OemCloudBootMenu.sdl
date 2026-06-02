@@ -1,0 +1,319 @@
+TOKEN
+    Name  = "OemCloudBootMenu_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling OemCloudBootMenu support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "OEM_CLOUDBOOT_DIR"
+End
+
+TOKEN
+    Name  = "LENOVO_INNOVATION_CLOUDBOOT_VERSION"
+    Value  = "25"
+    Help   = "Version Number of Lenovo Innovation Cloud Boot module."
+    TokenType = Expression
+    TargetH   = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "NETWOR_PRIVATE_DATA_PTR_VARIABLE"
+    Value  = "NetWorkPrivateDataPtr"
+    Help  = "Varible name that used to store the address of NetWork Private Data collected during POST"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(OEM_CLOUDBOOT_DIR)/OemCloudBootEnable.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiNetworkPkg/AmiNetworkPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UefiBootManagerLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OemCloudBootOptionEnabled,"
+    Parent  = "ProcessProceedToBoot,"
+    InvokeOrder = AfterParent
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+
+ELINK
+    Name  = "OemCloudBootOptionEnabled,"
+    Parent  = "ProcessProceedToBootNow,"
+    InvokeOrder = AfterParent
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+
+ELINK
+    Name  = "CollectCustomHttpsBootOption,"
+    Parent  = "ProcessEnterSetupHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OemHttpsBootOptionDisabled,"
+    Parent  = "LEMCollectBootFlowInfoEntry,"
+    InvokeOrder = AfterParent
+    Token = "LEMCollectBootFlowInfo_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "OemCloudBootDisable"
+    File  = "OemCloudBootDisable.inf"
+    Package  = "LenovoModulePkg"
+    Token = "LEMCollectBootFlowInfo_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.OemCloudBootDisable"
+    Override  = "AmiModulePkg.Bds"
+    Token = "LEMCollectBootFlowInfo_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_HTTPS_BOOT_OPTION_DISABLED"
+    Value  = "1"
+    Help  = "If default HTTPs Boot Option(created in BDS with empty URI node) is disabled in boot sequence:\1:disabled;\0:not disabled"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CUSTOM_HTTPS_BOOT_DEFAULT_VALUE"
+    Value  = "0"
+    Help  = "Default value of HTTPs Boot setup items"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CLOUD_BOOT_SETUP_DEFAULT_VALUE"
+    Value  = "0"
+    Help  = "Default value of Lenovo Cloud Boot setup items"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NETWORKSTACK_IPV4_HTTP_SUPPORT"
+    Value  = "1"
+    Help  = "Token to set default value of HTTP_Ipv4 Support Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NETWORKSTACK_IPV6_HTTP_SUPPORT"
+    Value  = "1"
+    Help  = "Token to set default value of HTTP_Ipv6 Support Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "AmiModulePkg\AmiModulePkg.dec"
+    Parent  = "ADDITIONAL_HTTPBOOT_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_HTTPBOOT_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gAmiSetupVariableGuid"
+    Parent  = "ADDITIONAL_HTTPBOOT_GUIDS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiCompatibilityPkg/AmiCompatibilityPkg.dec"
+    Parent  = "ADDITIONAL_HTTP_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiDxeLib"
+    Parent  = "ADDITIONAL_HTTPBOOT_LIBRARY"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "SUPPORT_CACERT_IN_BUILDTIME"
+    Value  = "1"
+    Help  = "Token to support reading CA certificate from Bios and Save to Nvram "
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EMBEDDED_TLS_CA_CERTIFICATE_VARIABLE"
+    Value  = "EmbeddedTlsCaCertificate"
+    Help  = "Varible name that used to store build-in CERT, not show under setup and user can not delete it"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+
+TOKEN
+    Name  = "LENOVO_CLOUD_BOOT_DESCRIPTION"
+    Value  = "Lenovo Cloud"
+    Help  = "Boot option description of Lenovo Embedded function"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_CLOUD_BOOT_URI"
+    Value  = "download.lenovo.com/pccbbs/cdeploy/efi/boot.efi"
+    Help  = "URI of Lenovo Embedded function,not include <https://>"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HttpBootDxe_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable HttpBootDxe support in Project"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdAllowHttpConnections"
+    GuidSpace  = "gEfiNetworkPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "OEM_USERCACERT_GUID"
+    Value  = "11111111-2222-3333-4444-1234567890ab"
+    Help  = "Cacert GUID of the certificate file enrolled under setup"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CUSTOM_HTTPS_BOOT_MAX_NUMBER"
+    Value  = "6"
+    Help  = "Max number of Custom HTTPs Boot Description user can enrolled"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdSkipHostNameValidation"
+    GuidSpace  = "gEfiNetworkPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "1"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "FW_CLOUD_UPDATE_DEFAULT_VALUE"
+    Value  = "0"
+    Help  = "Default value of Lenovo Firmware Cloud Update setup items"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FIRMWARE_CLOUD_UPDATE_TIMEOUT"
+    Value  = "8"
+    Help  = "Seconds to wait user to press key before Firmware cloud update leveraging HTTPs Boot"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "AmiCryptoPkg\AmiCryptoPkg.dec"
+    Parent  = "ADDITIONAL_HTTPBOOT_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiBiosGuardMiscLib"
+    Parent  = "ADDITIONAL_HTTPBOOT_LIBRARY"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreOrphanHttpBootOptions,"
+    Parent  = "PreProcessBootOptions,"
+    InvokeOrder = BeforeParent
+    Help  = "Solution of EIP553113"
+End
+
+TOKEN
+    Name  = "WIN_VDI_BOOT_SETUP_DEFAULT_VALUE"
+    Value  = "0"
+    Help  = "Default value of Lenovo Cloud Boot setup items"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_WIN_VDI_BOOT_DESCRIPTION"
+    Value  = "Win VDI Boot"
+    Help  = "Boot option description of Lenovo Embedded function"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_WIN_VDI_BOOT_URI"
+    Value  = "efi.vtt11cloudservice.net/vtt11/vdidbg.efi"
+    Help  = "URI of Lenovo Embedded function,not include <https://>"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CACERT_FILE_GUID"
+    Value  = "{ 0x6F5D7177, 0x3917, 0x4F56, 0x8E, 0x68, 0x40, 0x0F, 0x57, 0x1E, 0x8A, 0xD1 }"
+    Help  = "GUID of the certificate file Cacert."
+    TokenType = Expression
+    TargetH = Yes 
+End
+
+TOKEN
+    Name  = "OEM_CACERT_FILE_GUID"    
+    Value  = "{ 0x8F1F671B, 0x07DB, 0x47A8, 0x85, 0xDC, 0x4C, 0x27, 0xA2, 0x97, 0x2A, 0xC2 }"
+    Help  = "GUID of the certificate file Cacert for WIN VDI Http Boot."
+    TokenType = Expression
+    TargetH = Yes 
+End
+
+ELINK
+    Name  = "{$(OEM_CACERT_FILE_GUID)},"
+    Parent  = "HTTPS_ROOTCERTIFICATE_LIST"
+    InvokeOrder = AfterParent
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+
+INFComponent
+    Name  = "OemCACert"
+    File  = "OemCACert/OemCACert.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End

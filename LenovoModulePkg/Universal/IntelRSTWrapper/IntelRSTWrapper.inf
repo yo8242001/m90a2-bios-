@@ -1,0 +1,83 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = IntelRSTWrapper
+MODULE_TYPE = DXE_DRIVER
+FILE_GUID = CA4BBCF2-B43D-4d8e-984B-56A4ECBA2A40
+ENTRY_POINT = IntelRSTWrapperEntryPoint
+
+[Sources]
+MapRstNvmeToPcieSlotTable.h
+IntelRSTWrapperMain.c
+MapRstNvmeToPcieSlot.c
+GetRstNvmeMapToPcieSlotTable.c
+BootOptionDispatch.c
+IntelRSTBootDevice.c
+EfiNVMePassThru.c
+EfiAtaPassThru.c
+BlockIo.c
+PciIo.c
+
+[LibraryClasses]
+AmiDxeLib
+UefiDriverEntryPoint
+DevicePathLib
+LEMBSPLib
+LEMBoardIdsLib
+
+[Protocols]
+gBdsAllDriversConnectedProtocolGuid
+gEfiAtaPassThruProtocolGuid
+gEfiNvmExpressPassThruProtocolGuid
+gEfiBlockIoProtocolGuid
+gEfiPciIoProtocolGuid
+gEfiDevicePathProtocolGuid
+gLEMBootOptionDispatchProtocolGuid
+gEfiLEMSataPortOverrideProtocolGuid
+gEfiLEMSataPortOverride2ProtocolGuid
+gCollectBootInfoProtocolGuid
+
+[Packages]
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+MdePkg/MdePkg.dec
+LenovoPkg/LenovoPkg.dec
+
+[Depex.common.DXE_DRIVER]
+TRUE
+
+

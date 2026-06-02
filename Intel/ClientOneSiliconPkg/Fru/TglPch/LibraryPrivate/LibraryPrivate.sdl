@@ -1,0 +1,65 @@
+TOKEN
+    Name  = "Fru_TglPch_LibraryPrivate_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Fru TglPch LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "HdaSocLib"
+    File  = "HdaSocLib/HdaSocLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "HdaSocLib"
+    Instance  = "ClientOneSiliconPkg.HdaSocLib"
+    ModuleTypes  = "PEIM"    
+End
+
+INFComponent
+    Name  = "HsioSocLibTgl"
+    File  = "HsioSocLib/HsioSocLibTgl.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "HsioSocLib"
+    Instance  = "ClientOneSiliconPkg.HsioSocLibTgl"
+End
+
+INFComponent
+    Name  = "PmcSocLib"
+    File  = "PeiDxeSmmPmcSocLib/PeiDxeSmmPmcSocLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PmcSocLib"
+    Instance  = "ClientOneSiliconPkg.PmcSocLib"
+End
+
+INFComponent
+    Name  = "PeiPchInitPreMemFruLib"
+    File  = "PeiPchInitPreMemFruLib/PeiPchInitPreMemFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchInitPreMemFruLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchInitPreMemFruLib"
+End
+
+INFComponent
+    Name  = "PeiUsbTypeCMapSupportLib"
+    File  = "PeiUsbTypeCMapSupportLib/PeiUsbTypeCMapSupportLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiUsbTypeCMapSupportLib"
+    Instance  = "ClientOneSiliconPkg.PeiUsbTypeCMapSupportLib"
+    ModuleTypes  = "PEIM"    
+End
+

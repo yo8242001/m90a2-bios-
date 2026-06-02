@@ -1,0 +1,66 @@
+TOKEN
+	Name  = "AMI_SGX_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable AMI SGX function that assist Intel SGX feature in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "AMI_SGX_DIR"
+	Path  = "AmiCpuModulePkg\Dxe\AmiSgxDxe"
+End
+
+INFComponent
+	Name  = "AmiSgxDxe"
+	File  = "Dxe/AmiSgxDxe/AmiSgxDxe.inf"
+	Package  = "AmiCpuModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "AmiSgxPreserveLib"
+	File  = "Dxe/AmiSgxDxe/AmiSgxPreserveLib.inf"
+	Package  = "AmiCpuModulePkg"
+End
+
+LibraryMapping
+	Class  = "AmiSgxPreserveLib"
+	Instance  = "AmiCpuModulePkg.AmiSgxPreserveLib"
+End
+
+LibraryMapping
+	Class  = "NULL"
+	Instance  = "AmiCpuModulePkg.AmiSgxPreserveLib"
+	Override  = "AmiModulePkg.SmiFlash"
+End
+
+ELINK
+	Name  = "PreserveSgxData,"
+	Parent  = "SMIFlashPreUpdateList"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "RestoreSgxData,"
+	Parent  = "SMIFlashEndUpdateList"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(AMI_SGX_DIR)/AmiSgxTseHook.c"
+	Parent  = "TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "AmiSgxSavedConfigChanges,"
+	Parent  = "SavedConfigChangesHook,"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "gCpuSetupVariableGuid"
+	Parent  = "ADDITIONAL_AMITSE_Guids"
+	InvokeOrder = AfterParent
+End

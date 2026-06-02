@@ -1,0 +1,113 @@
+//--------------------------------------------------------------
+//  OemExBootOrder Implement Guide
+//--------------------------------------------------------------
+
+//--------------------------------------------------------------
+OEM NEED PORTING PART: 
+
+\LenovoPkg\Universal\OemExBootOrder\OemExBootOrderDefault.c
+
+If add a new device(such as SATA7) to boot sequence,please add related device type
+{OEM_SATA_PORT7,...} to BOOT_ORDER_ITEM table.
+If remove a device(such as network 4) from boot sequence,please remove/mark related device
+type {NETWORK_04,...} from BOOT_ORDER_ITEM table.
+If change some device boot sequence,please move related device type item to right place.
+(such as set usb key as first boot device,move {OEM_USB_KEY,....} in the front of table.
+
+!! when porting on board M.2/NVME driver,need set related BOOT_ORDER_ITEM.Device to 1.
+
+Please modify four tables together.
+
+gDefaultPrimaryBootSequenceItem_Porting[]     -> Primary boot sequence display
+gDefaultErrorBootSequenceItem_Porting[]       -> Error boot sequence display
+gDefaultAutomaticBootSequenceItem_Porting[]   -> Automatic boot sequence display
+gDefaultManufactureBootSequenceItem_Porting[] -> Manufacture boot sequence display
+//--------------------------------------------------------------
+
+
+//--------------------------------------------------------------
+//  DrawOEMPopupMenu module part
+//--------------------------------------------------------------
+  This part handle F12 show boot option
+  
+  Belwo are F12 popup menu rule
+//1. Device only have legacy boot option
+
+DEVICE TYPE                  // CAN'T BE SELECTED OR BOOT
+   |_ LEGACY: BOOT OPTION    // CAN SELECT AND BOOT
+
+Sample: USB KEY                   // CAN'T BE SELECTED OR BOOT
+   		|_ LEGACY: SanDisk        // CAN SELECT AND BOOT
+
+//2. Device only have legacy adn uefi boot option
+DEVICE TYPE 
+   |_ LEGACY: BOOT OPTION  
+   |_ UEFI: BOOT OPTION
+
+Sample:	SATA1                          // CAN'T BE SELECTED OR BOOT
+   		|_ LEGACY: WD500G HD           // CAN SELECT AND BOOT
+   		|_ UEFI: Windows Boot Manager  // CAN SELECT AND BOOT
+
+//3. Device have one or more uefi boot option
+DEVICE TYPE 
+   |_ UEFI: BOOT OPTION  
+
+DEVICE TYPE 
+   |_ UEFI: BOOT OPTION  
+   |_ UEFI: BOOT OPTION
+
+Sample1: SATA1 
+   		 |_ UEFI: Windows Boot Manager
+
+Sample2: NETWORK 1
+   		 |_ UEFI: IP4 xxxx
+         |_ UEFI: IP6 xxxx
+
+//--------------------------------------------------------------
+//  OemExBootOrderLib module part
+//--------------------------------------------------------------
+   The main is creating variable "ExPrimaryBootOrder" ... ,show F12 popup menu ,
+   setup boot sequence. And this part is not handle identify bootxxxx. The function of identifying 
+   bootxxxx is in "Collect All Boot Flow Device Info" component.
+
+//1. BootOrdListBox.c
+Setup key action and display related function.
+
+//2. UpdateBootOrderToHii.c
+Update string to hii datebase for setup display.
+    
+//3. ExBootOrderLib.c
+Supply some common services.
+
+//4. CreateExBootOrder.c
+Create "ExPrimaryBootOrder" .."ExManufactureBootOrder" Variable,get 
+boot option by gLemBootInfoList.
+
+//5. CreateExBootOrderNewUni.c
+Update boot option type name by gLemBootInfoList,if not be update or
+use defatult.LEM20.02.05 support replace SLOT NAME.
+
+//6. OemExBootOrderDefault.c
+Default boot item.
+
+//6. ResetBootOrderLast.c
+Reset "BOOTORDER" variable by boot sequence.
+
+//--------------------------------------------------------------
+//  OemRaidSequenceByPort module part
+//--------------------------------------------------------------
+  Token:  Name  = "SUPPORT_RAID_BY_PORT"  
+  This part is used for collect raid volume if project support raid sata port
+  mapping.(need both option rom and efi protocol support). Than create a 
+  variable base on OemRaidDiskInfo module part, than pass to CreateExBootOrder.c.
+  
+NOTE: !!! Please make sure the define exactly match your project
+  \LenovoPkg\Include\Library\LEMCSPLib.h
+  
+    #define L_SATA0_BUS 0x00
+    #define L_SATA0_DEV 0x17
+    #define L_SATA0_FUN 0x00
+    #define L_SATA1_BUS 0x00
+    #define L_SATA1_DEV 0x17
+    #define L_SATA1_FUN 0x00
+  

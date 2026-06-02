@@ -1,0 +1,52 @@
+TOKEN
+    Name  = "Hda_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Hda LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeHdaPolicyLib"
+    File  = "DxeHdaPolicyLib/DxeHdaPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeHdaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeHdaPolicyLib"
+End
+
+INFComponent
+    Name  = "PeiHdaInitLib"
+    File  = "PeiHdaInitLib/PeiHdaInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHdaInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiHdaInitLib"
+End
+
+INFComponent
+    Name  = "PeiHdaLib"
+    File  = "PeiHdaLib/PeiHdaLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHdaLib"
+    Instance  = "ClientOneSiliconPkg.PeiHdaLib"
+End
+
+INFComponent
+    Name  = "PeiHdaPolicyLib"
+    File  = "PeiHdaPolicyLib/PeiHdaPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHdaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiHdaPolicyLib"
+    ModuleTypes  = "PEIM"
+End

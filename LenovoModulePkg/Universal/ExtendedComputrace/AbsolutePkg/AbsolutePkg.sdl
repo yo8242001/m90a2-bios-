@@ -1,0 +1,431 @@
+TOKEN
+    Name  = "Absolute_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMAbsolutePkg support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Token = "Computrace_Version" "=" "2"
+End
+
+TOKEN
+    Name  = "ABT_TEST_PRODUCTION_MODULE"
+    Value  = "1"
+    Help  = "0 - Abt Test Module, offline test; 1 - Abt Production Module, online test"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- LEM ABT DEBUG Start --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name = "LEM_ABT_DEBUG_ENABLE"
+    Value = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Help = "Enable LENOVO ABT debug\n"
+End
+
+TOKEN
+    Name = "LEM_ABT_DEBUG_ONLY"
+    Value = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Help = "only Lenovo ABT DEBUG, remove LEM_DEBUG"
+End
+
+TOKEN
+    Name = "LEM_DEBUG_ENABLE"
+    Value = "1"
+    TokenType = Boolean
+    Help = "1 to enable LENOVO module debug, 0 to disable LENOVO module debug\nIt set FIFO in SerialIo.c file to make serial work\n"
+    TargetH = Yes
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name = "LEM_ABT_DEBUG"
+    Value = "_DEBUG"
+    TokenType = Expression
+    TargetH = Yes
+    Help = "Set it to debug code\n"
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name = "LEM_ABT_DEBUG"
+    Value = " "
+    TokenType = Expression
+    TargetH = Yes
+    Help = "Set it to debug code\n"
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "LEM_DEBUG"
+    Value = " "
+    TokenType = Expression
+    TargetH = Yes
+    Help = "Set it to debug code\n"
+    TOKEN = "LEM_ABT_DEBUG_ONLY" "=" "1"
+End
+
+TOKEN
+    Name  = "-- LEM ABT DEBUG End --"
+    TokenType = Integer
+End
+
+#\CryptoPkg\CryptoPkg.sdl
+#TOKEN clone and override
+TOKEN
+    Name  = "CRYPTO_RUNTIME_DRIVER_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes    
+End
+
+TOKEN
+    Name  = "LenovoComputraceefiInstnats"
+    Value  = "1"
+    Help  = " \0-not include Lenovo Computrace efiInstnats,\1-include Lenovo Computrace efiInstnats"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ABT_OEM_NAME"
+    Value  = "Abt"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ABT_CRYPTO_SUITE"
+    Value  = "RsaOaepSha256"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ABT_OEM_PLATFORM_NAME"
+    Value  = "Demo_Platform"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ABT_AGENT_INSTALLER"
+    Value  = "efiinstnats"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "ABSOLUTE_DIR"
+End
+
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentIA32TestInstaller.txt"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentIA32TestInstaller.txt"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentIA32ProductionInstaller.txt"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentIA32ProductionInstaller.txt"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "LEM_FV_DATA"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentIA32TestInstaller.txt"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "LEM_FV_DATA"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentIA32ProductionInstaller.txt"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+End
+
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentX64TestInstaller.txt"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentX64TestInstaller.txt"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentX64ProductionInstaller.txt"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentX64ProductionInstaller.txt"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "LEM_FV_DATA"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentX64TestInstaller.txt"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+End
+FFS_FILE
+    Name  = "OEMSpecifiedAgentInstaller"
+    FD_AREA  = "LEM_FV_DATA"
+    FILE_Stmt  = "$(ABSOLUTE_DIR)\OEMSpecifiedAgentX64ProductionInstaller.txt"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+End
+
+INFComponent
+    Name  = "AbsoluteDxe"
+    File  = "AbsoluteDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\Abt\Demo_EdkiiProt\Bin\RELEASE\IA32\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+End
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XWIS\Bin\RELEASE\IA32\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+End
+
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XWIS-Test\Bin\RELEASE\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+End
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XWIS-Test\Bin\DEBUG\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XWIS\Bin\RELEASE\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+End
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XWIS\Bin\DEBUG\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "1"
+End
+
+
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XVZN-Test\Bin\RELEASE\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+End
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XVZN-Test\Bin\DEBUG\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "0"
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XVZN\Bin\RELEASE\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+End
+INFComponent
+    Name  = "AbtDxe"
+    File  = "Platforms\LNVCN-TC\XVZN\Bin\DEBUG\X64\AbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "ABT_TEST_PRODUCTION_MODULE" "=" "1"
+    TOKEN = "LEM_ABT_DEBUG_ENABLE" "=" "1"
+End
+
+
+INFComponent
+    Name  = "AbtSetup"
+    File  = "Bin/RELEASE/IA32/AbtSetup.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "0"
+End
+INFComponent
+    Name  = "AbtSetup"
+    File  = "Bin/RELEASE/X64/AbtSetup.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AbtSmm"
+    File  = "Bin/RELEASE/IA32/AbtSmm.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "X64_SUPPORT" "=" "0"
+End
+INFComponent
+    Name  = "AbtSmm"
+    File  = "Bin/RELEASE/X64/AbtSmm.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AbtExtendedMessageProtocol"
+    File  = "Extras/AbtExtendedMessageProtocol/AbtExtendedMessageProtocol.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AbsoluteActivateDxe"
+    File  = "AbsoluteActivateDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+
+
+INFComponent
+    Name  = "AbtCryptoLibAbtCryptoProtocol"
+    File  = "Library/AbtCryptoLib/AbtCryptoLibAbtCryptoProtocol.inf"
+    Package  = "AbsolutePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+  Class  = "AbtCryptoLib"
+   Instance  = "AbsolutePkg.AbtCryptoLibAbtCryptoProtocol"
+   ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AbtCryptoLibBaseCryptLib"
+    File  = "Library/AbtCryptoLib/AbtCryptoLibBaseCryptLib.inf"
+    Package  = "AbsolutePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "AbtCryptoLib"
+    Instance  = "AbsolutePkg.AbtCryptoLibBaseCryptLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AbtCryptoDriver"
+    File  = "AbtCryptoDriver/AbtCryptoDriver.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+#CPT SUPPRESS
+ELINK
+    Name  = "{ 0x523DF4C5, 0x289B, 0x49BF, { 0xBF, 0xAE, 0x5B, 0xA3, 0xB5, 0x11, 0xF1, 0x7B } },"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    InvokeOrder = AfterParent
+End
+#CPT SUPPRESS
+

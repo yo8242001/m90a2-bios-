@@ -1,0 +1,165 @@
+;******************************************************************************
+;******************************************************************************
+;**                                                                          **
+;**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+;**                                                                          **
+;**                           All Rights Reserved.                           **
+;**                                                                          **
+;**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+;**                                                                          **
+;**                         Phone (86)-512-57360204                          **
+;**                                                                          **
+;******************************************************************************
+;******************************************************************************
+;******************************************************************************
+;**                                                                          **
+;**                     (C)Copyright 1984-2009  Lenovo Group                 **
+;**                                                                          **
+;**                               All Rights Reserved                        **
+;**                                                                          **
+;**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+;**                                                                          **
+;**                            Phone: 86-10-58868888                         **
+;**                                                                          **
+;******************************************************************************
+;******************************************************************************
+;
+;******************************************************************************
+; $Header:\LenovoPkg\Universal\WarmResetFlag\DOS\WarmResetFlagDOS.asm   2012/12/4 11:28:41  DerekLun$
+;
+; $Revision: 1 $
+;
+; $Date: 2012/12/4 11:28:53 $
+;******************************************************************************
+; Revision History
+; ----------------
+; $Log:\LenovoPkg\Universal\WarmResetFlag\DOS\WarmResetFlagDOS.asm $
+;
+; 1. 2012/12/4 11:00:11 lucifer $
+;   Initial Version.
+; 
+;******************************************************************************
+;<AMI_FHDR_START>
+;
+; Name:  WarmResetFlagDOS.asm
+;
+; Description:    
+;        
+;<AMI_FHDR_END>
+;******************************************************************************
+
+    INCLUDE token.equ
+.386p
+
+CSMOEM_CSEG SEGMENT PARA PUBLIC 'CODE' USE16
+    ASSUME cs:CSMOEM_CSEG, ds:CSMOEM_CSEG
+
+OldIntHandler    LABEL DWORD
+    IntSegSav    dw    0
+    IntOfsSav    dw    0
+
+WarmResetINT09 PROC NEAR PUBLIC
+    pushf
+    pushad
+    push    es
+    push    di
+
+    push    40h
+    pop     es
+    
+    push    17h
+    pop     di
+;;Check press CTRL && ALT Key.   
+    mov     al, byte ptr es:[di]
+    and     al, 0ch
+    cmp     al, 0ch
+
+    pop     di
+    pop     es
+    popad         
+
+    jne     DoneExit
+
+;;Check press DEL key.    
+    pushad    
+    mov     dx, 60h
+    in      al, dx
+    cmp     al, 53h
+    popad
+
+    je      HddRstDosPartInt09
+
+DoneExit:
+    popf
+
+    jmp    DWORD PTR cs:[OldIntHandler]
+
+;;CTRL and ALT press.
+HddRstDosPartInt09::
+    pushad    
+
+;;Trap SMI to set Reset flag from Dos.
+    mov     dx, MKF_SW_SMI_IO_ADDRESS
+    mov     al, MKF_WARM_RESET_FLAG_SMI_VALUE
+    out     dx, al
+
+;;Reset System.
+;;IF MKF_LEM_HDDSECURITY_SUPPORT
+    mov     al, MKF_CMOS_REST_TYPE_FLAG
+    mov     dx, 72h
+    out     dx, al  
+    mov     dx, 73h
+    in      al, dx
+    cmp     al, MKF_CMOS_REST_TYPE_FLAG
+    je      ColdRest
+WarmRest:
+    mov     dx, 0cf9h
+    in      al, dx
+    and     al, 0f9h
+    or      al, 06h
+    out     dx, al
+    hlt
+ColdRest: 
+    mov     dx, 0cf9h
+    in      al, dx
+    and     al, 0f9h
+    or      al, 0eh    
+    out     dx, al
+    hlt
+;;ENDIF    
+    popad    
+    
+    popf
+    jmp    DWORD PTR cs:[OldIntHandler]
+
+WarmResetINT09 endp
+
+CSMOEM_CSEG ENDS
+
+END
+
+;******************************************************************************
+;******************************************************************************
+;**                                                                          **
+;**                     (C)Copyright 1984-2009  Lenovo Group                 **
+;**                                                                          **
+;**                               All Rights Reserved                        **
+;**                                                                          **
+;**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+;**                                                                          **
+;**                            Phone: 86-10-58868888                         **
+;**                                                                          **
+;******************************************************************************
+;******************************************************************************
+;******************************************************************************
+;**                                                                          **
+;**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+;**                                                                          **
+;**                           All Rights Reserved.                           **
+;**                                                                          **
+;**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+;**                                                                          **
+;**                         Phone (86)-512-57360204                          **
+;**                                                                          **
+;******************************************************************************
+;******************************************************************************

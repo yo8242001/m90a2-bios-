@@ -1,0 +1,141 @@
+TOKEN
+	Name  = "SWSMI_534D0040_SAMPLE"
+	Value  = "1"
+	Help  = "Main switch to enable 534D0040 support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Token = "SWSMI_534D0040_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "SWSMI_534D0040_SAMPLE_DIR"
+End
+
+ELINK
+    Name  = "$(SWSMI_534D0040_SAMPLE_DIR)/ChangeSetupItemBySwSmi.c"
+    Parent  = "LNV_OEM_SWSMI_LIB_SOURCES"
+    InvokeOrder = AfterParent
+End
+
+#EIP575945 [USI][Lenovo-AIO][M90a2] SRWINX64.EXE test fail. >>
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0x05, LEMChangePreAllocatedMemSizeItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+#EIP575945 [USI][Lenovo-AIO][M90a2] SRWINX64.EXE test fail. <<
+
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0x0C, LEMChangeSataConfigurationModeItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0x10, LEMChangeMEStateSetupItem),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0x24, LEMChangeTheItemWindowsModernStandby),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xA3, LEMChangesSataConfigurationModeItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xA5, LEMChangeAfterPowerLossItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xA6, LEMChangeCardReaderItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xA9, LEMChangeHDDHotPlugItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xAB, LEMChangeThunderBoltCardLocationItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xAC, LEMChangexHCIModeItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xAD, LEMChangeMMIOHBaseItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xAE, LEMChangePCIESlotXItemValue),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xAF, LEMSetBiosSetupSettingSurroundView),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xFD, LEMChangeMisc0Setting),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xFE, LEMChangeMisc1Setting),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OEM_SWSMI_SUB_FUNCTION_CALLBACK(0x534D0040, 0xFF, LEMChangeMisc2Setting),"
+    Parent  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = AfterParent
+End
+
+#EIP573531 [USI][Lenovo-AIO][M90a-2][Internal] Sr tool SMI porting. >>
+ELINK
+    Name  = "gMeSetupVariableGuid"
+    Parent  = "LNV_OEM_SWSMI_LIB_GUIDS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "LNV_OEM_SWSMI_LIB_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPchSetupVariableGuid"
+    Parent  = "LNV_OEM_SWSMI_LIB_GUIDS"
+    InvokeOrder = AfterParent
+End
+#EIP573531 [USI][Lenovo-AIO][M90a-2][Internal] Sr tool SMI porting. <<
+
+ELINK
+    Name  = "$(SWSMI_534D0040_SAMPLE_DIR)/SrToolF9StoreRestore.c"
+    Parent  = "SWSMI_534D0040_SOURCES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OemBeforeSrToolF9LoadDefaultList,"
+    Parent  = "BeforeSrToolF9LoadDefaultList"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OemAfterSrToolF9LoadDefaultList,"
+    Parent  = "AfterSrToolF9LoadDefaultList"
+    InvokeOrder = AfterParent
+End

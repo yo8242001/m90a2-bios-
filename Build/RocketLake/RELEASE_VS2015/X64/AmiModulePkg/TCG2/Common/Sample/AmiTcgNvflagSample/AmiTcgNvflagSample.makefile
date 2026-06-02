@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\TCG2\Common\Sample\AmiTcgNvflagSample\Makefile

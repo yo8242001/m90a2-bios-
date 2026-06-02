@@ -1,0 +1,179 @@
+#Lenovo_eModule_Files_Override Start
+TOKEN
+    Name  = "OEMROMID_WRAPPER_SUPPORT"
+    Value  = "1" 
+    Help  = "Switch for Enabling OEM ROM ID Checking support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes  
+    TargetMAK = Yes  
+    TargetH = Yes
+    Master = Yes
+    Token = "LenovoRomId_SUPPORT" "=" "1"
+End
+#Lenovo_eModule_Files_Override End
+
+TOKEN
+    Name  = "OEMROMID_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OEM ROM ID Checking support in the project"
+    TokenType = Boolean
+#Lenovo_eModule_Files_Override-    Master = Yes
+	Token = "OFBD_FOR_ARM_SUPPORT" "=" "0"
+End
+
+TOKEN
+	Name  = "[OEM ROM ID Sample Code Section]"
+	Help  = "See detail description in each token's help box."
+	TokenType = Expression
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "OEM_ROM_ID_SAMPLE_TEST"
+	Value  = "1"
+	Help  = "Test OEM ROM ID Function"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OEM_ROM_ID_Address"
+#Lenovo_eModule_Files_Override-	Value  = "083000h"
+#Lenovo_eModule_Files_Override Start
+	Value  = "$(LenovoRomId_Address)"
+#Lenovo_eModule_Files_Override End
+	Help  = "OEM ROM ID Address."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+End
+#CastlePeakWS
+#TOKEN
+#    Name  = "OEM_ROM_ID_Address"
+#    Value  = "$(LenovoRomId_Address) - $(FLASH_ADDRESS)"
+#    Help  = "OEM ROM ID Address."
+#    TokenType = Integer
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+#End
+
+TOKEN
+	Name  = "OEM_ROM_ID_MAJOR"
+#Lenovo_eModule_Files_Override Start	
+#Lenovo_eModule_Files_Override- Value  = "ORI_AAAA"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)"
+#Lenovo_eModule_Files_Override End	
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+End
+
+TOKEN
+	Name  = "OEM_ROM_ID_MINOR"
+	Value  = "K101"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+End
+
+TOKEN
+	Name  = "OEM_ROM_ID_SUB"
+#Lenovo_eModule_Files_Override--	Value  = "00001h"
+#Lenovo_eModule_Files_Override--	TokenType = Integer
+#Lenovo_eModule_Files_Override Start
+	Value  = "$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+	TokenType = Expression
+#Lenovo_eModule_Files_Override End	
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+End
+
+#EIP502699 >>
+TOKEN
+	Name  = "OEM_ROM_ID_SUB"
+#Lenovo_eModule_Files_Override--	Value  = "00001h"
+#Lenovo_eModule_Files_Override--	TokenType = Integer
+#Lenovo_eModule_Files_Override Start
+	Value  = "$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)"
+	TokenType = Expression
+#Lenovo_eModule_Files_Override End	
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+	Token = "Odm_Test_String_Support" "=" "1"
+End
+#EIP502699 <<
+TOKEN
+	Name  = "OEM_ROM_ID_SIZE"
+	Value  = "10h"
+	Help  = "OEM ROM ID Length depends on size of Major, Minor, Sub version IDs."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+End
+
+PATH
+	Name  = "OFBD_OEMROMID_DIR"
+End
+
+ELINK
+	Name  = "$(OFBD_OEMROMID_DIR)/OemRomId.h"
+	Parent  = "OFBD_FUNC_INCLUDE_FILES"
+	InvokeOrder = BeforeParent
+End
+
+ELINK
+	Name  = "$(OFBD_OEMROMID_DIR)/OemRomId.c"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "OEMROMIDEntry,"
+	Parent  = "OFBD_INIT_FUNC_LIST"
+#Lenovo_eModule_Files_Override--	Token = "OEMROMID_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+#Lenovo_eModule_Files_Override Start
+TOKEN
+    Name  = "OEM_ROM_ID"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)" 
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+End
+#EIP502699 >>
+TOKEN
+    Name  = "OEM_ROM_ID"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)" 
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OEM_ROM_ID_SAMPLE_TEST" "=" "1"
+    Token = "Odm_Test_String_Support" "=" "1"
+End
+#EIP502699 <<
+
+## //NEED OEM+ODM Porting!!!
+TOKEN
+    Name  = "PERDISCPT_CONTROL_VERSION"
+    Value  = "35"
+    Help  = "2 decimal digits only. (01,02,03..99)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "01,02,03..99"
+    Token = "LEM_COMPUTRACE_API_SUPPORT" "=" "1"
+End
+#Lenovo_eModule_Files_Override End
+

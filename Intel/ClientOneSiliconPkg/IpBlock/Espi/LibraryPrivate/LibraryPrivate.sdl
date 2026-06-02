@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "Espi_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Espi LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmEspiAccessPrivateLib"
+    File  = "PeiDxeSmmEspiAccessPrivateLib/PeiDxeSmmEspiAccessPrivateLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "EspiAccessPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmEspiAccessPrivateLib"
+End
+
+INFComponent
+    Name  = "PeiEspiInitLib"
+    File  = "PeiEspiInitLib/PeiEspiInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiEspiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiEspiInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiEspiPolicyLib"
+    File  = "PeiEspiPolicyLib/PeiEspiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiEspiPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiEspiPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiLpcLib"
+    File  = "PeiLpcLib/PeiLpcLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiLpcLib"
+    Instance  = "ClientOneSiliconPkg.PeiLpcLib"
+    ModuleTypes  = "PEIM"
+End
+

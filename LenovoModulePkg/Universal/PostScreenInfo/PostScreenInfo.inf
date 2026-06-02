@@ -1,0 +1,55 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = PostScreenInfo
+  FILE_GUID                      = 077700FC-1F81-4fd2-8EA8-BE9258884D45
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = PostScreenInfoEntry
+  
+[Sources]
+  PostScreenInfo.c
+  PostScreenInfo.h
+ 
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  LEMCSPLib
+
+[Protocols]
+  gEfiDevicePathProtocolGuid
+#//KBL_OVERRIDE  gDiskInfoProtocolGuid
+  gCollectBootInfoProtocolGuid
+  gEfiLEMSataPortOverrideProtocolGuid
+  gEfiLEMSataPortOverride2ProtocolGuid
+  gMiscFunctionPortingProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+  gEfiLEMDiskRelated2ProtocolGuid
+  gEfiBootManagerPolicyProtocolGuid           ##EIP586045 
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+
+[Depex.common.DXE_DRIVER]
+  TRUE                                         ##EIP586045

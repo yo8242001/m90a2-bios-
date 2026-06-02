@@ -1,0 +1,47 @@
+TOKEN
+	Name  = "HdpEraseUnit_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+    TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable HdpEraseUnit support in Project"
+End
+
+PATH
+    Name  = "HDD_ERASE_UNIT_DIR"
+End
+
+TOKEN
+    Name  = "ENTER_TO_SETUP_VALUE"
+    Value  = "0x55"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(HDD_ERASE_UNIT_DIR)/HdpEraseUnit.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "HdpEraseUnitFormCallBack,"
+    Parent  = "PasswordFormCallbackHook"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiSbMiscLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(HDD_ERASE_UNIT_DIR)\HdpEraseSetupTokens.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+

@@ -1,0 +1,64 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SwSmi534D0640
+  FILE_GUID                      = B4571193-961A-4d20-A111-91C8B024ED79
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = BiosSwSmi534D0640EntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../BiosSwSmiCommon.c
+  ../BiosSwSmiCommon.h
+  SwSmi534D0640.c
+  SwSmi534D0640.h
+  MicrocodeUpdateSWSMI.c
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  AmiBufferValidationLib
+  
+[Protocols]
+  gEfiSmmBase2ProtocolGuid
+  gEfiOemSwSmiDispatchProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+
+[Guids]
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid       AND
+  gEfiOemSwSmiDispatchProtocolGuid

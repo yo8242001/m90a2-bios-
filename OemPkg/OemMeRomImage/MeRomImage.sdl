@@ -1,0 +1,415 @@
+TOKEN
+    Name  = "OEM_ME_ROM_IMAGE_BUILD_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "OEM_ROMIMAGE_PRIVATE_MEBX"
+    Value  = "1"
+    Help  = "On/Off Use ROM Image provide MEBX."
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ME_ROM_IMAGE_BUILD_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Desktop SKU Build ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "====== Oem Configure ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "OemME_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Oem_NAME"
+    Value  = "Oem_ver$(CRB_PROJECT_MINOR_VERSION)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_ID"
+    Value  = "M2R"
+    Help  = "exactly 3 characters;Provided by Lenovo;Mxx for ThinkCentre;Oxx for IdeaCentre"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_TYPE"
+    Value  = "KT"
+    Help  = "exactly 2 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_VERSION"
+    Value  = "12"
+    Help  = "2 decimal digits only. (01,02,03..99)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+
+TOKEN
+    Name  = "Lenovo_SubVersion"
+    Value  = "A"
+    Help  = "exactly 1 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Oem_NAME"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Help  = "For naming Formal Project name"
+    Token = "OemME_SUPPORT" "=" "1"
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Oem_BUILD_SET"
+    Value  = "-f $(Me_Oem_Xml) $(FitDefDir) $(OverrideMeFwBin) $(OverridePMCBin) $(OverrideGbEBin)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Oem_BUILD_CMD"
+    Value  = "$(FITC_BUILD_SET_1)$(Oem_NAME)$(FITC_BUILD_SET_2) $(Oem_BUILD_SET)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Oem_BUILD_CMD_UNSIGNED"
+    Value  = "$(FITC_BUILD_SET_1)$(Oem_NAME)$(FITC_BUILD_SET_3) $(Oem_BUILD_SET)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "$(Oem_BUILD_CMD) $(EOL)"
+    Parent = "FITC_BUILD_RULES"
+    InvokeOrder = AfterParent
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "$(Oem_BUILD_CMD_UNSIGNED) $(EOL)"
+    Parent = "FITC_BUILD_RULES_UNSIGNED"
+    InvokeOrder = AfterParent
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+#EIP507638 [USI][Lenovo-AIO][M90a][11A] Update ME 14.0.25.7228 >>*
+#EIP504986 [USI][Lenovo-AIO][M90a] [09A] Update ME 14.0.21.7227 >>*
+TOKEN
+    Name  = "Me_Oem_Xml"
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)\XmlFiles\Corp\M90a_poweron_0731AMI.xml"
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)\XmlFiles\Corp\M90a_1104_0107.xml"
+	Value  = "$(OEM_ME_ROM_IMAGE_DIR)\XmlFiles\Corp\M90a_1120_LI_0224.xml"
+    TokenType = File
+    TargetMAK = Yes
+    Token = "OemME_SUPPORT" "=" "1"
+End
+
+##EIP510474 [USI][Lenovo-AIO][M90a][13A] M838 update ME XML >>*
+TOKEN
+    Name  = "Me_Oem_Xml"    
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)\XmlFiles\Corp\M90a_poweron_0731RTK.xml"
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)\XmlFiles\Cons\M838_1104_0103_RTK.xml"
+	Value  = "$(OEM_ME_ROM_IMAGE_DIR)\XmlFiles\Cons\M838_1120_0224_RTK.xml"
+    TokenType = File
+    TargetMAK = Yes
+    Token = "NetworkDeviceSelect" "=" "1"
+    Token = "OemME_SUPPORT" "=" "1"
+End
+##EIP510474 [USI][Lenovo-AIO][M90a][13A] M838 update ME XML <<*
+#EIP504986 [USI][Lenovo-AIO][M90a] [09A] Update ME 14.0.21.7227 <<*
+#EIP507638 [USI][Lenovo-AIO][M90a][11A] Update ME 14.0.25.7228 <<*
+
+TOKEN
+    Name  = "====== Fitc Build Configuration ======"
+    TokenType = Expression
+End
+
+PATH
+    Name = "OEM_ME_ROM_IMAGE_DIR"
+End
+
+ELINK
+    Name = "FITC_BUILD_RULES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name = "FITC_BUILD_RULES_UNSIGNED"
+    InvokeOrder = ReplaceParent
+End
+
+
+TOKEN
+    Name  = "FITC_BUILD_BATCH"
+    Value  = "$(BUILD_DIR)\FitcBuild.bat"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FITC_OUTIMAGE_MAP_FILE"
+    Value  = "$(OEM_ME_ROM_IMAGE_DIR)/Build/OutImage.map"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FITC_BUILD_SET_1"
+    Value  = " call $(MeFitKit) $(OutImgPath)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FITC_BUILD_SET_2"
+    Value  = ".bin -b $(OverrideBiosRom)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FITC_BUILD_SET_3"
+    Value  = ".bin -b -bios $(PROJECT_TAG)$(PROJECT_MAJOR_VERSION)$(PROJECT_MINOR_VERSION).rom"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+#TOKEN
+#    Name  = "MeFitKit"
+#    Value  = "$(OEM_ME_ROM_IMAGE_DIR)\\FITC\\Cons\\fit.exe"
+#    TokenType = File
+#    TargetMAK = Yes
+#End
+
+TOKEN
+    Name  = "MeFitKit"
+    Value  = "$(OEM_ME_ROM_IMAGE_DIR)\\FITC\\Corp\\fit.exe"
+    TokenType = File
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "OverrideBiosRom"
+    Value  = "-bios $(AMI_ROM)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "SecureMod_SUPPORT" "=" "0"
+    Token = "LenovoPKG_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "OverrideBiosRom"
+    Value  = "-bios $(FWCAPSULE_FILE_NAME)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "SecureMod_SUPPORT" "=" "1"
+    Token = "LenovoPKG_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "OverrideBiosRom"
+    Value  = "-bios $(LENOVO_RECOVERY_ROM)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+
+
+#EIP507638 [USI][Lenovo-AIO][M90a][11A] Update ME 14.0.25.7228 >>*
+#EIP504986 [USI][Lenovo-AIO][M90a] [09A] Update ME 14.0.21.7227 >>*
+TOKEN
+    Name  = "ME_FwBin"
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)\\ME\\Corp\\CSME_FW_Corporate_14.0.21.7227.bin"
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)\\ME\\Corp\\CSME_FW_Corporate_14.0.30.1104_Production.bin"
+	Value  = "$(OEM_ME_ROM_IMAGE_DIR)\\ME\\Corp\\CSME_FW_Corporate_14.0.31.1120_Production.bin"
+    TokenType = File
+    TargetMAK = Yes
+End
+#EIP504986 [USI][Lenovo-AIO][M90a] [09A] Update ME 14.0.21.7227 <<*
+#EIP507638 [USI][Lenovo-AIO][M90a][11A] Update ME 14.0.25.7228 <<*
+
+TOKEN
+    Name  = "OverrideMeFwBin"
+    Value  = "-me $(ME_FwBin)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ME_PMCBin"
+    Value  = "$(OEM_ME_ROM_IMAGE_DIR)/PMC/CML_H_PMC_140.02.01.1007_prod.bin"
+    #Value  = "$(OEM_ME_ROM_IMAGE_DIR)/PMC/CNPH_B_PMC_300.2.11.1021_Prod.bin
+    TokenType = File
+    TargetMAK = Yes
+End
+#EIP498942 [USI][Lenovo-AIO][M90a][05A]Update ME 14.0.21.7223 <<*
+
+TOKEN
+    Name  = "OverridePMCBin"
+    Value  = "-pmcp $(ME_PMCBin)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+#//EIP495079 [USI][Lenovo-AIO][M90a] Some devices SSID and SSVID are incorrect. >>*
+TOKEN
+    Name  = "Oem_GBE"
+    Value  = "$(OEM_ME_ROM_IMAGE_DIR)/GBE/M90a_0826.bin"
+    TokenType = File
+    TargetMAK = Yes
+End
+#//EIP495079 [USI][Lenovo-AIO][M90a] Some devices SSID and SSVID are incorrect. <<*
+
+TOKEN
+    Name  = "EFIMebx_FILE_PATH"
+    Value  = "$(OEM_ME_ROM_IMAGE_DIR)\MEBx\Mebx_14.0.0.0001.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Mebx File name and path"
+    Token = "OEM_ROMIMAGE_PRIVATE_MEBX" "=" "1"
+End
+
+TOKEN
+    Name  = "EFIMebxSetup_FILE_PATH"
+    Value  = "$(OEM_ME_ROM_IMAGE_DIR)\MEBx\MebxSetupBrowser_14.0.0.0001.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Mebx Setup Browser File name and path"
+    Token = "OEM_ROMIMAGE_PRIVATE_MEBX" "=" "1"
+End
+
+TOKEN
+    Name  = "OverrideGbEBin"
+    Value  = "-gbe $(Oem_GBE)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "OverrideGbEBin"
+    Value  = ""
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "NetworkDeviceSelect" "=" "1"
+End
+
+TOKEN
+    Name  = "AmiCrbMeRomsDir"
+    Value  = "./AmiCrbMeRoms"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "OutImgPath"
+    Value  = "-o $(AmiCrbMeRomsDir)/"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FitDefDir"
+    Value  = "$(DefDestDir) $(DefWorkingDir) $(DefSourceDir) $(DefUserVar1)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DefSourceDir"
+    Value  = "-s $(OEM_ME_ROM_IMAGE_DIR)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DefDestDir"
+    Value  = "-d $(AmiCrbMeRomsDir)/Build"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DefWorkingDir"
+    Value  = "-w $(AmiCrbMeRomsDir)/Working"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DefUserVar1"
+    Value  = "-u1 $(OEM_ME_ROM_IMAGE_DIR)"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+MODULE
+    Help  = "Includes MeRomImage to Project"
+    File  = "MeRomImage.mak"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "AmiCrbMeRoms\FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "MEFW_CAPSULE_TARGET"
+    Value  = "OEM_BUILD_ME"
+    Help  = "Make file target to generate FITC outimage.bin.\ME capsule file will be built before this."
+    TokenType = Expression
+    TargetMAK = Yes
+End

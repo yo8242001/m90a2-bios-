@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "Gbe_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Gbe LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmGbeMdiLib"
+    File  = "PeiDxeSmmGbeMdiLib/PeiDxeSmmGbeMdiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GbeMdiLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmGbeMdiLib"
+End
+
+INFComponent
+    Name  = "PeiGbeInitLib"
+    File  = "PeiGbeInitLib/PeiGbeInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiGbeInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiGbeInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiGbePolicyLib"
+    File  = "PeiGbePolicyLib/PeiGbePolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiGbePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiGbePolicyLib"
+    ModuleTypes  = "PEIM"
+End

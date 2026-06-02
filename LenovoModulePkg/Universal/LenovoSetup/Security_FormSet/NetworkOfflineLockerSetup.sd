@@ -1,0 +1,122 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Security_NetworkOfflineLockerSetup.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Security_NetworkOfflineLockerSetup.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Security_NetworkOfflineLockerSetup.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Security
+//**********************************************************************
+#ifdef SECURITY_FORM_SET
+
+
+
+#ifdef FORM_SET_FORM
+
+    
+        form formid = AUTO_ID(NETWORK_OFFLINE_LOCKER_FORM_ID),
+        title = STRING_TOKEN(STR_NETWORK_OFFLINE_LOCKER);   //Network Offline Locker Setup
+
+            grayoutif  NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid  = SETUP_DATA.NOLSwitch,
+                prompt      = STRING_TOKEN(STR_NOL_SETTING),
+                help        = STRING_TOKEN(STR_NOL_SETTING_HELP),
+                default     = LEM_SETUP_DEFAULT_NOL_SETTING,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+            endoneof;
+            endif ;
+            endif;  
+/*
+            SEPARATOR
+            SEPARATOR
+
+            text 
+                help   = STRING_TOKEN(STR_EMPTY),
+                text   = STRING_TOKEN(STR_NOL_SETTING_HELP),
+                text   = STRING_TOKEN(STR_EMPTY),
+                flags  = 0, key = 0;    
+
+            text 
+                help   = STRING_TOKEN(STR_EMPTY),
+                text   = STRING_TOKEN(STR_NOL_SETTING_HELP2),
+                text   = STRING_TOKEN(STR_EMPTY),
+                flags  = 0, key = 0;   
+*/
+        endform; 
+#endif  //FORM_SET_FORM
+
+#endif // SECURITY_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

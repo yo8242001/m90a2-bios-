@@ -1,0 +1,99 @@
+TOKEN
+	Name  = "LenovoPKG_BOARD_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Lenovo Board support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PATH
+    Name  = "Lenovo_BOARD_DIR"
+End
+
+TOKEN
+    Name = "SHIP_SUPPORT"
+    Value = "0"
+    Help = "0 : Prior to shipping the product.1 : products ship enable(SIT Phase exit), some related setting will be changed!!"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "X64_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#TOKEN
+#    Name  = "BEEP_ENABLE"
+#    Value  = "0"    # enable will cause crb hang 0x9c?
+#    Help  = "This flag enables/disables all firmware beeps"
+#    TokenType = Boolean
+#End
+
+#TOKEN
+#    Name  = "BiosGuard_SUPPORT"
+#    Value  = "0"
+#    Help  = "Switch for Enabling BiosGuard support in the project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "INTEL_BOOT_GUARD_SUPPORT"
+#    Value = "0"
+#    Help  = "Main switch to enable Intel Boot Guard in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name  = "x64_BUILD"
+    Value  = "1"
+    Help  = "Do not change. Use X64_SUPPORT instead.\This token is for backward compatibility."
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "X64_SUPPORT" "=" "1"
+    Lock = Yes  
+End
+
+#PcdMapping
+#    Name  = "PcdPeiCoreMaxPpiSupported"
+#    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+#    PcdType  = "PcdsFixedAtBuild"
+#    Value  = "210"
+#    Arch  = "IA32"
+#    Offset  = 00h
+#    Length  = 00h
+#    TargetDSC = Yes
+#End
+
+#PcdMapping
+#    Name  = "PcdPeiCoreMaxPeimPerFv"
+#    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+#    PcdType  = "PcdsFixedAtBuild"
+#    Value  = "146"
+#    Offset  = 00h
+#    Length  = 00h
+#    TargetDSC = Yes
+#End
+
+TOKEN
+    Name  = "USB_BAD_DEVICES"
+#    Value  = "{0x02, {0x0EA0, 0x2272, 0, 0, 0, USB_INCMPT_DISABLE_DEVICE}, {0x0411, 0x023A, 0, 0, 0, USB_INCMPT_DISABLE_DEVICE}}"
+    Value  = "{0x02, 0xA0, 0x0E, 0x72, 0x22, 0x00, 0x00, 0x00, 0x04, 0x00, 0x11, 0x04, 0x3A, 0x02, 0x00, 0x00, 0x00, 0x04, 0x00}"
+    Help  = "List the non-compliant USB devices, {count,USB_BADDEV_STRUC[0],USB_BADDEV_STRUC[1]...}, Max count is 5.For each USB_BADDEV_STRUC data, please fill as : Vid(LowByte), Vid(HighByte), Did(LowByte), Did(HighByte), BaseClass, SubClass, Protocol, Flag(LowByte), Flag(HighByte)"
+    TokenType = Expression
+    TargetH = Yes
+End

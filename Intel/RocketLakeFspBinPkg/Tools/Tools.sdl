@@ -1,0 +1,139 @@
+TOKEN
+    Name  = "RocketLakeFspBinPkg_Tools_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RocketLakeFspBinPkg Tools support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "FSP_BIN_PKG_TOOLS_DIR"
+End
+
+MODULE
+    Help  = "Includes Tools.mak to Project"
+    File  = "Tools.mak"
+End
+
+#
+# FSP Binary for RocketLake U
+#
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklU$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "USE_INTEL_FSP_BIN" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklU$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "USE_INTEL_FSP_BIN" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklU$(PATH_SLASH)IntelFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklU$(PATH_SLASH)IntelFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+End
+
+#
+# FSP Binary for RocketLake S
+#
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklS$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "USE_INTEL_FSP_BIN" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklS$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "USE_INTEL_FSP_BIN" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklS$(PATH_SLASH)IntelFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklS$(PATH_SLASH)IntelFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+#
+# This file is automatically updated. Please do NOT modify !!!
+#
+PcdMapping
+   Name  = "PcdFsptBaseAddress"
+   GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+   PcdType  = "PcdsFixedAtBuild"
+   DataType  = "Uint32"
+   Value  = "0xFFEC0000"
+   Offset  = 00h
+   Length  = 04h
+   TargetDSC = Yes
+End
+
+# Use PcdsFixedAtBuild instead of PcdsDynamicDefault for AMI
+PcdMapping
+   Name  = "PcdFspmBaseAddress"
+   GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+   PcdType  = "PcdsFixedAtBuild"
+   DataType  = "Uint32"
+   Value  = "0xFFEC6000"
+   Offset  = 00h
+   Length  = 04h
+   TargetDSC = Yes
+End
+
+PcdMapping
+   Name  = "PcdFspsBaseAddress"
+   GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+   PcdType  = "PcdsDynamicExDefault"
+   DataType  = "Uint32"
+   Value  = "0xFFF63000"
+   Offset  = 00h
+   Length  = 04h
+   TargetDSC = Yes
+End

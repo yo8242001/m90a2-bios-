@@ -1,0 +1,52 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2019  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DmiEditBypass
+  FILE_GUID                      = 19DDF965-EAAD-4DAA-9C3B-2634B670438B
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = DmiEditBypass
+ 
+
+[Sources]
+  DmiEditBypass.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  
+[LibraryClasses]
+
+[Protocols]
+  gRomHoleReplacementSmmProtocolGuid
+  gEfiLEMPostFlagSmmProtocolGuid
+  
+[Guids]
+  gAmiSmbiosNvramGuid

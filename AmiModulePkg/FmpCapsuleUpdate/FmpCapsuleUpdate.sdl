@@ -1,0 +1,47 @@
+TOKEN
+	Name  = "FmpCapsuleUpdate_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable FmpCapsuleUpdate support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "FmpCapsuleUpdate_DIR"
+	Path = "AmiModulePkg\FmpCapsuleUpdate"
+End
+
+INFComponent
+	Name  = "FmpCapsuleUpdate"
+	File  = "FmpCapsuleUpdate.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+TOKEN
+    Name  = "BDS_FW_UPDATE_CAPSULE_LOAD"
+    Value  = "0"
+    Help  = "If ON firmware update capsule will be loaded in BDS and processed in SMM"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "EFI_OS_INDICATIONS_FILE_CAPSULE_DELIVERY_SUPPORTED"
+    Parent  = "OS_INDICATIONS_SUPPORTED"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "EFI_OS_INDICATIONS_FMP_CAPSULE_SUPPORTED"
+    Parent  = "OS_INDICATIONS_SUPPORTED"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "EFI_OS_INDICATIONS_CAPSULE_RESULT_VAR_SUPPORTED"
+    Parent  = "OS_INDICATIONS_SUPPORTED"
+    InvokeOrder = AfterParent
+End

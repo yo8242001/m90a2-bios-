@@ -1,0 +1,44 @@
+TOKEN
+    Name  = "VERIFY_FW_BOOT_GUARD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable VERIFY_FW_BOOT_GUARD_SUPPORT in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "SecureMod_SUPPORT" "=" "1"
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"    
+End
+
+INFComponent
+    Name = "VerifyFwBootGuard"
+    File  = "../../../../Build/VerifyFwBootGuard.inf"
+    Package = "AmiChipsetModulePkg"
+    ModuleTypes = "DXE_SMM_DRIVER"
+End
+
+TOKEN
+        Name  = "AMI_CAPSULE_UPDATE_LIB"
+        Value = ""
+        Help  = "Look Capsule Guid by AmiCapsuleUpdateLib when AMI_MODULE_PKG_VERSION is 44 or later"
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "AMI_CAPSULE_UPDATE_LIB"
+        Value = "AmiCapsuleUpdateLib"
+        Help  = "Look Capsule Guid by AmiCapsuleUpdateLib when AMI_MODULE_PKG_VERSION is 44 or later"
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+        Token = "AMI_MODULE_PKG_VERSION" ">=" "44"
+End
+
+OUTPUTREGISTER
+        Name  = "VerifyFwBootGuard_DIR"
+        Path  = "Build"
+        File  = "VerifyFwBootGuard.inf"
+        Template  = "VerifyFwBootGuardinf.txt"
+End

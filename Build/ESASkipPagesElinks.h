@@ -1,0 +1,4 @@
+#define ESA_POPUP_PAGES Non_Hii_View_Type_FileBrowser_Page, Non_Hii_View_Type_Date_PopupPage, Non_Hii_View_Type_Time_PopupPage, Non_Hii_View_Type_MsgBox_Page,
+#define ESA_SKIP_PAGES_FOR_ANIMATION ESA_POPUP_PAGES
+#define ESA_SKIP_PAGES_FOR_SOFTKBD Non_Hii_View_Type_FileBrowser_Page, Non_Hii_View_Type_Date_PopupPage, Non_Hii_View_Type_Time_PopupPage, Non_Hii_View_Type_MsgBox_Page,
+

@@ -1,0 +1,1358 @@
+TOKEN
+    Name  = "===== SIO Global Control Tokens ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "Specify global control tokens."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IT8638 support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "SIO_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SIO support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESPI_SUPPORT"
+    Value  = "0"
+    Help  = "Enable eSPI support in IT8638"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_DBG_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable SIO serial port debug function support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_RECOVERY_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable SIO recovery support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Recovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "===== SIO For Debug Setting ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "The Debug Serial Port Setting."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DEBUG_COM_PORT_ADDR"
+    Value  = "0x3F8"
+    Help  = "COM Port address the debugger uses. Please refer to PcdSerialRegisterBase if the address needs to be changed."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "IT8638_DBG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEBUG_LDN_UART"
+    Value  = "$(IT8638_LDN_UART1)"
+    Help  = "UARTx Logical Device for Debugger."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO For Recovery Setting ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "The Recovery Serial Port Setting."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "RECOVERY_COM_PORT_ADDR"
+    Value  = "$(DEBUG_COM_PORT_ADDR)"
+    Help  = "COM Port address the recovery uses."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "IT8638_RECOVERY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RECOVERY_LDN_UART"
+    Value  = "$(IT8638_LDN_UART1)"
+    Help  = "UARTx Logical Device for recovery."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO Logic Device Present Settings ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "All Logic Device Present / Not Present."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_PARALLEL_PORT_PRESENT"
+    Value  = "1"
+    Help  = "LPT Port Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_KEYBOARD_PRESENT"
+    Value  = "1"
+    Help  = "Keyboard Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "KBC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "IT8638_MOUSE_PRESENT"
+    Value  = "1"
+    Help  = "Mouse Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "KBC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "IT8638_SERIAL_PORT1_PRESENT"
+    Value  = "1"
+    Help  = "Serial Port 1 (COMA / UART1) Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SERIAL_PORT2_PRESENT"
+    Value  = "1"
+    Help  = "Serial Port 2 (COMB / UART2) Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_GPIO_PORT_PRESENT"
+    Value  = "1"
+    Help  = "GPIO Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_ENV_CONTROLLER_PRESENT"
+    Value  = "1"
+    Help  = "Environment Controller Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_HWM_PRESENT"
+    Value  = "1"
+    Help  = "HWM Port Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_HWM_PRESENT"
+    Value  = "0"
+    Help  = "HWM Port Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "IT8638_ENV_CONTROLLER_PRESENT" "=" "0"
+End
+
+TOKEN
+    Name  = "IT8638_CIR_PORT_PRESENT"
+    Value  = "1"
+    Help  = "CIR Port Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_RTC_PRESENT"
+    Value  = "1"
+    Help  = "RTC Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SMFI_PRESENT"
+    Value  = "1"
+    Help  = "SMFI Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BRAM_PRESENT"
+    Value  = "1"
+    Help  = "BRAM Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PMC1_PRESENT"
+    Value  = "1"
+    Help  = "PMC1 Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PMC2_PRESENT"
+    Value  = "1"
+    Help  = "PMC2 Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SMBUS_PRESENT"
+    Value  = "1"
+    Help  = "SMBUS Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO Registers Layout ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "Specify Register address inside SIO Chip."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_CONFIG_INDEX"
+    Value  = "0x2E"
+    Help  = "SIO index port."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_CONFIG_DATA"
+    Value  = "0x2F"
+    Help  = "SIO data port."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_SEL_REGISTER"
+    Value  = "0x07"
+    Help  = "Logical Device Select Register Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_ACTIVATE_REGISTER"
+    Value  = "0x30"
+    Help  = "Device Identification Register Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BASE1_HI_REGISTER"
+    Value  = "0x60"
+    Help  = "Device BaseAddres Register#1 MSB Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BASE1_LO_REGISTER"
+    Value  = "0x61"
+    Help  = "Device BaseAddres Register#1 LSB Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BASE2_HI_REGISTER"
+    Value  = "0x62"
+    Help  = "Device BaseAddres Register#2 MSB Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BASE2_LO_REGISTER"
+    Value  = "0x63"
+    Help  = "Device BaseAddres Register#2 LSB Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_IRQ1_REGISTER"
+    Value  = "0x70"
+    Help  = "Device IRQ Register#1 Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_IRQ2_REGISTER"
+    Value  = "0x72"
+    Help  = "Device IRQ Register#2 Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_DMA1_REGISTER"
+    Value  = "0x74"
+    Help  = "Device DMA Register#1 Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_DMA2_REGISTER"
+    Value  = "0x75"
+    Help  = "Device DMA Register#2 Address"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO Logical Devices Numbers ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "Specify Devices Logical Number."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_LDN_LPT"
+    Value  = "0x03"
+    Help  = "LDN for Serial Port Controller"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_PS2K"
+    Value  = "0x05"
+    Help  = "LDN for PS2 Keyboard Controller"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_PS2M"
+    Value  = "0x06"
+    Help  = "LDN for PS2 Mouse Controller."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_ENV"
+    Value  = "0x04"
+    Help  = "LDN for Environment Controller"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_HWM"
+    Value  = "0x04"
+    Help  = "LDN for Hardware Monitor Controller"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_GPIO"
+    Value  = "0x07"
+    Help  = "LDN for GPIO."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_RTC"
+    Value  = "0x08"
+    Help  = "LDN for RTC"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_UART1"
+    Value  = "0x01"
+    Help  = "LDN for Serial Port 1 Controller"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_UART2"
+    Value  = "0x02"
+    Help  = "LDN for Serial Port 2 Controller"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_CIR"
+    Value  = "0x0A"
+    Help  = "LDN for Consumer IR Register"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_SMFI"
+    Value  = "0x0F"
+    Help  = "LDN for SMFI"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_BRAM"
+    Value  = "0x10"
+    Help  = "LDN for BRAM"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_PMC1"
+    Value  = "0x11"
+    Help  = "LDN for PMC1"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_PMC2"
+    Value  = "0x12"
+    Help  = "LDN for PMC2"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_LDN_SMBUS"
+    Value  = "0x19"
+    Help  = "LDN for SMBUS"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO Global Registers Settings ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "SIO Global Registers Setting"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_CLOCK"
+    Value  = "0"
+    Help  = "0/1 for 48Mhz/24MHz"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO Activation Values ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "Specify Logical Device Activation Value."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_ACTIVATE_VALUE"
+    Value  = "0x01"
+    Help  = "Value to activate Device."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_DEACTIVATE_VALUE"
+    Value  = "0x00"
+    Help  = "Value to deactivate Device."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO BASE ADDRESS Setting ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "SIO some base address setting "
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IT8638_TOTAL_BASE_ADDRESS"
+    Value  = "0xA00"
+    Help  = "It's used for IODecode, System will open TOTAL_BASE_ADDRESS+TOTAL_LENGTH IODecode for GPIO+PME+..."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_GPIO_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)"
+    Help  = "Base Address of GPIO. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_GPIO_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of GPIO. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO1B"
+    Value  = "$(IT8638_GPIO_BASE_ADDRESS)"
+    Help  = "Base Address of GPIO Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO1L"
+    Value  = "$(IT8638_GPIO_LENGTH)"
+    Help  = "Length of GPIO Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PME_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)"
+    Help  = "Base Address of PME Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in It8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PME_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of PME Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in It8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO2B"
+    Value  = "$(IT8638_PME_BASE_ADDRESS)"
+    Help  = "Base Address of PME Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO2L"
+    Value  = "$(IT8638_PME_LENGTH)"
+    Help  = "Length of PME Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_HWM_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)"
+    Help  = "Base Address of HWM Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_HWM_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of HWM Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_HWM_INDEX_PORT"
+    Value  = "($(IT8638_HWM_BASE_ADDRESS)&0XFFF0)+5"
+    Help  = "HWM Index Port."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_HWM_DATA_PORT"
+    Value  = "$(IT8638_HWM_INDEX_PORT)+1"
+    Help  = "HWM Index Port."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO3B"
+    Value  = "$(IT8638_HWM_BASE_ADDRESS)"
+    Help  = "Base Address of HWM Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO3L"
+    Value  = "$(IT8638_HWM_LENGTH)"
+    Help  = "Length of HWM Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SMFI_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)+$(IO3L)"
+    Help  = "Base Address of SMFI Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SMFI_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of SMFI Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO4B"
+    Value  = "$(IT8638_SMFI_BASE_ADDRESS)"
+    Help  = "Base Address of SMFI Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO4L"
+    Value  = "$(IT8638_SMFI_LENGTH)"
+    Help  = "Length of SMFI Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BRAM_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)+$(IO3L)+$(IO4L)"
+    Help  = "Base Address of BRAM Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_BRAM_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of BRAM Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO5B"
+    Value  = "$(IT8638_BRAM_BASE_ADDRESS)"
+    Help  = "Base Address of BRAM Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO5L"
+    Value  = "$(IT8638_BRAM_LENGTH)"
+    Help  = "Length of BRAM Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PMC_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)+$(IO3L)+$(IO4L)+$(IO5L)"
+    Help  = "Base Address of PMC Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PMC_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of PMC Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO6B"
+    Value  = "$(IT8638_PMC_BASE_ADDRESS)"
+    Help  = "Base Address of PMC Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO6L"
+    Value  = "$(IT8638_PMC_LENGTH)"
+    Help  = "Length of PMC Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SMBUS_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)+$(IO3L)+$(IO4L)+$(IO5L)+$(IO6L)"
+    Help  = "Base Address of SMBUS Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_SMBUS_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of SMBUS Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO7B"
+    Value  = "$(IT8638_SMBUS_BASE_ADDRESS)"
+    Help  = "Base Address of SMBUS Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO7L"
+    Value  = "$(IT8638_SMBUS_LENGTH)"
+    Help  = "Length of SMBUS Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_RTC_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)+$(IO3L)+$(IO4L)+$(IO5L)+$(IO6L)+$(IO7L)"
+    Help  = "Base Address of RTC Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_RTC_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of RTC Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO8B"
+    Value  = "$(IT8638_RTC_BASE_ADDRESS)"
+    Help  = "Base Address of RTC Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO8L"
+    Value  = "$(IT8638_RTC_LENGTH)"
+    Help  = "Length of RTC Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_MAILBOX_BASE_ADDRESS"
+    Value  = "$(IT8638_TOTAL_BASE_ADDRESS)+$(IO1L)+$(IO2L)+$(IO3L)+$(IO4L)+$(IO5L)+$(IO6L)+$(IO7L)+$(IO8L)"
+    Help  = "Base Address of MAILBOX Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_MAILBOX_LENGTH"
+    Value  = "0x10"
+    Help  = "Base Address's length of MAILBOX Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO9B"
+    Value  = "$(IT8638_MAILBOX_BASE_ADDRESS)"
+    Help  = "Base Address of MAILBOX Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IO9L"
+    Value  = "$(IT8638_MAILBOX_LENGTH)"
+    Help  = "Length of MAILBOX Controller."
+    TokenType = Integer
+    TargetASL = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_TOTAL_LENGTH"
+    Value  = "$(IO1L)+$(IO2L)+$(IO3L)+$(IO4L)+$(IO5L)+$(IO6L)+$(IO7L)+$(IO8L)+$(IO9L)"
+    Help  = "IODecode base address 's length. 0xFF >= TOTAL_LENGTH >= GPIO_LENGTH + PME_LENGTH + ..."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "===== SIO token only been used in ASL ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "Provide Resource properties."
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "IO2E"
+    Value  = "0x2E"
+    Help  = "ITE special IO port for ASL."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "SP1O"
+    Value  = "$(IT8638_CONFIG_INDEX)"
+    Help  = "Super IO Index/Data configuration port for ASL."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "KBFG"
+    Value  = "0"
+    Help  = "Keyboard wake-up flag."
+    TokenType = Integer
+    TargetASL = Yes
+    Token = "IT8638_KEYBOARD_PRESENT" "=" "0"
+End
+
+TOKEN
+    Name  = "MSFG"
+    Value  = "0"
+    Help  = "Mouse wake-up flag."
+    TokenType = Integer
+    TargetASL = Yes
+    Token = "IT8638_MOUSE_PRESENT" "=" "0"
+End
+
+TOKEN
+    Name  = "IOES"
+    Value  = "0x00"
+    Help  = "It is used similar to IOST, when Device's DCAT > 0x0F , then it will be used."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "===== SIO Module Setting ====="
+    Value  = "!!!DO NOT CHANGE NAMES JUST VALUES!!!"
+    Help  = "SIO Module Setting"
+    TokenType = Expression
+End
+
+PATH
+    Name  = "IT8638_DIR"
+End
+
+MODULE
+    Help  = "Includes It8638.mak to Project"
+    File  = "It8638.mak"
+End
+
+ELINK
+    Name  = "$(IT8638_DIR)/It8638Setup.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = 40
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{dsUART,0x00, STR_SERIAL1_CONFIG_VALUE},"
+    Parent  = "SetupStrTableList"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{dsUART,0x01, STR_SERIAL2_CONFIG_VALUE},"
+    Parent  = "SetupStrTableList"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{dsLPT, 0x00, STR_PARALLEL_CONFIG_VALUE},"
+    Parent  = "SetupStrTableList"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{dsCIR, 0x00, STR_IT8638_CIR_CONFIG_VALUE},"
+    Parent  = "SetupStrTableList"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(IT8638_DIR)/It8638Setup.c"
+    Parent  = "SetupCallbackFiles"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OemInitIt8638SetupStrings,"
+    Parent  = "SetupStringInit"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(IT8638_DIR)/It8638Setup.uni"
+    Parent  = "SetupStringFiles"
+    Token = "SIO_SETUP_USE_APTIO_4_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "It8638InitDataTableFile"
+    Help  = "Source file of init data table."
+End
+
+ELINK
+    Name  = "$(IT8638_DIR)\OemInitDataTable.h"
+    Parent  = "It8638InitDataTableFile"
+    InvokeOrder = ReplaceParent
+End
+
+OUTPUTREGISTER
+    Name  = "IT8638_INITDATA_TABLE_FILE_H"
+    Path  = "Build"
+    File  = "It8638InitDataTableFile.h"
+    Template  = "It8638InitDataTableFile.txt"
+End
+
+ELINK
+    Name  = "*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    Arch  = "COMMON"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "-D SIO_PTS=\_SB.PCI0.SBRG.SIO1.SIOS"
+    Parent  = "*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-D SIO_WAK=\_SB.PCI0.SBRG.SIO1.SIOW"
+    Parent  = "*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "It8638DxeInit"
+    File  = "It8638DxeInit.inf"
+    Package  = "AmiModulePkg"
+End
+
+INFComponent
+    Name  = "It8638PeiInit"
+    File  = "It8638PeiInit.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "It8638PlatformHookSerialPortLib"
+    File  = "It8638PlatformHookSerialPortLib.inf"
+    Package  = "AmiModulePkg"
+    Token = "IT8638_DBG_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PlatformHookLib"
+    Instance  = "AmiModulePkg.It8638PlatformHookSerialPortLib"
+    ModuleTypes  = "PEIM PEI_CORE SEC"
+    Token = "IT8638_DBG_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.It8638DxeInit"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.SioDxeInit"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.It8638DxeInit"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Override  = "AmiModulePkg.SmmGenericSio"
+    Token = "SMM_SUPPORT" "=" "1"
+    Token = "AMI_SIO_MINOR_VERSION" ">=" "6"
+End
+
+INFComponent
+    Name  = "It8638InitDataLib"
+    File  = "It8638InitDataLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "It8638InitDataLib"
+    Instance  = "AmiModulePkg.It8638InitDataLib"
+End
+
+FFS_FILE
+    Name  = "It8638PeiInit"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "AmiModulePkg.It8638PeiInit"
+    Apriori_Index  = "0"
+End
+
+SIODEVICE
+    Name  = "It8638"
+    Parent  = "LpcBridge"
+    IndexPort  = 02eh
+    DataPort  = 02fh
+    StdSioType  = "Yes"
+    DevSelReg  = 07h
+    ActivateReg  = 030h
+    ActivateVal  = 01h
+    DeActivateVal  = 00h
+    BaseHiReg1  = 060h
+    BaseLoReg1  = 061h
+    BaseHiReg2  = 062h
+    BaseLoReg2  = 063h
+    Irq1Reg  = 070h
+    Irq2Reg  = 072h
+    Dma1Reg  = 074h
+    Dma2Reg  = 075h
+    GblRegFlag  = "0x3fe000000000"
+    LocalRegFlag  = "0xffffffff000000000000000000000000003f000f000000000001000000000000"    
+    EnterConfig  = "Script,'Index;Write;87h','Index;Write;1h','Index;Write;55h','Index;Write;55h'"
+    ExitConfig  = "Script,'Index;Write;2h','Data;Write;2h'"
+    SMBIOSStr  = "Test String"
+    GPEbit  = 01dh
+    SleepNum  = 03h
+    ASLfile  = "'AmiModulePkg/IO/It8638/It8638Dev.asl','AmiModulePkg/IO/It8638/It8638Evt.asl'"
+    ASLdeviceName  = "SIO1"
+    ASL_PTS  = "Method;SIO_PTS(Arg0)"
+    ASL_WAK  = "Method;SIO_WAK(Arg0)"
+    WakeEnabled = Yes
+End
+
+LDEVICE
+    Name  = "Lpt"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsLPT"
+    LDev_Num  = "03h"
+    UID  = "00h"
+    PnPID  = "0400h"
+    SIO_RES_Flag  = "0x0"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638LptInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/IO/IT8638/Lpte.asl'"
+    ASLdeviceName  = "LPTE"
+    ASL_HID = Yes
+    Token = "IT8638_PARALLEL_PORT_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Ps2Kb"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsPS2K"
+    LDev_Num  = "05h"
+    UID  = "00h"
+    PnPID  = "0303h"
+    SIO_RES_Flag  = "0x0"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638KbcInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/PS2_KB.ASL'"
+    ASLdeviceName  = "PS2K"
+    Token = "IT8638_KEYBOARD_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Ps2Ms"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsPS2M"
+    LDev_Num  = "06h"
+    UID  = "00h"
+    PnPID  = "0f03h"
+    SIO_RES_Flag  = "0x3"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/PS2_MS.ASL'"
+    ASLdeviceName  = "PS2M"
+    Token = "IT8638_MOUSE_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Com1"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsUART"
+    LDev_Num  = "01h"
+    UID  = "00h"
+    PnPID  = "0501h"
+    SIO_RES_Flag  = "0x0"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638ComInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/UART1.ASL'"
+    ASLdeviceName  = "UAR1"
+    Token = "IT8638_SERIAL_PORT1_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Com2"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsUART"
+    LDev_Num  = "02h"
+    UID  = "01h"
+    PnPID  = "0501h"
+    SIO_RES_Flag  = "0x0"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638ComInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/UART2.ASL'"
+    ASLdeviceName  = "UAR2"
+    Token = "IT8638_SERIAL_PORT2_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Cir"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsCIR"
+    LDev_Num  = "0Ah"
+    UID  = "00h"
+    PnPID  = "0510h"
+    SIO_RES_Flag  = "0x0"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638CirInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/IO/IT8638/Cir.asl'"
+    ASLdeviceName  = "CIR_"
+    Token = "IT8638_CIR_PORT_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "HwMonitor"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsHwMon"
+    LDev_Num  = "04h"
+    UID  = "00h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO3B)"
+    ResLength1  = "$(IO3L)"
+    ResBaseAddr2  = "$(IO2B)"
+    ResLength2  = "$(IO2L)"
+    InitRoutine  = "It8638HwmInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "HHMD"
+    Token = "IT8638_HWM_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Gpio"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsGPIO"
+    LDev_Num  = "07h"
+    UID  = "01h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO1B)"
+    ResLength1  = "$(IO1L)"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638GpioInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "SGPI"
+    Token = "IT8638_GPIO_PORT_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Smfi"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsNone"
+    LDev_Num  = "0Fh"
+    UID  = "02h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO4B)"
+    ResLength1  = "$(IO4L)"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "It8638SmfiInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "SMFI"
+    Token = "IT8638_SMFI_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Bram"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsNone"
+    LDev_Num  = "010h"
+    UID  = "03h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO5B)"
+    ResLength1  = "01h"
+    ResBaseAddr2  = "$(IO5B)+02h"
+    ResLength2  = "01h"
+    InitRoutine  = "It8638BramInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "BRAM"
+    Token = "IT8638_BRAM_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Pmc1"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsNone"
+    LDev_Num  = "011h"
+    UID  = "04h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO6B)+02h"
+    ResLength1  = "01h"
+    ResBaseAddr2  = "$(IO6B)+06h"
+    ResLength2  = "01h"
+    InitRoutine  = "It8638Pmc1Init"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "PMC1"
+    Token = "IT8638_PMC1_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Pmc2"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsNone"
+    LDev_Num  = "012h"
+    UID  = "05h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO6B)+08h"
+    ResLength1  = "01h"
+    ResBaseAddr2  = "$(IO6B)+0Ch"
+    ResLength2  = "01h"
+    InitRoutine  = "It8638Pmc2Init"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "PMC2"
+    Token = "IT8638_PMC2_PRESENT" "=" "1"
+End
+
+LDEVICE
+    Name  = "Smbus"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsNone"
+    LDev_Num  = "019h"
+    UID  = "06h"
+    PnPID  = "0c08h"
+    SIO_RES_Flag  = "0x0"
+    ResBaseAddr1  = "$(IO7B)+05h"
+    ResLength1  = "01h"
+    ResBaseAddr2  = "$(IO7B)+06h"
+    ResLength2  = "01h"
+    InitRoutine  = "It8638SmbusInit"
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/GenericSio/NO_RES_STA.asl'"
+    ASLdeviceName  = "SBUS"
+    Token = "IT8638_SMBUS_PRESENT" "=" "1"
+End

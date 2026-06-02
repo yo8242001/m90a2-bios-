@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "WARM_RESET_FALG_EFISHELL_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WarmResetFlag on EFI Shell support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "WARM_RESET_SHELL_BSU_DIR"
+End
+
+TOKEN
+    Name  = "WARM_RESET_FALG_BSU_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WarmResetFlag on Setup Menu support in Project; DO NOT MODIFY !!!"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "WarmResetFlagShell"
+    File  = "WarmResetFlagShell.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+End
+

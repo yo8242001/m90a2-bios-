@@ -1,0 +1,147 @@
+TOKEN
+    Name  = "DynamicDebug_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DynamicDebug support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "DynamicDebug_DIR"
+    Help = "Path to DynamicDebug module in project."
+End
+
+MODULE
+    Help  = "Includes DynamicDebug.mak to Project"
+    File  = "DynamicDebug.mak"
+End
+
+TOKEN
+    Name  = "DYNAMIC_DEBUG_CONFIGURATION_INTERFACE"
+    Value  = "1"
+    Range  = "1-2"
+    Help  = "Dynamic Debug configuration can be saved in Nvram or Bmc. Values: 1-Nvram Variable, 2-Bmc"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_GLOBAL_PRINT_SUPPORT_VALUE"
+    Value  = "0"
+    Range  = "0-2"
+    Help  = "Values: 0-Module Level, 1-Phase Level, 2-Global Level"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_GLOBAL_ERROR_LEVEL_VALUE"
+    Value  = "0"
+    Range  = "0-0x807FFFFF"
+    Help  = "Values: 0 to 0x807FFFFF"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PEI_PRINT_SUPPORT_VALUE"
+    Value  = "0"
+    Range  = "0-1"
+    Help  = "Values: 0-Module Level, 1-Phase Level"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PEI_ERROR_LEVEL_VALUE"
+    Value  = "0"
+    Range  = "0-0x807FFFFF"
+    Help  = "Values: 0 to 0x807FFFFF"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PEI_MODULE_VIEW_VALUE"
+    Value  = "0"
+    Range  = "0-1"
+    Help  = "Values: 0-All, 1-User Selected"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DXE_PRINT_SUPPORT_VALUE"
+    Value  = "0"
+    Range  = "0-1"
+    Help  = "Values: 0-Module Level, 1-Phase Level"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DXE_ERROR_LEVEL_VALUE"
+    Value  = "0"
+    Range  = "0-0x807FFFFF"
+    Help  = "Values: 0 to 0x807FFFFF"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DXE_MODULE_VIEW_VALUE"
+    Value  = "0"
+    Range  = "0-1"
+    Help  = "Values: 0-All, 1-User Selected"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DynamicDebugPei_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DynamicDebugPei support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "DynamicDebugPei"
+    File  = "DynamicDebugPei.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+    Token = "DynamicDebugPei_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "DynamicDebugPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "AmiModulePkg.DynamicDebugPei"
+    Index  = '"AFTER" "NvramPei"'
+    Apriori_Index  = "1"
+    Token = "DynamicDebugPei_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DynamicDebugDxe_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DynamicDebugDxe support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "DynamicDebugDxe"
+    File  = "DynamicDebugDxe.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "DynamicDebugDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "DynamicDebugDxe"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "AmiModulePkg.DynamicDebugDxe"
+    Apriori_Index  = "4"
+    Token = "DynamicDebugDxe_SUPPORT" "=" "1"
+End

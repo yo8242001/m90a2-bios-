@@ -1,0 +1,36 @@
+TOKEN
+    Name  = "BINARIES_BIOSGUARD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Binaries BiosGuard support in Project"
+    TokenType = Boolean
+    Master = Yes
+	Token = "PlatformBiosGuardBinary_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "BINARIES_BIOSGUARD_FILE_PATH"
+End
+
+TOKEN
+    Name  = "PLATFORM_BIOS_GUARD_BIN"
+    Value  = "$(BINARIES_BIOSGUARD_FILE_PATH)/BIOSGuardModule.bin"
+    Help  = "CMLS + TGPH"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PLATFORM_BIOS_GUARD_RKLS_BIN"
+    Value  = "$(BINARIES_BIOSGUARD_FILE_PATH)/BiosGuardModuleRKLS.bin"
+    Help  = "RKLS + TGPH/CMLH"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+End
+
+FFS_FILE
+  Name  = "PlatformBiosGuardBinary"
+  FD_AREA  = "FV_BB"
+  FILE_Stmt  = "$(BINARIES_BIOSGUARD_FILE_PATH)/BiosGuardBinary_FdfFileStatement.txt"
+End

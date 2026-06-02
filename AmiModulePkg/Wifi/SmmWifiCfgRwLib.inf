@@ -1,0 +1,50 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  SmmWifCfgRwLib.inf
+##
+
+[Defines]
+    INF_VERSION                    = 0x00010005
+    BASE_NAME                      = SmmWifiCfgRwLib
+    FILE_GUID                      = 6A3D2C85-4D18-43C7-8e73-61ED08F9EBC8
+    MODULE_TYPE                    = DXE_SMM_DRIVER
+    VERSION_STRING                 = 1.0
+    PI_SPECIFICATION_VERSION       = 0x0001000A
+    LIBRARY_CLASS                  = WifiCfgRwLib|DXE_SMM_DRIVER SMM_CORE
+    CONSTRUCTOR                    = SmmWifiCfgRwConstructor
+
+[Sources]
+    SmmWifiCfgRwLib.c
+    WifiCfgRwLib.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    CryptoPkg/CryptoPkg.dec
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    BaseCryptLib
+    PrintLib
+    SmmServicesTableLib
+    MemoryAllocationLib
+
+[Protocols]
+    gEfiSmmVariableProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

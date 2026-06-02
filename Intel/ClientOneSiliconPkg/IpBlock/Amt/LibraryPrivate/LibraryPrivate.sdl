@@ -1,0 +1,47 @@
+TOKEN
+    Name  = "AMT_LibraryPrivate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMT LibraryPrivate support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "PeiActiveManagementLib"
+    File  = "PeiActiveManagementLib/PeiActiveManagementLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "ActiveManagementLib"
+    Instance  = "ClientOneSiliconPkg.PeiActiveManagementLib"
+    ModuleTypes  = "PEIM"    
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiActiveManagementLibNull"
+    File  = "PeiActiveManagementLibNull/PeiActiveManagementLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "ActiveManagementLib"
+    Instance  = "ClientOneSiliconPkg.PeiActiveManagementLibNull"
+    ModuleTypes  = "PEIM"    
+    Token = "iAMT_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiDxeAsfMsgLib"
+    File  = "PeiDxeAsfMsgLib/PeiDxeAsfMsgLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "AsfMsgLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeAsfMsgLib"
+End

@@ -1,0 +1,3612 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+    "Rtd3.aml",
+    "SSDT",
+    2,
+    "Rtd3",
+    "RklS_Aep",
+    0x1000
+    )
+{
+External(RTD3, IntObj)
+External(S0ID)
+External(OSYS)
+External(HGMD)
+External(\ECON, IntObj)
+External(\SLTS)
+External(GBED)
+External(SDS9)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External(\_SB.OSCO)
+External(\_SB.PC00,DeviceObj)
+External(\_SB.PC00.SAT0, DeviceObj)
+External(\_SB.PC00.SAT0.PRT0, DeviceObj)
+External(\_SB.PC00.SAT0.PRT1, DeviceObj)
+External(\_SB.PC00.SAT0.PRT2, DeviceObj)
+External(\_SB.PC00.SAT0.PRT3, DeviceObj)
+External(\_SB.PC00.SAT0.PRT4, DeviceObj)
+External(\_SB.PC00.SAT0.PRT5, DeviceObj)
+External(\_SB.PC00.SAT0.NVM1, DeviceObj)
+External(\_SB.PC00.SAT0.NVM2, DeviceObj)
+External(\_SB.PC00.SAT0.NVM3, DeviceObj)
+
+External(\_SB.PC00.RP01, DeviceObj)
+External(\_SB.PC00.RP02, DeviceObj)
+External(\_SB.PC00.RP03, DeviceObj)
+External(\_SB.PC00.RP04, DeviceObj)
+External(\_SB.PC00.RP05, DeviceObj)
+External(\_SB.PC00.RP06, DeviceObj)
+External(\_SB.PC00.RP07, DeviceObj)
+External(\_SB.PC00.RP08, DeviceObj)
+External(\_SB.PC00.RP09, DeviceObj)
+External(\_SB.PC00.RP10, DeviceObj)
+External(\_SB.PC00.RP11, DeviceObj)
+External(\_SB.PC00.RP12, DeviceObj)
+External(\_SB.PC00.RP13, DeviceObj)
+External(\_SB.PC00.RP14, DeviceObj)
+External(\_SB.PC00.RP15, DeviceObj)
+External(\_SB.PC00.RP16, DeviceObj)
+External(\_SB.PC00.RP17, DeviceObj)
+External(\_SB.PC00.RP18, DeviceObj)
+External(\_SB.PC00.RP19, DeviceObj)
+External(\_SB.PC00.RP20, DeviceObj)
+External(\_SB.PC00.RP21, DeviceObj)
+External(\_SB.PC00.RP22, DeviceObj)
+External(\_SB.PC00.RP23, DeviceObj)
+External(\_SB.PC00.RP24, DeviceObj)
+External(\_SB.PC00.PEG0, DeviceObj)
+External(\_SB.PC00.PEG1, DeviceObj)
+External(\_SB.PC00.PEG2, DeviceObj)
+External(\_SB.PC00.PEG3, DeviceObj)
+
+External(\_SB.PC00.RP01.VDID)
+External(\_SB.PC00.RP02.VDID)
+External(\_SB.PC00.RP03.VDID)
+External(\_SB.PC00.RP04.VDID)
+External(\_SB.PC00.RP05.VDID)
+External(\_SB.PC00.RP06.VDID)
+External(\_SB.PC00.RP07.VDID)
+External(\_SB.PC00.RP08.VDID)
+External(\_SB.PC00.RP09.VDID)
+External(\_SB.PC00.RP10.VDID)
+External(\_SB.PC00.RP11.VDID)
+External(\_SB.PC00.RP12.VDID)
+External(\_SB.PC00.RP13.VDID)
+External(\_SB.PC00.RP14.VDID)
+External(\_SB.PC00.RP15.VDID)
+External(\_SB.PC00.RP16.VDID)
+External(\_SB.PC00.RP17.VDID)
+External(\_SB.PC00.RP18.VDID)
+External(\_SB.PC00.RP19.VDID)
+External(\_SB.PC00.RP20.VDID)
+External(\_SB.PC00.RP21.VDID)
+External(\_SB.PC00.RP22.VDID)
+External(\_SB.PC00.RP23.VDID)
+External(\_SB.PC00.RP24.VDID)
+External(\_SB.PC00.PEG0.VDID)
+External(\_SB.PC00.PEG1.VDID)
+External(\_SB.PC00.PEG2.VDID)
+External(\_SB.PC00.PEG3.VDID)
+
+External(\_SB.PC00.RP01.SLOT)
+External(\_SB.PC00.RP02.SLOT)
+External(\_SB.PC00.RP03.SLOT)
+External(\_SB.PC00.RP04.SLOT)
+External(\_SB.PC00.RP05.SLOT)
+External(\_SB.PC00.RP06.SLOT)
+External(\_SB.PC00.RP07.SLOT)
+External(\_SB.PC00.RP08.SLOT)
+External(\_SB.PC00.RP09.SLOT)
+External(\_SB.PC00.RP10.SLOT)
+External(\_SB.PC00.RP11.SLOT)
+External(\_SB.PC00.RP12.SLOT)
+External(\_SB.PC00.RP13.SLOT)
+External(\_SB.PC00.RP14.SLOT)
+External(\_SB.PC00.RP15.SLOT)
+External(\_SB.PC00.RP16.SLOT)
+External(\_SB.PC00.RP17.SLOT)
+External(\_SB.PC00.RP18.SLOT)
+External(\_SB.PC00.RP19.SLOT)
+External(\_SB.PC00.RP20.SLOT)
+External(\_SB.PC00.RP21.SLOT)
+External(\_SB.PC00.RP22.SLOT)
+External(\_SB.PC00.RP23.SLOT)
+External(\_SB.PC00.RP24.SLOT)
+External(\_SB.PC00.PEG0.SLOT)
+External(\_SB.PC00.PEG1.SLOT)
+External(\_SB.PC00.PEG2.SLOT)
+External(\_SB.PC00.PEG3.SLOT)
+
+External(\_SB.PC00.RP01.L23D, MethodObj)
+External(\_SB.PC00.RP02.L23D, MethodObj)
+External(\_SB.PC00.RP03.L23D, MethodObj)
+External(\_SB.PC00.RP04.L23D, MethodObj)
+External(\_SB.PC00.RP05.L23D, MethodObj)
+External(\_SB.PC00.RP06.L23D, MethodObj)
+External(\_SB.PC00.RP07.L23D, MethodObj)
+External(\_SB.PC00.RP08.L23D, MethodObj)
+External(\_SB.PC00.RP09.L23D, MethodObj)
+External(\_SB.PC00.RP10.L23D, MethodObj)
+External(\_SB.PC00.RP11.L23D, MethodObj)
+External(\_SB.PC00.RP12.L23D, MethodObj)
+External(\_SB.PC00.RP13.L23D, MethodObj)
+External(\_SB.PC00.RP14.L23D, MethodObj)
+External(\_SB.PC00.RP15.L23D, MethodObj)
+External(\_SB.PC00.RP16.L23D, MethodObj)
+External(\_SB.PC00.RP17.L23D, MethodObj)
+External(\_SB.PC00.RP18.L23D, MethodObj)
+External(\_SB.PC00.RP19.L23D, MethodObj)
+External(\_SB.PC00.RP20.L23D, MethodObj)
+External(\_SB.PC00.RP21.L23D, MethodObj)
+External(\_SB.PC00.RP22.L23D, MethodObj)
+External(\_SB.PC00.RP23.L23D, MethodObj)
+External(\_SB.PC00.RP24.L23D, MethodObj)
+External(\_SB.PC00.PEG0.L23D, MethodObj)
+External(\_SB.PC00.PEG1.L23D, MethodObj)
+External(\_SB.PC00.PEG2.L23D, MethodObj)
+External(\_SB.PC00.PEG3.L23D, MethodObj)
+
+External(\_SB.PC00.RP01.DL23, MethodObj)
+External(\_SB.PC00.RP02.DL23, MethodObj)
+External(\_SB.PC00.RP03.DL23, MethodObj)
+External(\_SB.PC00.RP04.DL23, MethodObj)
+External(\_SB.PC00.RP05.DL23, MethodObj)
+External(\_SB.PC00.RP06.DL23, MethodObj)
+External(\_SB.PC00.RP07.DL23, MethodObj)
+External(\_SB.PC00.RP08.DL23, MethodObj)
+External(\_SB.PC00.RP09.DL23, MethodObj)
+External(\_SB.PC00.RP10.DL23, MethodObj)
+External(\_SB.PC00.RP11.DL23, MethodObj)
+External(\_SB.PC00.RP12.DL23, MethodObj)
+External(\_SB.PC00.RP13.DL23, MethodObj)
+External(\_SB.PC00.RP14.DL23, MethodObj)
+External(\_SB.PC00.RP15.DL23, MethodObj)
+External(\_SB.PC00.RP16.DL23, MethodObj)
+External(\_SB.PC00.RP17.DL23, MethodObj)
+External(\_SB.PC00.RP18.DL23, MethodObj)
+External(\_SB.PC00.RP19.DL23, MethodObj)
+External(\_SB.PC00.RP20.DL23, MethodObj)
+External(\_SB.PC00.RP21.DL23, MethodObj)
+External(\_SB.PC00.RP22.DL23, MethodObj)
+External(\_SB.PC00.RP23.DL23, MethodObj)
+External(\_SB.PC00.RP24.DL23, MethodObj)
+External(\_SB.PC00.PEG0.DL23, MethodObj)
+External(\_SB.PC00.PEG1.DL23, MethodObj)
+External(\_SB.PC00.PEG2.DL23, MethodObj)
+External(\_SB.PC00.PEG3.DL23, MethodObj)
+
+External(\_SB.PC00.XHCI, DeviceObj)
+External(\_SB.PC00.XDCI, DeviceObj)
+External(GBES)
+If (LNotEqual(GBES,0)) {
+  External(\_SB.PC00.GLAN, DeviceObj)
+}
+External(\_SB.PC00.XHCI.MEMB)
+External(\_SB.PC00.XDCI.D0I3)
+External(\_SB.PC00.XDCI.XDCB)
+External(\GBEP)
+External(\_SB.PC00.XHCI.RHUB, DeviceObj)
+External(\_SB.PC00.XHCI.RHUB.SS01, DeviceObj)
+External(\_SB.PC00.XHCI.RHUB.SS02, DeviceObj)
+External(\_SB.PC00.XHCI.RHUB.HS01, DeviceObj) 
+External(\_SB.PC00.XHCI.RHUB.HS02, DeviceObj) 
+
+External(PEP0)
+External(XHPR)
+External(RCG0, IntObj)     
+External(RCG1, IntObj)     
+External(\GPRW, MethodObj)
+External(P8XH, MethodObj)
+External(XDST, IntObj)
+
+
+
+
+
+
+External(\_SB.SPMV, MethodObj)
+External(\_SB.SGRA, MethodObj)
+External(\_SB.SGWP, MethodObj)
+External(\_SB.GGIV, MethodObj)
+External(\_SB.GGOV, MethodObj)
+External(\_SB.SGOV, MethodObj)
+External(\_SB.SGII, MethodObj)
+External(\_SB.CAGS, MethodObj)
+External(\_SB.ISME, MethodObj)
+
+
+
+External(\_SB.PC00.I2C0, DeviceObj) 
+External(\_SB.PC00.I2C0.TPD0, DeviceObj) 
+External(\_SB.PC00.I2C1, DeviceObj) 
+External(\_SB.PC00.I2C1.TPL1, DeviceObj) 
+External(\_SB.PC00.LPCB.H_EC.SPT2)            
+External(\_SB.PC00.LPCB.H_EC.ECMD, MethodObj) 
+External(\_SB.PC00.LPCB.H_EC.ECAV, IntObj)    
+External(\_SB.PC00.LPCB.H_EC.ECRD, MethodObj) 
+External(\_SB.PC00.LPCB.H_EC.ECWT, MethodObj) 
+
+External(\UAMS)
+External(SDS0,FieldUnitObj)
+External(SDS1,FieldUnitObj)
+External(IC1D,FieldUnitObj)
+External(IC1S,FieldUnitObj)
+External(IC0D,FieldUnitObj)
+External(AUDD,FieldUnitObj)
+External(SHSB,FieldUnitObj)
+External(VRRD,FieldUnitObj)
+
+External(SPCO,MethodObj)
+
+External(\_SB.CSD0, MethodObj)
+External(\_SB.CSD3, MethodObj)
+External(DVID)
+
+External(\TBTS, IntObj) 
+External(\TEDC, IntObj) 
+External(\TRDO, IntObj)
+External(\TRD3, IntObj)
+External(\TBPE, IntObj)
+External(\TOFF, IntObj)
+External(\RPS0, IntObj)
+External(\RPT0, IntObj)
+External(\DTRO, IntObj)
+External(\DTRC, IntObj)
+External(\DTRD, IntObj)
+External(\DTWA, IntObj)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External(\_SB.PC00.HDAS, DeviceObj)
+External(\_SB.PC00.HDAS.VDID)
+External(PEPC)
+External(WRTO)
+External(PRST)
+External(WPRP)
+External(WFCP)
+External(PFCP)
+External(WWKP)
+External(WBRS)
+External(PBRS)
+External(GPDI)
+External(GPLI)
+External(GPLP)
+External(GPLR)
+External(GPI1)
+External(TPP1)
+External(TPR1)
+External(PPDI)
+External(PPLI)
+External(PPLP)
+External(PPLR)
+External(PPI1)
+External(PPP1)
+External(PPR1)
+External(P0PE)
+External(P0PP)
+External(P0RE)
+External(P0RP)
+External(P0WP)
+External(PRP0)
+External(PSW2)
+External(RPN2)
+External(PSP2)
+External(PS2P)
+External(PSR2)
+External(SR2P)
+External(WLWK)
+External(SATP)
+External(STPP)
+External(SSDP)
+External(SDPP)
+External(SSDR)
+External(SDRP)
+External(SSP2)
+External(SPP2)
+External(SSR2)
+External(SRP2)
+External(SD2P)
+External(SDP1)
+External(SD2R)
+External(SDR1)
+External(TPLS)
+External(\_SB.PEPD, DeviceObj)
+External(\_SB.GHPO, MethodObj)
+External(\_SB.SHPO, MethodObj)
+
+External(\_SB.PC00.LPCB.H_EC.PVOL)
+External(\_SB.PC00.XHCI.RHUB.HS14, DeviceObj)
+External(\_SB.PC00.RP04.PXSX.WIST, MethodObj)
+External(\_SB.GBTR, MethodObj)
+External(\_SB.BTRK, MethodObj)
+External(\_SB.PC00.UA00.BTH0, DeviceObj)
+External(\_SB.PC00.PEG0.PEGP, DeviceObj)
+External(\_SB.PC00.RP13.PXSX, DeviceObj)
+External(\_SB.PC00.RP17.PXSX, DeviceObj)
+External(\_SB.PC00.I2C3, DeviceObj)
+External(\_SB.PC00.I2C3.TPL1, DeviceObj)
+External(\_SB.PC00.I2C3.TPL1._STA, MethodObj)
+External(P1PE)
+External(P1PP)
+External(P1RE)
+External(P1RP)
+External(P1WP)
+External(PRP1)
+External(P2PE)
+External(P2PP)
+External(P2RE)
+External(P2RP)
+External(P2WP)
+External(PRP2)
+External(P3PE)
+External(P3PP)
+External(P3RE)
+External(P3RP)
+External(P3WP)
+External(PRP3)
+
+
+    
+    
+    
+    
+    
+    
+    Scope(\_SB.PC00.RP13) {
+      Name(RSTG, Package() {0, 0})
+      Store(SSDR, Index(RSTG, 0))
+      Store(SDRP, Index(RSTG, 1))
+      Name(PWRG, Package() {0, 0})
+      Store(SSDP, Index(PWRG, 0))
+      Store(SDPP, Index(PWRG, 1))
+      Name(WAKG, 0)              
+      Name(WAKP, 0)              
+      Name(SCLK, 2)
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      External(\PIN.STA, MethodObj)
+      External(\PIN.ON, MethodObj)
+      External(\PIN.OFF, MethodObj)
+      
+      
+      
+      External(\_SB.SHPO, MethodObj)
+      
+      
+      
+      
+      External(\_SB.PSD0, MethodObj)
+      External(\_SB.PSD3, MethodObj)
+      
+      
+      
+      
+      External(WAKG)
+      External(PWRG)
+      External(SCLK)
+      External(WAKP)
+      
+      Name(LNRD, 0) 
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(UPRD, 1, Serialized) {
+        If(LLessEqual(Arg0, 10000)) {
+          
+          
+          Store(Arg0, LNRD)
+        }
+        Return(LNRD)
+      }
+      
+      
+      Name(WKEN, 0)
+      
+      Name(_S0W, 4)
+      
+      Method(_DSW, 3)
+      {
+      
+        If(Arg1)
+        { 
+          Store(0, WKEN)
+        } Else {  
+          If(LAnd(Arg0, Arg2)) 
+          { 
+            Store(1, WKEN)
+          } Else { 
+            Store(0, WKEN)
+          }
+        }
+      
+      
+      } 
+      
+      
+      
+      
+      PowerResource(PXP, 0, 0) {
+        Method(_STA, 0) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return(0)
+          }
+          Return(PSTA())
+        }
+      
+        Method(_ON) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          PON()
+      
+          
+          
+          
+          L23D()
+        }
+      
+        Method(_OFF) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          DL23()
+      
+          
+          
+          
+          POFF()
+        }
+      }
+      
+      
+      Method(PSTA, 0) {
+        
+        
+        
+        
+        If(\PIN.STA(RSTG)) {
+          Return(0)
+        } Else {
+          Return (1)
+        }
+      }
+      
+      
+      
+      
+      Method(PON) {
+        
+        \_SB.PSD0(SLOT)
+      
+        
+        If(CondRefOf(PWRG)) {
+          \PIN.ON(PWRG)
+          Sleep(PEP0)
+        }
+      
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 1)
+        }
+      
+        
+        \PIN.OFF(RSTG)
+      }
+      
+      
+      
+      
+      Method(POFF) {
+      
+        
+        
+        Divide(LNRD, 1000, Local0, Local1)
+        Sleep(Local1)
+        \PIN.ON(RSTG)
+      
+        
+        
+        \_SB.PSD3(SLOT)
+      
+        
+        
+        
+        
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 0)
+        }
+      
+        
+        If(CondRefOf(PWRG)) {
+          
+          
+          
+          If(CondRefOf (WAKP)) {
+            If(LOr(LEqual(WAKP, 0), LNot(WKEN))) {
+              \PIN.OFF(PWRG)
+            }
+          } Else {
+            \PIN.OFF(PWRG)
+          }
+        }
+      
+        
+        If(CondRefOf (WAKG)) {
+          If(LAnd(LNotEqual(WAKG, 0), WKEN)) {
+            \_SB.SHPO(WAKG, 0)
+          }
+        }
+      }
+      
+      Method(_PR0) {
+        Return(Package(){PXP})
+      }
+      
+      Method(_PR3) {
+        Return(Package(){PXP})
+      }
+
+      Scope(\_SB.PC00.RP13.PXSX) {
+        Name (SD3E, 1)
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        
+        
+        
+          External(SLTS)
+          External(PAHC, MethodObj) 
+          External(PNVM, MethodObj) 
+        
+          Name(_S0W,0x04)
+        
+          
+          
+          
+          
+          If(LEqual(SLTS,1)){
+            Method(_PR0, Zero, NotSerialized, 0, PkgObj){
+              Return(^^_PR0())
+            }
+            Method(_PR3, Zero, NotSerialized, 0, PkgObj){
+              Return(^^_PR0())
+            }
+          }
+        
+          Method(_PS0,0,Serialized){
+          }
+        
+          Method(_PS3,0,Serialized){
+          }
+        
+          If (CondRefOf(SD3E)) {
+            If (LEqual (SD3E, 1)) {
+              Name (_DSD,
+                Package () {
+                  ToUUID("5025030F-842F-4AB4-A561-99A5189762D0"),
+                  
+                  Package () {
+                    Package (2) {"StorageD3Enable",1},  
+                  }
+                }
+              )
+            }
+          }
+        
+          Device(MINI){
+            Method(_STA,0,Serialized){
+              If(PAHC()){
+                Return(0x0F)
+              }Else {
+                Return(0x00)
+              }
+            }
+        
+            
+            
+            
+            Name(_ADR,0x0000FFFF)
+            Name(_S0W,0x04)
+        
+            Method(_PS0,0,Serialized){
+            }
+        
+            Method(_PS3,0,Serialized){
+            }
+        
+            
+            
+            
+            
+            If(PAHC()){
+              Method(_PR0, Zero, NotSerialized, 0, PkgObj){
+                Return(^^^_PR0())
+              }
+              Method(_PR3, Zero, NotSerialized, 0, PkgObj){
+                Return(^^^_PR0())
+              }
+            }
+          }
+        
+
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+  Scope(\_SB.PC00.RP17) {
+      Name(RSTG, Package() {0, 0})
+      Store(SSR2, Index(RSTG, 0))
+      Store(SRP2, Index(RSTG, 1))
+      Name(PWRG, Package() {0, 0})
+      Store(SSP2, Index(PWRG, 0))
+      Store(SPP2, Index(PWRG, 1))
+      Name(WAKG, 0)              
+      Name(WAKP, 0)              
+      Name(SCLK, 4)
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      External(\PIN.STA, MethodObj)
+      External(\PIN.ON, MethodObj)
+      External(\PIN.OFF, MethodObj)
+      
+      
+      
+      External(\_SB.SHPO, MethodObj)
+      
+      
+      
+      
+      External(\_SB.PSD0, MethodObj)
+      External(\_SB.PSD3, MethodObj)
+      
+      
+      
+      
+      External(WAKG)
+      External(PWRG)
+      External(SCLK)
+      External(WAKP)
+      
+      Name(LNRD, 0) 
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(UPRD, 1, Serialized) {
+        If(LLessEqual(Arg0, 10000)) {
+          
+          
+          Store(Arg0, LNRD)
+        }
+        Return(LNRD)
+      }
+      
+      
+      Name(WKEN, 0)
+      
+      Name(_S0W, 4)
+      
+      Method(_DSW, 3)
+      {
+      
+        If(Arg1)
+        { 
+          Store(0, WKEN)
+        } Else {  
+          If(LAnd(Arg0, Arg2)) 
+          { 
+            Store(1, WKEN)
+          } Else { 
+            Store(0, WKEN)
+          }
+        }
+      
+      
+      } 
+      
+      
+      
+      
+      PowerResource(PXP, 0, 0) {
+        Method(_STA, 0) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return(0)
+          }
+          Return(PSTA())
+        }
+      
+        Method(_ON) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          PON()
+      
+          
+          
+          
+          L23D()
+        }
+      
+        Method(_OFF) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          DL23()
+      
+          
+          
+          
+          POFF()
+        }
+      }
+      
+      
+      Method(PSTA, 0) {
+        
+        
+        
+        
+        If(\PIN.STA(RSTG)) {
+          Return(0)
+        } Else {
+          Return (1)
+        }
+      }
+      
+      
+      
+      
+      Method(PON) {
+        
+        \_SB.PSD0(SLOT)
+      
+        
+        If(CondRefOf(PWRG)) {
+          \PIN.ON(PWRG)
+          Sleep(PEP0)
+        }
+      
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 1)
+        }
+      
+        
+        \PIN.OFF(RSTG)
+      }
+      
+      
+      
+      
+      Method(POFF) {
+      
+        
+        
+        Divide(LNRD, 1000, Local0, Local1)
+        Sleep(Local1)
+        \PIN.ON(RSTG)
+      
+        
+        
+        \_SB.PSD3(SLOT)
+      
+        
+        
+        
+        
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 0)
+        }
+      
+        
+        If(CondRefOf(PWRG)) {
+          
+          
+          
+          If(CondRefOf (WAKP)) {
+            If(LOr(LEqual(WAKP, 0), LNot(WKEN))) {
+              \PIN.OFF(PWRG)
+            }
+          } Else {
+            \PIN.OFF(PWRG)
+          }
+        }
+      
+        
+        If(CondRefOf (WAKG)) {
+          If(LAnd(LNotEqual(WAKG, 0), WKEN)) {
+            \_SB.SHPO(WAKG, 0)
+          }
+        }
+      }
+      
+      Method(_PR0) {
+        Return(Package(){PXP})
+      }
+      
+      Method(_PR3) {
+        Return(Package(){PXP})
+      }
+
+      Scope(\_SB.PC00.RP17.PXSX) {
+        Name (SD3E, 1)
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        
+        
+        
+          External(SLTS)
+          External(PAHC, MethodObj) 
+          External(PNVM, MethodObj) 
+        
+          Name(_S0W,0x04)
+        
+          
+          
+          
+          
+          If(LEqual(SLTS,1)){
+            Method(_PR0, Zero, NotSerialized, 0, PkgObj){
+              Return(^^_PR0())
+            }
+            Method(_PR3, Zero, NotSerialized, 0, PkgObj){
+              Return(^^_PR0())
+            }
+          }
+        
+          Method(_PS0,0,Serialized){
+          }
+        
+          Method(_PS3,0,Serialized){
+          }
+        
+          If (CondRefOf(SD3E)) {
+            If (LEqual (SD3E, 1)) {
+              Name (_DSD,
+                Package () {
+                  ToUUID("5025030F-842F-4AB4-A561-99A5189762D0"),
+                  
+                  Package () {
+                    Package (2) {"StorageD3Enable",1},  
+                  }
+                }
+              )
+            }
+          }
+        
+          Device(MINI){
+            Method(_STA,0,Serialized){
+              If(PAHC()){
+                Return(0x0F)
+              }Else {
+                Return(0x00)
+              }
+            }
+        
+            
+            
+            
+            Name(_ADR,0x0000FFFF)
+            Name(_S0W,0x04)
+        
+            Method(_PS0,0,Serialized){
+            }
+        
+            Method(_PS3,0,Serialized){
+            }
+        
+            
+            
+            
+            
+            If(PAHC()){
+              Method(_PR0, Zero, NotSerialized, 0, PkgObj){
+                Return(^^^_PR0())
+              }
+              Method(_PR3, Zero, NotSerialized, 0, PkgObj){
+                Return(^^^_PR0())
+              }
+            }
+          }
+        
+
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+
+
+    Scope(\_SB.PC00.PEG0) {
+      Name(RSTG, Package() {0, 0})
+      Store(P0RE, Index(RSTG, 0))
+      Store(P0RP, Index(RSTG, 1))
+      Name(PWRG, Package() {0, 0})
+      Store(P0PE, Index(PWRG, 0))
+      Store(P0PP, Index(PWRG, 1))
+      Name(WAKG, 0)
+      Store(P0WP, WAKG)
+      Name(WAKP, 0)             
+      Name(SCLK, 3)
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      External(\PIN.STA, MethodObj)
+      External(\PIN.ON, MethodObj)
+      External(\PIN.OFF, MethodObj)
+      
+      
+      
+      External(\_SB.SHPO, MethodObj)
+      
+      
+      
+      
+      
+      External(WAKG)
+      External(PWRG)
+      External(SCLK)
+      External(WAKP)
+      
+      Name(LNRD, 0) 
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(UPRD, 1, Serialized) {
+        If(LLessEqual(Arg0, 10000)) {
+          
+          
+          Store(Arg0, LNRD)
+        }
+        Return(LNRD)
+      }
+      
+      
+      Name(WKEN, 0)
+      
+      Name(_S0W, 4)
+      
+      Method(_DSW, 3)
+      {
+      
+        If(Arg1)
+        { 
+          Store(0, WKEN)
+        } Else {  
+          If(LAnd(Arg0, Arg2)) 
+          { 
+            Store(1, WKEN)
+          } Else { 
+            Store(0, WKEN)
+          }
+        }
+      
+      
+      } 
+      
+      
+      
+      
+      PowerResource(PXP, 0, 0) {
+        Method(_STA, 0) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return(0)
+          }
+          Return(PSTA())
+        }
+      
+        Method(_ON) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          PON()
+      
+          
+          
+          
+          L23D()
+        }
+      
+        Method(_OFF) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          DL23()
+      
+          
+          
+          
+          POFF()
+        }
+      }
+      
+      
+      Method(PSTA, 0) {
+        
+        
+        
+        
+        If(\PIN.STA(RSTG)) {
+          Return(0)
+        } Else {
+          Return (1)
+        }
+      }
+      
+      
+      
+      
+      Method(PON) {
+      
+        
+        If(CondRefOf(PWRG)) {
+          \PIN.ON(PWRG)
+          Sleep(PEP0)
+        }
+      
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 1)
+        }
+      
+        
+        \PIN.OFF(RSTG)
+      }
+      
+      
+      
+      
+      Method(POFF) {
+      
+        
+        
+        Divide(LNRD, 1000, Local0, Local1)
+        Sleep(Local1)
+        \PIN.ON(RSTG)
+      
+        
+        
+        
+        
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 0)
+        }
+      
+        
+        If(CondRefOf(PWRG)) {
+          
+          
+          
+          If(CondRefOf (WAKP)) {
+            If(LOr(LEqual(WAKP, 0), LNot(WKEN))) {
+              \PIN.OFF(PWRG)
+            }
+          } Else {
+            \PIN.OFF(PWRG)
+          }
+        }
+      
+        
+        If(CondRefOf (WAKG)) {
+          If(LAnd(LNotEqual(WAKG, 0), WKEN)) {
+            \_SB.SHPO(WAKG, 0)
+          }
+        }
+      }
+      
+      Method(_PR0) {
+        Return(Package(){PXP})
+      }
+      
+      Method(_PR3) {
+        Return(Package(){PXP})
+      }
+
+      
+      
+      
+      
+      
+      
+      
+      Scope(\_SB.PC00.PEG0.PEGP) {
+        
+        
+        
+        If(LEqual(\SLTS,1)) {
+          Store(SD2R, Index(RSTG, 0))
+          Store(SDR1, Index(RSTG, 1))
+          Store(SD2P, Index(PWRG, 0))
+          Store(SDP1, Index(PWRG, 1))
+          Store(0, WAKG)
+        }
+        Name (SD3E, 1)
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+        
+        
+        
+          External(SLTS)
+          External(PAHC, MethodObj) 
+          External(PNVM, MethodObj) 
+        
+          Name(_S0W,0x04)
+        
+          
+          
+          
+          
+          If(LEqual(SLTS,1)){
+            Method(_PR0, Zero, NotSerialized, 0, PkgObj){
+              Return(^^_PR0())
+            }
+            Method(_PR3, Zero, NotSerialized, 0, PkgObj){
+              Return(^^_PR0())
+            }
+          }
+        
+          Method(_PS0,0,Serialized){
+          }
+        
+          Method(_PS3,0,Serialized){
+          }
+        
+          If (CondRefOf(SD3E)) {
+            If (LEqual (SD3E, 1)) {
+              Name (_DSD,
+                Package () {
+                  ToUUID("5025030F-842F-4AB4-A561-99A5189762D0"),
+                  
+                  Package () {
+                    Package (2) {"StorageD3Enable",1},  
+                  }
+                }
+              )
+            }
+          }
+        
+          Device(MINI){
+            Method(_STA,0,Serialized){
+              If(PAHC()){
+                Return(0x0F)
+              }Else {
+                Return(0x00)
+              }
+            }
+        
+            
+            
+            
+            Name(_ADR,0x0000FFFF)
+            Name(_S0W,0x04)
+        
+            Method(_PS0,0,Serialized){
+            }
+        
+            Method(_PS3,0,Serialized){
+            }
+        
+            
+            
+            
+            
+            If(PAHC()){
+              Method(_PR0, Zero, NotSerialized, 0, PkgObj){
+                Return(^^^_PR0())
+              }
+              Method(_PR3, Zero, NotSerialized, 0, PkgObj){
+                Return(^^^_PR0())
+              }
+            }
+          }
+        
+
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    Scope(\_SB.PC00.PEG1) {
+      Name(RSTG, Package() {0, 0})
+      Store(P1RE, Index(RSTG, 0))
+      Store(P1RP, Index(RSTG, 1))
+      Name(PWRG, Package() {0, 0})
+      Store(P1PE, Index(PWRG, 0))
+      Store(P1PP, Index(PWRG, 1))
+      Name(WAKG, 0)
+      Store(P1WP, WAKG)
+      Name(WAKP, 0)
+      Name(SCLK, 7)
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      External(\PIN.STA, MethodObj)
+      External(\PIN.ON, MethodObj)
+      External(\PIN.OFF, MethodObj)
+      
+      
+      
+      External(\_SB.SHPO, MethodObj)
+      
+      
+      
+      
+      
+      External(WAKG)
+      External(PWRG)
+      External(SCLK)
+      External(WAKP)
+      
+      Name(LNRD, 0) 
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(UPRD, 1, Serialized) {
+        If(LLessEqual(Arg0, 10000)) {
+          
+          
+          Store(Arg0, LNRD)
+        }
+        Return(LNRD)
+      }
+      
+      
+      Name(WKEN, 0)
+      
+      Name(_S0W, 4)
+      
+      Method(_DSW, 3)
+      {
+      
+        If(Arg1)
+        { 
+          Store(0, WKEN)
+        } Else {  
+          If(LAnd(Arg0, Arg2)) 
+          { 
+            Store(1, WKEN)
+          } Else { 
+            Store(0, WKEN)
+          }
+        }
+      
+      
+      } 
+      
+      
+      
+      
+      PowerResource(PXP, 0, 0) {
+        Method(_STA, 0) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return(0)
+          }
+          Return(PSTA())
+        }
+      
+        Method(_ON) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          PON()
+      
+          
+          
+          
+          L23D()
+        }
+      
+        Method(_OFF) {
+          If (LEqual (VDID, 0xFFFFFFFF)) {
+            Return()
+          }
+      
+          
+          
+          
+          DL23()
+      
+          
+          
+          
+          POFF()
+        }
+      }
+      
+      
+      Method(PSTA, 0) {
+        
+        
+        
+        
+        If(\PIN.STA(RSTG)) {
+          Return(0)
+        } Else {
+          Return (1)
+        }
+      }
+      
+      
+      
+      
+      Method(PON) {
+      
+        
+        If(CondRefOf(PWRG)) {
+          \PIN.ON(PWRG)
+          Sleep(PEP0)
+        }
+      
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 1)
+        }
+      
+        
+        \PIN.OFF(RSTG)
+      }
+      
+      
+      
+      
+      Method(POFF) {
+      
+        
+        
+        Divide(LNRD, 1000, Local0, Local1)
+        Sleep(Local1)
+        \PIN.ON(RSTG)
+      
+        
+        
+        
+        
+        If(CondRefOf(SCLK)) {
+          SPCO(SCLK, 0)
+        }
+      
+        
+        If(CondRefOf(PWRG)) {
+          
+          
+          
+          If(CondRefOf (WAKP)) {
+            If(LOr(LEqual(WAKP, 0), LNot(WKEN))) {
+              \PIN.OFF(PWRG)
+            }
+          } Else {
+            \PIN.OFF(PWRG)
+          }
+        }
+      
+        
+        If(CondRefOf (WAKG)) {
+          If(LAnd(LNotEqual(WAKG, 0), WKEN)) {
+            \_SB.SHPO(WAKG, 0)
+          }
+        }
+      }
+      
+      Method(_PR0) {
+        Return(Package(){PXP})
+      }
+      
+      Method(_PR3) {
+        Return(Package(){PXP})
+      }
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  Scope(\_SB.PC00.XHCI.RHUB){ 
+    
+    Method(PS0X,0,Serialized)
+    {
+    }
+    
+
+    
+    Method(PS2X,0,Serialized)
+    {
+    } 
+    
+
+    
+    Method(PS3X,0,Serialized)
+    {
+    } 
+    
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External(\_SB.PC00.XHCI.RHUB.HS08, DeviceObj)
+External(\_SB.PC00.XHCI.RHUB.HS10, DeviceObj)
+External(\_SB.PC00.XHCI.RHUB.HS14, DeviceObj)
+External(\_SB.PC00.CNIP, MethodObj)
+External(PCHS)
+External(CNVI)
+External(CBTC)
+External(\_SB.GBTR, MethodObj)
+External(\_SB.BTRK, MethodObj)
+
+
+
+If (AND (\_SB.PC00.CNIP (), LEqual (CBTC, 1))) {
+  If (LEqual (PCHS, 2)) {
+    Scope(\_SB.PC00.XHCI.RHUB.HS10)
+    {
+      
+      
+      
+      PowerResource(BTPR, 0, 0)
+      {
+        Method(_STA, 0)
+        {
+          If(LEqual (\_SB.GBTR (), 1)) {
+            Return (0x01)
+          } Else {
+            Return (0x00)
+          }
+        }
+        Method(_ON, 0, Serialized)
+        {
+          \_SB.BTRK (0x01) 
+        }
+        Method(_OFF, 0, Serialized)
+        {
+          \_SB.BTRK (0x00) 
+        }
+      }
+    } 
+  } ElseIf (LEqual (PCHS, 1)) {
+    Scope(\_SB.PC00.XHCI.RHUB.HS14)
+    {
+      
+      
+      
+      PowerResource(BTPR, 0, 0)
+      {
+        Method(_STA, 0)
+        {
+          If(LEqual (\_SB.GBTR (), 1)) {
+            Return (0x01)
+          } Else {
+            Return (0x00)
+          }
+        }
+        Method(_ON, 0, Serialized)
+        {
+          \_SB.BTRK (0x01) 
+        }
+        Method(_OFF, 0, Serialized)
+        {
+          \_SB.BTRK (0x00) 
+        }
+      }
+    } 
+  } 
+} 
+
+
+
+
+
+
+
+
+If (LOr (LAnd (\_SB.PC00.CNIP (), LEqual (CBTC, 1)), \_SB.PC00.RP04.PXSX.WIST ())) {
+  Scope(\_SB.PC00.XHCI.RHUB.HS14) {
+    If(\_SB.PC00.RP04.PXSX.WIST ()) {
+      
+      
+      
+      PowerResource (DBTP, 0, 0)
+      {
+        Method(_STA, 0)
+        {
+          If(LEqual (\_SB.GBTR (), 1)) {
+            Return (0x1)
+          } Else {
+            Return (0x0)
+          }
+        }
+        Method(_ON, 0, Serialized) { 
+          \_SB.BTRK (0x01)
+        }
+        Method(_OFF, 0, Serialized) { 
+          \_SB.BTRK (0x00)
+        }
+      }
+    }
+    Name(_S0W, 2) 
+    Method (_PR0) { 
+      If (\_SB.PC00.CNIP ()) {
+        Return(Package(){BTPR})
+      }
+      If(\_SB.PC00.RP04.PXSX.WIST ()){
+        Return(Package(){DBTP})
+      }
+      Return(Package(){}) 
+    }
+    Method (_PR2) { 
+      If (\_SB.PC00.CNIP ()) {
+        Return(Package(){BTPR})
+      }
+      If(\_SB.PC00.RP04.PXSX.WIST ()){
+        Return(Package(){DBTP})
+      }
+      Return(Package(){}) 
+    }
+    Method (_PR3) { 
+      If (\_SB.PC00.CNIP ()) {
+        Return(Package(){BTPR})
+      }
+      If(\_SB.PC00.RP04.PXSX.WIST ()){
+        Return(Package(){DBTP})
+      }
+      Return(Package(){}) 
+    }
+  } 
+}
+
+
+
+
+If (LEqual (SDS9, 2)) { 
+  Scope (\_SB.PC00.UA00.BTH0) {
+    Method(_PS0, 0, Serialized)
+    {
+      \_SB.BTRK (0x01) 
+    }
+    Method(_PS3, 0, Serialized)
+    {
+      \_SB.BTRK (0x00) 
+    }
+  }
+}
+
+External(XDCE)
+
+
+
+  If(LEqual(XDCE,1)) {
+    Scope(\_SB)
+    {
+      
+      
+      
+      PowerResource(USBC, 0, 0)
+      {
+        Method(_STA) { Return (0xF) }
+        Method(_ON) {}
+        Method(_OFF) {}
+      }
+    }
+
+    Scope(\_SB.PC00.XDCI)
+    {
+      OperationRegion (GENR, SystemMemory, Add(And(XDCB, 0xFFFFFFFFFFFFFF00), 0x10F81C), 0x4)  
+      Field (GENR, WordAcc, NoLock, Preserve)
+      {
+            ,   2,
+        CPME,   1,    
+        U3EN,   1,    
+        U2EN,   1     
+      }
+
+      Method (_PS3, 0, NotSerialized)
+      {
+        Store (One, CPME)
+        Store (One, U2EN)
+        Store (One, U3EN)
+
+        \_SB.CSD3(23)
+      }
+      Method (_PS0, 0, NotSerialized)
+      {
+        Store (Zero, CPME)
+        Store (Zero, U2EN)
+        Store (Zero, U3EN)
+
+        If(LEqual(DVID,0xFFFF)) {
+          Return(Zero)
+        }
+
+        \_SB.CSD0(23)
+      }
+
+      Method (_RMV, 0, NotSerialized)  
+      {
+        Return (Zero)
+      }
+
+      Method (_PR3, 0, NotSerialized)  
+      {
+        Return (Package (0x01)
+        {
+          USBC 
+        })
+      }
+    } 
+  } 
+
+
+
+
+
+
+
+
+If (LNotEqual(GBES,0)) {
+  Scope(\_SB.PC00.GLAN)
+  {
+    Method (_PS3, 0, NotSerialized)
+    {
+      \_SB.CSD3(21)
+    }
+    Method (_PS0, 0, NotSerialized)
+    {
+      If(LNot(GBED)){  
+        \_SB.CSD0(21)
+      }
+    }
+  } 
+}
+
+
+
+
+
+
+    
+    
+    
+    Scope(\_SB.PC00.I2C3){
+      
+      Method(PS0X,0,Serialized)
+      {
+      }
+      
+      Method(PS3X,0,Serialized)
+      {
+      }
+      
+      
+      PowerResource(PXTC, 0, 0){
+        Method(_STA){
+          Return(PSTA())
+        }
+
+        Method(_ON){
+          PON()
+        }
+
+        Method(_OFF){
+          POFF()
+        }
+      } 
+      
+      Name(ONTM, 0) 
+      Method(PSTA){
+        If(LEqual(\_SB.GGOV(GPLP),1)) {
+          Return(0x01)
+        } Else {
+          Return(0x00)
+        }
+      }
+      Method(PON, 0) 
+      {
+        
+        \_SB.SGOV(GPLR, PPLR)
+        
+        \_SB.SGOV(GPLP, PPLP)
+        
+        Store(Timer(), ONTM)
+        
+        \_SB.SGRA(GPLI, PPLI)
+      }
+      Method(POFF, 0)  
+      {
+        
+        Xor(PPLI, 1, Local0)
+        \_SB.SGRA(GPLI, Local0)
+        
+        Xor(PPLP, 1, Local0)
+        \_SB.SGOV(GPLP, Local0)
+        
+        Xor(PPLR, 1, Local0)
+        \_SB.SGOV(GPLR, Local0)
+        
+        Store(Zero , ONTM)  
+      }
+
+      Scope(TPL1){
+        Name (TD_P, Package(){\_SB.PC00.I2C3.PXTC})               
+
+        Alias(IC1D, TD_D)                                         
+        Alias(\_SB.PC00.I2C3.ONTM, TD_C)                          
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+          
+          
+          
+          
+          
+          
+        
+          
+        
+          
+          Method(PS0X,0,Serialized)
+          {
+        
+            If(LEqual(TD_C,Zero))               
+            {
+              Return()
+            }
+        
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            Divide(Subtract(Timer(), TD_C), 10000, , Local0) 
+            Add(TD_D, VRRD, Local1)             
+            If(LLess(Local0, Local1))           
+            {
+              
+              Sleep(Subtract(Local1, Local0))   
+            }
+        
+          
+          }
+        
+          Method(PS3X,0,Serialized)
+          {
+          
+          }
+        
+          Method(_PR0, Zero, NotSerialized, 0, PkgObj)    
+          {
+            If(LEqual(_STA(),0xF))              
+            {
+              Return(TD_P)                      
+            } Else {
+              Return(Package() {})              
+            }
+        
+          
+          }
+        
+          Method(_PR3, Zero, NotSerialized, 0, PkgObj)    
+          {
+            If(LEqual(_STA(),0xF))              
+            {
+              Return(TD_P)                      
+            } Else {
+              Return(Package() {})              
+            }
+        
+          
+          }
+        
+
+        Method(_PS0) { PS0X() }
+        Method(_PS3) { PS3X() }
+      }
+
+    }
+
+
+    
+    Scope(\_SB.PC00)
+    {
+      PowerResource(PAUD, 0, 0) {
+        
+        Name(PSTA, One) 
+        Name(ONTM, Zero) 
+
+        Name(_STA, One) 
+
+        
+
+        Method(_ON, 0){     
+          Store(One, _STA)        
+          PUAM() 
+                    
+        } 
+
+        Method(_OFF, 0){    
+          Store(Zero, _STA)    
+          PUAM() 
+        
+        } 
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+                    
+
+
+
+
+
+
+
+
+
+        
+        Method(PUAM, 0, Serialized)
+        {
+                
+                
+          If (LAnd(LEqual(^_STA, Zero), LNotEqual(\UAMS, Zero))) { 
+          } Else { 
+            
+            If(LNotEqual(^PSTA, One)) { 
+              Store(One, ^PSTA)  
+              Store(Timer(), ^ONTM) 
+            }
+          }
+        
+        } 
+      } 
+    } 
+
+
+
+
+    If(LNotEqual(\_SB.PC00.HDAS.VDID, 0xFFFFFFFF)) {
+      Scope(\_SB.PC00.HDAS) {
+        Method(PS0X,0,Serialized)     
+        {
+          If(LEqual(\_SB.PC00.PAUD.ONTM, Zero)){    
+            Return()
+          }
+
+          
+          
+          
+          
+          
+          
+          
+          
+          Divide(Subtract(Timer(), \_SB.PC00.PAUD.ONTM), 10000, , Local0) 
+          Add(AUDD, VRRD, Local1) 
+          If(LLess(Local0, Local1)) { 
+            
+            Sleep(Subtract(Local1, Local0)) 
+          }
+        }
+
+        
+        Name(_PR0, Package(){\_SB.PC00.PAUD})
+      
+      }
+    }
+
+  Scope(\_GPE) {
+    
+    
+    
+    Method(AL6F) {
+      
+      If (\_SB.ISME(WLWK))
+      {
+        \_SB.SHPO(WLWK, 1) 
+        Notify(\_SB.PC00.RP04, 0x02)      
+        \_SB.CAGS(WLWK)    
+      }
+    }
+  } 
+
+} 
+

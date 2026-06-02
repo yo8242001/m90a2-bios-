@@ -1,0 +1,62 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION                    = 0x00010015
+    VERSION_STRING                 = 1.0
+    BASE_NAME                      = UpdateMemoryRecord
+    FILE_GUID                      = 24CCD374-3DF6-4181-86F6-E3C66920A145
+    MODULE_TYPE                    = DXE_DRIVER
+    ENTRY_POINT                    = UpdateMemoryRecordDriverEntryPoint
+
+[Sources]
+    UpdateMemoryRecord.h
+    UpdateMemoryRecord.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    ClientOneSiliconPkg/SiPkg.dec
+    RocketLakePlatSamplePkg/PlatformPkg.dec
+    RocketLakeBoardPkg/BoardPkg.dec
+
+[LibraryClasses]
+    AmiDxeLib
+    UefiDriverEntryPoint
+    BaseLib
+    DebugLib
+    ConfigBlockLib
+    PcdLib
+    MemoryAllocationLib
+
+[Pcd]
+    gBoardModuleTokenSpaceGuid.PcdMrcSpdData
+
+[Guids]
+    gEfiGlobalVariableGuid
+    gMemoryDxeConfigGuid
+    gEfiHobListGuid
+
+[Protocols]
+    gAmiSmbiosProtocolGuid
+    gEfiHiiDatabaseProtocolGuid
+    gEfiHiiStringProtocolGuid
+    gMemInfoProtocolGuid
+    gEfiSmbusHcProtocolGuid
+    gSaPolicyProtocolGuid
+    gEfiSmbiosProtocolGuid
+
+[Depex]
+    gSaPolicyProtocolGuid AND
+    gAmiSmbiosProtocolGuid AND
+    gEfiHiiDatabaseProtocolGuid AND
+    gEfiHiiStringProtocolGuid AND
+    gMemInfoProtocolGuid AND
+    gEfiSmbusHcProtocolGuid

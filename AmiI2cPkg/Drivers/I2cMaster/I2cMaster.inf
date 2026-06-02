@@ -1,0 +1,52 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = I2cMaster
+  FILE_GUID                      = 3cc02d82-d40f-4897-96ef-2f35b3aaa096
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeI2cMasterDriver
+
+[Sources]
+  I2cMaster.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiI2cPkg/AmiI2cPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  DebugLib
+
+[Guids]
+  gAmiI2cHostDevicePathGuid
+
+[Protocols]
+  gEfiI2cBusConfigurationManagementProtocolGuid
+  gEfiI2cMasterProtocolGuid
+  gAmiI2cMasterServiceBindingProtocolGuid
+  gAmiI2cBusConfnMgmtServiceBindingProtocolGuid
+  gAmiI2cHcOperationProtocolGuid
+
+
+[Depex]
+  TRUE
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

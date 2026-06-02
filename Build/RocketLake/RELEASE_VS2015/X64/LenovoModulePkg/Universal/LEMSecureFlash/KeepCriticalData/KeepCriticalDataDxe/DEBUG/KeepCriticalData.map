@@ -1,0 +1,102 @@
+ KeepCriticalData
+
+ Timestamp is 69fc303c (Thu May  7 14:25:00 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000160H .text                   CODE
+ 0001:00000160 0000086aH .text$mn                CODE
+ 0002:00000000 00000040H .data                   DATA
+ 0002:00000040 00000020H .rdata                  DATA
+ 0002:00000060 00000030H .bss                    DATA
+ 0002:00000090 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000060H .pdata                  DATA
+ 0004:00000000 0000007cH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000000260     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002a0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       CpuPause                   00000000000002c0     BaseLib:CpuPause.obj
+ 0001:00000070       AsmReadTsc                 00000000000002d0     BaseLib:ReadTsc.obj
+ 0001:00000080       AsmWbinvd                  00000000000002e0     BaseLib:Wbinvd.obj
+ 0001:00000090       EnableInterrupts           00000000000002f0     BaseLib:EnableInterrupts.obj
+ 0001:000000a0       DisableInterrupts          0000000000000300     BaseLib:DisableInterrupts.obj
+ 0001:000000b0       AsmReadEflags              0000000000000310     BaseLib:ReadEflags.obj
+ 0001:000000c0       AsmCpuidEx                 0000000000000320     BaseLib:CpuIdEx.obj
+ 0001:000000f0       AsmCpuid                   0000000000000350     BaseLib:CpuId.obj
+ 0001:00000120       AsmReadCr0                 0000000000000380     BaseLib:ReadCr0.obj
+ 0001:00000130       AsmWriteCr0                0000000000000390     BaseLib:WriteCr0.obj
+ 0001:00000140       AsmWriteCr4                00000000000003a0     BaseLib:WriteCr4.obj
+ 0001:00000150       AsmReadCr4                 00000000000003b0     BaseLib:ReadCr4.obj
+ 0001:00000160       _ModuleEntryPoint          00000000000003c0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000288       GetRomHoleAddressByLEMRomLayoutProtocol 00000000000004e8 f   KeepCriticalData:RestoreData.obj
+ 0001:00000354       GetRecoveryImage           00000000000005b4 f   KeepCriticalData:RestoreData.obj
+ 0001:00000408       RestoreFVMAINRomholeData   0000000000000668 f   KeepCriticalData:RestoreData.obj
+ 0001:00000524       RestoreBBRomholeData       0000000000000784 f   KeepCriticalData:RestoreData.obj
+ 0001:00000640       GetHobList                 00000000000008a0 f   DxeHobLib:HobLib.obj
+ 0001:000006ac       GetFirstGuidHob            000000000000090c f   DxeHobLib:HobLib.obj
+ 0001:000006fc       MemCmp                     000000000000095c f   AmiDxeLib:Memory.obj
+ 0001:00000770       GetEfiConfigurationTable   00000000000009d0 f   AmiDxeLib:EfiLib.obj
+ 0001:000007b8       GetFFSDataAddress          0000000000000a18 f   OEMEMLibDxe:OEMEMLibCommon.obj
+ 0001:00000870       CPULib_CpuID               0000000000000ad0 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:000008b0       memset                     0000000000000b10     AmiDxeLib:MemSet.obj
+ 0001:000008be       MemSetAsm                  0000000000000b1e f   AmiDxeLib:MemSet.obj
+ 0001:00000910       MemCpyAsm                  0000000000000b70 f   AmiDxeLib:MemCpy.obj
+ 0001:00000910       memcpy                     0000000000000b70 f   AmiDxeLib:MemCpy.obj
+ 0001:000009c0       GetCpuTimer                0000000000000c20 f   AmiDxeLib:GetCpuTimer.obj
+ 0002:00000000       gEfiHobListGuid            0000000000000c40     KeepCriticalData:AutoGen.obj
+ 0002:00000010       gLemRomLayoutProtocolGuid  0000000000000c50     KeepCriticalData:AutoGen.obj
+ 0002:00000020       mFrequencyHobGuid          0000000000000c60     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000060       gST                        0000000000000ca0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000068       gBS                        0000000000000ca8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000070       mHobList                   0000000000000cb0     DxeHobLib:HobLib.obj
+ 0002:00000078       pBS                        0000000000000cb8     AmiDxeLib:EfiLib.obj
+ 0002:00000080       pRS                        0000000000000cc0     AmiDxeLib:EfiLib.obj
+ 0002:00000088       pST                        0000000000000cc8     AmiDxeLib:EfiLib.obj
+
+ entry point at        0001:00000160
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000027a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000028a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000000293     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000d5       AsmCpuidEx.0               0000000000000335     BaseLib:CpuIdEx.obj
+ 0001:000000dc       AsmCpuidEx.1               000000000000033c     BaseLib:CpuIdEx.obj
+ 0001:000000e3       AsmCpuidEx.2               0000000000000343     BaseLib:CpuIdEx.obj
+ 0001:000000ec       AsmCpuidEx.3               000000000000034c     BaseLib:CpuIdEx.obj
+ 0001:000000ff       AsmCpuid.0                 000000000000035f     BaseLib:CpuId.obj
+ 0001:00000104       AsmCpuid.1                 0000000000000364     BaseLib:CpuId.obj
+ 0001:0000010b       AsmCpuid.2                 000000000000036b     BaseLib:CpuId.obj
+ 0001:00000114       AsmCpuid.3                 0000000000000374     BaseLib:CpuId.obj
+ 0001:00000870       $$000000                   0000000000000ad0     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:000008b0       $$000000                   0000000000000b10     AmiDxeLib:MemSet.obj
+ 0001:00000910       $$000000                   0000000000000b70     AmiDxeLib:MemCpy.obj
+ 0001:000009c0       $$000000                   0000000000000c20     AmiDxeLib:GetCpuTimer.obj
+ 0002:00000030       ?guidHob@?1??GetBootMode@@9@9 0000000000000c70     AmiDxeLib:EfiLib.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000000d60     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$GetRomHoleAddressByLEMRomLayoutProtocol 0000000000000d6c     KeepCriticalData:RestoreData.obj
+ 0003:00000018       $pdata$GetRecoveryImage    0000000000000d78     KeepCriticalData:RestoreData.obj
+ 0003:00000024       $pdata$RestoreFVMAINRomholeData 0000000000000d84     KeepCriticalData:RestoreData.obj
+ 0003:00000030       $pdata$RestoreBBRomholeData 0000000000000d90     KeepCriticalData:RestoreData.obj
+ 0003:0000003c       $pdata$GetFirstGuidHob     0000000000000d9c     DxeHobLib:HobLib.obj
+ 0003:00000048       $pdata$GetEfiConfigurationTable 0000000000000da8     AmiDxeLib:EfiLib.obj
+ 0003:00000054       $pdata$GetFFSDataAddress   0000000000000db4     OEMEMLibDxe:OEMEMLibCommon.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000000dc0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000014       $unwind$GetRomHoleAddressByLEMRomLayoutProtocol 0000000000000dd4     KeepCriticalData:RestoreData.obj
+ 0004:00000028       $unwind$GetRecoveryImage   0000000000000de8     KeepCriticalData:RestoreData.obj
+ 0004:00000040       $unwind$RestoreBBRomholeData 0000000000000e00     KeepCriticalData:RestoreData.obj
+ 0004:00000040       $unwind$RestoreFVMAINRomholeData 0000000000000e00     KeepCriticalData:RestoreData.obj
+ 0004:00000050       $unwind$GetFirstGuidHob    0000000000000e10     DxeHobLib:HobLib.obj
+ 0004:00000058       $unwind$GetEfiConfigurationTable 0000000000000e18     AmiDxeLib:EfiLib.obj
+ 0004:00000064       $unwind$GetFFSDataAddress  0000000000000e24     OEMEMLibDxe:OEMEMLibCommon.obj

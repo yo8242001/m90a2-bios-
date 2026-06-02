@@ -1,0 +1,368 @@
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define MAIN_FORM_SET
+#define ADVANCED_FORM_SET
+#define CHIPSET_FORM_SET
+#define SECURITY_FORM_SET
+#define BOOT_FORM_SET
+#define EXIT_FORM_SET
+#define FORM_SET_FORM
+#define FORM_SET_ITEM
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+#include <SetupVariable.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+  
+     
+     
+     
+#endif 
+#ifdef FORM_SET_GOTO
+  
+  
+     
+     
+#endif 
+#ifdef FORM_SET_FORM
+ 
+   
+
+  
+  
+  #ifndef STATUSCODE_CHECKBOX_RAMDEBUGINTERFACE 
+      #define STATUSCODE_CHECKBOX_RAMDEBUGINTERFACE \
+      checkbox varid = DEBUG_CONFIG_DATA.RamDebugInterface,\
+    prompt       = STRING_TOKEN(STR_RAM_DEBUG_INTERFACE_PROMPT),\
+    help         = STRING_TOKEN(STR_DEBUG_INTERFACE_PROMPT_HELP),\
+    flags        = RESET_REQUIRED,\
+    key          = 0,\
+  endcheckbox;
+      #endif
+
+  #ifndef STATUSCODE_CHECKBOX_UARTDEBUGINTERFACE 
+      #define STATUSCODE_CHECKBOX_UARTDEBUGINTERFACE \
+      checkbox varid = DEBUG_CONFIG_DATA.UartDebugInterface,\
+    prompt       = STRING_TOKEN(STR_UART_DEBUG_INTERFACE_PROMPT),\
+    help         = STRING_TOKEN(STR_DEBUG_INTERFACE_PROMPT_HELP),\
+\
+    flags        = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key          = 1,\
+  endcheckbox;
+      #endif
+
+  #ifndef STATUSCODE_CHECKBOX_USB3DEBUGINTERFACE 
+      #define STATUSCODE_CHECKBOX_USB3DEBUGINTERFACE \
+      checkbox varid = DEBUG_CONFIG_DATA.Usb3DebugInterface,\
+    prompt       = STRING_TOKEN(STR_USB3_DEBUG_INTERFACE_PROMPT),\
+    help         = STRING_TOKEN(STR_DEBUG_INTERFACE_PROMPT_HELP),\
+    flags        = RESET_REQUIRED,\
+    key          = 0,\
+  endcheckbox;
+      #endif
+
+  #ifndef STATUSCODE_CHECKBOX_SERIALIODEBUGINTERFACE 
+      #define STATUSCODE_CHECKBOX_SERIALIODEBUGINTERFACE \
+      checkbox varid = DEBUG_CONFIG_DATA.SerialIoDebugInterface,\
+    prompt       = STRING_TOKEN(STR_SERIAL_IO_DEBUG_INTERFACE_PROMPT),\
+    help         = STRING_TOKEN(STR_DEBUG_INTERFACE_PROMPT_HELP),\
+\
+    flags        = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key          = 1,\
+  endcheckbox;
+      #endif
+
+  #ifndef STATUSCODE_CHECKBOX_TRACEHUBDEBUGINTERFACE 
+      #define STATUSCODE_CHECKBOX_TRACEHUBDEBUGINTERFACE \
+      checkbox varid = DEBUG_CONFIG_DATA.TraceHubDebugInterface,\
+    prompt       = STRING_TOKEN(STR_TRACE_HUB_DEBUG_INTERFACE_PROMPT),\
+    help         = STRING_TOKEN(STR_DEBUG_INTERFACE_PROMPT_HELP),\
+    flags        = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key          = 0,\
+  endcheckbox;
+      #endif
+
+
+    #ifndef STATUSCODE_ONEOF_SERIALDEBUGMRCLEVEL 
+      #define STATUSCODE_ONEOF_SERIALDEBUGMRCLEVEL \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialDebugMrcLevel,\
+      prompt      = STRING_TOKEN(STR_MRC_SERIAL_DEBUG_LEVEL_PROMPT),\
+      help        = STRING_TOKEN(STR_MRC_SERIAL_DEBUG_LEVEL_PROMPT_HELP),\
+      default  = 0x0,\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_ONLY), value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS), value = 2, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS_INFO), value = 3, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS_INFO_EVENT), value = 4, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS_INFO_VERBOSE), value = 5, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+
+    #ifndef STATUSCODE_ONEOF_SERIALDEBUG 
+      #define STATUSCODE_ONEOF_SERIALDEBUG \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialDebug,\
+      prompt      = STRING_TOKEN(STR_SERIAL_DEBUG_PROMPT),\
+      help        = STRING_TOKEN(STR_SERIAL_DEBUG_PROMPT_HELP),\
+      default     = 3, defaultstore = MyStandardDefault,\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_ONLY), value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS), value = 2, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS_INFO), value = 3, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS_INFO_EVENT), value = 4, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ERROR_WARNINGS_INFO_VERBOSE), value = 5, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+
+    #ifndef STATUSCODE_ONEOF_SERIALDEBUGBAUDRATE 
+      #define STATUSCODE_ONEOF_SERIALDEBUGBAUDRATE \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialDebugBaudRate,\
+      prompt      = STRING_TOKEN (STR_SERIAL_DEBUG_BAUD_RATE),\
+      help        = STRING_TOKEN (STR_SERIAL_DEBUG_BAUR_RATE_HELP),\
+      option text = STRING_TOKEN (STR_9600), value = 3, flags = 0;\
+      option text = STRING_TOKEN (STR_19200), value = 4, flags = 0;\
+      option text = STRING_TOKEN (STR_57600), value = 6, flags = 0;\
+      option text = STRING_TOKEN (STR_115200), value = 7, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+
+   
+    
+    #ifndef STATUSCODE_ONEOF_SERIALIOUARTDEBUGCONTROLLERNUMBER 
+      #define STATUSCODE_ONEOF_SERIALIOUARTDEBUGCONTROLLERNUMBER \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialIoUartDebugControllerNumber,\
+      prompt      = STRING_TOKEN (STR_SERIAL_IO_CONTROLLER_NUMBER),\
+      help        = STRING_TOKEN (STR_SERIAL_IO_CONTROLLER_NUMBER_HELP),\
+      option text = STRING_TOKEN (STR_SERIAL_IO_CONTROLLER_NUMBER_0), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_SERIAL_IO_CONTROLLER_NUMBER_1), value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_SERIAL_IO_CONTROLLER_NUMBER_2), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef STATUSCODE_ONEOF_SERIALIOUARTDEBUGBAUDRATE 
+      #define STATUSCODE_ONEOF_SERIALIOUARTDEBUGBAUDRATE \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialIoUartDebugBaudRate,\
+      prompt      = STRING_TOKEN (STR_SERIAL_IO_DEBUG_BAUD_RATE),\
+      help        = STRING_TOKEN (STR_SERIAL_IO_DEBUG_BAUD_RATE_HRLP),\
+      option text = STRING_TOKEN (STR_9600), value = 9600, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_19200), value = 19200, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_57600), value = 57600, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_115200), value = 115200, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_460800), value = 460800, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_921600), value = 921600, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_1500000), value = 1500000, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_1843200), value = 1843200, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_3000000), value = 3000000, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_3686400), value = 3686400, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_6000000), value = 6000000, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef STATUSCODE_ONEOF_SERIALIOUARTDEBUGSTOPBITS 
+      #define STATUSCODE_ONEOF_SERIALIOUARTDEBUGSTOPBITS \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialIoUartDebugStopBits,\
+      prompt      = STRING_TOKEN (STR_SERIAL_IO_DEBUG_STOP_BITS),\
+      help        = STRING_TOKEN (STR_SERIAL_IO_DEBUG_STOP_BITS_HELP),\
+      option text = STRING_TOKEN (STR_STOP_BITS_DEFAULT), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_STOP_BITS_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_STOP_BITS_1_5), value = 2, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_STOP_BITS_2), value = 3, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef STATUSCODE_ONEOF_SERIALIOUARTDEBUGPARITY 
+      #define STATUSCODE_ONEOF_SERIALIOUARTDEBUGPARITY \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialIoUartDebugParity,\
+      prompt      = STRING_TOKEN (STR_SERIAL_IO_DEBUG_PARITY),\
+      help        = STRING_TOKEN (STR_SERIAL_IO_DEBUG_PARITY_HELP),\
+      option text = STRING_TOKEN (STR_PARITY_DEFAULT), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_PARITY_NONE), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_PARITY_EVEN), value = 2, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_PARITY_ODD), value = 3, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef STATUSCODE_CHECKBOX_SERIALIOUARTDEBUGFLOWCONTROL 
+      #define STATUSCODE_CHECKBOX_SERIALIOUARTDEBUGFLOWCONTROL \
+      checkbox varid = DEBUG_CONFIG_DATA.SerialIoUartDebugFlowControl,\
+      prompt       = STRING_TOKEN(STR_SERIAL_IO_FLOW_CONTROL),\
+      help         = STRING_TOKEN(STR_SERIAL_IO_FLOW_CONTROL_HELP),\
+      flags        = RESET_REQUIRED,\
+      key          = 0,\
+    endcheckbox;
+      #endif
+
+    #ifndef STATUSCODE_ONEOF_SERIALIOUARTDEBUGDATABITS 
+      #define STATUSCODE_ONEOF_SERIALIOUARTDEBUGDATABITS \
+      oneof varid   = DEBUG_CONFIG_DATA.SerialIoUartDebugDataBits,\
+      prompt      = STRING_TOKEN (STR_SERIAL_IO_DATA_BITS),\
+      help        = STRING_TOKEN (STR_SERIAL_IO_DATA_BITS_HELP),\
+      option text = STRING_TOKEN (STR_DATA_BITS_5_BITS), value = 5, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_DATA_BITS_6_BITS), value = 6, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_DATA_BITS_7_BITS), value = 7, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN (STR_DATA_BITS_8_BITS), value = 8, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+   
+    
+  
+
+
+#endif 
+#endif 
+#undef FORM_SET_ITEM
+#undef FORM_SET_FORM
+#undef EXIT_FORM_SET
+#undef BOOT_FORM_SET
+#undef SECURITY_FORM_SET
+#undef CHIPSET_FORM_SET
+#undef ADVANCED_FORM_SET
+#undef MAIN_FORM_SET
+
+#endif
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+#include <SetupVariable.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+  varstore DEBUG_CONFIG_DATA,
+    key   = AUTO_ID(DEBUG_CONFIG_DATA_ID),
+    name  = DebugConfigData,
+    guid  = DEBUG_CONFIG_GUID;
+#endif 
+#ifdef FORM_SET_GOTO
+  
+  goto DEBUG_INTERFACE_FORM_ID,
+    prompt  = STRING_TOKEN(STR_DEBUG_INTERFACE_FORM),
+    help    = STRING_TOKEN(STR_DEBUG_INTERFACE_FORM_HELP);
+#endif 
+#ifdef FORM_SET_FORM
+form formid = AUTO_ID(DEBUG_INTERFACE_FORM_ID),
+  title     = STRING_TOKEN(STR_DEBUG_INTERFACE_FORM);
+
+  SUBTITLE(STRING_TOKEN(STR_DEBUG_INTERFACE_FORM))
+  SEPARATOR
+        STATUSCODE_CHECKBOX_RAMDEBUGINTERFACE
+
+        STATUSCODE_CHECKBOX_UARTDEBUGINTERFACE
+
+        STATUSCODE_CHECKBOX_USB3DEBUGINTERFACE
+
+        STATUSCODE_CHECKBOX_SERIALIODEBUGINTERFACE
+
+        STATUSCODE_CHECKBOX_TRACEHUBDEBUGINTERFACE
+
+
+          STATUSCODE_ONEOF_SERIALDEBUGMRCLEVEL
+
+
+          STATUSCODE_ONEOF_SERIALDEBUG
+
+
+          STATUSCODE_ONEOF_SERIALDEBUGBAUDRATE
+
+  SEPARATOR
+
+  suppressif ideqval DEBUG_CONFIG_DATA.SerialIoDebugInterface == 0;
+    SUBTITLE(STRING_TOKEN (STR_SERIAL_IO_DEBUG_SUB))
+          STATUSCODE_ONEOF_SERIALIOUARTDEBUGCONTROLLERNUMBER
+
+          STATUSCODE_ONEOF_SERIALIOUARTDEBUGBAUDRATE
+
+          STATUSCODE_ONEOF_SERIALIOUARTDEBUGSTOPBITS
+
+          STATUSCODE_ONEOF_SERIALIOUARTDEBUGPARITY
+
+          STATUSCODE_CHECKBOX_SERIALIOUARTDEBUGFLOWCONTROL
+
+          STATUSCODE_ONEOF_SERIALIOUARTDEBUGDATABITS
+
+  endif;
+  suppressif ideqval DEBUG_CONFIG_DATA.SerialIoDebugInterface == 1;
+    SUBTITLE(STRING_TOKEN(STR_SERIAL_IO_DEBUG_DISABLED))
+  endif;
+
+endform;
+#endif 
+#endif 
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+#include <SetupVariable.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+   
+        
+       
+       
+#endif 
+#ifdef FORM_SET_GOTO
+  
+   
+       
+         
+#endif 
+#ifdef FORM_SET_FORM
+   
+        
+
+  
+  
+  STATUSCODE_CHECKBOX_RAMDEBUGINTERFACE
+
+  STATUSCODE_CHECKBOX_UARTDEBUGINTERFACE
+
+  STATUSCODE_CHECKBOX_USB3DEBUGINTERFACE
+
+  STATUSCODE_CHECKBOX_SERIALIODEBUGINTERFACE
+
+  STATUSCODE_CHECKBOX_TRACEHUBDEBUGINTERFACE
+
+
+    STATUSCODE_ONEOF_SERIALDEBUGMRCLEVEL
+
+
+    STATUSCODE_ONEOF_SERIALDEBUG
+
+
+    STATUSCODE_ONEOF_SERIALDEBUGBAUDRATE
+
+  
+
+      
+     
+    STATUSCODE_ONEOF_SERIALIOUARTDEBUGCONTROLLERNUMBER
+
+    STATUSCODE_ONEOF_SERIALIOUARTDEBUGBAUDRATE
+
+    STATUSCODE_ONEOF_SERIALIOUARTDEBUGSTOPBITS
+
+    STATUSCODE_ONEOF_SERIALIOUARTDEBUGPARITY
+
+    STATUSCODE_CHECKBOX_SERIALIOUARTDEBUGFLOWCONTROL
+
+    STATUSCODE_ONEOF_SERIALIOUARTDEBUGDATABITS
+
+  
+      
+    
+  
+
+
+#endif 
+#endif 
+
+#endif

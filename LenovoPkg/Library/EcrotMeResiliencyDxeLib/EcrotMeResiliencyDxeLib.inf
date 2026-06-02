@@ -1,0 +1,33 @@
+    
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = EcrotMeResiliencyLib
+  FILE_GUID                      = 6ad4eca7-1b32-44a1-a34f-12cba2554b39
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = EcrotMeResiliencyDxeLib
+  
+[Sources]
+  EcrotMeResiliencyDxeLib.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg\AmiModulePkg.dec					#EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+  AmiTsePkg\AmiTsePkg.dec						#EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+    
+[LibraryClasses]
+  EcrotCmdLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  BaseLib
+  DebugLib
+  UefiBootServicesTableLib						#EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+  UefiRuntimeServicesTableLib					#EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+  
+[Guids]
+  gAmiGlobalVariableGuid						#EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+
+[Protocols]
+  gAmiPostManagerProtocolGuid					#EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +

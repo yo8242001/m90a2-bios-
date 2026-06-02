@@ -1,0 +1,50 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file AmiCheckMeStatePeiLib.inf
+#  This lib is to check ME state to determine whether it shall add 500ms delay or not.
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiCheckMeStatePeiLib
+  FILE_GUID                      = 989339cd-82db-482d-b47c-906790fbafc0
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = PEIM
+  LIBRARY_CLASS                  = AmiCheckMeStatePeiLib
+  CONSTRUCTOR                    = AmiCheckMeStatePeiConstructor
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  AmiCheckMeStatePeiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  PciSegmentLib
+  TimerLib
+  BaseMemoryLib
+  PeiServicesLib
+  IoLib
+  
+[Ppis]
+  gEfiPeiReadOnlyVariable2PpiGuid 
+
+[Guids]
+  gMeSetupVariableGuid
+  

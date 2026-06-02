@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "MemoryInitCfl_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling MemoryInit CFL Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmMemoryAddressEncodeLib"
+    File  = "PeiDxeSmmMemAddrEncodeLib/PeiDxeSmmMemAddrEncodeLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "MemoryAddressEncodeLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmMemoryAddressEncodeLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+

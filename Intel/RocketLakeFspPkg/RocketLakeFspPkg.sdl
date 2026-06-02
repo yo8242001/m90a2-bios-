@@ -1,0 +1,197 @@
+TOKEN
+    Name  = "RocketLakeFspPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RocketLakeFspPkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "====== FSP Flash Configuration ======"
+    TokenType = Expression
+End
+
+#
+# Expose the FSP layout to FSP Wrapper
+#
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x100000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x140000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x160000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "AMI_FSP_FLASH_SIZE"
+    Value  = "0x220000"
+    Help  = "Size of the FSP Flash Device in bytes. FV_FSP_SIZE in FspWrapper.sdl should be more 64 KB than this value."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+#
+# The max size of (FV_FSP_S_SIZE + FV_FSP_M_SIZE + FV_FSP_T_SIZE) should be less than $(AMI_FSP_FLASH_SIZE) - 0x1000
+# because prefix pad.bin to FSP_S after RebaseAndPatchFspBinBaseAddress
+#
+TOKEN
+    Name  = "FV_FSP_S_SIZE"
+    Value  = "0x5A000"
+    Help  = "Size of FSP S area"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_S_SIZE"
+    Value  = "0x6F000"
+    Help  = "Size of FSP S area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_S_SIZE"
+    Value  = "0xBC000"
+    Help  = "Size of FSP S area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x78000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0xD0000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"    
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0xD2000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_SIZE"
+    Value  = "0x14B000"
+    Help  = "Size of FSP M area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"    
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0x7000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0xB000"
+    Help  = "Size of FSP T area."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_T_SIZE"
+    Value  = "0xC000"
+    Help  = "Size for the FV_FSP_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+End
+
+TOKEN
+    Name  = "====== FSP Layout Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FV_FSP_SIZE"
+    Value  = "$(AMI_FSP_FLASH_SIZE)"
+    Help  = "Size of the FV_FSP"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_SIZE"
+    Value  = "0x260000"
+    Help  = "Size of the FV_FSP"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_T_SIZE"
+    Value  = "$(FV_FSP_T_SIZE) + $(FV_FSP_M_SIZE)"
+    Help  = "Size for the FV_FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_M_T_SIZE"
+    Value  = "0x1A0000"
+    Help  = "Size for the FV_FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "USE_INTEL_FSP_BIN" "=" "1"
+End

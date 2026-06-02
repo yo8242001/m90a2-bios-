@@ -1,0 +1,91 @@
+TOKEN
+    Name  = "PlatSamplePkg_AMT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform AMT support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AMT_OS_Wake_Vector_Message"
+    Value  = "0"
+    Help  = "Send Call OS Vector event when S3 resume"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AmtAsfMsgLib_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmtStatusCodePei"
+    File  = "AmtStatusCodePei/AmtStatusCodePei.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "AmtStatusCodePei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "RocketLakePlatSamplePkg.AmtStatusCodePei"
+    Index  = "1"    
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmtWrapperDxe"
+    File  = "AmtWrapperDxe/AmtWrapperDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AsfTable"
+    File  = "AsfTable/AsfTable.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmtPetAlert"
+    File  = "AmtPetAlertDxe/AmtPetAlertDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmtSaveMebxConfig"
+    File  = "AmtSaveMebxConfigDxe/AmtSaveMebxConfigDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SecureEraseDxe"
+    File  = "SecureEraseDxe/SecureEraseDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "SecurityPkg/SecurityPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+PcdMapping
+    Name  = "PcdSkipHddPasswordPrompt"
+    GuidSpace  = "gEfiSecurityPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSkipOpalPasswordPrompt"
+    GuidSpace  = "gEfiSecurityPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End

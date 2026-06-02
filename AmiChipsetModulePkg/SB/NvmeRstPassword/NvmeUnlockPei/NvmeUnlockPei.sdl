@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "NvmeUnlockPei_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable NvmeUnlockPei support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "NvmeUnlockPei"
+    File  = "NvmeUnlockPei.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "PEIM"
+    PreProcess = Yes
+End
+
+ELINK
+    Name  = "OPAL_DEVICE_PPI_PACKAGE"
+    Help  = "Add package dec file which has gPeiOpalDeviceInfoPpiGuid, that will go into Packages section of NvmeUnlockPei.inf"
+    InvokeOrder = ReplaceParent
+End

@@ -1,0 +1,49 @@
+TOKEN
+	Name  = "DbgXhciXportLib_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable DbgXhciXportLib support in Project"
+	TokenType = Boolean
+	Master = Yes
+	Token = "USB_3_DEBUG_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "DbgXhciXportLib_DIR"
+End
+
+INFComponent
+	Name  = "CommonXhciXportLib"
+	File  = "CommonXhciXportLib.inf"
+	Package  = "Debugger"
+End
+
+INFComponent
+	Name  = "DbgXhciXportLib"
+	File  = "DbgXhciXportLib.inf"
+	Package  = "Debugger"
+	ModuleTypes  = "PEIM PEI_CORE DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+INFComponent
+	Name  = "DbgXhciXportLibSmm"
+	File  = "DbgXhciXportLibSmm.inf"
+	Package  = "Debugger"
+	ModuleTypes = "SMM_CORE DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+	Class  = "CommonXhciXportLib"
+	Instance  = "Debugger.CommonXhciXportLib"
+End
+
+LibraryMapping
+	Class  = "DebugXportLib"
+	Instance  = "Debugger.DbgXhciXportLib"
+	ModuleTypes  = "PEIM PEI_CORE DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+LibraryMapping
+	Class  = "DebugXportLib"
+	Instance  = "Debugger.DbgXhciXportLibSmm"
+	ModuleTypes = "SMM_CORE DXE_SMM_DRIVER"
+End

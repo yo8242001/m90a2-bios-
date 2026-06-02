@@ -1,0 +1,123 @@
+TOKEN
+    Name = "IntelFsp2Pkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable IntelFsp2Pkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "FSP_SUPPORT" "=" "1"            
+End
+
+TOKEN
+    Name = "IntelFsp2Pkg_FspNotifyPhasePeim_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable IntelFsp2Pkg FspNotifyPhasePeim in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "FspNotifyPhasePeim"
+    File  = "FspNotifyPhase/FspNotifyPhasePeim.inf"
+    Package  = "IntelFsp2Pkg"
+    ModuleTypes  = "PEIM"
+    Token = "IntelFsp2Pkg_FspNotifyPhasePeim_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name = "IntelFsp2Pkg_FspSecCore_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable IntelFsp2Pkg FspSecCore in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "FspSecCoreT"
+    File  = "FspSecCore/FspSecCoreT.inf"
+    Package  = "IntelFsp2Pkg"
+    ModuleTypes  = "SEC"
+    Token = "IntelFsp2Pkg_FspSecCore_SUPPORT" "=" "1"   
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FspSecCoreM"
+    File  = "FspSecCore/FspSecCoreM.inf"
+    Package  = "IntelFsp2Pkg"
+    ModuleTypes  = "SEC"
+    Token = "IntelFsp2Pkg_FspSecCore_SUPPORT" "=" "1"       
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "Fsp22SecCoreS"
+    File  = "FspSecCore/Fsp22SecCoreS.inf"
+    Package  = "IntelFsp2Pkg"
+    ModuleTypes  = "SEC"
+    Token = "IntelFsp2Pkg_FspSecCore_SUPPORT" "=" "1"       
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "-D AMI_FSP_API_MODE_ENABLE_FLAG"
+    Parent = "*_*_*_CC_FLAGS"
+    Type = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdTemporaryRamBase"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0xFEF00000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdTemporaryRamSize"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0x00080000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspTemporaryRamSize"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0x00040000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdGlobalDataPointerAddress"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "0xFED00148"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspHeapSizePercentage"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End

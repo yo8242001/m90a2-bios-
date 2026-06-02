@@ -1,0 +1,50 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file SkipStoragePwdPrompt.inf
+#  Skip Storage Password Prompt Implementation
+##
+
+
+[Defines]
+  INF_VERSION = 0x00010017
+  VERSION_STRING = 1.0
+  BASE_NAME = SkipStoragePwdPrompt
+  MODULE_TYPE = DXE_DRIVER
+  FILE_GUID = 231cdc65-129e-4870-a882-79244127bde3
+  ENTRY_POINT = SkipStoragePwdPromptEntryPoint
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  SecurityPkg/SecurityPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[Pcd]
+  gEfiSecurityPkgTokenSpaceGuid.PcdSkipHddPasswordPrompt
+  gEfiSecurityPkgTokenSpaceGuid.PcdSkipOpalPasswordPrompt
+
+[Sources]
+  SkipStoragePwdPrompt.c
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DebugLib
+  DevicePathLib
+
+[Protocols]
+  gAmiKeepDeviceLockedProtocolGuid
+  gAmiTcgStorageSecurityProtocolGuid
+  gAmiHddSecurityProtocolGuid
+  
+[Guids]
+  gEfiEventReadyToBootGuid
+
+[Depex]
+  TRUE
+

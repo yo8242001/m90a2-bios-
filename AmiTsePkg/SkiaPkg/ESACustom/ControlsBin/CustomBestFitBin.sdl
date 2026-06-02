@@ -1,0 +1,40 @@
+TOKEN
+	Name  = "CustomBestFitBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling CustomBestFitBin_SUPPORT in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomBestFit"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "CUSTOM_BESTFIT_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_BESTFIT_DIR)/CustomBestFitDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_BESTFIT_CONTROL, CreateCCustomBestFitWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_BESTFIT_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_8"
+    TokenType = Expression
+    TargetH = Yes
+End

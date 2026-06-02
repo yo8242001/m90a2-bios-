@@ -1,0 +1,31 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = BaseAmiBoardInfoLib
+  FILE_GUID                      = ba8784f8-6c12-4ecf-a987-19c9e06c3ba3
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = BASE
+  LIBRARY_CLASS                  = AmiBoardInfoLib
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  BaseMemoryLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+
+[Pcd]
+  gBoardModuleTokenSpaceGuid.PcdBoardId
+
+[Sources]
+  AmiBoardInfoLib.c

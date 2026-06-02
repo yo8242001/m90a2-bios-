@@ -1,0 +1,65 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2009  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FirmwareRollbackProtectionDynamicUpdate
+  FILE_GUID                      = 67EE3885-80D7-4494-A5FD-445527E23F0E
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = FirmwareRollbackProtectionDynamicUpdateEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]
+  FirmwareRollbackProtectionDynamicUpdate.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  PcdLib
+
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  MdePkg\MdePkg.dec
+  AmiHstiPkg/AmiHstiPkg.dec
+  LenovoPkg\LenovoPkg.dec
+
+[Protocols]
+
+[Guids]
+  gAmiHstiPkgTokenSpaceGuid
+
+[Pcd]
+  gAmiHstiPkgTokenSpaceGuid.AmiPcdFirmwareRollbackProtection
+
+[Depex.common.DXE_DRIVER]
+  TRUE

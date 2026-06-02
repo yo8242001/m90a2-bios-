@@ -1,0 +1,25 @@
+TOKEN
+    Name  = "IntelEdk2Platforms_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IntelEdk2Platforms support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes    
+End
+
+PATH
+    Name  = "INTEL_EDK2_PLATFORMS_PKG_DIR"
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Platform$(PATH_SLASH)Intel;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Silicon$(PATH_SLASH)Intel;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End

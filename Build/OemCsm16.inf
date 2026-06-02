@@ -1,0 +1,21 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemCsm16
+  FILE_GUID                      = E998C6D8-572B-4e18-96CC-031EA3DD558C
+  MODULE_TYPE                    = USER_DEFINED
+  VERSION_STRING                 = 1.0
+
+[Sources]
+  CsmKrnl.csm16
+  ../LenovoModulePkg\Universal\WarmResetFlag\DOS\WarmResetFlagDOS.csm16
+ ../LenovoModulePkg\Universal\TVT\LNVINT15/LNVINT15.csm16
+ ../LenovoModulePkg\Universal\OEMINT15\WFMINT15\WFMINT15.csm16
+ ../LenovoModulePkg\Universal\OEMINT15\OemOKRInt15\OemOKRInt15_INTEL.csm16
+ ../LenovoModulePkg\Universal\OEMINT15\ShadowINT15\ShadowINT15.csm16
+  ../AmiModulePkg\AHCI\SB/AhciAcc.csm16
+  ../AmiModulePkg\CSM/Oem16Sig.csm16
+  
+  
+[Packages] 
+  MdePkg/MdePkg.dec
+

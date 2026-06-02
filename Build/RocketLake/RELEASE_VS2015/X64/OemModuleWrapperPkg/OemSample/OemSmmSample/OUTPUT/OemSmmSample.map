@@ -1,0 +1,171 @@
+ OemSmmSample
+
+ Timestamp is 69fc3084 (Thu May  7 14:26:12 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000002e0H .text                   CODE
+ 0001:000002e0 00000f20H .text$mn                CODE
+ 0002:00000000 00000130H .data                   DATA
+ 0002:00000130 00000070H .rdata                  DATA
+ 0002:000001a0 000001d8H .bss                    DATA
+ 0002:00000378 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000000ccH .pdata                  DATA
+ 0004:00000000 00000090H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       SetJump                    0000000000001000     BaseLib:SetJump.obj
+ 0001:000000d0       InternalLongJump           00000000000010d0     BaseLib:LongJump.obj
+ 0001:00000180       CpuPause                   0000000000001180     BaseLib:CpuPause.obj
+ 0001:00000190       AsmReadTsc                 0000000000001190     BaseLib:ReadTsc.obj
+ 0001:000001a0       AsmWbinvd                  00000000000011a0     BaseLib:Wbinvd.obj
+ 0001:000001b0       AsmCpuidEx                 00000000000011b0     BaseLib:CpuIdEx.obj
+ 0001:000001e0       AsmCpuid                   00000000000011e0     BaseLib:CpuId.obj
+ 0001:00000210       EnableInterrupts           0000000000001210     BaseLib:EnableInterrupts.obj
+ 0001:00000220       DisableInterrupts          0000000000001220     BaseLib:DisableInterrupts.obj
+ 0001:00000230       AsmReadEflags              0000000000001230     BaseLib:ReadEflags.obj
+ 0001:00000240       InternalMemCopyMem         0000000000001240     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000280       InternalMemZeroMem         0000000000001280     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:000002a0       AsmReadCr0                 00000000000012a0     BaseLib:ReadCr0.obj
+ 0001:000002b0       AsmWriteCr0                00000000000012b0     BaseLib:WriteCr0.obj
+ 0001:000002c0       AsmWriteCr4                00000000000012c0     BaseLib:WriteCr4.obj
+ 0001:000002d0       AsmReadCr4                 00000000000012d0     BaseLib:ReadCr4.obj
+ 0001:000002e0       _ModuleEntryPoint          00000000000012e0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000368       ProcessLibraryConstructorList 0000000000001368 f   OemSmmSample:AutoGen.obj
+ 0001:00000510       SMM_FLASH_GET_SIZE         0000000000001510 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000510       SMM_FLASH_GET_ERASE_SIZE   0000000000001510 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000518       SMM_FLASH_GET_NAME         0000000000001518 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:000005b4       SMM_FLASH_READ             00000000000015b4 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000718       SMM_FLASH_PROGRAM          0000000000001718 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:000008d8       SMM_FLASH_ERASE            00000000000018d8 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000920       ProjectReadyToBoot         0000000000001920 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000938       InSmmFunction              0000000000001938 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000a44       NotInSmmFunction           0000000000001a44 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000aa0       OemDxeSmmSampleEntry       0000000000001aa0 f   OemSmmSample:OemDxeSmmSample.obj
+ 0001:00000bfc       InternalAssertJumpBuffer   0000000000001bfc f   BaseLib:SetJump.obj
+ 0001:00000c00       LibInitStatusCodePtr       0000000000001c00 f   AmiDxeLib:EfiLib.obj
+ 0001:00000c88       TraceGetAmiDebugServicesProtocolInstance 0000000000001c88 f   AmiDxeLib:EfiLib.obj
+ 0001:00000d6c       GetSmstConfigurationTable  0000000000001d6c f   AmiDxeLib:EfiLib.obj
+ 0001:00000db8       InitSmmHandler             0000000000001db8 f   AmiDxeLib:EfiLib.obj
+ 0001:00000eac       MemCmp                     0000000000001eac f   AmiDxeLib:Memory.obj
+ 0001:00000f28       BufferInSmram              0000000000001f28 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000f6c       InternalAllocatePool       0000000000001f6c f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000f9c       FreePool                   0000000000001f9c f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000fd8       GetHobList                 0000000000001fd8 f   DxeHobLib:HobLib.obj
+ 0001:00001044       GetFirstGuidHob            0000000000002044 f   DxeHobLib:HobLib.obj
+ 0001:000010a0       GetCpuTimer                00000000000020a0 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:000010b0       CPULib_CpuID               00000000000020b0 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:000010f0       memset                     00000000000020f0     AmiDxeLib:MemSet.obj
+ 0001:000010fe       MemSetAsm                  00000000000020fe f   AmiDxeLib:MemSet.obj
+ 0001:00001150       MemCpyAsm                  0000000000002150 f   AmiDxeLib:MemCpy.obj
+ 0001:00001150       memcpy                     0000000000002150 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gAmiDebugServiceProtocolGuid 0000000000003000     OemSmmSample:AutoGen.obj
+ 0002:00000010       gEfiEventReadyToBootGuid   0000000000003010     OemSmmSample:AutoGen.obj
+ 0002:00000020       gAmiSmmDebugServiceProtocolGuid 0000000000003020     OemSmmSample:AutoGen.obj
+ 0002:00000030       gEfiSmmVariableProtocolGuid 0000000000003030     OemSmmSample:AutoGen.obj
+ 0002:00000040       gAmiSmmRsTableGuid         0000000000003040     OemSmmSample:AutoGen.obj
+ 0002:00000050       gEfiHobListGuid            0000000000003050     OemSmmSample:AutoGen.obj
+ 0002:00000060       gEfiSmmBase2ProtocolGuid   0000000000003060     OemSmmSample:AutoGen.obj
+ 0002:00000070       gEfiSmmAccess2ProtocolGuid 0000000000003070     OemSmmSample:AutoGen.obj
+ 0002:00000080       gOemSmmFlashProtocol       0000000000003080     OemSmmSample:OemDxeSmmSample.obj
+ 0002:000000b0       gSetupGuid                 00000000000030b0     OemSmmSample:OemDxeSmmSample.obj
+ 0002:000000c0       gEfiSmiFlashProtocolGuid   00000000000030c0     OemSmmSample:OemDxeSmmSample.obj
+ 0002:000000d0       gOemSmmFlashProtocolGuid   00000000000030d0     OemSmmSample:OemDxeSmmSample.obj
+ 0002:00000110       SmmRsTableGuid             0000000000003110     AmiDxeLib:EfiLib.obj
+ 0002:00000120       mFrequencyHobGuid          0000000000003120     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000130       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000003130     OemSmmSample:AutoGen.obj
+ 0002:00000138       ??_C@_1CI@LNHMGLJD@?$AAO?$AAe?$AAm?$AAD?$AAa?$AAt?$AAa?$AAR?$AAe?$AAg?$AAi?$AAo?$AAn?$AAB?$AAu?$AAf?$AAf?$AAe?$AAr?$AA?$AA@ 0000000000003138     OemSmmSample:OemDxeSmmSample.obj
+ 0002:00000160       ??_C@_1M@OAMLNNNM@?$AAS?$AAe?$AAt?$AAu?$AAp?$AA?$AA@ 0000000000003160     OemSmmSample:OemDxeSmmSample.obj
+ 0002:000001a0       pSmiFlash                  00000000000031a0     OemSmmSample:OemDxeSmmSample.obj
+ 0002:000001a8       gST                        00000000000031a8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000001b0       gBS                        00000000000031b0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000001b8       gSmst                      00000000000031b8     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:000001c0       pBS                        00000000000031c0     AmiDxeLib:EfiLib.obj
+ 0002:000001c8       pRS                        00000000000031c8     AmiDxeLib:EfiLib.obj
+ 0002:000001d0       pSmst                      00000000000031d0     AmiDxeLib:EfiLib.obj
+ 0002:00000200       pSmmBase                   0000000000003200     AmiDxeLib:EfiLib.obj
+ 0002:00000210       pST                        0000000000003210     AmiDxeLib:EfiLib.obj
+ 0002:00000218       mHobList                   0000000000003218     DxeHobLib:HobLib.obj
+ 0002:00000338       mSmramRangeCount           0000000000003338     <common>
+ 0002:00000340       mSmramRanges               0000000000003340     <common>
+ 0002:00000348       pSmmBase2                  0000000000003348     <common>
+ 0002:00000360       MainBlock                  0000000000003360     <common>
+
+ entry point at        0001:000002e0
+
+ Static symbols
+
+ 0001:00000043       CetDone                    0000000000001043     BaseLib:SetJump.obj
+ 0001:00000100       CetDone                    0000000000001100     BaseLib:LongJump.obj
+ 0001:000001c5       AsmCpuidEx.0               00000000000011c5     BaseLib:CpuIdEx.obj
+ 0001:000001cc       AsmCpuidEx.1               00000000000011cc     BaseLib:CpuIdEx.obj
+ 0001:000001d3       AsmCpuidEx.2               00000000000011d3     BaseLib:CpuIdEx.obj
+ 0001:000001dc       AsmCpuidEx.3               00000000000011dc     BaseLib:CpuIdEx.obj
+ 0001:000001ef       AsmCpuid.0                 00000000000011ef     BaseLib:CpuId.obj
+ 0001:000001f4       AsmCpuid.1                 00000000000011f4     BaseLib:CpuId.obj
+ 0001:000001fb       AsmCpuid.2                 00000000000011fb     BaseLib:CpuId.obj
+ 0001:00000204       AsmCpuid.3                 0000000000001204     BaseLib:CpuId.obj
+ 0001:0000025a       InternalMemCopyMem.0       000000000000125a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000026a       @CopyBackward              000000000000126a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000273       @CopyBytes                 0000000000001273     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000010a0       $$000000                   00000000000020a0     AmiDxeLib:GetCpuTimer.obj
+ 0001:000010b0       $$000000                   00000000000020b0     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:000010f0       $$000000                   00000000000020f0     AmiDxeLib:MemSet.obj
+ 0001:00001150       $$000000                   0000000000002150     AmiDxeLib:MemCpy.obj
+ 0002:000000e0       gLocalEfiStatusCodeRuntimeProtocolGuid 00000000000030e0     AmiDxeLib:EfiLib.obj
+ 0002:000000f0       gLocalEfiSmmStatusCodeProtocolGuid 00000000000030f0     AmiDxeLib:EfiLib.obj
+ 0002:00000100       gLocalEfiSmmBase2ProtocolGuid 0000000000003100     AmiDxeLib:EfiLib.obj
+ 0002:000001d8       IsInSmm                    00000000000031d8     AmiDxeLib:EfiLib.obj
+ 0002:000001e0       StatusCodeSmmPtr           00000000000031e0     AmiDxeLib:EfiLib.obj
+ 0002:000001e8       IsAtRuntime                00000000000031e8     AmiDxeLib:EfiLib.obj
+ 0002:000001f0       AmiDebugServiceProtocolSmmPtr 00000000000031f0     AmiDxeLib:EfiLib.obj
+ 0002:000001f8       StatusCodePtr              00000000000031f8     AmiDxeLib:EfiLib.obj
+ 0002:00000208       AmiDebugServiceProtocol    0000000000003208     AmiDxeLib:EfiLib.obj
+ 0002:00000220       gAmiCspSmmBase2            0000000000003220     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000228       gAmiCspInSmm               0000000000003228     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000230       mJumpContext               0000000000003230     OemSmmSample:AutoGen.obj
+ 0002:00000330       mDriverEntryPointStatus    0000000000003330     OemSmmSample:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000004000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000400c     OemSmmSample:AutoGen.obj
+ 0003:00000018       $pdata$SMM_FLASH_GET_NAME  0000000000004018     OemSmmSample:OemDxeSmmSample.obj
+ 0003:00000024       $pdata$SMM_FLASH_READ      0000000000004024     OemSmmSample:OemDxeSmmSample.obj
+ 0003:00000030       $pdata$SMM_FLASH_PROGRAM   0000000000004030     OemSmmSample:OemDxeSmmSample.obj
+ 0003:0000003c       $pdata$SMM_FLASH_ERASE     000000000000403c     OemSmmSample:OemDxeSmmSample.obj
+ 0003:00000048       $pdata$ProjectReadyToBoot  0000000000004048     OemSmmSample:OemDxeSmmSample.obj
+ 0003:00000054       $pdata$InSmmFunction       0000000000004054     OemSmmSample:OemDxeSmmSample.obj
+ 0003:00000060       $pdata$NotInSmmFunction    0000000000004060     OemSmmSample:OemDxeSmmSample.obj
+ 0003:0000006c       $pdata$OemDxeSmmSampleEntry 000000000000406c     OemSmmSample:OemDxeSmmSample.obj
+ 0003:00000078       $pdata$LibInitStatusCodePtr 0000000000004078     AmiDxeLib:EfiLib.obj
+ 0003:00000084       $pdata$TraceGetAmiDebugServicesProtocolInstance 0000000000004084     AmiDxeLib:EfiLib.obj
+ 0003:00000090       $pdata$GetSmstConfigurationTable 0000000000004090     AmiDxeLib:EfiLib.obj
+ 0003:0000009c       $pdata$InitSmmHandler      000000000000409c     AmiDxeLib:EfiLib.obj
+ 0003:000000a8       $pdata$InternalAllocatePool 00000000000040a8     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:000000b4       $pdata$FreePool            00000000000040b4     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:000000c0       $pdata$GetFirstGuidHob     00000000000040c0     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$TraceGetAmiDebugServicesProtocolInstance 0000000000005000     AmiDxeLib:EfiLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000005000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:0000000c       $unwind$ProcessLibraryConstructorList 000000000000500c     OemSmmSample:AutoGen.obj
+ 0004:00000018       $unwind$InSmmFunction      0000000000005018     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000018       $unwind$SMM_FLASH_GET_NAME 0000000000005018     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000018       $unwind$GetSmstConfigurationTable 0000000000005018     AmiDxeLib:EfiLib.obj
+ 0004:00000020       $unwind$SMM_FLASH_READ     0000000000005020     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000038       $unwind$SMM_FLASH_PROGRAM  0000000000005038     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000050       $unwind$SMM_FLASH_ERASE    0000000000005050     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000060       $unwind$InternalAllocatePool 0000000000005060     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000060       $unwind$GetFirstGuidHob    0000000000005060     DxeHobLib:HobLib.obj
+ 0004:00000060       $unwind$FreePool           0000000000005060     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000060       $unwind$ProjectReadyToBoot 0000000000005060     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000060       $unwind$LibInitStatusCodePtr 0000000000005060     AmiDxeLib:EfiLib.obj
+ 0004:00000068       $unwind$NotInSmmFunction   0000000000005068     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000070       $unwind$OemDxeSmmSampleEntry 0000000000005070     OemSmmSample:OemDxeSmmSample.obj
+ 0004:00000084       $unwind$InitSmmHandler     0000000000005084     AmiDxeLib:EfiLib.obj

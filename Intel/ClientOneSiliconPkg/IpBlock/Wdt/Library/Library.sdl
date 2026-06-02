@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "Wdt_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Wdt Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiOcWdtLib"
+    File  = "PeiOcWdtLib/PeiOcWdtLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "OC_WDT_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiOcWdtLib"
+    File  = "PeiOcWdtLibNull/PeiOcWdtLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "OC_WDT_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "OcWdtLib"
+    Instance  = "ClientOneSiliconPkg.PeiOcWdtLib"
+End

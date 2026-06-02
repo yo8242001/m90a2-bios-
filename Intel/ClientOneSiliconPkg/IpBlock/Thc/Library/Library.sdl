@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Thc_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Thc Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmThcLib"
+    File  = "PeiDxeSmmThcLib/PeiDxeSmmThcLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "ThcLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmThcLib"
+End

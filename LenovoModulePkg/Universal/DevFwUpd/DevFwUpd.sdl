@@ -1,0 +1,141 @@
+TOKEN
+    Name = "DEV_FW_UPD_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    Help = "1 enable to update the device firmware through the firmware management protocol.\n0 disable the feature.\n"
+    Master = Yes
+End
+
+TOKEN
+    Name = "EC_FW_UPD_SUPPORT"
+    Value = "0"
+    TokenType = Boolean
+    Help = "Disable EC firmware update feature, because the module have cover it."
+End
+
+TOKEN
+    Name = "DEV_ROLLBACK_SUPPORT"
+    Value = "0"
+    TokenType = Boolean
+    Help = "1 enable the device rollback to the older version.\n0 forbid it.\n"
+    TargetH = Yes
+End
+
+INFComponent
+    Name = "DevFwUpd"
+    File = "DevFwUpd.inf"
+    Package = "LenovoModulePkg"
+    ModuleTypes = "DXE_DRIVER"
+End
+
+INFComponent
+    Name = "DevPlatformInfoLibDxe"
+    File = "DevPlatformInfoLibDxe.inf"
+    Package = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class = "DevPlatformInfoLib"
+    Instance = "LenovoModulePkg.DevPlatformInfoLibDxe"
+    ModuleTypes = "DXE_DRIVER"
+End
+
+INFComponent
+    Name = "DevPlatformInfoLibSmm"
+    File = "DevPlatformInfoLibSmm.inf"
+    Package = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "LenovoModulePkg.DevPlatformInfoLibSmm"
+    ModuleTypes = "DXE_SMM_DRIVER"
+    Override = "AmiModulePkg.SmiFlash"
+End
+
+ELINK
+    Name  = "StoreFirmwareInfo,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreFirmwareInfo,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = AfterParent
+End
+
+MODULE
+    File  = "DevFmpPackAndSign.mak"
+    Help = "The script is used to package the driver and firmware and then sign it"
+End
+
+INFComponent
+    Name = "MemIntrinsicForDevFwUpd"
+    File = "MemIntrinsic.inf"
+    Package = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "LenovoModulePkg.MemIntrinsicForDevFwUpd"
+    Override = "LenovoModulePkg.DevFwUpd"
+    Token = "AMI_MODULE_PKG_VERSION" "<" "39"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "AmiModulePkg.AmiMsftIntrinsicsLib"
+    Override = "LenovoModulePkg.DevFwUpd"
+    Token = "AMI_MODULE_PKG_VERSION" ">=" "39"
+End
+
+ELINK
+    Name = "DevFwPkgInfo"
+    InvokeOrder = ReplaceParent
+    Help = "When packaging firmware, need many information, such as GUID, firmware, driver, packaged name, and so on"
+End
+
+ELINK
+    Name = "--driver 2;Driver1.efi;Driver2.efi;"
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple drivers, those drivers will publish firmware management protocol, the format is --driver Count;Path of Driver1;Path of Driver2;...Path of DriverN;"
+    Disable = Yes
+End
+
+ELINK
+    Name = "--payload 2;Payload1Guid:Payload1Path;Payload2Guid;Payload2Path;"
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple payloads, those payload will be programmed into chip, the format is --payload Count;Guid of Payload1:Path of Payload1;Guid of Payload2:Path of Payload2;...;Guid of PayloadN:Path of PayloadN;\nGuid follow the {0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00} format"
+    Disable = Yes
+End
+
+##EIP576212 [USI][Lenovo-AIO][M90a-2] Release add EC FMP driver patch code test bios. >>++
+##LEM minimum patch "b40a1ab"
+TOKEN
+    Name = "FMP_CAPSULE_HEADER_VERSION"
+    Value = "3"
+    TokenType = Integer
+    Help = "Modify it according to the EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER_INIT_VERSION value defined in FmpCapsule.h"
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DevFwUpd"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\PythonTools\DevFwUpd_v2.exe"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "FMP_CAPSULE_HEADER_VERSION" "=" "2"
+End
+
+TOKEN
+    Name  = "DevFwUpd"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\PythonTools\DevFwUpd_v3.exe"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "FMP_CAPSULE_HEADER_VERSION" "=" "3"
+End
+##EIP576212 [USI][Lenovo-AIO][M90a-2] Release add EC FMP driver patch code test bios. <<++

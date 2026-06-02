@@ -1,0 +1,220 @@
+ PowerMgmtSmm
+
+ Timestamp is 69fc3029 (Thu May  7 14:24:41 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000002d4H .text                   CODE
+ 0001:000002d4 00001e99H .text$mn                CODE
+ 0002:00000000 00000100H .data                   DATA
+ 0002:00000100 00000030H .rdata                  DATA
+ 0002:00000130 00000210H .bss                    DATA
+ 0002:00000340 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000168H .pdata                  DATA
+ 0004:00000000 00000100H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       SetJump                    0000000000001000     BaseLib:SetJump.obj
+ 0001:000000d0       AsmCpuidEx                 00000000000010d0     BaseLib:CpuIdEx.obj
+ 0001:00000100       CpuPause                   0000000000001100     BaseLib:CpuPause.obj
+ 0001:00000110       AsmCpuid                   0000000000001110     BaseLib:CpuId.obj
+ 0001:00000140       InternalLongJump           0000000000001140     BaseLib:LongJump.obj
+ 0001:000001f0       InternalMemZeroMem         00000000000011f0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000210       InternalMemCopyMem         0000000000001210     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000250       AsmReadCr0                 0000000000001250     BaseLib:ReadCr0.obj
+ 0001:00000260       AsmWriteCr0                0000000000001260     BaseLib:WriteCr0.obj
+ 0001:00000270       AsmWriteCr4                0000000000001270     BaseLib:WriteCr4.obj
+ 0001:00000280       AsmReadCr4                 0000000000001280     BaseLib:ReadCr4.obj
+ 0001:00000290       AsmReadTsc                 0000000000001290     BaseLib:ReadTsc.obj
+ 0001:000002a0       AsmWbinvd                  00000000000012a0     BaseLib:Wbinvd.obj
+ 0001:000002b0       EnableInterrupts           00000000000012b0     BaseLib:EnableInterrupts.obj
+ 0001:000002c0       DisableInterrupts          00000000000012c0     BaseLib:DisableInterrupts.obj
+ 0001:000002d0       AsmReadEflags              00000000000012d0     BaseLib:ReadEflags.obj
+ 0001:000002d4       _ModuleEntryPoint          00000000000012d4 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000348       ProcessLibraryConstructorList 0000000000001348 f   PowerMgmtSmm:AutoGen.obj
+ 0001:00000490       PowerMgmtSmmEntryPoint     0000000000001490 f   PowerMgmtSmm:PowerMgmtSmm.obj
+ 0001:00000550       CheckHwpCapabilities       0000000000001550 f   PowerMgmtSmm:PowerMgmtItbm.obj
+ 0001:00000594       ItbmPeriodicSmmCallback    0000000000001594 f   PowerMgmtSmm:PowerMgmtItbm.obj
+ 0001:0000068c       ItbmResumePeriodicSmmCallback 000000000000168c f   PowerMgmtSmm:PowerMgmtItbm.obj
+ 0001:000006a4       InitPowerMgmtItbmSmm       00000000000016a4 f   PowerMgmtSmm:PowerMgmtItbm.obj
+ 0001:000007cc       IsHt0                      00000000000017cc f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:000007e8       DigitalThermalSensorUpdateTemperature 00000000000017e8 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000810       DigitalThermalSensorUpdatePtid 0000000000001810 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:000008a8       DtsOutOfSpecSmiCallback    00000000000018a8 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:0000091c       DtsSmiCallback             000000000000191c f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000b4c       DtsIoTrapCallback          0000000000001b4c f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000cf8       DtsS3EntryCallBack         0000000000001cf8 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000d10       InitDigitalThermalSensor   0000000000001d10 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000e84       DigitalThermalSensorEnable 0000000000001e84 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000ef8       PackageDigitalThermalSensorEnable 0000000000001ef8 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000f74       DigitalThermalSensorEventCheckPackageMsr 0000000000001f74 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000fb4       DigitalThermalSensorEventCheckMsr 0000000000001fb4 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00000ff0       DigitalThermalSensorSetOutOfSpecInterrupt 0000000000001ff0 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00001018       DigitalThermalSensorSetThreshold 0000000000002018 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00001114       PackageDigitalThermalSensorSetThreshold 0000000000002114 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00001224       DigitalThermalSensorEnableSmi 0000000000002224 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:0000129c       DigitalThermalSensorDisableSmi 000000000000229c f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:000012f8       InstallDigitalThermalSensor 00000000000022f8 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:0000159c       ProcedureWrapper           000000000000259c f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:00001608       RunOnAllLogicalProcessors  0000000000002608 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0001:000016b4       CompareMaxCoreRatio        00000000000026b4 f   PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0001:00001730       ItbmPeriodicSmmIoTrapCallback 0000000000002730 f   PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0001:00001828       ItbmResumePeriodicSmmIoTrapCallback 0000000000002828 f   PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0001:00001840       GetCurrentMaxCoreRatio     0000000000002840 f   PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0001:000018a0       ItbmIoTrapCallback         00000000000028a0 f   PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0001:00001ad8       InitPowerMgmtItbmSmmIoTrap 0000000000002ad8 f   PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0001:00001cf8       MailboxRead                0000000000002cf8 f   PeiDxeSmmCpuMailboxLib:MailboxLibrary.obj
+ 0001:00001e10       PollMailboxReady           0000000000002e10 f   PeiDxeSmmCpuMailboxLib:MailboxLibrary.obj
+ 0001:00001e98       InternalAssertJumpBuffer   0000000000002e98 f   BaseLib:SetJump.obj
+ 0001:00001e9c       AcquireSpinLock            0000000000002e9c f   BaseSynchronizationLib:SynchronizationMsc.obj
+ 0001:00001f08       IsSecondaryThread          0000000000002f08 f   PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0001:00001f74       BufferInSmram              0000000000002f74 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00001fb8       InternalAllocatePool       0000000000002fb8 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00001fe8       FreePool                   0000000000002fe8 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00002024       GetHobList                 0000000000003024 f   DxeHobLib:HobLib.obj
+ 0001:00002090       GetFirstGuidHob            0000000000003090 f   DxeHobLib:HobLib.obj
+ 0001:000020dc       InternalAcpiDelay          00000000000030dc f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:0000213c       MicroSecondDelay           000000000000313c f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000000       gEfiSmmCpuProtocolGuid     0000000000004000     PowerMgmtSmm:AutoGen.obj
+ 0002:00000010       gCpuInitDataHobGuid        0000000000004010     PowerMgmtSmm:AutoGen.obj
+ 0002:00000020       gPchSmmPeriodicTimerControlGuid 0000000000004020     PowerMgmtSmm:AutoGen.obj
+ 0002:00000030       gEfiSmmIoTrapDispatch2ProtocolGuid 0000000000004030     PowerMgmtSmm:AutoGen.obj
+ 0002:00000040       gCpuNvsAreaProtocolGuid    0000000000004040     PowerMgmtSmm:AutoGen.obj
+ 0002:00000050       gPchSmmIoTrapControlGuid   0000000000004050     PowerMgmtSmm:AutoGen.obj
+ 0002:00000060       gEfiHobListGuid            0000000000004060     PowerMgmtSmm:AutoGen.obj
+ 0002:00000070       gEfiSmmPeriodicTimerDispatch2ProtocolGuid 0000000000004070     PowerMgmtSmm:AutoGen.obj
+ 0002:00000080       gEfiSmmBase2ProtocolGuid   0000000000004080     PowerMgmtSmm:AutoGen.obj
+ 0002:00000090       gEfiSmmSxDispatch2ProtocolGuid 0000000000004090     PowerMgmtSmm:AutoGen.obj
+ 0002:000000a0       gEfiSmmAccess2ProtocolGuid 00000000000040a0     PowerMgmtSmm:AutoGen.obj
+ 0002:000000b0       gEfiSmmSwDispatch2ProtocolGuid 00000000000040b0     PowerMgmtSmm:AutoGen.obj
+ 0002:000000c0       gDxeCpuPolicyProtocolGuid  00000000000040c0     PowerMgmtSmm:AutoGen.obj
+ 0002:000000d0       mDigitalThermalSensorThresholdTable 00000000000040d0     PowerMgmtSmm:PowerMgmtDts.obj
+ 0002:000000f0       mFrequencyHobGuid          00000000000040f0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000100       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000004100     PowerMgmtSmm:AutoGen.obj
+ 0002:00000130       mHighestPerfPerCore        0000000000004130     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0002:00000138       mPeriodicSmmDispatch2Protocol 0000000000004138     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0002:00000140       mPerfCheckEvent            0000000000004140     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0002:00000148       mPchSmmPeriodicTimerControlProtocol 0000000000004148     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0002:00000150       mProcedureWrapperCount     0000000000004150     PowerMgmtSmm:PowerMgmtDts.obj
+ 0002:00000158       mIsCpuGenIoTrap            0000000000004158     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000160       mSmmPeriodicTimerControlProtocol 0000000000004160     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000168       mEfiPeriodicSmmDispatch2Protocol 0000000000004168     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000170       mFuse0HighestPerfPerCore   0000000000004170     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000178       mCurrentCpuPerfChanged     0000000000004178     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000180       mCurrentHighestPerfPerCore 0000000000004180     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000188       mHighestPerfPerCore2       0000000000004188     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000190       mPchSmmIoTrapControl       0000000000004190     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:00000198       mSmmCpuProtocol            0000000000004198     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:000001a0       mOldHighestPerfPerCore     00000000000041a0     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0002:000001a8       gST                        00000000000041a8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000001b0       gBS                        00000000000041b0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000001b8       gSmst                      00000000000041b8     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:000001c0       mHobList                   00000000000041c0     DxeHobLib:HobLib.obj
+ 0002:000001c8       mPerformanceCounterFrequency 00000000000041c8     DxeAcpiTimerLib:DxeAcpiTimerLib.obj
+ 0002:000002d8       mSmramRangeCount           00000000000042d8     <common>
+ 0002:000002e0       mSmramRanges               00000000000042e0     <common>
+ 0002:000002e8       mSmmIoTrapHandle           00000000000042e8     <common>
+ 0002:000002f0       mSmmCoreCpuIndex           00000000000042f0     <common>
+ 0002:000002f8       mIsPackageTempMsrAvailable 00000000000042f8     <common>
+ 0002:000002f9       mUpdateDtsInEverySmi       00000000000042f9     <common>
+ 0002:00000300       mDtsThresholdTable         0000000000004300     <common>
+ 0002:00000308       mDtsValue                  0000000000004308     <common>
+ 0002:00000309       mDtsEnabled                0000000000004309     <common>
+ 0002:0000030a       mDtsTjMax                  000000000000430a     <common>
+ 0002:0000030b       mNoOfThresholdRanges       000000000000430b     <common>
+ 0002:0000030c       mNumCores                  000000000000430c     <common>
+ 0002:00000310       mCpuNvsAreaPtr             0000000000004310     <common>
+ 0002:00000320       mPeriodicSmmContext        0000000000004320     <common>
+ 0002:00000330       mHwpCapabilitiesMsrSpinLock 0000000000004330     <common>
+ 0002:00000338       mPeriodicSmmHandle         0000000000004338     <common>
+
+ entry point at        0001:000002d4
+
+ Static symbols
+
+ 0001:00000043       CetDone                    0000000000001043     BaseLib:SetJump.obj
+ 0001:000000e5       AsmCpuidEx.0               00000000000010e5     BaseLib:CpuIdEx.obj
+ 0001:000000ec       AsmCpuidEx.1               00000000000010ec     BaseLib:CpuIdEx.obj
+ 0001:000000f3       AsmCpuidEx.2               00000000000010f3     BaseLib:CpuIdEx.obj
+ 0001:000000fc       AsmCpuidEx.3               00000000000010fc     BaseLib:CpuIdEx.obj
+ 0001:0000011f       AsmCpuid.0                 000000000000111f     BaseLib:CpuId.obj
+ 0001:00000124       AsmCpuid.1                 0000000000001124     BaseLib:CpuId.obj
+ 0001:0000012b       AsmCpuid.2                 000000000000112b     BaseLib:CpuId.obj
+ 0001:00000134       AsmCpuid.3                 0000000000001134     BaseLib:CpuId.obj
+ 0001:00000170       CetDone                    0000000000001170     BaseLib:LongJump.obj
+ 0001:0000022a       InternalMemCopyMem.0       000000000000122a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000023a       @CopyBackward              000000000000123a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000243       @CopyBytes                 0000000000001243     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000015b8       RunOnSpecificLogicalProcessor 00000000000025b8 f   PowerMgmtSmm:PowerMgmtDts.obj
+ 0002:000001d0       mJumpContext               00000000000041d0     PowerMgmtSmm:AutoGen.obj
+ 0002:000002d0       mDriverEntryPointStatus    00000000000042d0     PowerMgmtSmm:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000005000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000500c     PowerMgmtSmm:AutoGen.obj
+ 0003:00000018       $pdata$PowerMgmtSmmEntryPoint 0000000000005018     PowerMgmtSmm:PowerMgmtSmm.obj
+ 0003:00000024       $pdata$ItbmPeriodicSmmCallback 0000000000005024     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0003:00000030       $pdata$InitPowerMgmtItbmSmm 0000000000005030     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0003:0000003c       $pdata$IsHt0               000000000000503c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:00000048       $pdata$DigitalThermalSensorUpdatePtid 0000000000005048     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:00000054       $pdata$DtsOutOfSpecSmiCallback 0000000000005054     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:00000060       $pdata$DtsSmiCallback      0000000000005060     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:0000006c       $pdata$DtsIoTrapCallback   000000000000506c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:00000078       $pdata$InitDigitalThermalSensor 0000000000005078     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:00000084       $pdata$PackageDigitalThermalSensorSetThreshold 0000000000005084     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:00000090       $pdata$InstallDigitalThermalSensor 0000000000005090     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:0000009c       $pdata$ProcedureWrapper    000000000000509c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:000000a8       $pdata$RunOnSpecificLogicalProcessor 00000000000050a8     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:000000b4       $pdata$RunOnAllLogicalProcessors 00000000000050b4     PowerMgmtSmm:PowerMgmtDts.obj
+ 0003:000000c0       $pdata$CompareMaxCoreRatio 00000000000050c0     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0003:000000cc       $pdata$ItbmPeriodicSmmIoTrapCallback 00000000000050cc     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0003:000000d8       $pdata$GetCurrentMaxCoreRatio 00000000000050d8     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0003:000000e4       $pdata$ItbmIoTrapCallback  00000000000050e4     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0003:000000f0       $pdata$InitPowerMgmtItbmSmmIoTrap 00000000000050f0     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0003:000000fc       $pdata$MailboxRead         00000000000050fc     PeiDxeSmmCpuMailboxLib:MailboxLibrary.obj
+ 0003:00000108       $pdata$PollMailboxReady    0000000000005108     PeiDxeSmmCpuMailboxLib:MailboxLibrary.obj
+ 0003:00000114       $pdata$AcquireSpinLock     0000000000005114     BaseSynchronizationLib:SynchronizationMsc.obj
+ 0003:00000120       $pdata$IsSecondaryThread   0000000000005120     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0003:0000012c       $pdata$InternalAllocatePool 000000000000512c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000138       $pdata$FreePool            0000000000005138     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000144       $pdata$GetFirstGuidHob     0000000000005144     DxeHobLib:HobLib.obj
+ 0003:00000150       $pdata$InternalAcpiDelay   0000000000005150     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:0000015c       $pdata$MicroSecondDelay    000000000000515c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000006000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$GetCurrentMaxCoreRatio 0000000000006000     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0004:00000000       $unwind$GetFirstGuidHob    0000000000006000     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$IsHt0              0000000000006000     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000000       $unwind$CompareMaxCoreRatio 0000000000006000     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0004:00000000       $unwind$MicroSecondDelay   0000000000006000     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000006008     PowerMgmtSmm:AutoGen.obj
+ 0004:00000014       $unwind$PowerMgmtSmmEntryPoint 0000000000006014     PowerMgmtSmm:PowerMgmtSmm.obj
+ 0004:0000001c       $unwind$ItbmPeriodicSmmCallback 000000000000601c     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0004:0000001c       $unwind$ItbmPeriodicSmmIoTrapCallback 000000000000601c     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0004:00000024       $unwind$InternalAllocatePool 0000000000006024     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000024       $unwind$FreePool           0000000000006024     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000024       $unwind$ProcedureWrapper   0000000000006024     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000024       $unwind$InitPowerMgmtItbmSmm 0000000000006024     PowerMgmtSmm:PowerMgmtItbm.obj
+ 0004:0000002c       $unwind$DigitalThermalSensorUpdatePtid 000000000000602c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:0000002c       $unwind$InitDigitalThermalSensor 000000000000602c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:0000003c       $unwind$DtsOutOfSpecSmiCallback 000000000000603c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:0000003c       $unwind$RunOnSpecificLogicalProcessor 000000000000603c     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:0000003c       $unwind$IsSecondaryThread  000000000000603c     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0004:00000044       $unwind$DtsSmiCallback     0000000000006044     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000058       $unwind$DtsIoTrapCallback  0000000000006058     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000068       $unwind$PackageDigitalThermalSensorSetThreshold 0000000000006068     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000074       $unwind$InstallDigitalThermalSensor 0000000000006074     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000084       $unwind$RunOnAllLogicalProcessors 0000000000006084     PowerMgmtSmm:PowerMgmtDts.obj
+ 0004:00000098       $unwind$ItbmIoTrapCallback 0000000000006098     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0004:000000b0       $unwind$InitPowerMgmtItbmSmmIoTrap 00000000000060b0     PowerMgmtSmm:PowerMgmtItbmIoTrap.obj
+ 0004:000000bc       $unwind$MailboxRead        00000000000060bc     PeiDxeSmmCpuMailboxLib:MailboxLibrary.obj
+ 0004:000000d4       $unwind$PollMailboxReady   00000000000060d4     PeiDxeSmmCpuMailboxLib:MailboxLibrary.obj
+ 0004:000000e8       $unwind$AcquireSpinLock    00000000000060e8     BaseSynchronizationLib:SynchronizationMsc.obj
+ 0004:000000f0       $unwind$InternalAcpiDelay  00000000000060f0     DxeAcpiTimerLib:AcpiTimerLib.obj

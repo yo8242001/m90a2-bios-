@@ -1,0 +1,40 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LogDataSmm
+  FILE_GUID                      = B375D24E-863A-2DC3-C429-7DAB7323AB9B
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = SmmLogDataInstall
+
+[Sources]
+  LogDataSmm.c
+  LogDataSmm.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetErrorLogPkg/AmiChipsetErrorLogPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint 
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  MemoryAllocationLib
+  BaseMemoryLib
+  DebugLib
+  UefiLib
+  BaseLib
+  SmmServicesTableLib
+  
+[Protocols]
+  gAmiChipsetErrorReportProtocolGuid
+  gAmiDxeChipsetErrorStoreProtocolGuid
+  gEfiGenericElogProtocolGuid
+  
+[Depex]
+  gEfiRedirElogProtocolGuid
+  

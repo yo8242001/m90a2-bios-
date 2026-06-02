@@ -1,0 +1,154 @@
+ NvmeSmm
+
+ Timestamp is 69fc305b (Thu May  7 14:25:31 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000284H .text                   CODE
+ 0001:00000284 00002479H .text$mn                CODE
+ 0002:00000000 000000b0H .data                   DATA
+ 0002:000000b0 00000090H .rdata                  DATA
+ 0002:00000140 00000278H .bss                    DATA
+ 0002:000003b8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000108H .pdata                  DATA
+ 0004:00000000 00000134H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000001000     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         0000000000001040     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       SetJump                    0000000000001060     BaseLib:SetJump.obj
+ 0001:00000130       InternalLongJump           0000000000001130     BaseLib:LongJump.obj
+ 0001:000001e0       InternalMemSetMem          00000000000011e0     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000200       InternalMemSetMem64        0000000000001200     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:00000220       InternalMemSetMem32        0000000000001220     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:00000240       CpuPause                   0000000000001240     BaseLib:CpuPause.obj
+ 0001:00000250       AsmReadTsc                 0000000000001250     BaseLib:ReadTsc.obj
+ 0001:00000260       EnableInterrupts           0000000000001260     BaseLib:EnableInterrupts.obj
+ 0001:00000270       DisableInterrupts          0000000000001270     BaseLib:DisableInterrupts.obj
+ 0001:00000280       AsmReadEflags              0000000000001280     BaseLib:ReadEflags.obj
+ 0001:00000284       _ModuleEntryPoint          0000000000001284 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000002f8       ProcessLibraryConstructorList 00000000000012f8 f   NvmeSmm:AutoGen.obj
+ 0001:00000488       GetDevEntry                0000000000001488 f   NvmeSmm:NvmeSmm.obj
+ 0001:000004e0       NvmeMassAPIResetDevice     00000000000014e0 f   NvmeSmm:NvmeSmm.obj
+ 0001:000004e0       NvmeMassAPIGetDeviceInformation 00000000000014e0 f   NvmeSmm:NvmeSmm.obj
+ 0001:000004e0       NvmeMassAPINotSupported    00000000000014e0 f   NvmeSmm:NvmeSmm.obj
+ 0001:000004e0       NvmeMassAPIGetDeviceGeometry 00000000000014e0 f   NvmeSmm:NvmeSmm.obj
+ 0001:000004e8       NvmeMassAPIReadDevice      00000000000014e8 f   NvmeSmm:NvmeSmm.obj
+ 0001:00000650       NvmeMassAPIWriteDevice     0000000000001650 f   NvmeSmm:NvmeSmm.obj
+ 0001:000007bc       NvmeMassAPIPass            00000000000017bc f   NvmeSmm:NvmeSmm.obj
+ 0001:000007c4       NvmeStopController         00000000000017c4 f   NvmeSmm:NvmeSmm.obj
+ 0001:000008cc       NvmeInitController         00000000000018cc f   NvmeSmm:NvmeSmm.obj
+ 0001:00000c88       NvmeInitSmmData            0000000000001c88 f   NvmeSmm:NvmeSmm.obj
+ 0001:0000109c       NvmeSwSmiHandler           000000000000209c f   NvmeSmm:NvmeSmm.obj
+ 0001:00001134       InstallSmmNvmePassThruCallback 0000000000002134 f   NvmeSmm:NvmeSmm.obj
+ 0001:00001188       NvmeSmmDriverEntryPoint    0000000000002188 f   NvmeSmm:NvmeSmm.obj
+ 0001:00001328       InternalAssertJumpBuffer   0000000000002328 f   BaseLib:SetJump.obj
+ 0001:0000132c       BufferInSmram              000000000000232c f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00001370       InternalAllocatePool       0000000000002370 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000013a0       FreePool                   00000000000023a0 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000013dc       GetHobList                 00000000000023dc f   DxeHobLib:HobLib.obj
+ 0001:00001448       InternalAcpiDelay          0000000000002448 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:000014a8       MicroSecondDelay           00000000000024a8 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:000014dc       CreateAdditionalSubmissionCompletionQueue 00000000000024dc f   NvmeControllerLib:NvmeController.obj
+ 0001:00001844       ProgramPRPEntry            0000000000002844 f   NvmeControllerLib:NvmeController.obj
+ 0001:00001a50       NvmeReadWriteBlocks        0000000000002a50 f   NvmeControllerLib:NvmeController.obj
+ 0001:00002004       ExecuteNvmeCmd             0000000000003004 f   NvmeControllerLib:NvmeController.obj
+ 0001:00002240       WaitForCompletionQueueUpdate 0000000000003240 f   NvmeControllerLib:NvmeController.obj
+ 0001:0000240c       RecreateAllQueues          000000000000340c f   NvmeControllerLib:NvmeController.obj
+ 0001:00002650       ReadDataDword              0000000000003650 f   NvmeControllerLib:NvmeController.obj
+ 0001:000026ac       WriteDataDword             00000000000036ac f   NvmeControllerLib:NvmeController.obj
+ 0002:00000000       gAmiSmmNvmeControllerProtocolGuid 0000000000004000     NvmeSmm:AutoGen.obj
+ 0002:00000010       gAmiSmmNvmePassThruProtocolGuid 0000000000004010     NvmeSmm:AutoGen.obj
+ 0002:00000020       gAmiSmmNvmeCommunicationGuid 0000000000004020     NvmeSmm:AutoGen.obj
+ 0002:00000030       gAmiSmmBufferValidationProtocolGuid 0000000000004030     NvmeSmm:AutoGen.obj
+ 0002:00000040       gEfiHobListGuid            0000000000004040     NvmeSmm:AutoGen.obj
+ 0002:00000050       gEdkiiIoMmuProtocolGuid    0000000000004050     NvmeSmm:AutoGen.obj
+ 0002:00000060       gEdkiiSmmReadyToBootProtocolGuid 0000000000004060     NvmeSmm:AutoGen.obj
+ 0002:00000070       gEfiSmmBase2ProtocolGuid   0000000000004070     NvmeSmm:AutoGen.obj
+ 0002:00000080       gEfiSmmAccess2ProtocolGuid 0000000000004080     NvmeSmm:AutoGen.obj
+ 0002:00000090       gEfiSmmSwDispatch2ProtocolGuid 0000000000004090     NvmeSmm:AutoGen.obj
+ 0002:000000a0       mFrequencyHobGuid          00000000000040a0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000000b0       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 00000000000040b0     NvmeSmm:AutoGen.obj
+ 0002:000000c0       NvmeMassApiTable           00000000000040c0     NvmeSmm:NvmeSmm.obj
+ 0002:00000140       gNvmeController            0000000000004140     NvmeSmm:NvmeSmm.obj
+ 0002:00000240       gCheckSmmNvmePassThruInstalled 0000000000004240     NvmeSmm:NvmeSmm.obj
+ 0002:00000241       gFirstAPICall              0000000000004241     NvmeSmm:NvmeSmm.obj
+ 0002:00000248       gRegistrationSmmReadyToBoot 0000000000004248     NvmeSmm:NvmeSmm.obj
+ 0002:00000250       gLegacyBootNotify          0000000000004250     NvmeSmm:NvmeSmm.obj
+ 0002:00000258       gST                        0000000000004258     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000260       gBS                        0000000000004260     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000268       gSmst                      0000000000004268     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:00000270       mHobList                   0000000000004270     DxeHobLib:HobLib.obj
+ 0002:00000278       SmmAmiBufferValidationLibValidationProtocol 0000000000004278     SmmAmiBufferValidationLib:SmmAmiBufferValidationLib.obj
+ 0002:00000388       mSmramRangeCount           0000000000004388     <common>
+ 0002:00000390       mSmramRanges               0000000000004390     <common>
+ 0002:00000398       gNvmeData                  0000000000004398     <common>
+ 0002:000003a0       gSmmBase2                  00000000000043a0     <common>
+ 0002:000003a8       gAmiSmmNvmePassThru        00000000000043a8     <common>
+ 0002:000003b0       pSmst2                     00000000000043b0     <common>
+
+ entry point at        0001:00000284
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000101a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000102a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000001033     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000a3       CetDone                    00000000000010a3     BaseLib:SetJump.obj
+ 0001:00000160       CetDone                    0000000000001160     BaseLib:LongJump.obj
+ 0002:00000280       mJumpContext               0000000000004280     NvmeSmm:AutoGen.obj
+ 0002:00000380       mDriverEntryPointStatus    0000000000004380     NvmeSmm:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000005000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000500c     NvmeSmm:AutoGen.obj
+ 0003:00000018       $pdata$NvmeMassAPIReadDevice 0000000000005018     NvmeSmm:NvmeSmm.obj
+ 0003:00000024       $pdata$NvmeMassAPIWriteDevice 0000000000005024     NvmeSmm:NvmeSmm.obj
+ 0003:00000030       $pdata$NvmeStopController  0000000000005030     NvmeSmm:NvmeSmm.obj
+ 0003:0000003c       $pdata$NvmeInitController  000000000000503c     NvmeSmm:NvmeSmm.obj
+ 0003:00000048       $pdata$NvmeInitSmmData     0000000000005048     NvmeSmm:NvmeSmm.obj
+ 0003:00000054       $pdata$NvmeSwSmiHandler    0000000000005054     NvmeSmm:NvmeSmm.obj
+ 0003:00000060       $pdata$InstallSmmNvmePassThruCallback 0000000000005060     NvmeSmm:NvmeSmm.obj
+ 0003:0000006c       $pdata$NvmeSmmDriverEntryPoint 000000000000506c     NvmeSmm:NvmeSmm.obj
+ 0003:00000078       $pdata$InternalAllocatePool 0000000000005078     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000084       $pdata$FreePool            0000000000005084     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000090       $pdata$InternalAcpiDelay   0000000000005090     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:0000009c       $pdata$MicroSecondDelay    000000000000509c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000000a8       $pdata$CreateAdditionalSubmissionCompletionQueue 00000000000050a8     NvmeControllerLib:NvmeController.obj
+ 0003:000000b4       $pdata$ProgramPRPEntry     00000000000050b4     NvmeControllerLib:NvmeController.obj
+ 0003:000000c0       $pdata$NvmeReadWriteBlocks 00000000000050c0     NvmeControllerLib:NvmeController.obj
+ 0003:000000cc       $pdata$ExecuteNvmeCmd      00000000000050cc     NvmeControllerLib:NvmeController.obj
+ 0003:000000d8       $pdata$WaitForCompletionQueueUpdate 00000000000050d8     NvmeControllerLib:NvmeController.obj
+ 0003:000000e4       $pdata$RecreateAllQueues   00000000000050e4     NvmeControllerLib:NvmeController.obj
+ 0003:000000f0       $pdata$ReadDataDword       00000000000050f0     NvmeControllerLib:NvmeController.obj
+ 0003:000000fc       $pdata$WriteDataDword      00000000000050fc     NvmeControllerLib:NvmeController.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000006000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$MicroSecondDelay   0000000000006000     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000006008     NvmeSmm:AutoGen.obj
+ 0004:00000014       $unwind$NvmeMassAPIReadDevice 0000000000006014     NvmeSmm:NvmeSmm.obj
+ 0004:00000014       $unwind$NvmeMassAPIWriteDevice 0000000000006014     NvmeSmm:NvmeSmm.obj
+ 0004:00000030       $unwind$NvmeStopController 0000000000006030     NvmeSmm:NvmeSmm.obj
+ 0004:00000040       $unwind$NvmeInitController 0000000000006040     NvmeSmm:NvmeSmm.obj
+ 0004:00000054       $unwind$NvmeInitSmmData    0000000000006054     NvmeSmm:NvmeSmm.obj
+ 0004:00000070       $unwind$NvmeSwSmiHandler   0000000000006070     NvmeSmm:NvmeSmm.obj
+ 0004:0000007c       $unwind$InternalAllocatePool 000000000000607c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000007c       $unwind$FreePool           000000000000607c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000007c       $unwind$InstallSmmNvmePassThruCallback 000000000000607c     NvmeSmm:NvmeSmm.obj
+ 0004:00000084       $unwind$NvmeSmmDriverEntryPoint 0000000000006084     NvmeSmm:NvmeSmm.obj
+ 0004:00000090       $unwind$InternalAcpiDelay  0000000000006090     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:000000a0       $unwind$CreateAdditionalSubmissionCompletionQueue 00000000000060a0     NvmeControllerLib:NvmeController.obj
+ 0004:000000bc       $unwind$ProgramPRPEntry    00000000000060bc     NvmeControllerLib:NvmeController.obj
+ 0004:000000d4       $unwind$NvmeReadWriteBlocks 00000000000060d4     NvmeControllerLib:NvmeController.obj
+ 0004:000000ec       $unwind$ExecuteNvmeCmd     00000000000060ec     NvmeControllerLib:NvmeController.obj
+ 0004:000000ec       $unwind$WaitForCompletionQueueUpdate 00000000000060ec     NvmeControllerLib:NvmeController.obj
+ 0004:00000108       $unwind$RecreateAllQueues  0000000000006108     NvmeControllerLib:NvmeController.obj
+ 0004:00000124       $unwind$ReadDataDword      0000000000006124     NvmeControllerLib:NvmeController.obj
+ 0004:0000012c       $unwind$WriteDataDword     000000000000612c     NvmeControllerLib:NvmeController.obj

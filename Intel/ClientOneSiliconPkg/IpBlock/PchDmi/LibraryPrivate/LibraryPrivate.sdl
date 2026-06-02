@@ -1,0 +1,52 @@
+TOKEN
+    Name  = "PchDmi_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PchDmi LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchDmiLib"
+    File  = "PeiDxeSmmPchDmiLib/PeiDxeSmmPchDmiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchDmiLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchDmiLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchDmiWithS3Lib"
+    File  = "PeiDxeSmmPchDmiLib/PeiDxeSmmPchDmiWithS3Lib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchDmiWithS3Lib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchDmiWithS3Lib"
+End
+
+INFComponent
+    Name  = "PeiPchDmiLib"
+    File  = "PeiDxeSmmPchDmiLib/PeiPchDmiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPchDmiLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchDmiLib"
+End
+
+INFComponent
+    Name  = "PeiPchDmiPolicyLib"
+    File  = "PeiPchDmiPolicyLib/PeiPchDmiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPchDmiPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchDmiPolicyLib"
+    ModuleTypes  = "PEIM"
+End

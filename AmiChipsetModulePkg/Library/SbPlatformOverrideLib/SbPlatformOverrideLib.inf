@@ -1,0 +1,33 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SbPlatformOverrideLib
+  FILE_GUID                      = 43973a82-8946-45e2-9b11-43835da442ed
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SbPlatformOverrideLib|DXE_DRIVER
+  CONSTRUCTOR                    = SbPlatformOverrideLibConstructor
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  SbPlatformOverrideLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  DebugLib
+
+[Protocols]
+  gEfiPlatformDriverOverrideProtocolGuid

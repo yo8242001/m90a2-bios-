@@ -1,0 +1,104 @@
+PATH
+    Name  = "Lenovo_Power_DIR"
+End
+
+ELINK
+    Name  = "$(Lenovo_Power_DIR)/Power_FormSet.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Power_DIR)/AutomaticPowerOn.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "WakeUp_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Power_DIR)/Power_FormSet.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_PSU_OVER_LOAD"
+    Value  = "1"
+    Help  = "default value of psu over load"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disable, 1 - Enable"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WAKE_UP_ON_LAN"
+    Value  = "1" #//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003**  //EIP577588**
+    Help  = "default value of wake up on LAN"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Enabled, 2 - Disabled" #//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003**
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WAKE_ON_PCI_MODEM_PROMPT"
+    Value  = "0"
+    Help  = "default value of wake up on pci modem prompt"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Primary, 1 - Automatic , 2 - Disabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WAKE_ON_SERIAL_PORT"
+    Value  = "0"
+    Help  = "default value of wake up on serial port"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Enabled/Primary, 2 - Disabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WAKE_ON_PCI_DEVICE"
+    Value  = "0"
+    Help  = "default value of wake up on pci device"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Primary, 1 - Automatic , 2 - Disabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WAKE_ON_ALARM"
+    Value  = "3"
+    Help  = "default value of wake up on alarm"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - single event, 1 - daily event , 2 - weekly event ,3 - disabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_STARTUP_SEQUENCE"
+    Value  = "0"
+    Help  = "default value of start up sequence"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - primary, 1 - automatic"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_ALARM_DAY_OF_WEEK"
+    Value  = "0"
+    Help  = "default value of alarm day of week"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - sunday, 1 - monday,2 - tuesday,3 - wednesday,4 - thursday,5 - friday,6 - saturday"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1"
+    Value  = "0"
+    Help  = "default value of user defined alram"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 -disabled , 1 - enabled"
+End
+

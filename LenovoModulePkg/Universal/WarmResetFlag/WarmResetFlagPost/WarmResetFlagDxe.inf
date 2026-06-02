@@ -1,0 +1,65 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2009  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#{7D86C03A-B1F6-4f0f-AB43-81D925F19481}
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = WarmResetFlagDxe
+  FILE_GUID                      = 7D86C03A-B1F6-4f0f-AB43-81D925F19481
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = WarmResetFlagDxeEntryPoint
+ 
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]
+  WarmResetFlagDxe.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+
+[Protocols]
+  gEfiLEMPostFlagProtocolGuid			
+
+[Guids]
+  gLenovoGlobalVariableGuid
+  
+[Depex.common.DXE_DRIVER]
+  gEfiVariableArchProtocolGuid
+
+

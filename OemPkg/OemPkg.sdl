@@ -1,0 +1,2458 @@
+TOKEN
+    Name  = "OemPkg_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable OemPkg support in Project"
+End
+
+#======================================================================================#
+#                                    DEBUG Setting                                     #
+#======================================================================================#
+
+TOKEN
+    Name  = "DEBUG_MODE"
+    Value  = "0"
+    Help  = "Enable debug mode to debug code"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+#TOKEN
+#    Name  = "DEBUG_ASSERT_SUPPORT"
+#    Value  = "0"
+#    Help  = "Enable debug mode to debug code"
+#    TokenType = Boolean
+#    TargetMAK = Yes
+#End
+
+TOKEN
+    Name  = "STRACE_SUPPORT"
+    Value  = "0"
+    Help  = "STRACE_SUPPORT"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. >>++ 
+TOKEN
+    Name  = "ESA_BINARY_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Esa Binary in TSE"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   =Yes
+    Token = "DEBUG_MODE" "=" "1"  
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "ESA_BINARY_TEMPLATE_2_SUPPORT"
+    Value  = "0"
+    Help  = "ESA Binary module Template"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   =Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "ShellPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling ShellPkg support in the project"
+    TokenType = Boolean
+    Token = "DEBUG_MODE" "=" "1"  
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "StdLib_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling StdLib support in the project"
+    TokenType = Boolean
+    Token = "DEBUG_MODE" "=" "1" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. <<++ 
+
+TOKEN
+    Name = "Odm_Test_String_Support"
+    Value = "0"
+    Help  = "Main switch to enable Test String support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes  
+    TargetH = Yes     
+End
+
+TOKEN
+    Name  = "Lenovo_TestString"
+    Value  = ""
+    Help  = "Test String"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#EIP597138 [USI][Lenovo-AIO][M90a-2] Update "Disabled POST DP Output GOP" >>+
+TOKEN
+    Name  = "POST_DP_OUTPUT_ENABLE"
+    Value  = "0"
+    Help  = "0 : POST DP OUTPORT Disable.1 : POST DP OUTPORT Enable"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP597138 [USI][Lenovo-AIO][M90a-2] Update "Disabled POST DP Output GOP" <<+
+
+
+#======================================================================================#
+#                                  ME Build Setting                                    #
+#======================================================================================#
+TOKEN
+    Name  = "Project_Type"
+    Value  = "0" 
+    Help  = "0 : For M90A-2. 1: For M838z-2. 2: M930z-2."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_ID"
+    Value  = "M3L"
+    Help  = "exactly 3 characters;Provided by Lenovo;Mxx for ThinkCentre;Oxx for IdeaCentre"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_ID"
+    Value  = "M3M" #M838-2
+    Help  = "exactly 3 characters;Provided by Lenovo;Mxx for ThinkCentre;Oxx for IdeaCentre"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_TYPE"
+    Value  = "KT"
+    Help  = "exactly 2 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_VERSION"
+    Value  = "2F"
+    Help  = "2 decimal digits only. (01,02,03..99)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+
+TOKEN
+    Name  = "Lenovo_SubVersion"
+    Value  = "A"
+    Help  = "exactly 1 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PackBiosSignPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PackBiosSignPkg support in Project"
+    TokenType = Boolean
+End
+
+#EIP590235 [USI-DT][Lenovo][M90a-2] WFU BIOS Package Failed >>++
+TOKEN
+    Name  = "PROJECT_MINOR_VERSION"
+    Value  = "0x$(Lenovo_VERSION)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_TAG"
+    Value  = "$(PROJECT_TAG)$(PROJECT_MAJOR_VERSION)$(Lenovo_VERSION)"
+    Help  = "BIOS Tag inserted into Firmware ID structure.\9 characters. \5 characters of project tag followed by 3 characters of project version and terminating zero"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_ROM"
+    Value  = "$(PROJECT_TAG)$(PROJECT_MAJOR_VERSION)$(Lenovo_VERSION).rom"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End
+#EIP590235 [USI-DT][Lenovo][M90a-2] WFU BIOS Package Failed <<++
+
+#EIP575227 [USI][Lenovo-AIO][M90a-2] ACPI Table value is wrong. >>+
+TOKEN
+    Name  = "NEC_BOARDID_PRESENT"
+    Value  = "0"
+    Help  = "Project case by case override this TOKEN to 1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_ACPI_OEM_TBL_ID"
+    Value  = "TC-M3L  "
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-8 characters"
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "LENOVO_ACPI_OEM_TBL_ID"
+    Value  = "TC-M3M  "
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-8 characters"
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "Lenovo_VERSION_DIGITAL"
+    Value  = "0x$(Lenovo_VERSION)" #EIP589066
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+#EIP575227 [USI][Lenovo-AIO][M90a-2] ACPI Table value is wrong. <<+
+
+TOKEN
+    Name  = "OEM_BIN_FILE"
+    Value  = "Oem_ver$(CRB_PROJECT_MINOR_VERSION)"
+    TokenType = Expression
+    TargetH = Yes   #EIP601358 [USI][Lenovo-AIO][M90a2]Turn power on from AMT Web GUI bios revision is fail on SUT post screen++
+    TargetMAK = Yes
+    Token = "LenovoPKG_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "OEM_BIN_FILE"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+    TokenType = Expression
+    TargetH = Yes   #EIP601358 [USI][Lenovo-AIO][M90a2]Turn power on from AMT Web GUI bios revision is fail on SUT post screen++
+    TargetMAK = Yes
+    Help  = "For naming Formal Project name"
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_BIN_FILE"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Help  = "For naming Formal Project name with Debug version"
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+    Token = "Odm_Test_String_Support" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_SIGNON_MESSAGE2"
+    Value  = "BIOS Date: $(TODAY) $(NOW) Ver: $(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+    Help  = "BIOS Sign On Message"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_SIGNON_MESSAGE2"
+    Value  = "BIOS Date: $(TODAY) $(NOW) Ver: $(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)"
+    Help  = "BIOS Sign On Message"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Odm_Test_String_Support" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_RECOVERY_BIN_FILE"
+    Value  = "IMAGE$(Lenovo_BIOS_ID).bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    Help  = "For naming Formal Project name"
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+
+#EIP579596  [USI][Lenovo-AIO][M90a2] Recover from a BIOS update failure >>+
+TOKEN
+    Name  = "FWCAPSULE_FILE_NAME"
+    Value  = "IMAGE$(Lenovo_BIOS_ID).cap"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP579596  [USI][Lenovo-AIO][M90a2] Recover from a BIOS update failure <<+
+
+TOKEN
+    Name  = "RKL_Corporate_A_OEM_M90a2_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "RKL_Consumer_A_OEM_M838z2_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "1"
+End
+
+TOKEN
+    Name  = "RKL_Corporate_A_OEM_M930z2_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "2"
+End
+
+TOKEN
+    Name  = "RKL_Corporate_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "RKL_Corporate_A_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "RKL_Consumer_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "RKL_Consumer_A_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+#EIP596306 [USI][Lenovo-AIO][M90a-2] Set "SHIP_SUPPORT" token = 1 in formal BIOS 17A >>+
+TOKEN
+    Name  = "SHIP_SUPPORT"
+    Value  = "1"
+    Help  = "0 : Prior to shipping the product.1 : products ship enable(SIT Phase exit), some related setting will be changed!!"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP596306 [USI][Lenovo-AIO][M90a-2] Set "SHIP_SUPPORT" token = 1 in formal BIOS 17A <<+
+
+#======================================================================================#
+#                                    OEM ROM LAYOUT SETTING                            #
+#======================================================================================#
+#TOKEN
+#    Name = "FV_BB_SIZE"
+#    Value = "0xB0000"
+#    Help = "Size of the FV_BB area"
+#    TokenType = Integer
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Range = "From: 0 To: FLASH_SIZE - NVRAM_SIZE - FV_MAIN_SIZE"
+#    Token = "DEBUG_MODE" "=" "1"
+#End
+#======================================================================================#
+#                                     CRB override                                     #
+#======================================================================================#
+TOKEN
+    Name  = "CRB_BOARD"
+    Value  = "0x12"
+    Help  = "Select CRB Broad, [0x11]:RKL S UDIMM 6L RVP, [0x12]:RKL S SODIMM RVP, [0x13] RKL S UDIMM 4L RVP"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_EC_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EC_H8SMC support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden >>+
+TOKEN
+    Name  = "CSM_SUPPORT"
+    Value  = "1" #Keep support but default to disabled
+    Help  = "Main switch to enable AMI CSM support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden <<+
+
+##Build error because of MS/KB event duplicated define with SIO module >>++
+TOKEN
+    Name  = "EcPs2Kbd_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GenericSio_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMI Generic SIO support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "SioBdsPlugin"
+    File  = "../AmiModulePkg/GenericSio/SioBdsPlugin.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.SioBdsPlugin"
+    Override  = "AmiModulePkg.Bds"
+End
+##Build error because of MS/KB event duplicated define with SIO module <<++
+#EIP563087 [USI][Lenovo-AIO][M90a-2] There are some yellow bangs on Device Manager. >>
+#EIP593853  [Lenovo][USI][M90a-2]Bios post time is too long >> **
+#EIP603746 >>--
+#-TOKEN
+#-    Name  = "iAMT_SUPPORT"
+#-    Value  = "0"
+#-    Help  = "Main switch to enable iAMT support in Project"
+#-    TokenType = Boolean
+#-    TargetMAK = Yes
+#-    TargetH = Yes
+#-    Token = "Project_Type" "=" "1"
+#-End
+#-
+#-TOKEN
+#-    Name  = "LnvSolPei_SUPPORT"
+#-    Value  = "0"
+#-    Help  = "Main switch to enable LnvSolPei support in Project"
+#-    TokenType = Boolean
+#-    TargetMAK = Yes
+#-    TargetH = Yes
+#-    Token = "Project_Type" "=" "1"
+#-End
+#EIP603746 <<--
+##EIP602627[Lenovo][USI][M90a-2] KYB & Mouse yellow marks appear in the device manager, which will cause MSB failure>>++
+TOKEN
+    Name  = "PS2Ctl_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PS2 Controller support in the project."
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "IT8638_KEYBOARD_PRESENT"
+    Value  = "0"
+    Help  = "Keyboard Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_MOUSE_PRESENT"
+    Value  = "0"
+    Help  = "Mouse Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+##EIP602627[Lenovo][USI][M90a-2] KYB & Mouse yellow marks appear in the device manager, which will cause MSB failure<<++
+
+
+TOKEN
+    Name  = "DETECT_PS2_KEYBOARD"
+    Value  = "0"
+    Help  = "1 - Perform PS2 Keyboard Detection. 0 - Do not perform PS2 Keyboard Detection."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DETECT_PS2_MOUSE"
+    Value  = "0"
+    Help  = "1 - Perform PS2 Mouse Detection. 0 - Do not perform PS2 Mouse Detection."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PS2_SUPPORT_SETTING"
+    Value  = "0"
+    Help  = "Default value of the PS2 Devices Support option"
+    TokenType = Boolean
+    TargetH = Yes
+End
+#EIP593853  [Lenovo][USI][M90a-2]Bios post time is too long << **
+
+TOKEN
+    Name  = "INSTALL_KEYBOARD_MOUSE_ALWAYS"
+    Value  = "0"
+    Help  = "1 - Install the Keyboard- SimpleTextIn, Mouse - AbsPointer Always, 0 - Install the Keyboard- SimpleTextIn, Mouse - AbsPointer only if the device is present at the time of detection."
+    TokenType = Boolean
+    TargetH = Yes
+End
+#EIP563087 [USI][Lenovo-AIO][M90a-2] There are some yellow bangs on Device Manager. <<
+
+#EIP567555 Startup Page Setup Layout >>++ >>++
+TOKEN
+    Name  = "LEM_FastBoot_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Thunderbolt support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_FAST_BOOT"
+    Value  = "1"
+    Help  = "Default value of the Fast Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LEM_FastBoot_SUPPORT" "=" "1"
+End
+#//EIP567555 Startup Page Setup Layout <<++
+
+#EIP572970 [USI][Lenovo-AIO][M90a-2] After setting mfgdown, the resolution of SHELL will be smaller. >>
+TOKEN
+    Name  = "SHELL_TEXT_MODE"
+    Value  = "0x02"
+    Help  = "Assign the GC_MODE while boot to SHELL.\0xFF = ignored, 0/1/2/.. = GC_MODE0/GC_MODE1/GC_MODE2/.."
+    TokenType = Integer
+    TargetH = Yes
+End
+#EIP572970 [USI][Lenovo-AIO][M90a-2] After setting mfgdown, the resolution of SHELL will be smaller. <<
+
+#======================================================================================#
+#                                    SECURE_BOOT_VARS                                  #
+#======================================================================================#
+#TOKEN
+#    Name  = "Certificates_SUPPORT"
+#    Value  = "1"
+#    Help  = "Main switch to enable build rules to create secure variables in Project"
+#    TokenType = Boolean
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "OemCert_SUPPORT"
+#    Value  = "0"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    TargetMAK = Yes
+#End
+
+#ELINK
+#    Name  = "OemPkg\OemBins\Keys\Desktop_PK_Common.cer"
+#    Parent = "CertList_db"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "OemPkg\OemBins\Keys\M28_PKpub_TinyM630e.cer"
+#    Parent = "CertList_PK"
+#    InvokeOrder = AfterParent
+#End
+
+#======================================================================================#
+#                                    SECURE_FLASH_KEY                                  #
+#======================================================================================#
+#EIP572940 [USI][Lenovo-AIO][M90a2] The WFU-BIOS Test fail. >+
+#TOKEN
+#    Name  = "FWpriv"
+#    Value  = "OemPkg\OemBins\Keys\priKey"
+#    Help  = "A Signer Certificate Key in the FwCapsule Hdr.\Used as upgrade(new) key in 2-key signing model\RSA Key formatted as PKCS#1v2.1 ASN.1 or X.509 DER file."
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    Token = "FWCAPSULE_CERT_FORMAT" "=" "0"
+#End
+
+#TOKEN
+#    Name  = "FWpub"
+#    Value  = "OemPkg\OemBins\Keys\pubKey"
+#    Help  = "Root of trust Key for signed BIOS verification.\Public portion of the Key is inserted as ffs file inside BIOS RTU (FV_BB)\RSA Key formatted as PKCS#1v2.1 ASN.1 or X.509 DER file."
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    Token = "FWCAPSULE_CERT_FORMAT" "=" "0"
+#End
+
+#TOKEN
+#     Name  = "BIOS_GUARD_PUBKEY"
+#     Value  = "OemPkg\OemBins\Keys\BiosGuardPublic.key"
+#     Help  = "Use for Bios Guard Publish Key"
+#     TokenType = Expression
+#     TargetMAK = Yes  
+#End
+
+#TOKEN
+#     Name  = "BIOS_GUARD_PRIKEY"
+#     Value  = "OemPkg\OemBins\Keys\BiosGuardPrivate.key"
+#     Help  = "Use for Bios Guard Private Key"
+#     TokenType = Expression
+#     TargetMAK = Yes  
+#End
+
+##EIP581803 [USI][Lenovo-AIO][M90a-2] Request ME Capsule binary file for EC Rot >>++
+TOKEN
+    Name = "FV_MEFW_CAPSULE_SIZE"
+    Value = "0xB00000"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "0"
+End
+##EIP581803 [USI][Lenovo-AIO][M90a-2] Request ME Capsule binary file for EC Rot <<++
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_A_OEM_M90a2_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Consumer_A_OEM_M838z2_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_A_OEM_M930z2_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "Project_Type" "=" "2"
+End
+
+#EIP579574 [USI][Lenovo-AIO][M90a-2][0CA] Modify M90a2 / M838z2 BIOS ID / SSID / GUID >>*
+#EIP573119 [USI][Lenovo-AIO][M90a2] The WFU-ME Test fail. >+
+TOKEN
+    Name  = "ME_ESRT_DEVICE_GUID"
+    Value  = "{0x5ee0ad1f, 0xfa6c, 0x4d7c, {0x86, 0x66, 0xb9, 0x81, 0x72, 0x92, 0x1f, 0xaa}}"
+    Help  = "Define Guid Of the device firmware in the OS for updating ME."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "ME_ESRT_DEVICE_GUID"
+    Value  = "{0x7619a591, 0xf367, 0x498c, {0xa8, 0x2d, 0xed, 0x33, 0xa1, 0xd9, 0x6b, 0x12}}"
+    Help  = "Define Guid Of the device firmware in the OS for updating ME."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+    Token = "Project_Type" "!=" "0"
+End
+
+#EIP573119 [USI][Lenovo-AIO][M90a2] The WFU-ME Test fail. <+
+TOKEN
+    Name  = "OEM_ESRT_FIRMWARE_GUID"
+    Value = "{0x1e490b4f, 0x8099, 0x4ab5, {0x84, 0x01, 0xb1, 0x02, 0x6c, 0x6a, 0x21, 0xe3}}"
+    Help  = "This is an invalid GUID, it can't be used for Windows Logo certification.\IT MUST BE CLONED TO OEM/ODM PROJECT AND UPDATE IT!"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "OEM_ESRT_FIRMWARE_GUID"
+    Value = "{0xec52620b, 0xa724, 0x44b1, {0xb1, 0xb7, 0x50, 0x46, 0x54, 0xb1, 0xbf, 0x9b}}"
+    Help  = "This is an invalid GUID, it can't be used for Windows Logo certification.\IT MUST BE CLONED TO OEM/ODM PROJECT AND UPDATE IT!"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+    Token = "Project_Type" "!=" "0"
+End
+#EIP572940 [USI][Lenovo-AIO][M90a2] The WFU-BIOS Test fail. <+
+#EIP579574 [USI][Lenovo-AIO][M90a-2][0CA] Modify M90a2 / M838z2 BIOS ID / SSID / GUID <<*
+#======================================================================================#
+#                                    PLDM Support                                      #
+#======================================================================================#
+#TOKEN
+#    Name  = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT"
+#    Value  = "1"
+#    Help  = "0 - Disable BIOS Configuration Preserve support in the module; Enables only PLDM Driver Interface support.\1 - Enable BIOS Configuration Preserve support in the module;\Default - 1\"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+#End
+
+#TOKEN
+#    Name  = "ALWAYS_PUBLISH_HII_RESOURCES"
+#    Value  = "1"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"    
+#End
+
+#TOKEN
+#    Name  = "RT_ACCESS_SUPPORT_IN_HPKTOOL"
+#    Value  = "1"
+#    Help  = "0 is default. 0=> Not to set RT flag for Varstore variables. 1=> enable to add RT attribute for Varstore variables, uefisetup.ini attributes persists"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"    
+#End
+
+#TOKEN
+#    Name  = "RT_ACCESS_FOR_EFIVARSTORE"
+#    Value  = "1"
+#    Help  = "0 is default. 0=> Not to set RT flag for EfiVarstore variables. 1=> enable to add RT attribute for Efivarstore variables, uefisetup.ini attributes persists. It is User's responsibility to secure the variable to which User providing RT attribute."
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"    
+#End
+
+#TOKEN
+#    Name  = "RFC_LANGUAGES"
+#    Value  = '"$(SUPPORTED_LANGUAGES);x-AMI"'
+#    TokenType = Expression
+#    TargetDSC = Yes
+#    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"    
+#End
+
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. >>* 
+TOKEN
+    Name  = "ENABLE_FV_BCP_SUPPORT"
+    Value  = "1"
+    Help  = "0 - Enable NVRAM to preserve setup value; 1 - Enable FV to preserve setup value\(1 - FV support is enabled, Rom Layout should be adjusted accordingly to accommodate the BCP FV)"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "FLASHDATA_SIZE_BCP"
+    Value  = "0xF400"
+    Help  = "BCP Flash Data size. Size of FFS used to store PLDM Data.\If this size is more than Flash Block size (BCP_FLASH_BLOCK_SIZE), Increment the count in FV_BCP_SIZE to increase BCP FV Size."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "FV_BCP_SIZE"
+    Value  = "16* $(FLASH_BLOCK_SIZE)"
+    Help  = "BCP FV size"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"
+End
+
+#EIP591237 [USI][Lenovo-AIO][M90a-2] The VMDos with UEFI OKR(10.0.0.19) has no initial backup function. >>
+TOKEN
+    Name  = "FV_NETWORK_BLOCKS"
+    Value  = "45 * (0x10000 / $(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FvNetwork_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+#    Token = "Project_Type" "=" "1"
+End
+#EIP591237 [USI][Lenovo-AIO][M90a-2] The VMDos with UEFI OKR(10.0.0.19) has no initial backup function. <<
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BCP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_NETWORK_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "LenovoSelfHealing_SUPPORT" "=" "0"				##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function +
+End
+
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>++
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_FV_OFFSET"
+    Value  = "$(NV_RSV_OFFSET) + $(NV_RSV_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+End
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<++
+
+TOKEN
+    Name  = "FV_BCP_BASE"
+    Value  = "$(FV_BB_BASE) - $(FV_BCP_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE)"
+    Help  = "BCP FV Base Address"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "LenovoSelfHealing_SUPPORT" "=" "0"				##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function +
+End
+
+TOKEN
+    Name  = "FV_BCP_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_BCP_SIZE)"
+    Help  = "BCP FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "LenovoSelfHealing_SUPPORT" "=" "0"				##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function +
+End
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. <<* 
+
+##EIP592212 [Lenovo][USI][M90a-2] MTM value is cleared after updating 13A with JT JY J9 >>++
+TOKEN
+    Name  = "FV_BCP_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE)"
+    Help  = "BCP FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(FV_BCP_OFFSET) + $(FV_BCP_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(FV_BCP_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+##EIP592212 [Lenovo][USI][M90a-2] MTM value is cleared after updating 13A with JT JY J9 <<++
+
+#======================================================================================#
+#                                    SMBIOS TYPE                                       #
+#======================================================================================#
+#EIP575779 [USI][Lenovo-AIO][M90a-2] Enclosure Type is incorrectly. >>*
+TOKEN
+    Name  = "SMBIOS_TABLES_BUILD_TYPE"
+    Value  = "0"
+    Help  = "File type used to build Smbios DmiEdit and Static Table: \0 = DmiEdit and Static table will be built using ASM files \1 = DmiEdit and Static table will be built using DT files"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_1"
+    Value  = "0x0D"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+#EIP575779 [USI][Lenovo-AIO][M90a-2] Enclosure Type is incorrectly. <<*
+
+#EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error.>>++
+TOKEN #Fixed LeMOverride.sdl lack of TargetEQU error.
+    Name  = "NUMBER_OF_SYSTEM_CONFIG_STRINGS"
+    Value  = "1"
+    Help  = "Number of system configuration strings\identifies the total number of strings defined for this structure."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "0-10"
+End
+
+TOKEN #Enable TYPE2 Dynamic update porting.
+    Name  = "UPDATE_BASEBOARD_TYPE2"
+    Value  = "1"
+    Help  = "Enable/Disable BaseBoard Type 2 dynamic update"
+	TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "UPDATE_BOARD_NAME"
+    Value  = "1"
+    Help  = "Enable/Disable Board Name (Type 2) dynamic update"
+	TokenType = Boolean
+    TargetH = Yes
+	Token = "UPDATE_BASEBOARD_TYPE2" "=" "1"
+End
+#EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error.<<++
+
+#======================================================================================#
+#                                    EC Flash Support                                  #
+#======================================================================================#
+#TOKEN
+#    Name  = "EcSecureFlash_SUPPORT"
+#    Value  = "1"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Help  = "Main switch to enable EcSecureFlash support in Project"
+#End
+
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. >>* 
+TOKEN
+    Name  = "IT8638_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IT8638 support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "IT8638_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable IT8638 support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. <<* 
+
+TOKEN
+    Name  = "IT8638_SERIAL_PORT2_PRESENT"
+    Value  = "0"
+    Help  = "Serial Port 2 (COMB / UART2) Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "IT8638_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "IT8638_PARALLEL_PORT_PRESENT"
+    Value  = "0"
+    Help  = "LPT Port Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "IT8638_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SIRQ_DEFAULT_MODE"
+    Value  = "1"
+    Help  = "0:QUIET Mode\ 1:CONTINUOUS Mode"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "IT8638_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "IT8638_CIR_PORT_PRESENT"
+    Value  = "0"
+    Help  = "CIR Port Present / Not Present."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "IT8638_SUPPORT" "=" "1"
+End
+
+
+TOKEN
+    Name  = "KBC_SUPPORT"
+    Value  = "1"
+    Help  = "Enable/Disable KBC support"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IT8638_PMC_BASE_ADDRESS"
+    Value  = "0x60"
+    Help  = "Base Address of PMC Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "IT8638_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "IT8638_BRAM_BASE_ADDRESS"
+    Value  = "0xA60"
+    Help  = "Base Address of BRAM Direct Access. If changed, please update PeiSetLpcDeviceDecoding() in IT8638PEI.c too."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "IT8638_SUPPORT" "=" "1"
+End
+
+
+#======================================================================================#
+#                                    Project VBIOS/GOP                                 #
+#======================================================================================#
+#TOKEN #VBIOS
+#    Name  = "INTEL_VBIOS_BINARY"
+#    Value  = "OemPkg/OemBins/VBIOS/CFL_VBios.dat"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes 
+#    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+#    Token = "CSM_SUPPORT" "=" "1"
+#    Token = "CPU_CFL_SUPPORT" "=" "1"
+#End
+#EIP556917 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 need to include 2 GOP >>+ 
+TOKEN
+    Name  = "OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "OemPkg/OemBins/GOP/Vbt_1047_120401.bin" 
+#    Value  = "OemPkg/OemBins/GOP/Vbt_1042_081801.bin" 
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_PLATFROM_2_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "OemPkg/OemBins/GOP/Vbt_1109_082601.bin"
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdCmlVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+#EIP597138 [USI][Lenovo-AIO][M90a-2] Update "Disabled POST DP Output GOP" >>+
+TOKEN
+    Name  = "OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "OemPkg/OemBins/GOP/Vbt_1047_021801.bin"
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "POST_DP_OUTPUT_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "OEM_PLATFROM_2_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "OemPkg/OemBins/GOP/Vbt_1111_041502.bin" #EIP607091 [USI][Lenovo-AIO][M90a-2] CML-S CPU can't HDMI out in Win 10 >>*
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdCmlVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "POST_DP_OUTPUT_ENABLE" "=" "0"
+End
+#EIP597138 [USI][Lenovo-AIO][M90a-2] Update "Disabled POST DP Output GOP" <<+
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
+    Value  = "OemPkg/OemBins/GOP/IntelGopDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+#EIP556917 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 need to include 2 GOP <<+ 
+#EIP485942 [USI][Lenovo-AIO][M90a] AMD VBIOS for M90a power on BIOS. >>++
+TOKEN
+    Name  = "SG_PCIE0_GPIO_SUPPORT"
+    Value  = "1"
+    Help  = "SG GPIO Support; 0=Disable; 1=PCH Based; 2=I2C Based"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GPIO_dGPU_PWR_EN"
+    Value  = "0x080B0008"   #GPP_F8 for PCH_GPU_PWR_EN
+    Help = "If your chip is H sku, please make sure Bit24 and Bit25 value are 01.If your chip is LP sku, please make sure Bit24 and Bit25 value are 02."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GPIO_dGPU_HOLD_RST"
+    Value  = "0x080A0002"   #GPP_E2 for PCH_GPU_RST_N
+    Help = "If your chip is H sku, please make sure Bit24 and Bit25 value are 01.If your chip is LP sku, please make sure Bit24 and Bit25 value are 02."    
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+#EIP562161 [USI][Lenovo-AIO][M90a-2] AMD GPU Card can't work. >>+
+TOKEN
+    Name  = "PEG_SCOPE"
+    Value  = "\_SB.PC00.PEG1"
+    Help  = "PLATFORM PORTING!!! Update iGPU and dGPU device names as defined in SB/NB.SDL"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DGPU_SCOPE"
+    Value  = "\_SB.PC00.PEG1.PEGP"
+    Help  = "PLATFORM PORTING!!! Update iGPU and dGPU device names as defined in SB/NB.SDL"
+    TokenType = Expression
+    TargetH = Yes
+End
+#EIP562161 [USI][Lenovo-AIO][M90a-2] AMD GPU Card can't work. <<+
+PCIDEVICE 
+    Title = "AMD OpRom" 
+    Parent = "PEG Root Port D1F0" 
+    Attribute = "0x0" 
+    Dev_type = "PciDevice" 
+    Dev = 00h 
+    Fun = 00h 
+    SleepNum = 01h 
+    ROMFile = "OemPkg\OemBins\VBIOS\BR68431.001"
+    IntA = LNKA; 16 
+    DeviceType = OnBoard 
+    PCIBusSize = 32bit 
+    OptionROM = Yes 
+    ROMMain = No 
+    Virtual = Yes 
+    PCIExpress = Yes 
+    SuppressDeviceGeneration = Yes 
+    LegacyRom = Yes 
+    FFSFileName  = "AMDOromDxe" 
+    ROMSectionGuid = "0B194D52-82E5-449d-B37C-F60E5EB1E6D2"
+End
+
+FFS_FILE 
+    Name = "AMDOromDxe" 
+    FD_AREA = "FV_MAIN" 
+    OpRom = "AmiModulePkg\BoardInfo\PciRomTemplate.txt" 
+    Guid = "70D2CE24-284A-41d1-9C79-6B879B8513D2" 
+End
+#EIP485942 [USI][Lenovo-AIO][M90a] AMD VBIOS for M90a power on BIOS. <<++
+
+#======================================================================================#
+#                                    AMI_FSP_BIN_SUPPORT                               #
+#======================================================================================#
+
+TOKEN
+    Name  = "AMI_FSP_BIN_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to build FSP source."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#======================================================================================#
+#                     Usb Overcurrent Pin Override Configuration                       #
+#======================================================================================#
+TOKEN
+    Name  = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USB_OVERCURRENT_PIN_OVERRIDE_USE_ELINK"
+    Value  = "0"
+    Help  = "0: Direct override data.\1: Use ELINK callback function to override data."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USB_OVER_CURRENT_MAPPING_SETTINGS"
+    Value  = "0, 0, 1, 2, 2, 3, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF"
+    Help  = "For PCH-Lp, there is only 10 USB2.0 port, Please modify the value to 10 items. For PCH-H, there is only 14 USB2.0 port, Please modify the value to 14 items."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "USB30_OVER_CURRENT_MAPPING_SETTINGS"
+    Value  = "0, 0, 1, 2, 2, 3, 4, 0xFF, 0xFF, 0xFF"
+    Help  = "For PCH-Lp, there is only 6 USB3.0 port, Please modify the value to 6 items. For PCH-H, there is only 10 USB3.0 port, Please modify the value to 10 items."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USB_OVERCURRENT_PIN_OVERRIDE_SUPPORT" "=" "1"
+End
+
+#======================================================================================#
+#                                    BIOS WFU SUPPORT                                  #
+#======================================================================================#
+#EIP579574 [USI][Lenovo-AIO][M90a-2][0CA] Modify M90a2 / M838z2 BIOS ID / SSID / GUID >>-
+#EIP572940 [USI][Lenovo-AIO][M90a2] The WFU-BIOS Test fail. >+
+#TOKEN
+#    Name  = "OEM_ESRT_FIRMWARE_GUID"
+#    Value = "{0x2b8fd4ef, 0xa908, 0x4868, {0x8d, 0x55, 0x2b, 0x34, 0xb3, 0x31, 0xda, 0xee}}"
+#    Help  = "This is an invalid GUID, it can't be used for Windows Logo certification.\IT MUST BE CLONED TO OEM/ODM PROJECT AND UPDATE IT!"
+#    TokenType = Expression
+#    TargetH = Yes
+#    Range  = "GUID"
+#End
+#EIP572940 [USI][Lenovo-AIO][M90a2] The WFU-BIOS Test fail. <+
+#EIP579574 [USI][Lenovo-AIO][M90a-2][0CA] Modify M90a2 / M838z2 BIOS ID / SSID / GUID <<-
+#TOKEN
+#    Name  = "PROJECT_MINOR_VERSION"
+#    Value  = "$(Lenovo_VERSION)"
+#    TokenType = Integer
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+#End
+
+#======================================================================================#
+#                                    ME WFU SUPPORT                                    #
+#======================================================================================#
+# ME_FW_OEM_ID needs to match me xml setting "Firmware Update OEM ID"
+#TOKEN
+#    Name  = "ME_FW_OEM_ID"
+#    Value  = "{0x00000000, 0x0000, 0x0000, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}}"
+#    Help  = "ME Firmware OEM ID."
+#    TokenType = Expression
+#    TargetH = Yes
+#    Range  = "GUID"
+#End
+#
+#TOKEN
+#    Name  = "DFU_ME_FIRMWARE_ID_GUID"
+#    Value  = "{0xedd80ea4, 0x851c, 0x4f04, 0xa1, 0x1e, 0x94, 0x84, 0xef, 0x34, 0xf4, 0x32}"
+#    Help  = "ME Firmware OEM ID."
+#    TokenType = Expression
+#    TargetH = Yes
+#    Range  = "GUID"
+#End
+#
+#TOKEN
+#    Name  = "ME_FW_UPDATE_API_CONTROL"
+#    Value  = "5"
+#    Help  = "Switch for FWUpdate API Control.\0 - ME 9.0/10.0 (Sharkbay/Broadwell).\1 - ME 11.0(Skylake).\2 - TXE 2.0(Braswell).\3 - ME 12.0(CoffeeLake).\4 - ME 13.0(IceLake).\ 5 - Me 14.0 (CometLake)."
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "REFLASH_INTERACTIVE"
+#    Value  = "0"
+#    Help  = "When this switch is enabled, flash update process is interactive.\User can adjust update parameters before the update.\User can also choose not to update the flash.\Once update is completed user has to press a key to reset the system\When this switch is disabled, flash update process is started automatically.\User can only monitor progress of the operation.\Once update is completed system resets."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#
+#EIP572940 [USI][Lenovo-AIO][M90a2] The WFU-BIOS Test fail. >+
+TOKEN
+    Name  = "MEUD_SUPPORT"
+    Value  = "1" #EIP570229 [USI][Lenovo-AIO][M90a-2][INT] First create Lenovo SignPkg for M90a-2 verify !!!*
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+TOKEN
+    Name  = "MEUD_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AUTO_MEUD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "MEUD_SUPPORT" "=" "1"
+    Token = "SecureMod_SUPPORT" "=" "1"
+    Token = "X64_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "AUTO_MEUD_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "MEUD_SUPPORT" "=" "1"
+    Token = "SecureMod_SUPPORT" "=" "1"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+#TOKEN
+#    Name  = "IGNORE_IMAGE_ROLLBACK"
+#    Value  = "1"
+#    Help  = "When enabled, FW Capsule Validate logic will skip image Revision test.\Warning: This setting violates Nist sp800-147 requirement"
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#EIP572940 [USI][Lenovo-AIO][M90a2] The WFU-BIOS Test fail. <+
+#TOKEN #For Linux Firmware Update
+#    Name = "DefaultFwBootOption"
+#    Value = "0"
+#    Help = "Boot Option Created by this module, 1 - FW Boot Option , 0 - Non FW Boot Option."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+
+#======================================================================================#
+#                                    OEM BOARD SETTING                                 #
+#======================================================================================#
+#TOKEN
+#    Name = "DEFAULT_BIOS_GUARD_STATE"
+#    Value = "0"
+#    Help = "1:Enable Bios Guard or  0:Disable Bios Guard by defautlt setting."
+#    TokenType = Boolean
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "NWSTACK_DEFAULT_VALUE"
+#    Value  = "1"
+#    Help  = "Token to set default value of Network stack Enabled or Disabled."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "NETWORKSTACK_IPV4_PXE_SUPPORT"
+#    Value  = "1"
+#    Help  = "Token to set default value of PXE_Ipv4 Support Enabled or Disabled."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "NETWORKSTACK_IPV4_HTTP_SUPPORT"
+#    Value  = "0"
+#    Help  = "Token to set default value of HTTP_Ipv4 Support Enabled or Disabled."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "NETWORKSTACK_IPV6_PXE_SUPPORT"
+#    Value  = "1"
+#    Help  = "Token to set default value of PXE_Ipv6 Support Enabled or Disabled."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "NETWORKSTACK_IPV6_HTTP_SUPPORT"
+#    Value  = "0"
+#    Help  = "Token to set default value of HTTP_Ipv6 Support Enabled or Disabled."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "LEGACY_TO_EFI_DEFAULT"
+#    Value  = "1"
+#    Help  = "Default setting for legacy to EFI feature.\Enabled: legacy boot options can be mixed with UEFI. Disabled: if legacy boot fails, next boot attempts are limited to legacy devices only - no UEFI boot will be tried."
+#    TokenType = Boolean
+#    TargetH = Yes
+#    TargetMAK = Yes
+#End
+#
+#TOKEN
+#    Name  = "CSM_KEEP_BOOT_HDD_ORDER"
+#    Value  = "1"
+#    Help  = "0: HDD boot order may be adjusted to overcome OS installation limitations.\1: HDD order is kept as defined in the Boot menu."
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_CSM_LAUNCH_POLICY"
+#    Value  = "1"
+#    Help  = "Controls default value of CSM Launch Policy setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "0 - do not launch CSM, 1 - launch CSM"
+#    Token = "CSM_SUPPORT" "=" "1"
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_BOOT_OPTION_FILTERING_POLICY"
+#    Value  = "$(CSMSETUP_ENABLE_ALL_BOOT_OPTIONS)"
+#    Help  = "Controls default value of Boot Option Filter setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "$(CSMSETUP_ENABLE_ALL_BOOT_OPTIONS) - Both UEFI and Legacy boot options enabled\$(CSMSETUP_LEGACY_ONLY_BOOT_OPTIONS) - Only Legacy boot options enabled\$(CSMSETUP_UEFI_ONLY_BOOT_OPTIONS) - Only UEFI boot options enabled"
+#    Token = "CSM_SUPPORT" "=" "1"   
+#End
+
+#TOKEN
+#    Name  = "DEFAULT_PXE_OPROM_POLICY"
+#    Value  = "$(CSMSETUP_LEGACY_ONLY_OPROMS)"
+#    Help  = "Default value of Launch PXE OpROM policy setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+#    Token = "CSM_SUPPORT" "=" "1"    
+#    
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_MASS_STORAGE_OPROM_POLICY"
+#    Value  = "$(CSMSETUP_LEGACY_ONLY_OPROMS)"
+#    Help  = "Default value of Launch Storage OpROM policy setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+#    Token = "CSM_SUPPORT" "=" "1"    
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_VIDEO_OPROM_POLICY"
+#    Value  = "$(CSMSETUP_LEGACY_ONLY_OPROMS)"
+#    Help  = "Default value of Launch Video OpROM policy setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+#    Token = "CSM_SUPPORT" "=" "1"    
+#End
+
+#TOKEN
+#    Name  = "DEFAULT_VIDEO_OPROM_POLICY"
+#    Value  = "$(CSMSETUP_LEGACY_ONLY_OPROMS)"
+#    Help  = "Default value of Launch Video OpROM policy setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+#    Token = "CSM_SUPPORT" "=" "1" 
+#End
+
+#TOKEN
+#    Name  = "DEFAULT_MASS_STORAGE_OPROM_POLICY"
+#    Value  = "$(CSMSETUP_LEGACY_ONLY_OPROMS)"
+#    Help  = "Default value of Launch Storage OpROM policy setup control"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+#    Token = "CSM_SUPPORT" "=" "1" 
+#End
+
+#TOKEN
+#    Name  = "ACPI_PM_PROFILE"
+#    Value  = "1"
+#    Help  = "Power Management Profile ACPI 2.0\See acpi20.h"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "0-6 0 = Unspecified; 1 = Desktop; 2 = Modile; 3 = Workstation; 4 = Enterprise Server; 5 = SOHO Server; 6 = Application PC"
+#    Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+#End
+#
+#TOKEN
+#    Name  = "PauseKey_SUPPORT"
+#    Value  = "1"
+#    Help  = "Main switch to enable PauseKey support in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+#End
+
+#======================================================================================#
+#                                    Lenovo module related tokens                      #
+#======================================================================================#
+
+#TOKEN
+#    Name  = "RsdpPlus_SUPPORT"
+#    Value  = "1"
+#    Help  = "Main switch to enable RsdpPlus support in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0" #[AMICE]Enable AMI_FSP_BIN_SUPPORT build error +    
+#End
+
+#TOKEN
+#    Name  = "OEM_USB_PER_PORT_DISABLE_SUPPORT"
+#    Value  = "1"
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "NETWORK_DEVICE_GROUP_NUMBER"
+#    Value  = "1"
+#    Help  = "Display network device group number\0:Add all network device in same group.\other:Display network group number."
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "LNV_PRODUCT_TYPE"
+#    Value  = "$(LNV_PRODUCT_CONSUMER)"
+#    Help  = "0 : Support commercial product 1: ONLY support consumer product 2 : ONLY support YangQi Tian Product 3: One bios support both consumer and YangQi Tian product 4: WorkStation product."
+#    TokenType = Boolean
+#    TargetH = Yes
+#    TargetMAK = Yes
+#    Token = "LenovoPKG_SUPPORT" "=" "1"
+#End
+#
+#TOKEN
+#    Name  = "DEFAULT_LENOVO_LOGO_BMP_FILE"
+#    Value  = "OemPkg\Roms\BIOSlogo_1024x768.BMP"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#End
+#
+#TOKEN
+#    Name  = "LENOVO_SPECIAL_LOGO_SUPPORT"
+#    Value  = "1"
+#    Help  = "[ADD]LEM_D20121017_LL_LenovoSpecialLogo+; 0:use normal lenovo logo policy(default support BGRT except using romhole full screen logo) 1: Fix screen resolution to 1024x768 when displaying Logo without BGRT;"
+#    TokenType = Boolean
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Range  = "0 - 1"
+#End
+
+TOKEN
+    Name  = "WMISwSmi_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WMISwSmi support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0" #EIP573868+
+End
+
+#EIP563089 [USI][Lenovo-AIO][M90a-2] System cannot wake on LAN. >>
+TOKEN
+    Name  = "GPE_DWx_H_LIST"
+    Value  = "{GPIO_VER2_H_GROUP_GPD, 0, 0}"
+#   Value  = "{GPIO_ICL_H_GROUP_GPP_C, GPIO_ICL_H_GROUP_GPP_D, GPIO_ICL_H_GROUP_GPP_E}"
+    Help  = "Format:{GPE_DW0, GPE_DW1, GPE_DW2}"
+    TokenType = Expression
+    TargetH = Yes
+End
+#EIP563089 [USI][Lenovo-AIO][M90a-2] System cannot wake on LAN. <<
+
+TOKEN
+    Name  = "SpsFile"
+    Value  = "OemPkg/OemBins/ppam/PpamRelease/Sps.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Ppam11File"
+    Value  = "OemPkg/OemBins/ppam/PpamRelease/Ppam11.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Ppam11ManifestFile"
+    Value  = "OemPkg/OemBins/ppam/PpamRelease/PpamManifest.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SpsSmmEntryPointFile"
+    Value  = "OemPkg/OemBins/ppam/PpamRelease/SpsSmmEntryPoint.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SpsFile"
+    Value  = "OemPkg/OemBins/ppam/PpamDebug/Sps.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "Ppam11File"
+    Value  = "OemPkg/OemBins/ppam/PpamDebug/Ppam11.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "Ppam11ManifestFile"
+    Value  = "OemPkg/OemBins/ppam/PpamDebug/PpamManifest.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "SpsSmmEntryPointFile"
+    Value  = "OemPkg/OemBins/ppam/PpamDebug/SpsSmmEntryPoint.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+#EIP596369  [Lenovo][USI][M90a-2] Nifty Rock check - system hang>>++
+ELINK
+    Name  = "{0x2E, 0x02, FALSE}, {0x4E, 0x02, FALSE}, {0x3F8, 0x10, FALSE}, {0x2F8, 0x10, FALSE}, {0x278, 0x10, FALSE}, {0x378, 0x10, FALSE}, {0x60, 0x10, FALSE}, {0xA25, 0x02, FALSE}, {0xA60, 0x04, FALSE}, {0xA00, 0x10, FALSE},"
+    Parent  = "AmiDgrIoList"
+    Help  = "WhiteListedIo for legacy usb keyboard/mouse support"
+    InvokeOrder = AfterParent
+    Token = "USB_RUNTIME_DRIVER_IN_SMM" "!=" "0"
+    Token = "AMIUSB_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PlatSamplePkg_NiftyRock_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform NiftyRock support in Project"
+    TokenType = Boolean
+    Lock = Yes
+End
+
+#EIP596369  [Lenovo][USI][M90a-2] Nifty Rock check - system hang<<++
+
+#EIP559642  [USI][Lenovo-AIO][M90a-2] Please close "BIOS Lock" for ftp flash >>+ 
+TOKEN
+    Name = "DEFAULT_FPRR_ENABLE_OPTION"
+    Value = "0"
+    Help = "Default value of Flash Protection Range Registers (FPRR) option. 0:Disabled/ 1:Enabled"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_LOCK_ENABLE"
+    Value  = "0"
+    Help  = "1:Enable BIOS Lock.\0:Disable BIOS Lock.\Only read cycles result in Firmware Hub I/F cycles."
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+End
+#EIP559642  [USI][Lenovo-AIO][M90a-2] Please close "BIOS Lock" for ftp flash <<+ 
+
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. >>* 
+TOKEN
+    Name  = "BiosGuard_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling BiosGuard support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+##EIP563344 [USI][Lenovo-AIO][M90a-2] Update Rocket lake-S CML-S Refresh+ RKL PCH-H BKC WW35 >>++
+##CRB07 default enabled, disable for FPT flash
+TOKEN
+    Name  = "BiosGuard_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling BiosGuard support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+##EIP563344 [USI][Lenovo-AIO][M90a-2] Update Rocket lake-S CML-S Refresh+ RKL PCH-H BKC WW35 <<++
+
+#EIP570229 [USI][Lenovo-AIO][M90a-2][INT] First create Lenovo SignPkg for M90a-2 verify !!! >>+
+ELINK # LEM not using FV_OEM_NCB for OA2/OA3, remove it 
+    Name  = '1, FV_OEM_NCB, BIOS_FV_OEM_NCB.bin, /NCB, $(FV_OEM_NCB_StartingAddress), $(FV_OEM_NCB_Length)'
+    Parent  = "BuildBiosGuardmapList"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+#EIP570229 [USI][Lenovo-AIO][M90a-2][INT] First create Lenovo SignPkg for M90a-2 verify !!! <<+
+
+#//EIP567553 Security Page Setup Layout >> ++
+TOKEN
+    Name  = "KeyboardLayouts_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable KeyboardLayouts support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_E_LOCKER_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling USBTimingEx support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes    
+End
+#//EIP567553 Security Page Setup Layout << ++
+
+#//EIP567555 Start up Page Layout >> ++
+TOKEN
+    Name  = "OemExBootOrder_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling OemExBootOrder support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+#//EIP567557 Start up Page  Layout << ++
+#EIP575219[USI][Lenovo-AIO][M90a-2] In BIOS Setup, can't keep boot Sequence after modifying.>>++
+TOKEN
+    Name  = "OemExBootOrder_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OemExBootOrder support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "ExBootSequence_SUPPORT" "=" "1" 
+End
+#EIP575219[USI][Lenovo-AIO][M90a-2] In BIOS Setup, can't keep boot Sequence after modifying.<<++
+#//EIP567547 Advanced Page Setup Layout >> ++
+TOKEN
+    Name  = "DustFilterAlert_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Dust Filter Alert support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HddPreDelay_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#//EIP567547 Advanced Page Setup Layout << ++
+
+#EIP567011 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART1. >>
+
+#EIP567011 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART1. <<
+
+#EIP575277 [USI][Lenovo-AIO][M90a-2] Request test bios adding setting data into DTT function >>+
+#EIP565118 [USI][Lenovo-AIO][M90a-2] Request test bios adding DTT table DTT_20200908 >+
+#TOKEN
+#    Name  = "BIOS_DATA_VAULT_FILE"
+#    Value  = 'Include("..\..\..\..\..\OemPkg\OemBins\20201113_gddv.asl")'
+#    Help  = "The ASL file which contains the data vault of Method GDDV."
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+#EIP565118 [USI][Lenovo-AIO][M90a-2] Request test bios adding DTT table DTT_20200908 <+
+#EIP575277 [USI][Lenovo-AIO][M90a-2] Request test bios adding setting data into DTT function <<+
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+#EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02>>*
+#// Value  = "$(DEFAULT_LANGUAGE);$(FRENCH);$(CHINESE_TRAD)"
+    Value  = "$(DEFAULT_LANGUAGE);$(FRENCH);$(LNV_RUSSIAN);$(CHINESE_TRAD)"
+#EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02<<*
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_COMMERCILA)"
+End
+
+##EIP577588>>++
+TOKEN
+    Name  = "RUSSIAN_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name   = "TPM2_PP4C_DEFAULT_VALUE"
+    Value  = "1"
+    Help   = "default for TPM2 PP4C Item"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+##EIP577588<<++
+
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. >>++ 
+#======================================================================================#
+#                           Computrace 2.0 Setting                                     #
+#======================================================================================#
+#EIP590324 [USI][Lenovo-AIO][M90a-2] "cfgwin" message has error.>>*
+TOKEN #Only M90A-2 Support computrace
+    Name  = "ExtendedComputrace_Support"
+    Value  = "1"
+    Help  = "Main switch to enable Computrace support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Project_Type" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+#EIP590324 [USI][Lenovo-AIO][M90a-2] "cfgwin" message has error.<<*
+
+TOKEN
+    Name  = "LEM_FV_DATA_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEM FV DATA support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ExtendedComputrace_Support" "=" "1"
+End
+
+##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function >>++
+TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(LEM_FV_SIZE)"
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function <<++
+#EIP573868[USI][Lenovo-AIO][M90a-2][Internal] Rom layout related tokens porting. <<++
+
+##[Lenovo][USI-DT][M90a-2] AMT SOL Redirection, no output on the putty terminal>>++
+TOKEN
+    Name  = "Terminal_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to Enable/Disable Terminal Driver support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+##[Lenovo][USI-DT][M90a-2] AMT SOL Redirection, no output on the putty terminal<<++
+
+TOKEN
+    Name  = "DD1F_BCL_METHOD"
+#-  Value  = "Return(Package(){80, 50, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100})"
+    Value  = "Return(Package(){ 80, 50,  10,  10,  10,  10,  10,  10,  10,  10,  10,  10, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100})"
+    Help  = "OEM can return an integer directly or call any method/variable to get/return _BCL value of DD1F device."
+    TokenType = Expression
+    TargetH = Yes
+End
+#EIP575622 [USI][Lenovo-AIO][M90a-2] "OA2.1 Marker" BIOS Item need to close. >>
+TOKEN
+    Name  = "SLIC_TABLE_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP575622 [USI][Lenovo-AIO][M90a-2] "OA2.1 Marker" BIOS Item need to close. <<
+
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+    Value  = "$(DEFAULT_LANGUAGE);$(FRENCH);$(CHINESE_TRAD);$(LNV_RUSSIAN)" #EIP570466 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement- Main Page. 
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_COMMERCILA)"
+End
+#578189 [USI][Lenovo-AIO][M90a-2] "Secure Wipe" function not ready >>+
+#EIP592089 [USI][Lenovo-AIO][M90a-2] M930z-2 / M838z-a support only support English / Chinese >>+
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+    Value  = "$(DEFAULT_LANGUAGE);$(CHINESE_TRAD)"  
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_COMMERCILA)"
+    Token = "Project_Type" "!=" "0"
+End
+#EIP592089 [USI][Lenovo-AIO][M90a-2] M930z-2 / M838z-a support only support English / Chinese <<+
+TOKEN
+    Name  = "LenovoSecureWipe_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LenovoSecureWipe support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_LENOVO_SECURE_WIPE"
+    Value  = "0"
+    Help  = "default value of Lenovo Secure Wipe"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+#578189 [USI][Lenovo-AIO][M90a-2] "Secure Wipe" function not ready <<+
+
+#EIP575215 >>>
+TOKEN
+    Name = "LEM_NetworkSetup_Support"
+    Value = "1"
+    Help = "Control the Network Setup Item, switch on by enabling it."
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+End
+#EIP575215 <<<
+
+#EIP582541 [Lenovo][USI][M90a-2] BIOS Recovery FAIL. >>
+TOKEN
+	Name  = "PRESERVE_NWS_VARIABLE"
+	Value  = "0"
+	Help  = "Token to persist NetworkStackVar Variable across firmware updates. 0 - NetworkStackVar Variable will NOT preserve . 1 - NetworkStackVar Variable preserved across firmware updates."
+    	TokenType = Boolean
+    	TargetH = Yes
+    	Token = "NET_PKG_AMI_PORTING_ENABLE" "=" "1"
+End
+#EIP582541 [Lenovo][USI][M90a-2] BIOS Recovery FAIL. <<
+
+#EIP592912 [USI][Lenovo-AIO][M90a-2] Please provide "implement SMMv2 for system guard secure level 3" test bios. >>
+PcdMapping
+    Name = "AmiPcdSmmCommInterfaceProperties"
+    GuidSpace = "gAmiModulePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+#    Value = "0"
+    Value = "3"
+    Offset = 00h
+    Length = 00h
+    TargetDSC = Yes
+End
+#EIP592912 [USI][Lenovo-AIO][M90a-2] Please provide "implement SMMv2 for system guard secure level 3" test bios. <<
+
+#EIP590472 [USI][Lenovo-AIO][M90a-2] USB PORT ACSESS CAN NOT ENTER bios setup. >> 
+PcdMapping
+    Name = "PcdAmiOemUsbPerPortDisableS4Support"
+    GuidSpace = "gAmiChipsetModulePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    DataType = "BOOLEAN"
+    Value = "$(OEM_USB_PER_PORT_DISABLE_SUPPORT)"
+    TargetDSC = Yes
+End 
+#EIP590472 [USI][Lenovo-AIO][M90a-2] USB PORT ACSESS CAN NOT ENTER bios setup. <<
+
+#583973 [USI][Lenovo-AIO][M90a-2] Add SecureWipeFullPatch_V002 patch >>+
+TOKEN
+    Name  = "FV_NETWORK_BLOCKS"
+    Value  = "55 * (0x10000 / $(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LenovoSelfHealing_SUPPORT" "=" "0"				##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function +
+End
+#583973 [USI][Lenovo-AIO][M90a-2] Add SecureWipeFullPatch_V002 patch <<+
+
+#584026 [Lenovo][USI][M90A-2] SIT board image preparing V10A by 12/22 >>+ 
+#591336 [USI][Lenovo-AIO][M90a-2]"Manaufacturing Boot Optios" setting is not the same layout >>-
+#TOKEN
+#    Name  = "LEM_SETUP_DEFAULT_MANUFACTURING_BOOT_OPTIONS"
+#    Value  = "1" 
+#    Help  = "Controls default value of manufacturing boot options"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "0 - Boot Order, 1 - Network ,2 - SATA, 3 - M.2 Drive, 5 - USB HDD, 6 - USB CDROM "
+#End
+#591336 [USI][Lenovo-AIO][M90a-2]"Manaufacturing Boot Optios" setting is not the same layout <<-
+#EIP592212 [Lenovo][USI][M90a-2] MTM value is cleared after updating 13A with JT JY J9 >>/*
+#TOKEN
+#    Name  = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT"
+#    Value  = "0"
+#
+#    Help  = "Main switch to enable BIOS setup configuration preserve support"
+#    TokenType = Boolean
+#    TargetMAK = Yes
+#   TargetH = Yes
+#    Token = "AmiCryptoPkg_SUPPORT" "=" "1"
+#End
+TOKEN
+    Name  = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable BIOS setup configuration preserve support"
+    TokenType = Boolean
+    TargetMAK = Yes
+   TargetH = Yes
+End
+#EIP592212 [Lenovo][USI][M90a-2] MTM value is cleared after updating 13A with JT JY J9 <<*/
+#584026 [Lenovo][USI][M90A-2] SIT board image preparing V10A by 12/22 <<+ 
+
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>++
+#EIP599413 >>>
+TOKEN
+    Name  = "Resiliency_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable Resiliency support in Project"
+    Token = "Project_Type" "=" "0"
+End
+#EIP599413 <<<
+
+TOKEN
+    Name  = "LenovoSelfhealingEC_RoT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Lenovo Selfhealing EC_RoT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes    
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "EcrotOemPortingLib_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EcrotOemPortingLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "0"    
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "EcrotCmdLib_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EcrotCmdLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "0"    
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "EcrotMeResiliencyDxeLib_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EcrotMeResiliencyDxeLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "0"    
+    Token = "Project_Type" "!=" "0"
+End
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<++
+
+##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function >>++
+TOKEN
+    Name  = "LenovoSelfHealing_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PerformanceMeasurementPei support in the project"
+    TokenType = Boolean
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "LenovoSelfHealing_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PerformanceMeasurementPei support in the project"
+    TokenType = Boolean
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "0"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "PLATFORM_NAME" "=" "RocketLake"
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "1"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "PLATFORM_NAME" "=" "RocketLake"
+    Token = "LenovoSelfHealing_SUPPORT" "=" "1"    
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name  = "CertificateStorage_Support"
+    Value  = "1"
+    Help  = "Main switch to enable CertificateStorage support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "PdrRecovery_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PdrRecovery support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LnvPdr_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable LnvPdr support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "BOOT_GUARD_BUILD_TIME_BACKUP"
+    Value  = "1"
+    Help  = "Main switch to enable BOOT_GUARD_BUILD_TIME_BACKUP in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "LenovoSelfHealing_SUPPORT" "=" "1"
+    Token = "Project_Type" "!=" "0"
+End
+##EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function <<++
+
+##EIP588954 [USI][Lenovo-AIO][M90a-2]After flash BIOS, "Asset Tag" BIOS item is not normal >>+
+TOKEN
+    Name  = "ASSET_TAG_INFORMATION_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to show Asset Tag in Asset information screen(F5)"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+##EIP588954 [USI][Lenovo-AIO][M90a-2]After flash BIOS, "Asset Tag" BIOS item is not normal >>+
+#EIP591297 [Lenovo][USI][M90a-2] LEM OKR EFI support >>+
+#EIP591237 [USI][Lenovo-AIO][M90a-2] The VMDos with UEFI OKR(10.0.0.19) has no initial backup function. >>
+TOKEN
+    Name  = "Embedded_Uefi_Okr_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Embedded Uefi Okr support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+#    Token = "Project_Type" "=" "1"
+End
+#EIP591237 [USI][Lenovo-AIO][M90a-2] The VMDos with UEFI OKR(10.0.0.19) has no initial backup function. <<
+#EIP591297 [Lenovo][USI][M90a-2] LEM OKR EFI support <<+
+
+##EIP588437 [Lenovo][USI][M90a-2] EC Rot - Backup after BIOS capsule update >>++
+TOKEN
+    Name  = "ECROT_BIOS_SVN"
+    Value  = "0x$(Lenovo_VERSION)"
+    Help  = "The EC_RoT SVN, defined by Lenovo"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "ECROT_SAMPLE_CODE_SWITCH"
+    Value  = "0"
+    Help  = "Main switch to ec windows1 sample code. If 1: use sample code; 0: do not use sample code."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ECROT_EDBUG_EC_FW"
+    Value  = "1"
+    Help  = "Define OFFSET for debug version EC FW use"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ECROT_IBB_OFFSET"
+    Value  = "0x1B01000"
+    Help  = "Backup SPI start offset for ECROT_IBB region"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ECROT_EDBUG_EC_FW" "=" "1"   
+End
+
+TOKEN
+    Name  = "ECROT_WBIO_OFFSET"
+    Value  = "0xE31000"
+    Help  = "Backup SPI start offset for ECROT_WBIO region"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ECROT_EDBUG_EC_FW" "=" "1"   
+End
+
+TOKEN
+    Name  = "ECROT_ME_OFFSET"
+    Value  = "0x001000"
+    Help  = "Backup SPI start offset for ECROT_ME region"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ECROT_EDBUG_EC_FW" "=" "1"   
+End
+
+TOKEN
+    Name  = "ECROT_NV_RSV_OFFSET"
+    Value  = "0xD21000"
+    Help  = "Backup SPI start offset for ECROT_NV_RSV region"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ECROT_EDBUG_EC_FW" "=" "1"   
+End
+
+TOKEN
+    Name  = "ECROT_16MB_4K_OFFSET"
+    Value  = "0xD01000"
+    Help  = "Backup SPI start offset for ECROT_16MB-4K region"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ECROT_EDBUG_EC_FW" "=" "1"   
+End
+##EIP588437 [Lenovo][USI][M90a-2] EC Rot - Backup after BIOS capsule update <<++
+
+##EIP596614 [Lenovo][[USI][M90a-2] Set TOKEN 512 bytes process with EC 08A >>*
+##EIP593907 [Lenovo][USI][M90a-2] EC Rot - BIOS Backup update 512 bytes data interface >>++
+TOKEN
+    Name  = "ECROT_USED_WINDOWS"
+    Value  = "2"
+    Help  = "Main switch to ec windows1 sample code. If 2: Use Windows2 (Only support Nuvoton, more fast); 1: Use Windows1 (Support ITE/Nuvoton)."
+    TokenType = Integer
+    Range  = "0-2"
+    TargetH = Yes
+End
+##EIP593907 [Lenovo][USI][M90a-2] EC Rot - BIOS Backup update 512 bytes data interface <<++
+##EIP596614 [Lenovo][[USI][M90a-2] Set TOKEN 512 bytes process with EC 08A <<*
+
+##EIP590051 [USI][Lenovo-AIO][M90a2] Setup-Startup Device Menu-Excluded from boot order no network 2>>++
+TOKEN
+    Name  = "INTEL_WIFI_WLANFW_BINARY"
+    Value  = "OemPkg/OemBins/Wireless/WlanFw.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_SUPPLICANT_BINARY"
+    Value  = "OemPkg/OemBins/Wireless/Supplicant.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+##EIP590051 [USI][Lenovo-AIO][M90a2] Setup-Startup Device Menu-Excluded from boot order no network 2<<++
+#EIP594873 [Lenovo][USI][M90a-2]"First Boot Device" Item value layout spec. >>++ 
+TOKEN
+    Name  = "VmdVrocWrapper_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable VmdVrocWrapper support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP594873 [Lenovo][USI][M90a-2]"First Boot Device" Item value layout spec. <<++
+
+TOKEN
+    Name = "LVIF_DEBUG"
+    Value = " "
+    TokenType = Expression
+    TargetH = Yes
+    Help = "For LENOVO innovation debug purpose, set it according to your purpose\n"
+End
+
+##EIP598964 [USI][Lenovo-AIO][M90a-2] EC Rot Issue - Can not enter BIOS Recovery and issue command >>++
+ELINK
+    Name = "{0x00, 0x00, 0x00},{0x00, 0x1B, 0x00},{0x00, 0x1B, 0x01},{0x00, 0x1B, 0x02},{0x00, 0x1B, 0x03},{0x00, 0x1B, 0x04},{0x00, 0x1B, 0x05},{0x00, 0x1B, 0x06},{0x00, 0x1B, 0x07},{0x00, 0x1C, 0x00},{0x00, 0x1C, 0x01},{0x00, 0x1C, 0x02},{0x00, 0x1C, 0x03},{0x00, 0x1C, 0x04},{0x00, 0x1C, 0x05}, {0x00, 0x1C, 0x06}, {0x00, 0x1C, 0x07},{0x00, 0x1D, 0x00},{0x00, 0x1D, 0x01},{0x00, 0x1D, 0x02},{0x00, 0x1D, 0x03},{0x00, 0x1D, 0x04},{0x00, 0x1D, 0x05},{0x00, 0x1D, 0x06},{0x00, 0x1D, 0x07}, {0x00, 0x01, 0x01},"
+    Parent = "PEI_PCI_BRIDGE_LIST"
+    InvokeOrder = AfterParent
+    Token = "PeiPciEnumeration_SUPPORT" "=" "1"
+End
+##EIP598964 [USI][Lenovo-AIO][M90a-2] EC Rot Issue - Can not enter BIOS Recovery and issue command <<++
+##EIP600686 [Lenovo][USI][M90a-2] EDU ¡§HTTPS boot¡¨test fail in M.2 SSD or M.2 SSD + HDD configuration >>+
+TOKEN
+    Name  = "NETWORKSTACK_IPV4_HTTP_SUPPORT"
+    Value  = "0"
+    Help  = "Token to set default value of HTTP_Ipv4 Support Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NETWORKSTACK_IPV6_HTTP_SUPPORT"
+    Value  = "0"
+    Help  = "Token to set default value of HTTP_Ipv6 Support Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+##EIP600686 [Lenovo][USI][M90a-2] EDU ¡§HTTPS boot¡¨test fail in M.2 SSD or M.2 SSD + HDD configuration <<+
+
+##EIP600229 	[USI][Lenovo-AIO][M90a-2] Add ACM driver in formal BIOS.>>++
+TOKEN
+    Name  = "SinitAcm_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable TXT BIOS AC Module support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "SELECT_SINIT_ACM"
+    Value = "2"
+    Help = "Select Sinit ACM: 0 for ES CPU (DBG), 1 for QS CPU (NPW), 2 for QS CPU (PW)"
+    TokenType = Integer
+End
+##EIP600229 	[USI][Lenovo-AIO][M90a-2] Add ACM driver in formal BIOS.<<++
+
+#EIP600558 Introduce the PW ACM in next version (v1AA)>>++
+TOKEN
+    Name  = "BOOT_GUARD_ACM"
+    Value = "3"
+    Help  = "Must use the correct ACM binary for the matching CPUs, else platform will not behave as expected. You can check the Token AncACM to set value 0-3. For ES/Pre-Prod CPU set the token as 0-1, for QS/Prod CPU set the token as 2-3. Please be very careful when setting 3(The highest Level)."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP600558 Introduce the PW ACM in next version (v1AA)<<++
+
+##EIP601910 [USI][Lenovo-AIO][M90a-2] Add "ftpm auto provisiong issue for TXT" >>++
+TOKEN
+    Name  = "Tpm12_Provision_Support"
+    Value  = "0"
+    Help  = "Enable Tpm12 provision support in module"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "Tpm20ProvisionTable"
+    Value  = "OemPkg\OemBins\TpmProvisionTable\M90a-2_TPM2ProvTbl.dat"
+    #Value  = "OemPkg\OemBins\TpmProvisionTable\M90a-2_TPM2ProvTable.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "Tpm20_Provision_Support" "=" "1"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "v1.14.19_RocketLake_biosac_CML_RKL_S_BIOSAC_REL_NT_O1.PW.doublesigned_256K.bin"
+    Help  = "This ACM bin v1.14.16 is for QS CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "3"
+End
+
+TOKEN
+    Name  = "SinitAcmFile"
+    Value  = "$(SINIT_PATH)/v1.14.19_RocketLake_sinit_CML_RKL_S_SINIT_REL_NT_O1.PW_signed.bin"
+    Help = "Sinit ACM version is v1.14.15"
+    TokenType = File
+    TargetFDF = Yes
+    Token = "SELECT_SINIT_ACM" "=" "2"
+End
+##EIP601910 [USI][Lenovo-AIO][M90a-2] Add "ftpm auto provisiong issue for TXT" <<++
+
+# Add "MS autopilot maker" patch code =>
+ELINK
+    Name  = '{L"FORCED_NETWORK_FLAG", {0x616e2ea6, 0xaf89, 0x7eb3, 0xf2, 0xef, 0x4e, 0x47, 0x36, 0x8a, 0x65, 0x7b}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"AUTOPILOT_MARKER", {0x616e2ea6, 0xaf89, 0x7eb3, 0xf2, 0xef, 0x4e, 0x47, 0x36, 0x8a, 0x65, 0x7b}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+# <= Add "MS autopilot maker" patch code

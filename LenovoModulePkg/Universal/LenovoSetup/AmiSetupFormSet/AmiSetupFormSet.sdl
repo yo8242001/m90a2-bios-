@@ -1,0 +1,22 @@
+PATH
+    Name  = "AMI_SETUP_FORMSET_DIR"
+End
+
+ELINK
+    Name  = "$(AMI_SETUP_FORMSET_DIR)/AmiSetupFormSet.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiSetupFormSetValid,"
+    Parent  = "ProcessEnterSetup,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenovoSetupUpdateDefaultsHook,"
+    Parent  = "LoadedConfigDefaultsHook,"
+    InvokeOrder = AfterParent
+End
+

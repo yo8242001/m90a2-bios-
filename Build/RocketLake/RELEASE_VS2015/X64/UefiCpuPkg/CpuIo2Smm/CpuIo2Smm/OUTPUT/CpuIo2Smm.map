@@ -1,0 +1,67 @@
+ CpuIo2Smm
+
+ Timestamp is 69fc3074 (Thu May  7 14:25:56 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001bcH .text                   CODE
+ 0001:000001bc 00000367H .text$mn                CODE
+ 0002:00000000 00000040H .data                   DATA
+ 0002:00000040 00000030H .rdata                  DATA
+ 0002:00000070 00000128H .bss                    DATA
+ 0002:00000198 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 0000003cH .pdata                  DATA
+ 0004:00000000 00000010H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000001000     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       SetJump                    0000000000001040     BaseLib:SetJump.obj
+ 0001:00000110       InternalLongJump           0000000000001110     BaseLib:LongJump.obj
+ 0001:000001bc       _ModuleEntryPoint          00000000000011bc f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000002a0       CpuIoCheckParameter        00000000000012a0 f   CpuIo2Smm:CpuIo2Smm.obj
+ 0001:00000330       CpuMemoryServiceRead       0000000000001330 f   CpuIo2Smm:CpuIo2Smm.obj
+ 0001:000003ac       CpuMemoryServiceWrite      00000000000013ac f   CpuIo2Smm:CpuIo2Smm.obj
+ 0001:00000428       CpuIoServiceRead           0000000000001428 f   CpuIo2Smm:CpuIo2Smm.obj
+ 0001:000004a4       CpuIoServiceWrite          00000000000014a4 f   CpuIo2Smm:CpuIo2Smm.obj
+ 0001:00000520       InternalAssertJumpBuffer   0000000000001520 f   BaseLib:SetJump.obj
+ 0002:00000000       gEfiSmmCpuIo2ProtocolGuid  0000000000002000     CpuIo2Smm:AutoGen.obj
+ 0002:00000010       gEfiSmmBase2ProtocolGuid   0000000000002010     CpuIo2Smm:AutoGen.obj
+ 0002:00000020       mSmmCpuIo2                 0000000000002020     CpuIo2Smm:CpuIo2Smm.obj
+ 0002:00000040       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000002040     CpuIo2Smm:AutoGen.obj
+ 0002:00000044       mStride                    0000000000002044     CpuIo2Smm:CpuIo2Smm.obj
+ 0002:00000070       mHandle                    0000000000002070     CpuIo2Smm:CpuIo2Smm.obj
+ 0002:00000078       gST                        0000000000002078     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000080       gBS                        0000000000002080     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000088       gSmst                      0000000000002088     SmmServicesTableLib:SmmServicesTableLib.obj
+
+ entry point at        0001:000001bc
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000101a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000102a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000001033     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000083       CetDone                    0000000000001083     BaseLib:SetJump.obj
+ 0001:00000140       CetDone                    0000000000001140     BaseLib:LongJump.obj
+ 0002:00000090       mJumpContext               0000000000002090     CpuIo2Smm:AutoGen.obj
+ 0002:00000190       mDriverEntryPointStatus    0000000000002190     CpuIo2Smm:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000003000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$CpuMemoryServiceRead 000000000000300c     CpuIo2Smm:CpuIo2Smm.obj
+ 0003:00000018       $pdata$CpuMemoryServiceWrite 0000000000003018     CpuIo2Smm:CpuIo2Smm.obj
+ 0003:00000024       $pdata$CpuIoServiceRead    0000000000003024     CpuIo2Smm:CpuIo2Smm.obj
+ 0003:00000030       $pdata$CpuIoServiceWrite   0000000000003030     CpuIo2Smm:CpuIo2Smm.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000004000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000008       $unwind$CpuIoServiceRead   0000000000004008     CpuIo2Smm:CpuIo2Smm.obj
+ 0004:00000008       $unwind$CpuIoServiceWrite  0000000000004008     CpuIo2Smm:CpuIo2Smm.obj
+ 0004:00000008       $unwind$CpuMemoryServiceWrite 0000000000004008     CpuIo2Smm:CpuIo2Smm.obj
+ 0004:00000008       $unwind$CpuMemoryServiceRead 0000000000004008     CpuIo2Smm:CpuIo2Smm.obj

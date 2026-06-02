@@ -1,0 +1,511 @@
+PCIDEVICE
+    Title  = "Chipset Devices"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 00h
+    SleepNum  = 03h
+    DeviceType = OnBoard
+    PCIBusSize = 64bit
+    ROMMain = No
+    Virtual = Yes
+    ASL_PTS  = "Method;\RPTS(Arg0)"
+    ASL_WAK  = "Method;\RWAK(Arg0)"     
+End
+
+TOKEN
+    Name  = "====== Chipset Devices ASL before PCI_TREE.ASL ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "Intel/ClientOneSiliconPkg/SystemAgent/AcpiTables/SaSsdt/SaNvs.asl"
+    Parent  = "DSDT_BEFORE_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/PlatformNvs.asl"
+    Parent  = "DSDT_BEFORE_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ASL for Scope(\_SB.PC00) ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Dsdt.asl"
+    Parent  = "DSDT_BEFORE_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "Intel/ClientOneSiliconPkg/IpBlock/HostBridge/AcpiTables/HostBus.asl"
+    Parent  = "PC00_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Scope(\_SB.PC00)."
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Chipset Devices ASL after PCI_TREE.ASL ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Dsdt.asl"
+    Parent  = "DSDT_EARLY_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/TimeAndAlarmDevice.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/ClientOneSiliconPkg/Pch/AcpiTables/Dsdt/Pch.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/LpcB.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/ClientOneSiliconPkg/Wrapper/Pch/AcpiTables/Dsdt/AmiPchWrapper.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Platform.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Cpu.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/PciDrc.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Video.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/PlatformGnvsTestMenu.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Gpe.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/PcieDock.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+    Token = "CRB_EC_SUPPORT" "=" "1"
+    Token = "FACP_FLAG_DCK_CAP" "=" "1"
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/PchRpPxsxWrapper.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/WifiDynamicSar.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakePlatSamplePkg/Features/Pep/AcpiTables/Pep.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into DSDT.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Psm.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Connectivity.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/MipiCamSensors.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/SerialIoDevices.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/SerialIoTimingParameters.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into DSDT.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/HdaSlaveDevices.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/HdaDspModules.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/HIDWakeDSM.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/PinDriverLib.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Pld.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Dsdt.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakePlatSamplePkg/EC/Asl/EC.ASL"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into DSDT.asl."
+    InvokeOrder = BeforeParent
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ASL for Scope(\_SB.PC00.LPCB) ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/LpcDev.asl"
+    Parent  = "LPCB_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Scope(\_SB.PC00.LPCB)."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Sio/NatSio.ASL"
+    Parent  = "LPCB_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Scope(\_SB.PC00.LPCB)."
+    InvokeOrder = AfterParent
+    Token = "NAT_SUPPORT" "=" "1"
+    Token = "NAT_SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Sio/Wpcn381USio.ASL"
+    Parent  = "LPCB_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Scope(\_SB.PC00.LPCB)."
+    InvokeOrder = AfterParent
+    Token = "WPCN381U_SUPPORT" "=" "1"
+    Token = "WPCN381U_SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Sio/H8S2113Sio.ASL"
+    Parent  = "LPCB_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Scope(\_SB.PC00.LPCB)."
+    InvokeOrder = AfterParent
+    Token = "H8S2113_SUPPORT" "=" "1"
+    Token = "H8S2113_SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt/Sio/Nct6776FSio.ASL"
+    Parent  = "LPCB_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Scope(\_SB.PC00.LPCB)."
+    InvokeOrder = AfterParent
+    Token = "NCT6776F_SUPPORT" "=" "1"
+    Token = "NCT6776F_SIO_SUPPORT" "=" "1"
+End
+
+#
+# Include PchRegsPcie.h for building PchPcie.asl
+#
+ELINK
+    Name  = "/FI$(WORKSPACE)\Intel\ClientOneSiliconPkg\Include\Register\PchPcieRpRegs.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-include $(WORKSPACE)/Intel/ClientOneSiliconPkg/Include/Register/PchPcieRpRegs.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "AcpiTables_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AcpiTables support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "AcpiProtocolLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AcpiProtocolLib support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "SLEEP_CONTROL_REG_TYPE"
+    Value  = "0x01"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_CONTROL_REG_BITWIDTH"
+    Value  = "0x08"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_CONTROL_REG_BITOFFSET"
+    Value  = "0x00"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_CONTROL_REG_ACCESS_SIZE"
+    Value  = "EFI_ACPI_3_0_BYTE"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_CONTROL_REG_ADDRESS"
+    Value  = "$(PM1A_EVT_BLK_ADDRESS) + 0x05"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_STATUS_REG_TYPE"
+    Value  = "0x01"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_STATUS_REG_BITWIDTH"
+    Value  = "0x08"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_STATUS_REG_BITOFFSET"
+    Value  = "0x00"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_STATUS_REG_ACCESS_SIZE"
+    Value  = "EFI_ACPI_3_0_BYTE"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+TOKEN
+    Name  = "SLEEP_STATUS_REG_ADDRESS"
+    Value  = "$(PM1A_EVT_BLK_ADDRESS) + 0x01"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "HW_REDUCED_ACPI" "=" "1"
+End
+
+PATH
+    Name  = "AcpiASL_DIR"
+    Path  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Dsdt"
+End
+
+ELINK
+    Name  = "gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdAcpiBaseAddress"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdTcoBaseAddress"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdApicLocalAddress"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdApicIoAddress"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdAcpiEnableSwSmi"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdAcpiDisableSwSmi"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdApicIoIdPch"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdSwSmiDTbtEnumerate"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdITbtEnable"
+    Parent  = "DSDT_Pcd_List"
+    Help  = "List of Pcds, that will go into Pcd section of DsdtAsl.inf"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,111 @@
+TOKEN
+    Name  = "ACPIUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable ACPIUpdate support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes     
+End
+
+PATH
+    Name  = "ACPIUPDATE_DIR"
+    Help  = "Path to ACPI Update module"
+End
+
+TOKEN
+    Name  = "LENOVO_ACPI_OEM_ID"
+    Value  = "LENOVO"
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-6 characters"
+    Token = "GenericAcpiTable_SUPPORT" "!=" "1"    
+End
+
+TOKEN
+    Name  = "LENOVO_ACPI_OEM_TBL_ID"
+    Value  = "TC-9S   "
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-8 characters"
+    Token = "GenericAcpiTable_SUPPORT" "!=" "1"      
+End
+
+TOKEN
+    Name  = "NEC_ACPI_OEM_ID"
+    Value  = "NEC   "
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-6 characters"
+    Token = "NEC_BOARDID_PRESENT" "=" "1"
+End
+
+TOKEN
+    Name  = "NEC_ACPI_OEM_TBL_ID"
+    Value  = "TC-5J   "
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-8 characters"
+    Token = "NEC_BOARDID_PRESENT" "=" "1"
+End
+
+# "Lenovo_MAJOR"
+TOKEN
+    Name  = "LENOVO_ACPI_OEM_REV"
+#LEM_D20150629_FL_EIP224075-    Value  = "0x00001$(Lenovo_VERSION_DIGITAL)0"
+    Value  = "0x00000000 + $(Lenovo_VERSION_DIGITAL)*0x10"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "4 byte length"
+    Token = "SHIP_SUPPORT" "=" "0"
+End
+TOKEN
+    Name  = "LENOVO_ACPI_OEM_REV"
+    Value  = "0x00001000 + $(Lenovo_VERSION_DIGITAL)*0x10"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "4 byte length"
+    Token = "SHIP_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(ACPIUPDATE_DIR)/ACPIUpdateTSE.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LemACPIUpdateFunBeforeBootLaunch,"
+    Parent  = "BeforeLegacyBootLaunchHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LemACPIUpdateFunBeforeBootLaunch,"
+    Parent  = "BeforeEfiBootLaunchHook,"
+    InvokeOrder = AfterParent
+    Priority  = 0
+End
+
+TOKEN
+    Name  = "AcpiUpdate_INF_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AcpiUpdate support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "AcpiUpdate"
+    File  = "AcpiUpdate/AcpiUpdate.inf"
+    Package = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AcpiUpdate_INF_SUPPORT" "=" "1"
+End
+

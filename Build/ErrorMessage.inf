@@ -1,0 +1,125 @@
+ #**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ErrorMessage
+  FILE_GUID                      = 3FEDD4A3-8112-4534-8DB2-E886EB35075E
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = ErrorMessageEntry
+  UEFI_HII_RESOURCE_SECTION 		 = TRUE
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../OemPkg\OemDxe/AdapterDetect.c
+  ../LenovoModulePkg\Universal\ErrorMessage/ErrorMessage.c
+  ../LenovoModulePkg\Universal\ErrorMessage/MicrocodeErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/ManufactureErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/ChassisErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/ATAConfigErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/KBDiskErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/FanErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/StuckKeyErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/MemorySizeErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/SysPwdRetryErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/SysAssetIdErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/SysBootOrderErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/UnauthorBIOSUpdateErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/SetupDataChecksumErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/UnauthorSecDataChangeErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/UnauthorBIOSUpdateSetFlag.c
+  ../LenovoModulePkg\Universal\ErrorMessage/CheckFingerPrintError.c
+  ../LenovoModulePkg\Universal\ErrorMessage/TpmErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/OtherErrorLog.c
+  ../LenovoModulePkg\Universal\ErrorMessage/WLNErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/OpROMNoSpaceErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/PciBusOutofResourcesErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/PSUOverloadErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/DustFilterErr.c
+  ../LenovoModulePkg\Universal\ErrorMessage/ErrorMessageStr.uni
+  ../LenovoModulePkg\Universal\ErrorMessage/PostErrorCollect.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  LEMCSPLib
+  OEMEMLib
+  LnvBeepLib
+  LnvSmbiosLib
+  LEMBoardIdsLib
+  LenovoBoardLib
+  
+[Protocols]
+  gEfiDiskInfoProtocolGuid
+  gEfiUsbProtocolGuid
+  gEfiHiiStringProtocolGuid
+  gEfiHiiDatabaseProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiLEMDiskRelatedProtocolGuid
+  gEfiLEMSataPortOverrideProtocolGuid
+  gEfiLEMSataPortOverride2ProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+  gAssetIDProtocolGuid
+  gLEMDeviceInfoProtocolGuid
+  gAmiSmbiosProtocolGuid
+  gEfiNvmExpressPassThruProtocolGuid
+  gEfiLEMDiskRelated2ProtocolGuid
+  gCpuInfoProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+  gLemTseSetupSaveAndResetEventGuid
+  gLEMPostErrorDetectGuid
+  gEfiManufactureModeVarGuid
+  gLenovoGlobalSmiFlashSaveVarGuid
+  
+[Packages] 
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+ OemPkg/OemPkg.dec
+  
+[Depex.common.DXE_DRIVER]
+  gAmiConInStartedProtocolGuid
+  
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+ 
+

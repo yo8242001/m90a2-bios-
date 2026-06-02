@@ -1,0 +1,27 @@
+TOKEN
+    Name  = "IccOverClocking_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IccOverClocking support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "INTEL_ICC_OVER_CLOCKING_PATH"
+End
+
+TOKEN
+    Name  = "INTEL_ICC_OVER_CLOCKING_BINARY"
+    Value  = "Intel/RocketLakePlatSamplePkg/Features/Icc/IccOverClocking"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+FFS_FILE
+    Name  = "IccOverClockingFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "Intel/RocketLakePlatSamplePkg/Features/Icc/IccOverClocking/IccOverClockingFdfFileStatement.txt"
+End

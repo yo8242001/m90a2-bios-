@@ -1,0 +1,104 @@
+TOKEN
+	Name  = "LEMStatusCode_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMStatusCode support in Project"
+End
+
+TOKEN
+    Name  = "BEEP_ERROR_CODES_MAP"
+    Value  = "LEMErrorBeepMap"
+    Help  = "Name of the table that establishes mapping between error codes and number of beeps.\Clone this token to support custom beep codes."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BEEP_PROGRESS_CODES_MAP"
+    Value  = "LEMProgressBeepMap"
+    Help  = "Name of the table that establishes mapping between progress codes and number of beeps.\Clone this token to support custom beep codes."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "BeepService,"
+    Parent  = "PeiReportMiscStatus"
+    Token = "BEEP_ENABLE" "=" "1"
+    Disable = Yes
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BeepService,"
+    Parent  = "DxeReportMiscStatus"
+    Token = "BEEP_ENABLE" "=" "1"
+    Disable = Yes
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BeepStatus,"
+    Parent  = "PeiReportSimpleStatus"
+    Token = "BEEP_ENABLE" "=" "1"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "BeepStatus,"
+    Parent  = "DxeReportSimpleStatus"
+    Token = "BEEP_ENABLE" "=" "1"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "LEMBeepStatus,"
+    Parent  = "PeiReportSimpleStatus"
+    InvokeOrder = AfterParent
+    Token = "BEEP_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "LEMBeepStatus,"
+    Parent  = "DxeReportSimpleStatus"
+    InvokeOrder = AfterParent
+    Token = "BEEP_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "LemStatusCodeLib"
+    File  = "LemStatusCode.inf"
+    ModuleTypes  = "BASE"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "LemStatusCodePeiLib"
+    File  = "LemStatusCodePei.inf"
+    ModuleTypes  = "BASE"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LemStatusCodePeiLib"
+    Override  = "AmiModulePkg.StatusCodePei"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LemStatusCodeLib"
+    Override  = "AmiModulePkg.StatusCodeDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LemStatusCodeLib"
+    Override  = "AmiModulePkg.StatusCodeSmm"
+End
+

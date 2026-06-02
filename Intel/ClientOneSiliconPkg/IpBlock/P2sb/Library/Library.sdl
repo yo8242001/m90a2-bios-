@@ -1,0 +1,51 @@
+TOKEN
+    Name  = "P2sb_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling P2sb Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuRegbarAccessLib"
+    File  = "PeiDxeSmmCpuRegbarAccessLib/PeiDxeSmmCpuRegbarAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuRegbarAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuRegbarAccessLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuSbiAccessLib"
+    File  = "PeiDxeSmmCpuSbiAccessLib/PeiDxeSmmCpuSbiAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuSbiAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuSbiAccessLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmP2sbLib"
+    File  = "PeiDxeSmmP2sbLib/PeiDxeSmmP2sbLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "P2sbLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmP2sbLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchPcrLib"
+    File  = "PeiDxeSmmPchPcrLib/PeiDxeSmmPchPcrLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchPcrLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchPcrLib"
+End

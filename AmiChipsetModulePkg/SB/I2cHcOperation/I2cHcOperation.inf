@@ -1,0 +1,57 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+#
+# This file contains code for I2C stack
+#
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = I2cHcOperation
+  FILE_GUID                      = 440D38B7-E016-49ea-9769-317EF908835D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeI2cHcOperationEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources.common]
+  I2cHcOperation.c
+  I2cHcGear.c
+  I2cHcOperationDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  IoLib
+  PciLib
+  DebugLib
+  BaseMemoryLib
+  DxeServicesTableLib
+  MemoryAllocationLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  SerialIoAccessLib
+  I2cAccessLib
+  SerialIoI2cMasterCommonLib
+
+[Protocols]
+  gAmiI2cHcOperationProtocolGuid
+  gEfiPciEnumerationCompleteProtocolGuid
+
+[Depex]
+  TRUE

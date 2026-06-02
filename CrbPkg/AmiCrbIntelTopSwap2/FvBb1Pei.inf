@@ -1,0 +1,48 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#   ROM Layout PEIM.
+#   This PEIM must be in the PEI Core FV (boot FV).
+##
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FvBb1Pei
+  FILE_GUID                      = 28bf2e78-ad2d-4616-abad-7644cd7e47c8
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = FvBb1PeiEntryPoint
+  
+[Sources]
+  FvBb1Pei.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+
+[LibraryClasses]
+  PeimEntryPoint
+  PeiServicesLib
+  DebugLib
+  AmiCspFlashLib
+  AmiRomLayoutLib
+  
+[Guids]
+
+  
+[Ppis]
+
+  
+[Pcd]
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspmBaseAddress
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspsBaseAddress
+
+[Depex]
+  TRUE 

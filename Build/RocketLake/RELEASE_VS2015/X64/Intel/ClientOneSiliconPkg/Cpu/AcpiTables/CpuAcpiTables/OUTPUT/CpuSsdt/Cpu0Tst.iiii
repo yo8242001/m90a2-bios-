@@ -1,0 +1,270 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock(
+  "CPU0TST.aml",
+  "SSDT",
+  0x02,
+  "PmRef",
+  "Cpu0Tst",
+  0x3000
+  )
+{
+  External(\_SB.OSCP, IntObj)
+  External(\PF00, IntObj)
+  External(\TCNT, FieldUnitObj)
+  External(\_SB.CTPC, IntObj)
+  External(\_SB.CFGD, FieldUnitObj)
+  External(\_SB.PR00, DeviceObj)
+  External(\_SB.PR00._PSS, PkgObj)
+  External(\_SB.PR00.LPSS, PkgObj)
+  External(\_SB.PR00.TPSS, PkgObj)
+
+  Scope(\_SB.PR00)
+  {
+    Method(_TPC,0)
+    {
+      Return(\_SB.CTPC) 
+    }
+
+    
+    
+    
+    Method(_PTC, 0)
+    {
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      If(And(\PF00, 0x0004)) {
+
+        Return(Package() {
+          ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},
+          ResourceTemplate(){Register(FFixedHW, 0, 0, 0)}
+        })
+      }
+
+      Return(Package() {
+        ResourceTemplate(){Register(SystemIO, 5, 0, 0x1810)},
+        ResourceTemplate(){Register(SystemIO, 5, 0, 0x1810)}
+      })
+    }
+
+    
+    
+    
+    
+    
+    Name(TSMF, Package() {
+        Package(){100, 1000, 0, 0x00, 0},
+        Package(){ 94,  940, 0, 0x1F, 0},
+        Package(){ 88,  880, 0, 0x1E, 0},
+        Package(){ 82,  820, 0, 0x1D, 0},
+        Package(){ 75,  760, 0, 0x1C, 0},
+        Package(){ 69,  700, 0, 0x1B, 0},
+        Package(){ 63,  640, 0, 0x1A, 0},
+        Package(){ 57,  580, 0, 0x19, 0},
+        Package(){ 50,  520, 0, 0x18, 0},
+        Package(){ 44,  460, 0, 0x17, 0},
+        Package(){ 38,  400, 0, 0x16, 0},
+        Package(){ 32,  340, 0, 0x15, 0},
+        Package(){ 25,  280, 0, 0x14, 0},
+        Package(){ 19,  220, 0, 0x13, 0},
+        Package(){ 13,  160, 0, 0x12, 0},
+        Package(){  7,  100, 0, 0x11, 0}
+    })
+
+    
+    
+    
+    
+    
+    Name(TSMC, Package() {
+        Package(){100, 1000, 0, 0x00, 0},
+        Package(){ 88,  875, 0, 0x1E, 0},
+        Package(){ 75,  750, 0, 0x1C, 0},
+        Package(){ 63,  625, 0, 0x1A, 0},
+        Package(){ 50,  500, 0, 0x18, 0},
+        Package(){ 38,  375, 0, 0x16, 0},
+        Package(){ 25,  250, 0, 0x14, 0},
+        Package(){ 13,  125, 0, 0x12, 0}
+    })
+
+    Name(TSSF, 0)  
+    Mutex(TSMO, 0) 
+    Method(_TSS, 0)
+    {
+      
+      
+      
+      
+      
+      
+      
+      If (LAnd(LNot(TSSF),CondRefOf(\_SB.PR00._PSS)))
+      {
+        
+        
+        
+        Acquire (TSMO, 0xFFFF)
+        
+        
+        
+        
+        If (LAnd(LNot(TSSF),CondRefOf(\_SB.PR00._PSS)))
+        {
+          
+          
+          
+          If(And(\_SB.OSCP, 0x0400)) {
+            Store (SizeOf(\_SB.PR00.TPSS), Local3) 
+            Decrement(Local3)    
+            Store ( DerefOf(Index(DerefOf(Index(\_SB.PR00.TPSS,Local3)),1)),Local5) 
+          } Else {
+            Store (SizeOf(\_SB.PR00.LPSS), Local3) 
+            Decrement(Local3)    
+            Store ( DerefOf(Index(DerefOf(Index(\_SB.PR00.LPSS,Local3)),1)),Local5) 
+          }
+
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          If(And(CFGD,0x00002000))
+          {
+            Store ( RefOf(TSMF), Local1 )
+            Store ( SizeOf(TSMF),Local2 )
+          }
+          Else
+          {
+            Store ( RefOf(TSMC), Local1 )
+            Store ( SizeOf(TSMC),Local2 )
+          }
+
+          Store (0, Local0)
+          While(LLess(Local0, Local2))
+          {
+            Store(Divide(Multiply(Local5, Subtract(Local2, Local0)), Local2),
+                  Local4)    
+            Store(Local4,Index(DerefOf(Index(DerefOf(Local1),Local0)),1))
+            Increment(Local0)
+          }
+
+          Store(Ones, TSSF)    
+        }
+
+        Release (TSMO)
+
+      }
+      
+      
+      
+      
+      
+      
+      If(And(CFGD, 0x00002000))
+      {
+        Return(TSMF)
+      }
+      Else
+      {
+        Return(TSMC)
+      }
+    }
+
+    
+    
+    
+    
+    Method(GTSD, 1)
+    {
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      If (LNot(And(\PF00,4))) {
+        Return(Package(){     
+          Package(){
+            5,                
+            0,                
+            0,                
+            0xFD,             
+            TCNT              
+          }
+        })
+      }
+
+      Name(STSD,Package() 
+      {
+        Package() { 5,    
+                    0,    
+                    0,    
+                    0xFC, 
+                    1     
+        }
+      })
+      Store (Arg0, Index(DerefOf(Index(STSD, 0)),2)) 
+      Return(STSD)
+    }
+
+    
+    
+    
+    Method(_TSD, 0)
+    {
+      Return(GTSD(0))
+    }
+  }
+} 
+

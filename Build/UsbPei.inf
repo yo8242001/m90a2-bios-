@@ -1,0 +1,111 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+
+[Defines]
+  INF_VERSION  =  0x00010005
+  BASE_NAME  = UsbPei
+  FILE_GUID  = 39E8CA1A-7A69-4a73-834A-D06381933286
+  MODULE_TYPE = PEIM
+  VERSION_STRING  =  1.0
+  ENTRY_POINT  = UsbPeiEntryPoint
+
+[Sources]
+ ../AmiModulePkg/Usb/Pei/HubPeim.c
+ ../AmiModulePkg/Usb/Pei/PeiUsbLib.c
+ ../AmiModulePkg/Usb/Pei/UsbIoPeim.c
+ ../AmiModulePkg/Usb/Pei/UsbPei.c
+ ../AmiModulePkg/Usb/Pei/UsbPei.h
+ ../AmiModulePkg/Usb/Pei/UsbPeim.c
+ ../AmiModulePkg/Usb/Pei/UhcPeim.c
+ ../AmiModulePkg/Usb/Pei/UhcPeim.h
+ ../AmiModulePkg/Usb/Pei/Atapi.h
+ ../AmiModulePkg/Usb/Pei/BotPeim.c
+ ../AmiModulePkg/Usb/Pei/BotPeim.h
+ ../AmiModulePkg/Usb/Pei/PeiAtapi.c
+ ../AmiModulePkg/Usb/Pei/UsbBotPeim.c
+ ../AmiModulePkg/Usb/Pei/UsbBotPeim.h
+   ../AmiModulePkg/Usb/Pei/PeiXhci.c
+
+[LibraryClasses]
+  PeimEntryPoint
+  PeiServicesLib
+  BaseMemoryLib
+  IoLib
+  DebugLib
+  PcdLib
+
+
+
+[Ppis]
+  gPeiUsbIoPpiGuid
+  gPeiUsbHostControllerPpiGuid
+  gPeiUsbControllerPpiGuid
+  gEfiEndOfPeiSignalPpiGuid
+  gEfiPeiCpuIoPpiInstalledGuid
+  gEfiPeiVirtualBlockIoPpiGuid
+  gEfiPeiStallPpiGuid
+  gEfiPeiBootInRecoveryModePpiGuid
+  gEdkiiIoMmuPpiGuid
+
+  
+ [Packages]
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  Build/AmiUsbPkg.dec
+
+
+[PcdEx]
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiEdkiiIommuPpiSupport
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiUhciSupport
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiOhciSupport
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiEhciSupport
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiXhciSupport
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiUhciIoBase
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiUhciPciDev
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiEhciPciDev
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiEhciIoBase
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiOhciIoBase
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiXhciIoBase
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiXhciMmioSize
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiXhciPciDev
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiXhciPciRegVal
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiRecoveryReqRet
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiRecoveryReqTimeout
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiKeyModifierValue
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiRecScanCode
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiKeyboardNumlock
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiInS3Support
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiOhciPciDev
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiOhciPciRegVal
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiKeyboardSupport
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiDevConnectTimeout
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiKbConnectDelay
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiMassSupportPolicy
+  gAmiUsbPkgTokenSpaceGuid.AmiPcdUsbPeiHostErrorSupport
+
+
+[Pcd]
+
+
+[Depex]
+
+  gEfiPeiMemoryDiscoveredPpiGuid AND
+  gEfiPeiDecompressPpiGuid AND
+  gEfiPeiCpuIoPpiInstalledGuid AND
+  gEfiPciCfg2PpiGuid
+
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************

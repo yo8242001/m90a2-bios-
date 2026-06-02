@@ -1,0 +1,121 @@
+TOKEN
+    Name  = "MsftCert_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Msft support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "MsftCert_DIR"
+    Help  = "Path to Msft Module in Project"
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)db_MSFTpreReleaseCandidateWindowsSigningCA.cer"
+    Parent  = "CertList_db"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)db_MSFTproductionWindowsSigningCA2011.cer"
+    Parent  = "CertList_db"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)db_MSFTproductionUEFIsigningCA.cer"
+    Parent  = "CertList_db"
+    InvokeOrder = AfterParent
+End
+#EIP839848  'Microsoft UEFI CA 2023, Microsoft Option ROM UEFI CA 2023' >>>
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)db_MSFTUEFICA2023.cer"
+    Parent  = "CertList_db"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)db_MSFTOptionRomUEFICA2023.cer"
+    Parent  = "CertList_db"
+    InvokeOrder = AfterParent
+End
+#EIP839848  'Microsoft UEFI CA 2023, Microsoft Option ROM UEFI CA 2023' <<<
+#[Manta][EIP774425] + 23H2 HLK requires 2023 KEK in System BIOS. >>>
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)KEK_MSFTproductionKekCA.2023.cer"
+    Parent  = "CertList_KEK"
+    InvokeOrder = AfterParent
+End
+#[Manta][EIP774425] + 23H2 HLK requires 2023 KEK in System BIOS. <<<
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)KEK_MSFTproductionKekCA.cer"
+    Parent  = "CertList_KEK"
+    InvokeOrder = AfterParent
+End
+#[Oleander][EIP775667][Lenovo-WKS-Oleander][ECR628700]ThinkStation Oleander P3 Ultra ref3:Win11:HLK:Secure Boot Logo Test fail >>
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)db_windows_uefi_ca_2023.cer"
+    Parent  = "CertList_db"
+    InvokeOrder = AfterParent
+End
+#[Oleander][EIP775667][Lenovo-WKS-Oleander][ECR628700]ThinkStation Oleander P3 Ultra ref3:Win11:HLK:Secure Boot Logo Test fail <<
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)CertX509$(PATH_SLASH)MsRootCA2010.cer"
+    Parent  = "CertList_dbt"
+    InvokeOrder = AfterParent
+    Token = "DBT_include" "=" "1"
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)CertSHA256$(PATH_SLASH)dbx_MSFTrevocationHashList.bin"
+    Parent = "CertList_dbx"
+    InvokeOrder = AfterParent
+    Token = "DBX_072920_defaults" "=" "0"
+    Disable = Yes
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)EfiSignatureList$(PATH_SLASH)Uefi_Desktop_retail_DBX_SigListContent_x64.bin"
+    Parent = "SigList_dbx"
+    InvokeOrder = AfterParent
+    Token = "DBX_072920_defaults" "=" "1"
+    Token = "X64_SUPPORT" "=" "1"
+    Token = "DXE_ARCHITECTURE" "=" "X64"
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)EfiSignatureList$(PATH_SLASH)Uefi_Desktop_retail_DBX_SigListContent_x86.bin"
+    Parent = "SigList_dbx"
+    InvokeOrder = AfterParent
+    Token = "DBX_072920_defaults" "=" "1"
+    Token = "X64_SUPPORT" "=" "0"
+    Token = "DXE_ARCHITECTURE" "=" "IA32"
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)EfiSignatureList$(PATH_SLASH)Uefi_Desktop_retail_DBX_SigListContent_arm64.bin"
+    Parent = "SigList_dbx"
+    InvokeOrder = AfterParent
+    Token = "DBX_072920_defaults" "=" "1"
+    Token = "DXE_ARCHITECTURE" "=" "AARCH64"
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)CertX509$(PATH_SLASH)dbx_MSFTproductionWindowsSigningCA2011.bin"
+    Parent  = "CertList_dbx"
+    InvokeOrder = AfterParent
+    Token = "DBT_include" "=" "1"
+End
+
+ELINK
+    Name  = "$(MsftCert_DIR)$(PATH_SLASH)CertX509$(PATH_SLASH)dbx_MSFTpreReleaseCandidateWindowsSigningCA2010_time.bin"
+    Parent  = "CertList_dbx"
+    InvokeOrder = AfterParent
+    Disable = Yes
+
+End

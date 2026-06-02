@@ -1,0 +1,2 @@
+#define LEM_HDD_SECURITY_END_PROTOCOL_HOOKLIST LEMDiskRelatedProtocolInitialize, AssetIDChangeHdpEntryPoint, HDDPasswordChecking, NVMePasswordCheck,
+

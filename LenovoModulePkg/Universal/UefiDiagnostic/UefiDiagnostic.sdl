@@ -1,0 +1,36 @@
+TOKEN
+	Name  = "UefiDiagnostic_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable UefiDiagnostic support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "UefiDiagnostic_DIR"
+End
+
+INFComponent
+	Name  = "UefiDiagnostic"
+	File  = "UefiDiagnostic.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "InitEmbedded"
+	File  = "InitEmbedded.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "USER_DEFINED"
+End
+
+FFS_FILE
+    Name = "InitEmbedded"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "LenovoModulePkg.InitEmbedded"
+#    Rule_Override = "UncompressedBinary"
+    Rule_Override = "BINARY"
+End

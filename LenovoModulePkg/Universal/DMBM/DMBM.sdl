@@ -1,0 +1,45 @@
+TOKEN
+	Name  = "DMBM_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable DMBM support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "DMBM"
+	File  = "DMBM.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "DMBMPEI"
+	File  = "DMBMPEI.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "DMBM_26A"
+	File  = "DMBM_26A.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "USER_DEFINED"
+End
+
+FFS_FILE
+    Name = "DMBM_26A"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "LenovoModulePkg.DMBM_26A"
+    Rule_Override = "UncompressedBinary"
+End
+
+FFS_FILE
+	Name  = "DMBMPEI"
+	FD_AREA  = "FV_BB"
+	INFComponent  = "LenovoModulePkg.DMBMPEI"
+	Apriori_Index  = "4"
+#	Apriori_Index  = "0" //LEM_SK_D20150414_ImproveForPurley
+End

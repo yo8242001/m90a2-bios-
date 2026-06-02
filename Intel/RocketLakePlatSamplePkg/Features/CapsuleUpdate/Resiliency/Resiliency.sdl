@@ -1,0 +1,29 @@
+TOKEN
+	Name  = "Resiliency_SUPPORT"
+	Value  = "0"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable Resiliency support in Project"
+End
+
+INFComponent
+	Name  = "ResiliencyDxe"
+	File  = "Dxe\ResiliencyDxe.inf"
+	Package  = "RocketLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "MeResiliencyDxe"
+	File  = "MeResiliencyDxe\MeResiliencyDxe.inf"
+	Package  = "RocketLakePlatSamplePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+	Class  = "FmpPayloadHeaderLib"
+	Instance  = "FmpDevicePkg.FmpPayloadHeaderLib"
+	Override  = "RocketLakePlatSamplePkg.ResiliencyDxe"
+End

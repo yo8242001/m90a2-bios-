@@ -1,0 +1,84 @@
+TOKEN
+	Name  = "SWSMI_534D3220_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable 534D3220 support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "SWSMI_534D3220_DIR"
+    Help  = "AMI BiosSwSmi 534D3220 files source directory"
+End
+
+OUTPUTREGISTER
+    Name  = "SWSMI_534D3220_ELINKS_H"
+    Path  = "Build"
+    File  = "SwSmi534D3220Elinks.h"
+    Template  = "SwSmi534D3220ElinkTempl.txt"
+End
+
+ELINK
+    Name  = "SwSmi534D3220SetRomholeSetList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SwSmi534D3220AfterMtpUpdateSSList"
+    InvokeOrder = ReplaceParent
+End
+
+MODULE
+    Help  = "Includes SwSmi534D3220.mak into project"
+    Path  = "$(SWSMI_534D3220_DIR)"
+    File  = "SwSmi534D3220.mak"
+End
+
+ELINK
+    Name  = "SWSMI_534D3220_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D3220_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D3220_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D3220_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+#LEM_D201800516_CZ_CusPSWMode Start
+ELINK
+    Name  = "ClearCustomerPSWMode,"
+    Parent  = "SwSmi534D3220SetRomholeSetList"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+#LEM_D201800516_CZ_CusPSWMode End
+
+INFComponent
+    Name  = "SwSmi534D3220"
+    File  = "../../../../../Build/SwSmi534D3220.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "AmiBufferValidationLib"
+    Parent  = "SWSMI_534D3220_LIBRARIES"
+    InvokeOrder = AfterParent
+End

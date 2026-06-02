@@ -1,0 +1,49 @@
+TOKEN
+	Name  = "SWSMI_534D0740_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable 534D0740 support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "SWSMI_534D0740_DIR"
+End
+
+#EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>*
+INFComponent
+    Name  = "SwSmi534D0740"
+    File  = "SwSmi534D0740.inf"
+    Package  = "LenovoModulePkg"
+    PreProcess = Yes
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+#EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<*
+
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>++
+ELINK
+    Name  = "ADDITIONAL_SWSMI_534D0740_SOURCE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_SWSMI_534D0740_LIBRARY"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "EcrotCmdLib"
+    Parent  = "ADDITIONAL_SWSMI_534D0740_LIBRARY"
+    InvokeOrder = AfterParent   
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "LenovoModulePkg\Universal\SwSmi\BiosSwSmi\SwSmi534D0740\EcrotProtectionSetting.c"
+    Parent  = "ADDITIONAL_SWSMI_534D0740_SOURCE"
+    InvokeOrder = AfterParent   
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<++

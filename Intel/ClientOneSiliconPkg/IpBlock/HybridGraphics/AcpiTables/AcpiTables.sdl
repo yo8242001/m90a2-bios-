@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "HybridGraphics_AcpiTables_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling HybridGraphics AcpiTables RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SgAcpiTables"
+    File  = "Peg/HgAcpiTables.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+INFComponent
+    Name  = "SgAcpiTablesPch"
+    File  = "Pch/HgAcpiTablesPch.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+ELINK
+    Name  = "/FIAutoGen.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-include AutoGen.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End

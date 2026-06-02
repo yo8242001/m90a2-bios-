@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "PchDmi_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PchDmi Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchDmiAccessLib"
+    File  = "PeiDxeSmmPchDmiAccessLib/PeiDxeSmmPchDmiAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchDmiAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchDmiAccessLib"
+End

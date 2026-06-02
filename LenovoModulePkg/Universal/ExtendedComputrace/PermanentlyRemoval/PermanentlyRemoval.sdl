@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "Computrace_PermanentlyRemoval_Support"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "CPT_PER_DIS_DIR"
+End
+
+INFComponent
+    Name  = "PermanentlyRemoval"
+    File  = "PermanentlyRemoval.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "$(CPT_PER_DIS_DIR)/SyncComputraceRomholeFlag.c"
+    Parent  = "SWSMI_534D3220_SOURCES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = "SyncCptRomholeFlag,"
+    Parent  = "SwSmi534D3220SetRomholeSetList"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(CPT_PER_DIS_DIR)/AbtSyncSetup.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = "AbtSyncSetup,"
+        Parent  = "ProcessEnterSetup,"
+        InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "$(CPT_PER_DIS_DIR)/LoadDefaultKeepComputrace.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LoadDefaultKeepComputraceItem,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+End

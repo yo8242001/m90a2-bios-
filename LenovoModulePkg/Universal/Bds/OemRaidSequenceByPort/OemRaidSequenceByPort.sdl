@@ -1,0 +1,41 @@
+TOKEN
+    Name  = "OemRaidSequenceByPort_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "SUPPORT_RAID_BY_PORT" "!=" "0"
+End
+
+PATH
+    Name  = "OEM_RAID_SEQUENCE_BY_PORT_DIR"
+End
+
+ELINK
+    Name  = "AdjustLemRaidHddPriority,"
+    Parent  = "SaveLegacyDevOrder,"
+    InvokeOrder = BeforeParent
+End
+
+INFComponent
+    Name  = "LemPriorityOfRaidHdd"
+    File  = "LemPriorityOfRaidHdd.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+	Name  = "OemRaidDiskInfo"
+	File  = "OemRaidDiskInfo.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "UEFI_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LemPriorityOfRaidHdd"
+    Override  = "AmiModulePkg.Bds"
+End
+

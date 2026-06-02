@@ -1,0 +1,77 @@
+#//***********************************************************************
+#//*                                                                     *
+#//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#//*                                                                     *
+#//*      All rights reserved. Subject to AMI licensing agreement.       *
+#//*                                                                     *
+#//***********************************************************************
+## @file
+#  Client-side Mtftp6 service.
+#
+#  This module produces EFI MTFTPv6 Protocol which provides basic services for
+#  client-side unicast and/or multicast TFTP.
+#
+#  Copyright (c) 2009 - 2018, Intel Corporation. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Mtftp6Dxe
+  FILE_GUID                      = 99F03B99-98D8-49dd-A8D3-3219D0FFE41E
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = Mtftp6DriverEntryPoint
+  UNLOAD_IMAGE                   = NetLibDefaultUnload
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+#  DRIVER_BINDING                =  gMtftp6DriverBinding
+#  COMPONENT_NAME                =  gMtftp6ComponentName
+#  COMPONENT_NAME2               =  gMtftp6ComponentName2
+#
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Driver.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Driver.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Impl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Impl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Option.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Option.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Support.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Support.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Rrq.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/Mtftp6Wrq.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Mtftp6Dxe/ComponentName.c
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+
+  AmiNetworkPkg/AmiNetworkPkg.dec
+
+
+[LibraryClasses]
+  UefiLib
+  BaseLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiDriverEntryPoint
+  DebugLib
+  NetLib
+  UdpIoLib
+  AmiNetworkCommonLib
+
+
+[Protocols]
+  gEfiUdp6ServiceBindingProtocolGuid                ## TO_START
+  gEfiUdp6ProtocolGuid                              ## TO_START
+  gEfiMtftp6ServiceBindingProtocolGuid              ## BY_START
+  gEfiMtftp6ProtocolGuid                            ## BY_START
+
+[Depex]
+  gEfiVariableArchProtocolGuid

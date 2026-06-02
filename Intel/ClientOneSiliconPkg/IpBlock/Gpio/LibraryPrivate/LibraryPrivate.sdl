@@ -1,0 +1,77 @@
+TOKEN
+    Name  = "Gpio_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Gpio LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseGpioHelpersLib"
+    File  = "BaseGpioHelpersLibNull/BaseGpioHelpersLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioHelpersLib"
+    Instance  = "ClientOneSiliconPkg.BaseGpioHelpersLib"
+End
+
+INFComponent
+    Name  = "DxeGpioNameBufferLib"
+    File  = "DxeGpioNameBufferLib/DxeGpioNameBufferLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioNameBufferLib"
+    Instance  = "ClientOneSiliconPkg.DxeGpioNameBufferLib"
+    Arch  = "X64"
+End
+
+INFComponent
+    Name  = "DxeGpioPolicyLib"
+    File  = "DxeGpioPolicyLib/DxeGpioPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeGpioPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeGpioPolicyLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmGpioPrivateLibVer2"
+    File  = "PeiDxeSmmGpioPrivateLib/PeiDxeSmmGpioPrivateLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmGpioPrivateLibVer2"
+End
+
+INFComponent
+    Name  = "PeiGpioHelpersLib"
+    File  = "PeiGpioHelpersLib/PeiGpioHelpersLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioHelpersLib"
+    Instance  = "ClientOneSiliconPkg.PeiGpioHelpersLib"
+    Arch  = "IA32"
+End
+
+INFComponent
+    Name  = "PeiGpioNameBufferLib"
+    File  = "PeiGpioNameBufferLib/PeiGpioNameBufferLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GpioNameBufferLib"
+    Instance  = "ClientOneSiliconPkg.PeiGpioNameBufferLib"
+    Arch  = "IA32"
+End
+

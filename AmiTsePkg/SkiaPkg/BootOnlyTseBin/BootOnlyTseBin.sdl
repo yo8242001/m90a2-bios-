@@ -1,0 +1,48 @@
+TOKEN
+	Name  = "BOOTONLY_BIN_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to contribute BootOnly files for TSE"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH   =Yes
+	Master = Yes
+	Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+PATH
+	Name  = "BOOTONLY_BIN_DIR"
+End
+
+TOKEN
+	Name  = "OVERRIDE_MainSetupLoopHook"
+	Value  = "0"
+	Help  = "set to 1 if OEM wants to override the MainSetupLoopHook function from Board module."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+ELINK
+	Name  = "$(BOOTONLY_BIN_DIR)/BootOnlyTseBinCommonHelper.c"
+	Parent  = "TSE_STRING_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(BOOTONLY_BIN_DIR)/BootOnlyTseBinCommonOem.c"
+	Parent  = "TSE_STRING_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(BOOTONLY_BIN_DIR)/BootOnlyTseBinMisc.c"
+	Parent  = "TSE_STRING_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiRomLayoutLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

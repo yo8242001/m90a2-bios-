@@ -1,0 +1,43 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+[Defines]
+  INF_VERSION                     = 0x00010005
+  VERSION_STRING                  = 1.0
+  BASE_NAME                       = SaveAndDelRomFileWA
+  FILE_GUID                       = 7d08beaf-0af8-4af6-8cf7-ea6adf396580
+  MODULE_TYPE                     = DXE_DRIVER
+  PI_SPECIFICATION_VERSION        = 0x0001000A
+  LIBRARY_CLASS                   = SaveAndDelRomFileWA
+    
+[Sources]
+ ../LenovoModulePkg/Universal/InnovationFeature/LenovoSelfhealingEC_RoT/SaveAndDelRomFileWA/SaveRomFileToEsp.c
+ ../LenovoModulePkg/Universal/InnovationFeature/LenovoSelfhealingEC_RoT/SaveAndDelRomFileWA/DeleteRomFileFromEsp.c
+
+[LibraryClasses]
+  AmiDxeLib
+  FileHandleLib
+  AmiBiosGuardMiscLib
+ #add AmiBiosGuardMiscLib
+  HobLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  
+[Guids]
+  gEfiPartTypeSystemPartGuid
+  
+[Protocols]
+  gEfiBlockIoProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  

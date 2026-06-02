@@ -1,0 +1,3 @@
+
+#define GET_FAN_OPERATING_STATUS_HOOK  CheckCpuFan1OperatingStatus, CheckSysFan1OperatingStatus, CheckAuxFan1OperatingStatus, CheckAuxFan2OperatingStatus,
+

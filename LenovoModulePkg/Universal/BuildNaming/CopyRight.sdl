@@ -1,0 +1,52 @@
+TOKEN
+	Name  = "CopyRight_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable CopyRight support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Token = "RsdpPlus_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "LENOVO_BIOS_Major_Version"
+	Value  = "1"
+	Help  = "Lenovo bios version"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "LENOVO_BIOS_Minor_Version"
+	Value  = "0"
+	Help  = "Lenovo bios version"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "LENOVO_BIOS_Version"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+	Help  = "Lenovo bios version"
+	TokenType = Expression
+	TargetH = Yes
+End
+#EIP502699 >>
+TOKEN
+	Name  = "LENOVO_BIOS_Version"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)"
+	Help  = "Lenovo bios version"
+	TokenType = Expression
+	TargetH = Yes
+	Token = "Odm_Test_String_Support" "=" "1"
+End
+#EIP502699 <<
+
+INFComponent
+    Name  = "CopyRight"
+    File  = "CopyRight.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+    Token = "CopyRight_SUPPORT" "=" "1"
+End

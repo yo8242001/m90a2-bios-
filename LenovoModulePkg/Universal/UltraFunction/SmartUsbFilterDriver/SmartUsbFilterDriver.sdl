@@ -1,0 +1,60 @@
+TOKEN
+	Name  = "UsbFilterDriver_X32_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable USBF_X32 support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "UsbFilterDriver_X64_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable USBF_X64 support in Project"
+	TokenType = Boolean
+End
+
+INFComponent
+	Name  = "USBFilterDriver_X32"
+	File  = "USBFilterDriver_X32.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "USER_DEFINED"
+End
+
+INFComponent
+	Name  = "USBFilterDriver_X64"
+	File  = "USBFilterDriver_X64.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "USER_DEFINED"
+End
+
+FFS_FILE
+	Name  = "USBFilterDriver_X32"
+	FD_AREA  = "FV_MAIN"
+	INFComponent  = "LenovoModulePkg.USBFilterDriver_X32"
+	Rule_Override  = "UncompressedBinary"
+	Token = "NESTED_FV_MAIN" "=" "0" 
+End
+
+FFS_FILE
+	Name  = "USBFilterDriver_X32"
+	FD_AREA = "FV_MAIN_WRAPPER"
+	INFComponent  = "LenovoModulePkg.USBFilterDriver_X32"
+	Rule_Override  = "UncompressedBinary"
+	Token = "NESTED_FV_MAIN" "=" "1" 
+End
+
+FFS_FILE
+	Name  = "USBFilterDriver_X64"
+	FD_AREA  = "FV_MAIN"
+	INFComponent  = "LenovoModulePkg.USBFilterDriver_X64"
+	Rule_Override  = "UncompressedBinary"
+	Token = "NESTED_FV_MAIN" "=" "0" 
+End
+
+FFS_FILE
+	Name  = "USBFilterDriver_X64"
+	FD_AREA  = "FV_MAIN_WRAPPER"
+	INFComponent  = "LenovoModulePkg.USBFilterDriver_X64"
+	Rule_Override  = "UncompressedBinary"
+	Token = "NESTED_FV_MAIN" "=" "1" 
+End

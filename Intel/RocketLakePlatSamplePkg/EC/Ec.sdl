@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "CRB_EC_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "EC"
+    File  = "EC.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "-D AMI_CRB_EC_SUPPORT_FLAG"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End

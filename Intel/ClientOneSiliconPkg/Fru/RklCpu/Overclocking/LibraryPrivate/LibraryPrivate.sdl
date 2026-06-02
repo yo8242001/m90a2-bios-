@@ -1,0 +1,20 @@
+TOKEN
+    Name  = "Overclocking_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Overclocking LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseOcFruLib"
+    File  = "BaseOcFruLib/BaseOcFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "OVER_CLOCK_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "OcFruLib"
+    Instance  = "ClientOneSiliconPkg.BaseOcFruLib"
+    Token = "OVER_CLOCK_SUPPORT" "=" "1"
+End

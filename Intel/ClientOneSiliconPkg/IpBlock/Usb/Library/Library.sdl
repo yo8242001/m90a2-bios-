@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Usb_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Usb Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmUsbLib"
+    File  = "PeiDxeSmmUsbLib/PeiDxeSmmUsbLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "UsbLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmUsbLib"
+End

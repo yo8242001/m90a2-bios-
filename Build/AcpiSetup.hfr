@@ -1,0 +1,1107 @@
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define MAIN_FORM_SET
+#define ADVANCED_FORM_SET
+#define CHIPSET_FORM_SET
+#define SECURITY_FORM_SET
+#define BOOT_FORM_SET
+#define EXIT_FORM_SET
+#define FORM_SET_FORM
+#define FORM_SET_ITEM
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_GOTO
+   
+     
+     
+#endif 
+#ifdef FORM_SET_FORM
+ 
+   
+
+  
+  
+
+      #ifndef ACPI_CHECKBOX_PTIDSUPPORT 
+      #define ACPI_CHECKBOX_PTIDSUPPORT \
+      checkbox varid = SETUP_DATA.PtidSupport,\
+        prompt       = STRING_TOKEN(STR_PTID_PROMPT),\
+        help         = STRING_TOKEN(STR_PTID_HELP),\
+        flags        = CHECKBOX_DEFAULT | CHECKBOX_DEFAULT_MFG | RESET_REQUIRED, \
+        key          = 0,\
+      endcheckbox;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PECIACCESSMETHOD 
+      #define ACPI_ONEOF_PECIACCESSMETHOD \
+      oneof varid   = SETUP_DATA.PeciAccessMethod,\
+        prompt      = STRING_TOKEN(STR_PECI_ACCESS_PROMPT),\
+        help        = STRING_TOKEN(STR_PECI_ACCESS_HELP),\
+        option text = STRING_TOKEN(STR_PECI_ACCESS_IO), value = 0, flags = RESET_REQUIRED|DEFAULT | MANUFACTURING;\
+        option text = STRING_TOKEN(STR_PECI_ACCESS_ACPI), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+   
+    #ifndef ACPI_ONEOF_PCIEXPNATIVE 
+      #define ACPI_ONEOF_PCIEXPNATIVE \
+      oneof varid   = SETUP_DATA.PciExpNative,\
+      prompt      = STRING_TOKEN(STR_ACPI_PCIE_NATIVE_PROMPT),\
+      help        = STRING_TOKEN(STR_ACPI_PCIE_NATIVE_HELP),\
+      option text = STRING_TOKEN(STR_ACPI_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ACPI_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+
+   
+    #ifndef ACPI_ONEOF_NATIVEASPMENABLE 
+      #define ACPI_ONEOF_NATIVEASPMENABLE \
+      oneof varid   = SETUP_DATA.NativeAspmEnable,\
+      prompt      = STRING_TOKEN(STR_NATIVE_ASPM_PROMPT),\
+      help        = STRING_TOKEN(STR_NATIVE_ASPM_HELP),\
+      option text = STRING_TOKEN(STR_AUTO), value = 2, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;\
+      option text = STRING_TOKEN(STR_ACPI_ENABLED), value = 1, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ACPI_DISABLED), value = 0, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+  #ifndef ACPI_ONEOF_BDATENABLE 
+      #define ACPI_ONEOF_BDATENABLE \
+      oneof varid   = SA_SETUP.BdatEnable,\
+    prompt      = STRING_TOKEN(STR_BDAT_EN_PROMPT),\
+    help        = STRING_TOKEN(STR_BDAT_EN_HELP),\
+    default     = 0, defaultstore = MyStandardDefault,\
+    option text = STRING_TOKEN(STR_ACPI_DISABLED), value = 0, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ACPI_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  
+
+  #ifndef ACPI_ONEOF_WAKEONRTCS5 
+      #define ACPI_ONEOF_WAKEONRTCS5 \
+      oneof varid   = SETUP_DATA.WakeOnRTCS5,\
+    prompt      = STRING_TOKEN(STR_WAKE_ON_RTC_PROMPT),\
+    help        = STRING_TOKEN(STR_WAKE_ON_RTC_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value=0, flags= DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value=1, flags= RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef ACPI_ONEOF_ACPIDEBUG 
+      #define ACPI_ONEOF_ACPIDEBUG \
+      oneof varid   = SETUP_DATA.AcpiDebug,\
+    prompt      = STRING_TOKEN(STR_ACPI_DEBUG_PROMPT),\
+    help        = STRING_TOKEN(STR_ACPI_DEBUG_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+   
+    
+       
+       
+       
+       
+       
+   
+    #ifndef ACPI_ONEOF_LOWPOWERS0IDLE 
+      #define ACPI_ONEOF_LOWPOWERS0IDLE \
+      oneof varid   = SETUP_DATA.LowPowerS0Idle,\
+\
+      questionid  = AUTO_ID(KEY_LOW_POWER_S0_IDLE),\
+      prompt      = STRING_TOKEN(STR_LOW_POWER_S0_IDLE),\
+      help        = STRING_TOKEN(STR_LOW_POWER_S0_IDLE_HELP),\
+      flags       = INTERACTIVE,\
+      default     = 1, defaultstore = MyStandardDefault, \
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;\
+      warningif prompt = STRING_TOKEN(STR_HID_ENABLE_WARNING_POPUP),\
+        ideqval SETUP_DATA.LowPowerS0Idle == 1\
+      endif\
+    endoneof;
+      #endif
+
+
+     
+       
+        #ifndef ACPI_ONEOF_PUISENABLE 
+      #define ACPI_ONEOF_PUISENABLE \
+      oneof varid = SETUP_DATA.PuisEnable,\
+            prompt   = STRING_TOKEN(STR_PUIS_ENABLE_PROMPT),\
+            help     = STRING_TOKEN(STR_PUIS_ENABLE_HELP),\
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED;\
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags =  DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+    
+     
+      #ifndef ACPI_ONEOF_CSNOTIFYEC 
+      #define ACPI_ONEOF_CSNOTIFYEC \
+      oneof varid   = SETUP_DATA.CSNotifyEC,\
+        prompt      = STRING_TOKEN(STR_NOTIFY_EC),\
+        help        = STRING_TOKEN(STR_NOTIFY_EC_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef ACPI_ONEOF_CSDEBUGLIGHTEC 
+      #define ACPI_ONEOF_CSDEBUGLIGHTEC \
+      oneof varid   = SETUP_DATA.CSDebugLightEC,\
+          prompt      = STRING_TOKEN(STR_DEBUG_LT_EC),\
+          help        = STRING_TOKEN(STR_DEBUG_LT_EC_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+        #ifndef ACPI_ONEOF_ECLOWPOWERMODE 
+      #define ACPI_ONEOF_ECLOWPOWERMODE \
+      oneof varid   = SETUP_DATA.EcLowPowerMode,\
+          prompt      = STRING_TOKEN(STR_EC_LOWPOWER_MODE),\
+          help        = STRING_TOKEN(STR_EC_LOWPOWER_MODE_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+       
+
+      #ifndef ACPI_ONEOF_SENSORSTANDBY 
+      #define ACPI_ONEOF_SENSORSTANDBY \
+      oneof varid   = SETUP_DATA.SensorStandby,\
+        prompt      = STRING_TOKEN(STR_SENSOR_STANDBY),\
+        help        = STRING_TOKEN(STR_SENSOR_STANDBY_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PL1LIMITCS 
+      #define ACPI_ONEOF_PL1LIMITCS \
+      oneof varid   = SETUP_DATA.PL1LimitCS,\
+        prompt      = STRING_TOKEN(STR_PL1_LIMIT_CS),\
+        help        = STRING_TOKEN(STR_PL1_LIMIT_CS_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;\
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef ACPI_NUMERIC_PL1LIMITCSVALUE 
+      #define ACPI_NUMERIC_PL1LIMITCSVALUE \
+      numeric varid = SETUP_DATA.PL1LimitCSValue,\
+          prompt      = STRING_TOKEN(STR_PL1_LIMIT_CS_VALUE),\
+          help        = STRING_TOKEN(STR_PL1_LIMIT_CS_VALUE_HELP),\
+          minimum     = 3000,\
+          maximum     = 20000,\
+          step        = 125,\
+          default     = 4500,\
+        endnumeric;
+      #endif
+
+       
+       
+           
+           
+
+      #ifndef ACPI_ONEOF_LPITRESIDENCYCOUNTER 
+      #define ACPI_ONEOF_LPITRESIDENCYCOUNTER \
+      oneof varid   = SETUP_DATA.LpitResidencyCounter,\
+        prompt      = STRING_TOKEN(STR_LPIT_RESIDENCY_COUNTER_PROMPT),\
+        help        = STRING_TOKEN(STR_LPIT_RESIDENCY_COUNTER_HELP),\
+        option text = STRING_TOKEN(STR_C10_RESIDENCY_COUNTER), value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_SLP_S0_RESIDENCY_COUNTER), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        suppressif ideqval SETUP_VOLATILE_DATA.PSOnSupported == 0;\
+          option text = STRING_TOKEN(STR_ATX_SHUTDOWN_PS_ON_COUNTER), value = 7, flags = RESET_REQUIRED;\
+        endif;\
+      endoneof;
+      #endif
+
+     
+
+  
+    
+                
+            
+    #ifndef ACPI_ONEOF_IRMTCONFIGURATION 
+      #define ACPI_ONEOF_IRMTCONFIGURATION \
+      oneof varid   = SETUP_DATA.IrmtConfiguration,\
+      prompt      = STRING_TOKEN(STR_IRMT),\
+      help        = STRING_TOKEN(STR_IRMT_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    
+
+   
+    #ifndef ACPI_ONEOF_IRMTHWNOTIFICATION 
+      #define ACPI_ONEOF_IRMTHWNOTIFICATION \
+      oneof varid  = AMI_WRAPPER_SETUP.IrmtHwNotification,\
+      prompt = STRING_TOKEN(STR_IRMT_HW_PROMPT),\
+      help = STRING_TOKEN(STR_IRMT_HW_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+  
+    
+    #ifndef ACPI_ONEOF_IRMTSTATE 
+      #define ACPI_ONEOF_IRMTSTATE \
+      oneof varid  = AMI_WRAPPER_SETUP.IrmtState,\
+      prompt = STRING_TOKEN(STR_IRMT_STATE_PROMPT),\
+      help = STRING_TOKEN(STR_IRMT_STATE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+   
+
+  
+  #ifndef ACPI_ONEOF_PCIDELAYOPTIMIZATIONECR 
+      #define ACPI_ONEOF_PCIDELAYOPTIMIZATIONECR \
+      oneof varid     = SETUP_DATA.PciDelayOptimizationEcr,\
+    prompt      = STRING_TOKEN(STR_PCI_DELAY_OPTIMIZATION_ECR),\
+    help        = STRING_TOKEN(STR_PCI_DELAY_OPTIMIZATION_ECR_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef ACPI_ONEOF_ENABLEMSIINFADT 
+      #define ACPI_ONEOF_ENABLEMSIINFADT \
+      oneof varid  = SETUP_DATA.EnableMsiInFadt,\
+    prompt = STRING_TOKEN(STR_PCI_MSI_ENABLED_IN_FADT),\
+    help = STRING_TOKEN(STR_PCI_MSI_ENABLED_IN_FADT_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED),   value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+  
+
+ 
+   
+
+  
+  
+  #ifndef ACPI_ONEOF_PEPCPU 
+      #define ACPI_ONEOF_PEPCPU \
+      oneof varid       = SETUP_DATA.PepCpu,\
+        prompt      = STRING_TOKEN(STR_PEP_CPU),\
+        help        = STRING_TOKEN(STR_PEP_CPU_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPGFX 
+      #define ACPI_ONEOF_PEPGFX \
+      oneof varid   = SETUP_DATA.PepGfx,\
+        prompt      = STRING_TOKEN(STR_PEP_GFX),\
+        help        = STRING_TOKEN(STR_PEP_GFX_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPGNA 
+      #define ACPI_ONEOF_PEPGNA \
+      oneof varid   = SETUP_DATA.PepGna,\
+        prompt      = STRING_TOKEN(STR_PEP_GNA),\
+        help        = STRING_TOKEN(STR_PEP_GNA_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPSATACONTRAINTS 
+      #define ACPI_ONEOF_PEPSATACONTRAINTS \
+      oneof varid   = SETUP_DATA.PepSataContraints,\
+        prompt      = STRING_TOKEN(STR_PEP_SATA),\
+        help        = STRING_TOKEN(STR_PEP_SATA_HELP),\
+        option text = STRING_TOKEN(STR_PEP_SATA_NO_CONSTRAINT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_SATA_ADAPTER_D0F1),    value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_SATA_VOLUME),        value = 2, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_SATA_ADAPTER_D3),    value = 3, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPSATAENUMERATION 
+      #define ACPI_ONEOF_PEPSATAENUMERATION \
+      oneof varid   = SETUP_DATA.PepSataEnumeration,\
+        prompt      = STRING_TOKEN(STR_PEP_SATA_ENUM),\
+        help        = STRING_TOKEN(STR_PEP_SATA_ENUM_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPPCIESTORAGE 
+      #define ACPI_ONEOF_PEPPCIESTORAGE \
+      oneof varid   = SETUP_DATA.PepPcieStorage,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_STORAGE),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_STORAGE_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPPCIELAN 
+      #define ACPI_ONEOF_PEPPCIELAN \
+      oneof varid   = SETUP_DATA.PepPcieLan,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_LAN),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_LAN_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPPCIEWLAN 
+      #define ACPI_ONEOF_PEPPCIEWLAN \
+      oneof varid   = SETUP_DATA.PepPcieWlan,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_WLAN),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_WLAN_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = RESET_REQUIRED;\
+\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3, flags =  RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPPCIEGFX 
+      #define ACPI_ONEOF_PEPPCIEGFX \
+      oneof varid   = SETUP_DATA.PepPcieGfx,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_GFX),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_GFX_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3,  flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPPCIEOTHER 
+      #define ACPI_ONEOF_PEPPCIEOTHER \
+      oneof varid   = SETUP_DATA.PepPcieOther,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_OTHER),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_OTHER_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      
+      #ifndef ACPI_ONEOF_PEPPCIEPEG2 
+      #define ACPI_ONEOF_PEPPCIEPEG2 \
+      oneof varid   = SETUP_DATA.PepPciePeg2,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_PEG2),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_PEG2_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPPCIEPEG3 
+      #define ACPI_ONEOF_PEPPCIEPEG3 \
+      oneof varid   = SETUP_DATA.PepPciePeg3,\
+        prompt      = STRING_TOKEN(STR_PEP_PCIE_PEG3),\
+        help        = STRING_TOKEN(STR_PEP_PCIE_PEG3_HELP),\
+        option text = STRING_TOKEN(STR_PEP_PCIE_NO_CONSTRAINT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D0F1),  value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_PEP_PCIE_D3),   value = 3, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      
+
+        
+                  
+                 
+        #ifndef ACPI_ONEOF_PEPUART 
+      #define ACPI_ONEOF_PEPUART \
+      oneof varid   = SETUP_DATA.PepUart,\
+          prompt      = STRING_TOKEN(STR_PEP_UART),\
+          help        = STRING_TOKEN(STR_PEP_UART_HELP),\
+\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+
+       
+        #ifndef ACPI_ONEOF_PEPI2C0 
+      #define ACPI_ONEOF_PEPI2C0 \
+      oneof varid   = SETUP_DATA.PepI2c0,\
+          prompt      = STRING_TOKEN(STR_PEP_I2C0),\
+          help        = STRING_TOKEN(STR_PEP_I2C_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+       
+        #ifndef ACPI_ONEOF_PEPI2C1 
+      #define ACPI_ONEOF_PEPI2C1 \
+      oneof varid   = SETUP_DATA.PepI2c1,\
+          prompt      = STRING_TOKEN(STR_PEP_I2C1),\
+          help        = STRING_TOKEN(STR_PEP_I2C_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+
+       
+        #ifndef ACPI_ONEOF_PEPI2C2 
+      #define ACPI_ONEOF_PEPI2C2 \
+      oneof varid   = SETUP_DATA.PepI2c2,\
+          prompt      = STRING_TOKEN(STR_PEP_I2C2),\
+          help        = STRING_TOKEN(STR_PEP_I2C_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+       
+        #ifndef ACPI_ONEOF_PEPI2C3 
+      #define ACPI_ONEOF_PEPI2C3 \
+      oneof varid   = SETUP_DATA.PepI2c3,\
+          prompt      = STRING_TOKEN(STR_PEP_I2C3),\
+          help        = STRING_TOKEN(STR_PEP_I2C_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+
+       
+        #ifndef ACPI_ONEOF_PEPI2C4 
+      #define ACPI_ONEOF_PEPI2C4 \
+      oneof varid   = SETUP_DATA.PepI2c4,\
+          prompt      = STRING_TOKEN(STR_PEP_I2C4),\
+          help        = STRING_TOKEN(STR_PEP_I2C_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+       
+        #ifndef ACPI_ONEOF_PEPI2C5 
+      #define ACPI_ONEOF_PEPI2C5 \
+      oneof varid   = SETUP_DATA.PepI2c5,\
+          prompt      = STRING_TOKEN(STR_PEP_I2C5),\
+          help        = STRING_TOKEN(STR_PEP_I2C_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+
+        
+                  
+                 
+        #ifndef ACPI_ONEOF_PEPSPI 
+      #define ACPI_ONEOF_PEPSPI \
+      oneof varid   = SETUP_DATA.PepSpi,\
+          prompt      = STRING_TOKEN(STR_PEP_SPI),\
+          help        = STRING_TOKEN(STR_PEP_SPI_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+      #ifndef ACPI_ONEOF_PEPXHCI 
+      #define ACPI_ONEOF_PEPXHCI \
+      oneof varid   = SETUP_DATA.PepXhci,\
+        prompt      = STRING_TOKEN(STR_PEP_XHCI),\
+        help        = STRING_TOKEN(STR_PEP_XHCI_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef ACPI_ONEOF_PEPAUDIO 
+      #define ACPI_ONEOF_PEPAUDIO \
+      oneof varid   = SETUP_DATA.PepAudio,\
+          prompt      = STRING_TOKEN(STR_PEP_AUDIO),\
+          help        = STRING_TOKEN(STR_PEP_AUDIO_HELP),\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+      #ifndef ACPI_ONEOF_PEPCSME 
+      #define ACPI_ONEOF_PEPCSME \
+      oneof varid   = SETUP_DATA.PepCsme,\
+        prompt      = STRING_TOKEN(STR_PEP_CSME),\
+        help        = STRING_TOKEN(STR_PEP_CSME_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPHECI3 
+      #define ACPI_ONEOF_PEPHECI3 \
+      oneof varid   = SETUP_DATA.PepHeci3,\
+        prompt      = STRING_TOKEN(STR_PEP_HECI3),\
+        help        = STRING_TOKEN(STR_PEP_HECI3_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPGBE 
+      #define ACPI_ONEOF_PEPGBE \
+      oneof varid   = SETUP_DATA.PepGbe,\
+        prompt      = STRING_TOKEN(STR_PEP_GBE),\
+        help        = STRING_TOKEN(STR_PEP_GBE_HELP),\
+        \
+        \
+        \
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        \
+        \
+        \
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPTHC0 
+      #define ACPI_ONEOF_PEPTHC0 \
+      oneof varid   = SETUP_DATA.PepThc0,\
+        prompt      = STRING_TOKEN(STR_PEP_THC0),\
+        help        = STRING_TOKEN(STR_PEP_THC_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef ACPI_ONEOF_PEPTHC1 
+      #define ACPI_ONEOF_PEPTHC1 \
+      oneof varid   = SETUP_DATA.PepThc1,\
+        prompt      = STRING_TOKEN(STR_PEP_THC1),\
+        help        = STRING_TOKEN(STR_PEP_THC_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef ACPI_ONEOF_PEPTCSS 
+      #define ACPI_ONEOF_PEPTCSS \
+      oneof varid   = SETUP_DATA.PepTcss,\
+        prompt      = STRING_TOKEN(STR_PEP_TCSS),\
+        help        = STRING_TOKEN(STR_PEP_TCSS_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+      #ifndef ACPI_ONEOF_PEPVMD 
+      #define ACPI_ONEOF_PEPVMD \
+      oneof varid   = SETUP_DATA.PepVmd,\
+        prompt      = STRING_TOKEN(STR_PEP_VMD),\
+        help        = STRING_TOKEN(STR_PEP_VMD_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+ 
+
+#endif 
+#endif 
+#undef FORM_SET_ITEM
+#undef FORM_SET_FORM
+#undef EXIT_FORM_SET
+#undef BOOT_FORM_SET
+#undef SECURITY_FORM_SET
+#undef CHIPSET_FORM_SET
+#undef ADVANCED_FORM_SET
+#undef MAIN_FORM_SET
+
+#endif
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_GOTO
+  goto RC_ACPI_FORM_ID, 
+    prompt = STRING_TOKEN(STR_RC_ACPI_FORM),
+    help = STRING_TOKEN(STR_ACPI_FORM_HELP);
+#endif 
+#ifdef FORM_SET_FORM
+form formid = AUTO_ID(RC_ACPI_FORM_ID),
+  title     = STRING_TOKEN(STR_RC_ACPI_FORM);
+
+  SUBTITLE(STRING_TOKEN(STR_RC_ACPI_FORM))
+  SEPARATOR
+
+            ACPI_CHECKBOX_PTIDSUPPORT
+
+
+            ACPI_ONEOF_PECIACCESSMETHOD
+
+  suppressif ideqval PCH_SETUP.PcieRootPortEn[OFFSET_0] == 0x0;
+          ACPI_ONEOF_PCIEXPNATIVE
+
+  endif; 
+
+  suppressif ideqval SETUP_DATA.PciExpNative == 0x0;
+          ACPI_ONEOF_NATIVEASPMENABLE
+
+  endif; 
+        ACPI_ONEOF_BDATENABLE
+
+
+  SEPARATOR
+
+        ACPI_ONEOF_WAKEONRTCS5
+
+
+        ACPI_ONEOF_ACPIDEBUG
+
+
+  suppressif ideqval SETUP_DATA.AcpiDebug == 0;
+    text
+      help  = STRING_TOKEN(STR_ACPI_DEBUG_ADDRESS_HELP),
+      text  = STRING_TOKEN(STR_ACPI_DEBUG_ADDRESS_NAME),
+      text  = STRING_TOKEN(STR_ACPI_DEBUG_ADDRESS_VALUE),
+      flags = 0,
+      key   = 0;
+  endif; 
+          ACPI_ONEOF_LOWPOWERS0IDLE
+
+
+    suppressif NOT ideqval SETUP_VOLATILE_DATA.PlatformFlavor == 0x2;
+      grayoutif NOT ideqval SETUP_DATA.LowPowerS0Idle == 1;
+              ACPI_ONEOF_PUISENABLE
+
+      endif;
+    endif;
+    suppressif NOT ideqval SETUP_DATA.LowPowerS0Idle == 1;
+            ACPI_ONEOF_CSNOTIFYEC
+
+
+      suppressif NOT ideqval SETUP_DATA.CSNotifyEC == 1;
+              ACPI_ONEOF_CSDEBUGLIGHTEC
+
+              ACPI_ONEOF_ECLOWPOWERMODE
+
+      endif; 
+
+            ACPI_ONEOF_SENSORSTANDBY
+
+            ACPI_ONEOF_PL1LIMITCS
+
+
+      suppressif NOT ideqval SETUP_DATA.PL1LimitCS == 1;
+              ACPI_NUMERIC_PL1LIMITCSVALUE
+
+      endif; 
+       goto PEP_FORM_ID,
+          prompt = STRING_TOKEN(STR_PEP_CONFIGURATION),
+          help = STRING_TOKEN(STR_PEP_CONFIGURATION_HELP);
+
+            ACPI_ONEOF_LPITRESIDENCYCOUNTER
+
+    endif; 
+
+  SEPARATOR
+  suppressif (ideqval SETUP_DATA.Rtd3Support == 0x0 OR
+              ((NOT ideqval SETUP_VOLATILE_DATA.PlatformFlavor == 0x2) AND
+           (NOT ideqval SETUP_VOLATILE_DATA.PlatformFlavor == 0x1)));
+          ACPI_ONEOF_IRMTCONFIGURATION
+
+    
+
+  suppressif ideqval SETUP_DATA.IrmtConfiguration == 0x0;
+          ACPI_ONEOF_IRMTHWNOTIFICATION
+  
+    
+          ACPI_ONEOF_IRMTSTATE
+
+  endif; 
+  endif; 
+
+  SEPARATOR
+        ACPI_ONEOF_PCIDELAYOPTIMIZATIONECR
+
+
+        ACPI_ONEOF_ENABLEMSIINFADT
+
+endform;  
+
+form formid = AUTO_ID(PEP_FORM_ID),
+  title = STRING_TOKEN(STR_PEP_CONFIGURATION);
+
+  SUBTITLE(STRING_TOKEN(STR_PEP_CONFIGURATION))
+  SEPARATOR
+        ACPI_ONEOF_PEPCPU
+
+
+            ACPI_ONEOF_PEPGFX
+
+            ACPI_ONEOF_PEPGNA
+
+
+            ACPI_ONEOF_PEPSATACONTRAINTS
+
+
+            ACPI_ONEOF_PEPSATAENUMERATION
+
+            ACPI_ONEOF_PEPPCIESTORAGE
+
+
+            ACPI_ONEOF_PEPPCIELAN
+
+            ACPI_ONEOF_PEPPCIEWLAN
+
+
+            ACPI_ONEOF_PEPPCIEGFX
+
+            ACPI_ONEOF_PEPPCIEOTHER
+
+      
+            ACPI_ONEOF_PEPPCIEPEG2
+
+            ACPI_ONEOF_PEPPCIEPEG3
+
+      
+
+      grayoutif ideqval PCH_SETUP.PchSerialIoUart[SERIAL_IO_UART0] == 0 AND
+                ideqval PCH_SETUP.PchSerialIoUart[SERIAL_IO_UART1] == 0 AND
+                ideqval PCH_SETUP.PchSerialIoUart[SERIAL_IO_UART2] == 0;
+              ACPI_ONEOF_PEPUART
+
+      endif;
+
+      grayoutif ideqval PCH_SETUP.PchSerialIoI2c[SERIAL_IO_I2C0] == 0;
+              ACPI_ONEOF_PEPI2C0
+
+      endif;
+      grayoutif ideqval PCH_SETUP.PchSerialIoI2c[SERIAL_IO_I2C1] == 0;
+              ACPI_ONEOF_PEPI2C1
+
+      endif;
+
+      grayoutif ideqval PCH_SETUP.PchSerialIoI2c[SERIAL_IO_I2C2] == 0;
+              ACPI_ONEOF_PEPI2C2
+
+      endif;
+      grayoutif ideqval PCH_SETUP.PchSerialIoI2c[SERIAL_IO_I2C3] == 0;
+              ACPI_ONEOF_PEPI2C3
+
+      endif;
+
+      grayoutif ideqval PCH_SETUP.PchSerialIoI2c[SERIAL_IO_I2C4] == 0;
+              ACPI_ONEOF_PEPI2C4
+
+      endif;
+      grayoutif ideqval PCH_SETUP.PchSerialIoI2c[SERIAL_IO_I2C5] == 0;
+              ACPI_ONEOF_PEPI2C5
+
+      endif;
+
+      grayoutif ideqval PCH_SETUP.PchSerialIoSpi[SERIAL_IO_SPI0] == 0 AND
+                ideqval PCH_SETUP.PchSerialIoSpi[SERIAL_IO_SPI1] == 0 AND
+                ideqval PCH_SETUP.PchSerialIoSpi[SERIAL_IO_SPI2] == 0;
+              ACPI_ONEOF_PEPSPI
+
+      endif;
+            ACPI_ONEOF_PEPXHCI
+
+
+      grayoutif ideqval PCH_SETUP.PchHdAudio == 0;
+              ACPI_ONEOF_PEPAUDIO
+
+      endif;
+            ACPI_ONEOF_PEPCSME
+
+
+            ACPI_ONEOF_PEPHECI3
+
+            ACPI_ONEOF_PEPGBE
+
+
+            ACPI_ONEOF_PEPTHC0
+
+            ACPI_ONEOF_PEPTHC1
+
+
+            ACPI_ONEOF_PEPTCSS
+
+    grayoutif ideqval SA_SETUP.VmdEnable == 0x0;
+            ACPI_ONEOF_PEPVMD
+
+    endif; 
+endform; 
+
+#endif 
+#endif 
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_GOTO
+    
+      
+      
+#endif 
+#ifdef FORM_SET_FORM
+   
+        
+
+  
+  
+
+      ACPI_CHECKBOX_PTIDSUPPORT
+
+
+      ACPI_ONEOF_PECIACCESSMETHOD
+
+      
+    ACPI_ONEOF_PCIEXPNATIVE
+
+   
+
+      
+    ACPI_ONEOF_NATIVEASPMENABLE
+
+   
+  ACPI_ONEOF_BDATENABLE
+
+
+  
+
+  ACPI_ONEOF_WAKEONRTCS5
+
+
+  ACPI_ONEOF_ACPIDEBUG
+
+
+      
+    
+         
+         
+         
+        
+          
+   
+    ACPI_ONEOF_LOWPOWERS0IDLE
+
+
+         
+           
+        ACPI_ONEOF_PUISENABLE
+
+      
+    
+         
+      ACPI_ONEOF_CSNOTIFYEC
+
+
+           
+        ACPI_ONEOF_CSDEBUGLIGHTEC
+
+        ACPI_ONEOF_ECLOWPOWERMODE
+
+       
+
+      ACPI_ONEOF_SENSORSTANDBY
+
+      ACPI_ONEOF_PL1LIMITCS
+
+
+           
+        ACPI_NUMERIC_PL1LIMITCSVALUE
+
+       
+        
+            
+            
+
+      ACPI_ONEOF_LPITRESIDENCYCOUNTER
+
+     
+
+  
+       
+                   
+               
+    ACPI_ONEOF_IRMTCONFIGURATION
+
+    
+
+      
+    ACPI_ONEOF_IRMTHWNOTIFICATION
+  
+    
+    ACPI_ONEOF_IRMTSTATE
+
+   
+   
+
+  
+  ACPI_ONEOF_PCIDELAYOPTIMIZATIONECR
+
+
+  ACPI_ONEOF_ENABLEMSIINFADT
+
+  
+
+   
+    
+
+  
+  
+  ACPI_ONEOF_PEPCPU
+
+
+      ACPI_ONEOF_PEPGFX
+
+      ACPI_ONEOF_PEPGNA
+
+
+      ACPI_ONEOF_PEPSATACONTRAINTS
+
+
+      ACPI_ONEOF_PEPSATAENUMERATION
+
+      ACPI_ONEOF_PEPPCIESTORAGE
+
+
+      ACPI_ONEOF_PEPPCIELAN
+
+      ACPI_ONEOF_PEPPCIEWLAN
+
+
+      ACPI_ONEOF_PEPPCIEGFX
+
+      ACPI_ONEOF_PEPPCIEOTHER
+
+      
+      ACPI_ONEOF_PEPPCIEPEG2
+
+      ACPI_ONEOF_PEPPCIEPEG3
+
+      
+
+           
+                    
+                   
+        ACPI_ONEOF_PEPUART
+
+      
+
+          
+        ACPI_ONEOF_PEPI2C0
+
+      
+          
+        ACPI_ONEOF_PEPI2C1
+
+      
+
+          
+        ACPI_ONEOF_PEPI2C2
+
+      
+          
+        ACPI_ONEOF_PEPI2C3
+
+      
+
+          
+        ACPI_ONEOF_PEPI2C4
+
+      
+          
+        ACPI_ONEOF_PEPI2C5
+
+      
+
+           
+                    
+                   
+        ACPI_ONEOF_PEPSPI
+
+      
+      ACPI_ONEOF_PEPXHCI
+
+
+          
+        ACPI_ONEOF_PEPAUDIO
+
+      
+      ACPI_ONEOF_PEPCSME
+
+
+      ACPI_ONEOF_PEPHECI3
+
+      ACPI_ONEOF_PEPGBE
+
+
+      ACPI_ONEOF_PEPTHC0
+
+      ACPI_ONEOF_PEPTHC1
+
+
+      ACPI_ONEOF_PEPTCSS
+
+        
+      ACPI_ONEOF_PEPVMD
+
+     
+ 
+
+#endif 
+#endif 
+
+#endif

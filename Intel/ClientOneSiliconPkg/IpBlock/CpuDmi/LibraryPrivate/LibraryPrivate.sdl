@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "CPUDMI_LIBRARYPRIVATE_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuDmi LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiCpuDmiInitLib"
+    File  = "PeiCpuDmiInitLibVer2/PeiCpuDmiInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Pcd_SaDmi_Enable" "=" "1"	
+End
+
+LibraryMapping
+    Class  = "PeiCpuDmiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuDmiInitLib"
+    Token = "Pcd_SaDmi_Enable" "=" "1"	
+End
+
+INFComponent
+    Name  = "PeiCpuDmiPolicyLib"
+    File  = "PeiCpuDmiPolicyLib/PeiCpuDmiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Pcd_SaDmi_Enable" "=" "1"	
+End
+
+LibraryMapping
+    Class  = "PeiCpuDmiPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuDmiPolicyLib"
+    Token = "Pcd_SaDmi_Enable" "=" "1"	
+End

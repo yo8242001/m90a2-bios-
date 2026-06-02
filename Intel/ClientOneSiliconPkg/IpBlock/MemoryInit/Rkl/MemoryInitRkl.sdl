@@ -1,0 +1,117 @@
+TOKEN
+    Name  = "MemoryInitRkl_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling MemoryInit RKL support in the project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "RklCpu_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "MRC_DEBUG_PRINT_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "INTEL_MMA_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BDAT_ENABLE"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BDAT_ENABLE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_MMA_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BDAT_ENABLE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "MRC_DEBUG_PRINT_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "-D BDAT_SUPPORT"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "BDAT_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "-D MRC_DEBUG_PRINT_FLAG"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "MRC_DEBUG_PRINT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name = "MRC_DEBUG_LEVEL"
+    Value = "0"
+    Help = "0: MSG_LEVEL_NEVER / 1: MSG_LEVEL_ERROR / 2: MSG_LEVEL_WARNING / 3: MSG_LEVEL_NOTE. / 4: MSG_LEVEL_EVENT. / 5: MSG_LEVEL_ALGO."
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name = "MRC_DEBUG_LEVEL"
+    Value = "1"
+    Help = "0: MSG_LEVEL_NEVER / 1: MSG_LEVEL_ERROR / 2: MSG_LEVEL_WARNING / 3: MSG_LEVEL_NOTE. / 4: MSG_LEVEL_EVENT. / 5: MSG_LEVEL_ALGO."
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "MRC_DEBUG_PRINT_SUPPORT" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name = "MRC_DEBUG_LEVEL"
+    Value = "3"
+    Help = "0: MSG_LEVEL_NEVER / 1: MSG_LEVEL_ERROR / 2: MSG_LEVEL_WARNING / 3: MSG_LEVEL_NOTE. / 4: MSG_LEVEL_EVENT. / 5: MSG_LEVEL_ALGO."
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "MRC_DEBUG_PRINT_SUPPORT" "=" "1"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+ELINK
+    Name  = "-D AMI_MRC_DEBUG_LEVEL=$(MRC_DEBUG_LEVEL)"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MODE" "=" "1"   
+    Token = "MRC_DEBUG_PRINT_SUPPORT" "=" "0"     
+End
+
+PcdMapping
+    Name  = "PcdBdatEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(BDAT_ENABLE)"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End

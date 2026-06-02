@@ -1,0 +1,146 @@
+TOKEN
+    Name  = "ClientOneSiliconPkg_Wrapper_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Wrapper Library support in the project"
+    Lock = Yes
+    TokenType = Boolean
+    TargetMAK = Yes    
+    Master = Yes
+End
+
+TOKEN
+    Name = "SKIP_DEVICE_TABLE"
+    Value = "{{16,0}}"
+    Help  = "SKIP_DEVICE_TABLE = {{DeviceNumber1, FunctionNumber1},{DeviceNumber2, FunctionNumber2} ... } :If PeiItssPolicyLibVerX.c and PciTree.asl had difference, the device need skip"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "AmiUpdatePeiPolicyLib"
+    File  = "AmiUpdatePeiPolicyLib/AmiUpdatePeiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "AmiUpdatePolicyLib"
+    Instance  = "ClientOneSiliconPkg.AmiUpdatePeiPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "LzmaCustomDecompressLib"
+    Instance  = "MdeModulePkg.LzmaCustomDecompressLib"
+    Token = "LZMA_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmiOemUpdateDxePolicyLib"
+    File  = "AmiOemUpdateDxePolicyLib/AmiOemUpdateDxePolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemUpdatePolicyLib"
+    Instance  = "ClientOneSiliconPkg.AmiOemUpdateDxePolicyLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiOemUpdatePeiPolicyLib"
+    File  = "AmiOemUpdatePeiPolicyLib/AmiOemUpdatePeiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemUpdatePolicyLib"
+    Instance  = "ClientOneSiliconPkg.AmiOemUpdatePeiPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "AmiOverrideBasePostCodeLibPort80TraceHub"
+    File  = "BasePostCodeLibPort80TraceHub/BasePostCodeLibPort80TraceHub.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "TRACEHUB_CHECKPOINT_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PostCodeLib"
+    Instance  = "ClientOneSiliconPkg.AmiOverrideBasePostCodeLibPort80TraceHub"
+    Arch  = "X64"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "TRACEHUB_CHECKPOINT_ENABLE" "=" "1"      
+End
+
+TOKEN
+    Name  = "=================================="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "===== For CPU Policy Setting ====="
+    TokenType = Expression
+End
+
+MODULE
+    Help  = "Includes AmiUpdateCpuPolicy.mak to Project"
+    File  = "AmiUpdateCpuPolicy.mak"
+End
+
+ELINK
+    Name  = "PeiPreMemCpuPolicyInitList"
+    InvokeOrder = ReplaceParent
+    Help  = "eLink for overriding CPU Reference Code PEI PreMem CPU Platform Policy."
+End
+
+ELINK
+    Name  = "AmiPeiPreMemCpuPolicyInit,"
+    Parent  = "PeiPreMemCpuPolicyInitList"
+    InvokeOrder = AfterParent
+    Help  = "CPU module default Cpu RC PEI CPU Platform Policy overriding eLink."
+End
+
+ELINK
+    Name  = "PeiCpuPolicyInitList"
+    InvokeOrder = ReplaceParent
+    Help  = "eLink for overriding CPU Reference Code PEI CPU Platform Policy."
+End
+
+ELINK
+    Name  = "AmiPeiCpuPolicyInit,"
+    Parent  = "PeiCpuPolicyInitList"
+    InvokeOrder = AfterParent
+    Help  = "CPU module default Cpu RC PEI CPU Platform Policy overriding eLink."
+End
+
+TOKEN
+    Name  = "=================================="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "===== For SA Policy Setting  ====="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "MEMORY_CHANNEL_INTERLEAVED_OVERRIDE"
+    Value  = "0"
+    Help  = "Switch to Override Channel Interleaved for Memory 1: TRUE 0: FALSE."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MEMORY_CHANNEL_INTERLEAVED"
+    Value  = "1"
+    Help  = "Switch to enable Channel Interleaved for Memory 1: TRUE 0: FALSE."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "MEMORY_CHANNEL_INTERLEAVED_OVERRIDE" "=" "1"   
+End

@@ -1,0 +1,63 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#  
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AMTAutoProvision
+  FILE_GUID                      = 95CCEFDF-EA27-455d-87D5-BC76CA05B871
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = AMTAutoProvisionEntryPoint
+
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  AMTAutoProvision.c
+  
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  OEMEMLib
+  UefiDriverEntryPoint
+  LnvSmbiosLib
+[Protocols]
+  gEfiSmbiosProtocolGuid
+  gAssetIDProtocolGuid
+  gEfiLenovoPasswordEncodeProtocolGuid
+  gAmiSmbiosProtocolGuid
+  gRomHoleReplacementProtocolGuid
+  gEfiLegacyRegion2ProtocolGuid
+[Guids]
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+
+[Depex.common.DXE_DRIVER]
+  gAssetIDProtocolGuid AND
+  gEfiLenovoPasswordEncodeProtocolGuid

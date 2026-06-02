@@ -1,0 +1,30 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMEthernetLibSample
+FILE_GUID                       = 99ffc673-011d-4d8e-bd2c-313658685a9e
+MODULE_TYPE                     = DXE_DRIVER
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMEthernetLib|DXE_DRIVER
+
+[Sources]
+  LEMEthernetLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  
+[Protocols]
+  
+[Guids]

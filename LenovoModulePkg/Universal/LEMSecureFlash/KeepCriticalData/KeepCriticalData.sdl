@@ -1,0 +1,70 @@
+TOKEN
+	Name  = "KeepCriticalData_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable KeepCriticalData support in Project"
+End
+
+PATH
+    Name  = "LEM_KEEP_CRITICAL_DATA_DIR"
+    Help  = "Path to lenovo keep critical data when  flash"
+End
+
+MODULE
+    Help  = "Includes RomHoleData.mak to Project"
+    File  = "KeepCriticalData.Mak"
+End
+
+TOKEN
+	Name  = "KEEP_ROMHOLE_WHEN_FLASH"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH	= Yes
+End
+
+ELINK
+	Name  = "RestoreFfsGuidLIst"
+	InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "KeepCriticalData"
+    File  = "KeepCriticalDataDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+	Name  = "{0xFD44820B, 0xF1AB, 0x41C0, 0xAE, 0x4E, 0x0C, 0x55, 0x55, 0x6E, 0xb9, 0xbd},"
+	Parent  = "RestoreFfsGuidLIst"
+	InvokeOrder = AfterParent
+End
+
+#LEM_D20150605_IH_CapsuleCan'tKeepPAP&POP
+#AssetIDRomHole
+ELINK
+	Name  = "{0x05ca0202, 0x0fc1, 0x11dc, 0x90, 0x11, 0x00, 0x17, 0x31, 0x53, 0xeb, 0xa8},"
+	Parent  = "RestoreFfsGuidLIst"
+	InvokeOrder = AfterParent
+End
+
+#AesRomHole
+ELINK
+	Name  = "{ 0x05ca01fd, 0x0fc1, 0x11dc, { 0x90, 0x11, 0x00, 0x17, 0x31, 0x53, 0xeb, 0xa8 }},"
+	Parent  = "RestoreFfsGuidLIst"
+	InvokeOrder = AfterParent
+End
+#LEM_D20150605_IH_CapsuleCan'tKeepPAP&POP
+
+#As Lenovo Albert & Gavin Request ,Keep LogoRomHole on Capsule / WFU process
+#LogoRomHole
+ELINK
+    Name = "{0x05ca0201, 0x0fc1, 0x11dc, 0x90, 0x11, 0x00, 0x17, 0x31, 0x53, 0xeb, 0xa8},"
+    Parent = "RestoreFfsGuidLIst"
+    InvokeOrder = AfterParent
+End

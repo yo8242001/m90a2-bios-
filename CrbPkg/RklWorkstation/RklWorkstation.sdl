@@ -1,0 +1,376 @@
+TOKEN
+    Name  = "RklWorkstation_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RklWorkstation_SUPPORT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "CRB_BOARD" "=" "0x15"
+End
+
+TOKEN
+    Name  = "AMTServer_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMTServer_SUPPORT support for AMT Server project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Microcode Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DESKTOP_A065X_COMETLAKE"
+    Value  = "0"
+    Help = "Intel(R) CometLake"
+    TokenType = Boolean
+    Token = "AMTServer_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Boot Guard Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BOOT_GUARD_ACM"
+    Value = "0"
+    Help  = "Must use the correct ACM binary for the matching CPUs, else platform will not behave as expected. You can check the Token AncACM to set value 0-3. For ES/Pre-Prod CPU set the token as 0-1, for QS/Prod CPU set the token as 2-3. Please be very careful when setting 3(The highest Level)."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMTServer_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ROM Layout Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FLASH_SIZE"
+    Value  = "0xF00000"
+    Help  = "Size of the Flash Device in bytes"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FLASH_SIZE"
+    Value  = "0x1000000"
+    Help  = "Size of the Flash Device in bytes"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_SMBIOS_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(GPNV_SIZE)+$(FV_WHEA_SIZE)+$(OEM_NCB_SIZE)"
+    Help  = "Smbios FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_NCB_ADDRESS"
+    Value = "$(NVRAM_ADDRESS)+$(NVRAM_SIZE)*2+$(FV_WHEA_SIZE)+$(GPNV_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OA3_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(FV_WHEA_SIZE)+$(GPNV_SIZE)+$(OEM_NCB_SIZE)+$(FV_SMBIOS_SIZE)"
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(FV_WHEA_SIZE) - $(GPNV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== SMBIOS Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "PORTABLE_BATTERY_INFO"
+    Value  = "0"
+    Help  = "ON  -> Portable Battery Information (Type 22) structure will be present\OFF -> Portable Battery Information (Type 22) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ACPI Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ACPI_PM_PROFILE"
+    Value  = "3"
+    Help  = "Power Management Profile ACPI 2.0\See acpi20.h"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-6 0 = Unspecified; 1 = Desktop; 2 = Modile; 3 = Workstation; 4 = Enterprise Server; 5 = SOHO Server; 6 = Application PC"
+    Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Runtime Error Logging Support =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "RUNTIME_ERROR_LOGGING_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RtErrorLogging support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiChipsetErrorLogPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AmiChipsetErrorLogPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiWheaPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmiWheaPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GenericElog_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling GenericElog support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "GpnvErrorLogging_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable GpnvErrorLogging support in Project"
+End
+
+TOKEN
+    Name  = "WHEA_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WHEA support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_MGR_SET_NMI_BIT"
+    Value  = "0"
+    Help  = "1-Set NMI bit for access to NMI region\0-Do not set NMI bit for access to NMI region"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_WHEA_BASE"
+    Value  = "$(FLASH_BASE)+$(NVRAM_SIZE)*2"
+    Help  = "WHEA Base address"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "WHEA_SUPPORT" "=" "1"
+End
+
+FD_AREA
+    Name  = "WHEA"
+    TYPE  = "RAW"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_WHEA_BASE)-$(FLASH_BASE)"
+    Size  = "$(FV_WHEA_SIZE)"
+    Layout_Attribute  = "0x0"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "WHEA_SUPPORT" "=" "1"
+End
+
+PCIDEVICE
+    Title  = "Whea Acpi Asl Container"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 00h
+    ASLfile  = "'AmiWheaPkg\Whea\DxeWhea\WheaOsc.asl;After Pci Tree'"
+    Virtual = Yes
+    Help  = "Whea Osc method , Defined in WheaOsc.ASL"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "WHEA_SUPPORT" "=" "1"
+    Disable = Yes
+End
+
+TOKEN
+    Name  = "GPNV_ERROR_LOGGING_BASE"
+    Value  = "$(FLASH_BASE)+$(NVRAM_SIZE)*2"
+    Help  = "Base Address of the ErrorLogging Space.  It shouldn't overlap with other FD area's in the project"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 4G - FLASH_SIZE To: 4G"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "WHEA_SUPPORT" "=" "0"
+    Token = "GpnvErrorLogging_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "GPNV_ERROR_LOGGING_BASE"
+    Value  = "$(FLASH_BASE)+$(NVRAM_SIZE)*2+$(FV_WHEA_SIZE)"
+    Help  = "Base Address of the ErrorLogging Space.  It shouldn't overlap with other FD area's in the project"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 4G - FLASH_SIZE To: 4G"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "WHEA_SUPPORT" "=" "1"
+    Token = "GpnvErrorLogging_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "GPNV_SIZE"
+    Value  = "$(FLASH_BLOCK_SIZE)*16"
+    Help  = "Size of GPNV area. It shouldn't overlap with other FD area's in the project."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "GpnvErrorLogging_SUPPORT" "=" "1"
+End
+
+FD_AREA
+    Name = "GPNV"
+    TYPE = "RAW"
+    FD_INFO = "AMIROM"
+    Offset = "$(GPNV_ERROR_LOGGING_BASE)-$(FLASH_BASE)"
+    Size = "$(GPNV_SIZE)"
+    Layout_Attribute = "0x00"
+    Attributes = "0xffff"
+    Guid  = "3fe39561-6936-40bc-92a9-a3ab2316983b"
+    Token = "RUNTIME_ERROR_LOGGING_SUPPORT" "=" "1"
+    Token = "GpnvErrorLogging_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Romimage Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "RKL_Consumer_B_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_B_DIR)$(PATH_SLASH)RKL_Corporate_B.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_B_DIR)$(PATH_SLASH)RKL_Corporate_B_TraceHub.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "BUILD_NON_PRODUCTION"
+    Value  = "1"
+    Help  = "ME Pre-Production binary will be generated"
+    TokenType = Boolean
+    Token = "AMTServer_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RKL_Consumer_A_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "BUILD_NON_PRODUCTION" "=" "1"
+    Token = "AMTServer_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_DIR)$(PATH_SLASH)RKL_Corporate_WS_A.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "AMTServer_SUPPORT" "=" "1"
+End

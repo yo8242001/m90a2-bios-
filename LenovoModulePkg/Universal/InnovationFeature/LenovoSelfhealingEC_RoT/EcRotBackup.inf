@@ -1,0 +1,42 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+  INF_VERSION                     = 0x00010005
+  VERSION_STRING                  = 1.0
+  BASE_NAME                       = EcRotBackup
+  FILE_GUID                       = c8fbc31f-9634-4791-9f48-b7b28f5319b6
+  MODULE_TYPE                     = DXE_DRIVER
+  PI_SPECIFICATION_VERSION        = 0x0001000A
+  LIBRARY_CLASS                   = EcRotBackup
+  
+[Sources]
+  EcRotBackup.c
+  EcRotBackup.h
+  
+[LibraryClasses]
+  AmiDxeLib
+  AmiFlashLib
+  MemoryAllocationLib
+  BaseMemoryLib
+  DebugLib
+  EcrotCmdLib
+  UefiBootServicesTableLib		//EIP588437 [Lenovo][USI][M90a-2] EC Rot - Backup after BIOS capsule update +
+  
+[Packages]
+  MdePkg\MdePkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[Guids]
+  gAmiRecoveryImageHobGuid
+  gAmiGlobalVariableGuid
+  
+[Protocols]

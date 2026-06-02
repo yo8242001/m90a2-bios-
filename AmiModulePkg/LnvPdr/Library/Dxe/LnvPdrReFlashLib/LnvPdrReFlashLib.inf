@@ -1,0 +1,32 @@
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = LnvPdrReFlashLib
+    FILE_GUID       = 35870909-8F53-4C4B-8206-45ECC52F4935
+    MODULE_TYPE     = DXE_DRIVER
+    LIBRARY_CLASS   = LnvPdrReFlashLib | DXE_DRIVER
+
+[Sources]  
+    LnvPdrReFlashLib.c
+    LnvPdrReFlashLibInc.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiTsePkg/AmiTsePkg.dec
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    DebugLib
+    HobLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+    $(ADDITIONAL_BIOSGUARD_MISC_LIBRARY) #AmiBiosGuardMiscLib
+
+[Protocols]
+    gAmiPostManagerProtocolGuid
+
+[Guids]
+    gAmiRecoveryImageHobGuid

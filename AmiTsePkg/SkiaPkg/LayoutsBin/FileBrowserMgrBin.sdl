@@ -1,0 +1,181 @@
+TOKEN
+	Name  = "FileBrowserMgrBin_SUPPORT"
+	Value  = "1"
+	TargetMAK = Yes
+    TargetH = Yes
+	Help  = "Switch for Enabling FileBrowserMgrBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+    Name  = "FileBrowserMgr"
+    Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_FileBrowser_Page,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_FileBrowser_Page,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FILE_BROWSER_POP_UP_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0,NodeID_File_Browser_Page, DisplayID_File_Browser_Page},"   #page container
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL,NodeID_File_Browser_Page,NodeID_File_Browser_Image1, DisplayID_File_Browser_Image1},"       #backgroundimage
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                       #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,NodeID_File_Browser_Page,NodeID_File_Browser_Image2, DisplayID_File_Browser_Image2},"   #popup password image
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                 #parent is page container
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_FILE_BROWSER_OPEN,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_File_Browser_Page,NodeID_File_Browser_Title,DisplayID_File_Browser_Title},"  #pop up page title
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                      #parent is pagecontainer
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER,NodeID_File_Browser_Page,NodeID_File_Browser_VC, DisplayID_File_Browser_VC},"   # vertical container
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                  # parent is page container
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_BESTFIT_CONTROL_CONTAINER,NodeID_File_Browser_VC,NodeID_File_Browser_BF1, DisplayID_File_Browser_BF1},"  #best fit container1
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                               #parent is vertical container
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_LOOK_IN_FILE_BROWSER,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_File_Browser_BF1,NodeID_File_Browser_Text1,DisplayID_File_Browser_Text1},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0,GUI_VALUE_TYPE_OPTION_SELECTION, GUI_VIEW_COMBO_CONTROL,NodeID_File_Browser_BF1,NodeID_File_Browser_Combo1,DisplayID_File_Browser_Combo1},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)FileBrowserBackButton, 0,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_File_Browser_BF1,NodeID_File_Browser_Button3,DisplayID_File_Browser_Button3},"  #cancel button parent is page container
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_BESTFIT_CONTROL_CONTAINER,NodeID_File_Browser_VC,NodeID_File_Browser_BF2, DisplayID_File_Browser_BF2},"  #best fit container1
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                               #parent is vertical container
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_FULL_PATH,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_File_Browser_BF2,NodeID_File_Browser_Text2,DisplayID_File_Browser_Text2},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_File_Browser_BF2,NodeID_File_Browser_Text3,DisplayID_File_Browser_Text3},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_OPTION_SELECTION,GUI_VIEW_LISTBOX_CONTROL,NodeID_File_Browser_VC, NodeID_File_Browser_ListBox,DisplayID_File_Browser_ListBox},"   #list container
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_BESTFIT_CONTROL_CONTAINER,NodeID_File_Browser_VC,NodeID_File_Browser_BF3, DisplayID_File_Browser_BF3},"  #best fit container1
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                               #parent is vertical container
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_FILE_NAME,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_File_Browser_BF3,NodeID_File_Browser_Text4,DisplayID_File_Browser_Text4},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_STRING,GUI_VIEW_EDITBOX_CONTROL,NodeID_File_Browser_BF3,NodeID_File_Browser_EditBox1, DisplayID_File_Browser_EditBox1},"   #edit box for old password
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                   #parent is best fit 1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_BESTFIT_CONTROL_CONTAINER,NodeID_File_Browser_VC,NodeID_File_Browser_BF4, DisplayID_File_Browser_BF4},"  #best fit container1
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                               #parent is vertical container
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_TYPE_OF_FILE,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_File_Browser_BF4,NodeID_File_Browser_Text5,DisplayID_File_Browser_Text5},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0,GUI_VALUE_TYPE_OPTION_SELECTION, GUI_VIEW_COMBO_CONTROL,NodeID_File_Browser_BF4,NodeID_File_Browser_Combo2,DisplayID_File_Browser_Combo2},"  #text
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"                                                                                                                                               #parent is best fit container1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)FileBrowserOkCallback, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_File_Browser_Page,NodeID_File_Browser_Button1,DisplayID_File_Browser_Button1},"   #ok button parent is page container
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)FileBrowserCancelCallback, STR_CTRL_CANCEL,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_File_Browser_Page,NodeID_File_Browser_Button2,DisplayID_File_Browser_Button2},"  #cancel button parent is page container
+    Parent  = "FILE_BROWSER_POP_UP_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "FileBrowserMgr"
+	File  = "FileBrowserMgrBin.inf"
+	Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "FileBrowserMgr"
+	Instance  = "SkiaPkg.FileBrowserMgr"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End

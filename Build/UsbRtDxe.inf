@@ -1,0 +1,81 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+
+## @file
+#   This is AMI UsbRtDxe driver
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UsbRtDxe
+  FILE_GUID                      = 171F43DC-C4D9-47a6-9641-65DDCDD5AA30
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x00010014
+  ENTRY_POINT                    = USBDriverEntryPoint
+
+[Sources]
+ ../AmiModulePkg/Usb/Rt/AmiUsb.c
+ ../AmiModulePkg/Usb/Rt/UsbKbd.c
+ ../AmiModulePkg/Usb/Rt/Elib.c
+ ../AmiModulePkg/Usb/Rt/Uhci.c
+ ../AmiModulePkg/Usb/Rt/Usb.c
+ ../AmiModulePkg/Usb/Rt/UsbHub.c
+ ../AmiModulePkg/Usb/Rt/UsbMass.c
+ ../AmiModulePkg/Usb/Rt/UsbMass.h
+ ../AmiModulePkg/Usb/Rt/UsbCcid.c
+ ../AmiModulePkg/Usb/Rt/UsbMs.c
+ ../AmiModulePkg/Usb/Rt/UsbHid.c
+ ../AmiModulePkg/Usb/Rt/UsbPoint.c
+ ../AmiModulePkg/Usb/Rt/Uhci.h
+ ../AmiModulePkg/Usb/Rt/UsbKbd.h
+ ../AmiModulePkg/Usb/Rt/Ehci.c
+ ../AmiModulePkg/Usb/Rt/Ehci.h
+ ../AmiModulePkg/Usb/Rt/Ohci.c
+ ../AmiModulePkg/Usb/Rt/Ohci.h
+ ../AmiModulePkg/Usb/Rt/SysKbc.c
+ ../AmiModulePkg/Usb/Rt/SysNoKbc.c
+ ../AmiModulePkg/Usb/Rt/Xhci.h
+ ../AmiModulePkg/Usb/Rt/Xhci.c
+
+ 
+[Packages]
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+ 
+[LibraryClasses]
+  BaseLib
+  AmiDxeUsbHcdLib
+  BaseMemoryLib
+  UefiDriverEntryPoint
+  DebugLib
+  IoLib
+  TimerLib
+  AmiBaseUsbBoardLib
+
+
+[Protocols]
+  gEfiUsbProtocolGuid
+
+  
+[Depex]
+
+  gEfiUsbProtocolGuid
+
+
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************

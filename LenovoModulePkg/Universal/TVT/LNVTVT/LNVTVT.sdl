@@ -1,0 +1,59 @@
+TOKEN
+	Name  = "LNV_LEGACY_TVT_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable LNVTVT support in Project"
+End
+
+PATH
+    Name  = "LNV_TVT_DIR"
+    Help  = "Path to LNV TVT module"
+End
+
+ELINK
+    Name  = "$(LNV_TVT_DIR)/LNVTVT.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "RnRSetEnableF12Key,"
+	Parent  = "MinisetupDriverEntryHookHook,"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "RnRPostManagerHandshake,"
+	Parent  = "PostManagerHandShakeHookHook,"
+	InvokeOrder = AfterParent
+End
+
+#ELINK
+#	Name  = "TSERnRAddMessageOnLogoHook,"
+#	Parent  = "PostManagerHandShakeHook,"
+#	InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "DrawOptionKeysMessage,"
+    Parent  = "DrawQuietBootLogoHook,"
+    InvokeOrder = AfterParent
+    Priority  = -100
+#    Token = "LNVUEFIRNR_SUPPORT" "=" "0"
+End
+
+#ELINK
+#	Name  = "DrawOptionKeysMessage,"
+#	Parent  = "PostManagerHandShakeHook,"
+#	InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "RnRShowShortcutKeyInfo,"
+    Parent  = "AfterInitPostScreen,"
+    InvokeOrder = AfterParent
+End

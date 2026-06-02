@@ -1,0 +1,136 @@
+TOKEN
+    Name  = "ME_ROM_IMAGE_BUILD_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "CHECK_MEU_ERROR"
+    Value  = "1"
+    Help  = "Based on TOKEN to check meu error. when meu is failed, build phase will stop"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Boot Guard Profile ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "Boot_Guard_Profile_Number"
+    Value  = "0xFF"
+    Help  = "Based on TOKEN update the corresponding 'Boot Guard Profile' into ME xml file"
+    TokenType = Expression
+    TargetMAK = Yes
+    Range  = "[0, 3-5, 0xFF] : 0 = Boot Guard Profile 0 - No_FVME; 3 = Boot Guard Profile 3 - VM; 4 = Boot Guard Profile 4 - FVE; 5 = Boot Guard Profile 5 - FVME; 0xFF = Don't any update"
+End
+
+TOKEN
+    Name  = "Txt_Supported_Setting"
+    Value  = "0xFF"
+    Help  = "Based on TOKEN update the corresponding 'Txt Supported' into ME xml file"
+    TokenType = Expression
+    TargetMAK = Yes
+    Range  = "[Yes, No, 0xFF] : 0xFF = Don't any update"
+End
+
+TOKEN
+    Name  = "PttPwrUpState_Setting"
+    Value  = "0xFF"
+    Help  = "Based on TOKEN update the corresponding 'PttPwrUpState' into ME xml file"
+    TokenType = Expression
+    TargetMAK = Yes
+    Range  = "[Enabled, Disabled, 0xFF] : 0xFF = Don't any update"
+End
+
+TOKEN
+    Name  = " "
+    Value  = "0"
+    TokenType = Integer
+End
+
+PATH
+    Name  = "ROM_IMAGE_DIR"
+End
+
+ELINK
+    Name  = "ROMIMAGE_BUILD_PATHS"
+    Help  = "Support multiple work spaces"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "FIT_XML_FILES"
+    Help  = "Support Build IFWI with multiple XML"
+    InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name  = "AMI_CRB_KEYS_DIR"
+    Value  = "$(ROM_IMAGE_DIR)$(PATH_SLASH)AmiCrbKeys"
+    Help  = "PATH: RomImage/AmiCrbKeys"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AMI_CRB_PRIVATE_KEY"
+    Value  = "$(AMI_CRB_KEYS_DIR)$(PATH_SLASH)ami_crb_priv_key.pem"
+    Help  = "PATH: RomImage/AmiCrbKeys/ami_crb_priv_key.pem"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AMI_CRB_PRIVATE_KEY"
+    Value  = "$(BOOT_GUARD_KM_KEY_FILENAME)"
+    Help  = "PATH: AmiChipsetModulePkg/FIT/BootGuardKeys/KmPEM.key"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_KEYS_SUPPORT" "=" "1"
+End
+
+MODULE
+    Help  = "Includes RomImage to Project"
+    File  = "RomImage.mak"
+End
+
+TOKEN
+    Name  = "BUILD_NON_PRODUCTION"
+    Value  = "1"
+    Help  = "ME Pre-Production binary will be generated"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Corporate_FWUpdate_Enable"
+    Value  = "1"
+    Help  = "Update BIOS_ME_FILE bin for Corporate FW."
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = " "
+    Value  = "0"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "ROMIMAGE_FW_UPDATE_LIB_FILE"
+    Value  = "$(ROM_IMAGE_DIR)$(PATH_SLASH)FwUpdateEfiLib.lib"
+    Help  = "Decide which FwUpdateEfiLib will be used in build flow."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_BOARD" "&" "0x10"
+End
+
+TOKEN
+    Name  = "CALL_GENOEMP_TEMPLATE"
+    Value  = "$(CALL) $(ROM_IMAGE_DIR)$(PATH_SLASH)GenOemp.bat $(ROM_IMAGE_DIR) $(1)$(PATH_SLASH)MEU $(1)$(PATH_SLASH)Components"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+

@@ -1,0 +1,27 @@
+[Defines]
+	INF_VERSION     =  0x00010017
+	VERSION_STRING  =  1.0
+	BASE_NAME       =  OemSSID
+	FILE_GUID       =  5B990069-AAF3-4ce8-93AE-533D0D30A56B
+	MODULE_TYPE     =  PEIM
+	ENTRY_POINT     =  OemSSIDInit
+
+[Sources]
+  OemSSID.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+
+
+[LibraryClasses]
+  PeimEntryPoint
+  AmiPeiLib
+  AmiCspLib
+  
+[Ppis] 
+  gEfiPeiReadOnlyVariable2PpiGuid    #EIP579964  
+             
+[Depex]
+  TRUE

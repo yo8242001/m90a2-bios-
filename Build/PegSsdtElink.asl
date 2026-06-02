@@ -1,0 +1,15 @@
+#if (NV_OP_SUPPORT == 1)
+include("../TpvNvs.asl")
+include("PegPowerResource.asl")
+include("NvdGPU.asl")
+include("NviGPU.asl")
+include("NvGC6v2.asl")
+include("NvGPS.asl")
+include("NvWmi.asl")
+#else
+include("../TpvNvs.asl")
+include("PegPowerResource.asl")
+include("AtidGPU.asl")
+include("AtiGPU.asl")
+include("AtiGDmisc.asl")
+#endif

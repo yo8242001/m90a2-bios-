@@ -1,0 +1,390 @@
+TOKEN
+    Name  = "LEMCSPLib_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable OEMCSPLib support in Project"
+End
+
+PATH
+    Name  = "LEMCSPLib_DIR"
+End
+
+MODULE
+    Help  = "Includes LEMBSPLib.mak to Project"
+    File  = "LemCspLibFiles\LemCspLibFiles.mak"
+End
+
+TOKEN
+    Name  = "LNV_SMBUS_BASE_ADDRESS"
+    Value  = "$(SMBUS_BASE_ADDRESS)"
+    Help  = "This token just effected before PCI Bus driver dispatched."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+#TOKEN
+#    Name  = "AssetID_ReadDaly"
+#    Value  = "1"
+#    Help  = "AssetID Smbus read cycle delay time 1 us."
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "AssetID_WriteDaly"
+#    Value  = "6000"
+#    Help  = "AssetID Smbus write cycle delay time 6000 us."
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name  = " ---- <<<<  Platform Select  >>>> ----"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "L_Intel_Platform"
+    Value  = "1"
+    Help  = "If you Intel platform, please set the token to true, or else to false."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_AMD_Platform"
+    Value  = "0"
+    Help  = "If you AMD platform, please set the token to true, or else to false."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_CPU_Grantley"
+    Value  = "0"
+    Help  = "If you NB chipset is Bearlake, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_SB_Wellsburg"
+    Value  = "0"
+    Help  = "If you SB chipset is ICH9, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_SOC_BayTrail"
+    Value  = "0"
+    Help  = "If you NB chipset is Bearlake, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_CPU_BroadWell"
+    Value  = "0"
+    Help  = "If you NB chipset is BroadWell, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_SB_WildcatPoint"
+    Value  = "0"
+    Help  = "If you SB chipset is WildcatPoint, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_CPU_SkyLake"
+    Value  = "1"
+    Help  = "If you NB chipset is BroadWell, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_CPU_Purley"
+    Value  = "0"
+    Help  = "If you NB chipset is BroadWell, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_Intel_CPU_Braswell"
+    Value  = "0"
+    Help  = "If you NB chipset is BroadWell, please set the token to true."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_AMD_CPU_Godaveri"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "L_AMD_CPU_Carrizo"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "            "
+    TokenType = Integer
+End
+
+ELINK
+    Name  = "LEMCSP_LIB_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_LEMCspLib_Packages"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_Grantley.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_CPU_Grantley" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_Wellsburg.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_SB_Wellsburg" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_BayTrail.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_SOC_BayTrail" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_BroadWell.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_CPU_BroadWell" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_WildcatPoint.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_SB_WildcatPoint" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_SkyLake.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_CPU_SkyLake" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_Purley.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_CPU_Purley" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_Braswell.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_Intel_CPU_Braswell" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_Carrizo.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_AMD_CPU_Carrizo" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMCSPLib_DIR)\LemCspLibFiles\L_Godaveri.C"
+    Parent  = "LEMCSP_LIB_FILES"
+    Token = "L_AMD_CPU_Godaveri" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiCRBPkg/AmiCRBPkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_CPU_Grantley" "=" "1"
+    Token = "L_Intel_SB_Wellsburg" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_SOC_BayTrail" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_CPU_BroadWell" "=" "1"
+    Token = "L_Intel_SB_WildcatPoint" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_CPU_SkyLake" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_CPU_Braswell" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_AMD_CPU_Carrizo" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_AMD_CPU_Godaveri" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_CPU_Purley" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiCRBPkg/AmiCRBPkg.dec"
+    Parent  = "ADDITIONAL_LEMCspLib_Packages"
+    Token = "L_Intel_CPU_Purley" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "INCLUDE_LEM_ASM_FILE_IN_SEC"
+    Value  = "1"
+    Help  = "Includes an ASM file and an eLink in SEC build process for OEM code modification:"
+    TokenType = Boolean
+End
+
+#ELINK
+#	Name  = "SECOEM_EarlyInit"
+#	Parent  = "SECCoreAtPowerOn"
+#	Help  = "OEM Early Init in SEC (before Cache as memory enabling)"
+#	SrcFile  = "OemSecInit.asm"
+#	Token = "INCLUDE_OEM_ASM_FILE_IN_SEC" "=" "1"
+#	InvokeOrder = AfterParent
+#End
+
+INFComponent
+    Name  = "LemSecLib"
+    File  = "LEMSECLib\LEMSECLib.inf"
+    Package  = "LenovoPkg"
+    ModuleTypes = "SEC"	
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoPkg.LemSecLib"
+    Override  = "IA32FamilyCpuPkg.SecCore"
+End
+
+#LibraryMapping
+#	Class  = "OemSecLib"
+#	Instance  = "LenovoPkg.OemSecLib"
+#	Override  = "IA32FamilyCpuPkg.SecCore"
+#End
+
+#INFComponent
+#    Name  = "OemPortLinkLib"
+#    File  = "OEMPortLinkLib\OEMPortLinkLib.inf"
+#    Package  = "LenovoPkg"
+#    ModuleTypes = "BASE" 
+#End
+
+#LibraryMapping
+#    Class  = "NULL"
+#    Instance  = "LenovoPkg.OemPortLinkLib"
+#    Override  = "AmiModulePkg.NvramPei"
+#End
+
+INFComponent
+    Name  = "LemCspLib"
+    File  = "../../../Build/LemCspLib.inf"
+    Package  = "LenovoPkg"
+End
+
+INFComponent
+    Name  = "LemCspLib32"
+    File  = "../../../Build/LemCspLib32.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping 
+    Class  = "LEMCSPLib"
+    Instance  = "LenovoPkg.LemCspLib32"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+LibraryMapping 
+    Class  = "LEMCSPLib"
+    Instance  = "LenovoPkg.LemCspLib"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End
+

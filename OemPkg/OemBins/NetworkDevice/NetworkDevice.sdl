@@ -1,0 +1,110 @@
+TOKEN
+	Name  = "NetworkDevice_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Network Device support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+        Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+
+PATH
+	Name  = "NetworkDevice_DIR"
+End
+
+INFComponent
+	Name  = "NetworkDevice"
+	File  = "NetworkDevice.inf"
+	Package  = "OemPkg"
+	ModuleTypes  = "UEFI_DRIVER"
+End
+
+PCIDEVICE
+	Title = "OnBoard LAN RTL"
+	Parent = "PCIE Root Port #5"
+	Attribute = "0x0"
+	Dev_type = "PciDevice"
+	Dev = 00h
+	Fun = 00h
+	GPEbit = 00h
+	SleepNum = 05h
+	ROMFile = "OemPkg\OemBins\NetworkDevice\rtegpxe_M90a.lom"
+	IntA = LNKA; 16
+	IntB = LNKB; 17
+	IntC = LNKC; 18
+	IntD = LNKD; 19
+	DeviceType = OnBoard
+	PCIBusSize = 32bit
+	OptionROM = Yes
+	ROMMain = No
+	PCIExpress = Yes
+	LegacyRom = Yes
+	ROMSectionGuid = "50433ee3-4d05-49d1-b3f5-ea9850b34408"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. >>*
+##In case of, use CRB driver, since ODM didn't provide driver
+PCIDEVICE	# Disable PCH Onchip Network device
+    Title  = "Gbe Controller"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 01fh
+    Fun  = 06h
+    SleepNum  = 01h
+    ROMFile  = "AmiChipsetModulePkg/LegacyRom/Pxe/GbE_OR.BIN"
+    #ROMFile  = "OemPkg/OemBins/NetworkDevice/BA0114L2.LOM"
+    IntA =  LNKA; 16
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    OptionROM = Yes
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+    LegacyRom = Yes
+    FFSFileName  = "ROM Storage"
+    ROMSectionGuid  = "50339d20-c90a-4bb2-9aff-d8a11b23bc15"
+    Disable = Yes
+End
+
+TOKEN
+    Name  = "GBE_EFI_FILE_PATH"
+    Value  = "CrbPkg/IntelGigabitLan.efi"
+    #Value  = "OemPkg/OemBins/NetworkDevice/E0023X7.EFI"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "GBE X64 EFI File name and path"
+End
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. <<*
+
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. >>*
+##LEM sample disabled item
+TOKEN
+    Name  = "IntelGigabitLan_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel Gigabit Lan network chip support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. <<*
+
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. >>*
+##DIDVID porting
+ELINK
+    Name  = '0x15F98086,'
+    Parent  = "OnBoardLanDidVidList"
+    Help  = "Just A Lenovo Sample"
+    InvokeOrder = AfterParent
+End
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. <<*
+
+ELINK
+    Name  = '0x816810EC,'
+    Parent  = "OnBoardLanDidVidList"
+    Help  = "Just A Lenovo Sample"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,129 @@
+TOKEN
+    Name  = "Pch_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Pch Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchPciBdfLib"
+    File  = "BasePchPciBdfLib/BasePchPciBdfLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchPciBdfLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchPciBdfLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchCycleDecodingLib"
+    File  = "PeiDxeSmmPchCycleDecodingLib/PeiDxeSmmPchCycleDecodingLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchCycleDecodingLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchCycleDecodingLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchInfoLibTgl"
+    File  = "PeiDxeSmmPchInfoLib/PeiDxeSmmPchInfoLibTgl.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchInfoLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchInfoLibTgl"
+End
+
+INFComponent
+    Name  = "PeiPchPolicyLib"
+    File  = "PeiPchPolicyLib/PeiPchPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchPolicyLib"
+End
+
+INFComponent
+    Name  = "PeiPchSmmControlLib"
+    File  = "PeiPchSmmControlLib/PeiPchSmmControlLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchSmmControlLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchSmmControlLib"
+End
+
+INFComponent
+    Name  = "PeiPchSmmControlLibNull"
+    File  = "PeiPchSmmControlLibNull/PeiPchSmmControlLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "SecPchLib"
+    File  = "SecPchLib/SecPchLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SecPchLib"
+    Instance  = "ClientOneSiliconPkg.SecPchLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "SecPchLibFsp"
+    File  = "SecPchLib/SecPchLibFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SecPchLib"
+    Instance  = "ClientOneSiliconPkg.SecPchLibFsp"
+    Arch  = "IA32"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseResetSystemLib"
+    File  = "BaseResetSystemLib/BaseResetSystemLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "ClientOneSiliconPkg.BaseResetSystemLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "ClientOneSiliconPkg.BaseResetSystemLib"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC PEI_CORE"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "DxePchPolicyLib"
+    File  = "DxePchPolicyLib/DxePchPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "DxePchPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxePchPolicyLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

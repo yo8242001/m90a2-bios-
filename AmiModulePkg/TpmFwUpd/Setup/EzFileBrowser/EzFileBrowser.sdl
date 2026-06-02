@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "EzFmpUpdFileBrowser_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable FileExplorerLite support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH   = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "EzFmpUpdFileBrowser_DIR"
+End
+
+ELINK
+    Name  = "EzFileBrowserDecideEnterSetup,"
+    Parent  = "ProcessEnterSetupHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EzFmpUpdFileBrowser_DIR)/EzFeSetupBrowserTseHook.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EzFmpUpdFileBrowser_DIR)/EzFeSetupBrowser.h"
+    Parent  = "AMITSE_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "EzFileBrowser"
+    File  = "EzFileBrowser.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+

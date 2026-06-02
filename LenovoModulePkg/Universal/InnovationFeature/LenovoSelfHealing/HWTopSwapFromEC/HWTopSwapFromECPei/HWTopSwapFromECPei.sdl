@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "HWTopSwapFromECPei_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PerformanceMeasurementPei support in the project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "HWTopSwapFromEC_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "HWTopSwapFromECPei"
+    File  = "HWTopSwapFromECPei.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.HWTopSwapFromECPei"
+    Override  = "AmiModulePkg.StatusCodePei"
+End
+

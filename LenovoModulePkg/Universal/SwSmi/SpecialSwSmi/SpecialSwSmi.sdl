@@ -1,0 +1,34 @@
+TOKEN
+	Name  = "SpecialSwSmi_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable SpecialSwSmi support in Project"
+End
+
+PATH
+    Name  = "Lenovo_Special_SwSmi_DIR"
+End
+
+TOKEN
+    Name  = "ChassisIntrusion_SW_SMI_VALUE"
+    Value  = "0x534DDF20"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(ChassisIntrusion_SW_SMI_VALUE),"
+    Parent  = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LenovoSpecialSwSmi"
+    File  = "LenovoSpecialSwSmi.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

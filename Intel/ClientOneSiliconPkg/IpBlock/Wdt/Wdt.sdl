@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "Wdt_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Wdt RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "OC_WDT_ENABLE"
+    Value  = "1"
+    Help  = "Main switch to enable Wdt in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "WdtDxe"
+    File  = "Dxe/WdtDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+    Name  = "PcdOcWdtEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "OC_WDT_ENABLE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdOcWdtEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "OC_WDT_ENABLE" "=" "0"
+End

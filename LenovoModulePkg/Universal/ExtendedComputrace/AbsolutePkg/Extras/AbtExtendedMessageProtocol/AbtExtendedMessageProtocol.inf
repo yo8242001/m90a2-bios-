@@ -1,0 +1,49 @@
+## @file
+#
+# Example/Test Driver for ExtendedMessageProtocol.
+#
+# Copyright (c) 2018 Absolute Software Corporation. All rights reserved.
+# Reproduction or transmission in whole or in part, in any form or by any means,
+# electronic, mechanical or otherwise, is prohibited without the prior written
+# consent of the copyright owner.
+##
+
+[Defines]
+  INF_VERSION               = 0x00010005
+  BASE_NAME                 = AbtExtendedMessageProtocol
+  FILE_GUID                 = 9D933189-EEE7-457C-981E-581C1A639FC3
+  MODULE_TYPE               = DXE_DRIVER
+  VERSION_STRING            = 1.0
+  ENTRY_POINT               = EntryPoint
+
+[Packages]
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  LenovoModulePkg/Universal/ExtendedComputrace/AbsolutePkg/AbsolutePkg.dec
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  LenovoPkg\LenovoPkg.dec
+[Sources]
+  AbtExtendedMessageProtocol.c
+
+[LibraryClasses]
+  MemoryAllocationLib
+  BaseLib
+  UefiLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiDriverEntryPoint
+  BaseMemoryLib
+  DebugLib
+  AmiDxeLib
+[Protocols]
+  gAbtExtendedMessageProtocolGuid
+  
+[Guids]
+  gLenovoGlobalSmiFlashSaveVarGuid
+  gAmiTseSetupVarGuid
+  gAbtVendorGuid
+[Depex]
+   gEfiVariableWriteArchProtocolGuid AND
+  gEfiVariableArchProtocolGuid
+

@@ -1,0 +1,53 @@
+ ## @file
+ #**********************************************************************
+ #**********************************************************************
+ #**                                                                  **
+ #**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+ #**                                                                  **
+ #**                       All Rights Reserved.                       **
+ #**                                                                  **
+ #**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+ #**                                                                  **
+ #**                       Phone: (770)-246-8600                      **
+ #**                                                                  **
+ #**********************************************************************
+ #**********************************************************************
+ ##
+ 
+ [Defines]
+ DEC_SPECIFICATION              = 0x00010005
+ PACKAGE_NAME                   = IntelFitPkg
+ PACKAGE_GUID                   = 934A78FA-ED23-4C8C-B274-2815733164C6
+ PACKAGE_VERSION                = 0.1
+ 
+[Includes]
+
+
+[LibraryClasses]
+ 
+ 
+[Guids]
+  gIntelFitPkgTokenSpaceGuid = {0x81ee6f8b,0x0e8d,0x4110,{0xbb,0xa4,0x0a,0xb3,0x38,0xdf,0x54,0x36}}
+  
+[Protocols]
+    
+[Ppis]  
+  gIntelFitPkgVerifyFailGuid = {0x745de80c, 0xab06, 0x44d1, {0x80, 0x58, 0x54, 0x39, 0xdf, 0x51, 0xb3, 0xf1}}
+  gIntelFitPkgVerifyFailFvMainGuid = {0x3fe93c98, 0x3304, 0x4755, {0xb7, 0x50, 0x4f, 0xb2, 0x9d, 0x89, 0x62, 0x3d}}
+  gIntelFitPkgVerifyFailFvAreaGuid = {0x9b943775, 0x5649, 0x47c4, {0x94, 0x87, 0x31, 0x76, 0xd5, 0x30, 0x11, 0x62}}
+  gIntelFitPkgVerifyFailFvAmGuid = {0x735efcae, 0xead4, 0x4fc6, {0x85, 0xba, 0xd8, 0x4a, 0xc3, 0x9f, 0x47, 0xab}}
+  
+[PcdsFixedAtBuild]
+
+  
+[PcdsDynamic]
+  gIntelFitPkgTokenSpaceGuid.PcdBtgHeap|0x0|UINT32|0x20000017
+  gIntelFitPkgTokenSpaceGuid.PcdBtgHeapSize|0x4000|UINT32|0x20000018
+  gIntelFitPkgTokenSpaceGuid.PcdBtgFirstDesc|0x0|UINT32|0x20000019
+  gIntelFitPkgTokenSpaceGuid.PcdBtgCurDesc|0x0|UINT32|0x20000024
+#  gIntelFitPkgTokenSpaceGuid.PcdBtgMaxAddrReached|0x0|UINT32|0x20000020
+
+
+[PcdsDynamicEx]
+  gIntelFitPkgTokenSpaceGuid.PcdFaultTolerancePublishOriFvFlag|0x0|UINT8|0x20000025
+  gIntelFitPkgTokenSpaceGuid.PcdBtgCheckMeSvnFlag|0x0|UINT8|0x20000026

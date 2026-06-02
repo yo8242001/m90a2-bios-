@@ -1,0 +1,925 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Security_FormSet.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Security_FormSet.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Security_FormSet.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Security
+//**********************************************************************
+#ifdef SECURITY_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+		//
+		// Define controls to be added to the main page of the formset
+		//
+        suppressif NOT ideqval AMITSESETUP.AdminPassword == 0;
+        text
+        help = STRING_TOKEN(STR_NULL_STRING),
+        text = STRING_TOKEN(STR_SUPERVISOR_PASSWORD_STATUS_PROMPT),
+        text = STRING_TOKEN(STR_SUPERVISOR_PASSWORD_NOT_INSTALLED),
+        flags = 0,
+        key = 0;
+        endif;
+
+        suppressif ideqval AMITSESETUP.AdminPassword == 0;
+        text
+        help = STRING_TOKEN(STR_NULL_STRING),
+        text = STRING_TOKEN(STR_SUPERVISOR_PASSWORD_STATUS_PROMPT),
+        text = STRING_TOKEN(STR_SUPERVISOR_PASSWORD_INSTALLED),
+        flags = 0,
+        key = 0;
+        endif;
+
+        suppressif NOT ideqval AMITSESETUP.UserPassword == 0;
+        text
+        help = STRING_TOKEN(STR_NULL_STRING),
+        text = STRING_TOKEN(STR_USER_PASSWORD_STATUS_PROMPT),
+        text = STRING_TOKEN(STR_USER_PASSWORD_NOT_INSTALLED),
+        flags = 0,
+        key = 0;
+        endif;
+
+        suppressif ideqval AMITSESETUP.UserPassword == 0;
+        text
+        help = STRING_TOKEN(STR_NULL_STRING),
+        text = STRING_TOKEN(STR_USER_PASSWORD_STATUS_PROMPT),
+        text = STRING_TOKEN(STR_USER_PASSWORD_INSTALLED),
+        flags = 0,
+        key = 0;
+        endif;
+
+        #if LEM_SMP_SUPPORT
+//EIP592090 [USI][Lenovo-AIO][M90a-2]"Set System Management Password" should be hidden >>*
+#if defined Project_Type && Project_Type == 0      
+        suppressif NOT ideqval AMITSESETUP.SystemPassword == 0;
+        text
+        help = STRING_TOKEN(STR_NULL_STRING),
+        text = STRING_TOKEN(STR_SYSTEM_PASSWORD_STATUS_PROMPT),
+        text = STRING_TOKEN(STR_SYSTEM_PASSWORD_NOT_INSTALLED),
+        flags = 0,
+        key = 0;
+        endif;
+
+        suppressif ideqval AMITSESETUP.SystemPassword == 0;
+        text
+        help = STRING_TOKEN(STR_NULL_STRING),
+        text = STRING_TOKEN(STR_SYSTEM_PASSWORD_STATUS_PROMPT),
+        text = STRING_TOKEN(STR_SYSTEM_PASSWORD_INSTALLED),
+        flags = 0,
+        key = 0;
+        endif;
+#endif
+//EIP592090 [USI][Lenovo-AIO][M90a-2]"Set System Management Password" should be hidden <<*         
+        #endif
+
+        SEPARATOR
+
+//\LenovoModulePkg\Universal\SpecialItemsSupport\FlashKeepSpecialItems.c
+    //when MFGDone not set
+    //for Runtime/Capsule flash
+    //    fisher: according to Factory demand ,keep setup items(default value) same as burn-in
+    //for recovery mode: special item-s always keep
+    
+    // high-light : please set MFGDone before test "SM3 Hash", or the setup item will flash to default in Runtime/Capsule flash (without PLDM) as Lenovo request
+    
+// EIP567553 Security Page Setup Layout >> --
+////Set Password Encryption Algorithm
+//    grayoutif NOT ideqval LNV_ANY_PASSWORD_PRESENT.Present == 0x00 ;
+//    grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//    grayoutif ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//        oneof varid     = SETUP_DATA.PasswordEncryptionAlgorithm,
+//            prompt      = STRING_TOKEN(STR_LEM_PASSWORD_ENCRYPTION_ALGORITHM),
+//            help        = STRING_TOKEN(STR_LEM_PASSWORD_ENCRYPTION_ALGORITHM_HELP),
+//            default     = LEM_SETUP_DEFAULT_PASSWORD_ENCRYPTION_ALGORITHM,
+//            option text = STRING_TOKEN(PASSWORD_ENCRYPTION_ALGORITHM_SHA256), value = 0, flags = RESET_REQUIRED;
+//            option text = STRING_TOKEN(PASSWORD_ENCRYPTION_ALGORITHM_SM3), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+//        endoneof;
+//    endif ; //grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//    endif ; //grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//    endif ; //grayoutif ideqval LNV_ANY_PASSWORD_PRESENT.Present == 0x00 ;
+// EIP567553 Security Page Setup Layout << --
+
+#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+#if (LenovoEDU_SUPPORT)
+    suppressif ideqval LEM_EDU_SUPPORT.EduSupportFlag == 0x1;
+#endif
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.SetSvp == S_SVP_N AND
+                  ideqval PASS_OPERATION_PRIVILEGE.ChgSvp== C_SVP_N ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                password varid = AMITSESETUP.AdminPassword,
+                    prompt = STRING_TOKEN(STR_LEM_SUPER_PASSWORD),
+                    help = STRING_TOKEN(STR_LEM_SUPER_PASSWORD_HELP),
+                    flags = INTERACTIVE,
+                    key = LEM_PAP_KEY,
+                    minsize = 0,
+                    maxsize = SETUP_PASSWORD_LENGTH,
+                    encoding = 1,
+                endpassword;
+            endif ;
+        endif;  // grayout
+#if (LenovoEDU_SUPPORT)
+    endif;
+#endif        
+#endif  //#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1)
+//LEM_D201800516_CZ_CusPSWMode Start
+
+    suppressif TRUE;
+      grayoutif  ideqval SETUP_DATA.CustomPasswordMode == 1;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                oneof varid = SETUP_DATA.CustomPasswordMode,
+                    prompt = STRING_TOKEN(STR_CUSTOM_PASSWORD_MODE),
+                    help = STRING_TOKEN(STR_PASSWORD_COUNT_EXCEEDED_ERROR_HELP),
+                    default     = LEM_SETUP_DEFAULT_CUSTOM_PASSWORD_MODE,
+                    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_DISABLED ),  value = 0, flags = RESET_REQUIRED;
+                endoneof;
+            endif ;
+        endif ;
+      endif;
+    endif;
+    
+     suppressif ideqval SETUP_DATA.CustomPasswordMode == 0 ;
+     grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+     grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+          oneof varid     = SETUP_DATA.MaxPasswordRetry,
+              prompt      = STRING_TOKEN(STR_MAX_ADMIN_PASSWORD_ATTEMPTS),
+              help        = STRING_TOKEN(STR_MAX_ADMIN_PASSWORD_ATTEMPTS_HELP),
+              default     = LEM_SETUP_DEFAULT_MAX_ADMIN_PASSWORD_ATTEMPTS,
+              option text = STRING_TOKEN(STR_ONE), value = 1, flags =   RESET_REQUIRED;
+              option text = STRING_TOKEN(STR_THREE), value = 3, flags =  RESET_REQUIRED;    
+              option text = STRING_TOKEN(STR_HUNDRED), value = 0, flags =  RESET_REQUIRED;
+              option text = STRING_TOKEN(STR_UNLIMITED), value = 2, flags = RESET_REQUIRED;
+          endoneof;
+    endif ;
+    endif;
+    endif;  
+    
+    suppressif ideqval SETUP_DATA.CustomPasswordMode == 0 ;
+    grayoutif  NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        oneof varid     = SETUP_DATA.PasswordChangeTime,
+              prompt      = STRING_TOKEN(STR_PASSWORD_CHANGE_TIME),
+              help        = STRING_TOKEN(STR_PASSWORD_CHANGE_TIME_HELP),
+              default     = LEM_SETUP_DEFAULT_PASSWORD_CHANGE_TIME,
+              option text = STRING_TOKEN(STR_AFTER_REBOOT), value = 0, flags = RESET_REQUIRED;
+              option text = STRING_TOKEN(STR_IMMEDIATELY), value = 1, flags = RESET_REQUIRED;
+          endoneof;
+    endif ;
+    endif;
+    endif;  
+//LEM_D201800516_CZ_CusPSWMode End
+                    
+#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+#if (LenovoEDU_SUPPORT)
+    suppressif ideqval LEM_EDU_SUPPORT.EduSupportFlag == 0x1;
+#endif
+        grayoutif   ideqval PASS_OPERATION_PRIVILEGE.SetPop == S_POP_N AND
+                    ideqval PASS_OPERATION_PRIVILEGE.ChgPop == C_POP_N ;
+          grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01;
+              password varid = AMITSESETUP.UserPassword,
+                prompt = STRING_TOKEN(STR_LEM_USER_PASSWORD),
+                help = STRING_TOKEN(STR_LEM_USER_PASSWORD_HELP),
+                flags = INTERACTIVE,
+                key = LEM_POP_KEY,
+                minsize = 0,
+                maxsize = SETUP_PASSWORD_LENGTH,
+                encoding = 1,
+              endpassword;
+          endif ;
+        endif;
+#if (LenovoEDU_SUPPORT)
+         endif;
+#endif
+#endif  //#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+
+#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+#if LEM_SMP_SUPPORT
+//EIP592090 [USI][Lenovo-AIO][M90a-2]"Set System Management Password" should be hidden >>*
+#if defined Project_Type && Project_Type == 0
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.SetSmp == S_SMP_N AND
+                  ideqval PASS_OPERATION_PRIVILEGE.ChgSmp == C_SMP_N ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+              password varid = AMITSESETUP.SystemPassword,
+                prompt = STRING_TOKEN(STR_LEM_SYSTEM_PASSWORD),
+                help = STRING_TOKEN(STR_LEM_SYSTEM_PASSWORD_HELP),
+                flags = INTERACTIVE,
+                key = LEM_SMP_KEY,
+                minsize = 0,
+                maxsize = SETUP_PASSWORD_LENGTH,
+                encoding = 1,
+              endpassword;  
+            endif ;
+        endif;
+#endif
+//EIP592090 [USI][Lenovo-AIO][M90a-2]"Set System Management Password" should be hidden <<*        
+#endif
+#endif  //#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+
+#endif  //LEM_FORM_SET_ITEM
+
+#ifdef LEM_FORM_SET_GOTO_1
+#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+#if LEM_SMP_SUPPORT
+//EIP592090 [USI][Lenovo-AIO][M90a-2]"Set System Management Password" should be hidden >>*
+#if defined Project_Type && Project_Type == 0
+    goto SMP_ACCESS_CONTROL_POLICY_FORM_ID,
+        prompt  = STRING_TOKEN(STR_SMP_ACCESS_CONTROL_POLICY),
+        help    = STRING_TOKEN(STR_SMP_ACCESS_CONTROL_POLICY_HELP);
+#endif
+//EIP592090 [USI][Lenovo-AIO][M90a-2]"Set System Management Password" should be hidden <<*  
+// EIP567553 TAG Security Page Setup Layout >> ++
+#if defined LEM_HDDSECURITY_SUPPORT && LEM_HDDSECURITY_SUPPORT == 1
+  //HDD Password
+    suppressif (SECURITY_SUPPORT == 0);
+    suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;     
+    goto HDD_SEC_CONFIG_FORM_ID,
+        prompt  = STRING_TOKEN(STR_HDD_SEC_CONFIGURATION),
+        help    = STRING_TOKEN(STR_HDD_SEC_CONFIGURATION_HELP),
+        flags   = INTERACTIVE, key = AUTO_ID(HDD_SEC_CONFIGURATION);
+    endif;    //suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;
+    endif;    //suppressif (SECURITY_SUPPORT == 0);
+
+//Password Policies
+    goto PASSWORD_POLICY_FORM_ID,
+        prompt  = STRING_TOKEN(STR_PASSWORD_POLICY_CONFIGURATION),
+        help    = STRING_TOKEN(STR_PASSWORD_POLICY_CONFIGURATION_HELP);
+
+#endif  //#if defined LEM_HDDSECURITY_SUPPORT && LEM_HDDSECURITY_SUPPORT == 1
+// EIP567553 TAG Security Page Setup Layout << ++
+
+#endif
+#endif  //#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+#endif  //LEM_FORM_SET_GOTO_1
+
+#ifdef LEM_FORM_SET_ITEM_1
+#if !defined(LEM_SMP_SUPPORT) || (LEM_SMP_SUPPORT == 0)
+  suppressif TRUE ;
+#endif
+
+// EIP567553 TAG Security Page Setup Layout >> --
+//     //grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//     // ANY_PASSWORD_PRESENT Variable was defined in SM3 patch
+//   grayoutif NOT ideqval LNV_ANY_PASSWORD_PRESENT.Present == 0x00 ;
+//     grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//       oneof varid     = SETUP_DATA.SetMinimumPasswordLength, questionid = AUTO_ID(LEM_MINIMUM_PSW_LENGTH_CHANGE_KEY),
+//           prompt      = STRING_TOKEN(STR_SET_MINIMUM_PASSWORD_LENGTH),
+//           help        = STRING_TOKEN(STR_SET_MINIMUM_PASSWORD_LENGTH_HELP),
+//           default     = LEM_SETUP_DEFAULT_MINIMUM_PASSWORD_LENGTH,
+//           option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | INTERACTIVE | RESET_REQUIRED;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_FOUR_CHARACTERS),  value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_FIVE_CHARACTERS),  value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_SIX_CHARACTERS),   value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_SEVEN_CHARACTERS), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_EIGHT_CHARACTERS), value = 8, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_NINE_CHARACTERS),  value = 9, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_TEN_CHARACTERS),   value = 10, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_ELEVEN_CHARACTERS),value = 11, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_PASSWORD_LENGTH_TWELVE_CHARACTERS),value = 12, flags = RESET_REQUIRED | INTERACTIVE;
+//       endoneof;
+//     endif ;
+//   endif ;
+//   
+//   //grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//   // ANY_PASSWORD_PRESENT Variable was defined in SM3 patch 
+//   grayoutif NOT ideqval LNV_ANY_PASSWORD_PRESENT.Present == 0x00 ;
+//     grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//       oneof varid     = SETUP_DATA.SetStrongPassword, questionid = AUTO_ID(LEM_STRONG_PASSWORD_CHANGE_KEY),
+//           prompt      = STRING_TOKEN(STR_SET_STRONG_PASSWORD_SUPPORT),
+//           help        = STRING_TOKEN(STR_SET_STRONG_PASSWORD_SUPPORT_HELP),
+//           default     = LEM_SETUP_DEFAULT_SET_STRONG_PASSWORD,
+//           option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+//           option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | INTERACTIVE | RESET_REQUIRED;
+//       endoneof;
+//     endif ;
+//   endif ;
+//   
+// #if defined KeyboardLayouts_SUPPORT && KeyboardLayouts_SUPPORT == 1
+//   suppressif NOT ideqval LEM_POSTFLAG.LnvKbdLayoutSupported == 1;
+//   grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//     grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//       oneof varid = SETUP_DATA.KeyboardSelection,
+//         questionid = AUTO_ID(NOTIFY_KEYBOARD_LANGUAGE_CHANGE_KEY),
+//         prompt = STRING_TOKEN(STR_LEM_KEYBOARD_LAYOUT_SELECTION),
+//         help = STRING_TOKEN(STR_LEM_KEYBOARD_LAYOUT_SELECTION_HELP),
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[00] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_0), value = 0, flags = INTERACTIVE;
+//         endif
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[01] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_1), value = 1, flags = INTERACTIVE;
+//         endif
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[02] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_2), value = 2, flags = INTERACTIVE;
+//         endif
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[03] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_3), value = 3, flags = INTERACTIVE;
+//         endif
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[04] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_4), value = 4, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[05] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_5), value = 5, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[06] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_6), value = 6, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[07] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_7), value = 7, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[08] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_8), value = 8, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[09] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_9), value = 9, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[10] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_10), value = 10, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[11] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_11), value = 11, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[12] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_12), value = 12, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[13] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_13), value = 13, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[14] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_14), value = 14, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[15] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_15), value = 15, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[16] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_16), value = 16, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[17] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_17), value = 17, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[18] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_18), value = 18, flags = INTERACTIVE;
+//         endif
+//         
+//         suppressif ideqval KEYBOARDS_PRESENT.Present[19] == 0;
+//             option text = STRING_TOKEN(STR_KEYBOARD_19), value = 19, flags = INTERACTIVE;
+//         endif
+//      endoneof;
+//     endif ;
+//   endif ;
+//   endif ;   //suppressif NOT ideqval LEM_POSTFLAG.LnvKbdLayoutSupported == 1;
+// #endif  //#if defined KeyboardLayouts_SUPPORT && KeyboardLayouts_SUPPORT == 1
+//   
+//   grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgAclPolicy == C_ACL_P_Y ;
+//     grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//       grayoutif ideqval AMITSESETUP.AdminPassword == 0 ;
+//         oneof varid     = SETUP_DATA.AllowPPResetSVP,
+//             prompt      = STRING_TOKEN(STR_ALLOW_PHYSICAL_PRESENCE_RESET_SVP),
+//             help        = STRING_TOKEN(STR_ALLOW_PHYSICAL_PRESENCE_RESET_SVP_HELP),
+//             default     = LEM_SETUP_DEFAULT_PHYSICAL_PRESENCE_RESET_SVP,
+//             option text = STRING_TOKEN(STR_YES), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+//             option text = STRING_TOKEN(STR_NO), value = 0, flags = RESET_REQUIRED;    
+//         endoneof;
+//       endif ;
+//     endif ;
+//   endif ;
+// EIP567553 TAG Security Page Setup Layout << --
+
+#if !defined(LEM_SMP_SUPPORT) || (LEM_SMP_SUPPORT == 0)
+  endif ;
+#endif
+
+#if defined LEMSecureFlash_SUPPORT && LEMSecureFlash_SUPPORT == 1 
+      grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+          oneof varid     = SETUP_DATA.SecureRollBackPrevention,
+              prompt      = STRING_TOKEN(STR_LEM_SECURE_ROLLBACK_PREVENTION),
+              help        = STRING_TOKEN(STR_LEM_SECURE_ROLLBACK_PREVENTION_HELP),
+              default     = LEM_SETUP_DEFAULT_SECURE_ROLLBACK_PREVENTION,
+              option text = STRING_TOKEN(STR_YES), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+              option text = STRING_TOKEN(STR_NO), value = 0, flags = RESET_REQUIRED;    
+          endoneof;
+        endif ;
+      endif;
+#endif  //#if defined LEMSecureFlash_SUPPORT && LEMSecureFlash_SUPPORT == 1 
+       
+// EIP567553 TAG Security Page Setup Layout >> --
+//#if defined OEMPWDCK_WRAPPER_SUPPORT && OEMPWDCK_WRAPPER_SUPPORT == 1
+//            grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//              grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//                oneof varid  = SETUP_DATA.Flashing_Check_PAP_Enable,
+//                prompt        = STRING_TOKEN(STR_LNVPAP_CHK_ENABLE),
+//                help          = STRING_TOKEN(STR_LNVPAP_CHK_ENABLE_HELP),
+//                default     = LEM_SETUP_DEFAULT_BIOS_FLASH_CHECK_ADMIN_PASSWORD,
+//                option text = STRING_TOKEN(STR_YES), value = 1, flags = RESET_REQUIRED;
+//                option text = STRING_TOKEN(STR_NO), value = 0, flags = MANUFACTURING | RESET_REQUIRED;    
+//                endoneof;
+//              endif ;
+//            endif;  // grayout
+//#endif  //#if defined OEMPWDCK_WRAPPER_SUPPORT && OEMPWDCK_WRAPPER_SUPPORT == 1
+// EIP567553 TAG Security Page Setup Layout << --
+
+//WFU_20150522_1 +
+#if SUPPORT_ESRT
+        suppressif ideqval ROM_HOLE_LOGO_STYLE.CNRomholeLogoType == 1;
+    	grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+    	   grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid = SETUP_DATA.WindowsUEFIFirmwareUpdate,
+                prompt  = STRING_TOKEN(STR_WFU),
+                help    = STRING_TOKEN(STR_WFU_HELP),
+                default     = LEM_SETUP_DEFAULT_WINDOWS_UEFI_FIRMWARE_UPDATE,
+                option text = STRING_TOKEN(STR_WFU_DISABLED),  value = 0, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_WFU_ENABLED),  value = 1, flags =  MANUFACTURING | RESET_REQUIRED;
+            endoneof;
+           endif ;
+        endif;
+        endif;   
+#endif
+//WFU_20150522_1 -
+
+// EIP567553 TAG Security Page Setup Layout >> --
+// #if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+//         grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//         grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//         oneof varid     = SETUP_DATA.ReqPOPonSystemBoot,
+//                     prompt      = STRING_TOKEN(STR_REQ_POP_SYSBOOT_RST),
+//                     help        = STRING_TOKEN(STR_REQ_POP_SYSBOOT_RST_HELP),
+//                     default     = LEM_SETUP_DEFAULT_REQ_POP_SYSBOOT,
+//                     option text = STRING_TOKEN(STR_YES), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+//                     option text = STRING_TOKEN(STR_NO), value = 0, flags = RESET_REQUIRED;
+//         endoneof;
+//         endif ;
+//         endif;
+//         
+//         grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//         grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//         oneof varid     = SETUP_DATA.ReqPOPonRstQuestion,
+//                     prompt      = STRING_TOKEN(STR_REQ_POP_RST),
+//                     help        = STRING_TOKEN(STR_REQ_POP_RST_HELP),
+//                     default     = LEM_SETUP_DEFAULT_REQ_POP_REBOOT,
+//                     option text = STRING_TOKEN(STR_YES), value = 1, flags = RESET_REQUIRED;
+//                     option text = STRING_TOKEN(STR_NO), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+//         endoneof;
+//         endif ;
+//         endif;   
+//     
+//         suppressif ideqval AMITSESETUP.AdminPassword == 0;
+//         grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//         grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//         oneof varid     = SETUP_DATA.POPChangeable,
+//                     prompt      = STRING_TOKEN(STR_POP_CHANGEABLE_BY_USER),
+//                     help        = STRING_TOKEN(STR_POP_CHANGEABLE_BY_USER_HELP),
+//                     default     = LEM_SETUP_DEFAULT_POP_CHANGEABLE_BY_USER,
+//                     option text = STRING_TOKEN(STR_YES), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+//                     option text = STRING_TOKEN(STR_NO), value = 0, flags = RESET_REQUIRED;
+//         endoneof;
+//         endif ;
+//         endif;
+//         endif;
+// #endif  //#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+// 
+// #if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+//     grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//       grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//         oneof varid = SETUP_DATA.ReqPapBeforePopupMenu,
+//             prompt = STRING_TOKEN(STR_REQ_PAP_BEFORE_POPUP),
+//             help = STRING_TOKEN(STR_REQ_PAP_BEFORE_POPUP_HELP),
+//             default     = LEM_SETUP_DEFAULT_REQ_PAP_BEFORE_POPUP,
+//             option text = STRING_TOKEN(STR_NO), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+//             option text = STRING_TOKEN(STR_YES),  value = 1, flags = RESET_REQUIRED;
+//         endoneof;
+//       endif ;
+//     endif;
+// #endif  //#if defined LEMPapPop_SUPPORT && LEMPapPop_SUPPORT == 1
+// EIP567553 TAG Security Page Setup Layout << --
+
+#if defined SmartUsbFunction_SUPPORT && SmartUsbFunction_SUPPORT == 1
+            grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid     = SETUP_DATA.UsbMassAccessProtection,\
+                prompt      = STRING_TOKEN(STR_USB_MASS_ACCESS_PROTECTION),\
+                help        = STRING_TOKEN(STR_USB_MASS_ACCESS_PROTECTION_HELP),\
+                default     = LEM_SETUP_DEFAULT_SMART_USB_PROTECTION,
+                option text = STRING_TOKEN(STR_DISABLED_NO),  value = 0, flags = MANUFACTURING | RESET_REQUIRED;\
+                option text = STRING_TOKEN(STR_USB_MASS_READ_ONLY), value = 1, flags = RESET_REQUIRED;\
+                option text = STRING_TOKEN(STR_USB_MASS_ACCESS_DENIED), value = 2, flags = RESET_REQUIRED;\
+            endoneof;
+            endif ;
+            endif;
+#endif  //#if defined SmartUsbFunction_SUPPORT && SmartUsbFunction_SUPPORT == 1
+
+//tinglu Securewipe>>
+#if defined LenovoSecureWipe_SUPPORT && LenovoSecureWipe_SUPPORT == 1
+                grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+            grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                      ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. >>
+#if LEM_SMP_SUPPORT
+            grayoutif NOT ideqval AMITSESETUP.SystemPassword == 0;
+#endif                  
+                oneof varid  = SETUP_DATA.SecureWipeEnable,
+                    prompt      = STRING_TOKEN(STR_SECURE_WIPE_ENABLE),
+                    help        = STRING_TOKEN(STR_SECURE_WIPE_ENABLE_HELP),
+                    default     = LEM_SETUP_DEFAULT_LENOVO_SECURE_WIPE,
+                    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+                endoneof;
+#if LEM_SMP_SUPPORT
+            endif ; //AMITSESETUP.SystemPassword == 0   
+#endif
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. <<  
+endif ;     
+            endif ;
+        endif;  // grayout
+#endif  //#if LenovoSecureWipe_SUPPORT && LenovoSecureWipe_SUPPORT == 1
+//tinglu Securewipe<<
+
+#if defined UefiDiagnostic_SUPPORT && UefiDiagnostic_SUPPORT == 1
+        suppressif TRUE;  //Always hidden this item.. 
+            oneof varid     = SETUP_DATA.PcDoctorSupport,
+                prompt      = STRING_TOKEN(STR_PCDOCTOR_FUNCTION_SUPPORT),
+                help        = STRING_TOKEN(STR_PCDOCTOR_FUNCTION_SUPPORT),
+                default     = LEM_SETUP_DEFAULT_PCDOCTOR_FUNCTION,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+            endoneof;
+        endif;
+#endif
+
+#if defined SetupLoadDefault_SUPPORT && SetupLoadDefault_SUPPORT == 1
+        suppressif TRUE;  //Always hidden this item.. 
+        //suppressif ideqval SETUP_LOAD_DEFAULT_VAR.SLD_Flag == 0;                 
+            oneof varid  = SETUP_LOAD_DEFAULT_VAR.SLD_Flag,
+                prompt      = STRING_TOKEN(STR_SETUP_LOAD_DEFAULT_ENABLE),
+                help        = STRING_TOKEN(STR_SETUP_LOAD_DEFAULT_ENABLE_HELP),
+                default     = LEM_SETUP_DEFAULT_SETUP_LOAD_DEFAULT,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING; 
+             endoneof; 
+        endif;  // suppress
+#endif  //#if defined SetupLoadDefault_SUPPORT && SetupLoadDefault_SUPPORT == 1
+
+        SEPARATOR//J4522C+
+#endif  //LEM_FORM_SET_ITEM_1
+
+
+#ifdef LEM_FORM_SET_GOTO
+
+// EIP567553 TAG Security Page Setup Layout >> --
+// #if defined LEM_HDDSECURITY_SUPPORT && LEM_HDDSECURITY_SUPPORT == 1
+// #if (SECURITY_SUPPORT == 0 )
+//     suppressif TRUE;
+// #endif
+//     suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;     
+//     goto HDD_SEC_CONFIG_FORM_ID,
+//         prompt  = STRING_TOKEN(STR_HDD_SEC_CONFIGURATION),
+// //LEM_D20140616_CZ_SetupLayoutUpdate start
+//         help    = STRING_TOKEN(STR_HDD_SEC_CONFIGURATION_HELP),
+//         flags   = INTERACTIVE, key = AUTO_ID(HDD_SEC_CONFIGURATION);
+// //LEM_D20140616_CZ_SetupLayoutUpdate End
+//     endif;    //uppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;
+// #if (SECURITY_SUPPORT == 0 )
+//     endif;
+// #endif
+// #endif  //#if defined LEM_HDDSECURITY_SUPPORT && LEM_HDDSECURITY_SUPPORT == 1
+// EIP567553 TAG Security Page Setup Layout << --
+
+#if defined FINGER_PRINT_SUPPORT && FINGER_PRINT_SUPPORT == 1
+    suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;         
+        goto LEM_FINGER_PRINT_FORM_ID, 
+            prompt = STRING_TOKEN(STR_UPEK_FP),
+            help = STRING_TOKEN(STR_UPEK_FP_TITLE);
+    endif;        
+#endif  //#if defined FINGER_PRINT_SUPPORT && FINGER_PRINT_SUPPORT == 1
+    
+#if defined ErrorLogSubFunction_SUPPORT && ErrorLogSubFunction_SUPPORT == 1
+        goto LEM_SMBIOS_MAIN_FORM, 
+        prompt  = STRING_TOKEN(STR_SMBIOS_LINKS_HEADER),
+        help    = STRING_TOKEN(STR_SMBIOS_EVENT_LOG_HELP);
+#endif  //#if defined ErrorLogSubFunction_SUPPORT && ErrorLogSubFunction_SUPPORT == 1
+
+#if defined SpecialItemsSupport_SUPPORT && SpecialItemsSupport_SUPPORT == 1
+    goto SECURE_BOOT_SUBMENU_FORM_ID,
+    prompt  = STRING_TOKEN(STR_LEM_SECURE_BOOT),
+    help    = STRING_TOKEN(STR_LEM_SECURE_BOOT_HELP),
+    flags   = INTERACTIVE, key = AUTO_ID(SECURE_BOOT_MENU_REFRESH);
+#endif
+    
+#if defined NETWORK_OFFLINE_LOCKER_SUPPORT && NETWORK_OFFLINE_LOCKER_SUPPORT == 1
+    suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;
+        goto NETWORK_OFFLINE_LOCKER_FORM_ID, 
+            prompt = STRING_TOKEN(STR_NETWORK_OFFLINE_LOCKER),    
+            help = STRING_TOKEN(STR_NETWORK_OFFLINE_LOCKER_HELP);
+    endif;        
+#endif  //#if defined NETWORK_OFFLINE_LOCKER_SUPPORT && NETWORK_OFFLINE_LOCKER_SUPPORT == 1
+
+//Computrace 1.0
+#if defined Computrace_SUPPORT && Computrace_SUPPORT == 1
+    
+        suppressif ideqval COMPUTRACE_STATE.PageHidden == 1 OR
+                   ideqval SETUP_DATA.ComputraceAction == 2;
+        goto COMPUTRACE_MODULE_ACTIVATION, 
+        prompt = STRING_TOKEN(STR_OEM_COMPUTRACE),    
+        help = STRING_TOKEN(STR_EMPTY);   
+        endif; 
+      
+#endif  //#if defined Computrace_SUPPORT && Computrace_SUPPORT == 1
+
+//Computrace 2.0
+#if 0 //defined Computrace_Version && Computrace_Version == 2
+//suppressif TRUE;
+//523DF4C5-289B-49BF-BFAE-5BA3B511F17B
+        suppressif ideqval ABT_SETUP_DATA.Option == 2;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        goto 
+            formsetguid = { 0x523DF4C5, 0x289B, 0x49BF, { 0xBF, 0xAE, 0x5B, 0xA3, 0xB5, 0x11, 0xF1, 0x7B } },
+            formid = 0001,
+            question = 0,
+            prompt = STRING_TOKEN(STR_OEM_COMPUTRACE),
+            help = STRING_TOKEN(STR_EMPTY);
+        endif;  //grayoutif
+        endif;  //suppressif
+#endif
+
+//EIP590324 [USI][Lenovo-AIO][M90a-2] "cfgwin" message has error. >>++
+// customized Computrace 2.0
+//Computrace Absolute Dynamic Page GUID
+//{ 0x523DF4C5, 0x289B, 0x49BF, { 0xBF, 0xAE, 0x5B, 0xA3, 0xB5, 0x11, 0xF1, 0x7B } }
+#if (defined Computrace_SUPPORT && Computrace_SUPPORT == 1) || (defined ExtendedComputrace_Support && ExtendedComputrace_Support == 1)
+        suppressif ideqval ABT_SETUP_DATA.Option == 2 OR
+                   ideqval COMPUTRACE_STATE.PageHidden == 1;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        goto COMPUTRACE2_MODULE_ACTIVATION, 
+        prompt = STRING_TOKEN(STR_OEM_COMPUTRACE),    
+        help = STRING_TOKEN(STR_EMPTY);   
+        endif; 
+        endif;      
+#endif
+//EIP590324 [USI][Lenovo-AIO][M90a-2] "cfgwin" message has error. <<++
+
+
+#endif  //LEM_FORM_SET_GOTO
+
+#ifdef LEM_FORM_SET_ITEM_2
+
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT == 1
+//#if LENTCPA_SUPPORT
+//        suppressif ideqvallist SETUP_DATA.TpmHWPresent == 1 2 3;
+//#endif
+      suppressif NOT ideqval LEM_POSTFLAG.LEMDeviceGuardSupported == 1;
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+          grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                    ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. >>
+#if LEM_SMP_SUPPORT
+              grayoutif NOT ideqval AMITSESETUP.SystemPassword == 0;
+#endif      
+                    oneof varid = SETUP_DATA.LEMDeviceGuard, questionid = AUTO_ID(LEM_DEVICE_GUARD_KEY),
+                        prompt = STRING_TOKEN(STR_LEM_DEVICE_GUARD),
+                        help = STRING_TOKEN(STR_LEM_DEVICE_GUARD_HELP),
+                        default = DEFAULT_DEVICE_GUARD_ENABLE,
+                        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+                        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                    endoneof;
+#if LEM_SMP_SUPPORT
+              endif ; //AMITSESETUP.SystemPassword == 0  
+#endif
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. <<     
+            endif ;
+          endif ;
+        endif ;
+      endif;  //suppressif NOT ideqval LEM_POSTFLAG.LEMDeviceGuardSupported == 1;
+//#if LENTCPA_SUPPORT
+//        endif;  //suppressif ideqvallist SETUP_DATA.TpmHWPresent == 1 2 3;
+//#endif
+#endif  //#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT == 1
+
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT == 1
+//#if LENTCPA_SUPPORT
+//        suppressif NOT ideqvallist SETUP_DATA.TpmHWPresent == 1 2 3;
+//#endif
+        suppressif TRUE;  //Always hidden this item.. 
+//        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER; //OR ideqval AMITSESETUP.AdminPassword == 0;
+            oneof varid = SETUP_DATA.LEMCredentialGuard, questionid = AUTO_ID(LEM_CREDENTIAL_GUARD_KEY),
+                prompt = STRING_TOKEN(STR_LEM_CREDENTIAL_GUARD),
+                help = STRING_TOKEN(STR_LEM_CREDENTIAL_GUARD_HELP),
+                default = DEFAULT_CREDENTIAL_GUARD_ENABLE,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+            endoneof;
+//        endif;  //grayoutif
+        endif;
+//#if LENTCPA_SUPPORT
+//        endif;  //suppressif NOT ideqvallist SETUP_DATA.TpmHWPresent == 1 2 3;
+//#endif
+#endif  //#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT == 1
+
+#if defined LEM_E_LOCKER_SUPPORT && LEM_E_LOCKER_SUPPORT == 1
+//EIP590456 [USI][Lenovo-AIO][M90a-2] In Security page, "Electronic Lock" Item need be hidden >>*
+        suppressif TRUE;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                oneof varid = SETUP_DATA.LEMELock,
+                    prompt      = STRING_TOKEN(STR_E_LOKER),
+                    help        = STRING_TOKEN(STR_E_LOKER_HELP),
+                    default     = LEM_SETUP_DEFAULT_E_LOKER,
+                    option text = STRING_TOKEN(STR_E_LOCKER_LOCKED), value = 1, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_E_LOCKER_UNLOCKED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                endoneof;
+            endif ;
+        endif;  // grayout
+        endif;
+//EIP590456 [USI][Lenovo-AIO][M90a-2] In Security page, "Electronic Lock" Item need be hidden <<*        
+#endif  //#if defined LEM_E_LOCKER_SUPPORT && LEM_E_LOCKER_SUPPORT == 1
+
+#if defined LemChassisIntrusio_SUPPORT && LemChassisIntrusio_SUPPORT == 1
+        suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                oneof varid  = SETUP_DATA.Chassis_Intrusion_Enable,
+                    prompt      = STRING_TOKEN(STR_CHASSIS_INTRUSION_ENABLE),
+                    help        = STRING_TOKEN(STR_CHASSIS_INTRUSION_ENABLE_HELP),
+                    default     = LEM_SETUP_DEFAULT_COVER_TAMPER_DETECTED,
+                    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+                endoneof;      
+            endif ;
+        endif;  // grayout
+        endif;
+#endif  //#if defined LemChassisIntrusio_SUPPORT && LemChassisIntrusio_SUPPORT == 1
+
+#if defined ErrorMessage_SUPPORT && ErrorMessage_SUPPORT == 1
+        suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER;
+            grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof  varid  = SETUP_DATA.ConfigChangeDetectEnable,
+                prompt      = STRING_TOKEN(STR_CONFIG_CHANGE_DETECT_ENABLE),
+                help        = STRING_TOKEN(STR_CONFIG_CHANGE_DETECT_ENABLE_HELP),
+                default     = LEM_SETUP_DEFAULT_CONFIG_CHANGE_DETECT,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+            endoneof;   
+            endif ;
+            endif;
+        endif;
+
+// EIP567553 TAG Security Page Setup Layout >> --
+//         grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//             grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//              oneof varid = SETUP_DATA.Post0199ErrorEnable,
+//                 prompt = STRING_TOKEN(STR_PASSWORD_COUNT_EXCEEDED_ERROR),
+//                 help = STRING_TOKEN(STR_PASSWORD_COUNT_EXCEEDED_ERROR_HELP),
+//                 default     = LEM_SETUP_DEFAULT_PASSWORD_COUNT_EXCEEDED_ERROR,
+//                 option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+//                 option text = STRING_TOKEN(STR_DISABLED ),  value = 0, flags = RESET_REQUIRED;
+//              endoneof;
+//             endif ;
+//         endif;
+// 
+// EIP567553 TAG Security Page Setup Layout << --
+
+#endif  //#if defined ErrorMessage_SUPPORT && ErrorMessage_SUPPORT == 1
+
+#if defined LenovoLSE_SUPPORT && LenovoLSE_SUPPORT == 1
+        suppressif TRUE;  //Always hidden this item.. 
+        //suppressif ideqval LSE_SHOW_STYLE.LSEItemCtrl == 0;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                oneof varid = SETUP_DATA.LSE_Enable, questionid = AUTO_ID(LSE_DISABLE_DEFAULT_KEY),
+                    prompt      = STRING_TOKEN(STR_LSE),
+                    help        = STRING_TOKEN(STR_LSE_HELP),
+                    default     = LEM_SETUP_DEFAULT_LENOVE_SERVICE_ENGINE,
+                    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED; 
+                    option text = STRING_TOKEN(STR_LSE_PERMANENTLY_DISABLE), value = 2, flags = RESET_REQUIRED | INTERACTIVE;   
+                endoneof;
+            endif ;
+        endif;
+        endif;
+#endif  //#if defined LenovoLSE_SUPPORT && LenovoLSE_SUPPORT == 1
+
+//layout 1.2 >>
+//tinglu Securewipe>>
+//-#if defined LenovoSecureWipe_SUPPORT && LenovoSecureWipe_SUPPORT == 1
+//-        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//-            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//-                oneof varid  = SETUP_DATA.SecureWipeEnable,
+//-                    prompt      = STRING_TOKEN(STR_SECURE_WIPE_ENABLE),
+//-                    help        = STRING_TOKEN(STR_SECURE_WIPE_ENABLE_HELP),
+//-                    default     = 0,
+//-                    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+//-                    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+//-                endoneof;      
+//-            endif ;
+//-        endif;  // grayout
+//-#endif  //#if defined LemChassisIntrusio_SUPPORT && LemChassisIntrusio_SUPPORT == 1
+//-//tinglu Securewipe<<
+//layout 1.2 <<
+
+//EIP605467 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0407.>>++
+        suppressif TRUE;  //Always hidden this item.. 
+	  grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+            grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                      ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+                oneof varid = SETUP_DATA.SecureCorePCLevelThr,
+                    prompt      = STRING_TOKEN(STR_LEM_SECURE_CORE_PC_LEVEL3),
+                    help        = STRING_TOKEN(STR_LEM_SECURE_CORE_PC_LEVEL3_HELP),
+                    default     = LEM_SETUP_DEFAULT_SECURE_CORE_PC_LEVEL3,
+                    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED; 
+                endoneof;
+            endif ;
+      endif;
+        endif;
+//EIP605467 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0407.<<++
+#endif  //LEM_FORM_SET_ITEM_2
+
+#endif // SECURITY_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

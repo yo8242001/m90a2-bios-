@@ -1,0 +1,247 @@
+/**@file
+
+ @copyright
+  INTEL CONFIDENTIAL
+  Copyright 2019 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+//
+// Name: PciExpressGen3.uni
+//
+// Description: Intel PCI Express Gen3 String Definitions.
+//
+//**********************************************************************
+/=#
+
+//AMI_OVERRIDE_START >>> AmiPatchUni need to include "VFR.uni"
+#include "VFR.uni"
+//AMI_OVERRIDE_START <<< AmiPatchUni need to include "VFR.uni"
+#include "SaSetup.uni"
+
+//
+// PCI Express
+//
+#string STR_PCIE_GEN3_OPTIONS_FORM_TITLE        #language en-US "PCI Express Gen3 Configuration"
+#string STR_PCIE_GEN3_OPTIONS_FORM_HELP         #language en-US "PCI Express Gen3 Configuration settings"
+
+#string STR_PEG0_GENX_SUPPORT_PROMPT            #language en-US  "  Max Link Speed"
+#string STR_PEG0_GENX_SUPPORT_HELP              #language en-US  "Configure PEG 0:1:0 Max Speed"
+
+#string STR_PEG1_GENX_SUPPORT_PROMPT            #language en-US  "  Max Link Speed"
+#string STR_PEG1_GENX_SUPPORT_HELP              #language en-US  "Configure PEG 0:1:1 Max Speed"
+
+#string STR_PEG2_GENX_SUPPORT_PROMPT            #language en-US  "  Max Link Speed"
+#string STR_PEG2_GENX_SUPPORT_HELP              #language en-US  "Configure PEG 0:1:2 Max Speed"
+
+#string STR_PEG3_GENX_SUPPORT_PROMPT            #language en-US  "  Max Link Speed"
+#string STR_PEG3_GENX_SUPPORT_HELP              #language en-US  "Configure PEG 0:6:0 Max Speed"
+
+#string STR_PEG0_FORCE_XN_PROMPT                #language en-US "  Max Link Width"
+#string STR_PEG1_FORCE_XN_PROMPT                #language en-US "  Max Link Width"
+#string STR_PEG2_FORCE_XN_PROMPT                #language en-US "  Max Link Width"
+#string STR_PEG3_FORCE_XN_PROMPT                #language en-US "  Max Link Width"
+#string STR_PEG_FORCE_XN_HELP                   #language en-US "Force PEG link to retrain to X1/2/4/8"
+#string STR_PEG_FORCE_X1_PROMPT                 #language en-US "Force X1"
+#string STR_PEG_FORCE_X2_PROMPT                 #language en-US "Force X2"
+#string STR_PEG_FORCE_X4_PROMPT                 #language en-US "Force X4"
+#string STR_PEG_FORCE_X8_PROMPT                 #language en-US "Force X8"
+
+#string STR_PEG0_GEN3_EQ_PHASE2_PROMPT           #language en-US "  Gen3 Eq Phase 2"
+#string STR_PEG1_GEN3_EQ_PHASE2_PROMPT           #language en-US "  Gen3 Eq Phase 2"
+#string STR_PEG2_GEN3_EQ_PHASE2_PROMPT           #language en-US "  Gen3 Eq Phase 2"
+#string STR_PEG3_GEN3_EQ_PHASE2_PROMPT           #language en-US "  Gen3 Eq Phase 2"
+#string STR_DMI_GEN3_EQ_PHASE2_PROMPT           #language en-US "DMI Gen3 Eq Phase 2"
+#string STR_GEN3_EQ_PHASE2_HELP                 #language en-US "Perform Gen3 Equalization Phase 2"
+#string STR_EQ_PH2_PH3_INCONSISTENT_PROMPT      #language en-US "Phase 3 Eq must be Software or Static if Phase 2 is diabled"
+
+#string STR_PEG0_GEN3_EQ_PHASE3_METHOD_PROMPT   #language en-US "  Gen3 Eq Phase 3 Method"
+#string STR_PEG1_GEN3_EQ_PHASE3_METHOD_PROMPT   #language en-US "  Gen3 Eq Phase 3 Method"
+#string STR_PEG2_GEN3_EQ_PHASE3_METHOD_PROMPT   #language en-US "  Gen3 Eq Phase 3 Method"
+#string STR_PEG3_GEN3_EQ_PHASE3_METHOD_PROMPT   #language en-US "  Gen3 Eq Phase 3 Method"
+#string STR_DMI_GEN3_EQ_PHASE3_METHOD_PROMPT    #language en-US "DMI Gen3 Eq Phase 3 Method"
+#string STR_GEN3_EQ_PHASE3_METHOD_HELP          #language en-US "Select Method for Gen3 Equalization Phase 3"
+
+#string STR_PEG0_ASPM_L0S_PROMPT                #language en-US "    ASPM L0s"
+#string STR_PEG0_ASPM_L0S_HELP                  #language en-US "PEG0: Enable PCIe ASPM L0s."
+#string STR_PEG1_ASPM_L0S_PROMPT                #language en-US "    ASPM L0s"
+#string STR_PEG1_ASPM_L0S_HELP                  #language en-US "PEG1: Enable PCIe ASPM L0s."
+#string STR_PEG2_ASPM_L0S_PROMPT                #language en-US "    ASPM L0s"
+#string STR_PEG2_ASPM_L0S_HELP                  #language en-US "PEG2: Enable PCIe ASPM L0s."
+#string STR_PEG3_ASPM_L0S_PROMPT                #language en-US "    ASPM L0s"
+#string STR_PEG3_ASPM_L0S_HELP                  #language en-US "PEG3: Enable PCIe ASPM L0s."
+
+#string STR_PEG0_DE_EMPHASIS_PROMPT             #language en-US "  De-emphasis Control"
+#string STR_PEG1_DE_EMPHASIS_PROMPT             #language en-US "  De-emphasis Control"
+#string STR_PEG2_DE_EMPHASIS_PROMPT             #language en-US "  De-emphasis Control"
+#string STR_PEG3_DE_EMPHASIS_PROMPT             #language en-US "  De-emphasis Control"
+#string STR_PEG0_DE_EMPHASIS_HELP               #language en-US "PEG0: Configure the De-emphasis control on PEG"
+#string STR_PEG1_DE_EMPHASIS_HELP               #language en-US "PEG1: Configure the De-emphasis control on PEG"
+#string STR_PEG2_DE_EMPHASIS_HELP               #language en-US "PEG2: Configure the De-emphasis control on PEG"
+#string STR_PEG3_DE_EMPHASIS_HELP               #language en-US "PEG3: Configure the De-emphasis control on PEG"
+#string STR_6DB_STRING                          #language en-US "-6 dB"
+#string STR_35DB_STRING                         #language en-US "-3.5 dB"
+
+#string STR_PEG0_SLOT_POWER_LIMIT_VALUE_PROMPT  #language en-US "  PEG0 Slot Power Limit Value"
+#string STR_PEG1_SLOT_POWER_LIMIT_VALUE_PROMPT  #language en-US "  PEG1 Slot Power Limit Value"
+#string STR_PEG2_SLOT_POWER_LIMIT_VALUE_PROMPT  #language en-US "  PEG2 Slot Power Limit Value"
+#string STR_PEG3_SLOT_POWER_LIMIT_VALUE_PROMPT  #language en-US "  PEG3 Slot Power Limit Value"
+#string STR_PEG_SLOT_POWER_LIMIT_VALUE_HELP     #language en-US "Sets the upper limit on power supplied by slot. Power limit (in Watts) is calculated by multiplying this value by the Slot Power Limit Scale. Values 0-255"
+
+#string STR_PEG0_SLOT_POWER_LIMIT_SCALE_PROMPT  #language en-US "  PEG0 Slot Power Limit Scale"
+#string STR_PEG1_SLOT_POWER_LIMIT_SCALE_PROMPT  #language en-US "  PEG1 Slot Power Limit Scale"
+#string STR_PEG2_SLOT_POWER_LIMIT_SCALE_PROMPT  #language en-US "  PEG2 Slot Power Limit Scale"
+#string STR_PEG3_SLOT_POWER_LIMIT_SCALE_PROMPT  #language en-US "  PEG3 Slot Power Limit Scale"
+#string STR_PEG_SLOT_POWER_LIMIT_SCALE_HELP     #language en-US "Select the scale used for the Slot Power Limit Value."
+#string STR_POWER_LIMIT_SCALE_1_0X_STRING       #language en-US "1.0x"
+#string STR_POWER_LIMIT_SCALE_0_1X_STRING       #language en-US "0.1x"
+#string STR_POWER_LIMIT_SCALE_0_01X_STRING      #language en-US "0.01x"
+#string STR_POWER_LIMIT_SCALE_0_001X_STRING     #language en-US "0.001x"
+
+#string STR_PEG0_SLOT_NUMBER_PROMPT             #language en-US "  PEG0 Physical Slot Number"
+#string STR_PEG1_SLOT_NUMBER_PROMPT             #language en-US "  PEG1 Physical Slot Number"
+#string STR_PEG2_SLOT_NUMBER_PROMPT             #language en-US "  PEG2 Physical Slot Number"
+#string STR_PEG3_SLOT_NUMBER_PROMPT             #language en-US "  PEG3 Physical Slot Number"
+#string STR_PEG_SLOT_NUMBER_HELP                #language en-US "Set the physical slot number attached to this Port. The number has to be globally unique within the chassis. Values  0-8191"
+#string STR_PEG_SLOT_NUMBER_INCONSISTENT_PROMPT #language en-US "The selected slot number conflicts with other PEG."
+
+#string STR_PEG_GEN3_FORCE_PRESET_SEARCH_PROMPT #language en-US "  Always Attempt SW EQ"
+#string STR_PEG_GEN3_FORCE_PRESET_SEARCH_HELP   #language en-US "Always Attempt SW EQ, even it has been done once"
+
+#string STR_PEG_GEN3_PRESET_SEARCH_NUMBER_PROMPT #language en-US "  Number of Presets to test"
+#string STR_PEG_GEN3_PRESET_SEARCH_NUMBER_HELP   #language en-US "Choose between 7,3,5,8 and 0-9. Auto = current default (7,3,5,8)  Do not change from the default unless debugging."
+#string STR_PEG_GEN3_PRESET_SEARCH_BEST          #language en-US "7, 3, 5, 8"
+#string STR_PEG_GEN3_PRESET_SEARCH_ALL           #language en-US "0 - 9"
+
+#string STR_PEG_GEN3_ALLOW_GPIO_RESET_PROMPT    #language en-US "  Allow PERST# GPIO Usage"
+#string STR_PEG_GEN3_ALLOW_GPIO_RESET_HELP      #language en-US "Enable/Disable GPIO-based resets to PEG endpoint(s) during margin search, if needed"
+
+#string STR_PEG_GEN3_PRESET_SEARCH_ENABLE_VOC_PROMPT    #language en-US "  SW EQ Enable VOC"
+#string STR_PEG_GEN3_PRESET_SEARCH_ENABLE_VOC_HELP      #language en-US "Select Jitter & VOC test mode (default) or Jitter only test mode.  Auto will current default (Enabled)"
+#string STR_PEG_GEN3_PRESET_SEARCH_JITTER_VOC_MODE      #language en-US "Jitter & VOC Test Mode"
+#string STR_PEG_GEN3_PRESET_SEARCH_JITTER_ONLY_MODE     #language en-US "Jitter Only Test Mode"
+
+#string STR_PEG_GEN3_PRESET_SEARCH_DWELL_TIME_PROMPT    #language en-US "  Jitter Dwell Time"
+#string STR_PEG_GEN3_PRESET_SEARCH_DWELL_TIME_HELP      #language en-US "PEG Gen3 Preset Search dwell time [0..65535] in [usec]"
+#string STR_PEG_GEN3_PRESET_SEARCH_ERROR_TARGET_PROMPT  #language en-US "  Jitter Error Target"
+#string STR_PEG_GEN3_PRESET_SEARCH_ERROR_TARGET_HELP    #language en-US "The margin search error target value [1..65535]"
+#string STR_PEG_GEN3_VOC_DWELL_TIME_PROMPT              #language en-US "  VOC Dwell Time"
+#string STR_PEG_GEN3_VOC_DWELL_TIME_HELP                #language en-US "The VOC margin search dwell time [0..65535] in [usec]"
+#string STR_PEG_GEN3_VOC_ERROR_TARGET_PROMPT            #language en-US "  VOC Error Target"
+#string STR_PEG_GEN3_VOC_ERROR_TARGET_HELP              #language en-US "The VOC margin search error target value [1..65535]"
+
+#string STR_PEG_GENERATE_BDAT_MARGIN_PROMPT     #language en-US "Generate BDAT PEG Margin Data"
+#string STR_PEG_GENERATE_BDAT_MARGIN_HELP       #language en-US "Enable to generate BDAT PCIe margin tables"
+#string STR_PEG_BDAT_PORT_DATA_STRING           #language en-US "Generate Port Jitter Data"
+
+
+#string STR_PEG_IMR_PROMPT                     #language en-US  "PEG IMR"
+#string STR_PEG_IMR_HELP                       #language en-US  "Enable/Disable PEG IMR  PCIe IMR can either be enabled on the SA or PCH but not both simultaneously"
+#string STR_PEG_IMR_SIZE_PROMPT                #language en-US  "PEG IMR Size"
+#string STR_PEG_IMR_SIZE_HELP                  #language en-US  "PEG Reserved Memory Size to be requested in MB.\nMaximum value of 1024 MB \nValue should be 2 power N, where N=0 to 10"
+#string STR_PEG_RP_IMR_INDEX                   #language en-US  "RP index for IMR"
+#string STR_PEG_RP_IMR_INDEX_HELP              #language en-US  "Selects which root port will be associated with IMR"
+
+#string STR_PEG_RXCEM_LOOPBACK_PROMPT           #language en-US "PCIe Rx CEM Test Mode"
+#string STR_PEG_RXCEM_LOOPBACK_HELP             #language en-US "Enable/Disable PEG Rx CEM Loopback Mode"
+
+#string STR_PEG_RXCEM_LOOPBACK_LANE_PROMPT      #language en-US "  PEG Lane number for Test"
+#string STR_PEG_RXCEM_LOOPBACK_LANE_HELP        #language en-US "  PEG Lane number for Rx CEM Loopback mode (0 ~ 15)"
+
+#string STR_PEG_RXCEM_NONPROTOCOL_AWARENESS_PROMPT #language en-US "  Non-Protocol Awareness"
+#string STR_PEG_RXCEM_NONPROTOCOL_AWARENESS_HELP  #language en-US "  Enable/Disable Non-Protocol Awareness"
+
+#string STR_PEG_DISABLE_SPREAD_SPECTRUM_CLOCKING_PROMPT #language en-US "PCIe Spread Spectrum Clocking"
+#string STR_PEG_DISABLE_SPREAD_SPECTRUM_CLOCKING_HELP   #language en-US "Allows disableing Spread Spectrum Clocking for compliance testing"
+
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE0_PROMPT     #language en-US "Bundle0"
+#string STR_PEG_GEN3_RX_CTLE_BUNDLE0_PROMPT     #language en-US "Bundle0"
+#string STR_GEN3_RX_CTLE_BUNDLE0_HELP           #language en-US "Gen3 RxCTLE setting for Bundle0 (Lane0, Lane1)"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE1_PROMPT     #language en-US "Bundle1"
+#string STR_PEG_GEN3_RX_CTLE_BUNDLE1_PROMPT     #language en-US "Bundle1"
+#string STR_GEN3_RX_CTLE_BUNDLE1_HELP           #language en-US "Gen3 RxCTLE setting for Bundle1 (Lane2, Lane3)"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE2_PROMPT     #language en-US "Bundle2"
+#string STR_GEN3_RX_CTLE_BUNDLE2_PROMPT         #language en-US "Bundle2"
+#string STR_GEN3_RX_CTLE_BUNDLE2_HELP           #language en-US "Gen3 RxCTLE setting for Bundle2 (Lane4, Lane5)"
+
+#string STR_DMI_GEN3_RX_CTLE_BUNDLE3_PROMPT     #language en-US "Bundle3"
+#string STR_GEN3_RX_CTLE_BUNDLE3_PROMPT         #language en-US "Bundle3"
+#string STR_GEN3_RX_CTLE_BUNDLE3_HELP           #language en-US "Gen3 RxCTLE setting for Bundle3 (Lane6, Lane7)"
+
+#string STR_GEN3_RX_CTLE_BUNDLE4_PROMPT         #language en-US "Bundle4"
+#string STR_GEN3_RX_CTLE_BUNDLE4_HELP           #language en-US "Gen3 RxCTLE setting for Bundle4 (Lane8, Lane9)"
+
+#string STR_GEN3_RX_CTLE_BUNDLE5_PROMPT         #language en-US "Bundle5"
+#string STR_GEN3_RX_CTLE_BUNDLE5_HELP           #language en-US "Gen3 RxCTLE setting for Bundle5 (Lane10, Lane11)"
+
+#string STR_GEN3_RX_CTLE_BUNDLE6_PROMPT         #language en-US "Bundle6"
+#string STR_GEN3_RX_CTLE_BUNDLE6_HELP           #language en-US "Gen3 RxCTLE setting for Bundle6 (Lane12, Lane13)"
+
+#string STR_GEN3_RX_CTLE_BUNDLE7_PROMPT         #language en-US "Bundle7"
+#string STR_GEN3_RX_CTLE_BUNDLE7_HELP           #language en-US "Gen3 RxCTLE setting for Bundle7 (Lane14, Lane15)"
+
+#string STR_GEN3_RX_CTLE_BUNDLE8_PROMPT         #language en-US "Bundle8"
+#string STR_GEN3_RX_CTLE_BUNDLE8_HELP           #language en-US "Gen3 RxCTLE setting for Bundle8 (Lane16, Lane17)"
+
+#string STR_GEN3_RX_CTLE_BUNDLE9_PROMPT         #language en-US "Bundle9"
+#string STR_GEN3_RX_CTLE_BUNDLE9_HELP           #language en-US "Gen3 RxCTLE setting for Bundle9 (Lane18, Lane19)"
+
+#string STR_PEG0_GEN3_RX_CTLE_OVERRIDE_PROMPT   #language en-US "PEG10 RxCTLE Override"
+#string STR_PEG0_GEN3_RX_CTLE_OVERRIDE_HELP     #language en-US "When Enabled, it overrides PEG0 RxCTLE adaptive behavior"
+
+#string STR_PEG1_GEN3_RX_CTLE_OVERRIDE_PROMPT   #language en-US "PEG11 RxCTLE Override"
+#string STR_PEG1_GEN3_RX_CTLE_OVERRIDE_HELP     #language en-US "When Enabled, it overrides PEG1 RxCTLE adaptive behavior"
+
+#string STR_PEG2_GEN3_RX_CTLE_OVERRIDE_PROMPT   #language en-US "PEG12 RxCTLE Override"
+#string STR_PEG2_GEN3_RX_CTLE_OVERRIDE_HELP     #language en-US "When Enabled, it overrides PEG2 RxCTLE adaptive behavior"
+
+#string STR_PEG3_GEN3_RX_CTLE_OVERRIDE_PROMPT   #language en-US "PEG60 RxCTLE Override"
+#string STR_PEG3_GEN3_RX_CTLE_OVERRIDE_HELP     #language en-US "When Enabled, it overrides PEG3 RxCTLE adaptive behavior"
+
+#string STR_DMI_GEN3_RX_CTLE_OVERRIDE_PROMPT    #language en-US "DMI RxCTLE Override"
+#string STR_DMI_GEN3_RX_CTLE_OVERRIDE_HELP      #language en-US "When Enabled, it overrides DMI RxCTLE adaptive behavior"
+
+#string STR_ENABLE_BOOT_C7ALLOWED_PROMPT        #language en-US "Boot-time C7 Allowed"
+#string STR_ENABLE_BOOT_C7ALLOWED_HELP          #language en-US "Enable/Disable the entry to C7 state [Boot-time control]"
+#string STR_PLATFORM_POR                        #language en-US "Platform-POR"
+
+
+#string STR_DMI_ASPM_PROMPT                     #language en-US "DMI Link ASPM Control"
+#string STR_DMI_ASPM_HELP                       #language en-US "Enable/Disable the control of Active State Power Management on SA side of the DMI Link."
+#string STR_DMI_ASPM_L0S_STRING                 #language en-US "L0s"
+#string STR_DMI_ASPM_L1_STRING                  #language en-US "L1"
+#string STR_DMI_ASPM_L0SL1_STRING               #language en-US "L0sL1"
+#string STR_DMI_MAX_SPEED_PROMPT                #language en-US "DMI Max Link Speed"
+#string STR_DMI_MAX_SPEED_HELP                  #language en-US "Set DMI Speed Gen1/Gen2/Gen3"
+
+#string STR_PCIE_ASPM_L0S_RP_STRING             #language en-US "Root Port Only"
+#string STR_PCIE_ASPM_L0S_EP_STRING             #language en-US "Endpoint Port Only"
+#string STR_PCIE_ASPM_L0S_BOTH_STRING           #language en-US "Both Root and Endpoint Ports"

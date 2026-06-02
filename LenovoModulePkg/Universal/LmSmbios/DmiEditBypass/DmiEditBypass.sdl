@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "LNV_DMIEDIT_BYPASS_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DmiEditBypass support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master    = Yes
+    TOKEN = "SMBIOS_DMIEDIT_DATA_LOC" "=" "2"
+End
+
+INFComponent
+    Name  = "DmiEditBypass"
+    File  = "DmiEditBypass.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER DXE_RUNTIME_DRIVER"
+End
+
+# If "Lenovo_OemDataRegion_SUPPORT",module is enabled it will backup SMBIOS Type 11 string 9 to 
+# BIOS Flash(by OemDataRegionSetVariable)
+# So in case if MFGDone, the bypassed SMBIOS strings should not be backup to OEM data region of flash.
+# So added DmiEditBypassSetVariableHook ELINK with highest priority.
+
+ELINK
+    Name  = "OemDataRegionSetVariable,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "DmiEditBypassSetVariableHook,"
+    Parent  = "SetVariableHook"
+    Help = "Let this hook priority the highest."
+    InvokeOrder = AfterParent
+    Priority = 255
+End
+
+ELINK
+    Name  = "OemDataRegionSetVariable,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = AfterParent
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.DmiEditBypass"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.DmiEditBypass"
+    Override  = "AmiModulePkg.NvramSmm"
+End

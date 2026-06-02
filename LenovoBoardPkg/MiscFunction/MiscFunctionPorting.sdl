@@ -1,0 +1,446 @@
+TOKEN
+	Name  = "Lenovo_BOARD_MISCFUNC_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable Misc Function Porting support in Project"
+End
+
+MODULE
+    Help  = "Includes Lenovo Board Lib.mak to Project"
+    File  = "LenovoBoardLib.mak"
+End
+
+PATH
+    Name  = "Lenovo_BOARD_MISC_DIR"
+End
+
+ELINK
+    Name  = "LEMCheckRecovery,"
+    Parent  = "IsRecovery"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "IsCMOSBad,"
+    Parent  = "EnhanceCheckCmosList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckWakeEventRoutine,"
+    Parent  = "CheckWakeupStateList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckCpuFan1OperatingStatus,"
+    Parent  = "GetFanOperatingStatusHook"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckSysFan1OperatingStatus,"
+    Parent  = "GetFanOperatingStatusHook"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckAuxFan1OperatingStatus,"
+    Parent  = "GetFanOperatingStatusHook"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckAuxFan2OperatingStatus,"
+    Parent  = "GetFanOperatingStatusHook"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "LemGetCpuSpeedValue,"
+    Parent  = "GetCpuSpeedList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "LemGetCpuFSBValue,"
+    Parent  = "GetCpuFsbList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "LemGetCpuCoreCountValue,"
+    Parent  = "GetCpuCoreCountList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "LemGetMemoryTotalSize,"
+    Parent  = "GetMemorySizeList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "LemGetMemoryBusSpeed,"
+    Parent  = "GetMemorySpeedList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckUSBConnectStatus,"
+    Parent  = "CheckUsbPortStateFuncList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "CheckIfACBatteryLow,"
+    Parent  = "CheckBatteryLevelList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "GetOnboardEthernetValueRoutine,"
+    Parent  = "MainSystemSummaryOnboardEthernetList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "GetOnboardAudioValueRoutine,"
+    Parent  = "MainSystemSummaryOnboardAudioList"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "Lenovo_BOARD_LIB_COMMON_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "Lenovo_BOARD_IA32_LIB_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/CheckRecovery.C"
+    Parent  = "AMI_CSP_PEI_SOURCES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/CheckRecovery.C"
+    Parent  = "AMI_CSP_DXE_SOURCES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/CheckCMOSBad.C"
+    Parent  = "Lenovo_BOARD_LIB_COMMON_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/CheckWakeupEvent.c"
+    Parent  = "Lenovo_BOARD_IA32_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/CheckUSBConnectStatus.C"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/CheckACBatteryLow.C"
+    Parent  = "Lenovo_BOARD_LIB_COMMON_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/ChassisIntrusion.c"
+    Parent  = "Lenovo_BOARD_LIB_COMMON_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/Audio.c"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/Ethernet.c"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/Fan.c"
+    Parent  = "LEMDeviceInfoProtocol_SOURCES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/GetCpuRelatedValue.C"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/GetMemoryRelatedValue.C"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/TCG.c"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+ELINK
+    Name  = "$(Lenovo_BOARD_MISC_DIR)/Video.c"
+    Parent  = "Lenovo_BOARD_LIB_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+End
+
+INFComponent
+    Name  = "LenovoBoardLib"
+    File  = "../../Build/LenovoBoardLib.inf"
+    Package  = "LenovoModulePkg"
+#    ModuleTypes  = "BASE"
+End
+
+INFComponent
+    Name  = "LenovoBoardPeiLib"
+    File  = "../../Build/LenovoBoardPeiLib.inf"
+    Package  = "LenovoModulePkg"
+#    ModuleTypes  = "BASE"
+End
+
+LibraryMapping 
+    Class  = "LenovoBoardLib"
+    Instance  = "LenovoModulePkg.LenovoBoardLib"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"    
+End
+
+LibraryMapping 
+    Class  = "LenovoBoardLib"
+    Instance  = "LenovoModulePkg.LenovoBoardPeiLib"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+ELINK
+    Name  = "LenovoBoardLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenovoBoardLib"
+    Parent  = "ERROR_MESSAGE_LIBRARIES"
+    Token = "LEM_OEM_PORTING_STYLE" "=" "0"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "-- LenovoBoardLib.inf --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+#EIP567015 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART2. >>
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetPkg/AmiChipsetPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+#EIP567015 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART2. <<
+
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_Protocols"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "gAmiPostManagerProtocolGuid"
+    Parent  = "ADDITIONAL_MsicFunction_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_Guids"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "gLenovoGlobalVariableGuid"
+    Parent  = "ADDITIONAL_MsicFunction_Guids"
+    InvokeOrder = AfterParent
+End
+#EIP567016 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART3. >>
+ELINK
+    Name  = "gChassisIntrudeDetHobGuid"
+    Parent  = "ADDITIONAL_MsicFunction_Guids"
+    InvokeOrder = AfterParent
+End
+#EIP567016 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART3. <<
+
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_LibraryClasses"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiDxeLib"
+    Parent  = "ADDITIONAL_MsicFunction_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "-- LenovoBoardPeiLib.inf --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = ReplaceParent
+End
+
+#EIP567015 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART2. >>
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetPkg/AmiChipsetPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = AfterParent
+End
+#EIP567015 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART2. <<
+
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_IA32_Ppis"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "gEfiLemPostFlagPpiGuid"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Ppis"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_IA32_Guids"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "gLenovoGlobalVariableGuid"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Guids"
+    InvokeOrder = AfterParent
+End
+#EIP567016 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART3. >>
+ELINK
+    Name  = "gChassisIntrudeDetHobGuid"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Guids"
+    InvokeOrder = AfterParent
+End
+#EIP567016 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART3. <<
+
+ELINK
+    Name  = "ADDITIONAL_MsicFunction_IA32_LibraryClasses"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiCspLib"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiPeiLib"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+

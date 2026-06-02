@@ -1,0 +1,31 @@
+<component>
+	name = "IntelFIT"
+	category = eModule
+	LocalRoot = "AmiChipsetModulePkg\FIT\"
+	RefName = "FIT"
+[INF]
+"Library\RSA\BtGCryptLib.inf"
+[files]
+"IntelFIT.chm"
+"Fit.txt"
+"Fit.sdl"	
+"Fit.mak"
+"Fit.ssp"
+"FitTypeA.ssp"
+[parts]
+"BootGuardTCG2"
+"BootGuardKeys"
+"BootGuardPei"
+"FitTools"
+"FitTable"
+"FitFirstEnd"
+"FitHook"
+"VerifyFwBootGuard"
+"ReserveBinary"
+"FitPeiProcessFvBeforePublishing"
+"BootGuardACM"
+"BuildTimeBackup"
+[dependency]
+AmiModulePkg >= "SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_41"
+MdeModulePkg.Foundation >= "SS: AptioV;$/AptioV/Source/Modules/Foundation;Foundation_12"
+<endComponent>

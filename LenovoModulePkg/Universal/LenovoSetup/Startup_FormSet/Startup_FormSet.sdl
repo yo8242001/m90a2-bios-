@@ -1,0 +1,276 @@
+PATH
+    Name  = "Lenovo_Startup_DIR"
+End
+
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_CSM_LAUNCH_POLICY"#
+    Value  = "0"
+    Help  = "Controls default value of CSM Launch Policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not launch CSM, 1 - launch CSM"
+    Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "1"  
+End
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_CSM_LAUNCH_POLICY"#
+    Value  = "1"
+    Help  = "Controls default value of CSM Launch Policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not launch CSM, 1 - launch CSM"
+    Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "0"  
+End
+
+TOKEN
+    Name  = "EX_BOOT_ORDER_OPTION"
+    Value  = "0"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_NETWORK_OPTION"
+    Value  = "1"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_SATA_OPTION"
+    Value  = "2"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_M2_DRIVE_OPTION"
+    Value  = "3"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_PCIE_DRIVE_OPTION"
+    Value  = "4"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_VMD_DRIVE_OPTION"
+    Value  = "5"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_USB_HDD_OPTION"
+    Value  = "6"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EX_USB_CDROM_OPTION"
+    Value  = "7"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_FIRST_BOOT_DEVICE"
+    Value  = "$(EX_BOOT_ORDER_OPTION)"
+    Help  = "Controls default value of first boot device"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Boot Order, 1 - Network ,2 - SATA, 3 - M.2 Drive, 5 - USB HDD, 6 - USB CDROM "
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_MANUFACTURING_BOOT_OPTIONS"
+    Value  = "$(EX_USB_HDD_OPTION)"
+    Help  = "Controls default value of manufacturing boot options"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Boot Order, 1 - Network ,2 - SATA, 3 - M.2 Drive, 5 - USB HDD, 6 - USB CDROM "
+End
+# USBBootSupport->>
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_USB_BOOT_SUPPORT"
+    Value  = "1"
+    Help  = "Controls default value of USB Boot Support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled "
+End
+# <<--USBBootSupport
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_BOOT_MODE"
+    Value  = "0"
+    Help  = "Controls default value of boot mode"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Auto, 1 - Legacy Only,2 - UEFI Only "
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_LNV_BOOT_PRIOR"
+    Value  = "0"
+    Help  = "Controls default value of boot priority"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - UEFI Only ,1 - Legacy Only"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_QUIET_BOOT"
+    Value  = "1"
+    Help  = "Controls default value of quiet boot"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not quiet boot, 1 - quiet boot"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_QUICK_BOOT"
+    Value  = "1"
+    Help  = "Controls default value of Quick boot"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not quiet boot, 1 - quick boot"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_BOOTUP_NUMLOCK"
+    Value  = "1"
+    Help  = "Controls default value of bootup numlock"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not bootup numlock, 1 - bootup numlock"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_USB_TIMING_EX"
+    Value  = "0"
+    Help  = "Controls default value of usb timing delay"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_STARTUP_OPT_KEY_DISP"
+    Value  = "0"
+    Help  = "Controls default value of startup opt key display"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+    #Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "1"
+End
+
+#TOKEN
+#    Name  = "LEM_SETUP_DEFAULT_STARTUP_OPT_KEY_DISP"
+#    Value  = "1"
+#    Help  = "Controls default value of startup opt key display"
+#    TokenType = Integer
+#    TargetH = Yes
+#    Range  = "0 - disabled, 1 - enabled"
+#   Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "0"
+#End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_STARTUP_OPT_KEY_DISP_STYLE"
+    Value  = "0"
+    Help  = "Controls default value of startup opt key display style"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_STARTUP_DEV_MENU_PROMPT"
+    Value  = "1"
+    Help  = "Controls default value of startup devices menu prompt"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_SERIAL_NUM_STYLE"
+    Value  = "0"
+    Help  = "Controls default value of serial number style"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - current, 1 - type 1, 2 - type 2, 3 - type 3"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_OEM_LOGO_FEATURE_SUPPORT"
+    Value  = "0"
+    Help  = "Controls default value of oem logo feature support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_OEM_LOGO_SUPPORT"
+    Value  = "0"
+    Help  = "Controls default value of oem logo support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_OEM_RESOLUTION_SUPPORT"
+    Value  = "0"
+    Help  = "Controls default value of oem resolution support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WINDOWS_BGRT_SUPPORT"
+    Value  = "1"
+    Help  = "Controls default value of windowns bgrt support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+ELINK
+    Name  = "$(Lenovo_Startup_DIR)/Startup_FormSet.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Startup_DIR)/BootSequence.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "ExBootSequence_SUPPORT" "=" "0"
+End
+ELINK
+    Name  = "$(Lenovo_Startup_DIR)/ExBootSequence.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "ExBootSequence_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Startup_DIR)/Startup_FormSet.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End

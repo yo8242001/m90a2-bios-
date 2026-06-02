@@ -1,0 +1,100 @@
+TOKEN
+    Name  = "MFGDoneSyncFprrEnable_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MFGDoneSyncFprrEnable support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "MFGDoneSyncFprrEnable_DIR"
+End
+
+ELINK
+    Name  = "$(MFGDoneSyncFprrEnable_DIR)/MFGDoneSyncFprrEnable.c"
+    Parent  = "SWSMI_534D3220_SOURCES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+    TOKEN = "RocketLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "TigerLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+    TOKEN = "TigerLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CometLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+    TOKEN = "CometLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "IceLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+    TOKEN = "IceLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CannonLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+    TOKEN = "CannonLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CannonLakeSiliconPkg\SiPkg.dec"
+    Parent  = "SWSMI_534D3220_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+    TOKEN = "CannonLakeSiliconPkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gPchSetupVariableGuid"
+    Parent  = "SWSMI_534D3220_GUIDS"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "MFGDoneSyncFprrEnableHook,"
+    Parent  = "SwSmi534D3220AfterMtpUpdateSSList"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(MFGDoneSyncFprrEnable_DIR)/LoadDefaultKeepFprrEnable.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPchSetupVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LoadDefaultKeepFprrEnable,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+End

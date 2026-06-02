@@ -1,0 +1,18 @@
+
+PATH
+    Name  = "LEM_SETUP_POST_FLAG_DIR"
+End
+
+#-----------------------------------------------
+ELINK
+    Name  = "StoreSetupHiiHandle,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "$(LEM_SETUP_POST_FLAG_DIR)\StoreSetupHiiHandle.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+#-----------------------------------------------

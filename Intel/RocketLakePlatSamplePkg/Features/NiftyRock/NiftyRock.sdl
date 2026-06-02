@@ -1,0 +1,38 @@
+TOKEN
+    Name  = "PlatSamplePkg_NiftyRock_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Platform NiftyRock support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Lock = Yes
+End
+
+PcdMapping
+    Name  = "PcdPpamEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuMsegSize"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xFA000"
+    TargetDSC = Yes
+End
+
+INFComponent
+    Name  = "MsegSmramPei"
+    File  = "MsegSmramPei/MsegSmramPei.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PpamPlatformSmm"
+    File  = "PpamPlatformSmm/PpamPlatformSmm.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

@@ -1,0 +1,58 @@
+TOKEN
+	Name  = "CustomTimeControlBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling CustomTimeControl support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomTimeControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_Time_PopupPage,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_Time_PopupPage,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "CUSTOM_TIME_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_TIME_CONTROL_DIR)/CustomTimeDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_TIME_CONTROL, CreateCCustomTimeControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_TIME_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_TIME_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_5"
+    TokenType = Expression   
+    TargetH = Yes   
+End

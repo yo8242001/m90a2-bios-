@@ -1,0 +1,39 @@
+TOKEN
+	Name  = "LenovoBootSequenceListPageBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Enabling the LenovoBootSequenceListPageBin Support"
+	TokenType = Boolean
+	Master = Yes
+    TOKEN = "OemExBootOrder_SUPPORT" "=" "0"
+    TOKEN = "ExBootSequence_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "EsaOemExBootOrderLoadPreviousValue,"
+    Parent  = "LoadedPreviousValues,"
+    InvokeOrder = AfterParent
+    Help = "Replace OemExBootOrderLoadPreviousValue with EsaOemExBootOrderLoadPreviousValue. No need to comment out the elink in OemExBootOrder.sdl"
+End
+
+ELINK
+    Name  = "EsaOemExBootOrderSavedConfigChanges,"
+    Parent  = "SavedConfigChanges,"
+    InvokeOrder = AfterParent
+    Help = "Replace OemExBootOrderSavedConfigChanges with EsaOemExBootOrderSavedConfigChanges. No need to comment out the elink in OemExBootOrder.sdl"
+End
+
+ELINK
+    Name  = "EsaOemExBootOrderLoadedConfigDefaults,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+    Help = "replace OemExBootOrderLoadedConfigDefaults with EsaOemExBootOrderLoadedConfigDefaults. No need to comment out the elink in OemExBootOrder.sdl"
+End
+
+ELINK
+	Name  = "LenovoBootSequenceListPage"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End

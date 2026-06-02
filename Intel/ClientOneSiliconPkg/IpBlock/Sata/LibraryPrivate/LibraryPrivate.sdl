@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "Sata_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Sata LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiSataLib"
+    File  = "PeiSataLib/PeiSataLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSataLib"
+    Instance  = "ClientOneSiliconPkg.PeiSataLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiSataPolicyLib"
+    File  = "PeiSataPolicyLib/PeiSataPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSataPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSataPolicyLib"
+    ModuleTypes  = "PEIM"
+End

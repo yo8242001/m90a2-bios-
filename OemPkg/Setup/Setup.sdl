@@ -1,0 +1,736 @@
+TOKEN
+    Name  = "OemPkg_Setup_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable OemPkg Setup support in Project"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0" #EIP573868+
+End
+
+#-----------------------------------------------------------------------------
+# Usage :
+#   Search OEM_CALLBACK for callback function title.
+#   Search FAKE_TOKEN   for fake token to define the Popup String.
+#-----------------------------------------------------------------------------
+
+PATH
+    Name  = "OemPkg_Setup_DIR"
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/OemSetupCallback.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitOemSetupStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/OemSetupInitStrings.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Power/PowerOthers.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Power/PowerOthers.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Power/PowerOthers.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+#EIP580259 >>* Those setup items has been moved to Power_FormSet.sd.uni
+#-ELINK
+#-    Name  = "$(OemPkg_Setup_DIR)/Power/IntelCoolEngine.sd"
+#-    Parent  = "SETUP_DEFINITIONS"
+#-    InvokeOrder = AfterParent
+#-End
+#-
+#-ELINK
+#-    Name  = "$(OemPkg_Setup_DIR)/Power/IntelCoolEngine.uni"
+#-    Parent  = "SetupStringFiles"
+#-    InvokeOrder = AfterParent
+#-End
+#EIP580259 <<*
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Power/IntelCoolEngine.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/Cpu.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/Cpu.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/Cpu.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelManageability.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelManageability.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelManageability.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelSgx.sd"
+#    Parent  = "SETUP_DEFINITIONS"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelSgx.uni"
+#    Parent  = "TSE_STRING_FILES"
+#    Priority  = 0
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelSgx.uni"
+#    Parent  = "SetupStringFiles"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "$(OemPkg_Setup_DIR)/Advanced/IntelSgx.h"
+#    Parent  = "SETUP_DEFINITIONS"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/AdvancedOthers.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/AdvancedOthers.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Advanced/AdvancedOthers.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/SerialPort.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/SerialPort.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/SerialPort.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Usb.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Usb.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Usb.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/AtaDrive.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/AtaDrive.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/AtaDrive.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Video.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Video.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Video.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Audio.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Audio.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Audio.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+#//EIP567545 Device Page Setup Layout >> ++
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Network.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Network.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/Devices/Network.h"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+#//EIP567545 Device Page Setup Layout << ++
+ 
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,LEM_CSM_SUPPORT_KEY,OemStartupCsmLinkage),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,LOW_POWER_S0_IDLE_KEY,LowPowerS0IdleCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "CSM_SUPPORT" "=" "1" #EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden ++
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(POWER_FORM_SET_CLASS,0,OEM_AFTERG3_KEY,PowerLossItemsCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+#EIP593783 [Lenovo][USI][M90a-2]In M838z2, "Onboard Ethernet Controller" set Disabled. In Win 10, Realtek LAN still can work. >>
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,LAN_SUPPORT,LanSupportCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#EIP593783 [Lenovo][USI][M90a-2]In M838z2, "Onboard Ethernet Controller" set Disabled. In Win 10, Realtek LAN still can work. <<
+
+#-----------------------------------------------------------------------------
+# Oem USB device OEM_CALLBACK function porting START
+#-----------------------------------------------------------------------------
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT0_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,BLUETOOTH_DETECT_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT1_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+#EIP590040 [USI][Lenovo-AIO][M90a-2] USB port1(Type C) set disable, USB port1 can work in OS. >>*
+#//EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02 >>--
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT2_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#//EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02 <<--
+#EIP590040 [USI][Lenovo-AIO][M90a-2] USB port1(Type C) set disable, USB port1 can work in OS. <<*
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT3_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT4_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT5_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT6_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+#//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. >>--
+#//ELINK
+#//    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_PORT7_KEY,USBCallback),"
+#//    Parent  = "SetupItemCallbacks"
+#//    InvokeOrder = AfterParent
+#//End
+#//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. <<--
+#//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. >>++
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,PCH_USB_PER_PORT,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. <<++
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,OEM_USB_PORT_SUPPORT,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_FRONT_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+#//EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02 >>++
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_SIDE_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#//EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02 <<++
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,USB_REAR_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#//EIP578983 [USI][Lenovo-AIO][M90a-2] BIOS Item "Integrated Camera" set Disabled and test fail >>++
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,CAMERA_DETECT_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#//EIP578983 [USI][Lenovo-AIO][M90a-2] BIOS Item "Integrated Camera" set Disabled and test fail <<++
+#EIP575421 [USI][Lenovo-AIO][M90a-2] The touch screen cannot be disabled from the BIOS >>++ 
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,TOUCH_SCREEN_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#EIP575421 [USI][Lenovo-AIO][M90a-2] The touch screen cannot be disabled from the BIOS <<++ 
+
+#EIP603246 [USI][Lenovo-AIO][M90a-2] 1AA BIOS Card reader disabled function fail, it still work at OS.	>>+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,CARDREADER_DETECT_KEY,USBCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#EIP603246 [USI][Lenovo-AIO][M90a-2] 1AA BIOS Card reader disabled function fail, it still work at OS.	<<+
+#-----------------------------------------------------------------------------
+# Oem USB device OEM_CALLBACK function porting END
+#-----------------------------------------------------------------------------
+
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,POWER_ENHANCED_SAVE_MODE_KEY,OemPowerEnhancedSaveModeCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,EIST_SUPPORT_KEY,OemAdvancedCpuCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,VIRTUALIZATION_TECHNOLOGY_SUPPORT_KEY,OemAdvancedCpuCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+#EIP570576 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 01. >>
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS, 0, INTEL_TXT_KEY, TxtPolicyCallBackFunction)," #EIP578283 [Lenovo][USI][M90a-2] TXT - system reboot when doing SENTER **
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS, 0, VALUE_INTEL_VTD_DISABLED, OemAdvancedCpuCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#EIP570576 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 01. <<
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/TseOemCallback.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "{ADVANCED_OEM_CHG_SGX_OWNER_EPOCH_VALUE,OemSgxCallback},"
+#    Parent  = "EXIT_PAGE_OPTIONS_LIST"
+#    Priority  = 0
+#    InvokeOrder = AfterParent
+#End
+
+#EIP603746 >>*
+ELINK
+	Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,SATA_CONFIG_MODE_KEY,SataModeCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+    Token = "Project_Type" "=" "0"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,SATA_CONFIG_MODE_KEY_M838z,SataModeCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Project_Type" "!=" "0"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,SATA_CONFIG_MODE_KEY_M930z,SataModeCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Project_Type" "!=" "0"
+End
+#EIP603746 <<*
+
+#//EIP576893 [USI][Lenovo-AIO][M90a-2] BIOS Setup-Device NO SEE Wireless LAN ITEM >>++
+ELINK
+    Name  = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,NETWORK_WIRELESS_LAN_KEY,WirelessLanItemsCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#//EIP576893 [USI][Lenovo-AIO][M90a-2] BIOS Setup-Device NO SEE Wireless LAN ITEM <<++
+
+#EIP577639  [USI][Lenovo-AIO][M90a-2] Modify "Allow the Jumper to Clear SVP" BIOS item, no WARNING message. >>+ 
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,ALLOW_PHYSICAL_PRESENCE_RESET_SVP_KEY,AllowPPResetSVPCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#EIP577639  [USI][Lenovo-AIO][M90a-2] Modify "Allow the Jumper to Clear SVP" BIOS item, no WARNING message. <<+ 
+
+#EIP582152 [Lenovo][USI][M90a-2] The DPTF option is Disabled after doing Load Default. >>
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS, 0, OEM_KEY_DPTF_SUPPORT, OemDptfEnableCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#EIP582152 [Lenovo][USI][M90a-2] The DPTF option is Disabled after doing Load Default. <<
+
+#-----------------------------------------------------------------------------
+# Oem FAKE_TOKEN porting START
+#-----------------------------------------------------------------------------
+
+ELINK
+    Name  = "$(OemPkg_Setup_DIR)/OemStringTokens.c"
+    Parent  = "$(TSEBIN_DIR)/FakeTokens.c"
+    InvokeOrder = AfterParent
+End
+
+#-----------------------------------------------------------------------------
+# Oem FAKE_TOKEN porting END
+#-----------------------------------------------------------------------------
+
+TOKEN
+    Name  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET"
+    Value  = "1"
+    Help  = "0 is Default. 1 -> To suppress dynamic formset mentioned in elink AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST and do not show in setup. 0 -> Display dynamic page and not to suppress dynamic page"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+#ELINK
+#    Name  = "{0xb0eae4f8, 0x9a04, 0x4c6d, {0xa7, 0x48, 0x79, 0x3d, 0xaa, 0xf, 0x65, 0xdf}},"
+#    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+#    Help  = "Hide Tls Auth Configuration page in setup"
+#    InvokeOrder = AfterParent
+#End
+
+#EIP575653 [USI][Lenovo-AIO][M90a-2] Intel(R) Rapid Storage Technology help message has wrong >>*
+ELINK
+    Name  = "{0xcee81408, 0x4764, 0x4314, {0xab, 0x17, 0x5d, 0x61, 0x69, 0x1b, 0xda, 0x1f}},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide Realtek PCIe GBE Family Controller page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0x9b942747, 0x154e, 0x4d29, { 0xa4, 0x36, 0xbf, 0x71, 0x0, 0xc8, 0xb5, 0x3b }},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide MAC IPV4 Network Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0x2eea107, 0x98db, 0x400e, { 0x98, 0x30, 0x46, 0xa, 0x15, 0x42, 0xd7, 0x99 }},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide MAC IPV6 Network Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0x3441803e, 0x5a88, 0x4941, { 0x82, 0xf0, 0x85, 0x8a, 0x10, 0x85, 0x27, 0x6c }},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide MAC IPV6 Network Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0xD1405D16, 0x7AFC, 0x4695, {0xBB, 0x12, 0x41, 0x45, 0x9D, 0x36, 0x95, 0xA2}},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide Network Stack Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0x2a46715f, 0x3581, 0x4a55, {0x8e, 0x73, 0x2b, 0x76, 0x9a, 0xaa, 0x30, 0xc5}},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide RAM Disk Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0xd79df6b0, 0xef44, 0x43bd, { 0x97, 0x97, 0x43, 0xe9, 0x3b, 0xcf, 0x5f, 0xa8}},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide VLan Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0x9f94d327, 0x0b18, 0x4245, { 0x8f, 0xf2, 0x83, 0x2e, 0x30, 0xd, 0x2c, 0xef }},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide Wifi Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0x77F2EA2F, 0x4312, 0x4569, { 0x85, 0xC4, 0x58, 0x3A, 0xCD, 0x8D, 0xB7, 0xE2 }},"
+    Parent  = "AMITSE_SUPPRESS_DYNAMIC_FORMSET_LIST"
+    Help  = "Hide Intel Lan page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "{ {0xb0eae4f8, 0x9a04, 0x4c6d, { 0xa7, 0x48, 0x79, 0x3d, 0xaa, 0xf, 0x65, 0xdf } }, 1, NULL}," #TLS 
+    Parent  = "AMITSE_HIDDEN_PAGE_LIST"
+    Help  = "Hide Tls Auth Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "{ {0x4d20583a, 0x7765, 0x4e7a, { 0x8a, 0x67, 0xdc, 0xde, 0x74, 0xee, 0x3e, 0xc5 }  }, 1, NULL}," #HTTP boot
+    Parent  = "AMITSE_HIDDEN_PAGE_LIST"
+    Help  = "Hide HTTP boot Configuration page in setup"
+    InvokeOrder = AfterParent
+End
+#EIP575653 [USI][Lenovo-AIO][M90a-2] Intel(R) Rapid Storage Technology help message has wrong <<*
+
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. >>++
+#-----------------------------------------------------------------------------
+# Oem Default value setting
+#-----------------------------------------------------------------------------
+TOKEN
+    Name  = "DEFAULT_OS_TYPE_VALUE"
+    Value  = "1"
+    Help  = "Controls default value of CSM Launch Policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disable(Legacy), 1 - Enable(Win8)"
+End
+
+TOKEN
+    Name  = "DEFAULT_CSM_LAUNCH_POLICY"
+    Value  = "0"
+    Help  = "Controls default value of CSM Launch Policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not launch CSM, 1 - launch CSM"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_SECURE_BOOT_ENABLE"
+    Value  = "1"
+    Help  = "Default value of Secure Boot Enable Control.\0-Secure Boot control option will be locked Disabled unless platform in User mode with CSM disabled"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_SECURE_BOOT_MODE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NWSTACK_DEFAULT_VALUE"
+    Value  = "1"
+    Help  = "Token to set default value of Network stack Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NETWORKSTACK_IPV4_PXE_SUPPORT"
+    Value  = "1"
+    Help  = "Token to set default value of PXE_Ipv4 Support Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NETWORKSTACK_IPV6_PXE_SUPPORT"
+    Value  = "1"
+    Help  = "Token to set default value of PXE_Ipv6 Support Enabled or Disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+##EIP562529 [USI][Lenovo-AIO][M90a-2] The M90a2 / M838z2 PXE test Fail. <<++
+
+#EIP563093 [USI][Lenovo-AIO][M90a-2]Memory Speed is not meet to SPEC. >>
+ELINK
+    Name  = "AmiChipsetPkg/AmiChipsetPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiCompatibilityPkg/AmiCompatibilityPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel/RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gMemInfoProtocolGuid"
+    Parent  = "ADDITIONAL_MsicFunction_Protocols"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "Intel\ClientOneSiliconPkg\SiPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_Packages"
+    InvokeOrder = AfterParent
+End
+
+#EIP570576 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 01. >>
+ELINK
+    Name  = "gSaSetupVariableGuid"
+    Parent  = "ADDITIONAL_MsicFunction_Guids"
+    InvokeOrder = AfterParent
+End
+#EIP570576 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 01. <<
+
+ELINK
+    Name  = "Intel\ClientOneSiliconPkg\SiPkg.dec"
+    Parent  = "ADDITIONAL_MsicFunction_IA32_Packages"
+    InvokeOrder = AfterParent
+End
+#EIP563093 [USI][Lenovo-AIO][M90a-2]Memory Speed is not meet to SPEC. <<
+
+#EIP602831 [USI][Lenovo-AIO][M90a-2] M930z2 / M838z2 CPU MCU Version no data >>++
+ELINK
+    Name  = "CpuCspLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+#EIP602831 [USI][Lenovo-AIO][M90a-2] M930z2 / M838z2 CPU MCU Version no data <<++

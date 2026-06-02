@@ -1,0 +1,51 @@
+TOKEN
+    Name  = "AmiI2cHid_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    Help  = "Switch for Enabling AmiI2cHid support in the project"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "AmiI2cHid"
+    File  = "AmiI2cHid.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "DxeI2cPolicyLibNull"
+    File  = "../../Library/DxeI2cPolicyLibNull/DxeI2cPolicyLibNull.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "Override_DxeI2cPolicyLib" "=" "0"
+End
+
+LibraryMapping
+    Class  = "DxeI2cPolicyLib"
+    Instance  = "AmiI2cPkg.DxeI2cPolicyLibNull"
+End
+
+TOKEN
+    Name  = "AmiI2cHid_DEBUG_MESSAGES"
+    Value  = "0"
+    Help  = "Enables/disables debug messages for AmiI2cHid"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.AmiI2cHid"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cHid_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cHid_DEBUG_MESSAGES" "=" "0"
+End
+

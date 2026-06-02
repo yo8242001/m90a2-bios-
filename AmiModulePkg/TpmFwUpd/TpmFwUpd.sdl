@@ -1,0 +1,117 @@
+TOKEN
+    Name  = "TpmFwUpdSupport"
+    Value  = "1"
+    Help  = "Main switch to enable Tpm Fw Update support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH   = Yes
+    Master    = Yes
+End
+
+PATH
+    Name  = "TpmFwUpd_DIR"
+End
+
+INFComponent
+    Name  = "TpmEsrtFmpUpd"
+    File  = "TpmEsrtFmpUpd.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "TpmFmpUefiDrv"
+    File  = "TpmFmpUefiDrv.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+TOKEN 
+    Name  = "TPM_UPD_USE_AMI_REFLASH_PROTOCOL"
+    Value  = "0"
+    Help  = "Install AMI EFI_REFLASH_PROTOCOL, use AMI TSE Setup Page to control the Firmware Update.\n"
+    TargetH     = Yes
+    TokenType   = Boolean
+End 
+
+TOKEN 
+    Name  = "TPM_UPD_USE_AMI_TSE_POSTMGR"
+    Value  = "1"
+    Help  = "Install AMI EFI_REFLASH_PROTOCOL, use AMI TSE Setup Page to control the Firmware Update.\n"
+    TargetH     = Yes
+    TokenType   = Boolean
+    Token = "TPM_UPD_USE_AMI_REFLASH_PROTOCOL" "=" "1"
+End
+
+TOKEN 
+    Name  = "TPM_UPD_DEFER_RESETSYSTEM"
+    Value  = "1"
+    Help  = "Install AMI EFI_REFLASH_PROTOCOL, use AMI TSE Setup Page to control the Firmware Update.\n"
+    TargetH     = Yes
+    TokenType   = Boolean
+    Token = "TPM_UPD_USE_AMI_REFLASH_PROTOCOL" "=" "1"
+End
+
+# Customer defined,
+# It can be use defined for different customer, Allow use have it owner TPM FW Update Protocol 
+# // {DB9F983B-44D0-4abd-AD15-01E7B115863E}
+# static const GUID <<name>> = 
+# { 0xdb9f983b, 0x44d0, 0x4abd, { 0xad, 0x15, 0x1, 0xe7, 0xb1, 0x15, 0x86, 0x3e } };
+
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. >>*
+TOKEN
+    Name  = "TPM_FMP_IMAGE_ID_GUID"
+    Value  = "{ 0x0EB9BDA9, 0x3010, 0x493A, { 0xA6, 0xA8, 0xB5, 0xE8, 0x0E, 0xDD, 0xF8, 0x70 } }"
+    Help  = "Important!!! TPM Firmware ImageTypeID, This should be re-defined by OEM Project Owner"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. <<*
+
+TOKEN 
+    Name  = "TPM_FMP_IMAGE_ID_NAME_STRING"
+    Value  = 'L"AMI TPM Firmware Management Update Protocol"'
+    Help  = "The FMP Image ID Name, It can modify by customer defined"
+    TargetH     = Yes
+    TokenType   = Expression
+End 
+
+TOKEN 
+    Name  = "TPM_FMP_VERSION_FROM_HARDWARE"
+    Value  = "1"
+    Help  = "Enable this, the FMP Version will read from TPM Chip"
+    TargetH     = Yes
+    TokenType   = Boolean
+End 
+
+ELINK
+    Name  = "TPM_FMP_IMAGE_ID_GUID,"
+    Parent  = "DeviceFwSupportGuidList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(TPM_FMP_IMAGE_ID_GUID)"
+    Parent  = "AmiFwCapsuleGuids"
+    InvokeOrder = AfterParent
+End
+
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. >>*
+TOKEN
+    Name  = "TPM_FMP_PUBKEY_1_SHA2_HASH"
+#    Value  = "{ 0x28, 0xA4, 0xB5, 0xB5, 0xB4, 0xEF, 0x29, 0xC4, 0x51, 0xDC, 0xD3, 0x32, 0xB2, 0x1E, 0x39, 0x66, 0x59, 0x90, 0xCA, 0x60, 0x03, 0x08, 0xE4, 0xAB, 0x95, 0x5D, 0x8B, 0x5A, 0x27, 0xB3, 0x54, 0x6D }"
+    Value  = "{ 0x65, 0x19, 0xe2, 0xe6, 0x55, 0x42, 0x37, 0x8a, 0x8b, 0xbd, 0xb6, 0xb5, 0x19, 0x3d, 0x46, 0x39, 0xe3, 0x13, 0x3c, 0xf3, 0xbb, 0xf5, 0x11, 0x93, 0x89, 0x5e, 0x5e, 0xeb, 0x4a, 0xc2, 0xf9, 0xf4 }"
+    Help  = "Important!!! The Support Public Key, use for verified authentication variable on TPM FMP and TPM ESRT Package"
+    TokenType = Expression
+    TargetH = Yes
+End
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. <<*
+
+TOKEN
+    Name  = "TPM_FMP_PUBKEY_2_SHA2_HASH"
+    Value  = "{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }"
+    Help  = "Important!!! TPM Firmware ImageTypeID, This should be re-defined by OEM Project Owner"
+    TokenType = Expression
+    TargetH = Yes
+End

@@ -1,0 +1,191 @@
+TOKEN
+	Name  = "OemBadging_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling OemBadging support in the project"
+	TokenType = Boolean
+    TargetH = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "OEM_BADGING_DIR"
+End
+
+TOKEN
+    Name  = "LemBmpLogoAttribute"
+    Value  = "0x22"
+    Help  = "Default value of the Quiet Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+#LEM_Customized_PostLogo_MOD >>
+#clone and override TSE TOKEN
+#[CRB TOKEN OVERRIDE]
+TOKEN
+    Name  = "SETUP_GIF_LOGO_SUPPORT"
+    Value  = "1"
+    Help  = "GIF Logo support in Setup"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#LEM_Customized_PostLogo_MOD <<
+
+#TOKEN
+#    Name  = "LOGO_FILE_NAME"
+#    Value  = "LenovoModulePkg\Universal\OemBadging\LENOVO.BMP"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetFDF = Yes
+#End
+
+FFS_FILE
+    Name  = "LenovoLogoOEMDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\LenovoLogoOEM.txt"
+End
+
+FFS_FILE
+    Name  = "LenovoLogoOEMDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'
+    Token = "NESTED_FV_MAIN" "=" "1" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\LenovoLogoOEM.txt"
+End
+
+TOKEN
+    Name  = "DEFAULT_LENOVO_LOGO_BMP_FILE"
+    Value  = "LenovoModulePkg\Universal\OemBadging\LENOVO.BMP"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+FFS_FILE
+    Name  = "NECLogoOEMDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\NECLogoOEM.txt"
+    Token = "NEC_BOARDID_PRESENT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "NECLogoOEMDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'  
+    Token = "NESTED_FV_MAIN" "=" "1"  
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\NECLogoOEM.txt"
+    Token = "NEC_BOARDID_PRESENT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_NEC_LOGO_BMP_FILE"
+    Value  = "LenovoModulePkg\Universal\OemBadging\NEC.BMP"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "NEC_BOARDID_PRESENT" "=" "1"
+End
+
+#//LEM_D20150716_ZJ_EnergyStar Start
+#FFS_FILE
+#    Name  = "LenovoLogoENSDesc"
+#    FD_AREA  = "FV_MAIN"
+#    Token = "NESTED_FV_MAIN" "=" "0" 
+#    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\LenovoLogoENS.txt"
+#End
+
+#FFS_FILE
+#    Name  = "LenovoLogoENSDesc"
+#    FD_AREA  = "FV_MAIN_WRAPPER"
+#    Index  = '"BEFORE" "FvMainCompressed"'	
+#    Token = "NESTED_FV_MAIN" "=" "1" 
+#    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\LenovoLogoENS.txt"
+#End
+#//LEM_D20150716_ZJ_EnergyStar End
+
+FFS_FILE
+    Name  = "LenovoLogoDefDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\LenovoLogoDef.txt"
+End
+
+FFS_FILE
+    Name  = "LenovoLogoDefDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'	
+    Token = "NESTED_FV_MAIN" "=" "1"  
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\LenovoLogoDef.txt"
+End
+
+#//LEM_D20150716_ZJ_EnergyStar Start
+#FFS_FILE
+#    Name  = "BlackLogoDesc"
+#    FD_AREA  = "FV_MAIN"
+#    Token = "NESTED_FV_MAIN" "=" "0" 
+#    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\BlackLogo.txt"
+#End
+
+#FFS_FILE
+#    Name  = "BlackLogoDesc"
+#    FD_AREA  = "FV_MAIN_WRAPPER"
+#    Index  = '"BEFORE" "FvMainCompressed"'		
+#    Token = "NESTED_FV_MAIN" "=" "1"  
+#    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\BlackLogo.txt"
+#End
+#//LEM_D20150716_ZJ_EnergyStar End
+
+INFComponent
+	Name  = "OemBadging"
+	File  = "OemBadging.inf"
+	ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+TOKEN
+	Name  = "LENOVO_SPECIAL_LOGO_SUPPORT"
+	Value  = "0"
+	Help  = "[ADD]LEM_D20121017_LL_LenovoSpecialLogo+; 0:use normal lenovo logo policy(default support BGRT except using romhole full screen logo) 1: Fix screen resolution to 1024x768 when displaying Logo without BGRT;"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Range  = "0 - 1"
+End
+
+TOKEN
+	Name  = "SPECIAL_LOGO_GC_MODE"
+#	Value  = "{ 0, 128, 40, 1024, 768 }"
+	Value  = "{ 0, 100, 31, 800, 600 }"
+	Help  = "[ADD]LEM_D20121017_LL_LenovoSpecialLogo+; please sure this GC_MODE in GC_MODE_LIST and don't care ModeNum"
+	TokenType = Expression
+	TargetH = Yes
+    TargetMAK = Yes
+    Token = "LENOVO_SPECIAL_LOGO_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ENERGY_STAR_LOGO_DELAY"
+    Value  = "0"
+    Help  = "[ADD]LEM_D20150716_ZJ_EnergyStar+; n * Seconds Delay for Energy Star Logo"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "0 - 2"
+End
+
+ELINK
+    Name  = '{L\"UpdateLogoRomHoleSuccessfully\", {0xe102c8aa, 0xf10, 0x4a0e, 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7} , FALSE, NULL},'
+    Parent  = "SMIFlashSaveVarsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7"
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+
+ELINK
+    Name  = '{L"UpdateLogoRomHoleSuccessfully", {0xe102c8aa, 0xf10, 0x4a0e, 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End

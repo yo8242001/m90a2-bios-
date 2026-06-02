@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "LEM_EFI_ATA_PASSTHRU_PROTOCOL_HOOK_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable EfiAtaPassThruProtocolHook support in Project"
+End
+
+PATH
+    Name  = "LEM_EFI_ATA_PASSTHRU_PROTOCOL_HOOK_DIR"
+End
+
+OUTPUTREGISTER
+    Name  = "LEM_EFI_ATA_PASSTHRU_PROTOCOL_HOOK_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMEfiAtaPassThruProtocolHook.h"
+    Template  = "LEMEfiAtaPassThruProtocolHookTempl.txt"
+End
+
+ELINK
+	Name  = "LEMEfiAtaPassThruProtocolHookList"
+	InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMEfiAtaPassThruProtocolHook"
+    File  = "LEMEfiAtaPassThruProtocolHook.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#gEfiAtaPassThruProtocolGuid be installed at binding driver (BDS)
+#after dxe module dispatch
+#FFS_FILE
+#    Name  = "LEMEfiAtaPassThruProtocolHook"
+#    FD_AREA  = "FV_MAIN"
+#    INFComponent  = "LenovoModulePkg.LEMEfiAtaPassThruProtocolHook"
+#    Apriori_Index  = "2"
+#End
+

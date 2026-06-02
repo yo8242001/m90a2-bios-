@@ -1,0 +1,70 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#{24D7AC91-3A1A-44b7-8CD5-0800A66BCFE5}
+
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = OemBadgingSupport
+  FILE_GUID = 24D7AC91-3A1A-44b7-8CD5-0800A66BCFE5
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 1.0
+  PI_SPECIFICATION_VERSION = 0x0001000A
+  ENTRY_POINT = OEMBadgingEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  OemBadging.c
+  OemBadging.h
+  Decompress.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  FlashLib
+  SpiFlashLib
+  OEMEMLib
+  LEMBoardIdsLib
+
+[Protocols]
+  gEfiOEMBadgingProtocolGuid        
+  gEfiSmmSwDispatch2ProtocolGuid
+  gEfiSmmSwDispatchProtocolGuid     
+  gEfiFirmwareVolume2ProtocolGuid    
+  gEfiOEMBadgingProtocolGuid        
+  gEfiDecompressProtocolGuid        
+  gEfiLEMPostFlagProtocolGuid       
+  gFlashProtocolGuid
+  gFlashSmmProtocolGuid
+  gEfiSmmCommunicationProtocolGuid
+  gRomHoleReplacementProtocolGuid
+
+[Guids]
+  gLenovoGlobalVariableGuid
+  gEfiHobListGuid
+
+[Depex.common.DXE_DRIVER]
+  gEfiFirmwareVolume2ProtocolGuid  AND
+  gEfiLEMPostFlagProtocolGuid

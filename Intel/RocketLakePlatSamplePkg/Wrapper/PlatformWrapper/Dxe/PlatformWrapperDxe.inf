@@ -1,0 +1,31 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = PlatformWrapperDxe
+  FILE_GUID                      = 538997f7-4b2e-4e6f-8af1-0e8cf1aa9c69
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_DRIVER
+  ENTRY_POINT                    = PlatformWrapperDxeEntryPoint
+
+[Sources]
+  PlatformWrapperDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  UefiBootServicesTableLib
+  UefiLib
+  DxeMeLib
+  DebugLib
+
+[Guids]
+  gSetupVariableGuid
+  gPchSetupVariableGuid
+  gEfiEndOfDxeEventGroupGuid
+
+[Depex]
+  TRUE

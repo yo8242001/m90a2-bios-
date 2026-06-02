@@ -1,0 +1,76 @@
+TOKEN
+	Name  = "NvmeSecuritySetup_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable NvmeSecuritySetup support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "NVMeSecurityTSECallBack_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable NVMeSecurityTSECallBack support in Project"
+	TokenType = Boolean
+End
+
+PATH
+	Name  = "NVME_SECURITY_DIR"
+End
+
+ELINK
+	Name  = "$(NVME_SECURITY_DIR)\NvmeSecuritySetup.c"
+	Parent  = "SetupCallbackFiles"
+	InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "InitNvmeSecuritySetupStrings,"
+#    Parent  = "SetupStringInit"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#	Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,HDD_SEC_CONFIGURATION,InitNvmeSecuritySetupStrings),"
+#	Parent  = "SetupItemCallbacks"
+#	InvokeOrder = AfterParent
+#End
+
+ELINK
+	Name  = "$(NVME_SECURITY_DIR)\NvmeSecuritySetupTokens.c"
+	Parent  = "SetupCallbackFiles"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "NVMeSecurityTSECallBack"
+	File  = "NVMeSecurityTSECallBack.inf"
+	Package  = "NVMeSecurityTSECallBack"
+	Token = "NVMeSecurityTSECallBack_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NVMeSecurityFormCallback,"
+    Parent  = "PasswordFormCallbackHook"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "NVMeSecurityTSECallBack"
+    File  = "NVMeSecurityTSECallBack.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NVMeSecurityTSECallBack"
+    Instance  = "LenovoModulePkg.NVMeSecurityTSECallBack"
+End
+
+ELINK
+    Name  = "NVMeSecurityTSECallBack"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

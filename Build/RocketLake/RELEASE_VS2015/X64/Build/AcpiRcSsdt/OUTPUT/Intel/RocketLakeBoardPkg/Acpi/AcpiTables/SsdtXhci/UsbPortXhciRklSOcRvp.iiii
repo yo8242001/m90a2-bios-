@@ -1,0 +1,338 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+    "UsbPortXhciRklSOcRvp.aml",
+    "SSDT",
+    0x02,       
+                
+                
+    "INTEL",    
+    "xh_rksoc", 
+    0x0         
+    )
+{
+  External(\_SB.PC00.XHCI.RHUB.HS01, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS02, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS03, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS04, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS05, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS06, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS07, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS08, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS09, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS10, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS11, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS12, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS13, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS14, DeviceObj)
+
+  External(\_SB.PC00.XHCI.RHUB.SS01, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS02, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS03, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS04, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS05, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS06, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS07, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS08, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS09, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS10, DeviceObj)
+
+  External(\_SB.PC00.RP03.PXSX.WIST, MethodObj)
+
+  Method (GPLD, 2, Serialized) {
+    
+    
+    
+    
+    Name(PCKG, Package() { Buffer(0x10) {} })
+    CreateField(DerefOf(Index(PCKG,0)), 0, 7, REV)
+    Store(2,REV)
+    CreateField(DerefOf(Index(PCKG,0)), 7, 1, RGB)
+    Store(1,RGB)
+    CreateField(DerefOf(Index(PCKG,0)), 64, 1, VISI) 
+    Store(Arg0, VISI)
+    CreateField(DerefOf(Index(PCKG,0)), 87, 8, GPOS) 
+    Store(Arg1, GPOS)
+    return (PCKG)
+  }
+
+  Method (GUPC, 2, Serialized) {
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Name(PCKG, Package(4) { 0xFF, 0xFF, 0, 0 } )
+    Store(Arg0,Index(PCKG,0))
+    Store(Arg1,Index(PCKG,1))
+    return (PCKG)
+  }
+
+  
+  
+  
+  Scope (\_SB.PC00.XHCI.RHUB.HS01) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x01))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS02) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x02))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS03) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x03))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS04) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x04))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS05) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x05))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS06) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x06))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS07) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS08) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS09) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS10) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS11) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS12) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS13) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x13))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS14) {  
+      Method (_UPC) {
+        Return (GUPC (0,0x00))
+      }
+      Method (_PLD) {
+        Return (GPLD (0,0x14))
+      }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS01) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x01))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS02) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x02))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS03) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS04) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS05) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x05))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS06) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,0x06))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS07) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS08) {  
+    Method (_UPC) {
+      Return (GUPC (0,0))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS09) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0x00))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS10) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0x00))
+    }
+  }
+}

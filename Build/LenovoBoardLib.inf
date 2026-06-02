@@ -1,0 +1,59 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LenovoBoardLib
+  FILE_GUID                      = 4B0201D7-EDC1-4e5b-BB98-7F4F7B19EF43
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS					 = LenovoBoardLib
+[Sources.common]
+  ../LenovoBoardPkg\MiscFunction/CheckCMOSBad.C
+ ../LenovoBoardPkg\MiscFunction/CheckACBatteryLow.C
+ ../LenovoBoardPkg\MiscFunction/ChassisIntrusion.c
+
+  
+[Sources.x64]
+  ../LenovoBoardPkg\MiscFunction/CheckUSBConnectStatus.C
+ ../LenovoBoardPkg\MiscFunction/Audio.c
+ ../LenovoBoardPkg\MiscFunction/Ethernet.c
+ ../LenovoBoardPkg\MiscFunction/GetCpuRelatedValue.C
+ ../LenovoBoardPkg\MiscFunction/GetMemoryRelatedValue.C
+ ../LenovoBoardPkg\MiscFunction/TCG.c
+ ../LenovoBoardPkg\MiscFunction/Video.c
+
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  LenovoPkg/LenovoPkg.dec
+ RocketLakePlatSamplePkg/PlatformPkg.dec
+ ClientOneSiliconPkg/SiPkg.dec
+ AmiChipsetPkg/AmiChipsetPkg.dec
+ AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+ AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+ Intel/RocketLakePlatSamplePkg/PlatformPkg.dec
+ Intel\ClientOneSiliconPkg\SiPkg.dec
+  
+[Protocols]
+  gAmiPostManagerProtocolGuid
+ gMemInfoProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+ gChassisIntrudeDetHobGuid
+ gSaSetupVariableGuid
+  
+[LibraryClasses]
+  AmiCspLib
+  AmiDxeLib
+  
+[Depex]
+  TRUE
+[BuildOptions]
+MSFT:*_*_*_CC_FLAGS = /D BUILD_LEMBOARD_DXE_LIB
+
+

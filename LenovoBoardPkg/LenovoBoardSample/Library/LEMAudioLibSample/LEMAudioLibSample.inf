@@ -1,0 +1,30 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMAudioLibSample
+FILE_GUID                       = 7ebb1d7b-8f1c-466f-95d5-ee18b5396e21
+MODULE_TYPE                     = DXE_DRIVER
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMAudioLib|DXE_DRIVER
+
+[Sources]
+  LEMAudioLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  
+[Protocols]
+  
+[Guids]

@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Pmc_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Pmc Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPmcLib"
+    File  = "PeiDxeSmmPmcLib/PeiDxeSmmPmcLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PmcLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPmcLib"
+End

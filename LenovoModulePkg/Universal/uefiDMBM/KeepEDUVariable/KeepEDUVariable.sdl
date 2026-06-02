@@ -1,0 +1,63 @@
+TOKEN
+    Name  = "KEEP_EDU_VARIABLE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable KeepEDUVariable support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FlashKeepEDUVariable"
+    File  = "FlashKeepEDUVariable.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "SaveEDUVaribles,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "ReStoreEDUVariables,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = AfterParent
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.FlashKeepEDUVariable"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+INFComponent
+    Name  = "RecoveryKeepEDUVariable"
+    File  = "RecoveryKeepEDUVariable.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "SaveEDUVaribles,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "ReStoreEDUVariables,"
+    Parent  = "OemAfterFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.RecoveryKeepEDUVariable"
+    Override  = "AmiModulePkg.ReFlash"
+End

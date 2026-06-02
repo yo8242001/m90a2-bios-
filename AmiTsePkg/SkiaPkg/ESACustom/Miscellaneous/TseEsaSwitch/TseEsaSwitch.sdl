@@ -1,0 +1,53 @@
+TOKEN
+	Name  = "TseEsaSwitch_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable TseEsa Switch support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	TOKEN = "ESA_CUSTOM_SUPPORT" "=" "1"
+	TOKEN = "ESA_TSE_FULL_SUPPORT" "=" "1"	
+End
+
+TOKEN
+	Name  = "SwitchSetupItem_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Switch Setup Itemsupport in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+PATH
+	Name  = "TseEsaSwitch_DIR"
+End
+
+ELINK
+	Name  = "$(TseEsaSwitch_DIR)/TseEsaSwitch.c"
+	Parent  = "TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "SetEsaSetupMode,"
+	Parent  = "SetupEntryHook,"
+	InvokeOrder = AfterParent
+	TOKEN = "SwitchSetupItem_SUPPORT" "=" "0"	
+End
+
+ELINK
+	Name  = "GetSetupMode,"
+	Parent  = "SetupEntryHook,"
+	InvokeOrder = AfterParent
+	TOKEN = "SwitchSetupItem_SUPPORT" "=" "1"	
+End
+#Lenovo_eModule_Files_Override Start
+ELINK
+    Name  = "TseEsaSwitchVarInit,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+#Lenovo_eModule_Files_Override End

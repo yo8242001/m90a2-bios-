@@ -1,0 +1,128 @@
+TOKEN
+    Name  = "Discrete_TBT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Discrete TBT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "HOTPLUG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Thunderbolt_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable Thunderbolt support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== Discrete Thunderbolt OEM Porting 1 - Setup Default Settings ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DEFAULT_DTBT_HOST_0_ENABLE"
+    Value  = "0"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DTBT_HOST_1_ENABLE"
+    Value  = "0"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_FROM_THUNDERBOLT_USB_SUPPORT"
+    Value  = "0"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_TITAN_RIDGE_WA_ENABLE"
+    Value  = "0"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_FROM_THUNDERBOLT_SUPPORT"
+    Value  = "0"
+    Help  = "0: Disable / 1: Enable"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DISCRETE_THUNDERBOLT_SUPPORT"
+    Value  = "0"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DISCRETE_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_DTBT_HOST_0_ENABLE" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DISCRETE_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_DTBT_HOST_1_ENABLE" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_THUNDERBOLT_ENABLE"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_DISCRETE_THUNDERBOLT_SUPPORT" "=" "1"
+    Lock = Yes
+End
+
+INFComponent
+    Name  = "DTbtDxe"
+    File  = "TbtInit/Dxe/DTbtDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+    Name  = "DTbtDxe"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakePlatSamplePkg.DTbtDxe"
+    Rule_Override  = "DRIVER_ACPITABLE"
+End

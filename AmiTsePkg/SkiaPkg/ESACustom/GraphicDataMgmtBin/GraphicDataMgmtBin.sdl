@@ -1,0 +1,51 @@
+TOKEN
+	Name  = "GraphicDataMgmtBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Graphic Data Management module in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	TOKEN = "ESA_CUSTOM_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "GraphicDataMgmt_DIR"
+End
+
+ELINK
+	Name  = "CustomGetValue,"
+	Parent  = "GetValueHook,"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "CustomGetDataSrc,"
+	Parent  = "GetDataSrcHook,"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "CustomGetState,"
+	Parent  = "GetStateHook,"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "CustomGetFocusable,"
+	Parent  = "GetFocusableHook,"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "CustomControlCallbackHandler,"
+	Parent  = "ControlCallbackHandlerHook,"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "GraphicDataMgmt"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End

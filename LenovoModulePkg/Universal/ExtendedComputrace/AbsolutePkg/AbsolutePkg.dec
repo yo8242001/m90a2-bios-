@@ -1,0 +1,112 @@
+## @file AbsolutePkg.dec
+#
+# Absolute Persistence Package.
+#
+# This is the EDK II Package Declaration File for the Absolute Persistence
+# package. It contains the include paths, GUIDs, protocols, PPIs, library
+# classes, and PCDs declared by the package. Any INF file needing these
+# items includes this DEC file in its [Packages] section.
+#
+#  Copyright (c) 2015-2018 Absolute Software Corporation. All rights reserved.
+#  Reproduction or transmission in whole or in part, in any form or by any means,
+#  electronic, mechanical or otherwise, is prohibited without the prior written
+#  consent of the copyright owner.
+#
+##
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = AbsolutePkg
+  PACKAGE_GUID                   = 1c0ec958-b26d-4ebc-9003-f98a4431f1bc
+  PACKAGE_VERSION                = 0.90
+
+[Includes]
+  Include
+
+[LibraryClasses]
+  ##  @libraryclass   Provides functions for accessing UEFI variables while
+  #                   automatically using the Absolute Secure Provider Protocol,
+  #                   if it is present.
+  AbtVariableLib|Include/Library/AbtVarLib.h
+
+  ##  @libraryclass   Provides an RSA key blob named PlatformKeyBlob.
+  #                   This key usually corresponds to Absolute's Public key and
+  #                   is built into the firmware.
+  AbtPlatformKeyLib|Include/Library/AbtPublicKey.h
+
+  ##  @libraryclass   Provides an RSA key blob named PlatformKeyBlob.
+  #                   This key usually corresponds to Absolute's Public key and
+  #                   is built into the firmware.
+  AbtCryptoLib|Include/Library/AbtCryptoLib.h
+
+  ##  @libraryclass   Functions for accessing and managing the Revocation and
+  #                   Redirect lists within the variable-length data portion of
+  #                   a Persistence-2 Mailbox or variable.
+  RevokeRedirectLib|Include/Library/RevokeRedirectLib.h
+
+[Guids]
+  ## {6C45BF96-CEE8-410A-A246-23A0ECC706DB}
+  gAbsolutePkgTokenSpaceGuid      = {0x6c45bf96, 0xcee8, 0x410a, {0xa2, 0x46, 0x23, 0xa0, 0xec, 0xc7, 0x06, 0xdb}}
+
+  ## Include/Guid/AbtVendorGuid.h
+  gAbtVendorGuid                  = {0xa0b1889e, 0x00eb, 0x445b, {0x8c, 0xa9, 0xe9, 0x1c, 0xe4, 0x3c, 0x90, 0x7d}}
+
+  # GUID identifying Legacy Absolute Variables
+  # {C7F83EAA-BDE5-49aa-AF79-853FC054E9AB}
+  ## Include/Guid/AbtVariableGuid.h
+  gAbtVariableGuid                = {0xc7f83eaa, 0xbde5, 0x49aa, {0xaf, 0x79, 0x85, 0x3f, 0xc0, 0x54, 0xe9, 0xab}}
+
+  ## Include/Guid/AbtLoadedAppGuid.h
+  # GUID of the Absolute Persistence module to be loaded
+  # {821aca26-29ea-4993-839f-597fc021708d}
+  gAbtLoadedAppGuid               = {0x821aca26, 0x29ea, 0x4993, {0x83, 0x9f, 0x59, 0x7f, 0xc0, 0x21, 0x70, 0x8d}}
+
+  # GUID of the Absolute DXE Driver file
+  # {8B778A74-C275-49D5-93ED-4D709A129CB1}
+  gAbtDxeFileGuid                 = {0x8B778A74, 0xC275, 0x49D5, {0x93, 0xED, 0x4D, 0x70, 0x9A, 0x12, 0x9C, 0xB1}}
+
+  ## Include/Guid/AbtSetupGuid.h
+  # Absolute Setup Formset GUID
+  # {523DF4C5-289B-49BF-BFAE-5BA3B511F17B}
+  gAbtFormsetGuid               = {0x523df4c5, 0x289b, 0x49bf, {0xbf, 0xae, 0x5b, 0xa3, 0xb5, 0x11, 0xf1, 0x7b}}
+  # {09810054-03F6-4839-A3B5-A1F35724B729}
+  gAbtDiagFormsetGuid           = {0x09810054, 0x03f6, 0x4839, {0xa3, 0xb5, 0xa1, 0xf3, 0x57, 0x24, 0xb7, 0x29}}
+  # GUID of the Absolute Setup Driver.
+  # {2B8EFD98-FF63-42B8-BCF3-F53615D15536}
+  ## Guid from AbtSetup.inf
+  gAbtSetupDxeFileGuid         = {0x2B8EFD98, 0xFF63, 0x42B8, {0xBC, 0xF3, 0xF5, 0x36, 0x15, 0xD1, 0x55, 0x36}}
+
+[PcdsFixedAtBuild]
+  ## This is the number of reboots allowed without receiving a message before the current Authentication is invalidated.
+  # @Prompt Max Reboots without a Message before Authentication is invalidated.
+  gAbsolutePkgTokenSpaceGuid.MaxRebootsWithoutMessage|0x05|UINT8|0x00000011
+
+[Protocols]
+  ##  Include/Protocol/AbtStorageProvider.h
+  #   {B0688A59-6A13-4F89-8CA4-84F4BF305972}
+  gAbtStorageProviderProtocolGuid       = {0xb0688a59, 0x6a13, 0x4f89, {0x8c, 0xa4, 0x84, 0xf4, 0xbf, 0x30, 0x59, 0x72}}
+
+  ##  Include/Protocol/AbtVariableLockProvider.h
+  #   {91b1986f-437d-49fa-9d69-54cffb4f5dd9}
+  gAbtVariableLockProviderProtocolGuid  = {0x91b1986f, 0x437d, 0x49fa, {0x9d, 0x69, 0x54, 0xcf, 0xfb, 0x4f, 0x5d, 0xd9}}
+
+  ##  Include/Protocol/AbtConfiguration.h
+  #   {FA02FB02-C112-4D4E-B29B-347A446AE9AD}
+  gAbtConfigurationProtocolGuid         = {0xfa02fb02, 0xc112, 0x4d4e, {0xb2, 0x9b, 0x34, 0x7a, 0x44, 0x6a, 0xe9, 0xad}}
+
+  ##  Include/Protocol/AbtPersistenceControl.h
+  #   {998CF0CC-22FC-4DB3-9882-6529534ADE08}
+  gAbtPersistenceControlProtocolGuid    = {0x998cf0cc, 0x22fc, 0x4db3, {0x98, 0x82, 0x65, 0x29, 0x53, 0x4a, 0xde, 0x08}}
+
+  ##  Include/Protocol/AbtChildParameters.h
+  #   {18570749-17EB-4b79-8699-63CC5CDEED22}
+  gAbtChildParametersProtocolGuid       = {0x18570749, 0x17eb, 0x4b79, {0x86, 0x99, 0x63, 0xcc, 0x5c, 0xde, 0xed, 0x22}}
+
+  ##  Include/Protocol/AbtExtendedMessage.h
+  #   {836C0C04-5A5E-49BC-84E6-C2C81F0186C4}
+  gAbtExtendedMessageProtocolGuid       = {0x836c0c04, 0x5a5e, 0x49bc, {0x84, 0xe6, 0xc2, 0xc8, 0x1f, 0x01, 0x86, 0xc4}}
+
+  ##  Include/Protocol/AbtCryptoProtocol.h
+  #   {BFE06174-9EC3-4CDD-8ABB-3F673AAF0137}
+  gAbtCryptoProtocolGuid              = {0xBFE06174, 0x9EC3, 0x4CDD, {0x8A, 0xBB, 0x3F, 0x67, 0x3A, 0xAF, 0x01, 0x37}}
+#  gEdkiiCryptExProtocolGuid           = {0xee5bc660, 0x3226, 0x4244, { 0xbf, 0x7b, 0xef, 0x7d, 0xa8, 0x13, 0x6d, 0x72 }}

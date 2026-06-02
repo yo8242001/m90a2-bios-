@@ -1,0 +1,25 @@
+
+
+NOTE !!!
+SPI Protect range (PRX) 功能会影响到 Permanently Removal (删除 computrace ffs)功能,
+所以  SPI Protect range 请不要保护 computrace efiinstnats64.efi 在 ROM 中的区域
+
+
+//      TODO
+enable Bios Guard, check perdiscpt
+
+
+//      History
+for now LEM_FV not in Boot Guard
+thus erase Computrace related ffs in LEM_FV not impact Boot Guard
+
+
+//      config
+secure boot     enable
+mfgdone         set
+
+
+//      test case
+1. setup/ sr /wmi perdiscpt
+2. mtp bit10
+3. LEM_COMPUTRACE_PROTOCOL.AutoPerDisCpt -> 1

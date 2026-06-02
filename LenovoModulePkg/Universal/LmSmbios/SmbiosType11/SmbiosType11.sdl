@@ -1,0 +1,70 @@
+TOKEN
+	Name  = "SmbiosType11_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable SmbiosType11 support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+	Token = "OEM_STRING_INFO" "=" "1"
+End
+
+TOKEN
+    Name  = "EC_ON_BOARD"
+    Value  = "1"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_EC_TYPE"
+    Value  = "CT"
+    Help  = "exactly 2 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_EC_VERSION"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_EC_TYPE)"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_EC_SubVersion"
+    Value  = "A"
+    Help  = "The revision level of the EC firmware binary image"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BOOT_BLOCK_MAJOR_VERSION"
+    Value  = "1"
+    Help  = "0:prior to SIT exit phase ;1:after SIT exit phase"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+#LEM_SK_D20150727_Type11SpecUpdate >>>
+TOKEN
+    Name  = "TYPE11_IU_SUPPORT"
+    Value  = "IU N/A"
+    TokenType = Expression
+    Help  = "Provided by Lenovo; IntelUnite --> Support Intel Unite; IU N/A --> Not support Intel Unite"
+    TargetH = Yes
+End
+#LEM_SK_D20150727_Type11SpecUpdate <<<
+
+INFComponent
+    Name  = "SmbiosType11"
+    File  = "SmbiosType11.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

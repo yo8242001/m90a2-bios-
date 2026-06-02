@@ -1,0 +1,267 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\AtaDrive.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\AtaDrive.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: AtaDrive.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - ATA DRIVE
+//**********************************************************************
+#include "Token.h"
+#ifdef SETUP_DATA_DEFINITION
+    UINT8   OemSataPort[MAX_SATAPORT_NUMBER];
+#endif
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(SATA_DRIVE_SETUP_FORM_ID),
+            title     = STRING_TOKEN(SATA_DRIVE_SETUP);
+//-            SEPARATOR
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+        oneof varid     = PCH_SETUP.PchSata,
+                prompt      = STRING_TOKEN(OEM_SATA_CONTROLLER),
+                help        = STRING_TOKEN(SATA_CONTROLLER_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+
+        suppressif ideqval PCH_SETUP.PchSata == VALUE_SATA_DISABLED ;
+        oneof varid     = PCH_SETUP.SataPort[0],
+                prompt      = STRING_TOKEN(SATA_DRIVE_1),
+                help        = STRING_TOKEN(SATA_DRIVE_1_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        
+        oneof varid     = PCH_SETUP.SataPort[1],
+                prompt      = STRING_TOKEN(SATA_DRIVE_2),
+                help        = STRING_TOKEN(SATA_DRIVE_2_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        
+        suppressif TRUE; //EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02 ++
+        oneof varid     = PCH_SETUP.SataPort[2],
+                prompt      = STRING_TOKEN(SATA_DRIVE_3),
+                help        = STRING_TOKEN(SATA_DRIVE_3_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        
+        oneof varid     = PCH_SETUP.SataPort[3],
+                prompt      = STRING_TOKEN(SATA_DRIVE_4),
+                help        = STRING_TOKEN(SATA_DRIVE_4_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        
+        oneof varid     = PCH_SETUP.SataPort[4],
+                prompt      = STRING_TOKEN(SATA_DRIVE_5),
+                help        = STRING_TOKEN(SATA_DRIVE_5_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        
+        oneof varid     = PCH_SETUP.SataPort[5],
+                prompt      = STRING_TOKEN(SATA_DRIVE_6),
+                help        = STRING_TOKEN(SATA_DRIVE_6_HELP),
+                option text = STRING_TOKEN(SATA_ENABLED), value = VALUE_SATA_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_DISABLED, flags = RESET_REQUIRED;
+        endoneof;                                                  
+        endif; //EIP570573 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 02 ++
+
+//EIP567545 Devices Page Setup Layout >> ++
+//SATA Drive 1 Hot-Plug Support (beside internal HDD SATA port)
+        oneof varid   = PCH_SETUP.SataHotPlug[1],
+          prompt      = STRING_TOKEN(SATA_DRIVER_1_HOTPLUG_SUPPORT),
+          help        = STRING_TOKEN(SATA_DRIVER_1_HOTPLUG_SUPPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+        endoneof;
+//EIP567545 Devices Page Setup Layout << ++
+        SEPARATOR
+//EIP568742 [USI][Lenovo-AIO][M90a-2]M90a-2 need to support RAID Mode. >>*     
+        //oneof varid     = SETUP_DATA.OemSataMode, questionid = AUTO_ID(SATA_CONFIG_MODE_KEY),	
+//EIP581257 Configure SATA as" item help message has wrong >>*//EIP576648 	[USI][Lenovo-AIO][M90a2] Set SVP/POP/SMP, some BIOS items not be gray. >>*
+//EIP603746 >>*
+#if Project_Type == 0 //M90A-2
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                                  ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. >>				  
+#if LEM_SMP_SUPPORT
+        grayoutif NOT ideqval AMITSESETUP.SystemPassword == 0;
+#endif 
+        oneof varid     = PCH_SETUP.SataInterfaceMode, questionid = AUTO_ID(SATA_CONFIG_MODE_KEY),           
+                prompt      = STRING_TOKEN(SATA_CONFIG_MODE),
+                help        = STRING_TOKEN(SATA_CONFIG_MODE_HELP),
+//EIP581257 [USI][Lenovo-AIO][M90a-2] "Configure SATA as" item¡Bhelp message has wrong. >>
+                option text = STRING_TOKEN(SATA_CONFIG_MODE_AHCI), value = VALUE_SATA_CONFIG_MODE_AHCI, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_CONFIG_MODE_OPTANE), value = VALUE_SATA_CONFIG_MODE_OPTANE, flags = INTERACTIVE | RESET_REQUIRED;
+//EIP581257 [USI][Lenovo-AIO][M90a-2] "Configure SATA as" item¡Bhelp message has wrong. <<
+                //-option text = STRING_TOKEN(SATA_CONFIG_MODE_RAID), value = VALUE_SATA_CONFIG_MODE_RAID, flags = INTERACTIVE | RESET_REQUIRED;      														    
+        endoneof;
+#if LEM_SMP_SUPPORT
+        endif ; //AMITSESETUP.SystemPassword == 0   
+#endif
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. <<  
+        endif ;
+        endif ;        
+
+#else // M838z/M930z
+
+        suppressif ideqval SETUP_DATA.OemBoardID == 2 OR ideqval SETUP_DATA.OemBoardID == 4; // Hidden if M838 
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                                  ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+#if LEM_SMP_SUPPORT
+        grayoutif NOT ideqval AMITSESETUP.SystemPassword == 0;
+#endif 
+        oneof varid     = PCH_SETUP.SataInterfaceMode, questionid = AUTO_ID(SATA_CONFIG_MODE_KEY_M930z),           
+                prompt      = STRING_TOKEN(SATA_CONFIG_MODE),
+                help        = STRING_TOKEN(SATA_CONFIG_MODE_HELP_M930z),
+                option text = STRING_TOKEN(SATA_CONFIG_MODE_AHCI), value = VALUE_SATA_CONFIG_MODE_AHCI, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_CONFIG_MODE_OPTANE_M930z), value = VALUE_SATA_CONFIG_MODE_OPTANE, flags = INTERACTIVE | RESET_REQUIRED;
+        endoneof;
+#if LEM_SMP_SUPPORT
+        endif ; //AMITSESETUP.SystemPassword == 0   
+#endif
+        endif ;
+        endif ;
+		endif ; //Hidden if M838
+		
+        suppressif ideqval SETUP_DATA.OemBoardID == 3; // Hidden if M930z 
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                                  ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+#if LEM_SMP_SUPPORT
+        grayoutif NOT ideqval AMITSESETUP.SystemPassword == 0;
+#endif 
+        oneof varid     = PCH_SETUP.SataInterfaceMode, questionid = AUTO_ID(SATA_CONFIG_MODE_KEY_M838z),           
+                prompt      = STRING_TOKEN(SATA_CONFIG_MODE),
+                help        = STRING_TOKEN(SATA_CONFIG_MODE_HELP_M838z),
+                option text = STRING_TOKEN(SATA_CONFIG_MODE_AHCI), value = VALUE_SATA_CONFIG_MODE_AHCI, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_CONFIG_MODE_OPTANE_M838z), value = VALUE_SATA_CONFIG_MODE_OPTANE, flags = INTERACTIVE | RESET_REQUIRED;
+        endoneof;
+#if LEM_SMP_SUPPORT
+        endif ; //AMITSESETUP.SystemPassword == 0   
+#endif
+        endif ;
+        endif ;
+		endif ; //Hidden if M930z
+		
+#endif //if Project_Type == 0 //M90A-2
+//EIP603746 <<*
+
+        endif ; //suppressif ideqval PCH_SETUP.PchSata == VALUE_SATA_DISABLED ;
+        endif;//grayoutif
+//EIP581257 Configure SATA as" item help message has wrong <<* //EIP576648 	[USI][Lenovo-AIO][M90a2] Set SVP/POP/SMP, some BIOS items not be gray. <<*
+        
+//EIP575653 [USI][Lenovo-AIO][M90a-2] Intel(R) Rapid Storage Technology help message has wrong >>*
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+        suppressif NOT ideqval PCH_SETUP.SataInterfaceMode == VALUE_SATA_CONFIG_MODE_OPTANE;
+            goto
+                formsetguid = { 0xD37BCD57, 0xABA1, 0x44E6, { 0xA9, 0x2C, 0x89, 0x8B, 0x15, 0x8F, 0x2F, 0x59 } },
+                formid = 0001,
+                question = 0,
+                prompt = STRING_TOKEN(SATA_INTEL_RST),
+                help = STRING_TOKEN(SATA_INTEL_RST_HELP);
+        endif;
+        endif; 
+//EIP575653 [USI][Lenovo-AIO][M90a-2] Intel(R) Rapid Storage Technology help message has wrong <<*
+		
+//EIP568742 [USI][Lenovo-AIO][M90a-2]M90a-2 need to support RAID Mode. <<*
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER; 
+        oneof varid     = SETUP_DATA.HDDPreDelayTime,
+                prompt      = STRING_TOKEN(SATA_HDD_DELAY),
+                help        = STRING_TOKEN(SATA_HDD_DELAY_HELP),
+                option text = STRING_TOKEN(SATA_DISABLED), value = VALUE_SATA_HDD_PRE_DELAY_DISABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_3S), value = VALUE_SATA_HDD_PRE_DELAY_3S, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_6S), value = VALUE_SATA_HDD_PRE_DELAY_6S, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_9S), value = VALUE_SATA_HDD_PRE_DELAY_9S, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_12S), value = VALUE_SATA_HDD_PRE_DELAY_12S, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_15S), value = VALUE_SATA_HDD_PRE_DELAY_15S, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_21S), value = VALUE_SATA_HDD_PRE_DELAY_21S, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(SATA_HDD_DELAY_30S), value = VALUE_SATA_HDD_PRE_DELAY_30S, flags = RESET_REQUIRED;
+        endoneof;        
+        endif; 
+
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

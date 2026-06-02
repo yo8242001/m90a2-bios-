@@ -1,0 +1,342 @@
+ SdioDriver
+
+ Timestamp is 69fc302f (Thu May  7 14:24:47 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000000a4H .text                   CODE
+ 0001:000000a4 00005c4dH .text$mn                CODE
+ 0002:00000000 00000200H .data                   DATA
+ 0002:00000200 00000100H .rdata                  DATA
+ 0002:00000300 000000b4H .bss                    DATA
+ 0002:000003b4 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 0000036cH .pdata                  DATA
+ 0004:00000000 00000308H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemZeroMem         0000000000000280     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000020       InternalMemCopyMem         00000000000002a0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000060       CpuPause                   00000000000002e0     BaseLib:CpuPause.obj
+ 0001:00000070       AsmReadTsc                 00000000000002f0     BaseLib:ReadTsc.obj
+ 0001:00000080       EnableInterrupts           0000000000000300     BaseLib:EnableInterrupts.obj
+ 0001:00000090       DisableInterrupts          0000000000000310     BaseLib:DisableInterrupts.obj
+ 0001:000000a0       AsmReadEflags              0000000000000320     BaseLib:ReadEflags.obj
+ 0001:000000a4       _ModuleEntryPoint          0000000000000324 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000000c0       ProcessLibraryConstructorList 0000000000000340 f   SdioDriver:AutoGen.obj
+ 0001:00000194       ProcessModuleEntryPointList 0000000000000414 f   SdioDriver:AutoGen.obj
+ 0001:00000280       SdioHotPlugTimer           0000000000000500 f   SdioDriver:SdioDriver.obj
+ 0001:000003e0       LegacyBootNotify           0000000000000660 f   SdioDriver:SdioDriver.obj
+ 0001:000004e0       SdioCtlDriverName          0000000000000760 f   SdioDriver:SdioDriver.obj
+ 0001:0000052c       SdioCtlGetControllerName   00000000000007ac f   SdioDriver:SdioDriver.obj
+ 0001:0000061c       SdioDriverSupported        000000000000089c f   SdioDriver:SdioDriver.obj
+ 0001:000007c4       SdioDriverStart            0000000000000a44 f   SdioDriver:SdioDriver.obj
+ 0001:00000e0c       SdioDriverStop             000000000000108c f   SdioDriver:SdioDriver.obj
+ 0001:000012b8       InstallSdioBusProtocol     0000000000001538 f   SdioDriver:SdioDriver.obj
+ 0001:00001474       DetectAndConfigureDevice   00000000000016f4 f   SdioDriver:SdioDriver.obj
+ 0001:00001734       SdioDetectDeviceAndConfigure 00000000000019b4 f   SdioDriver:SdioDriver.obj
+ 0001:000019ec       SdMmcCheckDevicePresence   0000000000001c6c f   SdioDriver:SdioDriver.obj
+ 0001:00001b20       SdCheckDeviceRemoval       0000000000001da0 f   SdioDriver:SdioDriver.obj
+ 0001:00001cd4       TransferSdioDataToSmram    0000000000001f54 f   SdioDriver:SdioDriver.obj
+ 0001:00001d84       SdMmcGetEmulationType      0000000000002004 f   SdioDriver:SdioDriver.obj
+ 0001:00001f1c       SDIOSetDefaultGeometry     000000000000219c f   SdioDriver:SdioDriver.obj
+ 0001:00001f64       SDIOUpdateCHSFromBootRecord 00000000000021e4 f   SdioDriver:SdioDriver.obj
+ 0001:00002018       SDMmcMassGetPNMWithDeviceClass 0000000000002298 f   SdioDriver:SdioDriver.obj
+ 0001:00002190       EnableIoFunctions          0000000000002410 f   SdioDriver:SdioDriver.obj
+ 0001:000022ec       SetBlockSize               000000000000256c f   SdioDriver:SdioDriver.obj
+ 0001:000023b4       SdIoGetCCCR                0000000000002634 f   SdioDriver:SdioDriver.obj
+ 0001:00002588       CheckAndConfigureSdioDevice 0000000000002808 f   SdioDriver:SdioDriver.obj
+ 0001:000026dc       SdioBlockErase             000000000000295c f   SdioDriver:SdioBlkErase.obj
+ 0001:00002888       PassThru                   0000000000002b08 f   SdioDriver:SdMmcPassThru.obj
+ 0001:00002c90       GetNextSlot                0000000000002f10 f   SdioDriver:SdMmcPassThru.obj
+ 0001:00002d04       BuildDevicePath            0000000000002f84 f   SdioDriver:SdMmcPassThru.obj
+ 0001:00002dec       GetSlotNumber              000000000000306c f   SdioDriver:SdMmcPassThru.obj
+ 0001:00002e44       ResetDevice                00000000000030c4 f   SdioDriver:SdMmcPassThru.obj
+ 0001:00002ec8       InitSdioBlockIO            0000000000003148 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003050       SdioBlkRead                00000000000032d0 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003070       SdioBlkWrite               00000000000032f0 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003090       SdioBlkFlush               0000000000003310 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003090       SdioReset                  0000000000003310 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003094       SdioBlkReadWrite           0000000000003314 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003144       SdioReadDevice             00000000000033c4 f   SdioDriver:SdioBlkIo.obj
+ 0001:00003288       SdioWriteDevice            0000000000003508 f   SdioDriver:SdioBlkIo.obj
+ 0001:000033ec       AsciiStriCmp               000000000000366c f   BaseLib:String.obj
+ 0001:00003464       IsDevicePathValid          00000000000036e4 f   UefiDevicePathLib:DevicePathUtilities.obj
+ 0001:000034c0       GetDevicePathSize          0000000000003740 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00003510       AppendDevicePath           0000000000003790 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00003600       AppendDevicePathNode       0000000000003880 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:000036dc       GetHobList                 000000000000395c f   DxeHobLib:HobLib.obj
+ 0001:00003748       InternalAcpiDelay          00000000000039c8 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:000037a8       MicroSecondDelay           0000000000003a28 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:000037dc       ConfigureSdMmcMemoryDevice 0000000000003a5c f   SdioControllerDxeLib:SdioController.obj
+ 0001:0000388c       ControllerSetClock         0000000000003b0c f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003a44       ControllerInitEnvironment  0000000000003cc4 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003b48       SdMmcCommand               0000000000003dc8 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003c24       SdMmcWaitCMDComplete       0000000000003ea4 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003ce8       CalculateMaxCardAndHostFreq 0000000000003f68 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003d74       SdMmcCardGetCID            0000000000003ff4 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003df0       SdMmcCardGetCSD            0000000000004070 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00003ee4       SdMmcReadWriteData         0000000000004164 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004034       SdIoSendCmd                00000000000042b4 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004078       SdIoReadWriteCmd           00000000000042f8 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004304       SdMmcCardSelect            0000000000004584 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004378       SdMmcCardGetStatus         00000000000045f8 f   SdioControllerDxeLib:SdioController.obj
+ 0001:000043d0       SdMmcWaitXferComplete      0000000000004650 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004644       SdMmcRestoreStatus         00000000000048c4 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004698       SdMmcRead                  0000000000004918 f   SdioControllerDxeLib:SdioController.obj
+ 0001:000047f4       SdMmcWrite                 0000000000004a74 f   SdioControllerDxeLib:SdioController.obj
+ 0001:000049bc       SDMmcRWCMDController       0000000000004c3c f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004ab8       SdMmcADMADescriptorEntry   0000000000004d38 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00004bdc       MmcGetOcr                  0000000000004e5c f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00004c80       MmcCard_SetClock           0000000000004f00 f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00004dbc       MmcCardBuswidth            000000000000503c f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00004eb8       MmcCardHS200               0000000000005138 f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00004fa0       MmcCardHS400               0000000000005220 f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00005114       HS200ClockTunning          0000000000005394 f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00005270       MmcCardInit                00000000000054f0 f   SdioControllerDxeLib:MmcCard.obj
+ 0001:000055dc       MmcMassGetCapacity         000000000000585c f   SdioControllerDxeLib:MmcCard.obj
+ 0001:00005688       SdCardSetClock             0000000000005908 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005764       SdCardBuswidth             00000000000059e4 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005830       SdCardInit                 0000000000005ab0 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005928       SdMassGetCapacity          0000000000005ba8 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:000059f4       SdSetVoltage               0000000000005c74 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005ad4       SdSetMode                  0000000000005d54 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005b24       SdQueryMode                0000000000005da4 f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005bac       SdCardSetUhsMode           0000000000005e2c f   SdioControllerDxeLib:SdMemoryCard.obj
+ 0001:00005c84       InternalAllocatePool       0000000000005f04 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00005cb4       InternalAllocateCopyPool   0000000000005f34 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0002:00000000       gEfiSmmCommunicationProtocolGuid 0000000000005f80     SdioDriver:AutoGen.obj
+ 0002:00000010       gEfiEventLegacyBootGuid    0000000000005f90     SdioDriver:AutoGen.obj
+ 0002:00000020       gEfiComponentName2ProtocolGuid 0000000000005fa0     SdioDriver:AutoGen.obj
+ 0002:00000030       gEfiDevicePathProtocolGuid 0000000000005fb0     SdioDriver:AutoGen.obj
+ 0002:00000040       gEfiPciIoProtocolGuid      0000000000005fc0     SdioDriver:AutoGen.obj
+ 0002:00000050       gEfiHobListGuid            0000000000005fd0     SdioDriver:AutoGen.obj
+ 0002:00000060       gSdioBusInitProtocolGuid   0000000000005fe0     SdioDriver:AutoGen.obj
+ 0002:00000070       gEfiDriverBindingProtocolGuid 0000000000005ff0     SdioDriver:AutoGen.obj
+ 0002:00000080       gEfiEventExitBootServicesGuid 0000000000006000     SdioDriver:AutoGen.obj
+ 0002:00000090       gEfiBlockIoProtocolGuid    0000000000006010     SdioDriver:AutoGen.obj
+ 0002:000000a0       gSdioDriverBinding         0000000000006020     SdioDriver:SdioDriver.obj
+ 0002:000000d0       gAmiSdEmmcControllerInitProtocolGuid 0000000000006050     SdioDriver:SdioDriver.obj
+ 0002:000000e0       SdioRuntimeDataGuid        0000000000006060     SdioDriver:SdioDriver.obj
+ 0002:000000f0       gEfiEraseBlockProtocolGuid 0000000000006070     SdioDriver:SdioDriver.obj
+ 0002:00000108       gEfiSdMmcPassThruProtocolGuid 0000000000006088     SdioDriver:SdioDriver.obj
+ 0002:00000118       gAmiSdEmmcVendorDevicePathGuid 0000000000006098     SdioDriver:SdioDriver.obj
+ 0002:00000130       gAmiSdioCommunicationGuid  00000000000060b0     SdioDriver:SdioDriver.obj
+ 0002:00000140       gSdioCtlDriverName         00000000000060c0     SdioDriver:SdioDriver.obj
+ 0002:00000158       MmcCommandClass2           00000000000060d8     SdioDriver:SdMmcPassThru.obj
+ 0002:00000160       SdCommandClass4            00000000000060e0     SdioDriver:SdMmcPassThru.obj
+ 0002:00000168       SdCommandClass9            00000000000060e8     SdioDriver:SdMmcPassThru.obj
+ 0002:0000016c       SdCommandClass5            00000000000060ec     SdioDriver:SdMmcPassThru.obj
+ 0002:00000170       MmcCommandClass1           00000000000060f0     SdioDriver:SdMmcPassThru.obj
+ 0002:00000174       SdCommandClass10           00000000000060f4     SdioDriver:SdMmcPassThru.obj
+ 0002:00000178       MmcCommandClass8           00000000000060f8     SdioDriver:SdMmcPassThru.obj
+ 0002:0000017c       MmcCommandClass7           00000000000060fc     SdioDriver:SdMmcPassThru.obj
+ 0002:00000180       SdCommandClass8            0000000000006100     SdioDriver:SdMmcPassThru.obj
+ 0002:00000184       SdCommandClass6            0000000000006104     SdioDriver:SdMmcPassThru.obj
+ 0002:00000188       MmcCommandClass9           0000000000006108     SdioDriver:SdMmcPassThru.obj
+ 0002:0000018c       MmcCommandClass10          000000000000610c     SdioDriver:SdMmcPassThru.obj
+ 0002:0000018f       MmcCommandClass3           000000000000610f     SdioDriver:SdMmcPassThru.obj
+ 0002:00000190       SdCommandClass7            0000000000006110     SdioDriver:SdMmcPassThru.obj
+ 0002:00000198       MmcCommandClass0           0000000000006118     SdioDriver:SdMmcPassThru.obj
+ 0002:000001a7       SdCommandClass3            0000000000006127     SdioDriver:SdMmcPassThru.obj
+ 0002:000001a8       SdCommandClass1            0000000000006128     SdioDriver:SdMmcPassThru.obj
+ 0002:000001ac       SdCommandClass2            000000000000612c     SdioDriver:SdMmcPassThru.obj
+ 0002:000001b4       MmcCommandClass6           0000000000006134     SdioDriver:SdMmcPassThru.obj
+ 0002:000001bc       MmcCommandClass4           000000000000613c     SdioDriver:SdMmcPassThru.obj
+ 0002:000001c4       SdCommandClass11           0000000000006144     SdioDriver:SdMmcPassThru.obj
+ 0002:000001cc       MmcCommandClass11          000000000000614c     SdioDriver:SdMmcPassThru.obj
+ 0002:000001d4       MmcCommandClass5           0000000000006154     SdioDriver:SdMmcPassThru.obj
+ 0002:000001d8       SdCommandClass0            0000000000006158     SdioDriver:SdMmcPassThru.obj
+ 0002:000001e8       mFrequencyHobGuid          0000000000006168     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000001f8       gClock                     0000000000006178     SdioControllerDxeLib:SdioController.obj
+ 0002:00000200       ??_C@_0BJ@HOPMPPFB@SD?5Memory?5Card?5?9?5Device?5?$AA@ 0000000000006180     SdioDriver:SdioDriver.obj
+ 0002:00000220       ??_C@_0BK@EKHKNKDC@MMC?5Memory?5Card?5?9?5Device?5?$AA@ 00000000000061a0     SdioDriver:SdioDriver.obj
+ 0002:00000240       ??_C@_1CA@COMHCJBK@?$AAA?$AAM?$AAI?$AA?5?$AAS?$AAD?$AAI?$AAO?$AA?5?$AAD?$AAr?$AAi?$AAv?$AAe?$AAr?$AA?$AA@ 00000000000061c0     SdioDriver:SdioDriver.obj
+ 0002:00000260       ??_C@_05JJLPJMLG@en?9US?$AA@ 00000000000061e0     SdioDriver:SdioDriver.obj
+ 0002:00000268       ??_C@_1CK@PKNDICOK@?$AAS?$AAd?$AAi?$AAo?$AAD?$AAe?$AAv?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAu?$AAr?$AAa?$AAt?$AAi?$AAo?$AAn?$AA?$AA@ 00000000000061e8     SdioDriver:SdioDriver.obj
+ 0002:00000294       ??_C@_05DIEBMLJG@eMMC?5?$AA@ 0000000000006214     SdioDriver:SdioDriver.obj
+ 0002:000002a0       ??_C@_07GBFKIDDG@SDSC?5?9?5?$AA@ 0000000000006220     SdioDriver:SdioDriver.obj
+ 0002:000002a8       ??_C@_07IELHBGO@SDHC?5?9?5?$AA@ 0000000000006228     SdioDriver:SdioDriver.obj
+ 0002:000002b0       ??_C@_07LJNHDPF@SDXC?5?9?5?$AA@ 0000000000006230     SdioDriver:SdioDriver.obj
+ 0002:000002c0       SdIoCommandList            0000000000006240     SdioDriver:SdMmcPassThru.obj
+ 0002:000002c4       mUefiDevicePathLibEndDevicePath 0000000000006244     UefiDevicePathLib:DevicePathUtilities.obj
+ 0002:000002c8       gMultFactor                0000000000006248     SdioControllerDxeLib:SdioController.obj
+ 0002:00000300       gCounterSdioEnumTimer      0000000000006280     SdioDriver:SdioDriver.obj
+ 0002:00000308       gSdioDataHandle            0000000000006288     SdioDriver:SdioDriver.obj
+ 0002:00000310       gSdioData                  0000000000006290     SdioDriver:SdioDriver.obj
+ 0002:00000318       gEvSdioEnumTimer           0000000000006298     SdioDriver:SdioDriver.obj
+ 0002:00000320       gSdioCommunicateBuffer     00000000000062a0     SdioDriver:SdioDriver.obj
+ 0002:00000328       gST                        00000000000062a8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000330       gBS                        00000000000062b0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000338       gRT                        00000000000062b8     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00000340       mHobList                   00000000000062c0     DxeHobLib:HobLib.obj
+ 0002:00000348       gSDIO_Access               00000000000062c8     SdioControllerDxeLib:SdioController.obj
+ 0002:00000350       gSdioCommunicateBufferSize 00000000000062d0     <common>
+ 0002:00000358       gSdioReadData              00000000000062d8     <common>
+ 0002:00000360       gSdioConfiguration         00000000000062e0     <common>
+
+ entry point at        0001:000000a4
+
+ Static symbols
+
+ 0001:0000003a       InternalMemCopyMem.0       00000000000002ba     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000004a       @CopyBackward              00000000000002ca     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000053       @CopyBytes                 00000000000002d3     BaseMemoryLibRepStr:CopyMem.obj
+ 0002:00000100       ?MMCDevIndex@?1??SDMmcMassGetPNMWithDeviceClass@@9@9 0000000000006080     SdioDriver:SdioDriver.obj
+ 0002:00000128       ?SDDevIndex@?1??SDMmcMassGetPNMWithDeviceClass@@9@9 00000000000060a8     SdioDriver:SdioDriver.obj
+ 0002:000002b8       ?SDIOMassEmulationTypeTable@?1??SdMmcGetEmulationType@@9@9 0000000000006238     SdioDriver:SdioDriver.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   00000000000063e0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 00000000000063ec     SdioDriver:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 00000000000063f8     SdioDriver:AutoGen.obj
+ 0003:00000024       $pdata$SdioHotPlugTimer    0000000000006404     SdioDriver:SdioDriver.obj
+ 0003:00000030       $pdata$LegacyBootNotify    0000000000006410     SdioDriver:SdioDriver.obj
+ 0003:0000003c       $pdata$SdioCtlDriverName   000000000000641c     SdioDriver:SdioDriver.obj
+ 0003:00000048       $pdata$SdioCtlGetControllerName 0000000000006428     SdioDriver:SdioDriver.obj
+ 0003:00000054       $pdata$SdioDriverSupported 0000000000006434     SdioDriver:SdioDriver.obj
+ 0003:00000060       $pdata$SdioDriverStart     0000000000006440     SdioDriver:SdioDriver.obj
+ 0003:0000006c       $pdata$SdioDriverStop      000000000000644c     SdioDriver:SdioDriver.obj
+ 0003:00000078       $pdata$InstallSdioBusProtocol 0000000000006458     SdioDriver:SdioDriver.obj
+ 0003:00000084       $pdata$DetectAndConfigureDevice 0000000000006464     SdioDriver:SdioDriver.obj
+ 0003:00000090       $pdata$SdioDetectDeviceAndConfigure 0000000000006470     SdioDriver:SdioDriver.obj
+ 0003:0000009c       $pdata$SdMmcCheckDevicePresence 000000000000647c     SdioDriver:SdioDriver.obj
+ 0003:000000a8       $pdata$SdCheckDeviceRemoval 0000000000006488     SdioDriver:SdioDriver.obj
+ 0003:000000b4       $pdata$TransferSdioDataToSmram 0000000000006494     SdioDriver:SdioDriver.obj
+ 0003:000000c0       $pdata$SdMmcGetEmulationType 00000000000064a0     SdioDriver:SdioDriver.obj
+ 0003:000000cc       $pdata$SDMmcMassGetPNMWithDeviceClass 00000000000064ac     SdioDriver:SdioDriver.obj
+ 0003:000000d8       $pdata$EnableIoFunctions   00000000000064b8     SdioDriver:SdioDriver.obj
+ 0003:000000e4       $pdata$SetBlockSize        00000000000064c4     SdioDriver:SdioDriver.obj
+ 0003:000000f0       $pdata$SdIoGetCCCR         00000000000064d0     SdioDriver:SdioDriver.obj
+ 0003:000000fc       $pdata$CheckAndConfigureSdioDevice 00000000000064dc     SdioDriver:SdioDriver.obj
+ 0003:00000108       $pdata$SdioBlockErase      00000000000064e8     SdioDriver:SdioBlkErase.obj
+ 0003:00000114       $pdata$PassThru            00000000000064f4     SdioDriver:SdMmcPassThru.obj
+ 0003:00000120       $pdata$BuildDevicePath     0000000000006500     SdioDriver:SdMmcPassThru.obj
+ 0003:0000012c       $pdata$ResetDevice         000000000000650c     SdioDriver:SdMmcPassThru.obj
+ 0003:00000138       $pdata$InitSdioBlockIO     0000000000006518     SdioDriver:SdioBlkIo.obj
+ 0003:00000144       $pdata$SdioBlkRead         0000000000006524     SdioDriver:SdioBlkIo.obj
+ 0003:00000150       $pdata$SdioBlkWrite        0000000000006530     SdioDriver:SdioBlkIo.obj
+ 0003:0000015c       $pdata$SdioBlkReadWrite    000000000000653c     SdioDriver:SdioBlkIo.obj
+ 0003:00000168       $pdata$SdioReadDevice      0000000000006548     SdioDriver:SdioBlkIo.obj
+ 0003:00000174       $pdata$SdioWriteDevice     0000000000006554     SdioDriver:SdioBlkIo.obj
+ 0003:00000180       $pdata$GetDevicePathSize   0000000000006560     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:0000018c       $pdata$AppendDevicePath    000000000000656c     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:00000198       $pdata$AppendDevicePathNode 0000000000006578     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:000001a4       $pdata$InternalAcpiDelay   0000000000006584     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000001b0       $pdata$MicroSecondDelay    0000000000006590     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000001bc       $pdata$ConfigureSdMmcMemoryDevice 000000000000659c     SdioControllerDxeLib:SdioController.obj
+ 0003:000001c8       $pdata$ControllerSetClock  00000000000065a8     SdioControllerDxeLib:SdioController.obj
+ 0003:000001d4       $pdata$ControllerInitEnvironment 00000000000065b4     SdioControllerDxeLib:SdioController.obj
+ 0003:000001e0       $pdata$SdMmcCommand        00000000000065c0     SdioControllerDxeLib:SdioController.obj
+ 0003:000001ec       $pdata$SdMmcWaitCMDComplete 00000000000065cc     SdioControllerDxeLib:SdioController.obj
+ 0003:000001f8       $pdata$SdMmcCardGetCID     00000000000065d8     SdioControllerDxeLib:SdioController.obj
+ 0003:00000204       $pdata$SdMmcCardGetCSD     00000000000065e4     SdioControllerDxeLib:SdioController.obj
+ 0003:00000210       $pdata$SdMmcReadWriteData  00000000000065f0     SdioControllerDxeLib:SdioController.obj
+ 0003:0000021c       $pdata$SdIoSendCmd         00000000000065fc     SdioControllerDxeLib:SdioController.obj
+ 0003:00000228       $pdata$SdIoReadWriteCmd    0000000000006608     SdioControllerDxeLib:SdioController.obj
+ 0003:00000234       $pdata$SdMmcCardSelect     0000000000006614     SdioControllerDxeLib:SdioController.obj
+ 0003:00000240       $pdata$SdMmcCardGetStatus  0000000000006620     SdioControllerDxeLib:SdioController.obj
+ 0003:0000024c       $pdata$SdMmcWaitXferComplete 000000000000662c     SdioControllerDxeLib:SdioController.obj
+ 0003:00000258       $pdata$SdMmcRestoreStatus  0000000000006638     SdioControllerDxeLib:SdioController.obj
+ 0003:00000264       $pdata$SdMmcRead           0000000000006644     SdioControllerDxeLib:SdioController.obj
+ 0003:00000270       $pdata$SdMmcWrite          0000000000006650     SdioControllerDxeLib:SdioController.obj
+ 0003:0000027c       $pdata$SDMmcRWCMDController 000000000000665c     SdioControllerDxeLib:SdioController.obj
+ 0003:00000288       $pdata$SdMmcADMADescriptorEntry 0000000000006668     SdioControllerDxeLib:SdioController.obj
+ 0003:00000294       $pdata$MmcGetOcr           0000000000006674     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002a0       $pdata$MmcCard_SetClock    0000000000006680     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002ac       $pdata$MmcCardBuswidth     000000000000668c     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002b8       $pdata$MmcCardHS200        0000000000006698     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002c4       $pdata$MmcCardHS400        00000000000066a4     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002d0       $pdata$HS200ClockTunning   00000000000066b0     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002dc       $pdata$MmcCardInit         00000000000066bc     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002e8       $pdata$MmcMassGetCapacity  00000000000066c8     SdioControllerDxeLib:MmcCard.obj
+ 0003:000002f4       $pdata$SdCardSetClock      00000000000066d4     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:00000300       $pdata$SdCardBuswidth      00000000000066e0     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:0000030c       $pdata$SdCardInit          00000000000066ec     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:00000318       $pdata$SdMassGetCapacity   00000000000066f8     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:00000324       $pdata$SdSetVoltage        0000000000006704     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:00000330       $pdata$SdSetMode           0000000000006710     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:0000033c       $pdata$SdQueryMode         000000000000671c     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:00000348       $pdata$SdCardSetUhsMode    0000000000006728     SdioControllerDxeLib:SdMemoryCard.obj
+ 0003:00000354       $pdata$InternalAllocatePool 0000000000006734     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000360       $pdata$InternalAllocateCopyPool 0000000000006740     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$SdMmcCardSelect    0000000000006760     SdioControllerDxeLib:SdioController.obj
+ 0004:00000000       $unwind$MicroSecondDelay   0000000000006760     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000000       $unwind$SdMmcRestoreStatus 0000000000006760     SdioControllerDxeLib:SdioController.obj
+ 0004:00000000       $unwind$MmcCardBuswidth    0000000000006760     SdioControllerDxeLib:MmcCard.obj
+ 0004:00000000       $unwind$TransferSdioDataToSmram 0000000000006760     SdioDriver:SdioDriver.obj
+ 0004:00000000       $unwind$ResetDevice        0000000000006760     SdioDriver:SdMmcPassThru.obj
+ 0004:00000000       $unwind$SdIoSendCmd        0000000000006760     SdioControllerDxeLib:SdioController.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000006760     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$SdioCtlDriverName  0000000000006760     SdioDriver:SdioDriver.obj
+ 0004:00000008       $unwind$SdMmcCardGetCID    0000000000006768     SdioControllerDxeLib:SdioController.obj
+ 0004:00000008       $unwind$GetDevicePathSize  0000000000006768     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000008       $unwind$SdMassGetCapacity  0000000000006768     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:00000008       $unwind$MmcMassGetCapacity 0000000000006768     SdioControllerDxeLib:MmcCard.obj
+ 0004:00000008       $unwind$InternalAllocateCopyPool 0000000000006768     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000008       $unwind$SdCardInit         0000000000006768     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000006768     SdioDriver:AutoGen.obj
+ 0004:00000008       $unwind$SdSetMode          0000000000006768     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000006774     SdioDriver:AutoGen.obj
+ 0004:0000001c       $unwind$SdioHotPlugTimer   000000000000677c     SdioDriver:SdioDriver.obj
+ 0004:0000002c       $unwind$LegacyBootNotify   000000000000678c     SdioDriver:SdioDriver.obj
+ 0004:0000003c       $unwind$SdioCtlGetControllerName 000000000000679c     SdioDriver:SdioDriver.obj
+ 0004:0000004c       $unwind$SdioDriverSupported 00000000000067ac     SdioDriver:SdioDriver.obj
+ 0004:0000005c       $unwind$SdioDriverStart    00000000000067bc     SdioDriver:SdioDriver.obj
+ 0004:00000074       $unwind$SdioDriverStop     00000000000067d4     SdioDriver:SdioDriver.obj
+ 0004:00000090       $unwind$InstallSdioBusProtocol 00000000000067f0     SdioDriver:SdioDriver.obj
+ 0004:000000a4       $unwind$DetectAndConfigureDevice 0000000000006804     SdioDriver:SdioDriver.obj
+ 0004:000000b8       $unwind$SdioDetectDeviceAndConfigure 0000000000006818     SdioDriver:SdioDriver.obj
+ 0004:000000cc       $unwind$SDMmcMassGetPNMWithDeviceClass 000000000000682c     SdioDriver:SdioDriver.obj
+ 0004:000000cc       $unwind$SdMmcCheckDevicePresence 000000000000682c     SdioDriver:SdioDriver.obj
+ 0004:000000d8       $unwind$SdCheckDeviceRemoval 0000000000006838     SdioDriver:SdioDriver.obj
+ 0004:000000e8       $unwind$SdMmcWrite         0000000000006848     SdioControllerDxeLib:SdioController.obj
+ 0004:000000e8       $unwind$SdMmcGetEmulationType 0000000000006848     SdioDriver:SdioDriver.obj
+ 0004:00000100       $unwind$EnableIoFunctions  0000000000006860     SdioDriver:SdioDriver.obj
+ 0004:00000118       $unwind$SetBlockSize       0000000000006878     SdioDriver:SdioDriver.obj
+ 0004:0000012c       $unwind$SdIoGetCCCR        000000000000688c     SdioDriver:SdioDriver.obj
+ 0004:00000148       $unwind$CheckAndConfigureSdioDevice 00000000000068a8     SdioDriver:SdioDriver.obj
+ 0004:00000158       $unwind$MmcCardHS400       00000000000068b8     SdioControllerDxeLib:MmcCard.obj
+ 0004:00000158       $unwind$SdSetVoltage       00000000000068b8     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:00000158       $unwind$SdioBlockErase     00000000000068b8     SdioDriver:SdioBlkErase.obj
+ 0004:00000158       $unwind$AppendDevicePathNode 00000000000068b8     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000170       $unwind$PassThru           00000000000068d0     SdioDriver:SdMmcPassThru.obj
+ 0004:00000188       $unwind$ConfigureSdMmcMemoryDevice 00000000000068e8     SdioControllerDxeLib:SdioController.obj
+ 0004:00000188       $unwind$BuildDevicePath    00000000000068e8     SdioDriver:SdMmcPassThru.obj
+ 0004:00000188       $unwind$SdMmcCardGetStatus 00000000000068e8     SdioControllerDxeLib:SdioController.obj
+ 0004:00000188       $unwind$SdMmcCardGetCSD    00000000000068e8     SdioControllerDxeLib:SdioController.obj
+ 0004:00000188       $unwind$SDMmcRWCMDController 00000000000068e8     SdioControllerDxeLib:SdioController.obj
+ 0004:00000188       $unwind$MmcCardHS200       00000000000068e8     SdioControllerDxeLib:MmcCard.obj
+ 0004:00000188       $unwind$InternalAcpiDelay  00000000000068e8     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000198       $unwind$InitSdioBlockIO    00000000000068f8     SdioDriver:SdioBlkIo.obj
+ 0004:000001a8       $unwind$SdioBlkRead        0000000000006908     SdioDriver:SdioBlkIo.obj
+ 0004:000001a8       $unwind$SdioBlkWrite       0000000000006908     SdioDriver:SdioBlkIo.obj
+ 0004:000001b0       $unwind$SdioBlkReadWrite   0000000000006910     SdioDriver:SdioBlkIo.obj
+ 0004:000001b8       $unwind$SdioReadDevice     0000000000006918     SdioDriver:SdioBlkIo.obj
+ 0004:000001d0       $unwind$SdioWriteDevice    0000000000006930     SdioDriver:SdioBlkIo.obj
+ 0004:000001e8       $unwind$AppendDevicePath   0000000000006948     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:000001e8       $unwind$MmcGetOcr          0000000000006948     SdioControllerDxeLib:MmcCard.obj
+ 0004:00000200       $unwind$ControllerSetClock 0000000000006960     SdioControllerDxeLib:SdioController.obj
+ 0004:00000200       $unwind$SdMmcWaitXferComplete 0000000000006960     SdioControllerDxeLib:SdioController.obj
+ 0004:00000200       $unwind$SdMmcCommand       0000000000006960     SdioControllerDxeLib:SdioController.obj
+ 0004:0000021c       $unwind$ControllerInitEnvironment 000000000000697c     SdioControllerDxeLib:SdioController.obj
+ 0004:0000021c       $unwind$SdMmcWaitCMDComplete 000000000000697c     SdioControllerDxeLib:SdioController.obj
+ 0004:00000230       $unwind$SdMmcReadWriteData 0000000000006990     SdioControllerDxeLib:SdioController.obj
+ 0004:0000024c       $unwind$SdIoReadWriteCmd   00000000000069ac     SdioControllerDxeLib:SdioController.obj
+ 0004:00000264       $unwind$SdMmcRead          00000000000069c4     SdioControllerDxeLib:SdioController.obj
+ 0004:0000027c       $unwind$SdMmcADMADescriptorEntry 00000000000069dc     SdioControllerDxeLib:SdioController.obj
+ 0004:0000028c       $unwind$MmcCard_SetClock   00000000000069ec     SdioControllerDxeLib:MmcCard.obj
+ 0004:00000298       $unwind$HS200ClockTunning  00000000000069f8     SdioControllerDxeLib:MmcCard.obj
+ 0004:000002b4       $unwind$MmcCardInit        0000000000006a14     SdioControllerDxeLib:MmcCard.obj
+ 0004:000002c8       $unwind$SdCardSetClock     0000000000006a28     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:000002d4       $unwind$SdCardBuswidth     0000000000006a34     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:000002e0       $unwind$SdQueryMode        0000000000006a40     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:000002f0       $unwind$SdCardSetUhsMode   0000000000006a50     SdioControllerDxeLib:SdMemoryCard.obj
+ 0004:00000300       $unwind$InternalAllocatePool 0000000000006a60     UefiMemoryAllocationLib:MemoryAllocationLib.obj

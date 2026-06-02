@@ -1,0 +1,58 @@
+TOKEN
+    Name  = "Pch_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Pch LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseSiScheduleResetLib"
+    File  = "BaseSiScheduleResetLib/BaseSiScheduleResetLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiScheduleResetLib"
+    Instance  = "ClientOneSiliconPkg.BaseSiScheduleResetLib"
+End
+
+INFComponent
+    Name  = "PeiPchInitLibTgl"
+    File  = "PeiPchInitLib/PeiPchInitLibTgl.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PchInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchInitLibTgl"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiPchInitLibFspTgl"
+    File  = "PeiPchInitLib/PeiPchInitLibFspTgl.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PchInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchInitLibFspTgl"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SmmPchPrivateLib"
+    File  = "SmmPchPrivateLib/SmmPchPrivateLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmmPchPrivateLib"
+    Instance  = "ClientOneSiliconPkg.SmmPchPrivateLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

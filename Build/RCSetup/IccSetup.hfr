@@ -1,0 +1,130 @@
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+  #include <IccSetupData.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+  varstore ICC_SETUP_DATA,
+    key   = AUTO_ID(ICC_SETUP_DATA_ID),
+    name  = IccAdvancedSetupDataVar,
+    guid  = INTEL_ICC_GUID;
+#endif 
+#ifdef FORM_SET_GOTO
+  
+  goto ICC_FORM_ID,
+    prompt  = STRING_TOKEN(STR_BCLK_FORM),
+    help    = STRING_TOKEN(STR_BCLK_FORM);
+#endif 
+#ifdef FORM_SET_FORM
+    form formid = AUTO_ID(ICC_FORM_ID),
+
+    title = STRING_TOKEN(STR_BCLK_FORM);
+    SEPARATOR
+    
+    
+    
+    grayoutif ideqval ICC_SETUP_DATA.ShowProfile == DONT_DISPLAY;
+    numeric varid = ICC_SETUP_DATA.Profile,
+        prompt    = STRING_TOKEN(STR_ICC_PROFILE),
+        help      = STRING_TOKEN(STR_ICC_PROFILE_HELP),
+        flags     = RESET_REQUIRED | INTERACTIVE,
+
+        key       = AUTO_ID(KEY_ICC_PROFILE),
+        minimum   = 0,
+        maximum   = 15,
+        step      = 1,
+        default   = 0,
+    endnumeric;
+    endif;
+
+    
+    
+    
+    SUBTITLE(STRING_TOKEN(STR_ICC_CLOCK1_TITLE))
+      text
+          help   = STRING_TOKEN(STR_EMPTY),
+          text   = STRING_TOKEN(STR_ICC_CLOCK_DEFAULT_SETTINGS),
+          text   = STRING_TOKEN(STR_ICC_CLOCK1_DEFAULT_TEXT),
+          flags  = 0, key = 0;
+    text
+        help   = STRING_TOKEN(STR_EMPTY),
+        text   = STRING_TOKEN(STR_ICC_CLOCK_FREQ_RANGE),
+        text   = STRING_TOKEN(STR_ICC_CLOCK1_FREQ_RANGE_TEXT),
+        flags  = 0, key = 0;
+
+    text
+        help   = STRING_TOKEN(STR_EMPTY),
+        text   = STRING_TOKEN(STR_ICC_CLOCK_MAX_SPREAD),
+        text   = STRING_TOKEN(STR_ICC_CLOCK1_MAX_SPREAD_TEXT),
+        flags  = 0, key = 0;
+    text
+        help   = STRING_TOKEN(STR_EMPTY),
+        text   = STRING_TOKEN(STR_ICC_CLOCK_SPREAD_ADJUSTMENTS),
+        text   = STRING_TOKEN(STR_ICC_CLOCK1_SPREAD_ADJUSTMENTS_TEXT),
+        flags  = 0, key = 0;
+
+    grayoutif ideqval ICC_SETUP_DATA.ShowFrequency == DONT_DISPLAY;
+      numeric varid = ICC_SETUP_DATA.Frequency,
+          prompt    = STRING_TOKEN(STR_ICC_CLOCK_FREQUENCY),
+          help      = STRING_TOKEN(STR_ICC_CLOCK_FREQUENCY_HELP),
+          flags     = RESET_REQUIRED | INTERACTIVE,
+
+          key       = AUTO_ID(KEY_ICC_FREQ2),
+
+          minimum   = 0,
+          maximum   = 65535,
+          step      = 1,
+          default   = 0, 
+      endnumeric;
+      oneof varid     = SA_SETUP.BclkChangeWarmReset,
+        prompt      = STRING_TOKEN(STR_ICC_BCLK_CHANGE_WARMRESET),
+        help        = STRING_TOKEN(STR_ICC_BCLK_CHANGE_WARMRESET_HELP),
+        option text = STRING_TOKEN(STR_ENABLED), value = OPTION_ENABLED, flags = DEFAULT | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DISABLED), value = OPTION_DISABLED, flags = RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval SA_SETUP.BclkChangeWarmReset == 1;
+        oneof varid     = SA_SETUP.BclkChangeContinues,
+            prompt      = STRING_TOKEN(STR_ICC_BCLK_CHANGE_CONTINUES),
+            help        = STRING_TOKEN(STR_ICC_BCLK_CHANGE_CONTINUES_HELP),
+            option text = STRING_TOKEN(STR_BCLK_CHANGE_REAL_TIME), value = ICC_BCLK_REAL_TIME, flags = DEFAULT;
+            option text = STRING_TOKEN(STR_BCLK_CHANGE_PERM_NO_RESET), value = ICC_BCLK_PERM_NO_WR, flags = 0;
+        endoneof;
+      endif;
+    endif;
+    grayoutif ideqval ICC_SETUP_DATA.ShowSpread == DONT_DISPLAY;
+      numeric varid = ICC_SETUP_DATA.Spread,
+          prompt    = STRING_TOKEN(STR_ICC_CLOCK_SPREAD_PERCENT1),
+          help      = STRING_TOKEN(STR_ICC_CLOCK_SPREAD_PERCENT_HELP),
+
+          flags     = RESET_REQUIRED | INTERACTIVE,
+
+          key       = AUTO_ID(KEY_ICC_SPREAD2),
+
+          minimum   = 0,
+          maximum   = 255,
+          step      = 1,
+          default   = 0, 
+      endnumeric;
+    endif;
+    SEPARATOR
+
+  
+    suppressif TRUE;
+      numeric varid = ICC_SETUP_DATA.ShowFrequency,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+      numeric varid = ICC_SETUP_DATA.ShowSpread,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+      numeric varid = ICC_SETUP_DATA.ShowProfile,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+      numeric varid = ICC_SETUP_DATA.AllowAdvancedOptions,
+        prompt = STRING_TOKEN(0), help = STRING_TOKEN(0), flags = 0, minimum = DONT_DISPLAY, maximum = DISPLAY,
+      endnumeric;
+    endif;
+
+  endform;
+#endif 
+#endif 

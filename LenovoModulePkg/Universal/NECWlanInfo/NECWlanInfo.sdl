@@ -1,0 +1,93 @@
+TOKEN
+	Name  = "NECWlanInfo_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable NECWlanInfo support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "NEC_WLAN_INFO_DIR"
+End
+
+#if use WLAN.jpg
+#clone and override TSE TOKEN
+#[CRB TOKEN OVERRIDE]
+TOKEN
+    Name  = "SETUP_JPEG_LOGO_SUPPORT"
+    Value  = "1"
+    Help  = "JPEG Logo support in Setup."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "NEC_WLAN_DIDVID_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMNECWlanDidvidElink.h"
+    Template  = "NECWlanInfoTempl.txt"
+End
+
+ELINK
+    Name  = "NEC_WLAN_DIDVID_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+#ELINK
+#    Name  = '0x1C8210DE,'
+#    Parent  = "NEC_WLAN_DIDVID_LIST"
+#    Help  = "Sample"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+	Name  = "{ NECWlanInfoCallBackKey,  NECWlanInfoCallback },"
+	Parent  = "EXIT_PAGE_OPTIONS_LIST"
+	Priority  = 0
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(NEC_WLAN_INFO_DIR)/NECWlanInfo.sd"
+	Parent  = "SETUP_DEFINITIONS"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(NEC_WLAN_INFO_DIR)/NECWlanInfoCallback.c"
+	Parent  = "TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(NEC_WLAN_INFO_DIR)/NECWlanInfoProtocol.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "NECWlanDrawPromptProtocol,"
+    Parent  = "DrawQuietBootLogoHook,"
+    Priority  = 0
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "WLanInfoPic"
+	File  = "WLanInfoPic.inf"
+    ModuleTypes  = "USER_DEFINED"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+	Name  = "DetectWlan"
+	File  = "DetectWlan.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+

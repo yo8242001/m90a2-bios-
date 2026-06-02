@@ -1,0 +1,52 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2015, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AfuCapsuleOnDiskReflashLib
+  FILE_GUID                      = 6485CF03-F375-46b6-8839-146EC6DDA6C9
+  MODULE_TYPE                    = DXE_DRIVER
+  LIBRARY_CLASS                  = AfuCapsuleOnDiskReflashLib | DXE_DRIVER
+
+[Sources]
+  AfuCapsuleOnDiskReflashLib.c
+  EfiFile.c
+  AfuCapsuleOnDisk.h
+
+[Packages]
+  MdePkg/MdePkg.dec   
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  OEMEMLib
+
+[Guids]
+  gEfiGlobalVariableGuid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2015, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************  

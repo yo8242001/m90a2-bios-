@@ -1,0 +1,54 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file OdometerMetrics.inf
+
+
+[Defines]
+INF_VERSION     = 0x00010015
+VERSION_STRING  = 1.0
+BASE_NAME       = OdometerMetrics
+MODULE_TYPE     = DXE_DRIVER
+FILE_GUID       = e11d6290-ccfd-4501-b59a-cecba0e79133
+ENTRY_POINT     = OdometerMetricsEntry
+
+[Sources]
+OdometerMetrics.c
+OdometerMetricsSsd.c
+OemPlatformPorting.c
+OdometerMetrics.h
+
+[LibraryClasses]
+UefiDriverEntryPoint
+DebugLib
+MemoryAllocationLib
+UefiLib
+HobLib
+UefiRuntimeServicesTableLib
+##EIP592211 [USI][Lenovo-AIO][M90a-2] Check Odometer test fail >>++
+LenManufactureLib
+IoLib
+TimerLib
+##EIP592211 [USI][Lenovo-AIO][M90a-2] Check Odometer test fail <<++
+
+[Protocols]
+gEfiSmbiosProtocolGuid
+gAmiBdsAllDriversConnectedProtocolGuid
+gEfiAtaPassThruProtocolGuid
+gEfiNvmExpressPassThruProtocolGuid
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+AmiModulePkg/AmiModulePkg.dec
+LenovoPkg/LenovoPkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+[Depex]
+
+TRUE
+

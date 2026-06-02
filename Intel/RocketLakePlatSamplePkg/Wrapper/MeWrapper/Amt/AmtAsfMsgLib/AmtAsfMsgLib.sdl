@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "AmtAsfMsgLib_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable AmtAsfMsgLib support in Project"
+    Token = "iAMT_SUPPORT" "=" "1"  
+End
+
+INFComponent
+    Name  = "PeiAmtAsfMsgLib"
+    File  = "PeiAmtAsfMsgLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiAmtAsfMsgLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiAmtAsfMsgLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "DxeAmtAsfMsgLib"
+    File  = "DxeAmtAsfMsgLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeAmtAsfMsgLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeAmtAsfMsgLib"
+    ModuleTypes  = "DXE_DRIVER"
+End

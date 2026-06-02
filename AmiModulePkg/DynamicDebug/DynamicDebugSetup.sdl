@@ -1,0 +1,74 @@
+TOKEN
+    Name  = "DynamicDebugSetup_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DynamicDebugSetup support in Project which will disable Static Setup page control"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "DYNAMIC_DEBUG_CONFIGURATION_INTERFACE" "=" "1"
+End
+
+PATH
+    Name = "DYNAMICDEBUGSETUP_DIR"
+End
+
+INFComponent
+    Name  = "DynamicDebugSetup"
+    File  = "DynamicDebugSetup.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "DynamicDebugSetup_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "{ { 0x9dda447b, 0x91bc, 0x4b12, {0x9b, 0x67, 0x55, 0xe4, 0xbb, 0xc3, 0x92, 0xf3} }, 0, NULL},"
+    Parent  = "AMITSE_HIDDEN_PAGE_LIST"
+    Help  = "Provide GUIDs of dynamic formset to suppress. Terminate entry with comma"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(DYNAMICDEBUGSETUP_DIR)/DynamicDebugSetup.sd"
+    Parent = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DYNAMICDEBUGSETUP_DIR)/DynamicDebugSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DYNAMIC_DEBUG_PEI_MODULE_SHOW_LIST"
+    InvokeOrder = ReplaceParent
+    Help  = "Provide Module GUIDs of PEI modules to show in User list. Terminate entry with comma"
+End
+
+#Example: DYNAMICDEBUGPEI_MODULE_FILE_GUID
+#ELINK
+#    Name  = "{ 0x96a6a62b, 0x895e, 0x4012, 0xa7, 0x83, 0xca, 0x34, 0x5f, 0x08, 0xf4, 0xfa },"
+#    Parent  = "DYNAMIC_DEBUG_PEI_MODULE_SHOW_LIST"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "DYNAMIC_DEBUG_DXE_MODULE_SHOW_LIST"
+    InvokeOrder = ReplaceParent
+    Help  = "Provide Module GUIDs of DXE modules to show in User list. Terminate entry with comma"
+End
+
+#Example: DYNAMICDEBUGDXE_MODULE_FILE_GUID
+#ELINK
+#    Name  = "{ 0x9f5fb908, 0x02b7, 0x4071, 0x81, 0xc4, 0x2f, 0x62, 0xd4, 0x55, 0xee, 0x4b },"
+#    Parent  = "DYNAMIC_DEBUG_DXE_MODULE_SHOW_LIST"
+#    InvokeOrder = AfterParent
+#End
+
+OUTPUTREGISTER
+    Name  = "AUTOGEN_DYNAMICDEBUG_ELINKS"
+    Path  = "Build"
+    File  = "DynamicDebugElinks.h"
+    Template  = "DynamicDebugElinks.txt"
+End

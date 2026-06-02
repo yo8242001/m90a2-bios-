@@ -1,0 +1,185 @@
+TOKEN
+    Name  = "LENOVO_FASTBOOT_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling LenovoFastBoot support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "LENOVO_FASTBOOT_BOOT_DIR"
+End
+
+TOKEN
+    Name  = "====== Override CRB Fast Boot Default ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DEFAULT_FAST_BOOT"
+    Value  = "1"
+    Help  = "Default value of the Fast Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_SATA_SUPPORT_SETTING"
+    Value  = "0"
+    Help  = "Default value of SATA Support option"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_VGA_SUPPORT_SETTING"
+    Value  = "0"
+    Help  = "Default value of VGA Support option"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_USB_SUPPORT_SETTING"
+    Value  = "2"
+    Help  = "Default value of USB Support option"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_REDIRECTION_SUPPORT_SETTING"
+    Value  = "0"
+    Help  = "Default value of Redirection Support option"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LAST_BOOT_FAIL_MECHANISM"
+    Value  = "0"
+    Help  = "(EIP98617)Enter setup automatically if previous fast boot fail.\Lenovo didn't need the function"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MAX_LAST_BOOT_FAIL_COUNT"
+    Value  = "1"
+    Help  = "Once fast boot fail count is reach this number, system will perform a full boot.\Lenovo request boot fail change to normal boot"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LAST_BOOT_FAIL_MECHANISM" "=" "0"
+    Token = "LENOVO_FASTBOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SKIP_USB_STORAGE"
+    Value  = "0"
+    Help  = "Skip usb storage device when usb support option set partial initial."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Override CRB Fast Boot Optional ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "====== CRB Unused Module Disabled Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "====== Lenovo Innovation Feature Fastboot ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "LEM_WAK_FASTBOOT_DISABLE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to control Fastboot disable if resume by wake event"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+#EIP606669 [USI][Lenovo-AIO][M90a-2] Add Fast boot Check Boot Device Type patch code >>++
+ELINK
+    Name  = "FastbootCheckBootDeviceType,"
+    Parent  = "FastbootSataCheck,"
+    InvokeOrder = BeforeParent
+    Token = "OemExBootOrder_SUPPORT" "=" "1"
+End
+#EIP606669 [USI][Lenovo-AIO][M90a-2] Add Fast boot Check Boot Device Type patch code <<++
+
+ELINK
+    Name  = "FastbootCheckUSBBootable,"
+    Parent  = "FastbootSataCheck,"
+    InvokeOrder = BeforeParent
+    Token = "OemExBootOrder_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "FastbootCheckFirstBootDevice,"
+    Parent  = "FastbootSataCheck,"
+    InvokeOrder = BeforeParent
+    Token = "ExBootSequence_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CheckIsLEMEDU,"
+    Parent  = "FastbootCheckBootFlow,"
+    InvokeOrder = BeforeParent
+End
+
+INFComponent
+    Name  = "LenovoFastBoot"
+    File  = "LenovoFastBoot.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LenovoFastBoot"
+    Override  = "AmiModulePkg.Bds"
+End
+
+INFComponent
+    Name  = "LenovoFastBootRuntime"
+    File  = "LenovoFastBootRuntime.inf"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LenovoFastBootRuntime"
+    Override  = "AmiModulePkg.FastBootRuntime"
+End
+
+ELINK
+    Name  = "$(LENOVO_FASTBOOT_BOOT_DIR)/LenovoFastBoot.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LENOVO_FASTBOOT_BOOT_DIR)/LenovoFastBoot.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+
+

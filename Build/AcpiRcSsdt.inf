@@ -1,0 +1,47 @@
+[Defines]
+  INF_VERSION          = 0x00010005
+  BASE_NAME            = AcpiRcSsdt
+#
+# The FILE GUID is the same with gEfiAcpiTableStorageGuid.
+#
+  FILE_GUID            = 7e374e25-8e01-4fee-87f2-390c23c606cd
+  MODULE_TYPE          = USER_DEFINED
+  VERSION_STRING       = 1.0
+    
+[Sources]
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSRvpRtd3.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSAepRtd3.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSRvpTbtRtd3.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSAepTbtRtd3.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRvp/Thermal.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/UsbPortXhciRklSOcRvp.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/UsbPortXhciRklSUdimmRvp.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/UsbPortXhciRklSSodimmRvp.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/AmiUsbPortXhciDefault.asl
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Hpet/Hpet.act
+ ../Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Madt/Madt.act
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[LibraryClasses]
+
+[Pcd]
+
+[FixedPcd]
+  gPlatformModuleTokenSpaceGuid.PcdApicLocalAddress
+  gPlatformModuleTokenSpaceGuid.PcdApicIoAddress
+  gPlatformModuleTokenSpaceGuid.PcdApicIoIdPch
+
+[Protocols]
+
+[PPIs]
+
+[Guids]
+
+[Depex]
+

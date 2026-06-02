@@ -1,0 +1,103 @@
+TOKEN
+    Name  = "Tbt_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Tbt Library support in the project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "DxeITbtPolicyLib"
+    File  = "DxeITbtPolicyLib/DxeITbtPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "DxeITbtPolicyLibNull"
+    File  = "DxeITbtPolicyLibNull/DxeITbtPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeITbtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeITbtPolicyLibNull"
+End
+
+INFComponent
+    Name  = "DxeTbtDisBmeLib"
+    File  = "DxeTbtDisBmeLib/DxeTbtDisBmeLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeTbtDisBmeLib"
+    Instance  = "ClientOneSiliconPkg.DxeTbtDisBmeLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "TbtCommonLib"
+    File  = "PeiDxeSmmTbtCommonLib/TbtCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TbtCommonLib"
+    Instance  = "ClientOneSiliconPkg.TbtCommonLib"
+End
+
+INFComponent
+    Name  = "PeiITbtPolicyLib"
+    File  = "PeiITbtPolicyLib/PeiITbtPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiITbtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiITbtPolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiITbtPolicyLibNull"
+    File  = "PeiITbtPolicyLibNull/PeiITbtPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Integrated_TBT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiITbtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiITbtPolicyLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "Integrated_TBT_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiTbtTaskDispatchLib"
+    File  = "PeiTbtTaskDispatchLib/PeiTbtTaskDispatchLib.inf"
+    Package  = "ClientOneSiliconPkg"
+#    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiTbtTaskDispatchLib"
+    Instance  = "ClientOneSiliconPkg.PeiTbtTaskDispatchLib"
+    ModuleTypes  = "PEIM"
+#    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+
+#INFComponent
+#    Name  = "PeiTbtTaskDispatchLibNull"
+#    File  = "PeiTbtTaskDispatchLibNull/PeiTbtTaskDispatchLibNull.inf"
+#    Package  = "ClientOneSiliconPkg"
+#    Token = "Integrated_TBT_SUPPORT" "=" "0"
+#End
+
+#LibraryMapping
+#    Class  = "PeiTbtTaskDispatchLib"
+#    Instance  = "ClientOneSiliconPkg.PeiTbtTaskDispatchLibNull"
+#    ModuleTypes  = "PEIM"
+#    Token = "Integrated_TBT_SUPPORT" "=" "0"
+#End
+

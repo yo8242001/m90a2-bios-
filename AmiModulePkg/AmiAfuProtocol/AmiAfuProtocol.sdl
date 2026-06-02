@@ -1,0 +1,195 @@
+TOKEN
+    Name  = "AmiAfuProtocol_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMIAFUProtocol support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name = "AFU_PROTOCOL_VERSION"
+    Value = "9"
+    Help = "AfuProtocol Version"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AFU_PROTOCOL_ARCH"
+    Value  = "0"
+    Help  = "0:X64,1:AARCH64"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AFU_PROTOCOL_ARCH"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TOKEN = "AARCH64_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AFU_PROTOCOL_ARCH"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TOKEN = "AARCH64_ARCHITECTURE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FLASH_INTERFACE_TYPE"
+    Value  = "2"
+    Help  = "Select interface used to flash.\1 - By direct I/O. (Need chipset and flash chip porting)\2 - By SMI. (Flash code is already embedded in BIOS)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-2"
+    TOKEN = "AFU_PROTOCOL_ARCH" "=" "0"
+End
+
+TOKEN
+    Name  = "FLASH_INTERFACE_TYPE"
+    Value  = "7"
+    Help  = "Select interface used to flash.\1 - By direct I/O. (Need chipset and flash chip porting)\2 - By SMI. (Flash code is already embedded in BIOS)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-2"
+    TOKEN = "AFU_PROTOCOL_ARCH" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_FIRMWARE_HEADER_SIZE"
+    Value  = "0x0"
+    Help  = "The header size of OEM firmware"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_FIRMWARE_HEADER_SIZE"
+    Value  = "$(AMI_ROM_LAYOUT_SLIM_HEADER_SIZE)"
+    Help  = "The header size of OEM firmware"
+    TokenType = Integer
+    TargetH = Yes
+    TOKEN = "AMI_ROM_LAYOUT_SLIM_HEADER_SIZE" "!=" "0"
+End
+
+TOKEN
+    Name  = "AFU_MEUD_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TOKEN = "MEUD_SUPPORT" "=" "1"
+End
+
+MODULE
+    Help  = "Includes AmiAfuProtocol.mak to Project"
+    File  = "AmiAfuProtocol.mak"
+End
+
+ELINK
+    Name  = "BIOSPreUpdateList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "BIOSEndUpdateList"
+    InvokeOrder = ReplaceParent
+End
+
+#ELINK
+#   Name  = "PreserveVariables,"
+#   Parent  = "BIOSPreUpdateList"
+#   InvokeOrder = AfterParent
+#End
+
+#ELINK
+#   Name  = "RestoreVariables,"
+#   Parent  = "BIOSEndUpdateList"
+#   InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "MEPreUpdateList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MEEndUpdateList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "PldmPkg/BiosConfigPreserve/BiosConfigPreserveBin.dec"
+    Parent  = "ADDITIONAL_AfuProtocolHook1_Packages"
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PldmPkg/AmiPldmInterfaceBin/AmiPldmInterfaceBin.dec"
+    Parent  = "ADDITIONAL_AfuProtocolHook2_Packages"
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PldmLibrary"
+    Parent  = "ADDITIONAL_AfuProtocolHook1_Library"
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmiPreservePldmInterfaceProtocolGuid"
+    Parent  = "ADDITIONAL_AfuProtocolHook1_Guid"
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiRomIntegrityCheckLib"
+    Parent  = "AmiRomIntegrityCheck_Library"
+    Token = "FLASH_INTERFACE_TYPE" "=" "7"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_AfuProtocolHook1_Packages"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_AfuProtocolHook2_Packages"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_AfuProtocolHook1_Library"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_AfuProtocolHook1_Guid"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiRomIntegrityCheck_Library"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "AmiAfuProtocol"
+    File  = "AmiAfuProtocol.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    PreProcess = Yes
+    Token = "AmiAfuProtocol_SUPPORT" "=" "1"
+End

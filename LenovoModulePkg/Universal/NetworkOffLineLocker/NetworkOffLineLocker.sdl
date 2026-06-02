@@ -1,0 +1,92 @@
+TOKEN
+  Name  = "NETWORK_OFFLINE_LOCKER_SUPPORT"
+  Value  = "0"
+  Help  = "Main switch to enable NetworkOffLineLocker support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+End
+
+PATH
+  Name  = "NOL_DIR"
+End
+
+INFComponent
+  Name  = "Udp4Communication"
+  File  = "Udp4Communication.inf"
+  Package  = "LenovoModulePkg"
+  ModuleTypes  = "USER_DEFINED"
+End
+
+FFS_FILE
+  Name = "Udp4Communication"
+  FD_AREA = "FV_MAIN"
+  INFComponent = "LenovoModulePkg.Udp4Communication"
+  Rule_Override = "UncompressedBinary"
+End
+
+INFComponent
+  Name  = "OTPMD5Lib"
+  File  = "OTPMD5Lib.inf"
+  ModuleTypes  = "BASE"
+  Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "OTPMD5Lib"
+    Instance  = "LenovoModulePkg.OTPMD5Lib"
+End
+
+INFComponent
+  Name  = "NetworkOffLineLockerProtocol"
+  File  = "NetworkOffLineLockerProtocol.inf"
+  ModuleTypes  = "DXE_DRIVER"
+  Package  = "LenovoModulePkg"
+End
+
+INFComponent
+  Name  = "NetworkOffLineLockerTseLib"
+  File  = "NetworkOffLineLockerTseLib.inf"
+  ModuleTypes  = "DXE_DRIVER"
+  Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NetworkOffLineLockerTseLib"
+    Instance  = "LenovoModulePkg.NetworkOffLineLockerTseLib"
+End
+
+ELINK
+    Name  = "NetworkOffLineLockerTseLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "DoNetworkOffLineLocker,"
+  Parent  = "PostManagerHandShakeHookHook,"
+  Priority = 0
+  InvokeOrder = AfterParent
+End
+
+TOKEN
+  Name  = "NOL_SW_SMI_VALUE"
+  Value  = "0x534DDE20"
+  TokenType = Integer
+  TargetH = Yes
+  TargetMAK = Yes
+End
+
+ELINK
+    Name = "$(NOL_SW_SMI_VALUE),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+  Name  = "NetworkOffLineLockerSMI"
+  File  = "NetworkOffLineLockerSMI.inf"
+  ModuleTypes  = "DXE_SMM_DRIVER"
+  Package  = "LenovoModulePkg"
+End

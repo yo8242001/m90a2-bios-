@@ -1,0 +1,201 @@
+TOKEN
+    Name  = "OemDevFwUpd_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OemDevFwUpd support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PATH
+    Name  = "OEM_DEV_FW_UPD_DIR"
+End
+
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. >>++
+TOKEN
+    Name  = "PROJ_FW_DEVICE_OPTION"
+    Value  = "0"
+    Help  = "Select wfu package, 0 = EC FW; 1 = Tpm FW"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FMP_SIGN_FOR_TPM2_PLATFORM_HIERARCHY_RANDOMIZATION"
+    Value  = "0"
+    Help  = "To generate the Tpm2 randomize signed FMP driver and binary = 1, To generate the formal used FMP driver and binary = 0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. <<++
+
+#======================================================================================#
+#                              EC_FLASH_SUPPORT                                        #
+#======================================================================================#
+ELINK
+    Name = "--driver 1;OemPkg/OemDevFwUpd/ITEFwFMPDxe_20201111.efi;" 
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple drivers, those drivers will publish firmware management protocol, the format is --driver Count;Path of Driver1;Path of Driver2;...Path of DriverN;"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "0"
+    Token = "Project_Type" "!=" "0"
+End
+
+ELINK
+    Name = "--payload 1;$(PROJ_EC_DEVICE_NAME):OemPkg/OemDevFwUpd/M3MCT08A.bin;" 
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple payloads, those payload will be programmed into chip, the format is --payload Count;Guid of Payload1:Path of Payload1;Guid of Payload2:Path of Payload2;...;Guid of PayloadN:Path of PayloadN;\nGuid follow the {0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00} format"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "0"
+    Token = "Project_Type" "!=" "0"
+End
+
+##EIP576212 [USI][Lenovo-AIO][M90a-2] Release add EC FMP driver patch code test bios. >>++
+ELINK
+    Name = "--driver 1;OemPkg/OemDevFwUpd/ITEFwFMPDxe_USI_20210108.efi;" 
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple drivers, those drivers will publish firmware management protocol, the format is --driver Count;Path of Driver1;Path of Driver2;...Path of DriverN;"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "0"
+    Token = "Project_Type" "=" "0"
+End
+
+ELINK
+    Name = "--payload 1;$(PROJ_EC_DEVICE_NAME):OemPkg/OemDevFwUpd/Formal_RSA_Pubkey_M90a-2_5632_12A.bin;" 	##EIP586181 [USI][Lenovo-AIO][M90a-2] Add EC Rot ready function into formal release 11A *
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple payloads, those payload will be programmed into chip, the format is --payload Count;Guid of Payload1:Path of Payload1;Guid of Payload2:Path of Payload2;...;Guid of PayloadN:Path of PayloadN;\nGuid follow the {0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00} format"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "0"
+    Token = "Project_Type" "=" "0"
+End
+
+TOKEN
+    Name  = "EcRegionAccessSupport"
+    Value  = "0"
+    Help  = "Main switch to enable EcRegionAccess support in Project"
+    TokenType = Boolean
+    Token = "Project_Type" "!=" "0"
+End
+##EIP576212 [USI][Lenovo-AIO][M90a-2] Release add EC FMP driver patch code test bios. <<++
+
+TOKEN
+    Name = "PROJ_EC_DEVICE_NAME"
+    Value = "{0x02bd8bb6, 0xc211, 0x4dd1, 0xbd, 0xb5, 0x62, 0xb1, 0x24, 0xcc, 0x4f, 0xb0}" #M838Z-2 EC WFU GUID 
+    TokenType = Expression
+    Help = "Identification which the component used to verify if it is the suitable firmware\n"
+    TargetH = Yes
+    TargetMAK = Yes
+    Range = "GUID"
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name = "PROJ_EC_DEVICE_NAME"
+    Value = "{0x555c1ad8, 0x446e, 0x428f, 0xa7, 0xda, 0xb3, 0x8b, 0xae, 0xa6, 0x83, 0xa8}" #M90a-2 EC WFU GUID 
+    TokenType = Expression
+    Help = "Identification which the component used to verify if it is the suitable firmware\n"
+    TargetH = Yes
+    TargetMAK = Yes
+    Range = "GUID"
+    Token = "Project_Type" "=" "0"
+End
+
+ELINK
+    Name  = "$(PROJ_EC_DEVICE_NAME)"
+    Parent  = "LnvDevFwFmpUpdList"
+    InvokeOrder = AfterParent
+End
+
+##EIP573175 [USI][Lenovo-AIO][M90a2] Add WFU-TPM FW function. >>++
+#======================================================================================#
+#                             TPM_FLASH_SUPPORT                                        #
+#======================================================================================#
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. >>++
+TOKEN
+    Name  = "TPM_FMP_IMAGE_ID_GUID"
+    Value  = "$(PROJ_TPM_DEVICE_NAME)"
+    Help  = "Important!!! TPM Firmware ImageTypeID, This should be re-defined by OEM Project Owner"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "1"
+    Token = "FMP_SIGN_FOR_TPM2_PLATFORM_HIERARCHY_RANDOMIZATION" "=" "0"
+End
+
+ELINK
+    #Name = "--driver 1;OemPkg/OemDevFwUpd/NuvotonFwManagementDxe.efi;" 
+    Name = "--driver 1;OemPkg/OemDevFwUpd/TpmFmpUefiDrv_0415.efi;" 
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple drivers, those drivers will publish firmware management protocol, the format is --driver Count;Path of Driver1;Path of Driver2;...Path of DriverN;"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "1"
+    Token = "FMP_SIGN_FOR_TPM2_PLATFORM_HIERARCHY_RANDOMIZATION" "=" "0"
+End
+
+ELINK
+#    Name = "--payload 1;$(PROJ_TPM_DEVICE_NAME):OemPkg/OemDevFwUpd/FU_2.0_135.1.2.20_0.bin;" 
+    Name = "--payload 1;$(PROJ_TPM_DEVICE_NAME):OemPkg/OemDevFwUpd/FmpAuthImg.bin;" 
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple payloads, those payload will be programmed into chip, the format is --payload Count;Guid of Payload1:Path of Payload1;Guid of Payload2:Path of Payload2;...;Guid of PayloadN:Path of PayloadN;\nGuid follow the {0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00} format"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "1"
+    Token = "FMP_SIGN_FOR_TPM2_PLATFORM_HIERARCHY_RANDOMIZATION" "=" "0"
+End
+
+ELINK
+    Name = "--driver 1;OemPkg/OemDevFwUpd/NuvotonFwManagementDxe.efi;"     
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple drivers, those drivers will publish firmware management protocol, the format is --driver Count;Path of Driver1;Path of Driver2;...Path of DriverN;"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "1"
+    Token = "FMP_SIGN_FOR_TPM2_PLATFORM_HIERARCHY_RANDOMIZATION" "=" "1"
+End
+
+ELINK
+    Name = "--payload 1;$(PROJ_TPM_DEVICE_NAME):OemPkg/OemDevFwUpd/FU_2.0_135.1.2.20_0.bin;" 
+    Parent = "DevFwPkgInfo"
+    InvokeOrder = AfterParent
+    Help = "Include multiple payloads, those payload will be programmed into chip, the format is --payload Count;Guid of Payload1:Path of Payload1;Guid of Payload2:Path of Payload2;...;Guid of PayloadN:Path of PayloadN;\nGuid follow the {0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00} format"
+    Token = "PROJ_FW_DEVICE_OPTION" "=" "1"
+    Token = "FMP_SIGN_FOR_TPM2_PLATFORM_HIERARCHY_RANDOMIZATION" "=" "1"
+End
+#EIP600489 [USI][Lenovo-AIO][M90a-2] After setting MFGDown, WFU-TPM test fail. <<++
+
+TOKEN
+    Name = "PROJ_TPM_DEVICE_NAME"
+    Value = "{0x04f61c07, 0xb7b7, 0x46f0, 0x9c, 0xee, 0x1c, 0x08, 0x91, 0xf4, 0x46, 0x1b}" #M838Z-2 TPM WFU GUID 
+    TokenType = Expression
+    Help = "Identification which the component used to verify if it is the suitable firmware\n"
+    TargetH = Yes
+    TargetMAK = Yes
+    Range = "GUID"
+    Token = "Project_Type" "!=" "0"
+End
+
+TOKEN
+    Name = "PROJ_TPM_DEVICE_NAME"
+    Value = "{0xea1578eb, 0xcf15, 0x4c7e, 0xa0, 0xfb, 0xa9, 0x65, 0xbb, 0x41, 0xfe, 0x04}" #M90a-2 TPM WFU GUID 
+    TokenType = Expression
+    Help = "Identification which the component used to verify if it is the suitable firmware\n"
+    TargetH = Yes
+    TargetMAK = Yes
+    Range = "GUID"
+    Token = "Project_Type" "=" "0"
+End
+
+ELINK
+    Name  = "$(PROJ_TPM_DEVICE_NAME)"
+    Parent  = "LnvDevFwFmpUpdList"
+    InvokeOrder = AfterParent
+End
+##EIP573175 [USI][Lenovo-AIO][M90a2] Add WFU-TPM FW function. <<++
+
+##EIP596389 [Lenovo][USI][M90a-2] EC ESRT Table Update >>++
+ELINK
+    Name  = "ReportCurrent_EC_FW_Version"   
+    Parent  = "LnvOemOverrideDevVerHookList"
+    InvokeOrder = AfterParent
+End
+##EIP596389 [Lenovo][USI][M90a-2] EC ESRT Table Update <<++

@@ -1,0 +1,98 @@
+TOKEN
+    Name  = "OemSpecialLogoSupport_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+	Name  = "OEM_SPECIAL_LOGO_DIR"
+End
+
+TOKEN
+    Name  = "MAX_SPECIAL_LOGO_SUPPORTED"
+    Value  = "2"
+    Help  = "Default value of Max Special logo supported"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Special_LOGO_DELAY"
+    Value  = "4"
+    Help  = " n * Seconds Delay for Special Logo"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "0 - 100"
+End
+
+ELINK
+	Name  = "$(OEM_SPECIAL_LOGO_DIR)\OemSpecialLogoTSE.c"
+	Parent  = "TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+End
+
+FFS_FILE
+	Name  = "LenovoLogoENS"
+	FD_AREA  = "FV_MAIN"
+	Token = "NESTED_FV_MAIN" "=" "0"
+	FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\LenovoLogoENS.txt"
+End
+
+FFS_FILE
+	Name  = "LenovoLogoENS"
+	FD_AREA  = "FV_MAIN_WRAPPER"
+	Index  = '"BEFORE" "FvMainCompressed"'
+	Token = "NESTED_FV_MAIN" "=" "1" 
+	FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\LenovoLogoENS.txt"
+End
+
+FFS_FILE
+    Name  = "TCOLogo"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    Token = "MAX_SPECIAL_LOGO_SUPPORTED" "=" "2"
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\TCOLogo.txt"
+End
+
+FFS_FILE
+    Name  = "TCOLogo"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'
+    Token = "NESTED_FV_MAIN" "=" "1" 
+    Token = "MAX_SPECIAL_LOGO_SUPPORTED" "=" "2"
+    FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\TCOLogo.txt"
+End
+
+FFS_FILE
+	Name  = "GifLogo"
+	FD_AREA  = "FV_MAIN"
+	Token = "NESTED_FV_MAIN" "=" "0"
+	Token = "MAX_SPECIAL_LOGO_SUPPORTED" "=" "3"
+	FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\GifLogo.txt"
+End
+
+FFS_FILE
+	Name  = "GifLogo"
+	FD_AREA  = "FV_MAIN_WRAPPER"
+	Index  = '"BEFORE" "FvMainCompressed"'
+	Token = "NESTED_FV_MAIN" "=" "1" 
+	Token = "MAX_SPECIAL_LOGO_SUPPORTED" "=" "3"
+	FILE_Stmt  = "LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\GifLogo.txt"
+End
+
+ELINK
+	Name  = "DrawOemSpecialLogo,"
+	Parent  = "DrawQuietBootLogo,"
+	Token = "OemSpecialLogoSupport_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "OemSpecialLogoSupport"
+	File  = "OemSpecialLogoSupport.inf"
+	ModuleTypes  = "DXE_DRIVER"
+        Package  = "LenovoModulePkg"
+End

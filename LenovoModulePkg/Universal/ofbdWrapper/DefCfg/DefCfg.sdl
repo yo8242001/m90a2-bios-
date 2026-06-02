@@ -1,0 +1,99 @@
+#Lenovo_eModule_Files_Override Start
+TOKEN
+    Name  = "DEFCFG_WRAPPER_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AFU Default Command Configuration support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+#Lenovo_eModule_Files_Override End
+
+TOKEN
+	Name  = "DEFCFG_SUPPORT"
+	Value  = "0"
+	Help  = "Switch for Enabling AFU Default Command Configuration support in the project"
+	TokenType = Boolean
+#Lenovo_eModule_Files_Override-	Master = Yes
+End
+
+TOKEN
+	Name  = "[AFU Default Command Configuration Sample Code Section]"
+	Help  = "See detail description in each token's help box."
+	TokenType = Expression
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "DEF_CFG_SAMPLE_TEST"
+	Value  = "1"
+	Help  = "Test AFU Default Command Configuration Function"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+#Lenovo_eModule_Files_Override-	Token = "DEFCFG_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "OFBD_DEFCFG_DIR"
+End
+
+ELINK
+	Name  = "gAmiSmbiosNvramGuid"
+	Parent  = "AMI_OFBD_GUIDS"
+	Token = "DEF_CFG_SAMPLE_TEST" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(OFBD_DEFCFG_DIR)/DefCfg.h"
+	Parent  = "OFBD_FUNC_INCLUDE_FILES"
+	InvokeOrder = BeforeParent
+End
+
+ELINK
+	Name  = "$(OFBD_DEFCFG_DIR)/DefCfg.c"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "DEFCFGEntry,"
+	Parent  = "OFBD_INIT_FUNC_LIST"
+#Lenovo_eModule_Files_Override-	Token = "DEFCFG_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+#Lenovo_eModule_Files_Override Start
+ELINK
+	Name  = "$(OFBD_DEFCFG_DIR)/OAUpdateCfg.c"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OFBD_DEFCFG_DIR)/LogoHoleUpdateCfg.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OFBD_DEFCFG_DIR)/SupportRrxCfg.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+    Token = "LEMSetFlashProtectedRange_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(OFBD_DEFCFG_DIR)/OemDataRegionCfg.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(OFBD_DEFCFG_DIR)/MFGDoneRuntimeFlashforbidden.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+#Lenovo_eModule_Files_Override End
+

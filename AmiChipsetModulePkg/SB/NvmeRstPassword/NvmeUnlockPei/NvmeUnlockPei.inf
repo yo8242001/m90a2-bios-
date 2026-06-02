@@ -1,0 +1,45 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file NvmeUnlockPei.inf
+
+[Defines]
+  INF_VERSION     = 0x00010015
+  VERSION_STRING  = 1.0
+  BASE_NAME       = NvmeUnlockPei
+  MODULE_TYPE     = PEIM
+  FILE_GUID       = 42D69902-10E7-4907-AD3B-46A5BF25A1A0
+  ENTRY_POINT     = NvmeUnlockPeiEntry
+    
+[Sources]
+  NvmeUnlockPei.c
+  NvmeUnlockPei.h
+    
+[LibraryClasses]
+  PeimEntryPoint
+  PeiServicesLib
+  DebugLib
+  LockBoxLib
+  MemoryAllocationLib
+  TimerLib
+  PciLib
+  PcdLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  $(OPAL_DEVICE_PPI_PACKAGE)
+  
+[Ppis]
+  gPeiOpalDeviceInfoPpiGuid
+  gEfiPeiSmmCommunicationPpiGuid
+  gPeiPostScriptTablePpiGuid
+  
+[Depex]
+  gEfiPeiMemoryDiscoveredPpiGuid AND
+  gPeiOpalDeviceInfoPpiGuid

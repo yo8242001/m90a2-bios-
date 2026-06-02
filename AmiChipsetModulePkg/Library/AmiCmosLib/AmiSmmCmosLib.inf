@@ -1,0 +1,46 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSmmCmosLib
+  FILE_GUID                      = 61a538c3-d04c-4540-b721-aeb6af6dd3e3  
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCmosLib|DXE_SMM_DRIVER SMM_CORE
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiCmosLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  BaseLib
+  IoLib
+  AmiChipsetIoLib
+  PchPcrLib
+  PmcLib
+
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /D AMI_CSP_SMM_FLAG
+  GCC:*_*_*_CC_FLAGS = -D AMI_CSP_SMM_FLAG
+

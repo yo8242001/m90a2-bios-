@@ -1,0 +1,208 @@
+ CmosDxe
+
+ Timestamp is 69fc307c (Thu May  7 14:26:04 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000160H .text                   CODE
+ 0001:00000160 00002010H .text$mn                CODE
+ 0002:00000000 000000d0H .data                   DATA
+ 0002:000000d0 00000050H .rdata                  DATA
+ 0002:00000120 00000038H .bss                    DATA
+ 0002:00000158 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000001bcH .pdata                  DATA
+ 0004:00000000 00000194H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0001:00000000       InternalMemZeroMem         00000000000002a0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000020       InternalMemCopyMem         00000000000002c0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000060       CpuPause                   0000000000000300     BaseLib:CpuPause.obj
+ 0001:00000070       AsmReadTsc                 0000000000000310     BaseLib:ReadTsc.obj
+ 0001:00000080       AsmWbinvd                  0000000000000320     BaseLib:Wbinvd.obj
+ 0001:00000090       EnableInterrupts           0000000000000330     BaseLib:EnableInterrupts.obj
+ 0001:000000a0       DisableInterrupts          0000000000000340     BaseLib:DisableInterrupts.obj
+ 0001:000000b0       AsmReadEflags              0000000000000350     BaseLib:ReadEflags.obj
+ 0001:000000c0       AsmCpuidEx                 0000000000000360     BaseLib:CpuIdEx.obj
+ 0001:000000f0       AsmCpuid                   0000000000000390     BaseLib:CpuId.obj
+ 0001:00000120       AsmReadCr0                 00000000000003c0     BaseLib:ReadCr0.obj
+ 0001:00000130       AsmWriteCr0                00000000000003d0     BaseLib:WriteCr0.obj
+ 0001:00000140       AsmWriteCr4                00000000000003e0     BaseLib:WriteCr4.obj
+ 0001:00000150       AsmReadCr4                 00000000000003f0     BaseLib:ReadCr4.obj
+ 0001:00000160       _ModuleEntryPoint          0000000000000400 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000204       ProcessModuleEntryPointList 00000000000004a4 f   CmosDxe:AutoGen.obj
+ 0001:0000033c       ManagerInterfaceInitializeCallout 00000000000005dc f   CmosDxe:CmosManagerDxe.obj
+ 0001:000004e0       ClearCmosBasedStatus       0000000000000780 f   CmosDxe:CmosManagerDxe.obj
+ 0001:00000584       GetCmosAccessInterface     0000000000000824 f   CmosDxe:CmosManager.obj
+ 0001:000005b8       CmosManagerCheckStatus     0000000000000858 f   CmosDxe:CmosManager.obj
+ 0001:000005c8       CmosManagerCheckAnyStatus  0000000000000868 f   CmosDxe:CmosManager.obj
+ 0001:000005d4       CmosManagerSetClearStatus  0000000000000874 f   CmosDxe:CmosManager.obj
+ 0001:000006b4       CmosManagerSetStatus       0000000000000954 f   CmosDxe:CmosManager.obj
+ 0001:000006c0       CmosManagerClearStatus     0000000000000960 f   CmosDxe:CmosManager.obj
+ 0001:00000778       CmosConfigureManager       0000000000000a18 f   CmosDxe:CmosManager.obj
+ 0001:0000086c       SaveApiPointerToCmos       0000000000000b0c f   CmosDxe:CmosManager.obj
+ 0001:000008f8       GetApiPointerFromCmos      0000000000000b98 f   CmosDxe:CmosManager.obj
+ 0001:00000980       InstallCmosAccessInterface 0000000000000c20 f   CmosDxe:CmosManager.obj
+ 0001:000009f0       InitializeCmosManagerInterface 0000000000000c90 f   CmosDxe:CmosManager.obj
+ 0001:00000b04       NewCmosManagerInterface    0000000000000da4 f   CmosDxe:CmosManager.obj
+ 0001:00000cb8       CmosGetTokenFromRegister   0000000000000f58 f   CmosDxe:CmosAccess.obj
+ 0001:00000d34       CmosBankReadWrite          0000000000000fd4 f   CmosDxe:CmosAccess.obj
+ 0001:00000e14       CmosPhysicalReadWrite      00000000000010b4 f   CmosDxe:CmosAccess.obj
+ 0001:00000f18       CmosBufferReadWrite        00000000000011b8 f   CmosDxe:CmosAccess.obj
+ 0001:00001028       CmosReadWrite              00000000000012c8 f   CmosDxe:CmosAccess.obj
+ 0001:00001110       CmosReadWriteEncodedToken  00000000000013b0 f   CmosDxe:CmosAccess.obj
+ 0001:000011fc       CmosRead                   000000000000149c f   CmosDxe:CmosAccess.obj
+ 0001:000012c4       ReadCmosStatusBytes        0000000000001564 f   CmosDxe:CmosAccess.obj
+ 0001:00001458       ReadChecksum               00000000000016f8 f   CmosDxe:CmosAccess.obj
+ 0001:00001494       WriteChecksum              0000000000001734 f   CmosDxe:CmosAccess.obj
+ 0001:000014fc       UpdateBatteryStatus        000000000000179c f   CmosDxe:CmosAccess.obj
+ 0001:000015a8       SynchronizeLegacyStatusRegisters 0000000000001848 f   CmosDxe:CmosAccess.obj
+ 0001:00001664       CheckCmosManageAndChecksum 0000000000001904 f   CmosDxe:CmosAccess.obj
+ 0001:000016dc       CalculateUpdatedCheckSum   000000000000197c f   CmosDxe:CmosAccess.obj
+ 0001:00001754       CalculateChecksum          00000000000019f4 f   CmosDxe:CmosAccess.obj
+ 0001:00001808       CmosWrite                  0000000000001aa8 f   CmosDxe:CmosAccess.obj
+ 0001:000018d8       LoadOptimalDefaults        0000000000001b78 f   CmosDxe:CmosAccess.obj
+ 0001:00001b68       CmosSetDateTime            0000000000001e08 f   CmosDxe:CmosAccess.obj
+ 0001:00001c84       CmosGetDateTime            0000000000001f24 f   CmosDxe:CmosAccess.obj
+ 0001:00001d28       GetHobList                 0000000000001fc8 f   DxeHobLib:HobLib.obj
+ 0001:00001d94       GetFirstGuidHob            0000000000002034 f   DxeHobLib:HobLib.obj
+ 0001:00001de4       ReadWriteCmosBank2         0000000000002084 f   AmiCmosLib:AmiCmosLib.obj
+ 0001:00001e24       SbGetRtcPowerStatus        00000000000020c4 f   AmiCmosLib:AmiCmosLib.obj
+ 0001:00001e34       GetEfiConfigurationTable   00000000000020d4 f   AmiDxeLib:EfiLib.obj
+ 0001:00001e7c       MemCmp                     000000000000211c f   AmiDxeLib:Memory.obj
+ 0001:00001ef0       ReadWriteStandardRange     0000000000002190 f   AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0001:00001f48       CmosIsUsable               00000000000021e8 f   AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0001:00001f60       CmosMgrIsFirstBoot         0000000000002200 f   AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0001:00001ffc       CmosMgrIsColdBoot          000000000000229c f   AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0001:00001ffc       CmosMgrIsBsp               000000000000229c f   AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0001:00002000       ClearBatteryInvalidBit     00000000000022a0 f   AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0001:00002010       GetCpuTimer                00000000000022b0 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:00002020       CPULib_CpuID               00000000000022c0 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00002060       memset                     0000000000002300     AmiDxeLib:MemSet.obj
+ 0001:0000206e       MemSetAsm                  000000000000230e f   AmiDxeLib:MemSet.obj
+ 0001:000020c0       MemCpyAsm                  0000000000002360 f   AmiDxeLib:MemCpy.obj
+ 0001:000020c0       memcpy                     0000000000002360 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gEfiPeiReadOnlyVariable2PpiGuid 0000000000002420     CmosDxe:AutoGen.obj
+ 0002:00000010       gEfiHobListGuid            0000000000002430     CmosDxe:AutoGen.obj
+ 0002:00000020       gAmiCmosAccessDxeProtocolGuid 0000000000002440     CmosDxe:AutoGen.obj
+ 0002:000000b0       mFrequencyHobGuid          00000000000024d0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000000d0       ??_C@_1CC@NDMOAINP@?$AAM?$AAo?$AAn?$AAo?$AAt?$AAo?$AAn?$AAi?$AAc?$AAC?$AAo?$AAu?$AAn?$AAt?$AAe?$AAr?$AA?$AA@ 00000000000024f0     AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0002:00000120       gST                        0000000000002540     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000128       gBS                        0000000000002548     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000130       mHobList                   0000000000002550     DxeHobLib:HobLib.obj
+ 0002:00000138       pBS                        0000000000002558     AmiDxeLib:EfiLib.obj
+ 0002:00000140       pST                        0000000000002560     AmiDxeLib:EfiLib.obj
+ 0002:00000148       pRS                        0000000000002568     AmiDxeLib:EfiLib.obj
+
+ entry point at        0001:00000160
+
+ Static symbols
+
+ 0001:0000003a       InternalMemCopyMem.0       00000000000002da     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000004a       @CopyBackward              00000000000002ea     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000053       @CopyBytes                 00000000000002f3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000d5       AsmCpuidEx.0               0000000000000375     BaseLib:CpuIdEx.obj
+ 0001:000000dc       AsmCpuidEx.1               000000000000037c     BaseLib:CpuIdEx.obj
+ 0001:000000e3       AsmCpuidEx.2               0000000000000383     BaseLib:CpuIdEx.obj
+ 0001:000000ec       AsmCpuidEx.3               000000000000038c     BaseLib:CpuIdEx.obj
+ 0001:000000ff       AsmCpuid.0                 000000000000039f     BaseLib:CpuId.obj
+ 0001:00000104       AsmCpuid.1                 00000000000003a4     BaseLib:CpuId.obj
+ 0001:0000010b       AsmCpuid.2                 00000000000003ab     BaseLib:CpuId.obj
+ 0001:00000114       AsmCpuid.3                 00000000000003b4     BaseLib:CpuId.obj
+ 0001:00001af4       CmosMgrReadRtcIndex        0000000000001d94 f   CmosDxe:CmosAccess.obj
+ 0001:00001b28       CmosMgrWriteRtcIndex       0000000000001dc8 f   CmosDxe:CmosAccess.obj
+ 0001:00002010       $$000000                   00000000000022b0     AmiDxeLib:GetCpuTimer.obj
+ 0001:00002020       $$000000                   00000000000022c0     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00002060       $$000000                   0000000000002300     AmiDxeLib:MemSet.obj
+ 0001:000020c0       $$000000                   0000000000002360     AmiDxeLib:MemCpy.obj
+ 0002:00000030       gCmosBank                  0000000000002450     CmosDxe:CmosManagerDxe.obj
+ 0002:00000060       gIsFirstBoot               0000000000002480     CmosDxe:CmosManagerDxe.obj
+ 0002:00000070       gCmosBatteryIsGood         0000000000002490     CmosDxe:CmosManagerDxe.obj
+ 0002:00000080       gIsColdBoot                00000000000024a0     CmosDxe:CmosManagerDxe.obj
+ 0002:00000090       gCmosIsUsable              00000000000024b0     CmosDxe:CmosManagerDxe.obj
+ 0002:000000a0       gIsBsp                     00000000000024c0     CmosDxe:CmosManagerDxe.obj
+ 0002:000000c0       ?guidReadyToBoot@?1??CreateReadyToBootEvent@@9@9 00000000000024e0     AmiDxeLib:EfiLib.obj
+ 0002:00000150       gBootEvent                 0000000000002570     CmosDxe:CmosManagerDxe.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000002620     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessModuleEntryPointList 000000000000262c     CmosDxe:AutoGen.obj
+ 0003:00000018       $pdata$ManagerInterfaceInitializeCallout 0000000000002638     CmosDxe:CmosManagerDxe.obj
+ 0003:00000024       $pdata$ClearCmosBasedStatus 0000000000002644     CmosDxe:CmosManagerDxe.obj
+ 0003:00000030       $pdata$GetCmosAccessInterface 0000000000002650     CmosDxe:CmosManager.obj
+ 0003:0000003c       $pdata$CmosManagerSetClearStatus 000000000000265c     CmosDxe:CmosManager.obj
+ 0003:00000048       $pdata$CmosManagerClearStatus 0000000000002668     CmosDxe:CmosManager.obj
+ 0003:00000054       $pdata$CmosConfigureManager 0000000000002674     CmosDxe:CmosManager.obj
+ 0003:00000060       $pdata$SaveApiPointerToCmos 0000000000002680     CmosDxe:CmosManager.obj
+ 0003:0000006c       $pdata$GetApiPointerFromCmos 000000000000268c     CmosDxe:CmosManager.obj
+ 0003:00000078       $pdata$InstallCmosAccessInterface 0000000000002698     CmosDxe:CmosManager.obj
+ 0003:00000084       $pdata$InitializeCmosManagerInterface 00000000000026a4     CmosDxe:CmosManager.obj
+ 0003:00000090       $pdata$NewCmosManagerInterface 00000000000026b0     CmosDxe:CmosManager.obj
+ 0003:0000009c       $pdata$CmosGetTokenFromRegister 00000000000026bc     CmosDxe:CmosAccess.obj
+ 0003:000000a8       $pdata$CmosBankReadWrite   00000000000026c8     CmosDxe:CmosAccess.obj
+ 0003:000000b4       $pdata$CmosPhysicalReadWrite 00000000000026d4     CmosDxe:CmosAccess.obj
+ 0003:000000c0       $pdata$CmosBufferReadWrite 00000000000026e0     CmosDxe:CmosAccess.obj
+ 0003:000000cc       $pdata$CmosReadWrite       00000000000026ec     CmosDxe:CmosAccess.obj
+ 0003:000000d8       $pdata$CmosReadWriteEncodedToken 00000000000026f8     CmosDxe:CmosAccess.obj
+ 0003:000000e4       $pdata$CmosRead            0000000000002704     CmosDxe:CmosAccess.obj
+ 0003:000000f0       $pdata$ReadCmosStatusBytes 0000000000002710     CmosDxe:CmosAccess.obj
+ 0003:000000fc       $pdata$ReadChecksum        000000000000271c     CmosDxe:CmosAccess.obj
+ 0003:00000108       $pdata$WriteChecksum       0000000000002728     CmosDxe:CmosAccess.obj
+ 0003:00000114       $pdata$UpdateBatteryStatus 0000000000002734     CmosDxe:CmosAccess.obj
+ 0003:00000120       $pdata$SynchronizeLegacyStatusRegisters 0000000000002740     CmosDxe:CmosAccess.obj
+ 0003:0000012c       $pdata$CheckCmosManageAndChecksum 000000000000274c     CmosDxe:CmosAccess.obj
+ 0003:00000138       $pdata$CalculateUpdatedCheckSum 0000000000002758     CmosDxe:CmosAccess.obj
+ 0003:00000144       $pdata$CalculateChecksum   0000000000002764     CmosDxe:CmosAccess.obj
+ 0003:00000150       $pdata$CmosWrite           0000000000002770     CmosDxe:CmosAccess.obj
+ 0003:0000015c       $pdata$LoadOptimalDefaults 000000000000277c     CmosDxe:CmosAccess.obj
+ 0003:00000168       $pdata$CmosMgrReadRtcIndex 0000000000002788     CmosDxe:CmosAccess.obj
+ 0003:00000174       $pdata$CmosMgrWriteRtcIndex 0000000000002794     CmosDxe:CmosAccess.obj
+ 0003:00000180       $pdata$CmosSetDateTime     00000000000027a0     CmosDxe:CmosAccess.obj
+ 0003:0000018c       $pdata$CmosGetDateTime     00000000000027ac     CmosDxe:CmosAccess.obj
+ 0003:00000198       $pdata$GetFirstGuidHob     00000000000027b8     DxeHobLib:HobLib.obj
+ 0003:000001a4       $pdata$GetEfiConfigurationTable 00000000000027c4     AmiDxeLib:EfiLib.obj
+ 0003:000001b0       $pdata$CmosMgrIsFirstBoot  00000000000027d0     AmiCmosManagerLib:AmiCmosManagerLib.obj
+ 0004:00000000       $unwind$CmosRead           00000000000027e0     CmosDxe:CmosAccess.obj
+ 0004:00000000       $unwind$CmosConfigureManager 00000000000027e0     CmosDxe:CmosManager.obj
+ 0004:00000000       $unwind$CmosGetDateTime    00000000000027e0     CmosDxe:CmosAccess.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  00000000000027e0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$CmosManagerSetClearStatus 00000000000027e0     CmosDxe:CmosManager.obj
+ 0004:00000010       $unwind$ProcessModuleEntryPointList 00000000000027f0     CmosDxe:AutoGen.obj
+ 0004:0000001c       $unwind$ManagerInterfaceInitializeCallout 00000000000027fc     CmosDxe:CmosManagerDxe.obj
+ 0004:00000030       $unwind$ClearCmosBasedStatus 0000000000002810     CmosDxe:CmosManagerDxe.obj
+ 0004:00000030       $unwind$CmosMgrReadRtcIndex 0000000000002810     CmosDxe:CmosAccess.obj
+ 0004:00000030       $unwind$CmosMgrWriteRtcIndex 0000000000002810     CmosDxe:CmosAccess.obj
+ 0004:00000030       $unwind$InitializeCmosManagerInterface 0000000000002810     CmosDxe:CmosManager.obj
+ 0004:00000030       $unwind$GetFirstGuidHob    0000000000002810     DxeHobLib:HobLib.obj
+ 0004:00000038       $unwind$GetCmosAccessInterface 0000000000002818     CmosDxe:CmosManager.obj
+ 0004:00000038       $unwind$ReadChecksum       0000000000002818     CmosDxe:CmosAccess.obj
+ 0004:00000038       $unwind$CmosManagerClearStatus 0000000000002818     CmosDxe:CmosManager.obj
+ 0004:00000038       $unwind$WriteChecksum      0000000000002818     CmosDxe:CmosAccess.obj
+ 0004:00000044       $unwind$SaveApiPointerToCmos 0000000000002824     CmosDxe:CmosManager.obj
+ 0004:00000054       $unwind$GetApiPointerFromCmos 0000000000002834     CmosDxe:CmosManager.obj
+ 0004:00000068       $unwind$InstallCmosAccessInterface 0000000000002848     CmosDxe:CmosManager.obj
+ 0004:00000068       $unwind$CmosSetDateTime    0000000000002848     CmosDxe:CmosAccess.obj
+ 0004:00000074       $unwind$NewCmosManagerInterface 0000000000002854     CmosDxe:CmosManager.obj
+ 0004:00000088       $unwind$CheckCmosManageAndChecksum 0000000000002868     CmosDxe:CmosAccess.obj
+ 0004:00000088       $unwind$CmosGetTokenFromRegister 0000000000002868     CmosDxe:CmosAccess.obj
+ 0004:00000090       $unwind$CmosBankReadWrite  0000000000002870     CmosDxe:CmosAccess.obj
+ 0004:000000a4       $unwind$CmosPhysicalReadWrite 0000000000002884     CmosDxe:CmosAccess.obj
+ 0004:000000b8       $unwind$CmosBufferReadWrite 0000000000002898     CmosDxe:CmosAccess.obj
+ 0004:000000d0       $unwind$CmosReadWrite      00000000000028b0     CmosDxe:CmosAccess.obj
+ 0004:000000e4       $unwind$CmosReadWriteEncodedToken 00000000000028c4     CmosDxe:CmosAccess.obj
+ 0004:000000fc       $unwind$ReadCmosStatusBytes 00000000000028dc     CmosDxe:CmosAccess.obj
+ 0004:0000010c       $unwind$UpdateBatteryStatus 00000000000028ec     CmosDxe:CmosAccess.obj
+ 0004:00000120       $unwind$SynchronizeLegacyStatusRegisters 0000000000002900     CmosDxe:CmosAccess.obj
+ 0004:00000134       $unwind$CalculateUpdatedCheckSum 0000000000002914     CmosDxe:CmosAccess.obj
+ 0004:00000148       $unwind$CalculateChecksum  0000000000002928     CmosDxe:CmosAccess.obj
+ 0004:0000015c       $unwind$CmosWrite          000000000000293c     CmosDxe:CmosAccess.obj
+ 0004:00000168       $unwind$LoadOptimalDefaults 0000000000002948     CmosDxe:CmosAccess.obj
+ 0004:00000180       $unwind$GetEfiConfigurationTable 0000000000002960     AmiDxeLib:EfiLib.obj
+ 0004:00000188       $unwind$CmosMgrIsFirstBoot 0000000000002968     AmiCmosManagerLib:AmiCmosManagerLib.obj

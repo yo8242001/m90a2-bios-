@@ -1,0 +1,67 @@
+TOKEN
+    Name  = "ME_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeBeihaiLib"
+    File  = "DxeBeihaiLib/DxeBeihaiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "JHI_ENABLE" "=" "1"  
+End
+
+LibraryMapping
+    Class  = "DxeBeihaiLib"
+    Instance  = "ClientOneSiliconPkg.DxeBeihaiLib"
+    Token = "JHI_ENABLE" "=" "1"  
+End
+
+INFComponent
+    Name  = "PeiDxeHeciInitLib"
+    File  = "PeiDxeHeciInitLib/PeiDxeHeciInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "HeciInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeHeciInitLib"
+End
+
+INFComponent
+    Name  = "PeiMeEnhancedDebugLib"
+    File  = "PeiMeEnhancedDebugLib/PeiMeEnhancedDebugLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiMeEnhancedDebugLib"
+    Instance  = "ClientOneSiliconPkg.PeiMeEnhancedDebugLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiMeInitLib"
+    File  = "PeiMeInitLib/PeiMeInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "MeInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiMeInitLib"
+End
+
+INFComponent
+    Name  = "PeiMeUmaLib"
+    File  = "PeiMeUmaLib/PeiMeUmaLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "MeUmaLib"
+    Instance  = "ClientOneSiliconPkg.PeiMeUmaLib"
+    ModuleTypes  = "PEIM"
+End
+

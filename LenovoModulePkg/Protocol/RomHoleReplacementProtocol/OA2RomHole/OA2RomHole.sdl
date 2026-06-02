@@ -1,0 +1,137 @@
+TOKEN
+    Name  = "OA2RomHole_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable OA2RomHole support in Project"
+End
+
+PATH
+    Name  = "OA2_ROMHOLE_DATA_DIR"
+End
+
+TOKEN
+    Name  = "SysManuSetting_TPM_type"
+    Value  = "0"
+    Help  = "TPM_type is bit-0 of a word in Lenovo Rom Hole; TPM type;0: Standard TPM;1: Chinese TCM"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_Dual_Mode_Selection"
+    Value  = "1"
+    Help  = "Dual_Mode_Selection is bit-1 of a word in Lenovo Rom Hole; Dual Mode Selection;0: Dual Mode Enable;1: Dual Mode Disable "
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_TPM_Permanently_Disable"
+    Value  = "0"
+    Help  = "TPM_Permanently_Disable is bit-2 of a word in Lenovo Rom Hole; TPM Setting;0: Enable TPM;1: Permanently Disable TPM"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_MFGDone"
+    Value  = "0"
+    Help  = "MFGDone is bit-5 of a word in Lenovo Rom Hole, MFGDone ;0: MFG ;1: MFGDone"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_LockMTSN"
+    Value  = "1"
+    Help  = "LockMTSN is bit-11 of a word in Lenovo Rom Hole, Reserved (No longer used) ;0: MTSN unlocked ;1: MTSN locked "
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_Brand_Type"
+    Value  = "0"
+    Help  = "Brand_Type is bit-13 of a word in Lenovo Rom Hole, Brand_Type ;0: Think Centre;1: Lenovo"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_Brand_Type"
+    Value  = "0"
+    Help  = "Brand_Type is bit-13 of a word in Lenovo Rom Hole, Brand_Type ;0: Think Centre;1: Lenovo"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Brand_Type_Support" "=" "1"
+    Token = "Lenovo_Brand_Type_Value" "=" "02h"
+End
+
+TOKEN
+    Name  = "SysManuSetting_Brand_Type"
+    Value  = "1"
+    Help  = "Brand_Type is bit-13 of a word in Lenovo Rom Hole, Brand_Type ;0: Think Centre; 1: Lenovo"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Brand_Type_Support" "=" "1"
+    Token = "Lenovo_Brand_Type_Value" "=" "01h"
+End
+
+TOKEN
+    Name  = "SysManuSetting_Disketteless_support"
+    Value  = "1"
+    Help  = "Disketteless_support is bit-14 of a word in Lenovo Rom Hole, Disketteless support;0: Diskette supported; 1: Disketteles "
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SysManuSetting_EDUcation_Mode"
+    Value  = "0"
+    Help  = "EDUcation_Mode is bit-15 of a word in Lenovo Rom Hole, EDUcation Mode;0: Normal (Default); 1: EDU "
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SLP20_ROMHOLE_SIZE"
+    Value  = "0x1C0"
+    Help  = "Lenovo SLP2.0 Rom Hole SIZE "
+    TokenType = Integer
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "OA2RomHole"
+    File  = "OA2RomHole.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Skip_Packaging = Yes
+End
+
+FFS_FILE
+    Name  = "OA2RomHoleBinDesc"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\OA2RomHole\OA2RomHoleBinDesc.txt"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+
+FFS_FILE
+    Name  = "OA2RomHoleBinDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\OA2RomHole\OA2RomHoleBinDesc.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+
+FFS_FILE
+    Name  = "OA2RomHoleBinDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvCsmCompressed"'
+    FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\OA2RomHole\OA2RomHoleBinDesc.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "CRB_LAST_FFS_SUPPORT" "=" "1"
+End

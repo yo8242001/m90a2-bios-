@@ -1,0 +1,60 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiCspLibPei
+  FILE_GUID                      = 4B8F8866-D803-4b13-9A55-44BAEA414905
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCspLib|PEIM PEI_CORE SEC 
+
+[Sources]
+  ../AmiCompatibilityPkg\Board/OemPort.c
+ ../Build/OemPortList.c
+ ../LenovoBoardPkg\MiscFunction/CheckRecovery.C
+  
+[Packages] 
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  Intel/RocketLakePlatSamplePkg/PlatformPkg.dec
+ Intel/RocketLakeBoardPkg/BoardPkg.dec
+ Intel/ClientOneSiliconPkg/SiPkg.dec
+ AmiChipsetPkg/AmiChipsetPkg.dec
+  
+[Pcd.common]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+ gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength
+ gAmiChipsetModulePkgTokenSpaceGuid.PcdSbWakeType
+ gAmiChipsetModulePkgTokenSpaceGuid.PcdSbPwrLossData
+ gAmiChipsetModulePkgTokenSpaceGuid.PcdSbPwrLossDataMask
+  
+  
+[Ppis]
+  
+  
+[Guids]
+  
+  
+  
+[LibraryClasses]
+  AmiNbMiscLib
+ AmiShadowLib
+ PciLib
+ PmcLib
+ AmiChipsetIoLib
+ PchPcrLib
+ PchCycleDecodingLib
+ AmiIoDecodeLib
+ AmiGpioLib
+ GpioLib
+ AmiCmosLib
+ AmiSmmLib
+ AmiSmbiosLib
+ AmiHpetApicLib
+ AmiSbMiscLib
+ CrbLib
+ OemSioLib
+ OemBoardIdLib
+  AmiCspFlashLib
+

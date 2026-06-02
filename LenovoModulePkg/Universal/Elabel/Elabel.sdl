@@ -1,0 +1,71 @@
+TOKEN
+    Name  = "ELABEL_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Elabel support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "ELABEL_DIR"
+End
+
+INFComponent
+    Name  = "ElabelApp"
+    File  = "ElabelApp.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+End
+
+FFS_FILE
+    Name = "ElabelApp"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "LenovoModulePkg.ElabelApp"
+    Rule_Override = "BINARY"
+End
+
+TOKEN
+    Name  = "SETUP_OEM_KEY1_ENABLE"
+    Value  = "1"
+    Help  = "Enable or disable the SETUP_OEM_KEY1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_OEM_KEY1_SCAN"
+    Value  = "SCAN_F9"
+    Help  = "Set to one of the defined constants from EFI_SIMPLE_TEXT_INPUT protocol"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_OEM_KEY1_EFIKEY"
+    Value  = "0"
+    Help  = "Set to one of the defined EFI_KEY enumeration"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "TSE_USE_AMI_EFI_KEYCODE_PROTOCOL" "!=" "0"
+End
+
+ELINK
+    Name  = "LoadOneKeyLabelImageHook,"
+    Parent  = "OemKey1HookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ELABEL_DIR)/Elabel.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ELABEL_DIR)/Elabel.h"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

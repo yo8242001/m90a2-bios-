@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Ipu_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Ipu Library RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmIpuLib"
+    File  = "PeiDxeSmmIpuLib/IpuLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "IpuLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmIpuLib"
+End

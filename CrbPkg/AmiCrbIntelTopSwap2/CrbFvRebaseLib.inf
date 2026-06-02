@@ -1,0 +1,46 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = CrbFvRebaseLib
+  COMPONENT_TYPE                 = LIBRARY
+  FILE_GUID                      = EC7093B5-19CF-4EAE-93A8-358666DB8898
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = FvRebaseLib|DXE_DRIVER
+  CONSTRUCTOR                    = CrbFvRebaseLibConstructor
+
+[Sources]
+  FvLib.c
+  FvRebaseLib.c
+  EfiImageFormat.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+  Build/ChipsetReference.dec
+
+[Guids]
+  
+[Protocols]
+
+[LibraryClasses]
+  AmiDxeLib
+  AmiCspFlashLib
+  BaseLib
+  PeCoffLib
+  PeCoffGetEntryPointLib
+  HobLib
+  UefiBootServicesTableLib
+  DebugLib
+  
+[Pcd]
+  gSiPkgTokenSpaceGuid.PcdBiosGuardEnable

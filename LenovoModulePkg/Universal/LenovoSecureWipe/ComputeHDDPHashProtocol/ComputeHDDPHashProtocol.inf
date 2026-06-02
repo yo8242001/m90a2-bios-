@@ -1,0 +1,29 @@
+
+
+[Defines]
+  INF_VERSION = 0x00010015
+  VERSION_STRING = 1.0
+  BASE_NAME           = ComputeHDDPHashProtocol
+  MODULE_TYPE         = DXE_DRIVER
+  ENTRY_POINT         = ComputeHDDPHashEntryPoint
+  FILE_GUID           = be2565f8-dc13-45ac-ab4b-08b4fede5a4d
+
+[Sources]
+  ComputeHDDPHashProtocol.c
+  ComputeHDDPHashProtocol.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiDxeLib
+
+[Protocols]
+  gEfiLenovoPasswordEncodeProtocolGuid
+  
+[Depex]
+  TRUE

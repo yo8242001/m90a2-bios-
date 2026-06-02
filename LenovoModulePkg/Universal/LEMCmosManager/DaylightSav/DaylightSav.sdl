@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "DaylightSav_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling DaylightSav support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "DAYLIGHT_SAVING_DIR"
+End
+
+##\AmiChipsetModulePkg\Sb.sdl
+TOKEN
+    Name  = "DISABLE_DAYLIGHT_SAVINGS"
+    Value  = "1"
+    Help  = "1: Disable Daylight Savings; 0: Enable Daylight Savings"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "DaylightSavBoot"
+    File  = "DaylightSavBoot.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

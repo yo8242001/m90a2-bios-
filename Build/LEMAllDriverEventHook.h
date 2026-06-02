@@ -1,0 +1,2 @@
+#define LEM_ALL_DRIVERS_CONNECTED_EVENT_HOOK_LIST UltraFunctionTableEntry, WpbtInitialEntry,
+

@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "Vtd_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Vtd LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeVtdInitFruLib"
+    File  = "DxeVtdInitLib/DxeVtdInitFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+#    Class  = "DxeVtdFruLib" #Intel RC don't use Libraryclass name
+    Class   = "DxeVtdInitFruLib"
+    Instance  = "ClientOneSiliconPkg.DxeVtdInitFruLib"
+    ModuleTypes  = "DXE_DRIVER"	
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

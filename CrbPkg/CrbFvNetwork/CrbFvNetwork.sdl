@@ -1,0 +1,648 @@
+TOKEN
+    Name  = "FvNetwork_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable FvNetwork_SUPPORT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MOVE_CSM_TO_FVNETWORK"
+    Value  = "1"
+    Help  = "1: Move CSM drivers to FV_NETWORK region, 0: CSM drivers in FV_MAIN region"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CSM_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "MOVE_SETUP_TO_FVNETWORK"
+    Value  = "0"
+    Help  = "1: Move SETUP driver to FV_NETWORK region, 0: SETUP driver is in FV_MAIN region"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SETUP_SUPPORT" "=" "1"
+End
+
+#Base and Size
+TOKEN
+    Name  = "FV_NETWORK_BLOCKS"
+    Value  = "58 * (0x10000 / $(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_NETWORK_SIZE"
+    Value  = "$(FV_NETWORK_BLOCKS) * $(FLASH_BLOCK_SIZE)"
+    Help  = "Size of FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_NETWORK_BASE_ADDRESS"
+    Value  = "$(FV_MAIN_BASE) + $(FV_MAIN_SIZE)"
+    Help  = "Base Address of the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_NETWORK_OFFSET"
+    Value  = "$(FV_MAIN_OFFSET) + $(FV_MAIN_SIZE)"
+    Help  = "Offset to the start of the FV_NETWORK area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+##Layout
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_NETWORK_GUID"
+    Value  = "{0xB7A3CAAA, 0x4E10, 0x44A5, 0x8C, 0x2C, 0xD2, 0xF3, 0x8D, 0x5B, 0x80, 0x83}"
+    Help  = "GUID used for Network area"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+FFS_FILE
+    Name  = "FvNetworkCompressed"
+    FD_AREA  = "FV_NETWORK_WRAPPER"
+    FILE_Stmt  = "CrbPkg/CrbFvNetwork/NestedFvNetworkFdfFileStatement.txt"
+End
+
+FD_AREA
+    Name  = "FV_NETWORK"
+    TYPE  = "StandAlone"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_NETWORK_OFFSET)"
+    Size  = "0"
+    Layout_Attribute  = "0x109"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "81E9E0E0-D599-45e0-AE0A-B725AF4C075F"
+End
+
+FD_AREA
+    Name  = "FV_NETWORK_WRAPPER"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_NETWORK_OFFSET)"
+    Size  = "$(FV_NETWORK_SIZE)"
+    Layout_Attribute  = "0x8100"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "B7A3CAAA-4E10-44a5-8C2C-D2F38D5B8083"
+End
+
+#BootGuard
+TOKEN
+    Name  = "DXE_SEGMENT_SIZE"
+    Help  = "BpmKmGen.exe only support the decimal value"
+    Value  = "$(FV_MAIN_BLOCKS) * $(FLASH_BLOCK_SIZE) + $(FV_NETWORK_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NESTED_FV_BASE"
+    Help  = "The base of nested FV in FvMain. The DXE_SEGMENT_SIZE must include the size of FvMain and the size of this FV."
+    Value  = "$(FV_NETWORK_BASE_ADDRESS)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+#BiosGuard
+ELINK
+    Name  = '1, FV_NETWORK_WRAPPER, BIOS_FV_NETWORK.bin, /NETWORK, $(FV_NETWORK_OFFSET), $(FV_NETWORK_SIZE)'
+    Parent  = "BuildBiosGuardmapList"
+    InvokeOrder = AfterParent
+End
+
+#Driver use
+PcdMapping
+   Name  = "PcdFvNetworkBaseAddress"
+   GuidSpace  = "gCrbPkgTokenSpaceGuid"
+   PcdType  = "PcdsDynamicExDefault"
+   DataType  = "Uint32"
+   Value  = "$(FV_NETWORK_BASE_ADDRESS)"
+   Offset  = 00h
+   Length  = 04h
+   TargetDSC = Yes
+End
+
+PcdMapping
+   Name  = "PcdFvNetworkSize"
+   GuidSpace  = "gCrbPkgTokenSpaceGuid"
+   PcdType  = "PcdsDynamicExDefault"
+   DataType  = "Uint32"
+   Value  = "$(FV_NETWORK_SIZE)"
+   Offset  = 00h
+   Length  = 04h
+   TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFvNetworkPublishFlag"
+    GuidSpace  = "gCrbPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT8"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+ELINK
+    Name  = "FV_NETWORK_DEPEX"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "FV_NETWORK_PKG"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "CrbFvNetwork"
+    File  = "CrbFvNetwork.inf"
+    Package  = "CrbPkg"
+    PreProcess = Yes
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "CrbFvNetworkLib"
+    File  = "CrbFvNetworkLib.inf"
+    Package  = "CrbPkg"
+    ModuleTypes = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "FvNetworkDxeLib"
+    Instance  = "CrbPkg.CrbFvNetworkLib"
+End
+
+INFComponent
+    Name  = "CrbFvNetworkSmiFlashHookLib"
+    File  = "CrbFvNetworkSmiFlashHookLib.inf"
+    Package  = "CrbPkg"
+End
+
+LibraryMapping
+    Class  = "FvNetworkSmiFlashHookLib"
+    Instance  = "CrbPkg.CrbFvNetworkSmiFlashHookLib"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "CrbPkg.CrbFvNetworkSmiFlashHookLib"
+    Override = "AmiModulePkg.SMIFlash"
+End
+
+ELINK
+    Name   = "AppendFvNetworkToAFU,"
+    Parent = "SMIFlashEndHandlerList"
+    InvokeOrder = AfterParent
+    Token = "SMIFlash_SUPPORT" "=" "1"
+End
+
+##GigabitLan
+FFS_FILE
+    Name  = "IntelGigabitLanDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "IntelGigabitLanPkg.IntelGigabitLanDxe"
+    Token = "GigabitLanDependency" "=" "1"
+    Token = "IntelGigabitLan_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "IntelGigabitLan"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "IntelGigabitLanPkg.IntelGigabitLan"
+    Token = "GigabitLanDependency" "=" "1"
+    Token = "IntelGigabitLan_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "IntelGigabitLan"
+    FD_AREA  = "FV_NETWORK"
+    FILE_Stmt  = "IntelGigabitLanPkg/IntelGigabitLanBinFdfFileStatement.txt"
+    Token = "GigabitLanDependency" "=" "0"
+    Token = "IntelGigabitLan_SUPPORT" "=" "1"
+End
+
+##NetworkStack drivers
+FFS_FILE
+    Name  = "DpcDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.DpcDxe"
+    Token = "DpcDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "ArpDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.ArpDxe"
+    Token = "ArpDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "SnpDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.SnpDxe"
+    Token = "SnpDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "MnpDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.MnpDxe"
+    Token = "MnpDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "UefiPxeBcDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.UefiPxeBcDxe"
+    Token = "UefiPxeBcDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "IpSecDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.IpSecDxe"
+    Token = "IpSecDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TcpDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.TcpDxe"
+    Token = "TcpDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "VlanConfigDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.VlanConfigDxe"
+    Token = "VLanConfigDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "HttpBootDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.HttpBootDxe"
+    Token = "HttpBootDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "HttpDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.HttpDxe"
+    Token = "HttpDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "DnsDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.DnsDxe"
+    Token = "DnsDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "HttpUtilitiesDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.HttpUtilitiesDxe"
+    Token = "HttpUtilitiesDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TlsAuthConfigDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.TlsAuthConfigDxe"
+    Token = "TlsAuthConfigDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TlsDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.TlsDxe"
+    Token = "TlsDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CACert"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.CACert"
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+##lenovo cloud booot
+FFS_FILE 
+   Name  = "CACertG2"
+    FD_AREA  = "FvNetworkDxeUnCompact"
+    INFComponent  = "AmiNetworkPkg.CACertG2"
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CACertG3"
+    FD_AREA  = "FvNetworkDxeUnCompact"
+    INFComponent  = "AmiNetworkPkg.CACertG3"
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+##lenovo cloud booot
+FFS_FILE 
+    Name  = "PreserveCACert"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.PreserveCACert"
+    Token = "SUPPORT_CACERT_IN_BUILDTIME" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Dhcp4Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Dhcp4Dxe"
+    Token = "Dhcp4Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Ip4ConfigDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Ip4ConfigDxe"
+    Token = "Ip4ConfigDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Ip4Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Ip4Dxe"
+    Token = "Ip4Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Tcp4Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Tcp4Dxe"
+    Token = "Tcp4Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Mtftp4Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Mtftp4Dxe"
+    Token = "Mtftp4Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Udp4Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Udp4Dxe"
+    Token = "Udp4Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Dhcp6Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Dhcp6Dxe"
+    Token = "Dhcp6Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Ip6Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Ip6Dxe"
+    Token = "Ip6Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Mtftp6Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Mtftp6Dxe"
+    Token = "Mtftp6Dxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Udp6Dxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.Udp6Dxe"
+    Token = "Udp6Dxe_SUPPORT" "=" "1"
+End
+
+##WIFI related drivers
+FFS_FILE
+    Name  = "SupplicantFdfFileStatement"
+    FD_AREA  = "FV_NETWORK"
+    FILE_Stmt  = "Intel/RocketLakeBoardPkg/Binaries/UefiDriver/WlanDriver/SupplicantFdfFileStatement.txt"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "FmacDrvFdfFileStatement"
+    FD_AREA  = "FV_NETWORK"
+    FILE_Stmt  = "Intel/RocketLakeBoardPkg/Binaries/UefiDriver/WlanDriver/FmacDrvFdfFileStatement.txt"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "WlanFwFdfFileStatement"
+    FD_AREA  = "FV_NETWORK"
+    FILE_Stmt  = "Intel/RocketLakeBoardPkg/Binaries/WifiFw/WlanFwFdfFileStatement.txt"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "WifiConnectionManagerDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiNetworkPkg.WifiConnectionManagerDxe"
+    Token = "WifiConnectionManagerDxe_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "WifiConnectionManagerDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "RocketLakePlatSamplePkg.WifiConnectionManagerDxe"
+    Token = "PlatSamplePkg_WifiConnectionManagerDxe_SUPPORT" "=" "1"
+End
+
+# Setup
+INFComponent
+    Name  = "CrbFvSetupLib"
+    File  = "CrbFvSetupLib.inf"
+    Package  = "CrbPkg"
+    ModuleTypes = "DXE_DRIVER"
+    Token = "Setup_SUPPORT" "=" "1"
+    Token = "ALWAYS_PUBLISH_HII_RESOURCES" "=" "0"
+    Token = "MOVE_SETUP_TO_FVNETWORK" "=" "1"
+End
+
+LibraryMapping
+    Class  = "CrbFvSetupLib"
+    Instance  = "CrbPkg.CrbFvSetupLib"
+    Token = "Setup_SUPPORT" "=" "1"
+    Token = "ALWAYS_PUBLISH_HII_RESOURCES" "=" "0"
+    Token = "MOVE_SETUP_TO_FVNETWORK" "=" "1"
+End
+
+ELINK
+    Name  = "CrbFvSetupLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "Setup_SUPPORT" "=" "1"
+    Token = "ALWAYS_PUBLISH_HII_RESOURCES" "=" "0"
+    Token = "MOVE_SETUP_TO_FVNETWORK" "=" "1"
+End
+
+ELINK
+    Name  = "CallSetupDriver,"
+    Parent  = "ProcessEnterSetupHook,"
+    InvokeOrder = AfterParent
+    Token = "Setup_SUPPORT" "=" "1"
+    Token = "ALWAYS_PUBLISH_HII_RESOURCES" "=" "0"
+    Token = "MOVE_SETUP_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Setup"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.Setup"
+    Token = "Setup_SUPPORT" "=" "1"
+    Token = "ALWAYS_PUBLISH_HII_RESOURCES" "=" "0"
+    Token = "MOVE_SETUP_TO_FVNETWORK" "=" "1"
+End
+
+# RamDisk
+FFS_FILE
+    Name  = "RamDiskDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "MdeModulePkg.RamDiskDxe"
+    Rule_Override  = "RAMDISK_SSDT"
+    Token = "RamDisk_SUPPORT" "=" "1"
+End
+
+# CSM drivers
+FFS_FILE
+    Name  = "Aint13"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.Aint13"
+    Token = "AINT13_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "LegacySredir"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.LegacySredir"
+    Token = "LEGACYSREDIR_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "UsbInt13"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.UsbInt13"
+    Token = "UINT13_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CsmDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.CsmDxe"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "NvmeInt13"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.NvmeInt13"
+    Token = "NVMEINT13_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "SdioInt13"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.SdioInt13"
+    Token = "SDIOINT13_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TcgLegacy"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.TcgLegacy"
+    Token = "TcgLegacy_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CsmBlockIo"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.CsmBlockIo"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CsmVideo"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.CsmVideo"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "LegacySmmSredir"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.LegacySmmSredir"
+    Token = "LEGACYSREDIR_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "MicrocodeUpdate"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiIntelCpuPkg.MicrocodeUpdate"
+    Token = "MicrocodeUpdate_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "x86thunk"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.x86thunk"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "OemCsm16"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "AmiModulePkg.OemCsm16"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CsmFileStatements"
+    FD_AREA  = "FV_NETWORK"
+    FILE_Stmt  = "AmiModulePkg/CSM/CsmFileStatements.txt"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "MOVE_CSM_TO_FVNETWORK" "=" "1"
+End

@@ -1,0 +1,58 @@
+TOKEN
+	Name  = "FLASH_INTERFACE"
+	Value  = "1"
+	Help  = "Main switch to enable Flash support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Lock = Yes
+	Master = Yes
+End
+
+TOKEN
+    Name  = "MAX_FLASH_CHIP_NAME_LENGTH"
+    Value  = "48"
+    TokenType = Integer
+    TargetH = Yes
+    Lock = Yes
+End
+
+ELINK
+    Name  = "FlashLibHooksElinkFiles"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "FlashLibHooks.c"
+    Parent  = "FlashLibHooksElinkFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "FlashLibBeforeOperationHooks"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "FlashLibAfterOperationHooks"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "FlashLibHookNull"
+	Parent  = "FlashLibBeforeOperationHooks"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "FlashLibHookNull"
+	Parent  = "FlashLibAfterOperationHooks"
+	InvokeOrder = AfterParent
+End
+
+OUTPUTREGISTER
+	Name  = "FlashLibHooks"
+	Path  = "Build"
+	File  = "FlashLibHooks.c"
+	Template  = "FlashLibHooks_CPP.template"
+End

@@ -1,0 +1,36 @@
+TOKEN
+    Name = "TELEMETRY_LIBRARY_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable Telemetry library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "PLATFORM_SAMPLE_TELEMETRY_LIBRARY_DIR"
+End
+
+INFComponent
+    Name  = "DxeTelemetryAcpiLib"
+    File  = "DxeTelemetryAcpiLib/DxeTelemetryAcpiLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeTelemetryAcpiLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeTelemetryAcpiLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DxeTelemetryFviLib"
+    File  = "DxeTelemetryFviLib/DxeTelemetryFviLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "TelemetryFviLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeTelemetryFviLib"
+End

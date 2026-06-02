@@ -1,0 +1,67 @@
+TOKEN
+    Name  = "LnvBiosGuard_SUPPORT"
+    Value  = "0" #set default to 0, because NOT all project BiosGuard item in SETUP_DATA struct
+    Help  = "Switch for enable LnvBiosGuard support in project"
+    TokenType = Boolean
+    Master = Yes
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    TOKEN = "BiosGuard_SUPPORT" "=" "1"
+    Token = "L_Intel_Platform" "=" "1"
+End
+
+PATH
+    Name  = "LnvBiosGuard_DIR"
+End
+
+#"Intel Bios Guard Support" default disable
+TOKEN
+    Name = "DEFAULT_BIOS_GUARD_STATE"
+    Value = "0"
+    Help = "1:Enable Bios Guard or  0:Disable Bios Guard by defautlt setting."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#"Intel Bios Guard Support"
+#SETUP_DATA.BiosGuard
+#enable BIOS Guard by MFGDone set. disable BIOS Guard by MFGDone clear
+ELINK
+    Name  = "$(LnvBiosGuard_DIR)/SyncMFGDone2BiosGuard.c"
+    Parent  = "SWSMI_534D3220_SOURCES"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "SyncMFGDone2BiosGuard,"
+    Parent  = "SwSmi534D3220AfterMtpUpdateSSList"
+    InvokeOrder = AfterParent
+    TOKEN = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "LnvBiosGuardNvramLib"
+    File  = "LnvBiosGuardNvramLib.inf"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "SyncMFGDone2BiosGuard,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LnvBiosGuardNvramLib"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LnvBiosGuardNvramLib"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+

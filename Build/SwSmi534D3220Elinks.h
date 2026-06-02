@@ -1,0 +1,3 @@
+
+#define SWSMI_534D3220_SET_ROMHOLE_SET_LIST  ClearCustomerPSWMode, SyncCptRomholeFlag, SyncMFGDone2PchBiosLock,
+#define SWSMI_534D3220_AFTER_MTP_UPDATE_SS_LIST  MFGDoneSyncFprrEnableHook,

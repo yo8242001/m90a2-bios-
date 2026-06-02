@@ -1,0 +1,573 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Power_AutomaticPowerOn.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Power_AutomaticPowerOn.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Power_AutomaticPowerOn.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Power
+//**********************************************************************
+#ifdef POWER_FORM_SET
+
+
+  	#ifdef FORM_SET_FORM
+    	form formid = AUTO_ID(WAKEUP_EVENT_FORM_ID),
+        title     = STRING_TOKEN(STR_WAKEUP_EVENT_FORM);
+//-        SUBTITLE(STRING_TOKEN(STR_WAKEUP_EVEN_SUBTITLE))
+
+//EIP577644 [USI][Lenovo-AIO][M90a-2] "Enhanced Power Saving Mode" set Enabled, WOL BIOS item no gray. >>*
+        grayoutif ideqval SETUP_DATA.EnhancedPwrSaveMode == VALUE_POWER_ENHANCED_SAVE_MODE_ON;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//-        grayoutif ideqval SETUP_DATA.WakeOnLanLockHide == 2 ;
+//EIP590273 [USI][Lenovo-AIO][M90a2] "Onboard Ethernet Controller" set disable, some BIOS Item not gray. >>*
+        grayoutif ideqval PCH_SETUP.PchLan == 0 ; //EIP570574 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 03(End) ++
+//-		suppressif ideqval SETUP_DATA.WakeOnLanLockHide == 1 ;
+            oneof varid     = SETUP_DATA.LEMWakeOnLanS5,
+                prompt      = STRING_TOKEN(STR_WAKE_UP_ON_LAN_PROMPT),
+                help        = STRING_TOKEN(STR_WAKE_UP_ON_LAN_HELP),
+                default     = LEM_SETUP_DEFAULT_WAKE_UP_ON_LAN,
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>++
+//EIP591400 [Lenovo][USI][M90a-2] Wake on LAN BIOS Item layout has error >>*
+//EIP577588>>--
+#if defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 1
+                option text = STRING_TOKEN(STR_WAKEUP_ENABLED),    value = 0, flags = RESET_REQUIRED;
+#else
+//EIP577588<<--
+                option text = STRING_TOKEN(STR_PRIMARY),  	value = 0, flags = RESET_REQUIRED;
+            	option text = STRING_TOKEN(STR_AUTOMATIC),  	value = 1, flags = RESET_REQUIRED;
+#endif  //EIP577588--   
+//EIP591400 [Lenovo][USI][M90a-2] Wake on LAN BIOS Item layout has error <<*       	
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<++
+	        option text = STRING_TOKEN(STR_WAKEUP_DISABLED),  	value = 2, flags = MANUFACTURING| RESET_REQUIRED;
+		    endoneof;
+//-     SUPPRESS_GRAYOUT_ENDIF
+        endif ; //EIP570574 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 03(End) ++
+//EIP590273 [USI][Lenovo-AIO][M90a2] "Onboard Ethernet Controller" set disable, some BIOS Item not gray. <<*       
+        endif ;
+        endif ;
+        endif ;
+//EIP577644 [USI][Lenovo-AIO][M90a-2] "Enhanced Power Saving Mode" set Enabled, WOL BIOS item no gray. <<*
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>--
+/*  
+	#if defined WAKE_FROM_PCI_MODEM && WAKE_FROM_PCI_MODEM == 1		//EIP567550 Power Mage Setup Layout ++
+        suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid     = SETUP_DATA.WakeOnPciS5,
+                prompt      = STRING_TOKEN(STR_WAKE_ON_PCI_MODEM_PROMPT),
+//LEM_D20140616_CZ_SetupLayoutUpdate Start
+//                help        = STRING_TOKEN(STR_WAKE_ON_SERIAL_PORT_HELP),
+                help        = STRING_TOKEN(STR_WAKE_ON_PCI_MODEM_PROMPT_HELP),
+//LEM_D20140616_CZ_SetupLayoutUpdate End                
+                default     = LEM_SETUP_DEFAULT_WAKE_ON_PCI_MODEM_PROMPT,
+                option text = STRING_TOKEN(STR_PRIMARY),  	value = 0, flags = RESET_REQUIRED;
+            	option text = STRING_TOKEN(STR_AUTOMATIC),  	value = 1, flags = RESET_REQUIRED;
+		        option text = STRING_TOKEN(STR_WAKEUP_DISABLED),  	value = 2, flags = MANUFACTURING| RESET_REQUIRED;
+		    endoneof;
+		endif ;
+        endif;
+        endif;
+*/
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<--
+//open WAKE_FROM_SERIAL_IO_RING item // #if defined WAKE_FROM_SERIAL_IO_RING && WAKE_FROM_SERIAL_IO_RING == 1	//EIP567550 Power Mage Setup Layout ++
+       // suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+	    grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+	    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid     = SETUP_DATA.WakeOnRingS5,
+                prompt      = STRING_TOKEN(STR_WAKE_ON_SERIAL_PORT_PROMPT),
+                help        = STRING_TOKEN(STR_WAKE_ON_SERIAL_PORT_HELP),
+                default     = LEM_SETUP_DEFAULT_WAKE_ON_SERIAL_PORT,
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>++
+#if defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 1
+                option text = STRING_TOKEN(STR_WAKEUP_ENABLED),    value = 0, flags = RESET_REQUIRED;
+#else
+                option text = STRING_TOKEN(STR_PRIMARY),    value = 0, flags = RESET_REQUIRED;
+//            	option text = STRING_TOKEN(STR_AUTOMATIC),  	value = 1, flags = RESET_REQUIRED;
+#endif 
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<++ 
+		        option text = STRING_TOKEN(STR_WAKEUP_DISABLED),  	value = 2, flags = MANUFACTURING | RESET_REQUIRED;
+		    endoneof;
+		endif ;
+       endif;
+     //  endif; open WAKE_FROM_SERIAL_IO_RING item
+	// #endif	open WAKE_FROM_SERIAL_IO_RING item								//EIP567550 Power Mage Setup Layout ++
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>--
+/*       
+	#if defined WAKE_FROM_PCI_DEVICE && WAKE_FROM_PCI_DEVICE == 1		//EIP567550 Power Mage Setup Layout ++
+      suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+      grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+      grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid     = SETUP_DATA.WakeOnPCIDev,
+            prompt      = STRING_TOKEN(STR_WAKE_ON_PCI_DEVICE_PROMPT),
+            help        = STRING_TOKEN(STR_WAKE_ON_PCI_DEVICE_HELP),
+            default     = LEM_SETUP_DEFAULT_WAKE_ON_PCI_DEVICE,
+            option text = STRING_TOKEN(STR_PRIMARY),  	value = 0, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_AUTOMATIC),  	value = 1, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_WAKEUP_DISABLED),  	value = 2, flags = MANUFACTURING | RESET_REQUIRED;
+            endoneof;
+      endif ;
+      endif;
+      endif;   
+	#endif									//EIP567550 Power Mage Setup Layout ++
+*/
+//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<--
+//Wake Up on Alarm
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//LEM_D20110627_UEFI2.1 >>
+//-		oneof varid     = SETUP_DATA.ALARM_Wake,
+            oneof varid     = RTC_WAKE_DATA.ALARM_Wake,
+//LEM_D20110627_UEFI2.1 >>
+                prompt      = STRING_TOKEN(STR_WAKE_UP_ON_ALARM),
+                help        = STRING_TOKEN(STR_WAKE_UP_ON_ALARM_HELP),
+                default     = LEM_SETUP_DEFAULT_WAKE_ON_ALARM,
+                option text = STRING_TOKEN(STR_SINGLE_EVENT),	value = 0, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DAILY_EVENT),	value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_WEEKLY_EVENT),	value = 2, flags = RESET_REQUIRED;
+//LEM_D20120523_YS_NewWakeup >>>
+        suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+                option text = STRING_TOKEN(STR_USER_DEFINED),	value = 4, flags = RESET_REQUIRED;
+        endif      
+//LEM_D20120523_YS_NewWakeup <<<
+            option text = STRING_TOKEN(STR_WAKEUP_DISABLED),  		value = 3, flags = MANUFACTURING | RESET_REQUIRED;
+           endoneof;
+        endif ;
+        endif;
+        
+//LEM_D20120523_YS_NewWakeup >>>
+//EIP591529 [USI][Lenovo-AIO][M90a-2]M838z2 / M930z2 more "Startup Sequence" in Automatic Power On page >>*
+         suppressif TRUE;
+         grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+         grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+         suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+         //-grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3;
+         grayoutif ideqval RTC_WAKE_DATA.ALARM_Wake == 3;
+//LEM_D20120523_YS_NewWakeup <<<
+        // suppressif TRUE; //EIP590452 [USI][Lenovo-AIO][M90a-2] Automatic Power On help has error ++
+//LEM_D20110627_UEFI2.1 >>
+//-            oneof varid     = SETUP_DATA.RTCStartupSequence,
+            oneof varid     = RTC_WAKE_DATA.RTCStartupSequence,
+//LEM_D20110627_UEFI2.1 >>
+                prompt      = STRING_TOKEN(STR_STARTUP_SEQUENCE),
+                help        = STRING_TOKEN(STR_STARTUP_SEQUENCE_HELP),
+                default     = LEM_SETUP_DEFAULT_STARTUP_SEQUENCE,
+                option text = STRING_TOKEN(STR_PRIMARY),  	value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_AUTOMATIC),  value = 1, flags = RESET_REQUIRED;
+            endoneof;
+         endif; //EIP590452 [USI][Lenovo-AIO][M90a-2] Automatic Power On help has error ++
+        endif;
+        endif;
+        endif ;
+        endif ;
+//EIP591529 [USI][Lenovo-AIO][M90a-2]M838z2 / M930z2 more "Startup Sequence" in Automatic Power On page <<*
+//LEM_D20110627_UEFI2.1 >>
+//Alarm Time
+/*
+  		grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER OR ideqval SETUP_DATA.ALARM_Wake == 3;
+        	time
+            	hour varid  = SETUP_DATA.AlarmHour,
+                	prompt  = STRING_TOKEN(STR_ALARM_TIME),
+                	help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+//				key		= RTC_ALARM_TIME_KEY_ID,
+                	minimum = 0,
+                	maximum = 23,
+                	step    = 1, 
+					default = 0,
+            	minute varid = SETUP_DATA.AlarmMinute,
+                	prompt  = STRING_TOKEN(STR_ALARM_TIME),
+                	help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+//					key		= RTC_ALARM_TIME_KEY_ID,
+                	minimum = 0,
+                	maximum = 59,
+                	step    = 1,
+                	default = 0,
+            	second varid = SETUP_DATA.AlarmSecond,
+                	prompt  = STRING_TOKEN(STR_ALARM_TIME),
+                	help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+//					key		= RTC_ALARM_TIME_KEY_ID,
+                	minimum = 0,
+                	maximum = 59,
+                	step    = 1,
+                	default = 0,
+        	endtime;
+  		endif;
+//Alarm Date
+  		grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER OR ideqval SETUP_DATA.ALARM_Wake == 1                                                                                                                                                                                                                           
+			  OR ideqval SETUP_DATA.ALARM_Wake == 2 OR ideqval SETUP_DATA.ALARM_Wake == 3;
+        	date 
+            	year varid  = SETUP_DATA.AlarmYear,
+                	prompt  = STRING_TOKEN(STR_ALARM_DATA),
+                	help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+//					key		= RTC_ALARM_DAY_KEY_ID,
+                	minimum = 1999,
+                	maximum = 2099,
+                	step    = 1,
+                	default = 2005,
+           	 	month varid = SETUP_DATA.AlarmMonth,
+                	prompt  = STRING_TOKEN(STR_ALARM_DATA),
+                	help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+//					key		= RTC_ALARM_DAY_KEY_ID,
+               	 	minimum = 1,
+                	maximum = 12,
+                	step    = 1,
+                	default = 1,
+            	day varid   = SETUP_DATA.AlarmDay,
+                	prompt  = STRING_TOKEN(STR_ALARM_DATA),
+                	help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+//					key		= RTC_ALARM_DAY_KEY_ID,
+                	minimum = 1,
+                	maximum = 31,
+                	step    = 1,
+                	default = 1,
+        	enddate;
+  		endif;
+
+//Alarm day of week              
+		grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER OR ideqval SETUP_DATA.ALARM_Wake == 0
+			    OR ideqval SETUP_DATA.ALARM_Wake == 1 OR ideqval SETUP_DATA.ALARM_Wake == 3 ;
+		oneof varid     = SETUP_DATA.AlarmWeek,
+			prompt      = STRING_TOKEN(STR_ALARM_DAY_OF_WEEK),
+			help        = STRING_TOKEN(STR_ALARM_DAY_OF_WEEK_HELP),
+//LENOVO_D20101227_RTC_02 >>
+/*
+			option text = STRING_TOKEN(STR_SUNDAY),			value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_MONDAY),			value = 1, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_TUESDAY),  		value = 2, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_WEDNESDAY),		value = 3, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_THURSDAY),		value = 4, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_FRIDAY),  		value = 5, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_SATURDAY),  		value = 6, flags = RESET_REQUIRED;
+
+			option text = STRING_TOKEN(STR_SATURDAY),  		value = 6, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_FRIDAY),  		value = 5, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_THURSDAY),		value = 4, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_WEDNESDAY),		value = 3, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_TUESDAY),  		value = 2, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_MONDAY),			value = 1, flags = RESET_REQUIRED;
+			option text = STRING_TOKEN(STR_SUNDAY),			value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+//LENOVO_D20101227_RTC_02 <<
+		endoneof;
+        endif;
+*/
+//Alarm Time
+#if EFI_SPECIFICATION_VERSION >= 0x2000A
+//LEM_D20120523_YS_NewWakeup >>>
+  		//-grayoutif ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+  		grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+  		grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+  		grayoutif ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval RTC_WAKE_DATA.ALARM_Wake == 4 ;
+//LEM_D20120523_YS_NewWakeup <<<
+	        time 
+		        name    = RTCWAKETIME,
+		        varid   = RTC_WAKE_DATA.RTCWAKETIME,
+		        prompt  = STRING_TOKEN(STR_ALARM_TIME),
+		        help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+		        flags   = STORAGE_NORMAL,
+		        default = 00:00:00,
+	        endtime;
+  		endif;
+  		endif ;
+  		endif ;
+#else
+//LEM_D20120523_YS_NewWakeup >>>
+  		//-grayoutif ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+  		grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+  		grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+  		grayoutif ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval RTC_WAKE_DATA.ALARM_Wake == 4 ;
+//LEM_D20120523_YS_NewWakeup <<<
+        	time
+            	hour varid  = RTC_WAKE_DATA.AlarmHour,
+                	prompt  = STRING_TOKEN(STR_ALARM_TIME),
+                	help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+//				    key		= RTC_ALARM_TIME_KEY_ID,
+                	minimum = 0,
+                	maximum = 23,
+                	step    = 1, 
+					default = 0,
+            	minute varid = RTC_WAKE_DATA.AlarmMinute,
+                	prompt  = STRING_TOKEN(STR_ALARM_TIME),
+                	help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+//					key		= RTC_ALARM_TIME_KEY_ID,
+                	minimum = 0,
+                	maximum = 59,
+                	step    = 1,
+                	default = 0,
+            	second varid = RTC_WAKE_DATA.AlarmSecond,
+                	prompt  = STRING_TOKEN(STR_ALARM_TIME),
+                	help    = STRING_TOKEN(STR_ALARM_TIME_HELP),
+//					key		= RTC_ALARM_TIME_KEY_ID,
+                	minimum = 0,
+                	maximum = 59,
+                	step    = 1,
+                	default = 0,
+        	endtime;
+  		endif;
+  		endif ;
+  		endif ;
+
+#endif //#if EFI_SPECIFICATION_VERSION >= 0x2000A
+
+//Alarm Date
+#if EFI_SPECIFICATION_VERSION >= 0x2000A
+//  		grayoutif ideqval RTC_WAKE_DATA.ALARM_Wake == 3 OR  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+//LEM_D20120523_YS_NewWakeup >>>
+  		//-grayoutif  ideqval RTC_WAKE_DATA.ALARM_Wake == 1 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 2 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+  		grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+  		grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+  		grayoutif  ideqval RTC_WAKE_DATA.ALARM_Wake == 1 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 2 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval RTC_WAKE_DATA.ALARM_Wake == 4 ;
+//LEM_D20120523_YS_NewWakeup <<<
+	        date 
+		        name    = RTCWAKEDATE,
+		        varid   = RTC_WAKE_DATA.RTCWAKEDATE,
+		        prompt  = STRING_TOKEN(STR_ALARM_DATA),
+		        help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+		        flags   = STORAGE_NORMAL,
+		        default = DEFAULT_YEAR/DEFAULT_MONTH/DEFAULT_DAY,     //DEFAULT_YEAR/DEFAULT_MONTH/DEFAULT_DAY
+	        enddate;
+  		endif;
+  		endif ;
+  		endif ;
+#else
+//LEM_D20120523_YS_NewWakeup >>>
+  		//-grayoutif  ideqval RTC_WAKE_DATA.ALARM_Wake == 1 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 2 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+  		grayoutif  ideqval RTC_WAKE_DATA.ALARM_Wake == 1 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 2 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval RTC_WAKE_DATA.ALARM_Wake == 4 ;
+//LEM_D20120523_YS_NewWakeup <<<
+        	date 
+            	year varid  = RTC_WAKE_DATA.AlarmYear,
+                	prompt  = STRING_TOKEN(STR_ALARM_DATA),
+                	help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+//					key		= RTC_ALARM_DAY_KEY_ID,
+                	minimum = 1999,
+                	maximum = 2099,
+                	step    = 1,
+                	default = DEFAULT_YEAR,
+           	 	month varid = RTC_WAKE_DATA.AlarmMonth,
+                	prompt  = STRING_TOKEN(STR_ALARM_DATA),
+                	help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+//					key		= RTC_ALARM_DAY_KEY_ID,
+               	 	minimum = 1,
+                	maximum = 12,
+                	step    = 1,
+                	default = DEFAULT_MONTH,
+            	day varid   = RTC_WAKE_DATA.AlarmDay,
+                	prompt  = STRING_TOKEN(STR_ALARM_DATA),
+                	help    = STRING_TOKEN(STR_ALARM_DATA_HELP),
+//					key		= RTC_ALARM_DAY_KEY_ID,
+                	minimum = 1,
+                	maximum = 31,
+                	step    = 1,
+                	default = DEFAULT_DAY,
+        	enddate;
+  		endif;
+  		endif ;
+  		endif ;
+#endif //#if EFI_SPECIFICATION_VERSION >= 0x2000A
+
+//Alarm day of week     
+//LEM_D20120523_YS_NewWakeup >>>         
+		//-grayoutif  ideqval RTC_WAKE_DATA.ALARM_Wake == 0 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 1 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+		grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+		grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+		grayoutif  ideqval RTC_WAKE_DATA.ALARM_Wake == 0 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 1 OR ideqval RTC_WAKE_DATA.ALARM_Wake == 3  OR ideqval RTC_WAKE_DATA.ALARM_Wake == 4 ;
+//LEM_D20120523_YS_NewWakeup <<<
+		    oneof varid     = RTC_WAKE_DATA.AlarmWeek,
+			    prompt      = STRING_TOKEN(STR_ALARM_DAY_OF_WEEK),
+			    help        = STRING_TOKEN(STR_ALARM_DAY_OF_WEEK_HELP),
+			    default     = LEM_SETUP_DEFAULT_ALARM_DAY_OF_WEEK,
+			    option text = STRING_TOKEN(STR_SUNDAY),			value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+			    option text = STRING_TOKEN(STR_MONDAY),			value = 1, flags = RESET_REQUIRED;
+			    option text = STRING_TOKEN(STR_TUESDAY),		value = 2, flags = RESET_REQUIRED;
+			    option text = STRING_TOKEN(STR_WEDNESDAY),		value = 3, flags = RESET_REQUIRED;
+			    option text = STRING_TOKEN(STR_THURSDAY),  		value = 4, flags = RESET_REQUIRED;
+			    option text = STRING_TOKEN(STR_FRIDAY),  		value = 5, flags = RESET_REQUIRED;
+			    option text = STRING_TOKEN(STR_SATURDAY),  		value = 6, flags = RESET_REQUIRED;
+		    endoneof;
+        endif;
+        endif ;
+        endif ;
+        
+//LEM_D20120523_YS_NewWakeup >>> 
+    #ifdef FORM_SET_FORM
+        suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+            grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3;            
+        goto USER_DEFINED_FORM_ID,       
+            prompt  = STRING_TOKEN(STR_USER_DEFINED_ALARM),
+            help    = STRING_TOKEN(STR_USER_DEFINED_ALARM_HELP);  
+            endif; 
+        endif;    
+    #endif 
+//LEM_D20120523_YS_NewWakeup <<<
+//LEM_D20110627_UEFI2.1 <<
+    	endform;
+//LEM_D20120523_YS_NewWakeup >>>
+  	#ifdef FORM_SET_FORM
+    	form formid = AUTO_ID(USER_DEFINED_FORM_ID),
+        title     = STRING_TOKEN(STR_USER_DEFINED_ALARM); 
+
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmSunday,
+                prompt      = STRING_TOKEN(STR_SUNDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags =  MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif; 
+               
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmMonday,
+                prompt      = STRING_TOKEN(STR_MONDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif; 
+          
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmTuesday,
+                prompt      = STRING_TOKEN(STR_TUESDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif; 
+          
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmWednesday,
+                prompt      = STRING_TOKEN(STR_WEDNESDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif;   
+
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmThursday,
+                prompt      = STRING_TOKEN(STR_THURSDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif; 
+
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmFriday,
+                prompt      = STRING_TOKEN(STR_FRIDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif;   
+
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+            oneof varid    = RTC_WAKE_DATA.UserDefineAlarmSaturday,
+                prompt      = STRING_TOKEN(STR_SATURDAY1),
+                help        = STRING_TOKEN(STR_USER_DEFINED_ALARM_1_HELP),
+                default     = LEM_SETUP_DEFAULT_USER_DEFINED_ALARM_1,
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+        endif; 
+
+        grayoutif ideqval RtcWakeData.ALARM_Wake == 0 OR ideqval RtcWakeData.ALARM_Wake == 1 OR ideqval RtcWakeData.ALARM_Wake == 2 OR ideqval RtcWakeData.ALARM_Wake == 3 ;                             
+	        time 
+		        name    = RTCWAKETIME1,
+		        varid   = RTC_WAKE_DATA.RTCWAKETIME1,
+		        prompt  = STRING_TOKEN(STR_ALARM_TIME1),
+		        help    = STRING_TOKEN(STR_ALARM_TIME_HELP1),
+		        flags   = STORAGE_NORMAL,
+		        default = 00:00:00,
+	        endtime;
+	    endif ;
+  		endif; 
+  		endif ;
+        endform;
+    #endif
+           
+//LEM_D20120523_YS_NewWakeup <<<  	
+  	#endif//FORM_SET_FORM
+
+#endif // POWER_FORM_SET
+
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

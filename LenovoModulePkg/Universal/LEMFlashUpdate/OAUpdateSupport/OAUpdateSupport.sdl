@@ -1,0 +1,57 @@
+TOKEN
+    Name  = "OAUpdateSupport_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable OAUpdateSupport support in Project"
+End
+
+PATH
+    Name  = "OA_UPDATE_SUPPORT_DIR"
+End
+
+ELINK
+    Name  = "PreserveSetupPassword,"
+    Parent  = "SMIFlashPreUpdateList"
+    Priority = 0
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreSetupPassword,"
+    Parent  = "SMIFlashEndUpdateList"
+    Priority = 0
+    InvokeOrder = AfterParent
+    Help  = "LEM_D20150701_CZ_SrdosR"
+End
+
+ELINK
+    Name  = "FlashWriteDone,"
+    Parent  = "SMIFlashEndHandlerList"
+    InvokeOrder = AfterParent
+    Token = "BiosGuard_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "OASmiFlashLib"
+    File  = "OASmiFlashLib.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.OASmiFlashLib"
+    Override  = "AmiModulePkg.SmiFlash"
+End
+
+ELINK
+    Name  = "StoreBIOSUpdatedFlag,"
+    Parent  = "SMIFlashEndUpdateList"
+    Priority = 254
+    InvokeOrder = AfterParent
+    Token = "ErrorLogSubFunction_SUPPORT" "=" "1"
+    Help  = "LEM_FL_D20150609_EventLogIssue"
+End

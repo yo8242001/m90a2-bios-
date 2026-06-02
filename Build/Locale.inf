@@ -1,0 +1,81 @@
+#//*************************************************************************
+#//*************************************************************************
+#//**                                                                     **
+#//**        (C)Copyright 1985-2015, American Megatrends, Inc.            **
+#//**                                                                     **
+#//**                       All Rights Reserved.                          **
+#//**                                                                     **
+#//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#//**                                                                     **
+#//**                       Phone: (770)-246-8600                         **
+#//**                                                                     **
+#//*************************************************************************
+#//*************************************************************************
+## @file
+#  Standard C library: Locale implementation.
+#
+#  Copyright (c) 2010-2012, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php.
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LibLocale
+  FILE_GUID                      = 9205cde5-5ae5-4a4b-bfbf-f6211967eef9
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = LibLocale
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF
+#
+
+[Sources]
+ ../StdLib/LibC/Locale/__mb_cur_max.c            #
+ ../StdLib/LibC/Locale/_def_messages.c           #
+ ../StdLib/LibC/Locale/_def_monetary.c           #
+ ../StdLib/LibC/Locale/_def_numeric.c            #
+ ../StdLib/LibC/Locale/_def_time.c               #
+ ../StdLib/LibC/Locale/aliasname.c               #
+ ../StdLib/LibC/Locale/ctypeio.c                 #
+ ../StdLib/LibC/Locale/localeconv.c              #
+ ../StdLib/LibC/Locale/nl_langinfo.c             #
+ ../StdLib/LibC/Locale/setlocale1.c              #
+ ../StdLib/LibC/Locale/setlocale32.c             #
+ ../StdLib/LibC/Locale/setlocale.c               #
+ ../StdLib/LibC/Locale/wcscoll.c                 #
+ ../StdLib/LibC/Locale/wcsftime.c                #
+ ../StdLib/LibC/Locale/wcstoimax.c               #
+ ../StdLib/LibC/Locale/wcstol.c                  #
+ ../StdLib/LibC/Locale/wcstoll.c                 #
+ ../StdLib/LibC/Locale/wcstoul.c                 #
+ ../StdLib/LibC/Locale/wcstoull.c                #
+ ../StdLib/LibC/Locale/wcstoumax.c               #
+ ../StdLib/LibC/Locale/wcstod.c                  #
+ ../StdLib/LibC/Locale/wcstof.c                  #
+ ../StdLib/LibC/Locale/wcstold.c                 #
+ ../StdLib/LibC/Locale/wcsxfrm.c                 #
+ ../StdLib/LibC/Locale/multibyte_Utf8.c          #
+
+  # Single-byte locale to avoid bringing in citrus
+ ../StdLib/LibC/Locale/iswctype_sb.c             #
+
+[Packages]
+  StdLib/StdLib.dec
+  StdLibPrivateInternalFiles/DoNotUse.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  LibC
+  LibCType
+  
+[BuildOptions]  
+MSFT:*_*_*_CC_FLAGS = /DMINI_LIB_SUPPORT=1 # AMI PORTING
+GCC:*_*_*_CC_FLAGS  = -DMINI_LIB_SUPPORT=1 # AMI PORTING

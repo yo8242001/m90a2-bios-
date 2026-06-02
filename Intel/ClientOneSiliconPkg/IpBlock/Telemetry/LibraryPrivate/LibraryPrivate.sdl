@@ -1,0 +1,53 @@
+TOKEN
+    Name  = "Telemetry_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Telemetry LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "PeiDxeTelemetryPrivateLib"
+#    File  = "PeiDxeTelemetryPrivateLib/PeiDxeTelemetryPrivateLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "TelemetryPrivateLib"
+#    Instance  = "ClientOneSiliconPkg.PeiDxeTelemetryPrivateLib"
+#End
+
+INFComponent
+    Name  = "PeiDxeTelemetryPrivateLibNull"
+    File  = "PeiDxeTelemetryPrivateLibNull/PeiDxeTelemetryPrivateLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TelemetryPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeTelemetryPrivateLibNull"
+End
+
+#INFComponent
+#    Name  = "PeiTelemetryPolicyLib"
+#    File  = "PeiTelemetryPolicyLib/PeiTelemetryPolicyLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "PeiTelemetryPolicyLib"
+#    Instance  = "ClientOneSiliconPkg.PeiTelemetryPolicyLib"
+#    ModuleTypes  = "PEIM"
+#End
+
+INFComponent
+    Name  = "PeiTelemetryPolicyLibNull"
+    File  = "PeiTelemetryPolicyLibNull/PeiTelemetryPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiTelemetryPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiTelemetryPolicyLibNull"
+    ModuleTypes  = "PEIM"
+End

@@ -1,0 +1,1727 @@
+TOKEN
+    Name  = "LeMOverride_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "SHOW_MAIN_FORMSET"
+    Value  = "0"
+    Help  = "The Advanced Formset usually contains setup questions associated with features available\ in the project. For example, most Super I/Os will place setup questions onto the advanced \formset for controlling the resources assigned to the onboard devices. Set this token to \to prevent the display of the Advanced Page. Leave it as to allow access to the \Advanced Page."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SHOW_EXIT_FORMSET"
+    Value  = "0"
+    Help  = "The Boot formset is where the boot order is displayed. A value of will prevent the boot formset from being accessible, while a \value of will cause the formset to be displayed."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FORCE_HDD_PASSWORD_PROMPT"
+    Value  = "0"
+    Help  = "Set to 1 to always prompt for HDD password (in AHCI mode)."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RsdpPlus_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RsdpPlus support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "RsdpPlus_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RsdpPlus support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "WIFI_BIN_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Wifi support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "WIFI_BIN_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Wifi support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NTFSBinary_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable NTFSBinary support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "NTFSBinary_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable NTFSBinary support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ShellPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling ShellPkg support in the project"
+    TokenType = Boolean
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "ShellPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling ShellPkg support in the project"
+    TokenType = Boolean
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "StdLib_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling StdLib support in the project"
+    TokenType = Boolean
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "StdLib_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling StdLib support in the project"
+    TokenType = Boolean
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Lenovo_VERSION"
+    Value  = "16"
+    Help  = "2 decimal digits only. (01,02,03..99)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+
+TOKEN
+    Name  = "CRB_PROJECT_MINOR_VERSION"
+    Value  = "0x$(Lenovo_VERSION)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TYPE0_Lenovo_VERSION"
+    Value  = "0x$(Lenovo_VERSION)"
+    Help  = "2 decimal digits only. (01,02,03..99)"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROJECT_MINOR_VERSION"
+    Value  = "$(Lenovo_VERSION)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROJECT_NAME"
+    Value  = "RKL12"
+    Help  = "This value should only be 5 characters max"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_ID"
+    Value  = "Mxx"
+    Help  = "exactly 3 characters;Provided by Lenovo;Mxx for ThinkCentre;Oxx for IdeaCentre"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_TYPE"
+    Value  = "KT"
+    Help  = "exactly 2 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_SubVersion"
+    Value  = "A"
+    Help  = "exactly 1 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_SIGNON_MESSAGE2"
+    Value  = "BIOS Date: $(TODAY) $(NOW) Ver: $(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+    Help  = "BIOS Sign On Message"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SHIP_SUPPORT"
+    Value  = "0"
+    Help  = "0 : Prior to shipping the product.1 : products ship enable(SIT Phase exit), some related setting will be changed!!"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OEM_PROJECT_TEST_VERSION" "=" "00"
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_COMMERCILA"
+    Value  = "0"
+    Help  = "Value of commercial product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_CONSUMER"
+    Value  = "1"
+    Help  = "Value of consumer product type - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_GAMING"
+    Value  = "6"
+    Help  = "Value of Gaming product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_TYPE"
+    Value  = "$(LNV_PRODUCT_COMMERCILA)"
+    Help  = "0 : Support commercial product 1: ONLY support consumer product 2 : ONLY support YangQi Tian Product 3: One bios support both consumer and YangQi Tian product 4: WorkStation product. 5: RUI(Remove UI) product 6: Gaming product."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_BOARD"
+    Value  = "0x12"
+    Help  = "Select CRB Broad, [0x11]:RKL S UDIMM 6L RVP, [0x12]:RKL S SODIMM RVP, [0x13] RKL S UDIMM 4L RVP, [0x14] RKL S OC UDIMM RVP, [0x15] RKL S Workstation/AMT-Server"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ShellBinPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ShellBinPkg support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "BUILT_IN_SHELL_SUPPORT"
+    Value  = "0"
+    Help  = "This SDL token defines if built-in Shell is supported in the project.\It controls installation of the boot option for a built-in Shell."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ShellBinPkg_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "MINISETUP_MOUSE_SUPPORT"
+    Value  = "1"
+    Help  = "Mouse support."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_OemDataRegion_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OemModuleWrapperPkg Support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "Lenovo_OemDataRegion_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OemModuleWrapperPkg Support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_LnvOemDataRegionStartingAddress"
+    Value  = "$(OEM_DATA_REGION_BASE) - (0xFFFFFFFF - $(FLASH_SIZE) + 1)"
+    Help  = "Lenovo OemDataRegion Address"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_LnvOemDataRegionLength"
+    Value  = "$(OEM_DATA_REGION_SIZE)"
+    Help  = "Lenovo OemDataDataRegion Length"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "CertificateStorage_Support"
+    Value  = "0"
+    Help  = "Main switch to enable CertificateStorage support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_YEAR"
+    Value  = "2020"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_MONTH"
+    Value  = "01"
+    Help  = "Default month. RTC will be reset to this value if current date is invalid."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1-12"
+End
+
+TOKEN
+    Name  = "DEFAULT_DAY"
+    Value  = "01"
+    Help  = "Default day. RTC will be reset to this value if current date is invalid."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1-31"
+End
+
+TOKEN
+    Name  = "EARLIEST_YEAR"
+    Value  = "$(DEFAULT_YEAR)"
+    Help  = "If year, stored in RTC is less than this value, date will be considered as incorrect"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1998"
+End
+
+TOKEN
+    Name  = "DATE_MIN_YEAR_VALUE"
+    Value  = "$(DEFAULT_YEAR)"
+    Help  = "Min Year that can be set.This value represents the minimum year mentioned in STR_DATE_HELP of Setup.uni"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ExBootSequence_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling ExBootSequence support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_VMDRaid_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling VMD Raid support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VOLUME_MANAGEMENT_DEVICE_DEV"
+    Value  = "0xE"
+    Help  = "VMD Controller Dev"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LEM_VMDRaid_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "VOLUME_MANAGEMENT_DEVICE_FUN"
+    Value  = "0x0"
+    Help  = "VMD Controller Fun"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LEM_VMDRaid_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "VmdVrocWrapper_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable VmdVrocWrapper support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OemExBootOrder_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OemExBootOrder support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== PLDM Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ALWAYS_PUBLISH_HII_RESOURCES"
+    Value  = "1"
+    Help  = "This token controls loading of the Setup related HII resources \(setup screens and strings). If this token is ?? setup resources are \only published into HII database if the user enters setup. If \this token is ?? setup resources are always published into the HiiDatabase. Keep it off for speed \optimization.  Set it to on if Runtime resources processing support is required."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "RT_ACCESS_SUPPORT_IN_HPKTOOL"
+    Value  = "1"
+    Help  = "0 is default. 0=> Not to set RT flag for Varstore variables. 1=> enable to add RT attribute for Varstore variables, uefisetup.ini attributes persists"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "RT_ACCESS_FOR_EFIVARSTORE"
+    Value  = "1"
+    Help  = "0 is default. 0=> Not to set RT flag for EfiVarstore variables. 1=> enable to add RT attribute for Efivarstore variables, uefisetup.ini attributes persists. It is User's responsibility to secure the variable to which User providing RT attribute."
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "RFC_LANGUAGES"
+    Value  = '"$(SUPPORTED_LANGUAGES);x-UEFI-AMI;x-AMI"'
+    Help  = "Semicolon separated list of human readable and configuration languages. The build process will strip out strings for languages that are not listed here.\Typically should be set to '$(SUPPORTED_LANGUAGES)' (Don't forget the quotes!).\If project uses configuration languages such as x-AMI, add them after $(SUPPORTED_LANGUAGES) and before the ending quote.\Do not add human readable languages here. Use SUPPORTED_LANGUAGES instead."
+    TokenType = Expression
+    TargetDSC = Yes
+    Token = "BIOS_CONFIG_PRESERVE_BIN_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "====== WiFi Connection Configuration For AlderLake Platform ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "PlatSamplePkg_WifiConnectionManagerDxe_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for PlatSamplePkg WifiConnectionManagerDxe support in the project"
+    TokenType = Boolean
+    Token = "WIFI_BIN_SUPPORT" "=" "1"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "WifiConnectionManagerDxe_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WifiConnectionManagerDxe support in Project"
+    TokenType = Boolean
+    Token = "WIFI_BIN_SUPPORT" "=" "1"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "WifiConnectionManagerDxe"
+    FD_AREA  = "FV_NETWORK"
+    INFComponent  = "RocketLakePlatSamplePkg.WifiConnectionManagerDxe"
+    Token = "PlatSamplePkg_WifiConnectionManagerDxe_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== Lenovo FastBoot Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "LEM_WAK_FASTBOOT_DISABLE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to control Fastboot disable if resume by wake event"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+    Value  = "$(DEFAULT_LANGUAGE)"
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_CONSUMER)"
+End
+
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+    Value  = "$(DEFAULT_LANGUAGE);$(FRENCH);$(CHINESE_TRAD)"
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_COMMERCILA)"
+End
+
+TOKEN
+    Name  = "SIRQ_DEFAULT_MODE"
+    Value  = "1"
+    Help  = "0:QUIET Mode\ 1:CONTINUOUS Mode"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AUTO_MEUD_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "MEUD_SUPPORT" "=" "1"
+    Token = "SecureMod_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ME_FW_OEM_ID"
+    Value  = "{0x4C656E6F,0x766F, 0x0000, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}}"
+    Help  = "ME Firmware OEM ID."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = "BIOS_ME_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)RKL_Corporate_A_FWUpdate.bin"
+    Help  = "Use BIOS+ME Full Binary when AUTO_ME_UPDATE_POLICY = 0\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 1\Use ME FW Binary when AUTO_ME_UPDATE_POLICY = 2"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "IGNORE_IMAGE_ROLLBACK"
+    Value  = "1"
+    Help  = "When set, FW Capsule Validate logic will skip image Revision check"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MeEsrtUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MeEsrtUpdate support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ME_ESRT_DEVICE_GUID"
+    Value  = "{0x19CF981D, 0x8254, 0x4441, {0x86, 0x75, 0x43, 0xD7, 0x5E, 0x4F, 0x40, 0x17}}"
+    Help  = "Define Guid Of the device firmware in the OS for updating ME."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = "KeyboardLayouts_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable KeyboardLayouts support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_COMMERCILA)"
+End
+
+TOKEN
+    Name  = "KeyboardLayouts_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable KeyboardLayouts support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_CONSUMER)"
+End
+
+TOKEN
+    Name  = "KeyboardLayouts_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable KeyboardLayouts support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SoftKbd_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SoftKeyboard support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESACustom_SOFTKBD_SUPPORT"
+    Value  = "0"
+    Help  = "0:Default- not support soft kbd. 1 - support soft kbd"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEGACYSREDIR_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMI Legacy Serial Redirection support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Terminal_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to Enable/Disable Terminal Driver support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IntelGigabitLan_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Intel Gigabit Lan network chip support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VirtualSerial_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Virtual Serial Device support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiSetupNvLock_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMISetupNVLock support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ExtendedComputrace_Support"
+    Value  = "0"
+    Help  = "Main switch to enable Computrace support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_FV_DATA_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable LEM FV DATA support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MouseDriver_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Mouse Driver support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "MouseDriver_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Mouse Driver support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TSEG_SIZE"
+    Value  = "0x1000000"
+    Help  = "Size of SMM TSEG area used (in bytes) \Default size 16MB."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_USB_PER_PORT_DISABLE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NUMBER_OF_SYSTEM_CONFIG_STRINGS"
+    Value  = "1"
+    Help  = "Number of system configuration strings\identifies the total number of strings defined for this structure."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-10"
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "1"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "12*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "18*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "25*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "OPTIMIZATION" "=" "0"
+End
+
+TOKEN
+    Name  = "OA3_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OA3 support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2"
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OA3_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "OEM_NCB_SIZE"
+    Value  = "0x00"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_NCB_BLOCKS"
+    Value  = "0x00"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OA3_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FMP_CAPSULE_HEADER_VERSION"
+    Value  = "3"
+    Help  = "Modify it according to the EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER_INIT_VERSION value defined in FmpCapsule.h"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, MAIN_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    Disable = Yes
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, EXIT_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    Disable = Yes
+    InvokeOrder = AfterParent
+End
+
+#Lenovo_eModules_Files_Override Start
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "ADDITIONAL_HTTPBOOT_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LnvHttpBootLib"
+    Parent  = "ADDITIONAL_HTTPBOOT_LIBRARY"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "ADDITIONAL_UEFIPXEBC_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenManufactureLib"
+    Parent  = "ADDITIONAL_UEFIPXEBC_LIBRARY"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "1, FV_OEM_NCB, BIOS_FV_OEM_NCB.bin, /NCB, $(FV_OEM_NCB_StartingAddress), $(FV_OEM_NCB_Length)"
+    Parent  = "BuildBiosGuardmapList"
+    Token = "OA3_SUPPORT" "=" "0"
+    Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "0"
+    Disable = Yes
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "1, LNV_OEM_DATA_REGION, LNV_OEM_DATA_REGION.bin, /VE, $(FV_LnvOemDataRegionStartingAddress), $(FV_LnvOemDataRegionLength)"
+    Parent  = "BuildBiosGuardmapList"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    InvokeOrder = AfterParent
+End
+
+#Lenovo_eModules_Files_Override End
+#ELINK
+#    Name  = "gPchSetupVariableGuid"
+#    Parent  = "SWSMI_534D3220_GUIDS"
+#    InvokeOrder = AfterParent
+#End
+#ELINK
+#    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+#    Parent  = "SWSMI_534D3220_PACKAGES"
+#    InvokeOrder = AfterParent
+#End
+#ELINK
+#    Name  = "gPchSetupVariableGuid"
+#    Parent  = "ADDITIONAL_AMITSE_Guids"
+#    InvokeOrder = AfterParent
+#End
+#ELINK
+#    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+#    Parent  = "ADDITIONAL_AMITSE_Packages"
+#    InvokeOrder = AfterParent
+#End
+#Lenovo_eModule_Files_Override Start
+#0162 unexpected occur after afu /p /b /n /r update bios
+#Calculate Setup Checksum <0162>
+# NOTE ! as the same Apriori_Index as above NvramPei
+FFS_FILE
+    Name  = "SetupCheckSumPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "LenovoModulePkg.SetupCheckSumPei"
+    Apriori_Index  = "1"
+    Token = "SetupCheckSum_SUPPORT" "=" "1"
+End
+
+#Lenovo_eModule_Files_Override End
+#Lenovo_eModule_Files_Override Start
+#Lenovo_OemDataRegion_SUPPORT >>>
+FFS_FILE
+    Name  = "OemDxeSample"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "AmiModulePkg.OemDxeSample"
+    Apriori_Index  = "3"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+End
+
+#Lenovo_OemDataRegion_SUPPORT <<<
+#Lenovo_eModule_Files_Override End
+# Lenovo_eModule_Files_Override Start
+FFS_FILE
+    Name  = "FmacDrvFdfFileStatement"
+    FD_AREA  = "FV_NETWORK"
+    FILE_Stmt  = "AmiChipsetModulePkg/SB/Wifi/FmacDrvFdfFileStatement.txt"
+    Token = "WIFI_BINARY_SUPPORT" "=" "1"
+    Token = "LnvWlanPxeBoot_SUPPORT" "=" "0"
+End
+
+# Lenovo_eModule_Files_Override End
+#Lenovo_eModule_Files_Override Start
+ELINK
+    Name  = "LenovoMailBoxSetSecureBootModePhysicalUserPresent,"
+    Parent  = "AuthVariablePhysicalUserOverride"
+    Help  = "Called from AuthVariablePhysicalUserOverride"
+    InvokeOrder = AfterParent
+End
+
+#Lenovo_eModule_Files_Override End
+#Lenovo_eModule_Files_Override Start
+ELINK
+    Name  = "LenovoAfterFlashSetSecureBootModePhysicalUserPresent,"
+    Parent  = "AuthVariablePhysicalUserOverride"
+    Help  = "Called from AuthVariablePhysicalUserOverride"
+    InvokeOrder = AfterParent
+End
+
+#Lenovo_eModule_Files_Override End
+PcdMapping
+    Name  = "PcdUseNewImageOnFlashUpdate"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "LnvKeyboardLayoutSupported"
+    GuidSpace  = "gLenovoPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Uint8"
+    Value  = "1"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "$(LNV_PRODUCT_COMMERCILA)"
+End
+
+#TOKEN
+#    Name  = "BiosGuardRunTimerUpdateoderFile"
+#    Value  = "LeMOverride$(PATH_SLASH)BGRuntimerOrder.txt"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#End
+
+TOKEN
+    Name  = "====== Flash Configuration For Lenovo Platform Layout======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FLASH_SIZE"
+    Value  = "0x1000000"
+    Help  = "Size of the Flash Device in bytes"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FULL_BIOS_IMAGE_SIZE"
+    Value  = "0x1000000"
+    Help  = "Size of full BIOS image, default is 32MB. If your full image is Not 32MB, please correct the token."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "FLASH_SIZE" "<" "0x1000000"
+End
+
+TOKEN
+    Name  = "FULL_BIOS_IMAGE_SIZE"
+    Value  = "0x2000000"
+    Help  = "Size of full BIOS image, default is 32MB. If your full image is Not 32MB, please correct the token."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "FLASH_SIZE" ">=" "0x1000000"
+End
+
+TOKEN
+    Name  = "FvNetwork_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable FvNetwork_SUPPORT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_NETWORK_BLOCKS"
+    Value  = "0 * (0x10000 / $(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FvNetwork_SUPPORT" "=" "0"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_NETWORK_BLOCKS"
+    Value  = "36 * (0x10000 / $(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FvNetwork_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_NETWORK_BLOCKS"
+    Value  = "48 * (0x10000 / $(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FvNetwork_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Lenovo_OemDataRegion_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OemModuleWrapperPkg Support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "CertificateStorage_Support"
+    Value  = "0"
+    Help  = "Main switch to enable CertificateStorage support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_FV_SIZE"
+    Value  = "0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CertificateStorage_Support" "=" "0"
+End
+
+TOKEN
+    Name  = "LEM_FV_DATA_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable LEM FV DATA support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ExtendedComputrace_Support"
+    Value  = "0"
+    Help  = "Main switch to enable Computrace support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_FV_SIZE"
+    Value  = "0"
+    Help  = "0x10000-64K, 0x20000-128K"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "LEM_FV_ADDRESS"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + (0xFFFFFFFF - $(FLASH_SIZE) + 1)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_FV_ADDRESS"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + (0xFFFFFFFF - $(FLASH_SIZE) + 1)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_FV_ADDRESS"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + (0xFFFFFFFF - $(FLASH_SIZE) + 1)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_FV_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE)"
+    Help  = "Offset to the start of the LEM_FV_DATA area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_FV_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE)"
+    Help  = "Offset to the start of the LEM_FV_DATA area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_FV_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE)"
+    Help  = "Offset to the start of the LEM_FV_DATA area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(LEM_FV_OFFSET) + $(LEM_FV_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(LEM_FV_OFFSET) + $(LEM_FV_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(LEM_FV_OFFSET) + $(LEM_FV_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(OEM_DATA_REGION_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ENABLE_FV_BCP_SUPPORT"
+    Value  = "1"
+    Help  = "0 - Enable NVRAM to preserve setup value; 1 - Enable FV to preserve setup value\(1 - FV support is enabled, Rom Layout should be adjusted accordingly to accommodate the BCP FV. BCP FV should allow enough space to write PLDM table.\PLDM table size varies across platforms and depends on available setup questions)"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FLASHDATA_SIZE_BCP"
+    Value  = "0xF400"
+    Help  = "BCP Flash Data size. Size of FFS used to store PLDM Data.\If this size is more than Flash Block size (BCP_FLASH_BLOCK_SIZE), Increment the count in FV_BCP_SIZE to increase BCP FV Size."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BCP_SIZE"
+    Value  = "16 * $(FLASH_BLOCK_SIZE)"
+    Help  = "BCP FV size"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BCP_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + $(LEM_FV_SIZE)"
+    Help  = "BCP FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BCP_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + $(LEM_FV_SIZE)"
+    Help  = "BCP FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BCP_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + $(LEM_FV_SIZE)"
+    Help  = "BCP FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BCP_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE) + $(CERTIFICATE_STORAGE_FV_SIZE) + $(LEM_FV_SIZE)"
+    Help  = "BCP FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(FV_BCP_OFFSET) + $(FV_BCP_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(FV_BCP_OFFSET) + $(FV_BCP_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(FV_BCP_OFFSET) + $(FV_BCP_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(FV_BCP_OFFSET) + $(FV_BCP_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "1"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "TOP_SWAP2_BUILD_TIME_BACKUP"
+    Value  = "0"
+    Help  = "Switch to enable, FV_BB\ FV_FSP_T\ FV_FSP_M\ FV_FSP_S\ FV_BB_AFTER_MEMORY backup in build time"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_SMBIOS_SIZE"
+    Value  = "0"
+    Help  = "Smbios FV size"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "!=" "1"
+End
+
+TOKEN
+    Name  = "OEM_NCB_SIZE"
+    Value  = "0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OA3_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(FV_BCP_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE)*2 - $(FV_FSP_SIZE)*2 - $(FV_BB_AFTER_MEMORY_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(FV_BCP_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(FV_BCP_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(OEM_DATA_REGION_SIZE) - $(CERTIFICATE_STORAGE_FV_SIZE) - $(LEM_FV_SIZE) - $(FV_BCP_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+    Token = "CertificateStorage_Support" "=" "0"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "0"
+    Token = "ENABLE_FV_BCP_SUPPORT" "=" "1"
+    Token = "TOP_SWAP2_BUILD_TIME_BACKUP" "=" "0"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+

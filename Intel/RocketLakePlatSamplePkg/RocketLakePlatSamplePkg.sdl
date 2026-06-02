@@ -1,0 +1,219 @@
+TOKEN
+    Name = "RocketLakePlatSamplePkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable CRB Setup support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "PLATFORM_SAMPLE_PKG_DIR"
+End
+
+Token
+    Name = "INTEL_PLAT_SAMPLE_PKG"
+    Value = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "BasePciLibPciExpress"
+    Instance  = "MdePkg.BasePciLibPciExpress"
+End
+
+ELINK
+    Name  = "-D MDEPKG_NDEBUG"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+ELINK
+    Name  = "/ALIGN:4096"
+    Parent  = "MSFT:*_*_*_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-z common-page-size=0x1000"
+    Parent  = "GCC:*_*_*_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0x80000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0xC0000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemAbove4GBBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0xFFFFFFFFFFFFFFFF"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedMemAbove4GBLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0x0000000000000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0xFFFFFFFF"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0x00000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemAbove4GBBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0xFFFFFFFFFFFFFFFF"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPciReservedPMemAbove4GBLimit"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT64"
+    Value  = "0x0000000000000000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdH8S2113Present"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+PcdMapping
+    Name  = "PcdNat87393Present"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+PcdMapping
+    Name  = "PcdNct677FPresent"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiRtCodeMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x100"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiRtDataMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x78"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiAcpiNvsMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x100"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiAcpiReclaimMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x280"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdPlatformEfiReservedMemorySize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x2500"  #0x188B, After checking debug message, the value of Intel is larger than Aptio BIOS.
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdBootState"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicHii"
+    DataType  = "Boolean"
+    Value  = "TRUE"
+    VarName  = "BootState"
+    VarGuid  = "gBootStateGuid"
+    Offset  = 0x0h
+    TargetDSC = Yes
+    HiiAttributes  = "EFI_VARIABLE_BOOTSERVICE_ACCESS"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+OUTPUTREGISTER
+    Name  = "PlatSamplePkgSetup"
+    Path  = "Build"
+    File  = "PlatSamplePkgSetup.h"
+    Template  = "Include/Setup.h"
+End

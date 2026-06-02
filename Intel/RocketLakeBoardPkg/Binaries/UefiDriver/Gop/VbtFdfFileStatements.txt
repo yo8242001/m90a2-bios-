@@ -1,0 +1,33 @@
+!if $(MULTIPLE_VBIOS_AND_VBT_SUPPORT) == 0 
+
+!if ($(CRB_BOARD) >=  0x10) && ($(CRB_BOARD) <=  0x20)
+  #
+  # File GUID is as same as gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid
+  #
+  FILE FREEFORM = 56752da9-de6b-4895-8819-1945b6b76c22 {
+    SECTION RAW = $(OEM_INTEL_GOP_VBT_BIN_FILE)
+  }
+
+!if $(PCD_RESILIENCY_ENABLE) == 0   
+  #
+  # File GUID is as same as gPlatformModuleTokenSpaceGuid.PcdCmlVbtFileGuid
+  #  
+  FILE FREEFORM = 8958d092-7b26-4e47-bb98-16ae2dc315a2 {
+    SECTION RAW = $(OEM_INTEL_GOP_VBT_BIN_FILE_CML)
+  }    
+!endif
+!endif  
+   
+!else
+
+  FILE FREEFORM = DCB132E7-27D2-40FF-9C3F-9F280B3D10F5 {
+    SECTION RAW = $(OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE)
+  } 
+ 
+!if $(PCD_RESILIENCY_ENABLE) == 0 
+  FILE FREEFORM = 94c0fc88-5c78-452f-b875-43a87122c46e {
+    SECTION RAW = $(OEM_PLATFROM_2_INTEL_GOP_VBT_BIN_FILE)
+  }
+!endif
+  
+!endif

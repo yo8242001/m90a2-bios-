@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "LEMHotKeyDetect_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable LEMHotKeyDetect support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "LEM_HOTKEY_DETECT_DIR"
+End
+
+ELINK
+    Name  = "$(LEM_HOTKEY_DETECT_DIR)/RegisterLEMHotKeyNotify.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RegisterSimpleTextInExProtocolHook,"
+    Parent  = "MinisetupDriverEntryHook,"
+    InvokeOrder = AfterParent
+End

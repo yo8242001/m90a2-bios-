@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "OemGpioLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OemGpioLib support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "PROGRAM_GPIO_STYLE"
+    Value  = "1"
+    Help  = "0:Using AmiSbGpio.h directly / 1:Using OEM Library(AmiOemGpioLib) function / 2:Using SB Custom Ppi"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GetcustoemrGpioTable"
+    Value  = "GetOemGpioTable"
+    TokenType = Expression
+    TargetH = Yes
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+INFComponent
+    Name  = "OemGpioLib"
+    File  = "OemGpioLib.inf"
+    Package  = "OemPkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemGpioLib"
+    Instance  = "OemPkg.OemGpioLib"
+    ModuleTypes  = "PEIM"
+End

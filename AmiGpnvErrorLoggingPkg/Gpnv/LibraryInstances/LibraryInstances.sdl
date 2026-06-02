@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "AmiGpnvErrorLoggingPkgLibrary_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmiGpnvErrorLoggingPkg Library support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+ELINK
+    Name  = "MigrateGpnvFlashArea,"
+    Parent  = "SMIFlashEndUpdateList"
+    Token = "SMM_SUPPORT" "=" "1"    
+    Token = "SMIFlash_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Help = "Function to disable the Gpnv Error logging feature"
+End
+
+ELINK
+    Name  = "MigrateRomLayout,"
+    Parent  = "SMIFlashEndHandlerList"
+    Token = "SMM_SUPPORT" "=" "1"    
+    Token = "SMIFlash_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Help = "Function to disable the Gpnv Error logging feature"
+End
+
+INFComponent
+    Name  = "MigrateGpnvErrorLogLib"
+    File  = "MigrateGpnvErrorLogLib\MigrateGpnvErrorLogLib.inf"
+    Package  = "AmiGpnvErrorLoggingPkg"
+    Token = "SMM_SUPPORT" "=" "1"
+    Token = "SMIFlash_SUPPORT" "=" "1"
+    Help = "Library to disable the Gpnv Error Logging Feature"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiGpnvErrorLoggingPkg.MigrateGpnvErrorLogLib"
+    Override  = "AmiModulePkg.SmiFlash"
+    Token = "SMM_SUPPORT" "=" "1" 
+    Token = "SMIFlash_SUPPORT" "=" "1"
+    Help = "Library to disable the Gpnv Error Logging Feature"
+End
+
+INFComponent
+    Name  = "SmbiosElogLib"
+    File  = "SmbiosElogLib\SmbiosElogLib.inf"
+    Package  = "AmiGpnvErrorLoggingPkg"
+    Help = "Library to disable the Gpnv Error Logging Feature"
+End
+
+LibraryMapping
+    Class  = "SmbiosElogLib"
+    Instance  = "AmiGpnvErrorLoggingPkg.SmbiosElogLib"
+    Help = "Library to disable the Gpnv Error Logging Feature"
+End

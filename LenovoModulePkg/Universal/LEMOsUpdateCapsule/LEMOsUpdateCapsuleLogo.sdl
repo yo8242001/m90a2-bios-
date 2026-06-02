@@ -1,0 +1,64 @@
+TOKEN
+	Name  = "LEMOsUpdateCapsuleLogo_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMOsUpdateCapsuleLogo support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+FFS_FILE
+    Name  = "SystemFlashingBiosEnDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingBiosEn.txt"
+End
+FFS_FILE
+    Name  = "SystemFlashingBiosEnDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'
+    Token = "NESTED_FV_MAIN" "=" "1" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingBiosEn.txt"
+End
+
+FFS_FILE
+    Name  = "SystemFlashingBiosZhDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingBiosZh.txt"
+End
+FFS_FILE
+    Name  = "SystemFlashingBiosZhDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'
+    Token = "NESTED_FV_MAIN" "=" "1" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingBiosZh.txt"
+End
+
+FFS_FILE
+    Name  = "SystemFlashingDeviceFirmwareEnDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingDeviceFirmwareEn.txt"
+End
+FFS_FILE
+    Name  = "SystemFlashingDeviceFirmwareEnDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'
+    Token = "NESTED_FV_MAIN" "=" "1" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingDeviceFirmwareEn.txt"
+End
+
+FFS_FILE
+    Name  = "SystemFlashingDeviceFirmwareZhDesc"
+    FD_AREA  = "FV_MAIN"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingDeviceFirmwareZh.txt"
+End
+FFS_FILE
+    Name  = "SystemFlashingDeviceFirmwareZhDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvMainCompressed"'
+    Token = "NESTED_FV_MAIN" "=" "1" 
+    FILE_Stmt  = "LenovoModulePkg\Universal\LEMOsUpdateCapsule\SystemFlashingDeviceFirmwareZh.txt"
+End

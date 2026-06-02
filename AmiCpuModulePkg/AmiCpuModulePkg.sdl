@@ -1,0 +1,198 @@
+TOKEN
+	Name  = "AmiCpuModulePkg_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling AmiCpuModulePkg support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "NUMBER_CPU_SOCKETS"
+	Value  = "1"
+	Help  = "Number CPU Sockets on the board."
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "CpuPei_Support"
+	Value  = "1"
+	TokenType = Boolean
+End
+
+TOKEN
+	Name  = "CpuDxe_Support"
+	Value  = "1"
+	TokenType = Boolean
+End
+
+TOKEN
+	Name  = "SW_SMI_PSTATE_CNT"
+	Value  = "0"
+	Help  = "VALUE to write into SMI CMD register to enter\CPU performance state control mode (if any)"
+	TokenType = Integer
+	TargetH = Yes
+	Range  = "0-0xff 0 = not supported"
+	Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+End
+
+TOKEN
+	Name  = "SW_SMI_CST_CNT"
+	Value  = "0"
+	Help  = "Value to write in SMI_CMD reg to support _CST object and change state notification"
+	TokenType = Integer
+	TargetH = Yes
+	Range  = "0-0xff"
+	Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+End
+
+TOKEN
+	Name  = "ACPI_INFO2_PROTOCOL_PUBLISHED"
+	Value  = "1"
+	Help  = "ACPI INFO2 PROTOCOL is published by this module."
+	TokenType = Boolean
+	TargetH = Yes
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "LOCAL_APIC_BASE"
+	Value  = "0xfee00000"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "APIC_VERSION_REGISTER"
+	Value  = "0x30"
+	Help  = "APIC Version Register Index"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "CP_OPTS"
+	Value  = " /b"
+	Help  = "Tool chain tag"
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+#TOKEN
+#	Name  = "TemporaryRamBaseAddress"
+#	Value  = "(0xffffffff - $(FLASH_SIZE) + 1 - 0x100000) & 0xfff00000"
+#	Help  = "DO NOT CHANGE THIS VALUE.\Cache-as-RAM physical base location"
+#	TokenType = Integer
+#	TargetH = Yes
+#End
+
+TOKEN
+	Name  = "TemporaryRamBaseAddress"
+	Value  = "0xFEF00000"
+	Help  = "DO NOT CHANGE THIS VALUE.\Cache-as-RAM physical base location"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TotalTemporaryRamSize"
+	Value  = "0x80000"
+	Help  = "DO NOT CHANGE THIS VALUE.\Cache-as-RAM physical base location"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+PATH
+	Name  = "CPU_LIBRARY_DIR"
+	Path  = "AmiCpuModulePkg/Library"
+End
+
+PATH
+	Name  = "CPU_LIBRARY_HEADER_DIR"
+	Path  = "AmiCpuModulePkg/Include"
+End
+
+PATH
+	Name  = "CPU_DIR"
+End
+
+MODULE
+	File  = "Cpu.mak"
+End
+
+INFComponent
+	Name  = "CpuPeiBoard"
+	File  = "Pei/CpuPei/CpuPei.inf"
+	Package  = "AmiCpuModulePkg"
+	ModuleTypes  = "PEIM"
+	Token = "CpuPei_Support" "=" "1"
+End
+
+INFComponent
+	Name  = "CpuDxeBoard"
+	File  = "Dxe/CpuDxe/CpuDxe.inf"
+	Package  = "AmiCpuModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+	Token = "CpuDxe_Support" "=" "1"
+End
+
+INFComponent
+	Name  = "CpuCspLib"
+	File  = "Library/CpuCspLib/CpuCspLib.inf"
+	Package  = "AmiCpuModulePkg"
+End
+
+INFComponent
+	Name  = "CpuCspPeiLib"
+	File  = "Library/CpuCspLib/CpuCspPeiLib.inf"
+	Package  = "AmiCpuModulePkg"
+End
+
+INFComponent
+	Name  = "SmmCpuPlatformHookLib"
+	File  = "Library/SmmCpuPlatformHookLib/SmmCpuPlatformHookLib.inf"
+	Package  = "AmiCpuModulePkg"
+End
+
+LibraryMapping
+	Class  = "CpuCspLib"
+	Instance  = "AmiCpuModulePkg.CpuCspLib"
+End
+
+LibraryMapping
+	Class  = "CpuCspPeiLib"
+	Instance  = "AmiCpuModulePkg.CpuCspPeiLib"
+End
+
+LibraryMapping
+	Class  = "SmmCpuPlatformHookLib"
+	Instance  = "AmiCpuModulePkg.SmmCpuPlatformHookLib"
+End
+
+FFS_FILE
+	Name  = "CpuPeiBoard"
+	FD_AREA  = "FV_BB"
+	INFComponent  = "AmiCpuModulePkg.CpuPeiBoard"
+	Index  = '"BEFORE" "PlatformInitAdvancedPostMem"'
+	Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+PcdMapping
+	Name  = "PcdTemporaryRamBase"
+	GuidSpace  = "gSiPkgTokenSpaceGuid"
+	PcdType  = "PcdsFixedAtBuild"
+	Value  = "$(TemporaryRamBaseAddress)"
+	Offset  = 00h
+	Length  = 00h
+	TargetDSC = Yes
+End
+
+PcdMapping
+	Name  = "PcdTemporaryRamSize"
+	GuidSpace  = "gSiPkgTokenSpaceGuid"
+	PcdType  = "PcdsFixedAtBuild"
+	Value  = "$(TotalTemporaryRamSize)"
+	Offset  = 00h
+	Length  = 00h
+	TargetDSC = Yes
+End

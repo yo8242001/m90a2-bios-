@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\Edk2Platforms\Silicon\Intel\IntelSiliconPkg\Feature\SmmAccess\SmmAccessDxe\SmmAccess\Makefile

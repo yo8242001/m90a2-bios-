@@ -1,0 +1,64 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SmartUsbFilter
+  FILE_GUID                      = B793405E-BB4F-4885-846A-84A5C700C1D8
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  LIBRARY_CLASS                  = SmartUsbFilter
+ 
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]
+  SmartUsbFilter.c
+
+[LibraryClasses]
+  AmiDxeLib
+
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+
+[Protocols]
+  gEfiUsbIoProtocolGuid
+  gEfiBlockIoProtocolGuid
+  
+[Depex]
+  TRUE
+
+  
+
+

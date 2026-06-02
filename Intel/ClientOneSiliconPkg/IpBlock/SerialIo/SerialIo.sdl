@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "SerialIo_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SerialIo RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#
+# SEC EXE file bigger than 64K if OPTIMIZATION is 0.
+#
+PcdMapping
+    Name  = "PcdSerialIoUartDebugEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "UefiCpuPkg.SecCore"
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End

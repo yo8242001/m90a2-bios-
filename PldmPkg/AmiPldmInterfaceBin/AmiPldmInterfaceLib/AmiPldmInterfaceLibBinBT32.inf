@@ -1,0 +1,54 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+#
+##  @file AmiPldmInterfaceLibBinBT32.inf
+#   This module imports PLDM in runtime
+##
+
+[Defines]
+INF_VERSION = 0x00010015
+VERSION_STRING = 1.0
+BASE_NAME = AmiPldmInterfaceLibBinBT32
+MODULE_TYPE = BASE
+LIBRARY_CLASS = AmiPldmInterfaceLibBin
+
+[Binaries.IA32]
+ LIB | AmiPldmInterfaceSrcx32.lib
+[Binaries.X64]
+ LIB | AmiPldmInterfaceSrcx64.lib|*|*|MYTOOLS
+ LIB | AmiPldmInterfaceSrcx64.lib|*|*|MSFT
+ LIB | AmiPldmInterfaceSrcVS2015x64.lib|*|*|VS2015
+
+[LibraryClasses]
+UefiDriverEntryPoint
+UefiLib
+AmiDxeLib
+BaseMemoryLib
+PldmLibrary
+
+[Protocols]
+gEfiHiiDatabaseProtocolGuid
+gEfiLoadedImageProtocolGuid
+
+[Packages]
+PldmPkg/AmiPldmInterfaceBin/AmiPldmInterfaceBin.dec
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiTsePkg/AmiTsePkg.dec
+PldmPkg/PldmLibraryPkg.dec
+PldmPkg/PldmLibraryBin/PldmLibraryBin.dec
+AmiModulePkg/AmiModulePkg.dec
+
+
+
+[Depex]
+
+AFTER
+gSetupDriverGuid

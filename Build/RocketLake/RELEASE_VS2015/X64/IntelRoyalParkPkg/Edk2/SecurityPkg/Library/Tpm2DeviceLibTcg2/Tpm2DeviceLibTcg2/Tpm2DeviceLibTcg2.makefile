@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\IntelRoyalParkPkg\Edk2\SecurityPkg\Library\Tpm2DeviceLibTcg2\Tpm2DeviceLibTcg2\Makefile

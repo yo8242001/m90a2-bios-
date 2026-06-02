@@ -1,0 +1,2 @@
+#define POP_UP_PASSWORD_ATTRIBUTE_LIST {0 ,0, 0 },
+

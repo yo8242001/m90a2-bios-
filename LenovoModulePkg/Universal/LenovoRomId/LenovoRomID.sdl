@@ -1,0 +1,82 @@
+TOKEN
+	Name  = "LenovoRomId_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable LenovoRomId support in Project."
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+MODULE
+	Help  = "Includes LenovoRomID.mak to Project"
+	File  = "LenovoRomID.mak"
+End
+
+PATH
+	Name  = "LenovoRomId_DIR"
+End
+
+TOKEN
+    Name  = "LENOVO_ROM_ID"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(BOOT_BLOCK_MAJOR_VERSION).$(Lenovo_VERSION)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+	Name  = "LenovoRomId_Address"
+	Value  = "$(FV_MAIN_BASE)+0x100"
+	Help  = "LenovoRomId's Base address ."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	TargetFDF = Yes
+End
+#CastlePeakWS
+#TOKEN
+#    Name  = "LenovoRomId_Address"
+#    Value  = "$(FLASH_ADDRESS)+ $(FV_MAIN_OFFSET) + 0x100"
+#    Help  = "LenovoRomId's Base address ."
+#    TokenType = Integer
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    TargetFDF = Yes     
+#End
+
+#LEM_D20150624_FL_OFBDRomId- Start
+FFS_FILE
+    Name  = "LenovoRomIDDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LenovoRomId\LenovoRomID.txt"
+    Rule_Override  = "UncompressedBinary"
+#    Token = "LZMA_SUPPORT" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "LenovoRomId_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "LenovoRomIDDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvCsmCompressed"'
+    FILE_Stmt  = "LenovoModulePkg\Universal\LenovoRomId\LenovoRomID.txt"
+    Rule_Override  = "UncompressedBinary"
+#    Token = "LZMA_SUPPORT" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "LenovoRomId_SUPPORT" "=" "1"
+    Token = "CRB_LAST_FFS_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "LenovoRomIDDesc"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "LenovoModulePkg\Universal\LenovoRomId\LenovoRomID.txt"
+    Rule_Override  = "UncompressedBinary"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    Token = "LenovoRomId_SUPPORT" "=" "1"
+End
+#LEM_D20150624_FL_OFBDRomId- End
+

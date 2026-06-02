@@ -1,0 +1,89 @@
+TOKEN
+    Name  = "TrustedDeviceWrapper_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable TrustedDeviceWrapper support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "TRUSTEDDEVICE_WRAPPER_DIR"
+End
+
+TOKEN
+    Name  = "TDS_OPT_OUT_PS2KB_SUPPORT"
+    Value  = "0"
+    Help  = "1:PS2 keyboard support only in TDS opt-out feature. 0:USB keyboard support only in TDS opt-out feature."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "PS2Ctl_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "TrustedDeviceBds,"
+    Parent = "ConnectRootBridgeHandles,"
+    InvokeOrder  = AfterParent
+End
+
+ELINK
+    Name  = "ReconnectOpalDevice,"
+    Parent  = "SignalAllDriversConnectedEvent,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name = "TrustedDeviceAfterRunSysPrepApps,"
+    Parent = "RunSysPrepApps,"
+    InvokeOrder  = AfterParent
+End
+
+ELINK
+    Name  = "$(TRUSTEDDEVICE_WRAPPER_DIR)/TrustedDeviceTse.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "TrustedDeviceBeforeTseCheckForKey,"
+    Parent  = "CheckForKey,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "TrustedDeviceAfterTseCheckForKey,"
+    Parent  = "CheckForKey,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UefiRuntimeServicesTableLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DebugLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "TRUSTED_DEVICE_SUPPORTED_VARIABLE_GUID"
+    Value  = "{0x1d5e9bbe, 0x47bd, 0x4c80, 0x99, 0x56, 0x93, 0x8a, 0xad, 0x65, 0xdc, 0x7e}"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "TrustedDeviceWrapper"
+    File  = "TrustedDeviceWrapper.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakePlatSamplePkg.TrustedDeviceWrapper"
+    Override  = "AmiModulePkg.Bds"
+End

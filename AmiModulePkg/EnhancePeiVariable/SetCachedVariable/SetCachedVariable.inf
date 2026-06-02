@@ -1,0 +1,37 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION                    = 0x00010005
+    BASE_NAME                      = SetCachedVariableLib
+    FILE_GUID                      = 5F91D3EC-E40B-42F9-B757-E80433CE6359
+    MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+    VERSION_STRING                 = 1.0
+    LIBRARY_CLASS                  = SetCachedVariableLib | DXE_RUNTIME_DRIVER
+    CONSTRUCTOR                    = SetCachedVariableLibConstructor
+
+[Sources]  
+    SetCachedVariable.c
+    SetCachedVariable.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec 
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    DebugLib
+    HobLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiLib
+    UefiRuntimeServicesTableLib
+
+[Protocols]
+    gEfiVariableWriteArchProtocolGuid

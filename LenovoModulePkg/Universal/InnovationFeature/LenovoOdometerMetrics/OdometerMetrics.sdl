@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "OdometerMetrics_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OdometerMetrics support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_INNOVATION_ODOMETER_VERSION"
+    Value  = "1.20"
+    Help  = "Version description of Lenovo Innovation module part."
+    TokenType = Expression
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+INFComponent
+    Name  = "OdometerMetrics"
+    File  = "OdometerMetrics.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "OdometerResetSmm"
+    File  = "OdometerResetSmm.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+

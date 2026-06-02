@@ -1,0 +1,56 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+#
+##  @file PldmImportLibSrc.inf
+#   This module acts together with ReFlash module to import PLDM in recovery and capsule flash update
+##
+
+[Defines]
+	INF_VERSION 	= 0x00010005
+	VERSION_STRING 	= 1.0
+	BASE_NAME 	= PldmImportLibBT32
+	MODULE_TYPE 	= BASE
+	LIBRARY_CLASS  	= PldmImportLib | DXE_CORE DXE_DRIVER UEFI_APPLICATION UEFI_DRIVER 
+
+[binaries.IA32]
+	LIB | PldmImportLibx32.lib	
+ 
+[binaries.X64]
+	LIB | PldmImportLibx64.lib|*|*|MYTOOLS
+	LIB | PldmImportLibx64.lib|*|*|MSFT
+	LIB | PldmImportLibVS2015x64.lib|*|*|VS2015
+
+[Packages]
+	AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+	MdePkg/MdePkg.dec
+	AmiModulePkg/AmiModulePkg.dec
+	AmiCryptoPkg/AmiCryptoPkg.dec
+	PldmPkg/PldmLibraryPkg.dec
+	
+[LibraryClasses]
+	AmiDxeLib
+	UefiDriverEntryPoint
+	PldmLibrary
+	HobLib
+	BCPWrapper
+    MemoryAllocationLib
+	
+[Protocols]
+    gAmiDigitalSignatureProtocolGuid
+	gEfiSimpleFileSystemProtocolGuid
+	gEfiHiiDatabaseProtocolGuid
+	gEfiHiiConfigRoutingProtocolGuid
+	gFlashProtocolGuid
+	gEfiFirmwareVolumeBlockProtocolGuid
+
+[Guids]
+	gEfiFileInfoGuid
+    gEfiHashAlgorithmSha256Guid
+	gNvramPreserveStatusGuid
+	

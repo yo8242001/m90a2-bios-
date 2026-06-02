@@ -1,0 +1,1499 @@
+/** @file
+
+@copyright
+  INTEL CONFIDENTIAL
+  Copyright 2014 - 2020 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_GOTO
+  // Define goto commands for the forms defined in this file
+  goto THERMAL_CONFIG_FORM_ID,
+    prompt = STRING_TOKEN(STR_THERMAL_CONFIGURATION),
+    help = STRING_TOKEN(STR_THERMAL_CONFIGURATION_HELP);
+
+  goto PLATFORM_SETTINGS_FORM_ID,
+    prompt = STRING_TOKEN(STR_PLATFORM_SETTINGS_FORM),
+    help = STRING_TOKEN(STR_PLATFORM_SETTINGS_FORM_HELP);
+
+  goto RTD3_FORM_ID,
+    prompt = STRING_TOKEN(STR_RTD3_FORM),
+    help = STRING_TOKEN(STR_RTD3_FORM_HELP);
+
+#endif // End of FORM_SET_GOTO
+
+#ifdef FORM_SET_FORM
+// AMI_OVERRIDE_END <<< For AMI setup style
+
+    //
+    // Define forms
+    //
+
+    form formid = AUTO_ID(THERMAL_CONFIG_FORM_ID),
+    title = STRING_TOKEN(STR_THERMAL_CONFIGURATION);
+
+      SUBTITLE(STRING_TOKEN(STR_THERMAL_CONFIGURATION))
+      SEPARATOR
+
+      oneof varid    = CPU_SETUP.EnableAllThermalFunctions,
+        questionid = AUTO_ID(KEY_ENABLE_THERMAL_FUN),
+        prompt      = STRING_TOKEN(STR_THERMAL_REPORTING_PROMPT),
+        help        = STRING_TOKEN(STR_THERMAL_REPORTING_HELP),
+        flags       = INTERACTIVE,
+        default     = 1, defaultstore = MyStandardDefault,
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags =  RESET_REQUIRED;
+      endoneof;
+
+      goto CPU_THERMAL_CONFIG_FORM_ID,
+        prompt = STRING_TOKEN(STR_CPU_THERMAL_CONFIG_FORM_TITLE),
+        help = STRING_TOKEN(STR_CPU_THERMAL_CONFIG_FORM_HELP);
+
+      goto PLATFORM_THERMAL_CONFIG_FORM_ID,
+        prompt = STRING_TOKEN(STR_PLATFORM_THERMAL_CONFIG_FORM_TITLE),
+        help = STRING_TOKEN(STR_PLATFORM_THERMAL_CONFIG_FORM_HELP);
+
+      goto DPTF_FORM_ID,
+        prompt = STRING_TOKEN(STR_DPTF_CONFIG_FORM_TITLE),
+        help = STRING_TOKEN(STR_DPTF_CONFIG_FORM_HELP);
+
+// AMI_OVERRIDE_START >>> not use.
+#if 0
+      goto HHM_FORM_ID,
+        prompt  = STRING_TOKEN(STR_HHM_FORM),
+        help    = STRING_TOKEN(STR_HHM_FORM_HELP);
+#endif
+// AMI_OVERRIDE_END <<< not use.
+    endform;
+
+    form formid = AUTO_ID(CPU_THERMAL_CONFIG_FORM_ID),
+    title = STRING_TOKEN(STR_CPU_THERMAL_CONFIGURATION);
+
+      SUBTITLE(STRING_TOKEN(STR_CPU_THERMAL_CONFIGURATION))
+      SEPARATOR
+
+      oneof varid   = CPU_SETUP.EnableDigitalThermalSensor,
+        prompt      = STRING_TOKEN(STR_ENABLEDIGITALTHERMALSENSOR_PROMPT),
+        help        = STRING_TOKEN(STR_ENABLEDIGITALTHERMALSENSOR_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_OUT_OF_SPEC),value = 2, flags = RESET_REQUIRED;
+      endoneof;
+
+      numeric varid = CPU_SETUP.TCCActivationOffset,
+        prompt      = STRING_TOKEN(STR_TCC_ACTIVATION_OFFSET_PROMPT),
+        help        = STRING_TOKEN(STR_TCC_ACTIVATION_OFFSET_PROMPT_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 0x3F,
+        step        = 0,
+        default     = 5,		//EIP601731  [USI][Lenovo-AIO][M90a-2] TCC offset = 5 is not set *
+      endnumeric;
+
+      oneof varid   = CPU_SETUP.TccOffsetTimeWindow,
+         prompt   = STRING_TOKEN (STR_TCC_OFFSET_TIME_WINDOW_PROMPT),
+         help     = STRING_TOKEN (STR_TCC_OFFSET_TIME_WINDOW_HELP),
+         option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_5MS),  value = 5, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_10MS),  value = 10, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_55MS),  value = 55, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_156MS),  value = 156, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_375MS),  value = 375, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_500MS),  value = 500, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_750MS),  value = 750, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_1S),  value = 1000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_2S),  value = 2000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_3S),  value = 3000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_4S),  value = 4000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_5S),  value = 5000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_6S),  value = 6000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_7S),  value = 7000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_8S),  value = 8000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_10S),  value = 10000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_12S),  value = 12000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_14S),  value = 14000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_16S),  value = 16000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_20S),  value = 20000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_24S),  value = 24000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_28S),  value = 28000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_32S),  value = 32000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_40S),  value = 40000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_48S),  value = 48000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_56S),  value = 56000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_64S),  value = 64000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_80S),  value = 80000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_96S),  value = 96000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_112S),  value = 112000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_128S),  value = 128000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_160S),  value = 160000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_192S),  value = 192000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_224S),  value = 224000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_256S),  value = 256000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_320S),  value = 320000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_384S),  value = 384000, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_TIMEWINDOW_448S),  value = 448000, flags = RESET_REQUIRED;
+       endoneof;
+
+       oneof varid   = CPU_SETUP.TccOffsetClamp,
+           prompt      = STRING_TOKEN(STR_TCC_OFFSET_CLAMP_ENABLE_PROMPT),
+           help        = STRING_TOKEN(STR_TCC_OFFSET_CLAMP_ENABLE_HELP),
+           option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+           option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+       endoneof;
+
+//EIP601731  [USI][Lenovo-AIO][M90a-2] TCC offset = 5 is not set >>*
+       oneof varid   = CPU_SETUP.TccOffsetLock,
+           prompt      = STRING_TOKEN(STR_TCC_OFFSET_LOCK_ENABLE_PROMPT),
+           help        = STRING_TOKEN(STR_TCC_OFFSET_LOCK_ENABLE_HELP),
+           option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+           option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+       endoneof;
+//EIP601731  [USI][Lenovo-AIO][M90a-2] TCC offset = 5 is not set <<*
+
+      oneof varid   = CPU_SETUP.EnableProcHot,
+        prompt      = STRING_TOKEN(STR_PROC_HOT_ENABLE),
+        help        = STRING_TOKEN(STR_PROC_HOT_ENABLE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval CPU_SETUP.EnableProcHot == 0x0;
+        oneof varid   = CPU_SETUP.DisableProcHotOut,
+          prompt      = STRING_TOKEN(STR_PROC_HOT_OUT_ENABLE),
+          help        = STRING_TOKEN(STR_PROC_HOT_OUT_ENABLE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1,  flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+      endif;
+
+      oneof varid     = CPU_SETUP.DisableVrThermalAlert,
+          prompt      = STRING_TOKEN(STR_VR_THERMAL_ALERT),
+          help        = STRING_TOKEN(STR_VR_THERMAL_ALERT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1,  flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid     = CPU_SETUP.ProcHotResponse,
+          prompt      = STRING_TOKEN(STR_PROC_HOT_RESPONSE_ENABLE),
+          help        = STRING_TOKEN(STR_PROC_HOT_RESPONSE_ENABLE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1,  flags = RESET_REQUIRED;
+      endoneof;
+
+       oneof varid    = CPU_SETUP.ProcHotLock,
+          prompt      = STRING_TOKEN(STR_PROC_HOT_LOCK_ENABLE),
+          help        = STRING_TOKEN(STR_PROC_HOT_LOCK_ENABLE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1,  flags = RESET_REQUIRED;
+      endoneof;
+
+      checkbox varid  = CPU_SETUP.TStatesEnable,
+        prompt        = STRING_TOKEN (STR_ACPI_TSTATES_ENABLE),
+        help          = STRING_TOKEN (STR_ACPI_TSTATES_ENABLE_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals a DEFAULT value.  CHECKBOX_DEFAULT = Enable, 0 = Disable
+        flags         = RESET_REQUIRED,
+        default       = FALSE, defaultstore = MyStandardDefault,
+      endcheckbox;
+
+    endform; //cpu thermal config
+
+    form formid = AUTO_ID(PLATFORM_THERMAL_CONFIG_FORM_ID),
+    title = STRING_TOKEN(STR_PLATFORM_THERMAL_CONFIG_FORM_TITLE);
+
+      SUBTITLE(STRING_TOKEN(STR_PLATFORM_THERMAL_CONFIG_FORM_TITLE))
+      SEPARATOR
+
+
+      oneof varid    = SETUP_DATA.CriticalThermalTripPoint,
+        prompt   = STRING_TOKEN (STR_ACPI_CRITICAL_THERMAL_TRIP_POINT),
+        help     = STRING_TOKEN (STR_ACPI_CRITICAL_THERMAL_TRIP_POINT_HELP),
+        flags    = 0 | RESET_REQUIRED,
+        default  = 119, defaultstore = MyStandardDefault,
+        option text = STRING_TOKEN (STR_15_C), value = 15, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_23_C), value = 23, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_31_C), value = 31, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_39_C), value = 39, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_47_C), value = 47, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_55_C), value = 55, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_63_C), value = 63, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_71_C), value = 71, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_79_C), value = 79, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_87_C), value = 87, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_95_C), value = 95, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_100_C), value = 100, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_103_C), value = 103, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_111_C), value = 111, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_119_C), value = 119, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_127_C), value = 127, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_130_C), value = 130, flags = RESET_REQUIRED;
+      endoneof;
+
+
+
+        oneof varid     = SETUP_DATA.Ac0TripPoint,
+          prompt    = STRING_TOKEN(STR_ACPI_ACTIVE_THERMAL_TRIP_POINT_HIGH),
+          help      = STRING_TOKEN(STR_ACPI_ACTIVE_THERMAL_TRIP_POINT_HELP_HIGH),
+          option text = STRING_TOKEN (STR_DISABLED), value = 127, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_15_C), value = 15, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_23_C), value = 23, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_31_C), value = 31, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_39_C), value = 39, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_47_C), value = 47, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_55_C), value = 55, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_63_C), value = 63, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_71_C), value = 71, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+          option text = STRING_TOKEN (STR_79_C), value = 79, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_87_C), value = 87, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_95_C), value = 95, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_103_C), value = 103, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_111_C), value = 111, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_119_C), value = 119, flags = RESET_REQUIRED;
+        endoneof;
+
+
+      numeric varid = SETUP_DATA.Ac0FanSpeed,
+        prompt    = STRING_TOKEN(STR_AC0_FAN_SPEED),
+        help      = STRING_TOKEN(STR_AC0_FAN_SPEED_HELP),
+        minimum = 0,
+        maximum = 100,
+        step    = 1,
+        default = 100,
+      endnumeric;
+
+      oneof varid     = SETUP_DATA.Ac1TripPoint,
+        prompt    = STRING_TOKEN(STR_ACPI_ACTIVE_THERMAL_TRIP_POINT_LOW),
+        help      = STRING_TOKEN(STR_ACPI_ACTIVE_THERMAL_TRIP_POINT_HELP_LOW),
+        option text = STRING_TOKEN (STR_DISABLED), value = 127, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_15_C), value = 15, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_23_C), value = 23, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_31_C), value = 31, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_39_C), value = 39, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_47_C), value = 47, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_55_C), value = 55, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+        option text = STRING_TOKEN (STR_63_C), value = 63, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_71_C), value = 71, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_79_C), value = 79, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_87_C), value = 87, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_95_C), value = 95, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_103_C), value = 103, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_111_C), value = 111, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_119_C), value = 119, flags = RESET_REQUIRED;
+      endoneof;
+
+      numeric varid = SETUP_DATA.Ac1FanSpeed,
+        prompt    = STRING_TOKEN(STR_AC1_FAN_SPEED),
+        help      = STRING_TOKEN(STR_AC1_FAN_SPEED_HELP),
+        minimum = 0,
+        maximum = 100,
+        step    = 1,
+        default = 75,
+      endnumeric;
+
+
+      oneof varid    = SETUP_DATA.PassiveThermalTripPoint,
+        prompt    = STRING_TOKEN (STR_ACPI_PASSIVE_THERMAL_TRIP_POINT),
+        help      = STRING_TOKEN (STR_ACPI_PASSIVE_THERMAL_TRIP_POINT_HELP),
+        default   = 95, defaultstore = MyStandardDefault,
+        option text = STRING_TOKEN (STR_DISABLED), value = 127, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_15_C), value = 15, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_23_C), value = 23, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_31_C), value = 31, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_39_C), value = 39, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_47_C), value = 47, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_55_C), value = 55, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_63_C), value = 63, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_71_C), value = 71, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_79_C), value = 79, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_87_C), value = 87, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_95_C), value = 95, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_103_C), value = 103, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_111_C), value = 111, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_119_C), value = 119, flags = RESET_REQUIRED;
+      endoneof;
+
+
+      numeric varid = SETUP_DATA.PassiveTc1Value,
+        prompt  = STRING_TOKEN (STR_ACPI_PASSIVE_TC1_VALUE),
+        help    = STRING_TOKEN (STR_ACPI_PASSIVE_TC1_VALUE_HELP),
+        minimum = 1,
+        maximum = 16,
+        step    = 1,
+        default = 1,
+      endnumeric;
+
+      numeric varid = SETUP_DATA.PassiveTc2Value,
+        prompt  = STRING_TOKEN (STR_ACPI_PASSIVE_TC2_VALUE),
+        help    = STRING_TOKEN (STR_ACPI_PASSIVE_TC2_VALUE_HELP),
+        minimum = 1,
+        maximum = 16,
+        step    = 1,
+        default = 5,
+      endnumeric;
+
+      numeric varid = SETUP_DATA.PassiveTspValue,
+        prompt  = STRING_TOKEN (STR_ACPI_PASSIVE_TSP_VALUE),
+        help    = STRING_TOKEN (STR_ACPI_PASSIVE_TSP_VALUE_HELP),
+        minimum = 2,
+        maximum = 32,
+        step    = 2,
+        default = 10,
+      endnumeric;
+
+      SEPARATOR
+      oneof varid    = SETUP_DATA.DisableActiveTripPoints,
+        prompt      = STRING_TOKEN(STR_DATP_PROMPT),
+        help        = STRING_TOKEN(STR_DATP_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+      oneof varid    = SETUP_DATA.DisablePassiveTripPoints,
+        prompt      = STRING_TOKEN(STR_DPTP_PROMPT),
+        help        = STRING_TOKEN(STR_DPTP_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+      oneof varid    = SETUP_DATA.DisableCriticalTripPoints,
+        prompt      = STRING_TOKEN(STR_DCTP_PROMPT),
+        help        = STRING_TOKEN(STR_DCTP_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+      SEPARATOR
+
+      checkbox varid  = SETUP_DATA.PCHTempReadEnable,
+        prompt   = STRING_TOKEN (STR_PCH_TEMP_READ),
+        help     = STRING_TOKEN (STR_PCH_TEMP_READ_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals
+        // a DEFAULT value.  CHECKBOX_DEFAULT = Enable, 0 = Disable
+        flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,
+        key      = 0,
+      endcheckbox;
+
+      checkbox varid  = SETUP_DATA.CPUEnergyReadEnable,
+        prompt   = STRING_TOKEN (STR_CPU_ENERGY_READ),
+        help     = STRING_TOKEN (STR_CPU_ENERGY_READ_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals
+        // a DEFAULT value.  CHECKBOX_DEFAULT = Enable, 0 = Disable
+        flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,
+        key      = 0,
+      endcheckbox;
+
+      checkbox varid  = SETUP_DATA.CPUTempReadEnable,
+        prompt   = STRING_TOKEN (STR_CPU_TEMP_READ),
+        help     = STRING_TOKEN (STR_CPU_TEMP_READ_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals
+        // a DEFAULT value.  CHECKBOX_DEFAULT = Enable, 0 = Disable
+        flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,
+        key      = 0,
+      endcheckbox;
+
+      oneof varid     = SETUP_DATA.AlertEnableLock,
+        prompt      = STRING_TOKEN(STR_ALERT_ENABLE_LOCK),
+        help        = STRING_TOKEN(STR_ALERT_ENABLE_LOCK_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval SETUP_DATA.AlertEnableLock == 0x0;
+        oneof varid     = SETUP_DATA.PchAlert,
+          prompt      = STRING_TOKEN(STR_PCH_ALERT),
+          help        = STRING_TOKEN(STR_PCH_ALERT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+        endoneof;
+
+        oneof varid     = SETUP_DATA.DimmAlert,
+           prompt      = STRING_TOKEN(STR_DIMM_ALERT),
+          help        = STRING_TOKEN(STR_DIMM_ALERT_HELP),
+           option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+           option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =   RESET_REQUIRED;
+        endoneof;
+      endif;
+
+      numeric varid = SETUP_DATA.CpuTemp,
+        prompt  = STRING_TOKEN (STR_CPU_TEMP),
+        help    = STRING_TOKEN (STR_CPU_TEMP_HELP),
+        minimum = 1,
+        maximum = 110,
+        step    = 1,
+        default value = 72,
+      endnumeric;
+
+      numeric varid = SETUP_DATA.CpuFanSpeed,
+        prompt  = STRING_TOKEN (STR_CPU_FAN_SPEED),
+        help    = STRING_TOKEN (STR_CPU_FAN_SPEED_HELP),
+        minimum = 1,
+        maximum = 100,
+        step    = 1,
+        default = 65,
+      endnumeric;
+    endform;//end form platform thermal config
+
+    form formid = AUTO_ID(DPTF_FORM_ID),
+    title = STRING_TOKEN(STR_DPTF_CONFIG_FORM_TITLE);
+
+      SUBTITLE(STRING_TOKEN(STR_DPTF_CONFIG_FORM_TITLE))
+      SEPARATOR
+
+//EIP582152 [Lenovo][USI][M90a-2] The DPTF option is Disabled after doing Load Default. >>
+      grayoutif ideqval CPU_SETUP.DualTauBoost == 1;
+        oneof varid    = SETUP_DATA.EnableDptf,
+          prompt      = STRING_TOKEN(STR_DPTF_PROMPT),
+          help        = STRING_TOKEN(STR_DPTF_HELP),
+          default     = 0, defaultstore = MyStandardDefault, 
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = 0;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+        endoneof;
+      endif;
+//EIP582152 [Lenovo][USI][M90a-2] The DPTF option is Disabled after doing Load Default. <<
+
+      suppressif ideqval SETUP_DATA.EnableDptf == 0;
+
+      //
+      // (IETM)(INT3400)
+      //
+      oneof varid   = SETUP_DATA.EnableInt3400Device,
+        prompt      = STRING_TOKEN(STR_INT3400_DEVICE),
+        help        = STRING_TOKEN(STR_INT3400_DEVICE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+        //
+        // SA Device
+        //
+        oneof varid    = SETUP_DATA.EnableSaDevice,
+          prompt      = STRING_TOKEN(STR_PROC_THERMAL_DEVICE_PROMPT),
+          help        = STRING_TOKEN(STR_PROC_THERMAL_DEVICE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_SA_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+      suppressif ideqval SETUP_DATA.EnableSaDevice == 0;
+        oneof varid     = SETUP_DATA.PpccStepSize,
+          prompt      = STRING_TOKEN(STR_PPCC_STEP_SIZE),
+          help        = STRING_TOKEN(STR_PPCC_STEP_SIZE_HELP),
+          option text = STRING_TOKEN (STR_500_MW), value = 500, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+          option text = STRING_TOKEN (STR_1000_MW), value = 1000, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_1500_MW), value = 1500, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_2000_MW), value = 2000, flags = RESET_REQUIRED;
+        endoneof;
+      endif;
+
+        numeric varid     = SETUP_DATA.EnableDCFG,
+          prompt   = STRING_TOKEN (STR_DPTF_CONFIG_PROMPT),
+          help     = STRING_TOKEN (STR_DPTF_CONFIG_HELP),
+          flags   = RESET_REQUIRED,
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+        //
+        // FAN Devices
+        //
+        oneof varid    = SETUP_DATA.EnableFan1Device,
+          prompt      = STRING_TOKEN(STR_FAN1_DPTF_PROMPT),
+          help        = STRING_TOKEN(STR_FAN1_DPTF_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+        suppressif NOT ideqval SETUP_DATA.BoardId == BoardIdRklSUdimmAep;
+          oneof varid    = SETUP_DATA.EnableFan2Device,
+            prompt      = STRING_TOKEN(STR_FAN2_DPTF_PROMPT),
+            help        = STRING_TOKEN(STR_FAN2_DPTF_HELP),
+            option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+          endoneof;
+
+          oneof varid    = SETUP_DATA.EnableFan3Device,
+            prompt      = STRING_TOKEN(STR_FAN3_DPTF_PROMPT),
+            help        = STRING_TOKEN(STR_FAN3_DPTF_HELP),
+            option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+          endoneof;
+        endif;
+
+        //
+        // Charger Participant
+        //
+        oneof varid     = SETUP_DATA.EnableChargerParticipant,
+          prompt      = STRING_TOKEN(STR_CHARGER_DEVICE),
+          help        = STRING_TOKEN(STR_CHARGER_DEVICE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+        endoneof;
+
+        //
+        // Power Participant
+        //
+        oneof varid     = SETUP_DATA.EnablePowerParticipant,
+          prompt      = STRING_TOKEN(STR_POWER_DEVICE),
+          help        = STRING_TOKEN(STR_POWER_DEVICE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+        endoneof;
+
+      //
+      // Battery Participant (BAT1)
+      //
+      oneof varid   = SETUP_DATA.EnableBatteryParticipant,
+        prompt      = STRING_TOKEN(STR_BAT1_DEVICE),
+        help        = STRING_TOKEN(STR_BAT1_DEVICE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval SETUP_DATA.EnableBatteryParticipant == 0;
+        numeric varid     = SETUP_DATA.PowerParticipantPollingRate,
+          prompt      = STRING_TOKEN(STR_DPTF_PPPR),
+          help        = STRING_TOKEN(STR_DPTF_PPPR_HELP),
+          flags   = RESET_REQUIRED,
+          minimum = 0,
+          maximum = 1000,
+          step    = 1,
+          default = 0,
+        endnumeric;
+      endif; // end suppressif if EnableBatteryParticipant disabled
+
+      //
+      // PCH FIVR Participant
+      //
+      oneof varid   = SETUP_DATA.EnablePchFivrParticipant,
+        prompt      = STRING_TOKEN(STR_PCHP_DEVICE),
+        help        = STRING_TOKEN(STR_PCHP_DEVICE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      SEPARATOR
+      suppressif NOT ideqval SETUP_DATA.EnableSen1ParticipantSupport == 1;
+        oneof varid    = SETUP_DATA.EnableSen1Participant,
+          prompt      = STRING_TOKEN(STR_SEN1_DEVICE_PROMPT),
+          help        = STRING_TOKEN(STR_PROC_MEMORY_DEVICE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+        endoneof;
+
+     endif; // Supress if NOT BoardIdCannonlakeUSds
+//EIP567627 [USI][Lenovo-AIO][M90a-2]Implement 4 Sensor Participants for DTT function >+
+      oneof varid    = SETUP_DATA.EnableSen2Participant,
+        prompt      = STRING_TOKEN(STR_SEN2_DEVICE_PROMPT),
+        help        = STRING_TOKEN(STR_VR_HOTSPOT_DEVICE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+        oneof varid    = SETUP_DATA.EnableSen3Participant,
+          prompt      = STRING_TOKEN(STR_SEN3_DEVICE_PROMPT),
+          help        = STRING_TOKEN(STR_SKIN_HOTSPOT_DEVICE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+        oneof varid    = SETUP_DATA.EnableSen4Participant,
+          prompt      = STRING_TOKEN(STR_SEN4_DEVICE_PROMPT),
+          help        = STRING_TOKEN(STR_PMIC_MCP_SENSOR_DEVICE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+    oneof varid    = SETUP_DATA.EnableSen5Participant,
+      prompt      = STRING_TOKEN(STR_SEN5_DEVICE_PROMPT),
+      help        = STRING_TOKEN(STR_SKIN_IR_SENSOR_DEVICE_HELP),
+      option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+    endoneof;
+//EIP567627 [USI][Lenovo-AIO][M90a-2]Implement 4 Sensor Participants for DTT function <+
+    suppressif NOT ideqval SETUP_DATA.BoardId == BoardIdRklSUdimmAep;
+      oneof varid    = SETUP_DATA.EnableDgpuParticipant,
+        prompt      = STRING_TOKEN(STR_DGPU_DEVICE_PROMPT),
+        help        = STRING_TOKEN(STR_DGPU_THERMAL_SENSOR_DEVICE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+     endif;
+
+      endif; // hide Intel(R) Dynamic Tuning Technology menu if disabled
+
+      suppressif ideqval SETUP_DATA.EnableDptf == 0;
+       goto OEM_OBJ_FORM_ID,
+       prompt = STRING_TOKEN(STR_OEM_OBJ_CONFIG_FORM_TITLE),
+       help = STRING_TOKEN(STR_OEM_OBJ_CONFIG_FORM_HELP);
+      endif;
+
+    endform; //DPTF _FORM_ID
+
+
+    form formid = AUTO_ID(OEM_OBJ_FORM_ID),
+    title = STRING_TOKEN(STR_OEM_OBJ_CONFIG_FORM_TITLE);
+
+      SUBTITLE(STRING_TOKEN(STR_OEM_OBJ_CONFIG_FORM_TITLE))
+
+        numeric varid    = SETUP_DATA.OemDesignVariable0,
+          prompt   = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_0),
+          help     = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_HELP),
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+        numeric varid    = SETUP_DATA.OemDesignVariable1,
+          prompt   = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_1),
+          help     = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_HELP),
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+        numeric varid    = SETUP_DATA.OemDesignVariable2,
+          prompt   = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_2),
+          help     = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_HELP),
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+        numeric varid    = SETUP_DATA.OemDesignVariable3,
+          prompt   = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_3),
+          help     = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_HELP),
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+        numeric varid    = SETUP_DATA.OemDesignVariable4,
+          prompt   = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_4),
+          help     = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_HELP),
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+        numeric varid    = SETUP_DATA.OemDesignVariable5,
+          prompt   = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_5),
+          help     = STRING_TOKEN (STR_DPTF_OEM_DESIGN_VARIABLE_HELP),
+          minimum = 0,
+          maximum = 255,
+          step    = 1,
+          default = 0,
+        endnumeric;
+
+      SEPARATOR
+
+        oneof varid     = SETUP_DATA.PpccObject,
+          prompt      = STRING_TOKEN(STR_PPCC_OBJECT),
+          help        = STRING_TOKEN(STR_PPCC_OBJECT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+        oneof varid     = SETUP_DATA.ArtgObject,
+          prompt      = STRING_TOKEN(STR_ARTG_OBJECT),
+          help        = STRING_TOKEN(STR_ARTG_OBJECT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+        oneof varid     = SETUP_DATA.PmaxObject,
+          prompt      = STRING_TOKEN(STR_PMAX_OBJECT),
+          help        = STRING_TOKEN(STR_PMAX_OBJECT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+        text
+        help   = STRING_TOKEN(STR_DPTF_CONFIG_FORM_HELP),
+        text   = STRING_TOKEN(STR_PROC_THERMAL_DEVICE_PROMPT),
+        flags  = 0,
+        key    = 0;
+
+       oneof varid     = SETUP_DATA.Tmp1Object,
+         prompt      = STRING_TOKEN(STR_TMP1_OBJECT),
+         help        = STRING_TOKEN(STR_TMP1_OBJECT_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = RESET_REQUIRED;
+       endoneof;
+
+      suppressif TRUE;
+
+        oneof varid     = SETUP_DATA.Tmp2Object,
+         prompt      = STRING_TOKEN(STR_TMP2_OBJECT),
+         help        = STRING_TOKEN(STR_TMP2_OBJECT_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = RESET_REQUIRED;
+       endoneof;
+
+       oneof varid     = SETUP_DATA.Tmp3Object,
+         prompt      = STRING_TOKEN(STR_TMP3_OBJECT),
+         help        = STRING_TOKEN(STR_TMP3_OBJECT_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       endoneof;
+
+        oneof varid     = SETUP_DATA.Tmp4Object,
+         prompt      = STRING_TOKEN(STR_TMP4_OBJECT),
+         help        = STRING_TOKEN(STR_TMP4_OBJECT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+       oneof varid     = SETUP_DATA.Tmp5Object,
+         prompt      = STRING_TOKEN(STR_TMP5_OBJECT),
+         help        = STRING_TOKEN(STR_TMP5_OBJECT_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       endoneof;
+
+       oneof varid     = SETUP_DATA.Tmp6Object,
+         prompt      = STRING_TOKEN(STR_TMP6_OBJECT),
+         help        = STRING_TOKEN(STR_TMP6_OBJECT_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       endoneof;
+
+       oneof varid     = SETUP_DATA.Tmp7Object,
+         prompt      = STRING_TOKEN(STR_TMP7_OBJECT),
+         help        = STRING_TOKEN(STR_TMP7_OBJECT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       endoneof;
+
+       oneof varid     = SETUP_DATA.Tmp8Object,
+         prompt      = STRING_TOKEN(STR_TMP8_OBJECT),
+         help        = STRING_TOKEN(STR_TMP8_OBJECT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       endoneof;
+
+       oneof varid     = SETUP_DATA.OptionalObjects,
+         prompt      = STRING_TOKEN(STR_OPTIONAL_DPTF_OBJECTS),
+         help        = STRING_TOKEN(STR_OPTIONAL_DPTF_OBJECTS_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 0, flags = RESET_REQUIRED;
+       endoneof;
+      endif;
+
+    endform; //OEM_OBJ_FORM_ID
+
+  // Define forms
+    form formid = AUTO_ID(PLATFORM_SETTINGS_FORM_ID),
+
+    title = STRING_TOKEN(STR_PLATFORM_SETTINGS_FORM);
+
+      SUBTITLE(STRING_TOKEN(STR_PLATFORM_SETTINGS_FORM_TITLE))
+      SEPARATOR
+
+ oneof varid   = SETUP_DATA.EcChargingMethod,
+       prompt      = STRING_TOKEN(STR_CHARGING_METHOD),
+       help        = STRING_TOKEN(STR_CHARGING_METHOD_HELP),
+       option text = STRING_TOKEN(STR_CHARGING_NORMAL), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_CHARGING_FAST),   value = 1, flags = RESET_REQUIRED;
+ endoneof;
+
+// AMI_OVERRIDE_START >>> Intel need to use the Setup item
+      SEPARATOR
+ oneof varid   = SETUP_DATA.FirmwareConfiguration,
+       prompt      = STRING_TOKEN(STR_FIRMWARE_CONFIG_NAME),
+       help        = STRING_TOKEN(STR_FIRMWARE_CONFIG_NAME_HELP),
+       option text = STRING_TOKEN(STR_FW_CONFIG_DEFAULT_VALUE), value = 0, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_FW_CONFIG_PRODUCTION_VALUE), value = 1, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_FW_CONFIG_TEST_VALUE), value = 2, flags = DEFAULT | RESET_REQUIRED;
+ endoneof;
+      SEPARATOR
+// AMI_OVERRIDE_END <<< Intel need to use the Setup item
+
+ // PS2 Keyboard and Mouse control
+ oneof varid   = SETUP_DATA.Ps2KbMsEnable,
+       prompt      = STRING_TOKEN(STR_PS2_PROFILE),
+       help        = STRING_TOKEN(STR_PS2_PROFILE_HELP),
+       option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+ endoneof;
+
+ // Power Loss Notification
+ oneof varid = SETUP_DATA.PlnEnable,
+       prompt   = STRING_TOKEN(STR_PLN_ENABLE),
+       help     = STRING_TOKEN(STR_PLN_ENABLE_HELP),
+       option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+ endoneof;
+
+ checkbox varid = SETUP_DATA.DevicePasswordSupport,
+       prompt   = STRING_TOKEN(STR_DEVICE_PASSWORD_SUPPORT_PROMPT),
+       help     = STRING_TOKEN(STR_DEVICE_PASSWORD_SUPPORT_HELP),
+       // Flags behavior for checkbox is overloaded so that it equals
+       // a DEFAULT value.  1 = ON, 0 = off
+       flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,
+ endcheckbox;
+
+ oneof varid = SETUP_DATA.PmicVccLevel,
+       prompt   = STRING_TOKEN(STR_PMIC_VCC_SELECT),
+       help     = STRING_TOKEN(STR_PMIC_VCC_SELECT_HELP),
+       option text = STRING_TOKEN(STR_DISABLE), value = 7, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_105), value = 0, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_1071), value = 1, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_1023), value = 2, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_997), value = 3, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_850), value = 4, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_900), value = 5, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VCC_950), value = 6, flags = RESET_REQUIRED;
+ endoneof;
+
+ oneof varid = SETUP_DATA.PmicVddqLevel,
+       prompt   = STRING_TOKEN(STR_PMIC_VDDQ_SELECT),
+       help     = STRING_TOKEN(STR_PMIC_VDDQ_SELECT_HELP),
+       option text = STRING_TOKEN(STR_DISABLE), value = 8, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_0), value = 0, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_1), value = 1, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_2), value = 2, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_3), value = 3, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_4), value = 4, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_5), value = 5, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_6), value = 6, flags = RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_PMIC_VDDQ_7), value = 7, flags = RESET_REQUIRED;
+ endoneof;
+
+ suppressif NOT ideqval SETUP_DATA.HebcValueSupport == 1;
+   numeric varid = SETUP_DATA.HebcValue,
+     prompt   = STRING_TOKEN (STR_HEBC_VALUE),
+     help     = STRING_TOKEN (STR_HEBC_VALUE_HELP),
+     minimum = 0,
+     maximum = 0xFFFFFFFF,
+     step    = 1,
+     default = 0x233F3,
+   endnumeric;
+ endif;
+
+ oneof varid = SETUP_DATA.PmicSlpS0VmSupport,
+       prompt   = STRING_TOKEN(STR_PMIC_SLPS0_VM_SUPPORT),
+       help     = STRING_TOKEN(STR_PMIC_SLPS0_VM_SUPPORT_HELP),
+       option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+       option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+ endoneof;
+
+ oneof varid  = SETUP_DATA.PowerSharingManagerEnable,
+        prompt   = STRING_TOKEN(STR_PSM_ENABLE_PROMPT),
+        help     = STRING_TOKEN(STR_PSM_ENABLE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+ endoneof;
+
+ suppressif ideqval SETUP_DATA.PowerSharingManagerEnable == 0;
+   numeric varid = SETUP_DATA.PsmSplcDomainType1,
+     prompt   = STRING_TOKEN(STR_PSM_DOMAIN_TYPE1_PROMPT),
+     help     = STRING_TOKEN(STR_PSM_DOMAIN_TYPE_HELP),
+     minimum = 1,
+     maximum = 50,
+     step    = 1,
+     default = 9,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmSplcPowerLimit1,
+     prompt   = STRING_TOKEN(STR_PSM_POWER_LIMIT1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_POWER_LIMIT_HELP),
+     minimum = 1,
+     maximum = 10000,
+     step    = 1,
+     default = 4000,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmSplcTimeWindow1,
+     prompt   = STRING_TOKEN(STR_PSM_TIME_WINDOW1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_TIME_WINDOW_HELP),
+     minimum = 1,
+     maximum = 100000,
+     step    = 1,
+     default = 30000,
+   endnumeric;
+
+      SEPARATOR
+   numeric varid = SETUP_DATA.PsmDplcDomainType1,
+     prompt   = STRING_TOKEN(STR_DPLC_DOMAIN_TYPE1_PROMPT),
+     help     = STRING_TOKEN(STR_PSM_DOMAIN_TYPE_HELP),
+     minimum = 1,
+     maximum = 50,
+     step    = 1,
+     default = 9,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcDomainPreference1,
+     prompt   = STRING_TOKEN(STR_DPLC_DOMAIN_PREF1_PROMPT),
+     help     = STRING_TOKEN(STR_PSM_DOMAIN_TYPE_HELP),
+     minimum = 1,
+     maximum = 50,
+     step    = 1,
+     default = 9,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcPowerLimitIndex1,
+     prompt   = STRING_TOKEN(STR_PSM_DPLC_POWER_LIMIT_INDEX1_PROMPT),
+     help     = STRING_TOKEN(STR_PSM_DPLC_POWER_LIMIT_INDEX_HELP),
+     minimum = 0,
+     maximum = 10,
+     step    = 1,
+     default = 0,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcDefaultPowerLimit1,
+     prompt   = STRING_TOKEN(STR_PSM_DPLC_DEF_POWER_LIMIT1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_POWER_LIMIT_HELP),
+     minimum = 1,
+     maximum = 10000,
+     step    = 1,
+     default = 1200,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcDefaultTimeWindow1,
+     prompt   = STRING_TOKEN(STR_PSM_DPLC_DEF_TIME_WINDOW1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_TIME_WINDOW_HELP),
+     minimum = 1,
+     maximum = 100000,
+     step    = 1,
+     default = 30000,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcMinimumPowerLimit1,
+     prompt   = STRING_TOKEN(STR_PSM_DPLC_MIN_POWER_LIMIT1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_POWER_LIMIT_HELP),
+     minimum = 1,
+     maximum = 10000,
+     step    = 1,
+     default = 1200,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcMaximumPowerLimit1,
+     prompt   = STRING_TOKEN(STR_PSM_DPLC_MAX_POWER_LIMIT1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_POWER_LIMIT_HELP),
+     minimum = 1,
+     maximum = 10000,
+     step    = 1,
+     default = 1200,
+   endnumeric;
+
+   numeric varid = SETUP_DATA.PsmDplcMaximumTimeWindow1,
+     prompt   = STRING_TOKEN(STR_PSM_MAX_TIME_WINDOW1_PROMPT),
+     help     = STRING_TOKEN(STR_WIFI_TIME_WINDOW_HELP),
+     minimum = 1,
+     maximum = 10000,
+     step    = 1,
+     default = 1000,
+   endnumeric;
+
+ endif;
+
+
+   oneof varid  = SETUP_DATA.UsbFnEnable,
+        prompt   = STRING_TOKEN(STR_USBFN_ENABLE_PROMPT),
+        help     = STRING_TOKEN(STR_USBFN_ENABLE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+   endoneof;
+
+  suppressif NOT ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorMobile;
+    oneof varid  = SETUP_DATA.HidEventFilterDriverEnable,
+         prompt   = STRING_TOKEN(STR_HID_EVENT_FILTER_ENABLE),
+         help     = STRING_TOKEN(STR_HID_EVENT_FILTER_ENABLE_HELP),
+         option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+         option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+    endoneof;
+  endif;
+
+  suppressif ideqval SETUP_DATA.WwanEnable == 0;
+    numeric varid  = SETUP_DATA.I2cSarResetDelay,
+         prompt   = STRING_TOKEN(STR_I2C_SAR_RESET_DELAY),
+         help     = STRING_TOKEN(STR_I2C_SAR_RESET_DELAY_HELP),
+         minimum = 0,
+         maximum = 255,
+         step    = 1,
+         default = 8,
+    endnumeric;
+  endif;
+
+  oneof varid   = SETUP_DATA.SystemTimeAndAlarmSource,
+      prompt      = STRING_TOKEN(STR_SYSTEM_TIME_AND_ALARM),
+      help        = STRING_TOKEN(STR_SYSTEM_TIME_AND_ALARM_HELP),
+      option text = STRING_TOKEN(STR_ACPI_TAD), value = 0 , flags = DEFAULT | MANUFACTURING |RESET_REQUIRED;
+      option text = STRING_TOKEN(STR_LEGACY_RTC), value = 1, flags =  RESET_REQUIRED;
+    endoneof;
+
+  suppressif NOT ideqval SETUP_DATA.ItpxdpMuxSupport == 1;
+    oneof varid     = SETUP_DATA.ItpxdpMux,
+      prompt      = STRING_TOKEN(STR_ITPXDP_MUX),
+      help        = STRING_TOKEN(STR_ITPXDP_MUX_HELP),
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+    endoneof;
+  endif;
+
+    oneof varid  = SETUP_DATA.PowermeterDeviceEnable,
+      prompt      = STRING_TOKEN(STR_ENABLE_POWERMETER),
+      help        = STRING_TOKEN(STR_ENABLE_POWERMETER_HELP),
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+    endoneof;
+
+
+  oneof varid   = SETUP_DATA.DisablePcieTunnelingOverUsb4,
+    prompt      = STRING_TOKEN(STR_DISABLE_PCIE_TUNNEL_OVER_USB4),
+    help        = STRING_TOKEN(STR_DISABLE_PCIE_TUNNEL_OVER_USB4_HELP),
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+    option text = STRING_TOKEN(STR_ENABLED), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+  endoneof;
+
+  oneof varid    = SETUP_DATA.TrustedDeviceSetupBoot,
+    prompt       = STRING_TOKEN(STR_TRUSTED_DEVICE_SETUP_BOOT),
+    help         = STRING_TOKEN(STR_TRUSTED_DEVICE_SETUP_BOOT_HELP),
+    option text  = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED| DEFAULT; //EIP596480 [USI][Lenovo-AIO][M90a2] POST hang as a SOL screen when doing TDS_05 test **
+    option text  = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED ;
+  endoneof;
+
+// AMI_OVERRIDE_START >>> not use.
+#if 0
+  goto SYS_FW_UPDATE_CONFIG_FORM_ID,
+    prompt  = STRING_TOKEN(STR_SYS_FW_UPDATE_CONFIG_FORM),
+    help    = STRING_TOKEN(STR_SYS_FW_UPDATE_CONFIG_FORM_HELP);
+#endif
+// AMI_OVERRIDE_END <<< not use.
+
+  goto PLATFORM_TCSS_FORM_ID,
+    prompt  = STRING_TOKEN(STR_PLATFORM_TCSS_FORM),
+    help    = STRING_TOKEN(STR_PLATFORM_TCSS_FORM_HELP);
+
+  endform; //Platform Settings
+
+  // Define forms
+    form formid = AUTO_ID(RTD3_FORM_ID),
+
+    title = STRING_TOKEN(STR_RTD3_FORM_TITLE);
+
+      SUBTITLE(STRING_TOKEN(STR_RTD3_FORM_TITLE))
+      SEPARATOR
+
+        oneof varid     = SETUP_DATA.Rtd3Support,
+              questionid  = AUTO_ID(RTD3_SUPPORT_QUESTION_ID),
+              prompt      = STRING_TOKEN(STR_RTD3),
+              help        = STRING_TOKEN(STR_RTD3_HELP),
+//EIP586657 [USI][Lenovo-AIO][M90a-2] Some CPUs can¡¦t enter the OS >>*  	      
+              //option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+              //option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+	      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED; //MSD follow Tiny7
+              option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+//EIP586657 [USI][Lenovo-AIO][M90a-2] Some CPUs can¡¦t enter the OS <<*  	      
+        endoneof;
+
+      SEPARATOR
+
+      suppressif ideqval SETUP_DATA.Rtd3Support == 0x0;
+
+       numeric varid     = SETUP_DATA.VRRampUpDelay,
+          prompt      = STRING_TOKEN(STR_VR_RAMP_DELAY),
+          help        = STRING_TOKEN(STR_VR_RAMP_DELAY_HELP),
+          minimum = 0,
+          maximum = 100,
+          // Sighting 4993392 : Need to fix Sleep(x) where x<16 to Sleep(16) due to OS bug (if OSYS is "Windows 2012"  (Win8)). Then revert delay to 10ms for WinBlue
+          // Sighting 4993392 : If VRRD decreased from 16 to 10ms (for WinBlue), TouchPanel, TouchPad, and SensorHub default delay value should increase accordingly  (100 - 16 - 10 = 74)
+          // step    = 1 ,
+          // default = 10,
+          step    = 16 ,
+          default = 16,
+        endnumeric;
+
+       numeric varid     = SETUP_DATA.Rtd3P0dl,
+          prompt      = STRING_TOKEN(STR_PEP0),
+          help        = STRING_TOKEN(STR_PEP0_HELP),
+          minimum = 0,
+          maximum = 100,
+          // Sighting 4993392 : Need to change Sleep(x) where x<16 to Sleep(16) due to OS bug
+          // step    = 1 ,
+          step    = 16 ,
+          default = 100,
+        endnumeric;
+
+      // Do not allow changing Azalia/ADSP delay for DVT2 or older rev
+      // Delay is hard coded to 500ms (in AcpiPlatform.c) to workaround HW issue
+      //
+      suppressif ideqval PCH_SETUP.PchHdAudio == 0x0;
+        numeric varid     = SETUP_DATA.Rtd3AudioDelay,
+          prompt      = STRING_TOKEN(STR_AUDIO_DELAY),
+          help        = STRING_TOKEN(STR_AUDIO_DELAY_HELP),
+          minimum = 0,
+          maximum = 1000,
+          // Sighting 4993392 : Need to change Sleep(x) where x<16 to Sleep(16) due to OS bug
+          // step    = 1 ,
+          step    = 16 ,
+          default = 200,
+        endnumeric;
+      endif;
+
+      numeric varid     = SETUP_DATA.Rtd3SensorHub,
+        prompt      = STRING_TOKEN(STR_SENSORHUB),
+        help        = STRING_TOKEN(STR_SENSORHUB_HELP),
+        minimum = 0,
+        maximum = 1000,
+        // 100ms WHCK I2C cold start target - 16ms (1 clock tick) driver budget - 16ms (VRRD).
+        // Sighting 4993392 : If VRRD decreased from 16 to 10ms (for WinBlue), this value should increase accordingly  (100 - 16 - 10 = 74)
+        // step    = 1 ,
+        // default = 74,
+        step    = 16 ,
+        default = 68,
+     endnumeric;
+
+     numeric varid     = SETUP_DATA.Rtd3TouchPadDelay,
+        prompt      = STRING_TOKEN(STR_TOUCHPAD),
+        help        = STRING_TOKEN(STR_TOUCHPAD_HELP),
+        minimum = 0,
+        maximum = 1000,
+        // 100ms WHCK I2C cold start target - 16ms (1 clock tick) driver budget - 16ms (VRRD).
+        // Sighting 4993392 : If VRRD decreased from 16 to 10ms (for WinBlue), this value should increase accordingly  (100 - 16 - 10 = 74)
+        // step    = 1 ,
+        // default = 74,
+        step    = 16 ,
+        default = 68,
+     endnumeric;
+
+     numeric varid     = SETUP_DATA.Rtd3TouchPanelDelay,
+        prompt      = STRING_TOKEN(STR_TOUCHPANEL),
+        help        = STRING_TOKEN(STR_TOUCHPANEL_HELP),
+        minimum = 0,
+        maximum = 1000,
+        // 100ms WHCK I2C cold start target - 16ms (1 clock tick) driver budget - 16ms (VRRD).
+        // Sighting 4993392 : If VRRD decreased from 16 to 10ms (for WinBlue), this value should increase accordingly  (100 - 16 - 10 = 74)
+        // step    = 1 ,
+        // default = 74,
+        step    = 16 ,
+        default = 68,
+     endnumeric;
+
+      oneof varid     = SETUP_DATA.PstateCapping,
+          prompt      = STRING_TOKEN(STR_RTD3_PSTATE_CAPPING),
+          help        = STRING_TOKEN(STR_RTD3_PSTATE_CAPPING_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid     = SETUP_DATA.Rtd3UsbPt1,
+          prompt      = STRING_TOKEN(STR_RTD3_USB_PORT1),
+          help        = STRING_TOKEN(STR_RTD3_USB_PORT_HELP),
+          option text = STRING_TOKEN(STR_HIGHSPEED), value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_SUPERSPEED), value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+       oneof varid     = SETUP_DATA.Rtd3UsbPt2,
+          prompt      = STRING_TOKEN(STR_RTD3_USB_PORT2),
+          help        = STRING_TOKEN(STR_RTD3_USB_PORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_HIGHSPEED), value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_SUPERSPEED), value = 2, flags = RESET_REQUIRED;
+          suppressif ideqval SETUP_DATA.Rtd3WWAN == 0;
+            option text = STRING_TOKEN(STR_SUPER_SPEED_WWAN), value = 4, flags = RESET_REQUIRED;
+          endif
+      endoneof;
+
+      suppressif ideqval SETUP_DATA.Rtd3ZpoddSupport == 1;
+        oneof varid     = SETUP_DATA.Rtd3Zpodd,
+            prompt      = STRING_TOKEN(STR_RTD3_ZPODD),
+            help        = STRING_TOKEN(STR_RTD3_ZPODD_HELP),
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+        endoneof;
+      endif;
+
+    grayoutif ideqval SETUP_DATA.WwanEnable == 0;
+      oneof varid     = SETUP_DATA.Rtd3WWAN,
+          prompt      = STRING_TOKEN(STR_RTD3_WWAN),
+          help        = STRING_TOKEN(STR_RTD3_WWAN_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_WWAN_PCIE_D0_L12), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_WWAN_PCIE_D3_L2),  value = 3, flags = RESET_REQUIRED;
+      endoneof;
+    endif; // grayoutif ideqval SETUP_DATA.WwanEnable == 0;
+
+      oneof varid     = SETUP_DATA.Rtd3SataPort0,
+          prompt      = STRING_TOKEN(STR_RTD3_SATAPORT0),
+          help        = STRING_TOKEN(STR_RTD3_SATAPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid     = SETUP_DATA.Rtd3SataPort1,
+          prompt      = STRING_TOKEN(STR_RTD3_SATAPORT1),
+          help        = STRING_TOKEN(STR_RTD3_SATAPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+       oneof varid     = SETUP_DATA.Rtd3SataPort2,
+          prompt      = STRING_TOKEN(STR_RTD3_SATAPORT2),
+          help        = STRING_TOKEN(STR_RTD3_SATAPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+       oneof varid     = SETUP_DATA.Rtd3SataPort3,
+          prompt      = STRING_TOKEN(STR_RTD3_SATAPORT3),
+          help        = STRING_TOKEN(STR_RTD3_SATAPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+       oneof varid     = SETUP_DATA.Rtd3SataPort4,
+          prompt      = STRING_TOKEN(STR_RTD3_SATAPORT4),
+          help        = STRING_TOKEN(STR_RTD3_SATAPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+       oneof varid     = SETUP_DATA.Rtd3SataPort5,
+          prompt      = STRING_TOKEN(STR_RTD3_SATAPORT5),
+          help        = STRING_TOKEN(STR_RTD3_SATAPORT_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+         oneof varid     = SETUP_DATA.Rtd3RemapCR1,
+            prompt      = STRING_TOKEN(STR_RTD3_REMAP_CR1),
+            help        = STRING_TOKEN(STR_RTD3_REMAP_HELP),
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+         endoneof;
+
+         oneof varid     = SETUP_DATA.Rtd3RemapCR2,
+              prompt      = STRING_TOKEN(STR_RTD3_REMAP_CR2),
+              help        = STRING_TOKEN(STR_RTD3_REMAP_HELP),
+              option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+              option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+         endoneof;
+
+         oneof varid     = SETUP_DATA.Rtd3RemapCR3,
+              prompt      = STRING_TOKEN(STR_RTD3_REMAP_CR3),
+              help        = STRING_TOKEN(STR_RTD3_REMAP_HELP),
+              option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+              option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+         endoneof;
+
+         suppressif NOT ideqval SETUP_DATA.DiscreteTbtSupport == 1 ;
+           grayoutif NOT ideqval SETUP_DATA.Win10Support == 2 ;
+             oneof varid    = SETUP_DATA.DTbtRtd3,
+               prompt      = STRING_TOKEN(STR_DTBT_RTD3_PROMPT),
+               help        = STRING_TOKEN(STR_DTBT_RTD3_HELP),
+               option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+               option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+             endoneof;
+           endif;
+
+           suppressif NOT ideqval SETUP_DATA.DTbtRtd3 == 1 ;
+             numeric varid     = SETUP_DATA.DTbtRtd3OffDelay,
+               prompt      = STRING_TOKEN(STR_DTBT_RTD3_OFF_DELAY),
+               help        = STRING_TOKEN(STR_DTBT_RTD3_OFF_DELAY_HELP),
+               minimum = 0,
+               maximum = 15000,
+               step    = 1 ,
+               default = 5000,
+             endnumeric;
+
+             oneof varid    = SETUP_DATA.DTbtRtd3ClkReq,
+               prompt      = STRING_TOKEN(STR_DTBT_RTD3_CLKREQ),
+               help        = STRING_TOKEN(STR_DTBT_RTD3_CLKREQ_HELP),
+               option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+               option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+             endoneof;
+
+             numeric varid     = SETUP_DATA.DTbtRtd3ClkReqDelay,
+               prompt      = STRING_TOKEN(STR_DTBT_RTD3_CLKREQ_DELAY),
+               help        = STRING_TOKEN(STR_DTBT_RTD3_CLKREQ_DELAY_HELP),
+               minimum = 0,
+               maximum = 2000,
+               step    = 1 ,
+               default = 0,
+             endnumeric;
+           endif; // DTbtRtd3 != 1
+         endif; // TBT support != 1
+
+    endif; // Rtd3Support
+   endform; //RTD3
+
+// AMI_OVERRIDE_START >>> not use.
+#if 0
+    form formid = AUTO_ID(SYS_FW_UPDATE_CONFIG_FORM_ID),
+    title = STRING_TOKEN(STR_SYS_FW_UPDATE_CONFIG_FORM);
+
+      SUBTITLE(STRING_TOKEN(STR_SYS_FW_UPDATE_CONFIG_FORM_TITLE))
+      SEPARATOR
+
+      oneof varid   = SETUP_DATA.SysFwUpdateLoadDefault,
+        prompt      = STRING_TOKEN(STR_SYS_FW_UPDATE_LOAD_DEFAULT),
+        help        = STRING_TOKEN(STR_SYS_FW_UPDATE_LOAD_DEFAULT_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SETUP_DATA.SysFwUpdateSkipPowerCheck,
+        prompt      = STRING_TOKEN(STR_SYS_FW_UPDATE_SKIP_POWER_CHECK),
+        help        = STRING_TOKEN(STR_SYS_FW_UPDATE_SKIP_POWER_CHECK_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+    endform; //SysFwUpdateConfig
+#endif
+// AMI_OVERRIDE_END <<< not use.
+
+    form formid = AUTO_ID(PLATFORM_TCSS_FORM_ID),
+    title = STRING_TOKEN(STR_PLATFORM_TCSS_FORM);
+
+      SUBTITLE(STRING_TOKEN(STR_PLATFORM_TCSS_FORM_TITLE))
+      SEPARATOR
+
+      oneof varid   = SETUP_DATA.ControlIommu,
+          prompt      = STRING_TOKEN(STR_SYSTEM_CTR_IOMMU),
+          help        = STRING_TOKEN(STR_SYSTEM_CTR_IOMMU_HELP),
+//APTIOV_OVERRIDE_RC_START >>> Use DEFAULT_CONTROL_IOMMU_OPTION to change the default value of SETUP_DATA.ControlIommu.
+// EIP582453
+#if 0
+          option text = STRING_TOKEN(STR_IOMMU_DISABLE), value = 0 , flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_IOMMU_BOOT), value = 1, flags = DEFAULT | MANUFACTURING |RESET_REQUIRED;
+#else
+          option text = STRING_TOKEN(STR_IOMMU_DISABLE), value = 0 , flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_IOMMU_BOOT), value = 1, flags = RESET_REQUIRED;
+          default     = DEFAULT_CONTROL_IOMMU_OPTION,
+          default     = DEFAULT_CONTROL_IOMMU_OPTION, defaultstore = MyStandardDefault,
+#endif
+//APTIOV_OVERRIDE_RC_END <<< Use DEFAULT_CONTROL_IOMMU_OPTION to change the default value of SETUP_DATA.ControlIommu.
+      endoneof;
+
+
+      oneof varid  = SETUP_DATA.TcssUcmDevice,
+        prompt   = STRING_TOKEN(STR_UCM_SELECTION),
+        help     = STRING_TOKEN(STR_UCM_SELECTION_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_UCSI_ENABLED), value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_UCMC_ENABLED), value = 2, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid  = SETUP_DATA.RklsPdIntRw,
+        prompt   = STRING_TOKEN(STR_RKLS_PD_INT_SELECTION),
+        help     = STRING_TOKEN(STR_RKLS_PD_INT_HELP),
+        option text = STRING_TOKEN(STR_RKLS_PD_INT_NONE_RW), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_RKLS_PD_INT_RW_DONE), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+      oneof varid  = SETUP_DATA.TcssPdPsOnEnable,
+        prompt   = STRING_TOKEN(STR_PD_PS_ON_SELECTION),
+        help     = STRING_TOKEN(STR_PD_PS_ON_SELECTION_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_PD_PS_ON_ENABLED), value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_PD_PS_ON_ENABLED_OVERRIDE), value = 2, flags = RESET_REQUIRED;
+      endoneof;
+
+//AMI_OVERRIDE_START >>> EIP386095 : Review and integrate Thunderbolt patches into IceLake code version 1513
+//AMI_OVERRIDE_START >>> EIP388594 : Adjust TBT Token due to RC restructuring TBT code base
+#if defined(Integrated_TBT_SUPPORT) && (Integrated_TBT_SUPPORT == 1)
+//AMI_OVERRIDE_END <<< EIP388594 : Adjust TBT Token due to RC restructuring TBT code base
+      goto TBT_FORM_ID,
+        prompt = STRING_TOKEN(STR_TBT_FORM),
+        help   = STRING_TOKEN(STR_TBT_FORM_HELP);
+#endif
+//AMI_OVERRIDE_END <<< EIP386095 : Review and integrate Thunderbolt patches into IceLake code version 1513
+
+      //
+      // PD0
+      //
+      SEPARATOR
+      SUBTITLE(STRING_TOKEN(STR_PD_INFORMATION))
+
+      text
+        help  = STRING_TOKEN(STR_PD0_APPLICATION_NAME_HELP),
+        text  = STRING_TOKEN(STR_PD0_APPLICATION_NAME_NAME),
+        text  = STRING_TOKEN(STR_PD0_APPLICATION_NAME_VALUE),
+        flags = 0,
+        key   = 0;
+
+      text
+        help  = STRING_TOKEN(STR_PD0_EXTERNAL_CIRCUIT_SPECIFIC_VERSION_HELP),
+        text  = STRING_TOKEN(STR_PD0_EXTERNAL_CIRCUIT_SPECIFIC_VERSION_NAME),
+        text  = STRING_TOKEN(STR_PD0_EXTERNAL_CIRCUIT_SPECIFIC_VERSION_VALUE),
+        flags = 0,
+        key   = 0;
+
+      text
+        help  = STRING_TOKEN(STR_PD0_VERSION_HELP),
+        text  = STRING_TOKEN(STR_PD0_VERSION_NAME),
+        text  = STRING_TOKEN(STR_PD0_VERSION_VALUE),
+        flags = 0,
+        key   = 0;
+
+      //
+      // PD1
+      //
+      text
+        help  = STRING_TOKEN(STR_PD1_APPLICATION_NAME_HELP),
+        text  = STRING_TOKEN(STR_PD1_APPLICATION_NAME_NAME),
+        text  = STRING_TOKEN(STR_PD1_APPLICATION_NAME_VALUE),
+        flags = 0,
+        key   = 0;
+
+      text
+        help  = STRING_TOKEN(STR_PD1_EXTERNAL_CIRCUIT_SPECIFIC_VERSION_HELP),
+        text  = STRING_TOKEN(STR_PD1_EXTERNAL_CIRCUIT_SPECIFIC_VERSION_NAME),
+        text  = STRING_TOKEN(STR_PD1_EXTERNAL_CIRCUIT_SPECIFIC_VERSION_VALUE),
+        flags = 0,
+        key   = 0;
+
+      text
+        help  = STRING_TOKEN(STR_PD1_VERSION_HELP),
+        text  = STRING_TOKEN(STR_PD1_VERSION_NAME),
+        text  = STRING_TOKEN(STR_PD1_VERSION_VALUE),
+        flags = 0,
+        key   = 0;
+
+      oneof varid   = SETUP_DATA.DeepestUSBSleepWakeCapability,
+        prompt      = STRING_TOKEN(STR_DEEPEST_USB_SLEEP_WAKE_CAPABILITY),
+        help        = STRING_TOKEN(STR_DEEPEST_USB_SLEEP_WAKE_CAPABILITY_HELP),
+        option text = STRING_TOKEN(STR_DEEPEST_USB_SLEEP_WAKE_CAPABILITY_S3), value = 3, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DEEPEST_USB_SLEEP_WAKE_CAPABILITY_S4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+    endform; //TCSS
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+#endif // End of FORM_SET_FORM
+#endif // End of ADVANCED_FORM_SET
+// AMI_OVERRIDE_END <<< For AMI setup style
+

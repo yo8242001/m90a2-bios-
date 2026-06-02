@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "MiscFunctionPortingPpi_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable LemPostFlagPpi support in Project"
+End
+
+PATH
+    Name  = "MISC_FUNCTION_PORTING_PPI_DIR"
+End
+
+MODULE
+    File  = "MiscFunctionPortingPpi.mak"
+End
+
+ELINK
+    Name  = "EnhanceCheckCmosList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "CheckWakeupStateList"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "MiscFunctionPortingPpi"
+    File  = "MiscFunctionPortingPpi.inf"
+    ModuleTypes  = "PEIM"
+    Package  = "LenovoModulePkg"
+End
+
+FFS_FILE
+    Name  = "MiscFunctionPortingPpi"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "LenovoModulePkg.MiscFunctionPortingPpi"
+    Apriori_Index  = "2"
+End
+

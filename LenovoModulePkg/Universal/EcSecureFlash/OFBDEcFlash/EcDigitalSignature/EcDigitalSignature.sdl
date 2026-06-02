@@ -1,0 +1,116 @@
+TOKEN
+	Name  = "EC_DIGITAL_SIGNATURE_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable EC Digital Signature support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "SecureMod_SUPPORT" "=" "1"
+End
+
+MODULE
+    Help  = "Includes EcDigitalSignature.mak to Project"
+    File  = "EcDigitalSignature.mak"
+End
+
+PATH
+    Name  = "SECURE_EC_DIR"
+    Path  = "LenovoModulePkg\Universal\EcSecureFlash\OFBDEcFlash\EcDigitalSignature"
+End
+
+TOKEN
+    Name  = "ORG_EC_BIN"
+    Value  = "$(SECURE_EC_DIR)\Q370_Tiny5_M1UCT08B.BIN"
+    TokenType = Expression
+    TargetMAK = Yes
+    Help  = "NEED OEM+ODM Porting!!! ;the EC BIN FILE need Sign"
+End
+
+TOKEN
+    Name  = "OUTPUT_SIGNED_EC_BIN"
+    Value  = "Ec_Digital_Signature.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+#TOKEN
+#	Name  = "ECpub"
+#	Value  = "$(SECURE_EC_DIR)\EC_pub.key"
+#	TokenType = Expression
+#	TargetMAK = Yes
+#End
+
+#TOKEN
+#	Name  = "ECpriv"
+#	Value  = "$(SECURE_EC_DIR)\EC_pri.key"
+#	TokenType = Expression
+#	TargetMAK = Yes
+#End
+
+TOKEN
+    Name  = "ECpub"
+    Value  = "$(FWpub)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "FWCAPSULE_CERT_FORMAT" "=" "0"
+End
+
+TOKEN
+    Name  = "ECpriv"
+    Value  = "$(FWpriv)"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "FWCAPSULE_CERT_FORMAT" "=" "0"
+End
+
+TOKEN
+    Name  = "PADDING_BIN"
+    Value  = "$(SECURE_EC_DIR)\Padding.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+#[SL]-- just use secure flash key
+#FFS_FILE
+#	Name  = "ECPublicKeyFileStatement"
+#	FD_AREA  = "FV_MAIN"
+#	FILE_Stmt  = "LenovoModulePkg\Universal\LEMOFBD\StdEc\EcDigitalSignature\ECPublicKeyFileStatement.txt"
+#End
+
+ELINK
+    Name  = "gAmiSmmDigitalSignatureProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gEfiCertRsa2048Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gEfiHashAlgorithmSha256Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gAmiSmmDigitalSignatureProtocolGuid"
+    Parent  = "AMI_OFBD_DEPEX"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "AmiCryptLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "AmiCryptoPkg/AmiCryptoPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent   
+End

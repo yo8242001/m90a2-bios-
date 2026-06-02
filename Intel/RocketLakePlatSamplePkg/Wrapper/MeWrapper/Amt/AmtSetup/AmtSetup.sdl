@@ -1,0 +1,132 @@
+TOKEN
+    Name  = "Amt_Wrapper_Setup"
+    Value  = "1"
+    Help  = "Main switch to enable Amt Wrapper Setup support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "Amt_Wrapper_DIR"
+End
+
+ELINK
+    Name  = "AmiBdsBootViaAsf,"
+    Parent  = "ProcessProceedToBoot,"
+    Help  = "Process ASF boot options and if available"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "AmiProcessBdsBoot,"
+    Parent  = "PostManagerHandShakeHook,"
+    Help  = "Amt hook into TSE for TSE specific functions "
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Amt_Wrapper_DIR)/AmtTseFunc.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AMTSETUP_LIB"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiEnterSetupViaAsf,"
+    Parent  = "ProcessConInAvailability,"
+    Help  = "Install driver to display SOL message and boot to BIOS Setup Boot if return true."
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "AmtBypass"
+    File  = "AmtBypass.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    EDK_Module = Yes
+    ModuleTypes="DXE_DRIVER"
+End    
+    
+INFComponent
+    Name  = "AmtFastBootHook"
+    File  = "AmtFastBootHook.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"    
+End
+
+ELINK
+    Name  = "MdePkg/MdePkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UefiRuntimeServicesTableLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UefiBootServicesTableLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gHeciProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmtWrapperProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gDxeAmtPolicyGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAlertStandardFormatProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakePlatSamplePkg.AmtFastBootHook"
+    Override  = "AmiModulePkg.Bds"
+    Token = "iAMT_SUPPORT" "=" "1"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "IsiAmtBoot,"
+    Parent  = "IsFastBootList"
+    Priority  = -10
+    InvokeOrder = AfterParent
+    Token = "iAMT_SUPPORT" "=" "1"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1" 
+End
+

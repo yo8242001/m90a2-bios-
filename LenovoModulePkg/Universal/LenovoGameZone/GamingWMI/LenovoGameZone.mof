@@ -1,0 +1,251 @@
+[WMI,
+ Dynamic,
+ Provider("WmiProv"),
+ Locale("MS\\0x409"),
+ Description("Definition of CPU OC parameter list"),
+ guid("{B7F3CA0A-ACDC-42D2-9217-77C6C628FBD2}")
+]
+class LENOVO_GAMEZONE_CPU_OC_DATA
+{
+    [key, read]
+    string InstanceName;
+    [read] boolean Active;
+
+    [WmiDataId(1),
+    read,
+    Description("OC tune id.")
+    ] uint32 Tuneid;
+
+    [WmiDataId(2),
+    read,
+    Description("Default value.")
+    ] uint32 DefaultValue;
+
+    [WmiDataId(3),
+    read,
+    Description("OC Value.")
+    ] uint32 OCValue;
+
+    [WmiDataId(4),
+    read,
+    Description("Min Value.")
+    ] uint32 MinValue;
+
+    [WmiDataId(5),
+    read,
+    Description("Max Value.")
+    ] uint32 MaxValue;
+
+    [WmiDataId(6),
+    read,
+    Description("Scale Value.")
+    ] uint32 ScaleValue;
+
+    [WmiDataId(7),
+    read,
+    Description("OC Order id.")
+    ] uint32 OCOrderid;
+
+    [WmiDataId(8),
+    read,
+    Description("NON-OC Order id.")
+    ] uint32 NOCOrderid;
+
+    [WmiDataId(9),
+    read,
+    Description("Delay time in ms.")
+    ] uint32 Interval;
+};
+
+[WMI,
+ Dynamic,
+ Provider("WmiProv"),
+ Locale("MS\\0x409"),
+ Description("Definition of GPU OC parameter list"),
+ guid("{887B54E2-DDDC-4B2C-8B88-68A26A8835D0}")
+]
+class LENOVO_GAMEZONE_GPU_OC_DATA
+{
+    [key, read]
+    string InstanceName;
+    [read] boolean Active;
+
+    [WmiDataId(1),
+    read,
+    Description("P-State ID.")
+    ] uint32 PStateID;
+
+    [WmiDataId(2),
+     read,
+     Description("CLOCK ID.")
+    ] uint32 ClockID;
+
+    [WmiDataId(3),
+    read,
+    Description("Default value.")
+    ] uint32 defaultvalue;
+
+    [WmiDataId(4),
+    read,
+    Description("OC Offset freqency.")
+    ] uint32 OCOffsetFreq;
+
+    [WmiDataId(5),
+    read,
+    Description("OC Min offset value.")
+    ] uint32 OCMinOffset;
+
+    [WmiDataId(6),
+    read,
+    Description("OC Max offset value.")
+    ] uint32 OCMaxOffset;
+
+    [WmiDataId(7),
+    read,
+    Description("OC Offset Scale.")
+    ] uint32 OCOffsetScale;
+
+    [WmiDataId(8),
+    read,
+    Description("OC Order id.")
+    ] uint32 OCOrderid;
+
+    [WmiDataId(9),
+    read,
+    Description("NON-OC Order id.")
+    ] uint32 NOCOrderid;
+
+    [WmiDataId(10),
+    read,
+    Description("Delay time in ms.")
+    ] uint32 Interval;
+};
+
+[WMI,
+ Dynamic,
+ Provider("WmiProv"),
+ Locale("MS\\0x409"),
+ Description("LENOVO_GAMEZONE_DATA class"),
+ guid("{887B54F3-DDDC-4B2C-8B88-68A26A8835D0}")
+]
+class LENOVO_GAMEZONE_DATA
+{
+    [key, read]
+     string InstanceName;
+    [read] boolean Active;   
+
+    [WmiMethodId(1),
+    Implemented,
+        Description("Get AslCode Version")
+    ] void GetVersion ([out, Description("AslCode version")] UINT32 Data);
+
+    [WmiMethodId(2),
+        Implemented,
+        Description("Get Gaming Product Info")
+    ] void GetProductInfo ([out, Description("Get Gaming Product Info")] UINT32 Data);
+
+    [WmiMethodId(3),
+    Implemented,
+        Description("Smart Fan feature")
+    ] void IsSupportSmartFan ([out, Description("Smart Fan feature")] UINT32 Data);
+
+    [WmiMethodId(4),
+    Implemented,
+        Description("Get Thermal Mode")
+    ] void GetSupportThermalMode ([out, Description("Thermal Mode")] UINT32 Data);
+
+    [WmiMethodId(5),
+    Implemented,
+        Description("Set Smart Fan Mode")
+    ] void SetSmartFanMode ([in, Description("Set Smart Fan Mode")] UINT32 Data);
+
+    [WmiMethodId(6),
+    Implemented,
+        Description("Get Smart Fan Mode")
+    ] void GetSmartFanMode ([out, Description("Get Smart Fan Mode")] UINT32 Data);
+
+    [WmiMethodId(7),
+    Implemented,
+        Description("Support GPU OC")
+    ] void IsSupportGpuOC([out, Description("Support GPU OC")] UINT32 Data);
+
+    [WmiMethodId(8),
+    Implemented,
+        Description("Support CPU OC")
+    ] void IsSupportCpuOC([out, Description("Support CPU OC")] UINT32 Data);
+
+    [WmiMethodId(9),
+    Implemented,
+        Description("Get Memory OC info")
+    ] void GetMemoryOCInfo([out, Description("Get Memory OC info")] UINT32 Data);
+
+    [WmiMethodId(10),
+    Implemented,
+        Description("Support Lighting feature")
+    ] void IsSupportLightingFeature ([out, Description("Support Lighting feature")] UINT32 Data);
+
+    [WmiMethodId(11),
+    Implemented,
+        Description("Support Water Cooling feature")
+    ] void IsSupportWaterCooling ([out, Description("Support Water Cooling feature")] UINT32 Data);
+
+    [WmiMethodId(12),
+    Implemented,
+        Description("Get OC Set Mode")
+    ] void GetOCSetmode ([out, Description("Get OC Set Mode")] UINT32 Data);
+
+    [WmiMethodId(13),
+    Implemented,
+        Description("Set OC Set Mode status")
+    ] void SetOCSetmode ([in, Description("Set OC Set Mode")] UINT32 Data);
+
+    [WmiMethodId(14),
+    Implemented,
+        Description("Get BIOS set Lighting capablity")
+    ] void IsSupportBIOSLED ([out, Description("Lighting capablity")] UINT32 Data);
+
+    [WmiMethodId(15),
+    Implemented,
+        Description("Set Lighting")
+    ] void SetLED ([in, Description("Set Lighting")] UINT32 Data);
+
+    [WmiMethodId(16),
+    Implemented,
+        Description("Get Lighting info")
+    ] void GetLED ([in] UINT32 Idx, [out] UINT32 Data);
+
+    [WmiMethodId(17),
+    Implemented,
+        Description("Get Sensor Temperature")
+    ] void GetSensorTemperature ([in] UINT32 Idx, [out] UINT32 Data);
+
+    [WmiMethodId(18),
+    Implemented,
+        Description("Get Fan List")
+    ] void GetFanList ([out, Description("Get Fan List")] UINT32 Data);
+
+    [WmiMethodId(19),
+    Implemented,
+        Description("Get Fan Speed")
+    ] void GetFanSpeed ([in] UINT32 Idx, [out] UINT32 Data);
+
+};
+
+[WMI,
+ Dynamic,
+ Provider("WmiProv"),
+ Locale("MS\\0x409"),
+ Description("Smart fan mode change event"),
+ guid("{BC72A435-F8C1-4275-B3E2-D8B8074ABA59}")
+]
+class LENOVO_GAMEZONE_SMART_FAN_MODE_EVENT: WMIEvent
+{
+    [key, read]
+     string InstanceName;
+    [read] boolean Active;
+    
+    [WmiDataId(1),
+     read,
+     Description("Smart fan mode change event")
+    ] uint32 EventId;
+};

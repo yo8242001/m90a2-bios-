@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "ME_BIOS_EXTENSION"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "ME_BIOS_EXTENSION_DIR"
+End
+
+TOKEN
+    Name  = "ROMIMAGE_PRIVATE_MEBX"
+    Value  = "1"
+    Help  = "On/Off Use ROM Image provide MEBX."
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EFIMebx_FILE_PATH"
+    Value  = "RomImage/Mebx/Mebx.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Mebx File name and path"
+    Token = "ROMIMAGE_PRIVATE_MEBX" "=" "1"
+End
+
+TOKEN
+    Name  = "EFIMebxSetup_FILE_PATH"
+    Value  = "RomImage/Mebx/MebxSetupBrowser.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Mebx Setup Browser File name and path"
+    Token = "ROMIMAGE_PRIVATE_MEBX" "=" "1"
+End

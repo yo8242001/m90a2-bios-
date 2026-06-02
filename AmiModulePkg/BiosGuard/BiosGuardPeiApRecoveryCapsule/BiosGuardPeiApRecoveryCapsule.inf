@@ -1,0 +1,69 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION                = 0x00010005
+    BASE_NAME                  = BiosGuardPeiApRecoveryCapsule
+    FILE_GUID                  = C776AEA2-AA27-446e-975B-E0BEA9078BD9
+    MODULE_TYPE                = PEIM
+    VERSION_STRING             = 1.0
+    PI_SPECIFICATION_VERSION   = 0x0001000A
+    ENTRY_POINT                = BiosGuardPeiApRecoveryCapsuleEntry
+
+[Sources]
+    BiosGuardPeiApRecoveryCapsule.c
+    BiosGuardPeiApRecoveryCapsule.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec #FlashUpd.h AmiHobs.h
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+
+[LibraryClasses]
+    PeimEntryPoint
+    PeiServicesLib
+    DebugLib
+    BaseMemoryLib
+    PcdLib
+    AmiBiosGuardMiscLib
+    MmPciLib
+    IoLib
+    BiosGuardPeiApRecoveryCapsuleLib
+    
+[Pcd]
+    gAmiModulePkgTokenSpaceGuid.PcdRecoveryImageName
+    gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiBiosGuard
+    
+[Ppis]
+    gEfiPeiReadOnlyVariable2PpiGuid
+    gEfiPeiMasterBootModePpiGuid
+    gEfiPeiBootInRecoveryModePpiGuid
+    gFlashUpdBootModePpiGuid
+    gEfiPeiCapsulePpiGuid
+
+[Guids]
+
+[Depex]
+    gEfiPeiReadOnlyVariable2PpiGuid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#** 5555 Oakbrook Parkway, Suite 200, Norcross,GA 30093              **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

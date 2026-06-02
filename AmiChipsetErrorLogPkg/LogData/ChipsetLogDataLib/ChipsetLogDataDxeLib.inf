@@ -1,0 +1,36 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ChipsetLogDataDxeLib
+  FILE_GUID                      = e401e6f7-4244-4eca-8651-49c507197f3c
+  MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ChipsetLogDataDxeLib|DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION
+  
+[Sources]
+  LogDataDxeLib.c
+  LogDataSmmLib.c
+  ChipsetLogData.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetErrorLogPkg/AmiChipsetErrorLogPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  HobLib
+  DebugLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  
+[Protocols]
+  gAmiDxeChipsetErrorStoreProtocolGuid
+  gAmiChipsetErrorReportProtocolGuid
+  gEfiSmmBase2ProtocolGuid
+  gEfiRedirElogProtocolGuid
+    
+[Guids]
+  gAmiChipsetErrorLogHobGuid
+  gAmiSmmChipsetErrorStoreGuid

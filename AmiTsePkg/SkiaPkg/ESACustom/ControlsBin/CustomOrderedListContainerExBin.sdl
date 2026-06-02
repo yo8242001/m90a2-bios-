@@ -1,0 +1,48 @@
+TOKEN
+    Name  = "CustomOrderedListContainerExBin_SUPPORT"
+    Value  = "1"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Switch for Enabling CustomOrderedListContainerExBin support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+ELINK
+    Name  = "CustomOrderedListContainerEx"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "CUSTOM_ORDERED_LIST_CONTAINER_EX_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_ORDERED_LIST_CONTAINER_EX_DIR)/CustomOrderedListExDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_ORDERED_LIST_CONTROL_CONTAINER_EX, CreateCustomOrderedListContainerExWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_ORDERLIST_EX_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_ORDERED_LIST_CONTROL_CONTAINER_EX"
+    Value  = "ESA_CUSTOM_CONTROL_15"
+    TokenType = Expression
+    TargetH = Yes
+End
+

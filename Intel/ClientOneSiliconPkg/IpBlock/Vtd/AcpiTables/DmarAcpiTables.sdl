@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "DmarAcpiTables_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling DmarAcpiTables LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DmarAcpiTables"
+    File  = "DmarAcpiTables.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+    Name  = "DmarAcpiTables"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.DmarAcpiTables"
+    Rule_Override  = "ACPITABLE"
+End

@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "Dptf_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable Dptf support in Project"
+End
+
+INFComponent
+    Name  = "Dptf"
+    File  = "Dxe/Dptf.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DptfAcpiTables"
+    File  = "AcpiTables/DptfAcpiTables.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+    Name  = "DptfAcpiTables"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakePlatSamplePkg.DptfAcpiTables"
+    Rule_Override  = "ACPITABLE"
+End

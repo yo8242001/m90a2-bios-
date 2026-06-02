@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\LenovoModulePkg\Universal\SwSmi\BiosSwSmi\SwSmi534D0240\SwSmi534D0240\Makefile

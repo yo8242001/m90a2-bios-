@@ -1,0 +1,40 @@
+##***********************************************************************
+##*                                                                     *
+##*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+##*                                                                     *
+##*      All rights reserved. Subject to AMI licensing agreement.       *
+##*                                                                     *
+##***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = NbCsmDxeLib
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = NbCsmDxeLib|DXE_DRIVER
+
+[Sources]
+  NbCsmDxeLib.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+    
+[LibraryClasses]
+  AmiDxeLib
+  AmiItemListLib
+
+[Protocols]
+  gEfiPciIoProtocolGuid
+
+[Guids]
+  gSaSetupVariableGuid
+  
+[Depex]
+  gEfiVariableArchProtocolGuid AND
+  gEfiVariableWriteArchProtocolGuid

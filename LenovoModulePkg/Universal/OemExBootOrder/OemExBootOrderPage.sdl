@@ -1,0 +1,83 @@
+TOKEN
+	Name  = "OemExBootOrderPage_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling OemExBootOrderPage support in the project"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "!=" "1"
+End
+
+TOKEN
+    Name  = "STYLE_OEM_INIT"
+    Value  = "1"
+    Help  = "Oem Style init"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "STYLE_OEM_HANDLE_KEY"
+    Value  = "1"
+    Help  = "Oem Style init"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EXCLUDE_ITEM_DISPLAYED_SUBMENU"
+    Value  = "1"
+    Help  = "Display submenu in exclude item."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "OemExBootOrderPageLib"
+    File  = "OemExBootOrderPage.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "BASE"
+End
+
+ELINK
+    Name  = "OemExBootOrderPageLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "OemExBootOrderPageLib"
+    Instance  = "LenovoModulePkg.OemExBootOrderPageLib"
+End
+
+ELINK
+    Name  = "OemExBootOrderLoadedConfigDefaults,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OemExBootOrderSavedConfigChanges,"
+    Parent  = "SavedConfigChanges,"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\BootOrdListBox.c"
+    Parent = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\UpdateBootOrderToHii.c"
+    Parent = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\OemExBootOrderSetup.c"
+    Parent = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

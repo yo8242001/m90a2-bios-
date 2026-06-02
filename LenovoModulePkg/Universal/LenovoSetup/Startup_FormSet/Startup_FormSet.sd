@@ -1,0 +1,834 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Startup_FormSet.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Startup_FormSet.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Startup_FormSet.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+
+//**********************************************************************
+//                              STARTUP
+//**********************************************************************
+#ifdef BOOT_FORM_SET
+
+#ifdef LEM_FORM_SET_GOTO
+
+#if (defined OemExBootOrder_SUPPORT && OemExBootOrder_SUPPORT == 1) || (defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 1)
+#if defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 0
+   goto EX_PRIMARY_BOOT_SEQUENCE_ID,
+            prompt = STRING_TOKEN(STR_PRIMARY_BOOT_SEQUENCE), //Primary Boot Sequence
+            help = STRING_TOKEN(STR_PRIMARY_BOOT_SEQUENCE_HELP);
+
+   suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+       goto EX_AUTOMATIC_BOOT_SEQUENCE_ID,
+            prompt = STRING_TOKEN(STR_AUTOMATIC_BOOT_SEQUENCE), //Automatic Boot Sequence
+            help = STRING_TOKEN(STR_AUTOMATIC_BOOT_SEQUENCE_HELP);
+   endif;
+   
+   suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER; 
+        goto EX_ERROR_BOOT_SEQUENCE_ID,
+            prompt = STRING_TOKEN(STR_ERROR_BOOT_SEQUENCE), //Error Boot Sequence
+            help = STRING_TOKEN(STR_ERROR_BOOT_SEQUENCE_HELP);
+   endif;
+    
+//HIDDEN Manufacture boot sequence when OUT OF MFG
+   suppressif ideqval SMBIOS_MANUFACTURE_MODE.ManufactureMode == 0; 
+   goto EX_MANUFACTURE_BOOT_SEQUENCE_ID,
+            prompt = STRING_TOKEN(STR_MANUFACTURE_BOOT_SEQUENCE), //Manufacturing Boot Sequence
+            help = STRING_TOKEN(STR_MANUFACTURE_BOOT_SEQUENCE_HELP);
+   endif;
+#else
+   goto EX_PRIMARY_BOOT_SEQUENCE_ID,
+            prompt = STRING_TOKEN(STR_EX_BOOT_ORDER), //Boot Order
+            help = STRING_TOKEN(STR_PRIMARY_BOOT_SEQUENCE_HELP);    
+   
+#endif  //#if defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 0
+#endif  //#if (defined OemExBootOrder_SUPPORT && OemExBootOrder_SUPPORT == 1) || (defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 1)
+
+#endif  //FORM_SET_GOTO
+
+
+#ifdef LEM_FORM_SET_ITEM
+        //
+        // Define controls to be added to the main page of the formset
+        //
+#if defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 1  
+    grayoutif  NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;   
+       
+    suppressif ideqval SMBIOS_MANUFACTURE_MODE.ManufactureMode == 1; 
+        oneof varid  = SETUP_DATA.FirstBootDevice,
+            prompt      = STRING_TOKEN(STR_FIRST_BOOT_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = LEM_SETUP_DEFAULT_FIRST_BOOT_DEVICE,
+            option text = STRING_TOKEN(STR_NETWORK_BOOT_OPTIONS), value = EX_NETWORK_OPTION, flags = RESET_REQUIRED | MANUFACTURING;
+            option text = STRING_TOKEN(STR_SATA_BOOT_OPTIONS), value = EX_SATA_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_M2_DRIVE_BOOT_OPTIONS), value = EX_M2_DRIVE_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_PCIE_DRIVE_BOOT_OPTIONS), value = EX_PCIE_DRIVE_OPTION, flags = RESET_REQUIRED;
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)
+            option text = STRING_TOKEN(STR_VMD_DRIVE_BOOT_OPTIONS), value = EX_VMD_DRIVE_OPTION, flags = RESET_REQUIRED;
+#endif
+            option text = STRING_TOKEN(STR_USB_HDD_BOOT_OPTIONS), value = EX_USB_HDD_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_USB_CDROM_BOOT_OPTIONS), value = EX_USB_CDROM_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_BOOT_ORDER_BOOT_OPTIONS), value = EX_BOOT_ORDER_OPTION, flags = RESET_REQUIRED;
+        endoneof;
+        
+        suppressif NOT ideqval SETUP_DATA.FirstBootDevice == EX_SATA_OPTION; 
+        oneof varid  = SETUP_DATA.FirstSATADevice,
+            prompt      = STRING_TOKEN(STR_FIRST_SATA_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval PORT_PRESENT_VAR.Present[1] == 0;
+                option text = STRING_TOKEN(STR_SATA_1_OPTIONS), value = 1, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[2] == 0;
+                option text = STRING_TOKEN(STR_SATA_2_OPTIONS), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[3] == 0;
+                option text = STRING_TOKEN(STR_SATA_3_OPTIONS), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[4] == 0;
+                option text = STRING_TOKEN(STR_SATA_4_OPTIONS), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[5] == 0;
+                option text = STRING_TOKEN(STR_SATA_5_OPTIONS), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[6] == 0;
+                option text = STRING_TOKEN(STR_SATA_6_OPTIONS), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[7] == 0;
+                option text = STRING_TOKEN(STR_SATA_7_OPTIONS), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+        
+        suppressif NOT ideqval SETUP_DATA.FirstBootDevice == EX_NETWORK_OPTION; 
+        oneof varid  = SETUP_DATA.FirstNetworkDevice,
+            prompt      = STRING_TOKEN(STR_FIRST_NETWORK_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 1
+            option text = STRING_TOKEN(STR_NETWORK_1_OPTIONS), value = 1, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 2
+            option text = STRING_TOKEN(STR_NETWORK_2_OPTIONS), value = 2, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 3
+            option text = STRING_TOKEN(STR_NETWORK_3_OPTIONS), value = 3, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 4
+            option text = STRING_TOKEN(STR_NETWORK_4_OPTIONS), value = 4, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 5
+            option text = STRING_TOKEN(STR_NETWORK_5_OPTIONS), value = 5, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 6
+            option text = STRING_TOKEN(STR_NETWORK_6_OPTIONS), value = 6, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 7
+            option text = STRING_TOKEN(STR_NETWORK_7_OPTIONS), value = 7, flags = RESET_REQUIRED;
+#endif
+        endoneof;
+        endif;
+        
+        suppressif NOT ideqval SETUP_DATA.FirstBootDevice == EX_PCIE_DRIVE_OPTION; 
+        oneof varid  = SETUP_DATA.FirstPCIEDevice,
+            prompt      = STRING_TOKEN(STR_FIRST_PCIE_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[1].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[1].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_01), value = 1, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[2].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[2].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_02), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[3].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[3].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_03), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[4].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[4].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_04), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[5].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[5].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_05), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[6].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[6].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_06), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[7].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[7].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_07), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+        
+        suppressif NOT ideqval SETUP_DATA.FirstBootDevice == EX_M2_DRIVE_OPTION; 
+        oneof varid  = SETUP_DATA.FirstM2Device,
+            prompt      = STRING_TOKEN(STR_FIRST_M2_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[1].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[1].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_01), value = 1, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[2].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[2].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_02), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[3].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[3].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_03), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[4].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[4].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_04), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[5].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[5].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_05), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[6].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[6].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_06), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[7].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[7].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_07), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+        
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)        
+        suppressif NOT ideqval SETUP_DATA.FirstBootDevice == EX_VMD_DRIVE_OPTION; 
+        oneof varid  = SETUP_DATA.FirstVMDDevice,
+            prompt      = STRING_TOKEN(STR_FIRST_VMD_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval VMD_PRESENT_VAR.Present[1] == 0;
+                option text = STRING_TOKEN(STR_VMD_1_OPTIONS), value = 1, flags = RESET_REQUIRED;
+            endif;
+            suppressif ideqval VMD_PRESENT_VAR.Present[2] == 0;
+                option text = STRING_TOKEN(STR_VMD_2_OPTIONS), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[3] == 0;
+                option text = STRING_TOKEN(STR_VMD_3_OPTIONS), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[4] == 0;
+                option text = STRING_TOKEN(STR_VMD_4_OPTIONS), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[5] == 0;
+                option text = STRING_TOKEN(STR_VMD_5_OPTIONS), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[6] == 0;
+                option text = STRING_TOKEN(STR_VMD_6_OPTIONS), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[7] == 0;
+                option text = STRING_TOKEN(STR_VMD_7_OPTIONS), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+#endif
+        
+    endif;//suppressif ideqval SMBIOS_MANUFACTURE_MODE.ManufactureMode == 1;
+    
+    suppressif ideqval SMBIOS_MANUFACTURE_MODE.ManufactureMode == 0;
+        oneof varid  = SETUP_DATA.ManufacturingBootOptions,
+            prompt      = STRING_TOKEN(STR_MANUFACTURING_BOOT_OPTIONS),
+            help        = STRING_TOKEN(STR_MANUFACTURING_BOOT_OPTIONS_HELP),
+            default     = LEM_SETUP_DEFAULT_MANUFACTURING_BOOT_OPTIONS,
+            option text = STRING_TOKEN(STR_NETWORK_BOOT_OPTIONS), value = EX_NETWORK_OPTION, flags = RESET_REQUIRED | MANUFACTURING;
+            option text = STRING_TOKEN(STR_SATA_BOOT_OPTIONS), value = EX_SATA_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_M2_DRIVE_BOOT_OPTIONS), value = EX_M2_DRIVE_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_PCIE_DRIVE_BOOT_OPTIONS), value = EX_PCIE_DRIVE_OPTION, flags = RESET_REQUIRED;
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)
+            option text = STRING_TOKEN(STR_VMD_DRIVE_BOOT_OPTIONS), value = EX_VMD_DRIVE_OPTION, flags = RESET_REQUIRED;
+#endif
+            option text = STRING_TOKEN(STR_USB_HDD_BOOT_OPTIONS), value = EX_USB_HDD_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_USB_CDROM_BOOT_OPTIONS), value = EX_USB_CDROM_OPTION, flags = RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_BOOT_ORDER_BOOT_OPTIONS), value = EX_BOOT_ORDER_OPTION, flags = RESET_REQUIRED;
+        endoneof;
+    
+        suppressif NOT ideqval SETUP_DATA.ManufacturingBootOptions == EX_SATA_OPTION; 
+        oneof varid  = SETUP_DATA.ManufacturingSATAPriority,
+            prompt      = STRING_TOKEN(STR_FIRST_SATA_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval PORT_PRESENT_VAR.Present[1] == 0;
+                option text = STRING_TOKEN(STR_SATA_1_OPTIONS), value = 1, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[2] == 0;
+                option text = STRING_TOKEN(STR_SATA_2_OPTIONS), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[3] == 0;
+                option text = STRING_TOKEN(STR_SATA_3_OPTIONS), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[4] == 0;
+                option text = STRING_TOKEN(STR_SATA_4_OPTIONS), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[5] == 0;
+                option text = STRING_TOKEN(STR_SATA_5_OPTIONS), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[6] == 0;
+                option text = STRING_TOKEN(STR_SATA_6_OPTIONS), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PORT_PRESENT_VAR.Present[7] == 0;
+                option text = STRING_TOKEN(STR_SATA_7_OPTIONS), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+        
+        suppressif NOT ideqval SETUP_DATA.ManufacturingBootOptions == EX_NETWORK_OPTION; 
+        oneof varid  = SETUP_DATA.ManufacturingNetworkPriority,
+            prompt      = STRING_TOKEN(STR_FIRST_NETWORK_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 1
+            option text = STRING_TOKEN(STR_NETWORK_1_OPTIONS), value = 1, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 2
+            option text = STRING_TOKEN(STR_NETWORK_2_OPTIONS), value = 2, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 3
+            option text = STRING_TOKEN(STR_NETWORK_3_OPTIONS), value = 3, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 4
+            option text = STRING_TOKEN(STR_NETWORK_4_OPTIONS), value = 4, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 5
+            option text = STRING_TOKEN(STR_NETWORK_5_OPTIONS), value = 5, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 6
+            option text = STRING_TOKEN(STR_NETWORK_6_OPTIONS), value = 6, flags = RESET_REQUIRED;
+#endif
+#if defined MAX_NETWORK_NUMBER && MAX_NETWORK_NUMBER >= 7
+            option text = STRING_TOKEN(STR_NETWORK_7_OPTIONS), value = 7, flags = RESET_REQUIRED;
+#endif
+        endoneof;
+        endif;
+        
+        suppressif NOT ideqval SETUP_DATA.ManufacturingBootOptions == EX_PCIE_DRIVE_OPTION; 
+        oneof varid  = SETUP_DATA.ManufacturingPCIEPriority,
+            prompt      = STRING_TOKEN(STR_FIRST_PCIE_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[1].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[1].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_01), value = 1, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[2].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[2].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_02), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[3].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[3].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_03), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[4].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[4].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_04), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[5].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[5].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_05), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[6].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[6].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_06), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[7].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[7].M2Slot == 1  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_07), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+        
+        suppressif NOT ideqval SETUP_DATA.ManufacturingBootOptions == EX_M2_DRIVE_OPTION; 
+        oneof varid  = SETUP_DATA.ManufacturingM2Priority,
+            prompt      = STRING_TOKEN(STR_FIRST_M2_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[1].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[1].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_01), value = 1, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[2].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[2].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_02), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[3].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[3].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_03), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[4].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[4].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_04), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[5].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[5].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_05), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[6].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[6].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_06), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval PCIE_PORT_PRESENT_VAR.Port[7].Present == 0 OR 
+                       ideqval PCIE_PORT_PRESENT_VAR.Port[7].M2Slot == 0  ;
+                option text = STRING_TOKEN(STR_PCIE_SLOT_07), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+        
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)        
+        suppressif NOT ideqval SETUP_DATA.ManufacturingBootOptions == EX_VMD_DRIVE_OPTION; 
+        oneof varid  = SETUP_DATA.ManufacturingVMDPriority,
+            prompt      = STRING_TOKEN(STR_FIRST_VMD_DEVICE),
+            help        = STRING_TOKEN(STR_FIRST_BOOT_DEVICE_HELP),
+            default     = 0,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            suppressif ideqval VMD_PRESENT_VAR.Present[1] == 0;
+                option text = STRING_TOKEN(STR_VMD_1_OPTIONS), value = 1, flags = RESET_REQUIRED;
+            endif;
+            suppressif ideqval VMD_PRESENT_VAR.Present[2] == 0;
+                option text = STRING_TOKEN(STR_VMD_2_OPTIONS), value = 2, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[3] == 0;
+                option text = STRING_TOKEN(STR_VMD_3_OPTIONS), value = 3, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[4] == 0;
+                option text = STRING_TOKEN(STR_VMD_4_OPTIONS), value = 4, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[5] == 0;
+                option text = STRING_TOKEN(STR_VMD_5_OPTIONS), value = 5, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[6] == 0;
+                option text = STRING_TOKEN(STR_VMD_6_OPTIONS), value = 6, flags = RESET_REQUIRED;
+            endif
+            suppressif ideqval VMD_PRESENT_VAR.Present[7] == 0;
+                option text = STRING_TOKEN(STR_VMD_7_OPTIONS), value = 7, flags = RESET_REQUIRED;
+            endif
+        endoneof;
+        endif;
+#endif
+    
+    endif;//suppressif ideqval SMBIOS_MANUFACTURE_MODE.ManufactureMode == 0;
+    
+    endif;//grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;   
+    endif;//grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//USBBootSupport-->    
+    oneof varid     = SETUP_DATA.ReservedSetupData_Byte_0,
+        prompt      = STRING_TOKEN(STR_USB_BOOT_SUPPORT),
+        help        = STRING_TOKEN(STR_USB_BOOT_SUPPORT_HELP),
+        default     = LEM_SETUP_DEFAULT_USB_BOOT_SUPPORT,
+        option text = STRING_TOKEN(STR_ENABLED),    value = 1, flags = MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DISABLED),   value = 0, flags = RESET_REQUIRED;
+    endoneof;  
+//<--USBBootSupport   
+#endif  //#if defined ExBootSequence_SUPPORT && ExBootSequence_SUPPORT == 1 
+
+    SEPARATOR
+    
+#if defined CSM_SUPPORT && CSM_SUPPORT == 1
+    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT
+    grayoutif ideqval SETUP_DATA.LEMDeviceGuard == 1;
+#endif
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden >>*
+    suppressif TRUE; //Always hidden
+//-        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+//-            grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+//-                      ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+                oneof varid     = SETUP_DATA.CsmSupport, questionid = AUTO_ID(LEM_CSM_SUPPORT_KEY),
+                    prompt      = STRING_TOKEN(STR_LEM_CSM),
+                    help        = STRING_TOKEN(STR_LEM_CSM_HELP),
+                    default     = LEM_SETUP_DEFAULT_CSM_LAUNCH_POLICY,
+                    option text = STRING_TOKEN(STR_ENABLED),    value = 1, flags = MANUFACTURING | INTERACTIVE | RESET_REQUIRED;
+                    option text = STRING_TOKEN(STR_DISABLED),   value = 0, flags = INTERACTIVE | RESET_REQUIRED;
+                endoneof;
+//-            endif ;
+//-        endif ;
+    endif; //TRUE;//CSM Disable
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden <<*
+        
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT
+    endif;
+#endif
+    endif ; // ESCKeyPressFlag
+#endif  //#if defined CSM_SUPPORT && CSM_SUPPORT == 1
+
+
+    
+#if defined OemExBootOrder_SUPPORT && OemExBootOrder_SUPPORT == 1
+#if defined CSM_SUPPORT && CSM_SUPPORT == 1 
+    suppressif ideqval SETUP_DATA.CsmSupport == 0; //CSM Disable
+    grayoutif  NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+    oneof varid = SETUP_DATA.BootOptionFilter,
+            prompt      = STRING_TOKEN(STR_UEFI_BOOT_MODE),
+            help        = STRING_TOKEN(STR_UEFI_BOOT_MODE_HELP),
+            default     = LEM_SETUP_DEFAULT_BOOT_MODE,//
+            option text = STRING_TOKEN(STR_AUTOMATIC_STR), value = 0, flags = MANUFACTURING | RESET_REQUIRED; \
+            option text = STRING_TOKEN(STR_UEFI_ONLY_STR), value = 2, flags = RESET_REQUIRED; \
+            option text = STRING_TOKEN(STR_LEGACY_ONLY_STR), value = 1, flags = RESET_REQUIRED;
+    endoneof;
+    endif ;
+    endif;
+    endif; //  suppressif  ideqval SETUP_DATA.CsmSupport == 0; 
+    
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden >>-
+//-    suppressif ideqval SETUP_DATA.CsmSupport == 1; //CSM Enable
+//-        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//-        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//-        grayoutif ideqval SETUP_DATA.CsmSupport == 0;//CSM Disable
+//-        text
+//-            help   = STRING_TOKEN(STR_UEFI_BOOT_MODE_HELP),
+//-            text   = STRING_TOKEN(STR_UEFI_BOOT_MODE),
+//-            text   = STRING_TOKEN(STR_UEFI_ONLY_STR),
+//-            flags  = 0,
+//-            key    = 0;
+//-        endif;      
+//-        endif ;
+//-        endif ;
+//-    endif;
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden <<-
+    
+    suppressif ideqval SETUP_DATA.CsmSupport == 0 OR ideqval SETUP_DATA.BootOptionFilter == 1 OR ideqval SETUP_DATA.BootOptionFilter == 2;
+     grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+     grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+    oneof varid = SETUP_DATA.LNVBootPriority,
+            prompt      = STRING_TOKEN(STR_LNV_BOOT_PRIOR),
+            help        = STRING_TOKEN(STR_LNV_BOOT_PRIOR_HELP),
+            default     = LEM_SETUP_DEFAULT_LNV_BOOT_PRIOR,
+            option text = STRING_TOKEN(STR_LNV_UEFI), value = 0, flags = MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_LNV_LEGACY), value = 1, flags = RESET_REQUIRED;
+    endoneof;
+    endif ;
+    endif;
+    endif;  //  suppressif  ideqval SETUP_DATA.CsmSupport == 0; 
+#else
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden >>-
+//-        grayoutif TRUE;//CSM Disable
+//-        text
+//-            help   = STRING_TOKEN(STR_UEFI_BOOT_MODE_HELP),
+//-            text   = STRING_TOKEN(STR_UEFI_BOOT_MODE),
+//-            text   = STRING_TOKEN(STR_UEFI_ONLY_STR),
+//-            flags  = 0,
+//-            key    = 0;
+//-        endif;      
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden <<-
+        
+    suppressif TRUE;//CSM Disable
+    oneof varid = SETUP_DATA.LNVBootPriority,
+            prompt      = STRING_TOKEN(STR_LNV_BOOT_PRIOR),
+            help        = STRING_TOKEN(STR_LNV_BOOT_PRIOR_HELP),
+            option text = STRING_TOKEN(STR_LNV_UEFI), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_LNV_LEGACY), value = 1, flags = RESET_REQUIRED;
+    endoneof;
+    endif;
+    
+#endif  //#if defined CSM_SUPPORT && CSM_SUPPORT == 1 
+#endif  //#if defined OemExBootOrder_SUPPORT && OemExBootOrder_SUPPORT == 1
+
+#if defined MainPage_SUPPORT && MainPage_SUPPORT == 1
+        //SEPARATOR
+        suppressif TRUE;//ideqval SETUP_DATA.LEM_HIDE_ITEM == 0;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            oneof varid     = SETUP_DATA.SilentBoot,
+              prompt      = STRING_TOKEN(STR_QUIET_BOOT),
+              help        = STRING_TOKEN(STR_QUIET_BOOT_HELP),
+              default     = LEM_SETUP_DEFAULT_QUIET_BOOT,
+              option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = MANUFACTURING;
+              option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = 0;
+           endoneof;
+        endif ;
+        SUPPRESS_GRAYOUT_ENDIF  
+
+//        suppressif TRUE;
+//        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+//            numeric varid = TIMEOUT.Value,
+//                prompt    = STRING_TOKEN(STR_BOOT_TIMEOUT),
+//                help      = STRING_TOKEN(STR_BOOT_TIMEOUT_HELP),
+//                minimum   = 0x1,
+//                maximum   = 0xa,    //0xffff,   Lenovo request timeout range from 1-10
+//                step      = 1,
+//                default   = DEFAULT_BOOT_TIMEOUT,
+//            endnumeric;
+//        SUPPRESS_GRAYOUT_ENDIF  
+
+        suppressif TRUE;  //Always hidden this item.. 
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        oneof varid     = SETUP_DATA.QuickBoot,
+            prompt      = STRING_TOKEN(STR_QUICK_BOOT),
+            help        = STRING_TOKEN(STR_QUICK_BOOT_HELP),
+            default     = LEM_SETUP_DEFAULT_QUICK_BOOT,
+            option text = STRING_TOKEN(STR_ENABLED),    value = 1, flags = MANUFACTURING;
+            option text = STRING_TOKEN(STR_DISABLED),   value = 0, flags = 0;
+        endoneof;
+        endif ;
+        endif;
+        endif;
+        
+//        suppressif TRUE;  //Always hidden this item.. 
+//        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+//        oneof varid     = SETUP_DATA.OpromDisplay,
+//            prompt      = STRING_TOKEN(STR_OPROM_DISPLAY),
+//            help        = STRING_TOKEN(STR_OPROM_DISPLAY_HELP),
+//            option text = STRING_TOKEN(STR_ENABLED),    value = 1, flags = DEFAULT | MANUFACTURING;
+//            option text = STRING_TOKEN(STR_DISABLED),   value = 0, flags = 0;
+//        endoneof;
+//        endif;
+//        endif;
+
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        oneof varid     = SETUP_DATA.Numlock,
+            prompt      = STRING_TOKEN(STR_BOOTUP_NUMLOCK),
+            help        = STRING_TOKEN(STR_BOOTUP_NUMLOCK_HELP),
+            default     = LEM_SETUP_DEFAULT_BOOTUP_NUMLOCK,
+            option text = STRING_TOKEN(STR_BOOTUP_NUMLOCK_ON),  value = 1, flags = RESET_REQUIRED | MANUFACTURING;
+            option text = STRING_TOKEN(STR_BOOTUP_NUMLOCK_OFF), value = 0, flags = RESET_REQUIRED;
+        endoneof;
+        endif ;
+        endif;
+        
+
+//EP579031 There are 2 "Fast Boot" BIOS Item in Startup page. >>*
+//EIP567555 Startup Page Setup Layout >>++
+//Lenovo Fastboot Item
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER; //EIP576657 +
+        oneof varid = SETUP_DATA.LNVFastBoot,
+            prompt = STRING_TOKEN(STR_LNV_FAST_BOOT),
+            help = STRING_TOKEN(STR_LNV_FAST_BOOT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+        endoneof;
+        endif; //EIP576657  ++
+//EIP567555 Startup Page Setup Layout <<++
+//EP579031 There are 2 "Fast Boot" BIOS Item in Startup page. <<*
+        
+#endif  //#if defined MainPage_SUPPORT && MainPage_SUPPORT == 1
+
+#if defined ErrorMessage_SUPPORT && ErrorMessage_SUPPORT == 1
+        suppressif TRUE;//ideqval 
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            checkbox varid = SETUP_DATA.DiskError,
+                prompt    = STRING_TOKEN(STR_DISK_STRING),
+                help      = STRING_TOKEN(STR_DISK_STRING_HELP),
+                flags     = 0, 
+            endcheckbox;
+        endif ;
+        SUPPRESS_GRAYOUT_ENDIF  
+
+        suppressif TRUE;//ideqval
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        checkbox varid = SETUP_DATA.KbdError,
+            prompt    = STRING_TOKEN(STR_KBD_ERROR),
+            help      = STRING_TOKEN(STR_KBD_ERROR_HELP),
+            flags     = 0, 
+        endcheckbox;
+        endif ;
+        SUPPRESS_GRAYOUT_ENDIF
+#endif  //#if defined ErrorMessage_SUPPORT && ErrorMessage_SUPPORT == 1
+
+//EIP577850 [USI][Lenovo-AIO][M90a2] In Startup page, "USB Enumeration Delay" should be hidden >>-
+//-#if defined USBTimingEx_SUPPORT && USBTimingEx_SUPPORT == 1
+//-        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+//-        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+//-            oneof varid = SETUP_DATA.UsbTimingEX,
+//-                prompt      = STRING_TOKEN(STR_USB_TIMING_EX),
+//-                help        = STRING_TOKEN(STR_USB_TIMING_EX_HELP),
+//-                default     = LEM_SETUP_DEFAULT_USB_TIMING_EX,
+//-                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+//-                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+//-            endoneof;
+//-        endif ;
+//-        endif;  // grayout
+//-#endif  //#if defined USBTimingEx_SUPPORT && USBTimingEx_SUPPORT == 1
+//EIP577850 [USI][Lenovo-AIO][M90a2] In Startup page, "USB Enumeration Delay" should be hidden <<-
+
+#if defined LNV_LEGACY_TVT_SUPPORT && LNV_LEGACY_TVT_SUPPORT == 1
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+            //suppressif ideqval SETUP_DATA.OsOptimize==1;//  if OS Optimized Defaults is enable then this item hidden
+            oneof varid       = SETUP_DATA.STARTUP_OPTKEYDISP,
+                prompt      = STRING_TOKEN(STR_STARTUP_OPT_KEY_DISP),
+                help        = STRING_TOKEN(STR_STARTUP_OPT_KEY_DISP_HELP),
+                default     = LEM_SETUP_DEFAULT_STARTUP_OPT_KEY_DISP,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+             endoneof;   
+            //endif;    //suppressif  end
+            
+            suppressif ideqval SETUP_DATA.STARTUP_OPTKEYDISP==0;//  if Option Keys Display is disable then this item hidden    
+            oneof varid     = SETUP_DATA.STARTUP_OPTKEYDISPSTYLE,
+                prompt      = STRING_TOKEN(STR_STARTUP_OPT_KEY_DISP_STYLE),
+                help        = STRING_TOKEN(STR_STARTUP_OPT_KEY_DISP_STYLE_HELP),
+                default     = LEM_SETUP_DEFAULT_STARTUP_OPT_KEY_DISP_STYLE,
+                option text = STRING_TOKEN(STR_STARTUP_OKDS_NORMAL), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+                option text = STRING_TOKEN(STR_STARTUP_OKDS_LEGACY), value = 1, flags = RESET_REQUIRED;
+            endoneof;
+            endif;     //suppressif  end
+            
+            suppressif TRUE;
+            oneof varid     = SETUP_DATA.STARTUP_DEVMENUPROMPT,
+               prompt      = STRING_TOKEN(STR_STARTUP_DEV_MENU_PROMPT),
+               help        = STRING_TOKEN(STR_STARTUP_DEV_MENU_PROMPT_HELP),
+               default     = LEM_SETUP_DEFAULT_STARTUP_DEV_MENU_PROMPT,
+               option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | MANUFACTURING;
+               option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+            endoneof;
+            endif;    //suppressif TRUE;
+        endif ;
+        endif;
+#endif  //#if defined LNV_LEGACY_TVT_SUPPORT && LNV_LEGACY_TVT_SUPPORT == 1
+
+#if defined UpdateSerial_NUM_SUPPORT && UpdateSerial_NUM_SUPPORT == 1
+        suppressif TRUE;
+            oneof varid     = SETUP_DATA.Serial_Num_Style,
+                prompt      = STRING_TOKEN(STR_SERIAL_NUM_STYLE),
+                help        = STRING_TOKEN(STR_SERIAL_NUM_STYLE_HELP),
+                default     = LEM_SETUP_DEFAULT_SERIAL_NUM_STYLE,
+                option text = STRING_TOKEN(STR_CURRENT),    value = 0, flags = RESET_REQUIRED| MANUFACTURING;
+                option text = STRING_TOKEN(STR_MTM_TYPE_1), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_MTM_TYPE_2), value = 2, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_MTM_TYPE_1S),value = 3, flags = RESET_REQUIRED;
+            endoneof;
+        endif;
+#endif  //#if defined UpdateSerial_NUM_SUPPORT && UpdateSerial_NUM_SUPPORT == 1
+
+//LEM_Customized_PostLogo_MOD >>            
+        SEPARATOR 
+        
+            suppressif ideqval LNV_OEMLOGO_DATA.LogoCap == 0x0 OR 
+                       ideqval LNV_OEMLOGO_DATA.LogoCap == 0x2 OR
+                       ideqval LNV_OEMLOGO_DATA.LogoCap == 0x4 OR
+                       ideqval LNV_OEMLOGO_DATA.LogoCap == 0x6;
+            suppressif ideqval AMI_SETUP_FORMSET_VAR.Show == 0;
+            oneof varid     = SETUP_DATA.OEM_LOGO_FEATURE_SUPPORT,
+               prompt      = STRING_TOKEN(STR_OEM_LOGO_FEATURE_SUPPORT),
+               help        = STRING_TOKEN(STR_OEM_LOGO_FEATURE_SUPPORT_HELP),
+               default     = LEM_SETUP_DEFAULT_OEM_LOGO_FEATURE_SUPPORT,
+               option text = STRING_TOKEN(STR_DISABLED), value = 0x0, flags = RESET_REQUIRED | MANUFACTURING;
+               option text = STRING_TOKEN(STR_ENABLED), value = 0x1, flags = RESET_REQUIRED;
+            endoneof; 
+            //ryan122-E     
+            
+            //ryan122+
+            suppressif ideqval SETUP_DATA.OEM_LOGO_FEATURE_SUPPORT == 0;
+            oneof varid    = SETUP_DATA.OEM_LOGO_SUPPORT,
+               prompt      = STRING_TOKEN(STR_OEM_LOGO_SUPPORT),
+               help        = STRING_TOKEN(STR_OEM_LOGO_SUPPORT_HELP),
+               default     = LEM_SETUP_DEFAULT_OEM_LOGO_SUPPORT,
+               option text = STRING_TOKEN(STR_OEM_LOGO_BY_DEFAULT), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+               option text = STRING_TOKEN(STR_OEM_LOGO_BY_USER), value = 1, flags = RESET_REQUIRED;
+               option text = STRING_TOKEN(STR_OEM_LOGO_SLIDE_SHOW), value = 2, flags = RESET_REQUIRED;
+            endoneof; 
+            
+            suppressif ideqval SETUP_DATA.OEM_LOGO_SUPPORT == 0;
+            oneof varid    = SETUP_DATA.OEM_LOGO_RESOLUTION,
+               prompt      = STRING_TOKEN(STR_OEM_RESOLUTION_SUPPORT),
+               help        = STRING_TOKEN(STR_OEM_RESOLUTION_SUPPORT_HELP),
+               default     = LEM_SETUP_DEFAULT_OEM_RESOLUTION_SUPPORT,
+               option text = STRING_TOKEN(STR_OEM_RESOLUTION_AUTO), value = 0, flags = RESET_REQUIRED | MANUFACTURING;
+               option text = STRING_TOKEN(STR_OEM_RESOLUTION_800600), value = 1, flags = RESET_REQUIRED;
+            endoneof; 
+            endif;                 
+            
+            oneof varid    = SETUP_DATA.WINDOWS_BGRT_SUPPORT,
+               prompt      = STRING_TOKEN(STR_WINDOWS_BGRT_SUPPORT),
+               help        = STRING_TOKEN(STR_WINDOWS_BGRT_SUPPORT_HELP),
+               default     = LEM_SETUP_DEFAULT_WINDOWS_BGRT_SUPPORT,
+               option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | MANUFACTURING;
+               option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+            endoneof;
+            endif;
+            endif;
+            endif;//LNV_OEMLOGO_DATA.LogoCap == 0x0;   
+//LEM_Customized_PostLogo_MOD <<
+#endif  //FORM_SET_ITEM
+
+#endif // BOOT_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

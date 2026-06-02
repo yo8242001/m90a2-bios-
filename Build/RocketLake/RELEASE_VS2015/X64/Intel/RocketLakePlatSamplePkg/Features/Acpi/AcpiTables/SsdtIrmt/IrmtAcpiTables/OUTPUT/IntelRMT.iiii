@@ -1,0 +1,111 @@
+
+
+
+
+
+
+
+DefinitionBlock (
+  "IntelRMT.aml",
+  "SSDT",
+  0x01,
+  "Intel",
+  "IntelRMT",
+  0x1000
+  )
+  
+
+{
+External(\ADBG, MethodObj)
+External(P8XH, MethodObj) 
+External(IRMC, IntObj)
+
+
+  Scope(\_SB)
+  { 
+    Device (INSD)
+    {
+        Name (_HID, "INT3398")
+        Name (_CID, EISAID("PNP0C02"))
+        Name (_UID, 0x00)
+
+        Name (NBT1, 0) 
+        
+        
+        
+        
+        
+        
+
+        Method(GNSC, 0, NotSerialized)
+        {
+        
+        Store(IRMC, Local0)
+        P8XH(0,0xAA)
+        ADBG("GNSC: ")
+        ADBG(ToHexString(Local0))
+        
+        return (IRMC)
+        }
+
+        Method(GNSM, 0, Serialized)
+        {
+        Store(NBT1, Local0)
+        
+        P8XH(0,0x71)
+        ADBG("GNSM: ")
+        ADBG(ToHexString(Local0))
+        
+        Return (Local0)
+        }
+
+        Method(SNSM, 1, Serialized)
+        {
+        Store(Arg0, NBT1)
+        Store(NBT1, Local0)
+            Switch(ToInteger(Local0))
+            {
+                Case (0)
+                {
+                ADBG("case 0: ")
+                
+                
+                }
+                Case (1)
+                {
+                ADBG("case 1: ")
+                
+                
+                }
+                Case (2)
+                {
+                ADBG("case 2: ")
+                
+                
+                }
+                Case (3)
+                {
+                ADBG("case 3: ")
+                
+                
+                }
+                Case (4)
+                {
+                ADBG("case 4: ")
+                
+                
+                }
+
+            }
+
+        
+        P8XH(0,0x72)
+        ADBG("SNSM: ")
+        ADBG(ToHexString(Local0))
+        
+        }
+
+    } 
+
+  } 
+} 

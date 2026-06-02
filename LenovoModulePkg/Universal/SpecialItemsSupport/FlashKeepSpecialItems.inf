@@ -1,0 +1,72 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2009  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FlashKeepSpecialItems
+  FILE_GUID                      = DF662587-6186-4014-A055-2F051DC66000
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  LIBRARY_CLASS                  = FlashKeepSpecialItems
+ 
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]
+  FlashKeepSpecialItems.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  FlashLib
+  OEMEMLib
+  LEMBSPLib
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+  RocketLakePlatSamplePkg\PlatformPkg.dec #EIP573807 [USI][Lenovo-AIO][M90a-2][Internal] Keep special items' default on F9 & CMOS clear. 
+
+[Guids]
+  gLenovoGlobalVariableGuid
+#EIP590314 [Lenovo][USI][M90a-2] After BBR, some BIOS items are be changed to default. >>
+  gPchSetupVariableGuid
+  gAmiWrapperSetupVariableGuid
+#EIP590314 [Lenovo][USI][M90a-2] After BBR, some BIOS items are be changed to default. <<
+
+[Protocols]
+  gEfiLEMPostFlagSmmProtocolGuid
+
+
+

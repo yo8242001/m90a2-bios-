@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "EcrotCmdLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable EcrotCmdLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC >>++
+TOKEN
+    Name  = "ECROT_USED_WINDOWS"
+    Value  = "1"
+    Help  = "Main switch to ec windows1 sample code. If 2: Use Windows2 (Only support Nuvoton, more fast); 1: Use Windows1 (Support ITE/Nuvoton)."
+    TokenType = Integer
+    Range  = "0-2"
+    TargetH = Yes
+End
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC <<++
+
+INFComponent
+    Name  = "EcrotCmdLib"
+    File  = "EcrotCmdLib.inf"
+    Package  = "LenovoPkg"
+    Token = "EcrotCmdLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "EcrotCmdLib"
+    Instance = "LenovoPkg.EcrotCmdLib"
+End

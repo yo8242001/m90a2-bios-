@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "LEMCheckRecoverySample_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMCheckRecoverySample support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LEM_CHECK_RECOVERY_SAMPLE_DIR"
+End
+
+ELINK
+    Name  = "LEMCheckRecoverySample,"
+    Parent  = "IsRecovery"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+End
+
+ELINK
+    Name  = "$(LEM_CHECK_RECOVERY_SAMPLE_DIR)/LEMCheckRecoverySample.c"
+    Parent  = "AMI_CSP_PEI_SOURCES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+End
+
+ELINK
+    Name  = "$(LEM_CHECK_RECOVERY_SAMPLE_DIR)/LEMCheckRecoverySample.c"
+    Parent  = "AMI_CSP_DXE_SOURCES"
+    InvokeOrder = AfterParent
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+End

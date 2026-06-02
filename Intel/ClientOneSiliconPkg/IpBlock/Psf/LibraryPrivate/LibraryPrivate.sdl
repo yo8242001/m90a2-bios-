@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "Psf_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Psf LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiPsfLib"
+    File  = "PeiPsfLib/PeiPsfLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPsfLib"
+    Instance  = "ClientOneSiliconPkg.PeiPsfLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPsfPolicyLib"
+    File  = "PeiPsfPolicyLib/PeiPsfPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPsfPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiPsfPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPsfLibTgl"
+    File  = "PsfLib/PeiDxeSmmPsfLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PsfLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPsfLibTgl"
+End

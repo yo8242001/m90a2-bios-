@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "SA_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SystemAgent RefCode support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "CLIENT_SA_DIR"
+End
+
+#ELINK
+#    Name  = "gSaInfoProtocolGuid"
+#    Parent  = "AdditionalSetupProtocols"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "gMemInfoProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+#OUTPUTREGISTER
+#    Name  = "AmiHostbridgecommon"
+#    Path  = "Build"
+#    File  = "AmiHostbridgecommon.h"
+#    Template  = "Include/Register/Hostbridgecommon.h"
+#End

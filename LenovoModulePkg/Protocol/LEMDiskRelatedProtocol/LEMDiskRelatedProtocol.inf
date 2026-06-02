@@ -1,0 +1,77 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2009  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#{FEF722F6-90D6-471b-8B73-3C822C01146C}
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+#Generate
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = LEMDiskRelatedProtocol
+MODULE_TYPE = DXE_DRIVER
+LIBRARY_CLASS = LEMDiskRelatedProtocol
+FILE_GUID = FEF722F6-90D6-471b-8B73-3C822C01146C
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+LEMDiskRelatedProtocol.c
+
+[LibraryClasses]
+AmiDxeLib
+UefiDriverEntryPoint
+
+[Protocols]
+gEfiLEMSataPortOverrideProtocolGuid			
+gEfiLEMSataPortOverride2ProtocolGuid
+gEfiLEMDiskRelatedProtocolGuid
+gEfiLEMDiskRelated2ProtocolGuid
+gEfiDiskInfoProtocolGuid
+gAmiAhciBusProtocolGuid
+gEfiPciIoProtocolGuid
+gAmiIdeBusInitProtocolGuid
+gAmiNvmeControllerProtocolGuid
+gCollectBootInfoProtocolGuid
+gAmiHddSecurityProtocolGuid
+gAmiTcgStorageSecurityProtocolGuid
+
+[Guids]
+gLEMHddSecurityConfigVariableGuid
+
+[Packages]
+AmiModulePkg/AmiModulePkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+MdePkg/MdePkg.dec
+LenovoPkg/LenovoPkg.dec
+
+[Depex.common.DXE_DRIVER]
+gEfiLEMSataPortOverrideProtocolGuid
+
+

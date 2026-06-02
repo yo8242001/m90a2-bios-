@@ -1,0 +1,53 @@
+TOKEN
+	Name  = "WakeUp_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable WakeUp support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "CMOS_POWER_LOSS_FLAG"
+	Value  = "0xEC"
+	Help  = "OEM need to change it to no used CMOS offset;(0x72;0x73)"
+	TokenType = Integer
+	TargetH = Yes
+	Range  = "0x80 - 0xFF"
+End
+
+PATH
+	Name  = "WakeUp_DIR"
+	Help  = "Path to WakeUP module"
+End
+
+INFComponent
+	Name  = "CheckWakeUp"
+	File  = "CheckWakeUp.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "WakeUpInDxe"
+	File  = "WakeUpInDxe.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+	Name  = "PowerLossFun"
+	File  = "PowerLossFun.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "PEIM"
+End
+
+INFComponent
+	Name  = "RTCSingleWakeUpInPei"
+	File  = "RTCSingleWakeUpInPei.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "PEIM"
+End
+

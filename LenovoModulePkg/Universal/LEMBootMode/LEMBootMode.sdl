@@ -1,0 +1,36 @@
+TOKEN
+	Name  = "LEMBootMode_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMBootMode support in Project; Don't modify this value!!!"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LEM_BOOTMODE_DIR"
+End
+
+INFComponent
+    Name  = "LEMBootModeFlagPei"
+    File  = "LEMBootModeFlagPei.inf"
+    ModuleTypes  = "PEIM"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "LEMBootModeDxeSmm"
+    File  = "LEMBootModeDxeSmm.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "LEMBootModeFlagDxe"
+    File  = "LEMBootModeFlagDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

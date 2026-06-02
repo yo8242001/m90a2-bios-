@@ -1,0 +1,403 @@
+
+
+TOKEN   
+    Name  = "STYLE_SHADOW_SUPPORT"
+#   Value  = "1"
+    Value  = "0"
+    Help  = " To enable/disable shadow support"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TITLE_BGCOLOR"
+#   Value  = "(UINT8)(EFI_BACKGROUND_BLUE)"
+    Value  = "(UINT8)(EFI_BACKGROUND_BLACK)"
+    Help  = "Background Color of the Title bar frame."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+TOKEN
+    Name  = "TITLE_FGCOLOR"
+#   Value  = "(UINT8)(EFI_WHITE)"
+    Value  = "(UINT8)(EFI_LIGHTGRAY)"
+    Help  = "Foreground Color of the Title bar frame"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+TOKEN
+    Name  = "HELP_FGCOLOR"
+#   Value  = "(UINT8)(PAGE_FGCOLOR)"
+    Value  = "(UINT8)(EFI_BLACK)"
+    Help  = "Foreground Color of the Help Frame (Default PAGE_FGCOLOR)"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+TOKEN
+    Name  = "HELPTITLE_BGCOLOR"
+#   Value  = "(UINT8)(EFI_BACKGROUND_BLUE)"
+    Value  = "(UINT8)(EFI_BACKGROUND_LIGHTGRAY)"
+    Help  = "Background color of the Help Title Frame"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+TOKEN
+    Name  = "HELPTITLE_FGCOLOR"
+#   Value  = "(UINT8)(EFI_LIGHTGRAY)"
+    Value  = "(UINT8)(EFI_BLACK)"
+    Help  = "Foreground Color of the Help Title Frame"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+TOKEN
+    Name  = "NAV_BGCOLOR"
+#   Value  = "(UINT8)(PAGE_BGCOLOR)"
+    Value  = "(UINT8)(EFI_BACKGROUND_BLACK)"
+    Help  = "Background color of the Navigation Frame"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+TOKEN
+    Name  = "NAV_FGCOLOR"
+#   Value  = "(UINT8)(PAGE_FGCOLOR)"
+    Value  = "(UINT8)(EFI_LIGHTGRAY)"
+    Help  = "Foreground Color of the Navigation Frame"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "0x0-0x0f"
+End
+
+
+TOKEN
+    Name  = "============Style Full Tokens=============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "TSE_FULL_SCREEN_POST_SUPPORT"
+    Value  = "1"
+    Help  = "0 is DEFAULT.1 => To set (100 x 31) text mode in post if (100 x 31) is available. 0 => Don't try to set (100 x 31) text mode continue with what is available."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PAGEBORDER_FULL_H"
+    Value  = "STYLE_FULL_MAX_ROWS - 4"
+    Help  = "Vertical height of the page border: MAX_ROWS - TITLE_H - SUB_TITLE_H - NAV_H(2)"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FULL_HORIZONTAL_HELP_DIVIDER"
+    Value  = "4"
+    Help  = "Horizontal divider (border) position between Help and Navigation frame windows."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_FULL_X"
+    Value  = "FULL_VERTICAL_MAIN_DIVIDER+1"
+    Help  = "X-Coordinate position of the Help Title frame window"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_FULL_Y"
+    Value  = "FULL_HORIZONTAL_HELP_DIVIDER-1"
+    Help  = "Y-Coordinate position of the Help Title frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_FULL_W"
+    Value  = "PAGEBORDER_FULL_W-FULL_VERTICAL_MAIN_DIVIDER-2"
+    Help  = "Horizontal Width of the Help Title frame window"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_FULL_H"
+    Value  = "1"
+    Help  = "Vertical Height of the Help Title frame window"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_FULL_X"
+    Value  = "MAIN_FULL_X"
+    Help  = "X-Coordinate position of the Main Title frame window"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_FULL_Y"
+    Value  = "PAGEBORDER_FULL_Y+1"
+    Help  = "Y-Coordinate position of the Main Title frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_FULL_W"
+    Value  = "MAIN_FULL_W"
+    Help  = "Horizontal Width of the Main Title frame window"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_FULL_H"
+    Value  = "1"
+    Help  = "Vertical Height of the Main Title frame window"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_FULL_X"
+    Value  = "FULL_VERTICAL_MAIN_DIVIDER+1"
+    Help  = "X-Coordinate position of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_FULL_Y"
+    Value  = "FULL_HORIZONTAL_HELP_DIVIDER+1"
+    Help  = "Y-Coordinate position of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_FULL_W"
+    Value  = "PAGEBORDER_FULL_W-FULL_VERTICAL_MAIN_DIVIDER-2"
+    Help  = "Horizontal Width of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_FULL_H"
+    Value  = "PAGEBORDER_FULL_H-FULL_HORIZONTAL_HELP_DIVIDER-2"
+    Help  = "Vertical Height of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_FULL_X"
+    Value  = "0"
+    Help  = "X-Coordinate position of the Navigation frame window."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_FULL_Y"
+    Value  = "PAGEBORDER_FULL_Y+PAGEBORDER_FULL_H"
+    Help  = "Y-Coordinate position of the Navigation frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_FULL_W"
+    Value  = "STYLE_FULL_MAX_COLS"
+    Help  = "Horizontal Width of the Navigation frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_FULL_H"
+    Value  = "2"
+    Help  = "Vertical Height of the Navigation frame window."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "============STYLE STD SETTINGS=============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "HORIZONTAL_HELP_DIVIDER"
+    Value  = "4"
+    Help  = "Horizontal divider (border) position between Help and Navigation frame windows."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PAGEBORDER_H"
+    Value  = "STYLE_STD_MAX_ROWS - 4"
+    Help  = "Vertical height of the page border."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_X"
+    Value  = "PAGEBORDER_X+1"
+    Help  = "X-Coordinate position of the Main frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_Y"
+    Value  = "PAGEBORDER_Y+1"
+    Help  = "Y-Coordinate position of the Main frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_W"
+    Value  = "VERTICAL_MAIN_DIVIDER - 2"
+    Help  = "Horizontal Width of the Main frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTITLE_H"
+    Value  = "1"
+    Help  = "Vertical Height of the Main frame window."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_X"
+    Value  = "VERTICAL_MAIN_DIVIDER+1"
+    Help  = "X-Coordinate position of the Help Title frame window"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_Y"
+    Value  = "HORIZONTAL_HELP_DIVIDER-1"
+    Help  = "Y-Coordinate position of the Help Title frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_W"
+    Value  = "PAGEBORDER_W-VERTICAL_MAIN_DIVIDER-2"
+    Help  = "Horizontal Width of the Help Title frame window"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELPTITLE_H"
+    Value  = "1"
+    Help  = "Vertical Height of the Help Title frame window"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_X"
+    Value  = "VERTICAL_MAIN_DIVIDER+1"
+    Help  = "X-Coordinate position of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_Y"
+    Value  = "HORIZONTAL_HELP_DIVIDER+1"
+    Help  = "Y-Coordinate position of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_W"
+    Value  = "PAGEBORDER_W-VERTICAL_MAIN_DIVIDER-2"
+    Help  = "Horizontal Width of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HELP_H"
+    Value  = "PAGEBORDER_H-HORIZONTAL_HELP_DIVIDER-2"
+    Help  = "Vertical Height of the Help frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_X"
+    Value  = "0"
+    Help  = "X-Coordinate position of the Navigation frame window."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_Y"
+    Value  = "PAGEBORDER_Y+PAGEBORDER_H"
+    Help  = "Y-Coordinate position of the Navigation frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_W"
+    Value  = "STYLE_MAX_COLS"
+    Help  = "Horizontal Width of the Navigation frame window."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NAV_H"
+    Value  = "2"
+    Help  = "Vertical Height of the Navigation frame window."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "STYLE_CLEAR_SCREEN_COLOR"
+    Value  = "((UINT8)(EFI_BACKGROUND_BLACK | EFI_WHITE))"
+    Help  = "Background color of the Help Title Frame"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EFI_BACKGROUND_WHITE"
+    Value  = "((UINT8)(EFI_WHITE << 4))"
+    Help  = "Background color of the Help Title Frame"
+    TokenType = Expression
+    TargetH = Yes
+End

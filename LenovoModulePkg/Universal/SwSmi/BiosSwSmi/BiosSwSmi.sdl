@@ -1,0 +1,108 @@
+TOKEN
+	Name  = "BiosSwSmi_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable BiosSwSmi support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "BiosSwSmi_DIR"
+End
+
+TOKEN
+	Name  = "NVRAM_RELATED_SW_SMI_VALUE"
+	Value  = "0x534D0040"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PASSWORD_RELATED_SW_SMI_VALUE"
+	Value  = "0x534D0140"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "ASSETID_RELATED_SW_SMI_VALUE"
+	Value  = "0x534D0240"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "ROM_IMAGE_RELATED_SW_SMI_VALUE"
+	Value  = "0x534D0340"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "ALGORITHM_RELATED_SW_SMI_VALUE"
+	Value  = "0x534D0540"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "MICROCODE_UPDATE_SW_SMI_VALUE"
+	Value  = "0x534D0640"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "CLEAR_MFGDONE_SW_SMI_VALUE"
+	Value  = "0x534D0740"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "ROMHOL_LOGO_SW_SMI_VALUE"
+	Value  = "0x534D0840"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_GAMING_RELATED_SW_SMI_VALUE"
+    Value  = "0x534D0B40"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GetSetSysManuSetting_SW_SMI_VALUE"
+    Value  = "0x534d3220"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GET_BIOS_FLAG_SW_SMI_VALUE"
+    Value  = "0x534D0C40"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+	Name  = "$(NVRAM_RELATED_SW_SMI_VALUE), $(PASSWORD_RELATED_SW_SMI_VALUE),$(ASSETID_RELATED_SW_SMI_VALUE),$(ROM_IMAGE_RELATED_SW_SMI_VALUE), $(ALGORITHM_RELATED_SW_SMI_VALUE), $(MICROCODE_UPDATE_SW_SMI_VALUE), $(CLEAR_MFGDONE_SW_SMI_VALUE), $(ROMHOL_LOGO_SW_SMI_VALUE),$(GetSetSysManuSetting_SW_SMI_VALUE),$(GET_BIOS_FLAG_SW_SMI_VALUE),"
+	Parent  = "OEM_SWSMI_VALUES_LIST"
+	InvokeOrder = AfterParent
+End
+

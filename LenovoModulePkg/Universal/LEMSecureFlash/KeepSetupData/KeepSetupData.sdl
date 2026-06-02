@@ -1,0 +1,39 @@
+TOKEN
+	Name  = "KeepSetupData_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable KeepSetupData support in Project"
+End
+
+PATH
+    Name  = "LEM_KEEP_SETUP_DATA_DIR"
+    Help  = "Path to lenovo keep setup data when  flash"
+End
+
+ELINK
+	Name  = "BeforeSecureFlashStoreSetupFunction,"
+	Parent  = "SMIFlashPreUpdateList"
+	InvokeOrder = BeforeParent
+End
+
+ELINK
+	Name  = "AfterSecureFlashReStoreSetupFunction,"
+	Parent  = "SMIFlashEndUpdateList"
+	InvokeOrder = BeforeParent
+End
+
+INFComponent
+	Name  = "KeepSetupData"
+	File  = "KeepSetupDataDxe.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.KeepSetupData"
+    Override  = "AmiModulePkg.SMIFlash"
+End

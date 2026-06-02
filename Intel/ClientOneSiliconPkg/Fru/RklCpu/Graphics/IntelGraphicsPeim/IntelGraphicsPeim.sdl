@@ -1,0 +1,118 @@
+TOKEN
+    Name  = "IntelGraphicsPeim_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IntelGraphicsPeim support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "IntelGraphicsPeim"
+    File  = "../../../../../../Build/IntelGraphicsPeim.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "IntelGraphicsPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "ClientOneSiliconPkg.IntelGraphicsPeim"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "IntelGraphicsPeimCml"
+    File  = "../../../../../../Build/IntelGraphicsPeimCml.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "IntelGraphicsPeimCml"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "ClientOneSiliconPkg.IntelGraphicsPeimCml"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "IntelGraphicsPeim"
+    File  = "../../../../../../Build/IntelGraphicsPeim.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "Pcd_Pei_Display_Enable" "=" "1"
+End
+
+INFComponent
+    Name  = "IntelGraphicsPeimCml"
+    File  = "../../../../../../Build/IntelGraphicsPeimCml.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "Pcd_Pei_Display_Enable" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_SOURCE"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeim.efi"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_SOURCE_CML"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeimCml.efi"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_DPX_SOURCE"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeim.dxs"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "INTEL_GRAPHICS_PEIM_DPX_SOURCE_CML"
+    Value = "../Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/IntelGraphicsPeim/Binaries/IntelGraphicsPeimCml.dxs"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "IntelGraphicsPeim"
+    Path  = "Build"
+    File  = "IntelGraphicsPeim.inf"
+    Template  = "Binaries/IntelGraphicsPeim.txt"
+End
+
+OUTPUTREGISTER
+    Name  = "IntelGraphicsPeimCml"
+    Path  = "Build"
+    File  = "IntelGraphicsPeimCml.inf"
+    Template  = "Binaries/IntelGraphicsPeimCml.txt"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"    
+End
+
+TOKEN
+    Name  = "AMI_PEIM_LOGO_BIN_FILE"
+    Value  = "AmiTsePkg/Core/em/AMITSE/SmLogo.bmp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "PeiLogoFdfFileStatements"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    FILE_Stmt  = "Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/IntelGraphicsPeim/PeiLogoFdfFileStatements.txt"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

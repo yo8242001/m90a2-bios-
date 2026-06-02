@@ -1,0 +1,44 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiRtErrorLoggingLib
+  FILE_GUID                      = 99605b20-84df-4327-ad91-ce78d08357ba 
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiRtErrorLoggingLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiRtErrorLoggingLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  PciLib
+  IoLib
+  PmcPrivateLib
+  AmiChipsetIoLib
+  AmiCmosLib
+  CpuPlatformLib

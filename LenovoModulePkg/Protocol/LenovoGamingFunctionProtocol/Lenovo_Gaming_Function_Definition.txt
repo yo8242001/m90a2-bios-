@@ -1,0 +1,165 @@
+
+//<AMI_PHDR_START>
+//---------------------------------------------------------------------------
+// Procedure:   GetBiosInfoCPUInfo/GetBiosInfoGPUInfo/GetBiosInfoBiosVersionInfo/GetBiosInfoSNInfo
+//
+// Description: Get the title string and value string of 4 BIOS info items to be displayed on CustomFrontPage.
+//			
+//
+// Input:	CHAR16 **TitleStr   ---- For passing the address of title string. For example: CPU
+//			CHAR16 **InfoStr   ---- For passing the address of info content string. For example: CLCN12WW.dgpu
+//
+//			For example: 	*TitleStr = HiiGetString(INVALID_HANDLE, STR_CUSTOMFRONTPAGE_BIOSINFO_GPU_TEXT);
+//							*InfoStr = (CHAR16 *)L"CLCN12WW.dgpuGPU";
+//
+// Output:	EFI_STATUS ---- EFI_UNSUPPORTED if failed or either one of strings can't be provided. 
+//							EFI_SUCCESS if both strings are obtained successfully.
+//
+//---------------------------------------------------------------------------
+//<AMI_PHDR_END>
+EFI_STATUS GetBiosInfoCPUInfo(CHAR16 **TitleStr, CHAR16 **InfoStr);
+EFI_STATUS GetBiosInfoGPUInfo(CHAR16 **TitleStr, CHAR16 **InfoStr);
+EFI_STATUS GetBiosInfoBiosVersionInfo(CHAR16 **TitleStr, CHAR16 **InfoStr);
+EFI_STATUS GetBiosInfoSNInfo(CHAR16 **TitleStr, CHAR16 **InfoStr);
+
+
+//<AMI_PHDR_START>
+//---------------------------------------------------------------------------
+// Procedure:   GetPerformanceMode
+//
+// Description: Get the value of current performance mode
+//			
+//
+// Input:	UINT16 *Val   ---- For passing the address of performance mode value. Value range: 1 to 4 as the following defines:
+//								#define PERORMANCE_MODE_INTELLIGENT     1
+//								#define PERORMANCE_MODE_PERFORMANCE     2
+//								#define PERORMANCE_MODE_SAVING          3
+//								#define PERORMANCE_MODE_FULLSPEED       4
+//
+//
+// Output:	EFI_STATUS ---- EFI_UNSUPPORTED if failed or the value can't be provided. Val would keep as 0.
+//							EFI_SUCCESS if both strings are obtained successfully.
+//
+//---------------------------------------------------------------------------
+//<AMI_PHDR_END>
+EFI_STATUS GetPerformanceMode(UINT8 *Val):
+
+//<AMI_PHDR_START>
+//---------------------------------------------------------------------------
+// Procedure:   SetPerformanceMode
+//
+// Description: Set the value of current performance mode .
+//              Add one to the current Performance Mode value each time this 
+//              function is called . 
+//              If 4 is the current mode value ,  1 will be the next value 
+//              once SetPerformanceMode is called.
+//          
+//              Value range: 1 to 4 as the following defines:
+//                              #define PERORMANCE_MODE_INTELLIGENT     1
+//                              #define PERORMANCE_MODE_PERFORMANCE     2
+//                              #define PERORMANCE_MODE_SAVING          3
+//                              #define PERORMANCE_MODE_FULLSPEED       4
+//
+//
+// Output:  EFI_STATUS ---- EFI_UNSUPPORTED if failed or the value can't be provided. Val would keep as 0.
+//                          EFI_SUCCESS if both strings are obtained successfully.
+//
+//---------------------------------------------------------------------------
+//<AMI_PHDR_END>
+EFI_STATUS SetPerformanceMode():
+
+
+//<AMI_PHDR_START>
+//---------------------------------------------------------------------------
+// Procedure:   GetCPUValue/GetRAMValue/GetLEDValue
+//
+// Description: Get the latest value of the radio item to update the item display on the screen.
+//			
+//
+// Input:	UINT16 *Val   ---- For passing the value of the specified radio item. 
+//								Value starts from 0. 
+//								If radio item count is 2, value of each option would be 0 or 1. 
+//								If radio item count is 5, option values would be 0 1 2 3 or 4.
+//
+//
+// Output:	EFI_STATUS ---- ERROR STATUS if failed or the value can't be provided.
+//							EFI_SUCCESS if the latest value obtained successfully.
+//
+//---------------------------------------------------------------------------
+//<AMI_PHDR_END>
+EFI_STATUS GetCPUValue(UINT16 *Val);
+EFI_STATUS GetRAMValue(UINT16 *Val);
+EFI_STATUS GetLEDValue(UINT16 *Val);
+
+
+
+//<AMI_PHDR_START>
+//---------------------------------------------------------------------------
+// Procedure:   GetCPUDataSrcStruct/GetRAMDataSrcStruct/GetLEDDataSrcStruct
+//
+// Description: Get the data for setting the radio items' data structure. What it needs is the option count and the
+//				text description of each option.
+//			
+//
+// Input:	UINT16 *OptionCount ---- Option count. For example, if the radio item has 2 options, set it to 2 --- *OptionCount = 2;
+//			UINT16 **OptionStrToken ---- The string token of each option's description. For example:
+//                                      UINT16 *OptionStr = (UINT16*)AllocateZeroPool(2 *sizeof(UINT16));
+//                                      OptionStr[0] = STRING_TOKEN(STR_000);
+//                                      OptionStr[1] = STRING_TOKEN(STR_111);
+//                                      *OptionStrToken = OptionStr;
+//
+//
+// Output:	EFI_STATUS ---- ERROR STATUS if failed or the value can't be provided.
+//							EFI_SUCCESS if both count and strings are obtained successfully.
+//
+//---------------------------------------------------------------------------
+//<AMI_PHDR_END>
+EFI_STATUS GetCPUDataSrcStruct(UINT16 *OptionCount, UINT16 **OptionStrToken);
+EFI_STATUS GetRAMDataSrcStruct(UINT16 *OptionCount, UINT16 **OptionStrToken);
+EFI_STATUS GetLEDDataSrcStruct(UINT16 *OptionCount, UINT16 **OptionStrToken);
+
+
+
+//<AMI_PHDR_START>
+//---------------------------------------------------------------------------
+// Procedure:   SetCPUValue/SetRAMValue/SetLEDValue
+//
+// Description: Receive and store the selection of the radio item chosen by user. Expect to do the corresponding action of the chosen option here.
+//			
+//
+// Input:	UINT16 Val   ---- For passing the value of the selected radio item. 
+//								Value starts from 0. 
+//								If radio item count is 2, value of each option would be 0 or 1. 
+//								If radio item count is 5, option values would be 0 1 2 3 or 4.
+//
+//
+// Output:	EFI_STATUS ---- ERROR STATUS if failed or the value can't be provided.
+//							EFI_SUCCESS if the value is stored successfully.
+//
+//---------------------------------------------------------------------------
+//<AMI_PHDR_END>
+EFI_STATUS SetCPUValue(UINT16 Value);
+EFI_STATUS SetRAMValue(UINT16 Value);
+EFI_STATUS SetLEDValue(UINT16 Value);
+
+
+//
+//---------------------------------------------------------------------------
+// To setup functions for checkbox radio item, you need to setup 3 functions:
+// 1. GetValue function: GetCPUValue/GetRAMValue/GetLEDValue
+// 2. GetDataSrcStruct function: GetCPUDataSrcStruct/GetRAMDataSrcStruct/GetLEDDataSrcStruct
+// 3. SetValue function: SetCPUValue/SetRAMValue/SetLEDValue
+//
+// please refer [LenovoGamingCpu.c] for sample codes.
+//
+// ==Code Flow==
+// At first entry ---------
+// 1. [GetDataSrcStruct] It is to setup the option count and string texts of the radio item. 
+// 2. [GetValue] It is used to get the default selection value for CPU radio item.
+// When user click on the radio to choose a new option ---------
+// 1. [SetValue] You will get the user's selection here. Update the selection value. Maybe do the corresponding function for each option depending on your need.
+// 2. [GetValue] Please pass the updated selection value received in SetCPUValue back to let ESA refresh the radio item.
+//---------------------------------------------------------------------------
+//
+
+[END]

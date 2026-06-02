@@ -1,0 +1,98 @@
+ RomLayoutDxe
+
+ Timestamp is 69fc304b (Thu May  7 14:25:15 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000060H .text                   CODE
+ 0001:00000060 000007a2H .text$mn                CODE
+ 0002:00000000 00000080H .data                   DATA
+ 0002:00000080 00000020H .rdata                  DATA
+ 0002:000000a0 00000058H .bss                    DATA
+ 0002:000000f8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000000a8H .pdata                  DATA
+ 0004:00000000 00000080H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000000280     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002c0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       _ModuleEntryPoint          00000000000002e0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000007c       ProcessLibraryConstructorList 00000000000002fc f   RomLayoutDxe:AutoGen.obj
+ 0001:000001e4       ProcessModuleEntryPointList 0000000000000464 f   RomLayoutDxe:AutoGen.obj
+ 0001:000002e0       DxeGetRomLayout            0000000000000560 f   RomLayoutDxe:RomLayoutDxe.obj
+ 0001:0000039c       DxePublishFv               000000000000061c f   RomLayoutDxe:RomLayoutDxe.obj
+ 0001:00000478       DxePublishFvArea           00000000000006f8 f   RomLayoutDxe:RomLayoutDxe.obj
+ 0001:000004ec       ProcessFvBeforePublishingHook 000000000000076c f   RomLayoutDxe:RomLayoutDxe.obj
+ 0001:0000053c       ReportFvBdsCallback        00000000000007bc f   RomLayoutDxe:RomLayoutDxe.obj
+ 0001:00000624       EfiGetSystemConfigurationTable 00000000000008a4 f   UefiLib:UefiLib.obj
+ 0001:00000684       GetHobList                 0000000000000904 f   DxeHobLib:HobLib.obj
+ 0001:000006b4       GetFirstGuidHob            0000000000000934 f   DxeHobLib:HobLib.obj
+ 0001:00000700       AmiPublishFvArea           0000000000000980 f   DxeAmiRomLayoutLib:DxeAmiRomLayoutLib.obj
+ 0001:0000073c       AmiGetNextRomArea          00000000000009bc f   DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0001:0000076c       AllocatePool               00000000000009ec f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000007a0       InternalAllocateCopyPool   0000000000000a20 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0002:00000000       gAmiRecoveryImageHobGuid   0000000000000aa0     RomLayoutDxe:AutoGen.obj
+ 0002:00000010       gAmiRomLayoutGuid          0000000000000ab0     RomLayoutDxe:AutoGen.obj
+ 0002:00000020       AmiRomLayoutProtocolGuid   0000000000000ac0     RomLayoutDxe:AutoGen.obj
+ 0002:00000030       gEfiHobListGuid            0000000000000ad0     RomLayoutDxe:AutoGen.obj
+ 0002:00000040       gEfiDxeServicesTableGuid   0000000000000ae0     RomLayoutDxe:AutoGen.obj
+ 0002:00000050       AmiRomLayoutProtocol       0000000000000af0     RomLayoutDxe:RomLayoutDxe.obj
+ 0002:000000a0       DxeProcessFvBeforePublishingList 0000000000000b40     RomLayoutDxe:RomLayoutDxe.obj
+ 0002:000000b0       gST                        0000000000000b50     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000b8       gBS                        0000000000000b58     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000c0       gImageHandle               0000000000000b60     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000c8       mHobList                   0000000000000b68     DxeHobLib:HobLib.obj
+ 0002:000000d0       gDS                        0000000000000b70     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:000000d8       gAmiRomLayoutSize          0000000000000b78     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:000000dc       gAmiRomLayoutVersion       0000000000000b7c     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:000000e0       gAmiRomAreaSize            0000000000000b80     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:000000e8       gAmiRomLayout              0000000000000b88     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:000000f0       gAmiRomLayoutEnd           0000000000000b90     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+
+ entry point at        0001:00000060
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000029a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              00000000000002aa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 00000000000002b3     BaseMemoryLibRepStr:CopyMem.obj
+ 0002:00000068       BdsConnectDriversProtocolGuid 0000000000000b08     RomLayoutDxe:RomLayoutDxe.obj
+ 0002:000000a8       BdsEvent                   0000000000000b48     RomLayoutDxe:RomLayoutDxe.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000000c40     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000000c4c     RomLayoutDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000000c58     RomLayoutDxe:AutoGen.obj
+ 0003:00000024       $pdata$DxeGetRomLayout     0000000000000c64     RomLayoutDxe:RomLayoutDxe.obj
+ 0003:00000030       $pdata$DxePublishFv        0000000000000c70     RomLayoutDxe:RomLayoutDxe.obj
+ 0003:0000003c       $pdata$DxePublishFvArea    0000000000000c7c     RomLayoutDxe:RomLayoutDxe.obj
+ 0003:00000048       $pdata$ProcessFvBeforePublishingHook 0000000000000c88     RomLayoutDxe:RomLayoutDxe.obj
+ 0003:00000054       $pdata$ReportFvBdsCallback 0000000000000c94     RomLayoutDxe:RomLayoutDxe.obj
+ 0003:00000060       $pdata$EfiGetSystemConfigurationTable 0000000000000ca0     UefiLib:UefiLib.obj
+ 0003:0000006c       $pdata$GetHobList          0000000000000cac     DxeHobLib:HobLib.obj
+ 0003:00000078       $pdata$GetFirstGuidHob     0000000000000cb8     DxeHobLib:HobLib.obj
+ 0003:00000084       $pdata$AmiPublishFvArea    0000000000000cc4     DxeAmiRomLayoutLib:DxeAmiRomLayoutLib.obj
+ 0003:00000090       $pdata$AllocatePool        0000000000000cd0     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000009c       $pdata$InternalAllocateCopyPool 0000000000000cdc     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000000d00     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$GetFirstGuidHob    0000000000000d00     DxeHobLib:HobLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000000d08     RomLayoutDxe:AutoGen.obj
+ 0004:0000001c       $unwind$ProcessModuleEntryPointList 0000000000000d1c     RomLayoutDxe:AutoGen.obj
+ 0004:00000024       $unwind$DxeGetRomLayout    0000000000000d24     RomLayoutDxe:RomLayoutDxe.obj
+ 0004:00000024       $unwind$ProcessFvBeforePublishingHook 0000000000000d24     RomLayoutDxe:RomLayoutDxe.obj
+ 0004:00000034       $unwind$DxePublishFv       0000000000000d34     RomLayoutDxe:RomLayoutDxe.obj
+ 0004:00000048       $unwind$DxePublishFvArea   0000000000000d48     RomLayoutDxe:RomLayoutDxe.obj
+ 0004:00000054       $unwind$ReportFvBdsCallback 0000000000000d54     RomLayoutDxe:RomLayoutDxe.obj
+ 0004:00000064       $unwind$EfiGetSystemConfigurationTable 0000000000000d64     UefiLib:UefiLib.obj
+ 0004:0000006c       $unwind$AllocatePool       0000000000000d6c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000006c       $unwind$GetHobList         0000000000000d6c     DxeHobLib:HobLib.obj
+ 0004:0000006c       $unwind$AmiPublishFvArea   0000000000000d6c     DxeAmiRomLayoutLib:DxeAmiRomLayoutLib.obj
+ 0004:00000074       $unwind$InternalAllocateCopyPool 0000000000000d74     UefiMemoryAllocationLib:MemoryAllocationLib.obj

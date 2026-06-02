@@ -1,0 +1,44 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  DxeWifiAutoCnctMiscLib.inf
+##
+
+[Defines]
+    INF_VERSION       = 0x00010005
+    BASE_NAME         = DxeWifiAutoCnctMiscLib
+    FILE_GUID         = 2EB79F89-BFA2-4854-A6DE-13F3F35D3DE8
+    MODULE_TYPE       = DXE_DRIVER
+    VERSION_STRING    = 1.0
+    LIBRARY_CLASS     = WifiAutoCnctMiscLib | DXE_DRIVER UEFI_DRIVER
+
+[Sources]
+    DxeWifiAutoCnctMiscLib.c
+    DxeWifiAutoCnctMiscLib.h
+
+[Packages]
+    AmiModulePkg/AmiModulePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+
+[LibraryClasses]
+    DebugLib
+    UefiLib
+    PrintLib
+
+[BuildOptions]
+    MSFT:DEBUG_*_*_CC_FLAGS = /Z7 /Gm-
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

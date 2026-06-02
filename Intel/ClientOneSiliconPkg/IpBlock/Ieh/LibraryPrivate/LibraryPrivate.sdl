@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "Ieh_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Ieh LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiIehInitLib"
+    File  = "PeiIehInitLib/PeiIehInitLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiIehInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiIehInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiIehPolicyLib"
+    File  = "PeiIehPolicyLib/PeiIehPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiIehPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiIehPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiIehPolicyLibNull"
+    File  = "PeiIehPolicyLibNull/PeiIehPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End

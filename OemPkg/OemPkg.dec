@@ -1,0 +1,43 @@
+################################################################################
+#
+# Defines Section - statements that will be processed to create a Makefile.
+#
+################################################################################
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = OemPkg
+  PACKAGE_GUID                   = 9C52B58A-5BF4-4af8-BB04-2F85C4EFDD06
+  PACKAGE_VERSION                = 0.1
+
+################################################################################
+#
+# Include Section - list of Include Paths that are provided by this package.
+#                   Comments are used for Keywords and Module Types.
+#
+# Supported Module Types: 
+#  SEC PEIM DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER DXE_SAL_DRIVER UEFI_DRIVER
+#
+################################################################################
+[Includes]
+  Include
+  
+[LibraryClasses]
+  ##  @libraryclass  Provides a library function to get a DXE driver name
+  ##
+  
+  
+[Protocols]
+#EIP581809 >>>
+  ##define SETUP_GUID 
+  gOemSetupGuid         =   { 0xEC87D643, 0xEBA4, 0x4BB5, { 0xA1, 0xE5, 0x3F, 0x3E, 0x36, 0xB2, 0x0D, 0xA9 }}
+
+  ##define CPU_SETUP_GUID 
+  gOemCpuSetupGuid      =   { 0xb08f97ff, 0xe6e8, 0x4193, { 0xa9, 0x97, 0x5e, 0x9e, 0x9b, 0xa,  0xdb, 0x32 }}
+#EIP581809 <<< 
+
+[Ppis]
+  
+  
+[Guids]
+   
+[PcdsFixedAtBuild]

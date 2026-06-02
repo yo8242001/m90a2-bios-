@@ -1,0 +1,107 @@
+ RuntimeSmm
+
+ Timestamp is 69fc3054 (Thu May  7 14:25:24 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000002e0H .text                   CODE
+ 0001:000002e0 00000540H .text$mn                CODE
+ 0002:00000000 00000050H .data                   DATA
+ 0002:00000050 00000030H .rdata                  DATA
+ 0002:00000080 00000148H .bss                    DATA
+ 0002:000001c8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000048H .pdata                  DATA
+ 0004:00000000 00000024H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       SetJump                    0000000000001000     BaseLib:SetJump.obj
+ 0001:000000d0       InternalLongJump           00000000000010d0     BaseLib:LongJump.obj
+ 0001:00000180       InternalMemCopyMem         0000000000001180     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001c0       CpuPause                   00000000000011c0     BaseLib:CpuPause.obj
+ 0001:000001d0       AsmReadTsc                 00000000000011d0     BaseLib:ReadTsc.obj
+ 0001:000001e0       AsmWbinvd                  00000000000011e0     BaseLib:Wbinvd.obj
+ 0001:000001f0       EnableInterrupts           00000000000011f0     BaseLib:EnableInterrupts.obj
+ 0001:00000200       DisableInterrupts          0000000000001200     BaseLib:DisableInterrupts.obj
+ 0001:00000210       AsmReadEflags              0000000000001210     BaseLib:ReadEflags.obj
+ 0001:00000220       InternalMemZeroMem         0000000000001220     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000240       AsmCpuidEx                 0000000000001240     BaseLib:CpuIdEx.obj
+ 0001:00000270       AsmCpuid                   0000000000001270     BaseLib:CpuId.obj
+ 0001:000002a0       AsmReadCr0                 00000000000012a0     BaseLib:ReadCr0.obj
+ 0001:000002b0       AsmWriteCr0                00000000000012b0     BaseLib:WriteCr0.obj
+ 0001:000002c0       AsmWriteCr4                00000000000012c0     BaseLib:WriteCr4.obj
+ 0001:000002d0       AsmReadCr4                 00000000000012d0     BaseLib:ReadCr4.obj
+ 0001:000002e0       _ModuleEntryPoint          00000000000012e0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000354       ProcessLibraryConstructorList 0000000000001354 f   RuntimeSmm:AutoGen.obj
+ 0001:00000484       DummySmmRtFunction         0000000000001484 f   RuntimeSmm:RuntimeSmm.obj
+ 0001:00000490       RuntimeEntry               0000000000001490 f   RuntimeSmm:RuntimeSmm.obj
+ 0001:00000550       InternalAssertJumpBuffer   0000000000001550 f   BaseLib:SetJump.obj
+ 0001:00000554       BufferInSmram              0000000000001554 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000598       InternalAllocatePool       0000000000001598 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000005c8       FreePool                   00000000000015c8 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000604       GetHobList                 0000000000001604 f   DxeHobLib:HobLib.obj
+ 0001:00000670       GetFirstGuidHob            0000000000001670 f   DxeHobLib:HobLib.obj
+ 0001:000006c0       GetCpuTimer                00000000000016c0 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:000006d0       CPULib_CpuID               00000000000016d0 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00000710       memset                     0000000000001710     AmiDxeLib:MemSet.obj
+ 0001:0000071e       MemSetAsm                  000000000000171e f   AmiDxeLib:MemSet.obj
+ 0001:00000770       memcpy                     0000000000001770 f   AmiDxeLib:MemCpy.obj
+ 0001:00000770       MemCpyAsm                  0000000000001770 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gEfiHobListGuid            0000000000002000     RuntimeSmm:AutoGen.obj
+ 0002:00000010       gEfiSmmBase2ProtocolGuid   0000000000002010     RuntimeSmm:AutoGen.obj
+ 0002:00000020       gEfiSmmAccess2ProtocolGuid 0000000000002020     RuntimeSmm:AutoGen.obj
+ 0002:00000030       mFrequencyHobGuid          0000000000002030     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000040       SmmRsTableGuid             0000000000002040     AmiDxeLib:EfiLib.obj
+ 0002:00000050       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000002050     RuntimeSmm:AutoGen.obj
+ 0002:00000080       gST                        0000000000002080     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000088       gBS                        0000000000002088     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000090       gRT                        0000000000002090     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00000098       gSmst                      0000000000002098     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:000000a0       mHobList                   00000000000020a0     DxeHobLib:HobLib.obj
+ 0002:000001b8       mSmramRangeCount           00000000000021b8     <common>
+ 0002:000001c0       mSmramRanges               00000000000021c0     <common>
+
+ entry point at        0001:000002e0
+
+ Static symbols
+
+ 0001:00000043       CetDone                    0000000000001043     BaseLib:SetJump.obj
+ 0001:00000100       CetDone                    0000000000001100     BaseLib:LongJump.obj
+ 0001:0000019a       InternalMemCopyMem.0       000000000000119a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001aa       @CopyBackward              00000000000011aa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001b3       @CopyBytes                 00000000000011b3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000255       AsmCpuidEx.0               0000000000001255     BaseLib:CpuIdEx.obj
+ 0001:0000025c       AsmCpuidEx.1               000000000000125c     BaseLib:CpuIdEx.obj
+ 0001:00000263       AsmCpuidEx.2               0000000000001263     BaseLib:CpuIdEx.obj
+ 0001:0000026c       AsmCpuidEx.3               000000000000126c     BaseLib:CpuIdEx.obj
+ 0001:0000027f       AsmCpuid.0                 000000000000127f     BaseLib:CpuId.obj
+ 0001:00000284       AsmCpuid.1                 0000000000001284     BaseLib:CpuId.obj
+ 0001:0000028b       AsmCpuid.2                 000000000000128b     BaseLib:CpuId.obj
+ 0001:00000294       AsmCpuid.3                 0000000000001294     BaseLib:CpuId.obj
+ 0001:000006c0       $$000000                   00000000000016c0     AmiDxeLib:GetCpuTimer.obj
+ 0001:000006d0       $$000000                   00000000000016d0     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00000710       $$000000                   0000000000001710     AmiDxeLib:MemSet.obj
+ 0001:00000770       $$000000                   0000000000001770     AmiDxeLib:MemCpy.obj
+ 0002:000000b0       mJumpContext               00000000000020b0     RuntimeSmm:AutoGen.obj
+ 0002:000001b0       mDriverEntryPointStatus    00000000000021b0     RuntimeSmm:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000003000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000300c     RuntimeSmm:AutoGen.obj
+ 0003:00000018       $pdata$RuntimeEntry        0000000000003018     RuntimeSmm:RuntimeSmm.obj
+ 0003:00000024       $pdata$InternalAllocatePool 0000000000003024     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000030       $pdata$FreePool            0000000000003030     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000003c       $pdata$GetFirstGuidHob     000000000000303c     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000004000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000004008     RuntimeSmm:AutoGen.obj
+ 0004:00000014       $unwind$RuntimeEntry       0000000000004014     RuntimeSmm:RuntimeSmm.obj
+ 0004:0000001c       $unwind$GetFirstGuidHob    000000000000401c     DxeHobLib:HobLib.obj
+ 0004:0000001c       $unwind$InternalAllocatePool 000000000000401c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000001c       $unwind$FreePool           000000000000401c     SmmMemoryAllocationLib:MemoryAllocationLib.obj

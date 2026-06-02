@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "MemoryInitCml_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling MemoryInit Cml LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiMemoryInitLibCml"
+    File  = "PeiMemoryInitLib/PeiMemoryInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiMemoryInitLibCml"
+    File  = "PeiMemoryInitLib/PeiMemoryInitLibFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End

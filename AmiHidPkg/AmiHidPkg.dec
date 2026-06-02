@@ -1,0 +1,48 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = AmiHidPkg
+  PACKAGE_GUID                   = 2302df5a-ba88-45c0-ae37-1b26966da75d
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  Include
+  Include/Protocol
+  ../Build
+
+[LibraryClasses]
+  BaseHidParseReportLib|Include/Library/BaseHidParseReportLib.h
+
+[Protocols]
+  # Include/Protocol/AmiHidIo.h
+  gAmiHidIoProtocolGuid = { 0xBCA40FBB, 0xB263, 0x4D06, { 0xA8, 0x4D, 0x25, 0x6A, 0x65, 0xE4, 0x3C, 0x18 } }
+
+  # Include/Protocol/AmiHidService.h
+  gAmiHidServiceProtocolGuid = { 0x6A2F2B53, 0x25BE, 0x48E7, { 0xA2, 0x4D, 0x8B, 0x80, 0x12, 0x78, 0xAC, 0xD9 } }
+
+  # Include/Protocol/AmiHidDevice.h
+  gAmiHidDeviceProtocolGuid = { 0x1CBFAB25, 0x2201, 0x48D4, { 0xA3, 0xEC, 0x36, 0xB2, 0xC4, 0xC4, 0x87, 0x9C } }
+
+[Guids]
+  gAmiHidPkgTokenSpaceGuid = {0x464A8536, 0xCF54, 0x4CEE, {0xA0, 0xCF, 0xDE, 0x6F, 0x07, 0xE8, 0x6A,0x88 }}
+
+[PcdsFeatureFlag]
+
+[PcdsFixedAtBuild, PcdsPatchableInModule]
+
+[PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

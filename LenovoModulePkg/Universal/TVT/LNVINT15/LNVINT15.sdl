@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "LNVINT15_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LNVINT15 support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LNV_INT15_DIR"
+End
+
+ELINK
+    Name  = "RnRInt15Proc"
+    Parent  = "CsmOemInterrupts"
+    ProcID  = 015h
+    SrcFile  = "$(LNV_INT15_DIR)/LNVINT15.csm16"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LNV_INT15_DIR)/LNVINT15.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+End

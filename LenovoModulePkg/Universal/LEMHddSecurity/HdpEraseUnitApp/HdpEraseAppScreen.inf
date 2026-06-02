@@ -1,0 +1,70 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#{3B6A1473-13E0-4795-BA9F-22891277D74D}  
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HdpEraseAppScreen
+  FILE_GUID                      = 3B6A1473-13E0-4795-BA9F-22891277D74D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = HdpSetupScreenEntry
+  UEFI_HII_RESOURCE_SECTION       = TRUE
+ # LIBRARY_CLASS = HdpEraseAppScreenEntry
+
+[Sources]
+  HdpSetupScreenVfr.h
+  HdpSetupScreenVfr.c
+  HdpEraseAppScreen.vfr
+  HdpEraseAppScreen.uni
+
+[Packages]
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  MultiLanguageSupport# support multilang
+  
+[Protocols]
+  gEfiLEMSataPortOverrideProtocolGuid
+  gEfiLegacyBiosProtocolGuid
+  gEfiLEMDiskRelatedProtocolGuid
+  gAmiPostManagerProtocolGuid
+  gEfiLenovoPasswordEncodeProtocolGuid
+  gEfiLEMPostFlagProtocolGuid# support multilang
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+  
+[Depex.common.DXE_DRIVER]
+  #gAmiConInStartedProtocolGuid
+  gEfiHiiDatabaseProtocolGuid
+
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50  
+  GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50  
+  *_*_*_BUILD_FLAGS=-s

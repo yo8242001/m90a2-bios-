@@ -1,0 +1,63 @@
+TOKEN
+  Name  = "BIOS_GUARD_POLICY_OVERRIDE_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable BIOS_GUARD_POLICY_OVERRIDE_SUPPORT support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+End
+
+TOKEN
+  Name  = "AMI_BIOS_GUARD_SFAM_OEM_1"
+  Value  = "{0, 0}"
+  Help  = "Format:\ 1st - Starting address(BIOS ROM address), 2st - Length. For example:{$(FV_BB_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS), $(FV_BB_SIZE)}. The token is used for the OEM SFAM region."
+  TokenType = Expression
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "AMI_BIOS_GUARD_SFAM_OEM_2"
+  Value  = "{0, 0}"
+  Help  = "Format:\ 1st - Starting address(BIOS ROM address), 2st - Length. For example:{$(FV_BB_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS), $(FV_BB_SIZE)}. The token is used for the OEM SFAM region."
+  TokenType = Expression
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "AMI_BIOS_GUARD_SFAM_OEM_3"
+  Value  = "{0, 0}"
+  Help  = "Format:\ 1st - Starting address(BIOS ROM address), 2st - Length. For example:{$(FV_BB_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS), $(FV_BB_SIZE)}. The token is used for the OEM SFAM region."
+  TokenType = Expression
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "AMI_BIOS_GUARD_SFAM_OEM_4"
+  Value  = "{0, 0}"
+  Help  = "Format:\ 1st - Starting address(BIOS ROM address), 2st - Length. For example:{$(FV_BB_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS), $(FV_BB_SIZE)}. The token is used for the OEM SFAM region."
+  TokenType = Expression
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BIOS_SVN"
+  Value  = "356352"
+  Help  = "This token must to be decimal because Intel's BIOSGuardPB.exe only supported decimal. You can clone the token to modify."
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+PATH
+  Name  = "BIOS_GUARD_POLICY_OVERRIDE_PATH"
+End
+
+INFComponent
+  Name  = "BiosGuardPolicyOverride"
+  File  = "BiosGuardPolicyOverride.inf"
+  Package  = "AmiChipsetModulePkg"
+  Arch  = "IA32"
+  ModuleTypes  = "PEIM"
+End
+

@@ -1,0 +1,155 @@
+TOKEN
+	Name  = "EcUpdateLibForNct668x_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+#	Token = "NCT6686D_SUPPORT" "=" "1"
+	Help  = "Main switch to enable EcUpdateLibForNct668x support in Project"
+End
+
+INFComponent
+    Name  = "EcUpdateLibForNct668x"
+    File  = "EcUpdateLibForNct668x.inf"
+    Package = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "EcUpdateLib"
+    Instance  = "LenovoModulePkg.EcUpdateLibForNct668x"
+    ModuleTypes  = "DXE_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End
+
+ELINK
+    Name  = "EcUpdateLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLenovoEcSecureFlashSmmProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+TOKEN
+    Name  = "CONFIG_INDEX"
+    Value  = "0x2E"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CONFIG_DATA"
+    Value  = "0x2F"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PMC1_BASE1_ADDRESS"
+    Value  = "0x62"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PMC2_BASE1_ADDRESS"
+    Value  = "0x68"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EC_SF_DATA_PORT"
+    Value  = "0x62"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EC_SF_CMD_STS_PORT"
+    Value  = "0x66"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_SetEphemeralAuthorizationValue"
+    Value  = "0x31"#Value  = "0xF0"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_OpenProtectedSession"
+    Value  = "0x32"#Value  = "0xF3"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_CloseProtectedSession"
+    Value  = "0x33"#Value  = "0xF4"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_GetSecurityVersionNumber"
+    Value  = "0x34"#Value  = "0xF5"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+Token
+    Name  = "NUVOTON_EC_PARAMS_ISP_SIZE"
+    Value = "0x1000"    #4K
+    TokenType = Integer
+    TargetH = Yes
+    Help = "NEED PORTING HERE!! :: NVFlash.efi /ISP:4K ( should be >0 & <256K )"
+End
+
+Token
+    Name  = "NUVOTON_EC_PARAMS_USER_SIZE"
+    Value = "0x3F000"   #252K
+    TokenType = Integer
+    TargetH = Yes
+    Help = "NEED PORTING HERE!! :: NVFlash.efi /USER:252K ( should be >0 & <256K )"
+End
+
+Token
+    Name  = "NUVOTON_EC_PARAMS_ERASE_UNIT_SIZE"
+    Value = "0x10000"   #64K
+    TokenType = Integer
+    TargetH = Yes
+    Help = "NEED PORTING HERE!! :: NVFlash.efi /ERASE:64K ( should be 4K or 64K )"
+End
+
+Token
+    Name  = "VERIFY_NCT_EC_VERSION"
+    Value = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Help = "Force to verify EC version. Default:1"
+End
+
+Token
+    Name  = "NUVOTON_EC_UPDATE_INTERNAL_DEBUG_SWITCH"
+    Value = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Help = "Open This to Get Debug Information. Default:0"
+End

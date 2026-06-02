@@ -1,0 +1,109 @@
+
+
+
+For mass production (online), you will need to build with below modules.
+LNVCN-TC_2.4.6.13.zip\AbsolutePkg\Bin\RELEASE\X64\AbtSetup.efi
+LNVCN-TC_2.4.6.13.zip\AbsolutePkg\Platforms\LNVCN-TC\Bin\RELEASE\X64\efiinstnats.efi
+LNVCN-TC_2.4.6.13.zip\AbsolutePkg\Platforms\LNVCN-TC\XVZN\Bin\RELEASE\X64\AbtDxe.efi
+
+For offline, build with below modules
+LNVCN-TC_2.4.6.13.zip\AbsolutePkg\Bin\RELEASE\X64\AbtSetup.efi
+LNVCN-TC_2.4.6.13.zip\AbsolutePkg\Platforms\LNVCN-TC\Bin\RELEASE\X64\efiinstnats.efi
+LNVCN-TC_2.4.6.13.zip\AbsolutePkg\Platforms\LNVCN-TC\XVZN-Test\Bin\RELEASE\X64\AbtDxe.efi
+
+//////////////////////////////////////////////////////
+
+
+NOTE: PLEASE modify the OS time & data to the real time
+if need update test tool, delete old tool, AND update bios.
+
+RSVP
+  in Lenovo SVP page, enter Password. Click ok, After the Generated Payload succeeds, then close the dialog box, go back to Device State, and select send Extended 
+  detail refer to Remote SVP Test Case(1).xlsx
+
+Press F1 enter setup, make sure Security\Computrace\"Absolute Persistence Module" = "Enabled"
+enter OS, AbsoluteFactoryActEnableX64.exe -set
+goto steps;
+
+( send authblob and reboot, if you can see authkey is installed and nonce present, you need to send activate command and reboot, so that device can be activated.
+AbsoluteFactoryActEnableX64.exe -set then reboot
+After device is activated, then you can follow to create payload and send extended command. )
+
+steps:
+1. Boot into Windows and execute cmd.exe as administrator and keep device offline.
+2. if there no Activ20.cfg in file system.
+   Execute "Activ2064.exe Config=default ESN=0LGP2VLS8BAA0XZB0000".  0LGP2VLS8BAA0XZB0000 is from your test account and only specific for ThinkCentre team.  
+   After executed, Activ20.cfg should be created successfully.
+3. Boot into Windows with DISABLED factory manufacturing mode.
+4. Make sure Activ20.cfg is at same folder as Activ2064.exe.
+5. send authblob and reboot, if you can see authkey is installed and nonce present, you need to send activate command and reboot, so that device can be activated.
+6. Reboot to Windows, execute ServerEmulator2.exe, "Persistence activated" should be UNCHECKED. 
+7. Then execute your tool to ENABLED factory manufacturing mode.(AbsoluteFactoryActEnableX64.exe -set)
+   Execute cmd.exe as administrator, then execute "Activ2064.exe", output message should contain a message tell that was successfully written to MessageMailbox.
+8. Reboot to Windows, execute ServerEmulator2.exe, "Persistence activated" should be CHECKED and "Extended Message" should be CHECKED. 
+   Device ESN should be "0LGP2VLS8BAA0XZB0000"
+9. After device is activated, then you can follow to create payload and send extended command.
+10. execute ServerEmulator2.exe, Secure Message\Load Plugin\Enter password ,press OK. generate Payload
+   Device State\Extended -> Send 
+   
+///////////////////////////////////////// test case from Lenovo Xiaoguang XG1 Ma D20200304 ////////////////////////////////////////////////
+
+注意：（测试前，必须与项目的VE或者 Test leader  确认当前项目测试，满足下面哪一种测试条件，如果VE或leader不清楚，请与 BIOS 工程师确认）
+
+1. 1 仅要求 Think WW & Lenovo V 项目支持 Computrace 相关feature及测试，请执行步骤1~5，，而常规的 PRC（出货中国区） KT,QT ,YT, Think Centre E系列 &NEC &Consumer 等产品均不支持 computrace，跳过步骤1~5， 直接执行步骤 6~11步骤，
+
+1.2 对于 老项目，如果开机 BIOS setup menu中，无 Computrace 相关选项，需要在shell 下，请使用ChkPerdiscpt.efi 检查 ，当前是否存在 computrace, 如果存在，仍然按照下面的要求执行测试，只是每次进BIOS中检查 Computrace 选项状态操作，替换成 ChkPerdiscpt.efi  tool检查。
+ 
+2.1 与Think Centre & Lenovo V 共BIOS ID的 Think PRC KT，或者QT，YT&Think Centre E等老产品（2019年7/1之前的老项目）, 如果能通过MB board ID 区分的老产品，亦PRC KT，或者QT，YT &Think Centre E 不支持 computrce, 可以先参照上面 注意中第一条要求，分别在不同 Board ID的 MB上面执行，
+2.2 对于从2019年 7/1 kick off的新项目执行，若能区分board ID 新产品，分别在不同 Board ID的 MB上面执行 下面对应的case 2.2.1和 2.2.2 要求：
+2.2.1 如果 KT, QT ,YT &LThink Centre E 及Consumer产品的BIOS setup layout 中若存在 computrace 选项，可以直接提bug 处理，若不存在 computrace 选项，请执行执行步骤 7.1 即可；
+2.2.2 请在 Think WW & Lenovo V 项目 MB上面，请执行步骤1~5；
+
+3. 如果 Think WW & Lenovo V 等项目 与 PRC KT，或者QT，YT，Think Centre E等产品共 BIOS ID ,共 MB，即无法以Board ID 方式区分，无论新老项目 ，只要在下面 3.1 和 3.2定义范围内的项目，必须把 3.1&3.2均执行测试一遍：
+3.1  Think WW & Lenovo V 项目 MB， 直接参照步骤 1~5执行即可
+3.2  PRC KT，或者QT，YT&Think Centre E等产品的 MB，仅需要执行步骤 12~14 即可； 
+  
+1.（设置 MFGdone）,测试前检查进入系统，确保任务管理器中不存在rpcnet.exe, 如存在需在C盘 Windows\system32 or sysWOW64 目录文件夹下删除该文件 ，然后重启按F1进入BIOS中 检查Security-- Computrace current status 默认为 Enabled 并且状态为Not Activated, 然后手动修改为 Disabled, 保存退出，进入系统后，安装computrace 应用（原TAMP 服务器更新，临时方案，邮件发给：maxg1@lenovo.com 单独获取路径），默认安装AbsoluteAgent7.11-32632 相关应用，亦可到computrace 官网自行下载最新
+AbsoluteAgent 版本（https://cc.absolute.com/），会提示安装报错或者能够安装但多次重启后，电脑任务管理器进程里面若存在rpcnet.exe, 联网也无法发成相关激活(重启进入BIOS中检查，不会弹出 computrace 信息提示)，然后检查C盘是否存在rpcnet.exe及任务管理器进程里面没有rpcnet.exe,若存在，请删除；然后在BIOS中重新 恢复默认值Enabled；
+1.2 重启进入BIOS中， Security-- Computrace-- current status，手动修改为 Permanently Disabled，重启 进入BIOS中检查 Computrace 相关选项将hidden, 然后使用 MFG/EFI 包 Me.nsh or ME .cmd -f重新刷新 BIOS，刷新MTM&SN，及set mfgdone bit 操作，重启 进入BIOS中检查 Computrace 相关选项将恢复默认值 Enabled；
+2.重启然后 shell下 使用sr tool 修改，提前在BIOS中设置SVP(PAP):123,执行 "srefi.efi /cptmode disable /pass 123",提示成功后，重启进入BIOS中 检查修改成功，然后 启动到系统下，使用WMI 工具，使用listall 抓取BIOS 选项，可以抓取到，当前 Computrce 默认值变为 Disable,  然后手动使用 WMI CFGwinGUI tool 修改为Enable，提示成功后，重启进入BIOS中检查修改成功；
+3.1重新进入shell，使用sr tool执行 "srefi.efi /perdiscpt /pass 123" 实现修改 Computrace 值为 “Permanently Disabled”， 重启进入 BIOS中检查，修改成功，移除SVP(PAP),同时computrace  相关选项变成hidden，也不会弹出 computrace 信息提示 ，shell下运行 附件 tool 中，ChkPerdiscpt.efi  将返回 "Success: Computrace had ben permanently disabled"
+然后检查 Smart USB Protection  相关选项,执行 DQMS 中 USB Protect Test中Read only mode function test case及 No Access mode function test case 等2个case 功能检查测试； 
+3.2 重复做同版本 BIOS BBR 刷新操作，然后检查  computrace  相关选项仍然保持hidden, 按F9 load default, 选项computrace  相关选项 仍然保持 hidden
+3.3 执行 JY包同版本刷新，然后检查  computrace 相关选项将仍然保持hidden，更新bios后 POST 过程不能有0162 等error
+3.4 执行 JT包同版本刷新，然后检查  computrace 相关选项将仍然保持hidden，更新bios后 POST 过程不能有0162 等error
+3.5 使用JY 将BIOS 刷到上一版，然后 执行 WU 包升级刷新，然后检查  computrace 相关选项将仍然保持hidden，更新bios后 POST 过程不能有0162 等error
+3.6 提前在BIOS中设置SVP(PAP):123,再次执行 "srefi.efi /perdiscpt /pass 123",返回值仍然为pass.   如果fail 则报bug, 
+3.7 再次执行SREFI /chkperdiscpt，会提示当前computrace 被移除，返回 "Success: Computrace had ben permanently disabled"    如果fail 则报bug,进入BIOS中 移除SVP(PAP)，
+3.8 使用 执行 JY包，向前一版本刷新（低版本），要求刷新成功；
+3.9 Clear  MFG done bit, 使用 MFG/EFI 包BIOS 刷新工具将BIOS 刷回前一版 BIOS，要求 computrace 将恢复默认 Enabled ,并setup 中显示正常，同时检查 Smart USB Protection  相关选项正常显示，然后重新刷新MTM&SN，及set mfgdone bit 操作，提前在BIOS中设置SVP(PAP):123，并使用"srefi.efi /perdiscpt /pass 123" 实现修改 Computrace 值为 “Permanently Disabled” 并且hidden, 进入BIOS中移除SVP(PAP)，
+重启，shell下运行 附件 tool 中，ChkPerdiscpt.efi  将返回 "Success: Computrace had ben permanently disabled"
+使用当前最新的 JY包 可以正常更新，同时检查 computrace 仍然保持hidden, 然后使用JY 同版本刷新，检查 computrace 仍然保持hidden，2次刷新过程，无0162 报错信息；
+4.在当前computrace 相关选项保持hidden情况下  Clear MFG done bit,并使用当前最新的MFG/EFI 包BIOS 刷新，要求 computrace current setting 项将恢复默认 Enabled ,并setup 中显示正常，同时检查 Smart USB Protection  相关选项正常显示，然后重新刷新MTM&SN，及set mfgdone bit, 操作 重启系统，
+4.1 使用 JY 包同版本刷新，然后检查  computrace 相关选项仍然保持 Enabled,
+4.2 使用 JY 包向低版本刷新，然后检查  computrace 相关选项仍然保持 Enabled,
+4.3   Clear MFG done bit 操作，重启系统，
+5. 手动将 computrace--Current Setting 设置为 Permanently Disabled，确认未设置 MFG done bit;
+5.2 确认当前 computrace  相关选项变成hidden，然后执行刷新整个 SPI ROM 通过， intel 项目：使用ME.nsh -f or ME.CMD -f （or manual to input "fpt.efi -f imageXX.bin"）, AMD 项目参照 MFG包中刷新参数执行(ME.nsh -f or ME.CMD -f)，要求刷新完毕后，重新检查 computrace 选项可以恢复默认值为 Enabled;
+5.3 确认computrace 选项默认值为 Enabled，然后重新刷新MTM&SN，及set mfgdone bit 操作,提前在BIOS中设置SVP(PAP):123，  系统安装computrace 应用. 检查任务管理器中存在rpcnet.exe，然后系统下连外网激活computrace,大约3~5分钟后，然后 进入BIOS setup->security 确认computrace 为active之后，再次执行srefi.efi /perdiscpt /pass 123 要求不能成功， 使用 JY包 刷新前一版bios之后，检查computrace 仍为active ，执行srefi.efi /perdiscpt /pass 123 也不能执行成功,测试完毕进入BIOS中移除SVP(PAP) 
+
+以下适用于 从SKL 开始的老项目，常规的 PRC（出货中国区） KT,QT ,YT, Think Centre E系列 &Consumer 等产品（其中 NEC项目不执行computrace 相关的功能检查）：
+注意： 测试前检查进入系统，确保任务管理器中不存在rpcnet.exe, 如存在需在C盘System32文件夹下删除该文件
+6. 使用ME.nsh -f or ME.CMD -f 刷新 导入Permanently Disabled Computrace BIOS（check  BIOS release  notes文档 确认）然后刷新MTM&SN，及set mfgdone bit, 提前在BIOS中设置SVP(PAP):123操作。重启进入 BIOS中检查 ，要求Security下面将无Computrace current setting 相关选项。 
+7.1 重启，shell下运行 附件 tool 中，ChkPerdiscpt.efi  将返回 "Success: Computrace had ben permanently disabled"
+7.2 执行SREFI /chkperdiscpt /pass 123，会提示当前computrace 被移除，返回值将返回 "Success: Computrace had ben permanently disabled"  如果fail 则报bug, 测试完毕进入BIOS中移除SVP(PAP)
+8.1使用 执行 JY包，向前一版本刷新（低版本--未导入 disabled Computrace solution），然后检查 ，更新将提示失败，无法实现刷新（注意：从2019年 7/1 kick off 新项目， 要求向低版本刷新BIOS，可以成功，如果不清楚是否是新项目，可以与项目 VE 确认）；
+8.2 使用 当前最新版本JY包（导入 disabled Computrace solution），然后检查 ，要求能够正常刷新，要求Security下面将仍无Computrace current setting 相关选项；
+9. Clear MFG done bit 操作，使用ME.nsh -f or ME.CMD -f 刷新 前一版BIOS（未导入Permanently Disabled Computrace BIOS，check  BIOS release  notes文档 确认）然后刷新MTM&SN，及set mfgdone bit 操作。重启进入 BIOS中检查 ，要求Security下面将正常显示Computrace current setting 相关选项(注意：从2019年 7/1 kick off 新项目， ME.nsh -f or ME.CMD -f 刷新，当前版本即可 )；
+10.系统安装computrace 应用. 检查任务管理器中存在rpcnet.exe，然后系统下连外网激活computrace,大约3~5分钟后， 进入BIOS setup->security 确认computrace 为active之后， 使用当前最新版本JY包（导入 disabled Computrace solution），执行 JY包刷新，然后检查 ，要求能够正常刷新，要求Security下面将无Computrace current setting 相关选项， 重启，shell下运行 附件 tool 中，ChkPerdiscpt.efi  将返回 "Success: Computrace had ben permanently disabled"
+11.同时检查 Smart USB Protection  相关选项,执行 DQMS 中 USB Protect Test中Read only mode function test case及 No Access mode function test case 等2个case 功能检查测试； 
+  
+注意：与Think WW & Lenovo V 等项目 与 PRC KT，或者QT，YT，Think Centre E等产品共 BIOS ID ,共 MB，即无法以Board ID 方式区分，无论新老项目 ，可以参照如下执行 
+12.1 测试前使用ME.nsh -f or ME.CMD -f 刷新BIOS ，(Set mfgdone bit Mode,即 User Mode)提前在BIOS中设置SVP(PAP):123,再次执行 "srefi.efi /perdiscpt /pass 123"提示成功后,重启，shell下运行 附件 tool 中，ChkPerdiscpt.efi  将返回 "Success: Computrace had ben permanently disabled", 重启，执行SREFI /chkperdiscpt /pass 123，会提示当前computrace 被移除，返回值将返回 "Success: Computrace had ben permanently disabled"  如果fail 则报bug, 测试完毕进入BIOS中移除SVP(PAP),同时检查 Smart USB Protection  相关选项正常显示，
+12.2 使用JY包刷新，然后检查 ，要求能够正常刷新，要求Security下面将仍无Computrace current setting 相关选项，
+13  Clear MFG done bit 操作，使用ME.nsh -f or ME.CMD -f 刷新 BIOS , 然后刷新MTM&SN，及set mfgdone bit 操作。重启进入 BIOS中检查 ，要求Security下面将正常显示Computrace current setting 相关选项；
+14 (Clear mfgdone bit Mode，即MFG mode), 使用ME.nsh -f or ME.CMD -f 刷新 BIOS , 然后刷新MTM&SN, 正常显示Computrace current setting 相关选项；执行 "srefi.efi /perdiscpt"提示成功后,重启，shell下运行 附件 tool 中，ChkPerdiscpt.efi  将返回 "Success: Computrace had ben permanently disabled", 重启，执行SREFI /chkperdiscpt，会提示当前computrace 被移除，返回值将返回 "Success: Computrace had ben permanently disabled"  如果fail 则报bug, 测试完毕进入BIOS中同时检查 Smart USB Protection  相关选项正常显示，执行 DQMS 中 USB Protect Test中Read only mode function test case及 No Access mode function test case 等2个case 功能检查测试； 
+
+
+
+

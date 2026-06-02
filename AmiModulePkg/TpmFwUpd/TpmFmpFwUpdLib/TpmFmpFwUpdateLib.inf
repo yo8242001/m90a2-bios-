@@ -1,0 +1,76 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#   This is TPM Firmware Update Library
+##
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = TpmFmpFwUpdLib
+MODULE_TYPE = DXE_DRIVER
+LIBRARY_CLASS = TpmFmpFwUpdLib | DXE_DRIVER
+FILE_GUID = 061A5D93-BB46-49f9-B7C0-9E5B9981427B
+CONSTRUCTOR = TpmFmpFwUpdLibConstructor
+
+[Sources]
+TpmUpdFwUpdAuxLib.c
+OemEfiAdpInfo.c
+Tpm12CommandLib.c
+Tpm20CommandLib.c
+Tpm20NVCommandLib.c
+Tpm20AuxLib.c
+AuxLib.c
+IfxTpmUpdPort/IfxTpmUpdFwPort.c
+NtcTpmUpdPort/NtcTpmUpdFwPort.c
+StTpmUpdPort/StTpmUpdFwPort.c
+NtzTpmPort/NtzTpmUpdFwPort.c
+
+[LibraryClasses]
+UefiLib
+BaseMemoryLib
+UefiBootServicesTableLib
+UefiRuntimeServicesTableLib
+AmiCryptLib
+BaseLib
+IoLib
+AmiDxeLib
+
+[Protocols]
+gEfiTcgProtocolGuid
+gEfiTrEEProtocolGuid
+gEfiAdapterInformationProtocolGuid
+gEfiFirmwareVolume2ProtocolGuid
+gEfiSimpleFileSystemProtocolGuid
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+AmiModulePkg/AmiModulePkg.dec
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

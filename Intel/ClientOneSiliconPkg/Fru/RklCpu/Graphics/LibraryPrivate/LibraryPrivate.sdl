@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "IntelGraphics_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IntelGraphics LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDisplayInitFruLib"
+    File  = "PeiDisplayInitFruLib/PeiDisplayInitFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DisplayInitFruLib"
+    Instance  = "ClientOneSiliconPkg.PeiDisplayInitFruLib"
+    ModuleTypes  = "PEIM"
+End

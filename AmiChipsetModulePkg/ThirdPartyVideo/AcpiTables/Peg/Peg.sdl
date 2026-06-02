@@ -1,0 +1,224 @@
+TOKEN
+    Name  = "TPV_ACPITABLE_PEG_SUPPORT"
+    Value  = "1"
+    Help  = "Add an OEM SSDT for discrete VGA card. When Primarydisplay = Auto or PEG, the system can report OEM SSDT talbes for AMD or nVidia dGPU VGA card."
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+Path
+   Name = "TPV_PEG_ASL_DIR"
+End
+
+INFComponent
+    Name  = "TpvPegSsdt"
+    File  = "PegSsdt.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PEG_NVSSDT_ASL_FILES"
+    Path  = "Build"
+    File  = "PegSsdtElink.asl"
+    Template  = "PegSsdtElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Path  = "Build"
+    File  = "PegSsdtElink1.asl"
+    Template  = "PegSsdtElink1.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "File List of TPV PEG NV Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "File List of TPV PEG NV 1 Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "PegPowerResource.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "PegPowerResource3.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NvdGPU.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include DGPU device namespace"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NvdGPU3.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include DGPU device namespace"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NviGPU.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include NVHG DSM calls"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NviGPU3.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include NVHG DSM calls"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NviGDmisc.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include misc event callback methods"
+    InvokeOrder = ReplaceParent
+    Disable = Yes
+End
+
+ELINK
+    Name  = "NvVentura.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include Ventura support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_VENTURA_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NvVentura.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include Ventura support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_VENTURA_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NvGC6v2.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include GC6 v2 support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v2_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NvGC6v3.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include GC6 v3 support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GC6v3_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NvGPS.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include GPS support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GPS_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NvGPSv3.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include GPS support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_GPS_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "NvWmi.asl"
+    Parent = "TPV_PEG_NVSSDT_ASL_FILES"
+    Help = "Include Nv Wmi support"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NvWmi.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include Nv Wmi support"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "NVPCF.asl"
+    Parent = "TPV_PEG_NVSSDT1_ASL_FILES"
+    Help = "Include NVPCF support"
+    InvokeOrder = ReplaceParent
+    Token = "NV_NVOP_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_PEG_ATISSDT_ASL_FILES"
+    Path  = "Build"
+    File  = "PegSsdtElink.asl"
+    Template  = "PegSsdtElink.txt"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+End
+
+ELINK
+    Name  = "TPV_PEG_ATISSDT_ASL_FILES"
+    Help = "File List of TPV PEG Ati Asl"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "../TpvNvs.asl"
+    Parent = "TPV_PEG_ATISSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "PegPowerResource.asl"
+    Parent = "TPV_PEG_ATISSDT_ASL_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtidGPU.asl"
+    Parent = "TPV_PEG_ATISSDT_ASL_FILES"
+    Help = "Include dGPU device namespace"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiGPU.asl"
+    Parent = "TPV_PEG_ATISSDT_ASL_FILES"
+    Help = "Include IGD _DSM and AMD ATIF/ATPM/ATRM methods"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AtiGDmisc.asl"
+    Parent = "TPV_PEG_ATISSDT_ASL_FILES"
+    Help = "Include Ati/Amd misc event callback methods"
+    InvokeOrder = ReplaceParent
+End

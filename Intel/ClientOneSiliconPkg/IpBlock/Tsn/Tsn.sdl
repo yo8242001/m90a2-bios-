@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "Tsn_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Tsn RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiTsnInitLibNull"
+    File  = "LibraryPrivate/PeiTsnInitLibNull/PeiTsnInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiTsnInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiTsnInitLibNull"
+    ModuleTypes  = "PEIM"    
+End
+
+INFComponent
+    Name  = "PeiTsnPolicyLibNull"
+    File  = "LibraryPrivate/PeiTsnPolicyLibNull/PeiTsnPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiTsnPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiTsnPolicyLibNull"
+    ModuleTypes  = "PEIM"    
+End
+
+INFComponent
+    Name  = "PeiDxeSmmTsnLib"
+    File  = "Library/PeiDxeSmmTsnLib/PeiDxeSmmTsnLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TsnLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmTsnLib"
+End

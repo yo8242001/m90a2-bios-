@@ -1,0 +1,225 @@
+/**
+  DO NOT EDIT
+  FILE auto-generated
+  Module name:
+    AutoGen.h
+  Abstract:       Auto-generated AutoGen.h for building module or library.
+**/
+
+#ifndef _AUTOGENH_CCA91175_03E3_442a_B3B8_2E4A335C1DEA
+#define _AUTOGENH_CCA91175_03E3_442a_B3B8_2E4A335C1DEA
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <PiDxe.h>
+#include <Library/PcdLib.h>
+
+extern GUID  gEfiCallerIdGuid;
+extern CHAR8 *gEfiCallerBaseName;
+
+#define EFI_CALLER_ID_GUID \
+  {0xCCA91175, 0x03E3, 0x442a, {0xB3, 0xB8, 0x2E, 0x4A, 0x33, 0x5C, 0x1D, 0xEA}}
+
+// Guids
+extern EFI_GUID gAmiHstiPkgTokenSpaceGuid;
+extern EFI_GUID gEfiGlobalVariableGuid;
+extern EFI_GUID gEfiEndOfDxeEventGroupGuid;
+extern EFI_GUID gEfiMemoryOverwriteControlDataGuid;
+extern EFI_GUID gEfiCertX509Guid;
+extern EFI_GUID gEfiCertSha256Guid;
+extern EFI_GUID gEfiCertRsa2048Guid;
+extern EFI_GUID gEfiHashAlgorithmSha256Guid;
+extern EFI_GUID gSiScheduleResetHobGuid;
+extern EFI_GUID gSiPkgTokenSpaceGuid;
+extern EFI_GUID gEfiMdePkgTokenSpaceGuid;
+extern EFI_GUID gTwoLmInfoHobGuid;
+extern EFI_GUID gPchDmiConfigGuid;
+extern EFI_GUID gEfiVTUTF8Guid;
+extern EFI_GUID gEfiVT100Guid;
+extern EFI_GUID gEfiVT100PlusGuid;
+extern EFI_GUID gEfiPcAnsiGuid;
+extern EFI_GUID gEfiUartDevicePathGuid;
+extern EFI_GUID gEfiSasDevicePathGuid;
+extern EFI_GUID gEfiVirtualDiskGuid;
+extern EFI_GUID gEfiVirtualCdGuid;
+extern EFI_GUID gEfiPersistentVirtualDiskGuid;
+extern EFI_GUID gEfiPersistentVirtualCdGuid;
+extern EFI_GUID gEfiEventReadyToBootGuid;
+extern EFI_GUID gEfiEventLegacyBootGuid;
+extern EFI_GUID gEfiAcpi20TableGuid;
+extern EFI_GUID gEfiAcpi10TableGuid;
+extern EFI_GUID gEfiHobListGuid;
+extern EFI_GUID gPcAtChipsetPkgTokenSpaceGuid;
+extern EFI_GUID gEdkiiPerformanceMeasurementProtocolGuid;
+extern EFI_GUID gEdkiiIfrBitVarstoreGuid;
+extern EFI_GUID gAmiGlobalVariableGuid;
+extern EFI_GUID gAmiCryptoPkgTokenSpaceGuid;
+
+// Protocols
+extern EFI_GUID gEfiAdapterInformationProtocolGuid;
+extern EFI_GUID gAmiDigitalSignatureProtocolGuid;
+extern EFI_GUID gAmiLegacyBootProtocolGuid;
+extern EFI_GUID gPcdProtocolGuid;
+extern EFI_GUID gEfiPcdProtocolGuid;
+extern EFI_GUID gGetPcdInfoProtocolGuid;
+extern EFI_GUID gEfiGetPcdInfoProtocolGuid;
+extern EFI_GUID gAmiDebugServiceProtocolGuid;
+extern EFI_GUID gEfiDevicePathProtocolGuid;
+extern EFI_GUID gEfiDebugPortProtocolGuid;
+extern EFI_GUID gEfiDriverBindingProtocolGuid;
+extern EFI_GUID gEfiSimpleTextOutProtocolGuid;
+extern EFI_GUID gEfiGraphicsOutputProtocolGuid;
+extern EFI_GUID gEfiHiiFontProtocolGuid;
+extern EFI_GUID gEfiSimpleFileSystemProtocolGuid;
+extern EFI_GUID gEfiUgaDrawProtocolGuid;
+extern EFI_GUID gEfiComponentNameProtocolGuid;
+extern EFI_GUID gEfiComponentName2ProtocolGuid;
+extern EFI_GUID gEfiDriverConfigurationProtocolGuid;
+extern EFI_GUID gEfiDriverConfiguration2ProtocolGuid;
+extern EFI_GUID gEfiDriverDiagnosticsProtocolGuid;
+extern EFI_GUID gEfiDriverDiagnostics2ProtocolGuid;
+extern EFI_GUID gEfiHiiStringProtocolGuid;
+extern EFI_GUID gEfiHiiImageProtocolGuid;
+extern EFI_GUID gEfiHiiDatabaseProtocolGuid;
+extern EFI_GUID gEfiHiiConfigRoutingProtocolGuid;
+extern EFI_GUID gEfiLoadedImageProtocolGuid;
+extern EFI_GUID gEfiFormBrowser2ProtocolGuid;
+extern EFI_GUID gAmiSmmDebugServiceProtocolGuid;
+
+// Definition of SkuId Array
+extern UINT64 _gPcd_SkuId_Array[];
+
+// Definition of PCDs used in this module
+
+#define _PCD_TOKEN_AmiPcdHstiNumSecurityBytes  557U
+#define _PCD_SIZE_AmiPcdHstiNumSecurityBytes 4
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiNumSecurityBytes  _PCD_SIZE_AmiPcdHstiNumSecurityBytes 
+#define _PCD_VALUE_AmiPcdHstiNumSecurityBytes  0x03U
+extern const  UINT32  _gPcd_FixedAtBuild_AmiPcdHstiNumSecurityBytes;
+#define _PCD_GET_MODE_32_AmiPcdHstiNumSecurityBytes  _gPcd_FixedAtBuild_AmiPcdHstiNumSecurityBytes
+//#define _PCD_SET_MODE_32_AmiPcdHstiNumSecurityBytes  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiImplementedTestBitmap  553U
+#define _PCD_SIZE_AmiPcdHstiImplementedTestBitmap 8
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiImplementedTestBitmap  _PCD_SIZE_AmiPcdHstiImplementedTestBitmap 
+#define _PCD_VALUE_AmiPcdHstiImplementedTestBitmap  0x3F0000ULL
+extern const  UINT64  _gPcd_FixedAtBuild_AmiPcdHstiImplementedTestBitmap;
+#define _PCD_GET_MODE_64_AmiPcdHstiImplementedTestBitmap  _gPcd_FixedAtBuild_AmiPcdHstiImplementedTestBitmap
+//#define _PCD_SET_MODE_64_AmiPcdHstiImplementedTestBitmap  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiCryptoStrengthImplementationBit  550U
+#define _PCD_SIZE_AmiPcdHstiCryptoStrengthImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiCryptoStrengthImplementationBit  _PCD_SIZE_AmiPcdHstiCryptoStrengthImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiCryptoStrengthImplementationBit  16U
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiCryptoStrengthImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiCryptoStrengthImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiCryptoStrengthImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiCryptoStrengthImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiFirmwareRollbackImplementationBit  552U
+#define _PCD_SIZE_AmiPcdHstiFirmwareRollbackImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiFirmwareRollbackImplementationBit  _PCD_SIZE_AmiPcdHstiFirmwareRollbackImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiFirmwareRollbackImplementationBit  17U
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiFirmwareRollbackImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiFirmwareRollbackImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiFirmwareRollbackImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiFirmwareRollbackImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiSecureBootBypassImplementationBit  558U
+#define _PCD_SIZE_AmiPcdHstiSecureBootBypassImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiSecureBootBypassImplementationBit  _PCD_SIZE_AmiPcdHstiSecureBootBypassImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiSecureBootBypassImplementationBit  18U
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiSecureBootBypassImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiSecureBootBypassImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiSecureBootBypassImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiSecureBootBypassImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiNoTestKeyImplementationBit  556U
+#define _PCD_SIZE_AmiPcdHstiNoTestKeyImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiNoTestKeyImplementationBit  _PCD_SIZE_AmiPcdHstiNoTestKeyImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiNoTestKeyImplementationBit  19U
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiNoTestKeyImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiNoTestKeyImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiNoTestKeyImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiNoTestKeyImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiExternalDeviceDmaImplementationBit  551U
+#define _PCD_SIZE_AmiPcdHstiExternalDeviceDmaImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiExternalDeviceDmaImplementationBit  _PCD_SIZE_AmiPcdHstiExternalDeviceDmaImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiExternalDeviceDmaImplementationBit  20U
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiExternalDeviceDmaImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiExternalDeviceDmaImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiExternalDeviceDmaImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiExternalDeviceDmaImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiMorSupportImplementationBit  555U
+#define _PCD_SIZE_AmiPcdHstiMorSupportImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiMorSupportImplementationBit  _PCD_SIZE_AmiPcdHstiMorSupportImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiMorSupportImplementationBit  21U
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiMorSupportImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiMorSupportImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiMorSupportImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiMorSupportImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdFirmwareRollbackProtection  383U
+#define _PCD_GET_MODE_BOOL_AmiPcdFirmwareRollbackProtection  LibPcdGetBool(_PCD_TOKEN_AmiPcdFirmwareRollbackProtection)
+#define _PCD_GET_MODE_SIZE_AmiPcdFirmwareRollbackProtection  LibPcdGetSize(_PCD_TOKEN_AmiPcdFirmwareRollbackProtection)
+#define _PCD_SET_MODE_BOOL_AmiPcdFirmwareRollbackProtection(Value)  LibPcdSetBool(_PCD_TOKEN_AmiPcdFirmwareRollbackProtection, (Value))
+#define _PCD_SET_MODE_BOOL_S_AmiPcdFirmwareRollbackProtection(Value)  LibPcdSetBoolS(_PCD_TOKEN_AmiPcdFirmwareRollbackProtection, (Value))
+
+#define _PCD_TOKEN_AmiPcdSecureBootBypass  562U
+#define _PCD_SIZE_AmiPcdSecureBootBypass 1
+#define _PCD_GET_MODE_SIZE_AmiPcdSecureBootBypass  _PCD_SIZE_AmiPcdSecureBootBypass 
+#define _PCD_VALUE_AmiPcdSecureBootBypass  0U
+extern const  BOOLEAN  _gPcd_FixedAtBuild_AmiPcdSecureBootBypass;
+#define _PCD_GET_MODE_BOOL_AmiPcdSecureBootBypass  _gPcd_FixedAtBuild_AmiPcdSecureBootBypass
+//#define _PCD_SET_MODE_BOOL_AmiPcdSecureBootBypass  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiSecureBootCsmDisableImplementationBit  559U
+#define _PCD_SIZE_AmiPcdHstiSecureBootCsmDisableImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiSecureBootCsmDisableImplementationBit  _PCD_SIZE_AmiPcdHstiSecureBootCsmDisableImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiSecureBootCsmDisableImplementationBit  0xFFU
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiSecureBootCsmDisableImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiSecureBootCsmDisableImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiSecureBootCsmDisableImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiSecureBootCsmDisableImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiManufacturingModeImplementationBit  554U
+#define _PCD_SIZE_AmiPcdHstiManufacturingModeImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiManufacturingModeImplementationBit  _PCD_SIZE_AmiPcdHstiManufacturingModeImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiManufacturingModeImplementationBit  0xFFU
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiManufacturingModeImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiManufacturingModeImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiManufacturingModeImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiManufacturingModeImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiSignedFirmwareUpdateImplementationBit  561U
+#define _PCD_SIZE_AmiPcdHstiSignedFirmwareUpdateImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiSignedFirmwareUpdateImplementationBit  _PCD_SIZE_AmiPcdHstiSignedFirmwareUpdateImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiSignedFirmwareUpdateImplementationBit  0xFFU
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiSignedFirmwareUpdateImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiSignedFirmwareUpdateImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiSignedFirmwareUpdateImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiSignedFirmwareUpdateImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+#define _PCD_TOKEN_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit  560U
+#define _PCD_SIZE_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit 1
+#define _PCD_GET_MODE_SIZE_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit  _PCD_SIZE_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit 
+#define _PCD_VALUE_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit  0xFFU
+extern const  UINT8  _gPcd_FixedAtBuild_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit;
+#define _PCD_GET_MODE_8_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit  _gPcd_FixedAtBuild_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit
+//#define _PCD_SET_MODE_8_AmiPcdHstiSecureUpdateWithDefaultKeyImplementationBit  ASSERT(FALSE)  // It is not allowed to set value for a FIXED_AT_BUILD PCD
+
+// Definition of PCDs used in libraries is in AutoGen.c
+
+
+EFI_STATUS
+EFIAPI
+HstiEntryPoint (
+  IN EFI_HANDLE        ImageHandle,
+  IN EFI_SYSTEM_TABLE  *SystemTable
+  );
+
+
+
+#include "AmiHstiStrDefs.h"
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

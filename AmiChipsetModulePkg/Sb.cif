@@ -1,0 +1,36 @@
+<component>
+    name = "SouthBridge"
+    category = eChipset
+    LocalRoot = "AmiChipsetModulePkg\"
+    RefName = "AmiChipsetModulePkg.SouthBridge"
+[INF]
+"SB\PowerButton\PowerButton.inf"
+"SB\LegacyInterrupt\LegacyInterrupt.inf"
+"ASL\SbAcpiTableSsdt.inf" ##EIP612728 >>+
+"SB\TcoSmi\TcoSmi.inf"
+"SB\PcieErrorLog\PcieErrorLog.inf"
+[files]
+"Sb.sdl"	
+"Sb.mak"	
+"Elink\SbElinks.txt"	
+"LegacyRom\Pxe\GbE_OR.BIN"	
+"LegacyRom\Raid\RaidOrom.bin"	
+"SB\IntelFdfRules.txt"	
+"SB\Sb.ssp"	
+[parts]
+"AmiChipsetModulePkg.SbInit"
+"AmiChipsetModulePkg.SmBus"
+"AmiChipsetModulePkg.SbSetup"
+"AmiChipsetModulePkg.AcpiModeEnable"
+"AmiChipsetModulePkg.SbAsl"
+"AmiChipsetModulePkg.SbLibrary"
+"AmiChipsetModulePkg.SbInclude"
+"AmiChipsetModulePkg.AmiCspSuppressPciBarHooks"
+"AmiChipsetModulePkg.UpdateSmbiosType41"
+"AmiChipsetModulePkg.AmiPciPlatform"
+"AmiChipsetModulePkg.MmioSerialUart"
+"AmiChipsetModulePkg.I2cHcOperation"
+"AmiChipsetModulePkg.SpiHcOperation"
+"AmiChipsetModulePkg.NvmeRstPassword"
+"AmiChipsetModulePkg.RstPeim"
+<endComponent>

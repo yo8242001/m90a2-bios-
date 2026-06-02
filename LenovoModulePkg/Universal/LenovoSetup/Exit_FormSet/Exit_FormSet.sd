@@ -1,0 +1,105 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                          Jiangsu, China 215301                           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Exit_FormSet.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Exit_FormSet.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Exit_FormSet.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+
+//**********************************************************************
+//                              Exit
+//**********************************************************************
+#ifdef EXIT_FORM_SET
+/**
+  \page exit_page Exit page
+  All items which belong to Exit page will list in this page
+**/
+
+#ifdef LEM_FORM_SET_ITEM
+/**
+  \page exit_page
+  \section exit_items Items in Exit page
+  <b>OS Optimized Default</b> is the setup item that defined in setup layout.
+**/
+    //Setup layout 200428 modification EIP536527
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden >>*
+    #if defined CSM_SUPPORT && CSM_SUPPORT == 1 
+        suppressif ideqval SETUP_DATA.CsmSupport == 0;
+    #else
+        suppressif TRUE;  
+    #endif
+    //Setup layout 200428 modification EIP536527
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                #if LEMDeviceGuard_SUPPORT
+                grayoutif ideqval SETUP_DATA.LEMDeviceGuard == 1 ; 
+                #endif
+                grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_N ;
+                    grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings2 == C_S_SETS_2_ACL_1 AND
+                                  ideqval SETUP_DATA.AccessSecuritySettings == 0 ;
+                            oneof varid = SETUP_DATA.OsOptimize, questionid = AUTO_ID(OS_OPTIMIZE_DEFAULT_KEY),
+                                prompt      = STRING_TOKEN(STR_OS_TYPE_DEFAULT),
+                                help        = STRING_TOKEN(STR_OS_TYPE_DEFAULT_HELP),
+                                default     = LEM_SETUP_DEFAULT_OS_TYPE,
+                                option text = STRING_TOKEN(STR_OS_OTHER), value = 0, flags = RESET_REQUIRED | INTERACTIVE | MANUFACTURING;
+                                option text = STRING_TOKEN(STR_OS_WIN10), value = 1, flags =  RESET_REQUIRED | INTERACTIVE;
+                            endoneof;
+                        endif ;
+                    endif ;
+                #if LEMDeviceGuard_SUPPORT
+                endif ;
+                #endif
+            endif ;
+        endif ; //SETUP_DATA.CsmSupport == 0;
+//EIP575587 [USI][Lenovo-AIO][M90a-2] BIOS Item "CSM" default set "Disable" and Hiden <<*    
+
+#endif // LEM_FORM_SET_ITEM
+
+#ifdef LEM_FORM_SET_GOTO
+
+#endif // LEM_FORM_SET_GOTO
+
+#endif // EXIT_FORM_SET
+
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                          Jiangsu, China 215301                           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************

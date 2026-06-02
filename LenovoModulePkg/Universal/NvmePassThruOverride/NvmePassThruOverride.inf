@@ -1,0 +1,62 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+
+## @file HddSMART.inf
+#    
+##
+
+[Defines]
+  INF_VERSION                   = 0x00010005
+  VERSION_STRING                = 1.0
+  BASE_NAME                     = NvmePassThruOverride
+  MODULE_TYPE                   = DXE_DRIVER
+  FILE_GUID                     = 6dff3937-f9f2-41eb-a1d4-59d6e5d9640a
+  PI_SPECIFICATION_VERSION      = 0x0001000A
+  LIBRARY_CLASS                  = NvmePassThruOverride
+
+[Sources]
+  NvmePassThruOverride.h
+  NvmePassThruOverride.c
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  DebugLib
+  AmiDxeLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[Protocols]
+  gEfiNvmExpressPassThruProtocolGuid
+  
+[Depex]
+  TRUE
+  
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+

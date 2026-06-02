@@ -1,0 +1,47 @@
+[Defines]
+    INF_VERSION                    = 0x00010015
+    VERSION_STRING                 = 1.0
+    BASE_NAME                      = SpeakerInit
+    FILE_GUID                      = e2f05b00-408b-4a2b-914b-f3330b312f5e
+    MODULE_TYPE                    = PEIM
+    ENTRY_POINT                    = SpeakerInit
+
+[Sources]
+    SpeakerInit.c
+    SpeakerInit.h
+
+[Packages]
+    MdePkg/MdePkg.dec 
+    AmiModulePkg/AmiModulePkg.dec
+    AmiChipsetPkg/AmiChipsetPkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec  
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec   
+	IntelRoyalParkPkg/Edk2/IntelFsp2PkgIntelFsp2Pkg.dec
+    Intel/ClientOneSiliconPkg/SiPkg.dec
+
+[Pcd]
+    gSiPkgTokenSpaceGuid.PcdSiliconInitTempMemBaseAddr
+
+[LibraryClasses]
+    PeimEntryPoint
+    PchInitLib
+    PchPcrLib
+    TimerLib
+    PeiServicesLib
+    MmPciLib
+    IoLib
+    PeiSaPolicyLib
+    DebugLib
+    SaInitLib
+
+[Ppis]
+    gSiPolicyPpiGuid
+    gAmiPeiBeforeMrcGuid
+    gSiPreMemPolicyReadyPpiGuid 
+
+[Guids]
+    gSiConfigGuid
+    gHdAudioConfigGuid
+
+[Depex]
+    TRUE

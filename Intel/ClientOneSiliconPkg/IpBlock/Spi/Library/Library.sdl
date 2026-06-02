@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Spi_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Spi Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSpiAccessLib"
+    File  = "PeiDxeSmmSpiAccessLib/PeiDxeSmmSpiAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SpiAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSpiAccessLib"
+End
+
+INFComponent
+    Name  = "PeiSpiLib"
+    File  = "PeiSpiLib/PeiSpiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SpiLib"
+    Instance  = "ClientOneSiliconPkg.PeiSpiLib"
+End

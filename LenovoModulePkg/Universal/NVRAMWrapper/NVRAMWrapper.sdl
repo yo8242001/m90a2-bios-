@@ -1,0 +1,75 @@
+TOKEN
+    Name  = "NVRAMWrapper_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable NVRAMWrapper support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Token = "NVRAM_SUPPORT" "=" "1"
+    Token = "CORE_BUILD_NUMBER" ">=" "12"
+End
+
+PATH
+    Name  = "NVRAMWrapper_DIR"
+End
+
+# clone and override in CrbTokensOverride.sdl
+#TOKEN
+#    Name  = "RT_ACCESS_SUPPORT_IN_HPKTOOL"
+#    Value  = "1"
+#    Help  = "0 is default. 0=> Not to set RT flag for variables. 1=> enable to add RT attribute for variables, uefisetup.ini attributes persists"
+#    TokenType = Expression
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+
+OUTPUTREGISTER
+    Name  = "NVRAM_WRAPPER_ELINKS_H"
+    Path  = "Build"
+    File  = "NVRAMWrapperElink.h"
+    Template  = "NVRAMWrapperElinkTempl.txt"
+End
+
+ELINK
+    Name  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = ReplaceParent
+End
+
+#Sample
+ELINK
+    Name  = '{L"Setup",{0xEC87D643, 0xEBA4, 0x4BB5, 0xA1, 0xE5, 0x3F, 0x3E, 0x36, 0xB2, 0x0D, 0xA9 } },'
+    Parent  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"AMITSESetup",{0xc811fa38, 0x42c8, 0x4579, {0xa9, 0xbb, 0x60, 0xe9, 0x4e, 0xdd, 0xfb, 0x34 } } },'
+    Parent  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMVariableRuntimeReadOnly"
+    File  = "LEMVariableRuntimeReadOnly.inf"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "VariableRuntimeReadOnly,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMVariableRuntimeReadOnly"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMVariableRuntimeReadOnly"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+

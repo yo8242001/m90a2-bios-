@@ -1,0 +1,64 @@
+TOKEN
+    Name  = "LEM_DEVICE_INFO_PROTOCOL_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable LEMDeviceInfoProtocol support in Project"
+End
+
+PATH
+    Name  = "LEM_DEVICE_INFO_PROTOCOL_DIR"
+End
+
+MODULE
+    Help  = "Includes LEMDeviceInfoProtocol.mak into project"
+    Path  = "$(LEM_DEVICE_INFO_PROTOCOL_DIR)"
+    File  = "LEMDeviceInfoProtocol.mak"
+End
+
+OUTPUTREGISTER
+    Name  = "LEMDeviceInfoProtocol_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMDeviceInfoProtocolElinks.h"
+    Template  = "LEMDeviceInfoProtocolElinkTempl.txt"
+End
+
+ELINK
+    Name  = "GetFanOperatingStatusHook"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LEMDeviceInfoProtocol_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LEMDeviceInfoProtocol_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LEMDeviceInfoProtocol_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LEMDeviceInfoProtocol_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LEMDeviceInfoProtocol_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMDeviceInfoProtocol"
+    File  = "../../../Build/LEMDeviceInfoProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

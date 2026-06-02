@@ -1,0 +1,91 @@
+TOKEN
+	Name  = "AssetIDInt15_SUPPORT"
+	Value  = "0"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable AssetID support in Project"
+End
+
+TOKEN
+	Name  = "LENINT15_READ_DATA_EEPROM_FUN_NUM"
+	Value  = "4201h"
+	TokenType = Integer
+	TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "LENINT15_WRITE_DATA_EEPROM_FUN_NUM"
+	Value  = "4202h"
+	TokenType = Integer
+	TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "LENINT15_GET_BLK_PROTECT_STS_FUN_NUM"
+	Value  = "4203h"
+	TokenType = Integer
+	TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "LENINT15_SET_BLK_PROTECT_STS_FUN_NUM"
+	Value  = "4204h"
+	TokenType = Integer
+	TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "CMOS_EEPROM_PORT_PIN_CTL"
+	Value  = "0"
+	Help  = "CMOS_EEPROM_PORT_PIN_CTL --\00H - Not support the CMOS EEPROM PORT# PIN control\01H - Support the CMOS EEPROM PORT# PIN control, the\      CMOS EEPROM SBx BIT will be affected by this PIN.\      \      "
+	TokenType = Integer
+	TargetEQU = Yes
+	Range  = "00-01H"
+End
+
+TOKEN
+	Name  = "RESET_SBx_BIT_AFTER_PROGRAM_PBx"
+	Value  = "0"
+	Help  = "RESET_SBx_BIT_AFTER_PROGRAM_PBx:\00H - Don't reset (set SBx BIT to '0b') SBx BIT after programing CMOS EEPROM PBx BIT.\01H - Just reset (Set SBx BIT to '0b') SBx BIT after programing CMOS EEPROM PBx BIT, then the Protection Bits (PB) for the corresponding block may not be changed via the software any more."
+	TokenType = Integer
+	TargetEQU = Yes
+	Range  = "00-01H"
+End
+
+PATH
+	Name  = "ASSETID_INT15_DIR"
+End
+
+ELINK
+    Name  = "$(ASSETID_INT15_DIR)\AssetIDInt15_INTEL.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+    Token = "L_Intel_Platform" "=" "1"
+End
+
+ELINK
+    Name  = "$(ASSETID_INT15_DIR)\AssetIDInt15_AMD.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+    Token = "L_AMD_Platform" "=" "1"
+End
+
+ELINK
+	Name  = "AssetIDProc"
+	Parent  = "CsmOemInterrupts"
+	ProcID  = 015h
+	SrcFile  = "$(ASSETID_INT15_DIR)\AssetIDInt15_INTEL.csm16"
+	InvokeOrder = AfterParent
+        Token = "L_Intel_Platform" "=" "1"
+End
+
+ELINK
+	Name  = "AssetIDProc"
+	Parent  = "CsmOemInterrupts"
+	ProcID  = 015h
+	SrcFile  = "$(ASSETID_INT15_DIR)\AssetIDInt15_AMD.csm16"
+	InvokeOrder = AfterParent
+	Token = "L_AMD_Platform" "=" "1"
+End

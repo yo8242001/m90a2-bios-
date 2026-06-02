@@ -1,0 +1,77 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+## @file
+#   
+##
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FmpCapsuleUpdate
+  FILE_GUID                      = 0F23C1F8-4BAC-470c-B6B8-B392D544290A
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = FmpCapsuleUpdateEntryPoint
+
+[Sources]  
+  FmpCapsuleUpdate.h
+  FmpCapsuleUpdate.c
+  CapsuleOnDisk.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  HobLib
+  BaseMemoryLib
+  BaseLib
+  UefiLib
+  MemoryAllocationLib
+  PrintLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DevicePathLib
+  AmiFileBrowserLib
+  DebugLib
+  AmiCapsuleUpdateLib
+
+[Guids]
+  gEfiFileInfoGuid                              ## CONSUMES
+  gEfiGlobalVariableGuid
+  gEfiFmpCapsuleGuid
+  
+[Protocols]
+  gEfiFirmwareManagementProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiDevicePathToTextProtocolGuid
+  
+[Depex]
+  gEfiVariableArchProtocolGuid
+
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************

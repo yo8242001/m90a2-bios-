@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "SmiVariableWrapper_SUPPORT"
+    Value  = "0"#Sr /r will use SCE solution. MFGDone set, Sr /r allowed with PAP
+    Help  = "Main switch to enable SmiVariableWrapper support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Token = "SmiVariable_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "SmiVariableWrapper_DIR"
+End
+
+INFComponent
+    Name  = "SceSubFunctionFilterLib"
+    File  = "SceSubFunctionFilterLib.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SceSubFunctionFilterLib"
+    Override  = "AmiModulePkg.SmiVariable"
+End
+
+ELINK
+    Name  = "SceSubFunctionFilter,"
+    Parent  = "SmiVariableHook"
+    InvokeOrder = AfterParent
+    Priority  = 0
+End

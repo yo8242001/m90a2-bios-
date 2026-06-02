@@ -1,0 +1,38 @@
+PATH
+    Name  = "OFBDSMIHandlerPreEnd_DIR"
+End
+
+ELINK
+    Name  = "$(OFBDSMIHandlerPreEnd_DIR)/OFBDSMIHandlerPre.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OFBDSMIHandlerPreEnd_DIR)/OFBDSMIHandlerEnd.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OFBDSMIHandlerPreEnd_DIR)/OFBDSMIHandlerPreEnd.h"
+    Parent  = "OFBD_FUNC_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+#OFBDSMIHandler firstly
+ELINK
+    Name  = "OFBDSMIHandlerfirstly,"
+    Parent  = "OFBD_INIT_FUNC_LIST"
+    InvokeOrder = AfterParent
+    Priority  = 0
+End
+
+#OFBDSMIHandler final
+ELINK
+    Name  = "OFBDSMIHandlerfinal,"
+    Parent  = "OFBD_INIT_FUNC_LIST"
+    InvokeOrder = AfterParent
+    Priority  = -200
+End
+

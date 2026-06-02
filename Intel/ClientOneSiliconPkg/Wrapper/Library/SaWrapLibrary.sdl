@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "SaWrapLibrary_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SystemAgent Library support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes    
+    Master = Yes
+End
+
+# AMI_OVERRIDE_START >>> AMI MdePkg is older than Intel 
+INFComponent
+    Name  = "BasePrintLib"
+    File  = "BasePrintLibAmiOverride/BasePrintLib.inf"
+    Package  = "ClientOneSiliconPkg"    
+End
+
+LibraryMapping
+    Class  = "PrintLib"
+    Instance  = "ClientOneSiliconPkg.BasePrintLib"
+End
+# AMI_OVERRIDE_END <<< AMI MdePkg is older than Intel 

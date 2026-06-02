@@ -1,0 +1,63 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  DxeWifiSetupImplLib.inf
+##
+
+[Defines]
+    INF_VERSION       = 0x00010005
+    BASE_NAME         = DxeWifiSetupImplLib
+    FILE_GUID         = A24701B9-27F8-4559-8FF0-8C7C929A2D1A
+    MODULE_TYPE       = DXE_DRIVER
+    VERSION_STRING    = 1.0
+    LIBRARY_CLASS     = NULL | DXE_DRIVER UEFI_DRIVER
+
+[Sources]
+    DxeWifiSetupImplLib.c
+    DxeWifiSetupImplLib.h
+
+[Protocols]
+    gAmiPostManagerProtocolGuid
+    gEfiSimpleFileSystemProtocolGuid
+
+[Packages]
+    MdeModulePkg/MdeModulePkg.dec
+    AmiTsePkg/AmiTsePkg.dec
+    MdePkg/MdePkg.dec
+
+[LibraryClasses]
+    DebugLib
+    WifiMiscLib
+    WifiCfgRwLib
+    HiiLib
+    BaseLib
+    PrintLib
+    UefiLib
+    FileHandleLib
+    BaseMemoryLib
+    DevicePathLib
+    FileExplorerLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+
+[BuildOptions]
+    MSFT:DEBUG_*_*_CC_FLAGS = /Z7 /Gm-
+
+[Depex]
+    gEfiVariableArchProtocolGuid AND
+    gEfiVariableWriteArchProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

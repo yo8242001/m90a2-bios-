@@ -1,0 +1,36 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SbPciDxeInitLib
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SbPciDxeInitLib|DXE_DRIVER
+
+[Sources]
+  SbPciDxeInitLib.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  AmiSdlLib
+  AmiPciBusLib
+  PchPcieRpLib
+  DebugLib
+  AmiPciBusSetupOverrideLib
+  
+[Protocols]
+  gAmiBoardInfo2ProtocolGuid
+  

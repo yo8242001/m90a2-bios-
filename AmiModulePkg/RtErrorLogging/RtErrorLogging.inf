@@ -1,0 +1,59 @@
+#Please put it to the last under [Packages]#[Guids]
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = RtErrorLogging
+MODULE_TYPE = DXE_SMM_DRIVER
+FILE_GUID = 6FCCBB10-6D6E-6a6e-9C2B-2B625FFF8566
+ENTRY_POINT = InitializeRtErrorLoggingSmm
+PI_SPECIFICATION_VERSION       = 0x0001000A
+
+[Sources]
+  RtErrorLogging.c
+  RtErrorLogging.h
+  RtErrorLogging.sd
+  RtErrorLogging.uni
+  RtErrorLoggingLinks.tmp
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiGpnvErrorLoggingPkg/AmiGpnvErrorLoggingPkg.dec
+  AmiChipsetErrorLogPkg/AmiChipsetErrorLogPkg.dec
+  $(RT_ERRORLOGGING_PKG)
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiDxeLib
+  ChipsetLogDataDxeLib
+  AmiChipsetIoLib
+  IoLib
+  PciLib
+  PcdLib
+  MmPciLib
+  RtErrorLoggingLib
+
+[Protocols]
+  gEfiSmmSwDispatch2ProtocolGuid
+  gEfiSmmSxDispatch2ProtocolGuid
+  gEfiGenericElogProtocolGuid
+  gNbErrorLogDispatchProtocolGuid
+  gSbPcieErrorLogDispatchProtocolGuid
+  $(RT_ERRORLOGGING_PROTOCOL)
+
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress  ## CONSUMES
+
+[Depex]
+  $(RT_ERRORLOGGING_DEPEX)
+  gEfiSmmSwDispatch2ProtocolGuid AND
+  gEfiSmmSxDispatch2ProtocolGuid
+
+  
+[BuildOptions]
+  *_*_*_BUILD_FLAGS   = -s  

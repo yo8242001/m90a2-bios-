@@ -1,0 +1,271 @@
+/** @file
+
+@copyright
+  INTEL CONFIDENTIAL
+  Copyright 2014 - 2020 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+
+//AMI_OVERRIDE_START >>> Define CONCATENATE to use VfrParser and generate AutoId
+#include "SetupPreProcTools.hfr"
+//AMI_OVERRIDE_END <<< Define CONCATENATE to use VfrParser and generate AutoId
+
+@AMI_TAG@#ifdef ADVANCED_FORM_SET
+
+@AMI_TAG@#ifdef FORM_SET_TYPEDEF
+@AMI_TAG@#include <SetupVariable.h>
+@AMI_TAG@#endif // End of FORM_SET_TYPEDEF
+
+@AMI_TAG@#ifdef FORM_SET_VARSTORE
+@AMI_TAG@  varstore TBT_SETUP_VOLATILE_DATA, 
+@AMI_TAG@    key   = AUTO_ID(TBT_SETUP_VOLATILE_DATA_ID),
+@AMI_TAG@    name  = TbtSetupVolatileData,
+@AMI_TAG@    guid  = SETUP_GUID;
+@AMI_TAG@#endif // End of FORM_SET_VARSTORE
+
+@AMI_TAG@#ifdef FORM_SET_GOTO
+@AMI_TAG@  // Define goto commands for the forms defined in this file
+@AMI_TAG@  goto TBT_FORM_ID,
+@AMI_TAG@    prompt  = STRING_TOKEN(STR_TBT_FORM),
+@AMI_TAG@    help    = STRING_TOKEN(STR_TBT_FORM);
+@AMI_TAG@#endif // End of FORM_SET_GOTO
+
+@AMI_TAG@#ifdef FORM_SET_FORM
+// AMI_OVERRIDE_END <<< For AMI setup style
+
+  // Define forms
+    form formid = AUTO_ID(TBT_FORM_ID),
+    title     = STRING_TOKEN(STR_TBT_FORM);
+
+//AMI_OVERRIDE_START >>> EIP388594 : Adjust TBT Token due to RC restructuring TBT code base
+#if defined(Discrete_TBT_SUPPORT) && (Discrete_TBT_SUPPORT == 1)
+    oneof varid = SETUP_DATA.DiscreteTbtSupport,
+      questionid = AUTO_ID(KEY_DTBT_SUPPORT),
+      prompt   = STRING_TOKEN(STR_DISCRETE_TBT_SUPPORT_PROMPT),
+      help     = STRING_TOKEN(STR_DISCRETE_TBT_SUPPORT_HELP),
+//AMI_OVERRIDE_START >>> EIP367210 : Add required switch into SDL
+#if 0
+      default  = 0, defaultstore = MyStandardDefault,
+#else
+      default  = DEFAULT_DISCRETE_THUNDERBOLT_SUPPORT,
+#endif
+//AMI_OVERRIDE_END <<< EIP367210 : Add required switch into SDL
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+    endoneof;
+#endif
+//AMI_OVERRIDE_END <<< EIP388594 : Adjust TBT Token due to RC restructuring TBT code base
+
+    //
+    // Setup Options Common to Discrete Tbt and Integrated Tbt
+    //
+    suppressif ideqval SETUP_DATA.DiscreteTbtSupport == 0
+                                                      AND
+               ideqval SETUP_DATA.IntegratedTbtSupport == 0;
+
+      checkbox varid  = SETUP_DATA.TbtWakeupSupport,
+        prompt   = STRING_TOKEN(STR_TBT_DEVICE_WAKE_UP_SUPPORT_PROMPT),
+        help     = STRING_TOKEN(STR_TBT_DEVICE_WAKE_UP_SUPPORT_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals
+        // a DEFAULT value.  CHECKBOX_DEFAULT = ON, 0 = off
+        flags    = 0 | RESET_REQUIRED,
+        key      = 0,
+      endcheckbox;
+//AMI_OVERRIDE_START >>> Skip OpROM is not required due to AMI moves SX_EXIT CMD to BDS phase if S4 resume
+      //oneof varid = SETUP_DATA.TbtSkipPciOprom,
+      //  prompt   = STRING_TOKEN(STR_TBT_SKIP_PCI_OPROM_PROMPT),
+      //  help     = STRING_TOKEN(STR_TBT_SKIP_PCI_OPROM_HELP),
+      //  option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+      //  option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      //endoneof;
+//AMI_OVERRIDE_END <<< Skip OpROM is not required due to AMI moves SX_EXIT CMD to BDS phase if S4 resume
+
+      grayoutif TRUE;
+        oneof varid   = SETUP_DATA.CurrentSecurityMode,
+          prompt      = STRING_TOKEN(STR_TBT_CURRENT_SECURITY_LEVEL_PROMPT),
+          help        = STRING_TOKEN(STR_TBT_CURRENT_SECURITY_LEVEL_HELP),
+          default = 255, defaultstore = MyStandardDefault,
+          option text = STRING_TOKEN(STR_TBT_MODE0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+          option text = STRING_TOKEN(STR_TBT_MODE5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+          option text = STRING_TOKEN(STR_TBT_UNKNOWN), value = 255, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+      endif;
+
+      oneof varid  = SETUP_DATA.TbtVtdBaseSecurity,
+// AMI_OVERRIDE_START >>> generate AutoId    
+          questionid  = AUTO_ID(KEY_TBT_VTD_SECURITY_ID),
+// AMI_OVERRIDE_END <<< generate AutoId    
+          prompt      = STRING_TOKEN(STR_TBT_VTD_SECURITY_SETTINGS),
+          help        = STRING_TOKEN(STR_TBT_VTD_SECURITY_SETTINGS_HELP),
+          flags       = INTERACTIVE,
+          default     = 1, defaultstore = MyStandardDefault,
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED| INTERACTIVE;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | RESET_REQUIRED| INTERACTIVE;
+      endoneof;
+    endif; // Options Common to Dtbt and ITbt
+
+    //
+    // Setup Options Specific to DTbt
+    //
+    suppressif ideqval SETUP_DATA.DiscreteTbtSupport == 0;
+       goto DTBT_FORM_ID,
+          prompt = STRING_TOKEN(STR_DISCRETE_TBT_FORM),
+          help = STRING_TOKEN(STR_DISCRETE_TBT_FORM_HELP);
+    endif;
+    endform;  // TBT_FORM_ID
+
+    //
+    // Form to configure D-TBT
+    //
+    form formid = AUTO_ID(DTBT_FORM_ID),
+    title = STRING_TOKEN(STR_DISCRETE_TBT_FORM);
+
+    SUBTITLE(STRING_TOKEN(STR_DISCRETE_TBT_FORM))
+    SEPARATOR
+    suppressif ideqval SETUP_DATA.DiscreteTbtSupport == 0;
+      oneof varid = SETUP_DATA.TbtUsbOn,
+        questionid = AUTO_ID(KEY_TBT_USB_ON),
+        prompt      = STRING_TOKEN(STR_TBT_USB_ON_PROMPT),
+        help        = STRING_TOKEN(STR_TBT_USB_ON_HELP),
+//AMI_OVERRIDE_START >>> EIP367210 : Add required switch into SDL
+        default  = DEFAULT_BOOT_FROM_THUNDERBOLT_USB_SUPPORT,
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags =  MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+//AMI_OVERRIDE_END <<< EIP367210 : Add required switch into SDL
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED | INTERACTIVE;
+      endoneof;
+
+      oneof varid = SETUP_DATA.TbtBootOn,
+        questionid = AUTO_ID(KEY_TBT_BOOT_ON),
+        prompt      = STRING_TOKEN(STR_TBT_BOOT_ON_PROMPT),
+        help        = STRING_TOKEN(STR_TBT_BOOT_ON_HELP),
+//AMI_OVERRIDE_START >>> EIP367210 : Add required switch into SDL
+        default  = DEFAULT_BOOT_FROM_THUNDERBOLT_SUPPORT,
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags =  MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+//AMI_OVERRIDE_END <<< EIP367210 : Add required switch into SDL
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  RESET_REQUIRED | INTERACTIVE;
+      endoneof;
+
+      oneof varid = SETUP_DATA.TrOsup,
+        prompt      = STRING_TOKEN(STR_TROSUP_PROMPT),
+        help        = STRING_TOKEN(STR_TROSUP_HELP),
+//AMI_OVERRIDE_START >>> EIP367210 : Add required switch into SDL
+        default  = DEFAULT_TITAN_RIDGE_WA_ENABLE,
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+//AMI_OVERRIDE_END <<< EIP367210 : Add required switch into SDL
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+      endoneof;
+
+      oneof varid = SETUP_DATA.TbtAcDcSwitch,
+        prompt      = STRING_TOKEN(STR_TBT_ACDC_DYNAMIC_SWITCH_PROMPT),
+        help        = STRING_TOKEN(STR_TBT_ACDC_DYNAMIC_SWITCH_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+      endoneof;
+
+//AMI_OVERRIDE_START >>> Intel Reference Sample Code overrides this item to 0 for TBT ACPI Region at TbtDxe.c
+      //
+      // Needn't to provide this setup item because Intel hardcoding to 0
+      //
+      //oneof varid = SETUP_DATA.TbtAcpiRemovalSupport,
+      //  prompt   = STRING_TOKEN(STR_TBT_ACPI_REMOVAL_SUPPORT_PROMPT),
+      //  help     = STRING_TOKEN(STR_TBT_ACPI_REMOVAL_SUPPORT_HELP),
+      //  option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      //  option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      //endoneof;
+//AMI_OVERRIDE_END <<< Intel Reference Sample Code overrides this item to 0 for TBT ACPI Region at TbtDxe.c
+
+      checkbox varid  = SETUP_DATA.Gpio3ForcePwr,
+        prompt = STRING_TOKEN(STR_PCI_GPIO3_FORCE_PWR),
+        help = STRING_TOKEN(STR_PCI_GPIO3_FORCE_PWR_HELP),
+        // Flags behavior for checkbox is overloaded so that it equals
+        // a DEFAULT value.  CHECKBOX_DEFAULT = ON, 0 = off
+        flags    = 0 | RESET_REQUIRED,
+         key      = 0,
+      endcheckbox;
+
+      numeric varid = SETUP_DATA.Gpio3ForcePwrDly,
+        prompt    = STRING_TOKEN(STR_PCI_GPIO3_FORCE_PWR_DLY),
+        help      = STRING_TOKEN(STR_PCI_GPIO3_FORCE_PWR_DLY_HELP),
+        flags     = RESET_REQUIRED | INTERACTIVE,
+        minimum   = 1,
+        maximum   = 5000,
+        step      = 0,
+        default   = 200,
+      endnumeric;
+
+     oneof varid  = SETUP_DATA.Gpio5Filter,
+        prompt = STRING_TOKEN(STR_PCI_GPIO5_FILTER),
+        help = STRING_TOKEN(STR_PCI_GPIO5_FILTER_HELP),
+        default = 1, defaultstore = MyStandardDefault,
+        option text = STRING_TOKEN(STR_DISABLED),   value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),   value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+    suppressif NOT ideqval TBT_SETUP_VOLATILE_DATA.DTbtContollersNumber >= 1;
+      goto DTBT_CONTROLLER0_FORM_ID,
+        prompt = STRING_TOKEN(STR_DTBT_CONTROLLER0_FORM),
+        help = STRING_TOKEN(STR_DTBT_CONTROLLER0_FORM);
+    endif;
+    suppressif NOT ideqval TBT_SETUP_VOLATILE_DATA.DTbtContollersNumber >= 2;
+      goto DTBT_CONTROLLER1_FORM_ID,
+        prompt = STRING_TOKEN(STR_DTBT_CONTROLLER1_FORM),
+        help = STRING_TOKEN(STR_DTBT_CONTROLLER1_FORM);
+    endif;
+    goto TBT_OSSELECT_FORM_ID,
+    prompt  = STRING_TOKEN(STR_TBT_OSSELECT_FORM),
+    help    = STRING_TOKEN(STR_TBT_OSSELECT_FORM_HELP);
+    endif; // suppressif ideqval SETUP_DATA.DiscreteTbtSupport == 0;
+    endform;  // DTBT_FORM_ID
+
+    form formid = AUTO_ID(TBT_OSSELECT_FORM_ID),
+    title     = STRING_TOKEN(STR_TBT_OSSELECT_FORM);
+
+      oneof varid  = SETUP_DATA.Win10Support,
+        questionid  = AUTO_ID(KEY_TBT_OS_SELECTOR),
+        prompt      = STRING_TOKEN(STR_WIN10_SUPPORT_PROMPT),
+        help        = STRING_TOKEN(STR_WIN10_SUPPORT_HELP),
+        option text = STRING_TOKEN(STR_PCI_WIN10_SUPPORT_RTD3), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+        option text = STRING_TOKEN(STR_PCI_WIN10_SUPPORT_DISABLE), value = 0, flags = DEFAULT | RESET_REQUIRED | INTERACTIVE;
+      endoneof;
+    endform;
+
+
+    #include "TbtStringPool.hfr"
+    #define CONTROLLER_INDEX 0
+      #include "DiscreteTbtOptions.hfr"
+    #undef CONTROLLER_INDEX
+    #define CONTROLLER_INDEX 1
+      #include "DiscreteTbtOptions.hfr"
+    #undef CONTROLLER_INDEX
+
+// AMI_OVERRIDE_START >>> For AMI setup style
+@AMI_TAG@#endif // End of FORM_SET_FORM
+@AMI_TAG@#endif // End of ADVANCED_FORM_SET
+// AMI_OVERRIDE_END <<< For AMI setup style

@@ -1,0 +1,774 @@
+TOKEN
+    Name = "ClientOneSiliconPkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable Silicon Package support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "CLIENT_ONE_SI_PKG_DIR"
+End
+
+Token
+    Name = "INTEL_SILICON_PKG"
+    Value = "ClientOneSiliconPkg"
+End
+
+MODULE
+    Help  = "Includes SiPkgBuildOption.mak to Project"
+    File  = "SiPkgBuildOption.mak"
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Intel;"
+    Parent  = "PACKAGES_PATH"
+    Priority  = 1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg$(PATH_SLASH)SiPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+    Token = "RC_SETUP_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(CLIENT_ONE_SI_PKG_DIR)/IpBlock/CpuPcieRp/Include/CpuPcieInfo.h"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = 0
+    InvokeOrder = AfterParent
+    Token = "RC_SETUP_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(CLIENT_ONE_SI_PKG_DIR)/Pch/Include/PchLimits.h"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = 0
+    InvokeOrder = AfterParent
+    Token = "RC_SETUP_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== Internal Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "AMI_FSP_API_MODE_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable FspApiModeEnable in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "AMI_FSP_API_MODE_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable FspApiModeEnable in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdResiliencyEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(PCD_RESILIENCY_ENABLE)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBootGuardEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdCpuS3DataAddress"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdCpuFeaturesSetting"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdCpuProcTraceMemSize"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdCpuProcTraceOutputScheme"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdCpuFeaturesCapability"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdSiPciExpressBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSiPciExpressBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint64"
+    Value  = "gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdSiPciExpressBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint64"
+    Value  = "gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFlashMicrocodeFvBase"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x0"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+ELINK
+    Name  = "-D CSM_FLAG"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+#TOKEN
+#    Name = "HSLE_SUPPORT"
+#    Value = "0"
+#    Help  = "Main switch to enable HSle Enable support in Project"
+#    TokenType = Boolean
+#End
+
+ELINK
+    Name  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    Help  = "For SiPkg Build option"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "-D CPU_ICL"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "RklCpu_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "-D PCH_TGL"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "-D HSLE_FLAG"
+#    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+#    InvokeOrder = AfterParent
+#    Token = "HSLE_SUPPORT" "=" "1"
+#End
+
+ELINK
+    Name  = "-D TXT_RLP_INIT=1"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "AMI_TXT_PEI_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "-D AMT_SUPPORT=1"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== BuildOptions Setting ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_ASM_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_PP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_ASLCC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_APP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DSC_SIPKG_FEATURE_BUILD_OPTIONS)"
+    Parent  = "*_*_*_VFRPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "====== SiPkg.dec Pcd PcdsFeatureFlag Default Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "CPU_POWER_ON_CONFIG_ENABLE_SUPPORT"
+    Value = "1"
+    Help  = "Enable/Disbale Cpu Power on Config Feature"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuPowerOnConfigEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "CPU_POWER_ON_CONFIG_ENABLE_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdTraceHubEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(DEBUG_MODE)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSiliconInitTempPciBusMax"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "18"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSiliconInitTempPciBusMin"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "10"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdRegBarBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0xFB000000"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdS3Enable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdTraceHubDebugLibMaster"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x48"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdTraceHubDebugLibChannel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xE"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+ELINK
+    Name  = "-D EFI_S3_RESUME"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-D EFI_S3_RESUME"
+    Parent  = "*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-D EFI_S3_RESUME"
+    Parent  = "*_*_*_ASLCC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name = "PCD_IGD_ENABLE"
+    Value = "1"
+    Help  = "Main switch to enable PCD IGD feature in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "PCD_SERIAL_IO_UART_ENABLE"
+    Value = "1"
+    Help  = "Main switch to enable PCD Serial IO UART feature in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "PCD_SMBIOS_ENABLE"
+    Value = "1"
+    Help  = "Main switch to enable PCD Serial IO UART feature in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdIgdEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "PCD_IGD_ENABLE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdIgdEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "PCD_IGD_ENABLE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdSerialIoUartEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "PCD_SERIAL_IO_UART_ENABLE" "=" "1"    
+End
+
+PcdMapping
+    Name  = "PcdSerialIoUartEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "PCD_SERIAL_IO_UART_ENABLE" "=" "0"    
+End
+
+PcdMapping
+    Name  = "PcdSmbiosEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "PCD_SMBIOS_ENABLE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdSmbiosEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "PCD_SMBIOS_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "====== Intel Feature PCD setting ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdTxtEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "1"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdAmtEnable"
+    Help  = "[OEM Feature] Customer need to check the value, the value must be the same with token iAMT_SUPPORT"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(iAMT_SUPPORT)"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBootGuardEnable"
+    Help  = "[OEM Feature] Customer need to check the value, the value must be the same with token INTEL_BOOT_GUARD_SUPPORT"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "1"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBiosGuardEnable"
+    Help  = "[OEM Feature] Customer need to check the value, the value must be the same with token BiosGuard_SUPPORT"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(BiosGuard_SUPPORT)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdHgEnable"
+    Help  = "[OEM Feature] Customer need to check the value, the value must be the same with token TPV_SUPPORT"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"    
+    Value  = "1"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSoftwareGuardEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdITbtEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(Integrated_TBT_SUPPORT)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "Pcd2lmEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPsmiEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(Pcd_Psmi_Enable)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuPcieEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(PCD_CPUPCIE_ENABLE)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdThcEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPciSegmentCount"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT8"
+    Value  = "0x01"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "Pcd_SaDmi_Enable"
+    Value  = "1"
+    Help  = "Setting PcdSaDmiEnable"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdSaDmiEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(Pcd_SaDmi_Enable)"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "Pcd_Pei_Display_Enable"
+    Value  = "1"
+    Help  = "Setting PcdPeiDisplayEnable"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdPeiDisplayEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(Pcd_Pei_Display_Enable)"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "====== Output Header Files ======"
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPcieRegs"
+    Path  = "Build"
+    File  = "AmiPcieRegs.h"
+    Template  = "Include/PcieRegs.h"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "=============== For AmiSbGpio header file Output =============="
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioConfig"
+    Path  = "Build"
+    File  = "AmiGpioConfig.h"
+    Template  = "Include/Library/GpioConfig.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioPinsVer1H"
+    Path  = "Build"
+    File  = "AmiGpioPinsVer1H.h"
+    Template  = "Include/Pins/GpioPinsVer1H.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioPinsVer1Lp"
+    Path  = "Build"
+    File  = "AmiGpioPinsVer1Lp.h"
+    Template  = "Include/Pins/GpioPinsVer1Lp.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioPinsVer1N"
+    Path  = "Build"
+    File  = "AmiGpioPinsVer1N.h"
+    Template  = "Include/Pins/GpioPinsVer1N.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioPinsVer2H"
+    Path  = "Build"
+    File  = "AmiGpioPinsVer2H.h"
+    Template  = "Include/Pins/GpioPinsVer2H.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioPinsVer2Lp"
+    Path  = "Build"
+    File  = "AmiGpioPinsVer2Lp.h"
+    Template  = "Include/Pins/GpioPinsVer2Lp.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioLib"
+    Path  = "Build"
+    File  = "AmiGpioLib.h"
+    Template  = "Include/Library/GpioLib.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiGpioRegs"
+    Path  = "Build"
+    File  = "AmiGpioRegs.h"
+    Template  = "Include/Register/GpioRegsVer2.h"
+End
+
+TOKEN
+    Name  = "=============== ClientOneSiliconPkg Output =============="
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchPcrLib"
+    Path  = "Build"
+    File  = "AmiPchPcrLib.h"
+    Template  = "Include/Library/PchPcrLib.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsSerialIo"
+    Path  = "Build"
+    File  = "AmiPchRegsSerialIo.h"
+    Template  = "Include/Register/SerialIoRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsSerialIoUart"
+    Path  = "Build"
+    File  = "AmiPchRegsSerialIoUart.h"
+    Template  = "Include/Register/SerialIoUartRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiSerialIoRegsPlt"
+    Path  = "Build"
+    File  = "AmiSerialIoRegsPlt.h"
+    Template  = "IpBlock/SerialIo/IncludePrivate/Register/SerialIoRegsVer2.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchBdfAssignment"
+    Path  = "Build"
+    File  = "AmiPchBdfAssignment.h"
+    Template  = "Fru/TglPch/Include/PchBdfAssignment.h"
+End

@@ -1,0 +1,74 @@
+TOKEN
+	Name  = "BIOS_GUARD_LIBRARY_SUPPORT2"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+    Token = "BiosGuard_SUPPORT" "=" "1"    
+End
+
+INFComponent
+    Name  = "AmiBiosGuardVerifyRomPeiLib"
+    File  = "AmiBiosGuardVerifyRomPeiLib/AmiBiosGuardVerifyRomPeiLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "AmiBiosGuardVerifyRomPeiLib"
+    Instance  = "AmiModulePkg.AmiBiosGuardVerifyRomPeiLib"
+End
+
+INFComponent
+    Name  = "AmiBiosGuardVerifyOemBinLib"
+    File  = "AmiBiosGuardVerifyOemBinLib/AmiBiosGuardVerifyOemBinLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "AmiBiosGuardVerifyOemBinLib"
+    Instance  = "AmiModulePkg.AmiBiosGuardVerifyOemBinLib"
+End
+
+
+INFComponent
+    Name  = "AmiBiosGuardFMPUpdateLib"
+    File  = "AmiBiosGuardFMPUpdateLib/AmiBiosGuardFMPUpdateLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "AmiBiosGuardFMPUpdateLib"
+    Instance  = "AmiModulePkg.AmiBiosGuardFMPUpdateLib"
+End
+
+INFComponent
+    Name  = "BiosGuardSmmLib"
+    File  = "BiosGuardSmmLib/BiosGuardSmmLib.inf"
+    Package  = "CrbPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.BiosGuardSmmLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+INFComponent
+  Name  = "OemBiosGuardHookLib"
+  File  = "OemBiosGuardHookLib/OemBiosGuardHookLib.inf"
+  Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "OemBiosGuardHookLib"
+    Instance  = "AmiModulePkg.OemBiosGuardHookLib"
+End
+
+ELINK
+    Name  = "BiosGuardSmiFlashEndUpdate,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = BeforeParent
+End

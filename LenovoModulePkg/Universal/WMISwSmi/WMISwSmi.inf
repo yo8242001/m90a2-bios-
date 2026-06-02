@@ -1,0 +1,81 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION               = 0x00010005
+  VERSION_STRING            = 1.0
+  BASE_NAME                 = WMISwSmi
+  MODULE_TYPE               = DXE_SMM_DRIVER
+  FILE_GUID                 = 10E88749-28D1-49a0-AC9E-0324E40211A8
+  ENTRY_POINT               = WMISwSmiEntryPoint
+  PI_SPECIFICATION_VERSION  = 0x0001000A
+
+[Sources]
+  WMISwSmi.c
+  WMISwSmi.h
+  Itemfunction.h
+  WMISetBiosPassword.c
+  SysMgmtPswAuth.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  LEMNvramLib
+  OEMEMLib
+  LEMBSPLib
+  LenManufactureLib
+  WmiPasswordLib
+  LenBasePasswordSmmLib
+
+[Protocols]
+  gEfiOemSwSmiDispatchProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  gAssetIDSmmProtocolGuid
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+  gEfiLEMPostFlagSmmProtocolGuid
+  gLEMComputraceSmmProtocolGuid
+  gEfiSmmSwDispatch2ProtocolGuid #EIP588117	[USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0105. +	
+
+
+[Guids]
+  gExBootManagerGuid
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+  gEfiManufactureModeVarGuid
+  gLEMHddSecurityConfigVariableGuid
+  gCpuSetupVariableGuid #EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function++
+  gMeSetupVariableGuid  #EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function++
+  gEfiGlobalVariableGuid #//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003
+  gExBootManagerGuid #//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003
+
+[Packages]
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg\IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  AmiCryptoPkg\AmiCryptoPkg.dec
+  LenovoPkg\LenovoPkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+  AmiNetworkPkg\AmiNetworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+#EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function>>++
+  AmiCpuModulePkg/AmiCpuModulePkg.dec 
+  AmiSecureBootPkg/AmiSecureBootPkg.dec
+  RocketLakePlatSamplePkg\PlatformPkg.dec
+#EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function>>++
+  
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmSwDispatch2ProtocolGuid #EIP588117	[USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0105. *

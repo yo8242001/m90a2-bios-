@@ -1,0 +1,43 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION = 0x00010005
+    BASE_NAME   = FlashSmiDxe
+    FILE_GUID   = 755877A6-4F10-4A5C-9B2E-852123B9682C
+    MODULE_TYPE = DXE_RUNTIME_DRIVER
+    ENTRY_POINT = FlashSmiDxeEntry
+
+[Sources]  
+    FlashSmiDxe.c
+    FlashSmi.h
+
+[Packages]
+    MdePkg/MdePkg.dec   
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    DebugLib
+    HobLib
+    UefiBootServicesTableLib
+    UefiDriverEntryPoint
+    UefiLib
+    UefiRuntimeServicesTableLib
+    AmiCriticalSectionLib
+
+[Protocols]
+    gAmiFlashProtocolGuid
+    gEfiSmmCommunicationProtocolGuid
+
+[Guids]
+    gEfiEventReadyToBootGuid
+
+[Depex]
+    gAmiFlashProtocolGuid

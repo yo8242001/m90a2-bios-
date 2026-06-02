@@ -1,0 +1,96 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+## @file
+#  TCPv4 I/O and TCPv6 I/O services.
+#
+#  This module provides EFI TCPv4 Protocol and EFI TCPv6 Protocol to send and receive data stream.
+#  It might provide TCPv4 Protocol or TCPv6 Protocol or both of them that depends on which network
+#  stack has been loaded in system. This driver supports both IPv4 and IPv6 network stack.
+#
+#  Copyright (c) 2009 - 2018, Intel Corporation. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TcpDxe
+  FILE_GUID                      = 1A7E4468-2F55-4a56-903C-01265EB7622B
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TcpDriverEntryPoint
+  UNLOAD_IMAGE                   = NetLibDefaultUnload
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpDriver.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/SockImpl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/SockInterface.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpDispatcher.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpOutput.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpMain.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/SockImpl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpMisc.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpProto.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpOption.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpInput.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpFunc.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpOption.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpTimer.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpMain.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/Socket.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/ComponentName.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpIo.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TcpDxe/TcpDriver.h
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+
+  
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DevicePathLib
+  DebugLib
+  MemoryAllocationLib
+  UefiLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  DpcLib
+  NetLib
+  IpIoLib
+  RngLib //AMI_Aptio_5.x_0232_NetworkPkg_EDK2 ADD
+  AmiNetworkCommonLib
+
+
+   
+[Protocols]
+  ## SOMETIMES_CONSUMES
+  ## SOMETIMES_PRODUCES
+  gEfiDevicePathProtocolGuid
+  gEfiIp4ProtocolGuid                           ## TO_START
+  gEfiIp4ServiceBindingProtocolGuid             ## TO_START
+  gEfiTcp4ProtocolGuid                          ## BY_START
+  gEfiTcp4ServiceBindingProtocolGuid            ## BY_START
+  gEfiIp6ProtocolGuid                           ## TO_START
+  gEfiIp6ServiceBindingProtocolGuid             ## TO_START
+  gEfiTcp6ProtocolGuid                          ## BY_START
+  gEfiTcp6ServiceBindingProtocolGuid            ## BY_START
+
+[Depex]
+  gEfiVariableArchProtocolGuid

@@ -1,0 +1,82 @@
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = AmiAfuProtocol
+MODULE_TYPE = DXE_DRIVER
+FILE_GUID = aff347ca-aea4-4447-968a-e6fe751c24c6
+ENTRY_POINT = AFUProtocolEntryPoint
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources.X64]
+ ../AmiModulePkg/AmiAfuProtocol/X64/AfuPwb.asm
+ ../AmiModulePkg/AmiAfuProtocol/X64/AfuDriver.c
+ ../AmiModulePkg/AmiAfuProtocol/X64/AfuDriver.h
+ ../AmiModulePkg/AmiAfuProtocol/X64/MeInterface.c
+ ../AmiModulePkg/AmiAfuProtocol/X64/MeInterface.h
+ ../AmiModulePkg/AmiAfuProtocol/Afufile.c
+ ../AmiModulePkg/AmiAfuProtocol/Afufile.h
+ ../AmiModulePkg/AmiAfuProtocol/Afusysrom.c
+ ../AmiModulePkg/AmiAfuProtocol/Afusysrom.h
+ ../AmiModulePkg/AmiAfuProtocol/afucommon.h
+ ../AmiModulePkg/AmiAfuProtocol/ofbd_cfg.c
+ ../AmiModulePkg/AmiAfuProtocol/ofbd_cfg.h
+ ../AmiModulePkg/AmiAfuProtocol/PldmHelper.c
+ ../AmiModulePkg/AmiAfuProtocol/PldmHelper.h
+ ../AmiModulePkg/AmiAfuProtocol/Acau.c
+ ../AmiModulePkg/AmiAfuProtocol/Acau.h
+
+[Sources.AARCH64]
+ ../AmiModulePkg/AmiAfuProtocol/AARCH64/MeInterface.c
+ ../AmiModulePkg/AmiAfuProtocol/AARCH64/MeInterface.h
+
+[Sources.common]
+ ../AmiModulePkg/AmiAfuProtocol/AmiAfuProtocol.c
+ ../AmiModulePkg/AmiAfuProtocol/AfuProtocolLinks.c
+ ../AmiModulePkg/AmiAfuProtocol/biosinfo.h
+ ../AmiModulePkg/AmiAfuProtocol/acpihelperefi.c
+ ../AmiModulePkg/AmiAfuProtocol/basictypes.h
+
+
+[LibraryClasses]
+AmiDxeLib
+UefiLib
+UefiDriverEntryPoint
+FlashInterface
+
+PldmLibrary
+
+
+[Protocols]
+gFlashProtocolGuid
+gEfiCpuArchProtocolGuid
+gEfiSimpleFileSystemProtocolGuid
+
+[Guids]
+gEfiFirmwareFileSystemGuid
+gEfiFirmwareFileSystem2Guid
+gAmiSmbiosNvramGuid
+gAmiPreservePldmInterfaceProtocolGuid
+
+
+[Packages]
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+AmiCryptoPkg/AmiCryptoPkg.dec
+MdePkg/MdePkg.dec
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+
+PldmPkg/BiosConfigPreserve/BiosConfigPreserveBin.dec
+
+PldmPkg/AmiPldmInterfaceBin/AmiPldmInterfaceBin.dec
+
+
+[Depex]
+
+gFlashProtocolGuid
+AND
+gEfiCpuArchProtocolGuid
+

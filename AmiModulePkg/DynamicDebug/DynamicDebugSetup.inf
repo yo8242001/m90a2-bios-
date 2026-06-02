@@ -1,0 +1,77 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+
+## @file DynamicDebugSetup.inf
+#  Component description file for DynamicDebugSetup module.
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DynamicDebugSetup
+  FILE_GUID                      = c135b224-3913-4625-a852-b10e0988db9f
+  MODULE_TYPE                    = DXE_DRIVER
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = DynamicDebugSetupEntryPoint
+  UEFI_HII_RESOURCE_SECTION      = TRUE
+
+[Sources]
+  DynamicDebugSetup.c
+  DynamicDebugPrivate.h
+  DynamicDebugSetup.uni
+  DynamicDebugSetup.vfr
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiDxeLib
+  HiiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  DynamicDebugConfigInterfaceLib
+
+[Protocols]
+  gEfiHiiStringProtocolGuid
+  gAmiDebugPrintErrorLevelServiceProtocolGuid
+  gEfiComponentName2ProtocolGuid
+  gEfiPciIoProtocolGuid
+
+[Guids]
+  gEfiIfrTianoGuid
+  gAmiTseSetupEnterGuid
+
+[Depex]
+  gEfiHiiDatabaseProtocolGuid
+
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************

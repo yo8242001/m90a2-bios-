@@ -1,0 +1,63 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = SwSmi534D3320
+MODULE_TYPE = DXE_SMM_DRIVER
+FILE_GUID = 90253CDA-4E1F-4cd6-9EA4-276F8725BDD0
+ENTRY_POINT = BiosSwSmi534D3320EntryPoint
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+SwSmi534D3320.c
+
+[LibraryClasses]
+AmiDxeLib
+OEMEMLib
+UefiDriverEntryPoint
+AmiBufferValidationLib
+
+[Protocols]
+gAssetIDSmmProtocolGuid
+gEfiLenovoPasswordEncodeSmmProtocolGuid
+gEfiOemSwSmiDispatchProtocolGuid
+
+[Guids]
+gAmiTseSetupVarGuid
+
+[Packages]
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+MdePkg/MdePkg.dec
+LenovoPkg/LenovoPkg.dec
+
+[Depex.common.DXE_SMM_DRIVER]
+gEfiSmmBase2ProtocolGuid AND
+gEfiOemSwSmiDispatchProtocolGuid AND
+gAssetIDSmmProtocolGuid AND
+gEfiLenovoPasswordEncodeSmmProtocolGuid
+
+

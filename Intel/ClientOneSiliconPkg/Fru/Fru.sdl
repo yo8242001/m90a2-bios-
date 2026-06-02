@@ -1,0 +1,58 @@
+TOKEN
+    Name  = "Fru_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Fru RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "Fru_RC_DIR"
+End
+
+PATH
+    Name  = "Fru_RklCpu_IncludePrivate_DIR"
+    Path  = "Intel/ClientOneSiliconPkg/Fru/RklCpu/IncludePrivate"
+End
+
+TOKEN
+    Name = "RklCpu_ENABLE"
+    Value = "1"
+    Help  = "Switch to enable RocketLake CPU in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "=============== Fru Regs Output =============="
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiIgdRegs"
+    Path  = "Build"
+    File  = "AmiIgdRegs.h"
+    Template  = "RklCpu/IncludePrivate/Register/IgdRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsPcr"
+    Path  = "Build"
+    File  = "AmiPchRegsPcr.h"
+    Template  = "TglPch/IncludePrivate/Register/PchPcrRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiCpuSbInfo"
+    Path  = "Build"
+    File  = "AmiCpuSbInfo.h"
+    Template  = "RklCpu/IncludePrivate/CpuSbInfo.h"
+End
+
+OUTPUTREGISTER
+  Name  = "AmiPchBdfAssignment"
+  Path  = "Build"
+  File  = "AmiPchBdfAssignment.h"
+  Template  = "TglPch/Include/PchBdfAssignment.h"
+End

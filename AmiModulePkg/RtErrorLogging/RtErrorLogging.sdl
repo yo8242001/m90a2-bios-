@@ -1,0 +1,265 @@
+TOKEN
+	Name  = "RUNTIME_ERROR_LOGGING_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable RtErrorLogging support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PERR_VALUE"
+    Value  = "1"
+    Help  = "Default setup value of PERR."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_SERR_VALUE"
+    Value  = "1"
+    Help  = "Default setup value of SERR."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PATH
+	Name  = "RTERRORLOGGING_DIR"
+End
+
+INFComponent
+	Name  = "RtErrorLogging"
+	File  = "RtErrorLogging.inf"
+	Package  = "AmiModulePkg"
+	PreProcess = Yes
+	ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "RT_ERRORLOGGING_PKG"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "RT_ERRORLOGGING_LIB_PKG"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "RT_ERRORLOGGING_PLAT_PKG"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "RT_ERRORLOGGING_PROTOCOL"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "RT_ERRORLOGGING_DEPEX"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "AmiWheaPkg/AmiWheaPkg.dec"
+    Parent  = "RT_ERRORLOGGING_PKG"
+    Token = "WHEA_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "gEfiSmmWheaProtocolGuid"
+    Parent  = "RT_ERRORLOGGING_PROTOCOL"
+    Token = "WHEA_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "gEfiWheaProtocolGuid AND"
+    Parent  = "RT_ERRORLOGGING_DEPEX"
+    Token = "WHEA_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "gSbPcieErrorLogDispatchProtocolGuid AND"
+    Parent  = "RT_ERRORLOGGING_DEPEX"
+    Token = "SB_PCIE_ERROR_LOG_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "gNbErrorLogDispatchProtocolGuid AND"
+    Parent  = "RT_ERRORLOGGING_DEPEX"
+    Token = "NB_ERROR_LOG_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name = "MemErrorHandlers"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name = "ErrorInitFunctions"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "PciErrorHandlers"
+	InvokeOrder = ReplaceParent
+End
+
+Outputregister
+	Name = "PciErrorHandlersLinksList"
+	Path = "Build"
+	File = "RtErrorLoggingLinks.h"
+	Template = "RtErrorLoggingLinks.tmp"
+End
+
+ELINK
+    Name = "MemErrorGpnvHook,"
+    Parent = "MemErrorHandlers"
+    InvokeOrder = AfterParent
+    Token = "GpnvErrorLogging_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "MemErrorWheaHook,"
+    Parent = "MemErrorHandlers"
+    InvokeOrder = AfterParent
+    Token = "WHEA_SUPPORT" "=" "1"
+    
+End
+
+ELINK
+    Name = "MemErrorBmcSelHook,"
+    Parent = "MemErrorHandlers"
+    InvokeOrder = AfterParent
+    Token = "BmcElog_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "InitWHEA,"
+    Parent = "ErrorInitFunctions"
+    InvokeOrder = AfterParent
+    Token = "WHEA_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "PcieErrorGpnvHook,"
+    Parent = "PciErrorHandlers"
+    InvokeOrder = AfterParent
+    Token = "GpnvErrorLogging_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "PcieErrorBmcSelHook,"
+    Parent = "PciErrorHandlers"
+    InvokeOrder = AfterParent
+    Token = "BmcElog_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RTERRORLOGGING_DIR)\RtErrorLogging.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = 32
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RTERRORLOGGING_DIR)/RtErrorLogging.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "RtErrorLoggingDXE"
+	File  = "RtErrorLoggingDXE.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+   Name  = "RtErrorloggingHookBeforeAfterSmmDispatch,"
+   Parent  = "PLATFORMHOOK_BEFORE_AFTER_SMMDISPATCH"
+   InvokeOrder = AfterParent
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "RtErrorLoggingHookLib"
+    File  = "RtErrorLoggingHookLib.inf"
+    Package  = "AmiModulePkg"
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "AmiModulePkg/RtErrorLogging/RtErrorLoggingLib.h"
+    Parent  = "AMI_CSP_LIB_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.RtErrorLoggingHookLib"
+    Override  = "MdeModulePkg.PiSmmCore"
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "RtErrorLoggingLib"
+    File  = "RtErrorLoggingLib.inf"
+    Package  = "AmiModulePkg"
+    PreProcess = Yes    
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.RtErrorLoggingLib"
+    Override  = "AmiChipsetModulePkg.NBDXE"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.RtErrorLoggingLib"
+    Override  = "AmiChipsetModulePkg.NbSmi"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.RtErrorLoggingLib"
+    Override  = "AmiChipsetModulePkg.SbDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.RtErrorLoggingLib"
+    Override  = "AmiChipsetModulePkg.PcieErrorLog"
+End
+
+LibraryMapping
+    Class  = "RtErrorLoggingLib"
+    Instance  = "AmiModulePkg.RtErrorLoggingLib"
+End
+
+TOKEN
+    Name  = "PCIE_DEVICE_DISABLE_ERRORLOGGING"
+    Value  = "{0x10B5, 0x8114}, {0xFFFF, 0xFFFF}"
+    Help  = "List of PCIE Devices which disable Error Logging \Format - {VID, DID}"
+    TokenType = Expression    
+    TargetH = Yes
+    Disable = Yes
+End

@@ -1,0 +1,912 @@
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2021/02/05
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.30.30_016
+* Core Chipset          : AmiChipsetModulePkg_013 + ClientOneSiliconPkg_0B.01.30.30_016 + RocketLakePlatSamplePkg_0B.01.30.30_016
+* VBIOS                 : 
+* GOP                   : 17.0.1052 (RKL-S)/9.0.1111 (CML-S)
+* ME Firmware           : 15.0.21.1549 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_25_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_11"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : Wifi "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04"
+*                       :
+* ESA Minimum Patch     : 2021-02-01[ESA_2_21_0052]
+* LeM Minimum Patch     : LEM Minimum Patch Maintain List-210202.xlsx
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.30.30_016".
+2. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-210202.xlsx".
+[SVN Revision - cf7c270]
+There is no "FirstBootDevice" and the name of Boot Priority Order is incorrect in WMI list.
+Root Cause: 1.Add "FirstBootDevice" and "BootOrder" in WMI list.
+2.Fix the issue that WMI change setup item without BootOrder may cause system hang, for example change setup item by Single
+Configure of CFGWinGUI tool will cause system hang on next boot cycle.
+[SVN Revision - c28056d]
+Initialzie Disk Related Protocol may cause system hang.
+Root Cause: As CRB update, in some cases, security protocol(gAmiHddSecurityProtocolGuid&gAmiTcgStorageSecurityProtocolGuid)
+will be uninstalled. It causes system hang at LEMDiskRelatedProtocolInitialize.
+[SVN Revision - 37922ff]
+POP can't be set through WMI.
+Root Cause: Follow spec change to add password change support for POP.
+[SVN Revision - e1ac5ed]
+Filter the boot option of USB key which is not Bootable.
+Root Cause: CRB will create boot option for USB key which is not bootable. Lenovo requests LEM should filter these boot options.
+3. Override "LeMOverride\OVERRIDE\LenovoPkg\Include\Protocol\LEMErrorMessage.h" that fixed build error issue if update RKL BIOS Code
+to "5.19_1AWUT_RC0B.01.30.30_016".
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2021/02/02
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.2D.20_015
+* Core Chipset          : AmiChipsetModulePkg_012.1 + ClientOneSiliconPkg_0B.01.2D.20_015 + RocketLakePlatSamplePkg_0B.01.2D.20_015
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.21.1503 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_25_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_11"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : Wifi "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04"
+*                       :
+* ESA Minimum Patch     : 2021-02-01[ESA_2_21_0052]
+* LeM Minimum Patch     : LEM Minimum Patch Maintain List-210126.xlsx
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       :
+**********************************************************************************************************
+1. Update ESA Minimum Patch to "2021-02-01".
+Fixed Issue
+- [EIP585476][Lenovo][ESA] To modify TTF font size in POST error and 1962 warning pages.
+- [EIP589221][Lenovo][INT] Setup Menu is not displayed properly when support "LNV_PRODUCT_GAMING".
+- [EIP590179][Lenovo][ESA] To modify boot priority order to have line break feature.
+- [EIP592351][Lenovo][ESA] To Change string color to purple.
+- [EIP591109] Change SVP/SMP/POP/HDP fail when show password.
+2. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-210126.xlsx".
+[SVN Revision - 4902aa9]
+The "Keyboard Layout" information of HDP prompt may be empty after BIOS flashing.
+Root Cause: After BIOS flashing, HDP prompt will be early than "KeyboardsPresent" variable is ready on the first boot cycle,  it causes keyboard layout content is empty.
+So we should skip HDP prompt when "KeyboardsPresent" variable isn't ready.
+[SVN Revision - bf0e70a]
+The title string of GUI Startup Device  Menu in Deployment Boot Mode is incorrect.
+Root Cause: The title string of F12 GUI boot menu is  always "Startup Device Menu", no matter in deployment boot mode or not.
+[SVN Revision - 9e9a004]
+Strool /fbd can't change First Boot Device item to USB HDD or USB CDROM.
+Root Cause: Coding error, in non-Manufacturing mode, the ChangeFirstBootDeviceSwSmi still change "Manufacturing Boot Options" item.
+[SVN Revision - 8102038]
+In manufacture mode, post info should bypass all errors and boot.
+Root Cause: EIP #577141 coding error, move the judgment criteria forward.
+[SVN Revision - f7871d8]
+Adjust ExBootSequence to meet Lenovo Manufacturing progress.
+Root Cause:
+a. Set Network Device as first boot device of boot order on the first boot cycle after flash update.
+b. In manufacture mode srtool backup function doesn't need to backup "boor order" variable, so that we can meet the request of manufacture progress.
+
+3. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-210119.xlsx".
+[SVN Revision - 0281933]
+Some default strings display in smbios is abnormal.
+Root Cause: In Smbios_26 or above, if enable SMBIOS static data support in project, the TokenType of string tokens have been changed from "Expression" to "File".
+[SVN Revision - f4ade41]
+DustFilterAlert and WarmResetFlag SwSmi can't support SMM Communication Interface revision 2.
+Root Cause: We need use EFI_SMM_SW_DISPATCH2_PROTOCOL to register Dust Filter Alert and Warm Reset Flag SwSmi instead of EFI_OEM_SWSMI_DISPATCH_PROTOCOL.
+So that they can support SMM Communication Interface revision 2.
+[SVN Revision - 457cdcd]
+When you enter setup with POP Privilege or none Privilege, New ExBootSequence related items still can be changed.
+Root Cause: New ExBootSequence related items are not controlled by PASS_OPERATION_PRIVILEGE. Add PASS_OPERATION_PRIVILEGE Judgement for these items.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2021/01/15
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.2D.20_015
+* Core Chipset          : AmiChipsetModulePkg_012.1 + ClientOneSiliconPkg_0B.01.2D.20_015 + RocketLakePlatSamplePkg_0B.01.2D.20_015
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.21.1503 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_25_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_11"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : Wifi "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04"
+*                       :
+* ESA Minimum Patch     : 2021-01-12[ESA_2_21_0052]
+* LeM Minimum Patch     : LEM Minimum Patch Maintain List-210112.xlsx
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.2D.20_015".
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2021/01/13
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.29.10_014
+* Core Chipset          : AmiChipsetModulePkg_011 + ClientOneSiliconPkg_0B.01.29.10_014 + RocketLakePlatSamplePkg_0B.01.29.10_014
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1466 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_25_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_11"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : Wifi "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04"
+*                       :
+* ESA Minimum Patch     : 2021-01-12[ESA_2_21_0052]
+* LeM Minimum Patch     : LEM Minimum Patch Maintain List-210112.xlsx
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       :
+**********************************************************************************************************
+1. Fixed "AlderLake Sample" Module .cif information error issue.
+2. Update SoftKbd Module Code to "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_11".
+3. Update ESA Minimum Patch to "2021-01-12".
+Fixed Issue
+- [EIP585023][Lenovo][ESA] To display Deployment mode in GUI mode
+- [EIP584813][Lenovo][ESA] To set a mechanism to check whether or not enable POST F12 APP page functions
+- [EIP585195][INT][MSI-DT][MS-BA01][Lenovo-RKL] Show password OFF/ON abnormal
+- [EIP578149][INT][MSI-DT][MS-BA01][Lenovo-RKL][M90S][SDV 02D]When you press F1 to switch 
+  User an+G11:H12d Master HDP, the screen goes black.
+- Update [EIP585029][Lenovo][ESA] To support PSB function popup message in GUI style -- Token check uses "AmdPsbFunc_SUPPORT"
+instead of the original "PSP_USE_HW_AUTH" due to lake of TargetH in token definition.
+4. Update ESA Minimum Patch to "2021-01-06".
+Fixed Issue
+[EIP585029][Lenovo][ESA] To Support PSB Function Popup message in GUI Style.
+- Put Token check to the LEM related functions added in EsaBin.c.
+5. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-210112.xlsx".
+[SVN Revision - a2c9535]
+Porting F12 App Menu Page: F12 App options need to disaply/hidden by function status.
+Root Cause: Attention - before add the patch, you need to update ESA version to "Minimum Patch - D20210112".
+[SVN Revision - 46b0afc]
+Porting DeploymentBootMode to support both Text and Graphic ExPopup Menu.
+Root Cause: Attention - before add the patch, you need to update ESA version to "Minimum Patch - D20210112".
+6. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-210105.xlsx".
+[SVN Revision - e66fa84]
+If the value of PCD "AmiPcdSmmCommInterfaceProperties" is 3 , WMI function fail.
+Root Cause: WMI function can't work on SMM Communication Interface revision 2 supported platform.
+We need use EFI_SMM_SW_DISPATCH2_PROTOCOL to register WMI SwSMI instead of EFI_OEM_SWSMI_DISPATCH_PROTOCOL.
+7. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-201229.xlsx".
+[SVN Revision - 4f6b0b7]
+Srtool /pbs command won't return error, if the device is disabled.
+Root Cause: ChangePrimaryBootSequenceSwSmi won't check if the device is in "Boot Priority Order". But srtool should return error if device is disabled as lenovo's request.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/12/28
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.29.10_014
+* Core Chipset          : AmiChipsetModulePkg_011 + ClientOneSiliconPkg_0B.01.29.10_014 + RocketLakePlatSamplePkg_0B.01.29.10_014
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1466 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_25_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : Wifi "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04"
+*                       :
+* ESA Minimum Patch     : 2020-12-11[ESA_2_21_0052]
+* LeM Minimum Patch     : LEM Minimum Patch Maintain List-201222.xlsx
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.29.10_014".
+2. Update TCG2 Module Code to "TCG2_25_LeM20.03.08" as default.
+3. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-201222.xlsx".
+[SVN Revision - ced45d6]
+Sce tool backup/restore function can support ExBootSequence.
+[SVN Revision - b40a1ab]
+FMP set image function may fail in DevFwUpd function with RKL09 or above.
+Root Cause: From RKL09, the EFI_FIRMWARE_MANAGEMENT_CAPSULE_IMAGE_HEADER struct in FmpCapsule.h has been changed, so input
+image data may be shifted when FMP set image. We have updated the DevFwUpd tool to support new struct.
+[SVN Revision - 91bdd6b]
+After switch to VMD, M.2 show none on Post info & setup system summary on TGL platform.
+Root Cause: If VMD is enabled, we can only get device name form NVMe PassThru protocol, but we don't know which slot is attached
+to the NVMe device. So we change the style of  device info in PostScreen&SystemSummary.
+[SVN Revision - 62a2669 & 34be834]
+1."First Boot Device" item can skip the boot option which is in Exclude list as Lenovo's request;
+2.The number of options in "First Network Device" item now is controlled by token "MAX_NETWORK_NUMBER" as Lenovo's request.
+So that, even if the network device is disabled, "/fbd lanx" command can still work. The default value of "MAX_NETWORK_NUMBER" is "1", please modify it case by case.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/12/22
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.27.50_013
+* Core Chipset          : AmiChipsetModulePkg_011 + ClientOneSiliconPkg_0B.01.27.50_013 + RocketLakePlatSamplePkg_0B.01.27.50_013
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.21.1503 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : Wifi "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04"
+*                       :
+* ESA Minimum Patch     : 2020-12-11[ESA_2_21_0052]
+* LeM Minimum Patch     : LEM Minimum Patch Maintain List-201215.xlsx
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update WiFi Module Code to SouceCode that "SS: APTIOV;$/AptioV/Source/Modules/Wifi;Wifi_04".
+2. Update ShellPkg Module Code to "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_14.01".
+3. Update LeM Minimum Patch to "LEM Minimum Patch Maintain List-201215.xlsx".
+[SVN Revision - 7c18938]
+Variable "EDUBIOSSetup" Support ESA Mode.
+Root Cause: EDU could disable F1/F12 enter setup by setting variable "EDUBIOSSetup" value. This is already implemented in
+TSE mode, and we need to support ESA mode
+[SVN Revision - 35eb2a1]
+Root Cause: Based on PatchV003. Please refer to ChangeHistory.txt in package for detial info.
+ChangeHistory.txt
+V004(based on V003)
+1.Add new SwSmi to change "First Boot Device"/"Manufacturing Boot Options" item;
+2.Add "M.2 Drive" and "VMD Drive" options for "First Boot Device"/"Manufacturing Boot Options" item;
+3.VMD Raid can be supported in Startup Device Menu and Setup Boot Order, but it is still not ready in system summary and post info;
+4.Fix the issue that the slot name of NVMe SDD in POST info and SystemSummary is different from it in Startup Device Menu and Setup Boot Order；
+5.According to lenovo's request, remove the design that if you change boot order by srtool or wmi, we should change "First Boot Device"/"Manufacturing Boot Options" item to "BootOrder" automatically;
+6.Cahnge "Priority Boot Order" to "Boot Priority Order" as requested.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/12/11
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.27.50_013
+* Core Chipset          : AmiChipsetModulePkg_011 + ClientOneSiliconPkg_0B.01.27.50_013 + RocketLakePlatSamplePkg_0B.01.27.50_013
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.21.1503 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_08"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_04"
+*                       :
+* ESA Minimum Patch     : 2020-12-11[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.27.50_013".
+2. Update WiFiBin Module Code to "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_04".
+3. Delete the NTFSBinary Module Code as the default value, we don't need to access it.
+4. Rocll back PLDM BiosConfigPreserveBin Module Code to "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_08"
+that fixled WFU & Recovery Mode the Setup Items cannot keep issue.
+5. Fixed Set "REBUILD_FSP_SUPPORT = 1" the SBIOS Rebuild FSP failed issue.
+Modify: lost "IntelRoyalParkPkg\Edk2\IntelFsp2Pkg\Tools\GenCfgOpt.exe" files download from AMI SVN.
+6. Override "AmtLockKBD.inf" to LeMOverride Folder that fixed SBIOS build code error issue.
+Modify: "OVERRIDE\Intel\RocketLakePlatSamplePkg\Wrapper\MeWrapper\Amt\AmtLockKBD\AmtLockKBD.inf".
+
+7. Update ESA Minimum Patch to "2020-12-11".
+Fixed Issue
+- [EIP577018][Lenovo][ESA] [RAID Level] show RAID1 but [Select Array] show RAID0.
+- [EIP581565][INT][Wistron-DT][Lenovo][LM70A_2]The message "Fatal Error .. System Halted" isn't occurred after enter incorrect PAP/POP more than 3 times.
+- [EIP581563][INT][Wistron-DT][Lenovo][LM70A_2] Keyboard Layout will not change in HDP: Set Master Password.
+- [EIP577534][Lenovo][ESA] To add an logo change mechanism for ODM free porting.
+- [EIP568793][Lenovo][ESA] Update To modify F12 Boot menu to a new UI style --- ThinkEdge logo node and attribute define are missed in PostMenuPageElinks.h.
+
+8. Update LeM Minimum Patch to "Lenovo Innovation Minimum Patch Maintain List-201209.xls".
+[SVN Revision - 1fed3df]
+EsacustomMisc.inf [Guids] LEM 的改動部分改變為用 ELINK 並且卡 TOKEN 的方式。
+Root Cause: Some projects may build error if miss LenovoPkg.
+
+[SVN Revision - 66cac76, fd05cd7, b3ae3aa, 1af2a0f]
+Add the OPAL Password support for NVMe.
+Root Cause: Add the OPAL Password support for NVMe.
+
+[SVN Revision - 704b714]
+Newly add Smbios type 11 oem string 10.
+Root Cause: OEM string 10 default value is changed to 'INVALID', and remove EIP #558504 solution(default value is "Country - ??")
+
+[SVN Revision - b8951af]
+In Text Mode, system hang when show Secure Boot Violation warning Message.
+Root Cause: When show Secure Boot Violation warning Message in Text mode, MsgBoxHandleAction will be called. But in this situation, gApp is NULL,  so it cause system hang.
+
+[SVN Revision - 68fbdfe]
+Fix the unlock buffer length in OPAL password support patch.
+Root Cause: Miss the change for password buffer length.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/12/01
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.25.20_012
+* Core Chipset          : AmiChipsetModulePkg_010 + ClientOneSiliconPkg_0B.01.25.20_012 + RocketLakePlatSamplePkg_0B.01.25.20_012
+* VBIOS                 : 
+* GOP                   : 17.0.1046 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1440 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-11-23[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.25.20_012".
+2. Update ESA Minimum Patch to "2020-11-23".
+Fixed Issue
+- [EIP574342][Lenovo][ESA] The password box is displayed incorrectly with over 64 bit after turn on/off "show password" item.
+- [EIP573594][Lenovo][ESA] To modify UI style when POST error is occurred.
+- [EIP579700][Lenovo][ESA] Update POST error spec to remove "F10..." string.
+3. Fixed AMIDEEFIx64.efi /ss or MFGDONE -clear command failed issue when enable "Lenovo_OemDataRegion_SUPPORT = 1".
+Modify "LeMOverride\OVERRIDE\AmiCompatibilityPkg\Smbios\SmbiosDmiEdit\SmbiosDmiEdit.c" fixed coding error.
+4. Disable TOKEN "PlatSamplePkg_WifiConnectionManagerDxe_SUPPORT = 0" and "WifiConnectionManagerDxe_SUPPORT = 0" when WIFI_BIN_SUPPORT && WIFI_BOOT_SUPPORT == "1".
+Modify "LeMOverride\LeMOverride.sdl".
+5. Update LeM Minimum Patch of below for ESA.
+[SVN Revision - ec67103]
+Root Cause: Formal patch of Secure Wipe Feature.
+
+[SVN Revision - cfb0b15]
+If you have added the ESA patch(Minimum Patch - D20201029.7z) and the secure wipe formal patch, there will be redundant "secure wipe" option in Graphic Boot Menu.
+Root Cause: Remove the redundant "Secure Wipe" option from Graphic Boot Menu as it is already existed in App Menu.
+
+[SVN Revision - fd05cd7]
+Input three times wrong Hdd password, wrong password failure prompt will be shown.
+Root Cause: Marco redefinition(Fix the side effect of  ESA minimum patch  released on 10/29).
+
+[SVN Revision - 4426031]
+Newly add the GUI style of POST Error Message and remove PauseKeyCustomize.
+Root Cause: Attention: before add the patch, you need to update ESA version to 'Minimum patch - D20201123'.
+
+[SVN Revision - 1083660]
+Root Cause: Patch Package for ExBootSequence Module Code.
+a.WMI can support "Extended Boot Sequence".
+b.Adjust "Automatic Power On" page to support "Extended Boot Sequence" according to the latest layout spec.
+c.ExPopupMenu can support Deployment Boot Mode in Text Mode.
+d.Fix the issue that long Boot option string displays abnormal in text mode setup.
+e.Remove string "Manufacturing Boot Sequence will be taken if no selection is made. and "Error Boot Sequence will be taken if no selection is made." during POST screen.
+f.Add DefaultExcludeDeviceList in sdl for OEM/ODM Porting.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/11/20
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.24.70_011
+* Core Chipset          : AmiChipsetModulePkg_009 + ClientOneSiliconPkg_0B.01.24.70_011 + RocketLakePlatSamplePkg_0B.01.24.70_011
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1419v2 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-10-29[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.24.70_011".
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/11/17
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.24.50_010
+* Core Chipset          : AmiChipsetModulePkg_009 + ClientOneSiliconPkg_0B.01.24.50_010 + RocketLakePlatSamplePkg_0B.01.24.50_010
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1419v2 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-10-29[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.24.50_010".
+2. Update "SecureBoot,Create OEM Variables" Module Code to "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;Certificates_23".
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/11/05
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.24.40_009
+* Core Chipset          : AmiChipsetModulePkg_008 + ClientOneSiliconPkg_0B.01.24.40_009 + RocketLakePlatSamplePkg_0B.01.24.40_009
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1412v2 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_34.1"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-10-29[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update LeM Minimum Patch EIP571314 solution "In F12 App Menu Page, there are 3 newly increase App menu items¡GSecureWipe/SmartAsset/Diagnostic" for ESA "2020-10-29" request.
+Note:
+Enable "AssetQrCode = 1" and "LenovoSecureWipe = 1" as default.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/11/02
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.24.40_009
+* Core Chipset          : AmiChipsetModulePkg_008 + ClientOneSiliconPkg_0B.01.24.40_009 + RocketLakePlatSamplePkg_0B.01.24.40_009
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.20.1412v2 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_34.1"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-10-29[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : OdometerMetrics Modules - 1.20
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT = 0" as default fo Build Code Pass if customer want to support Top Swap2 function please enable it and
+*                       : adjust platform ROM Layout.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.24.40_009".
+2. Update ESA Minimum Patch to "2020-10-29".
+Fixed Issue
+- [EIP569943][Lenovo][ESA] To update HDD/Nvme password messagebox layout in BIOS setup.
+- [EIP568793][Lenovo][ESA] To modify F12 Boot menu to a new UI style.
+3. Update ESA Minimum Patch to "2020-10-09".
+Fixed Issue
+- [EIP568020][Lenovo][ESA] To add ThinkEdge logo for Lenovo general ESA.
+4. RocketLake Platform support "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" function and default set to Disable as default. Please help
+adjust ROM Layout by customer platform request.
+5. Update "OdoMeter" Module Code to "v1.20" Support.
+5.a Change OdoMeter Module to "LenovoOdometerMetrics".
+5.b Delete "OdometerMetrics" Module Code and add "LenovoOdometerMetrics" Module into platform.
+5.c Add "MFGDoneSyncSetup" Module Code and modify "LenovoSetup" Module by OdoMeter v1.20 Spec request.
+5.d Update "SwSmi534D0740" Module Code and "LenovoPkg\Include\Protocol\LenovoOdometerMetricsProtocol.h" by OdoMeter v1.20 Spec request.
+6. Update CertificateStorage Module Code that support "EIP573311" and "EIP573309" solution. Default enable "CertificateStorage_Support = 1".
+7. Modify LeMOverride.sdl "LNV_OEM_DATA_REGION" ELINK /ODR to "/VE" as default follow CommetLake Platform setting.
+8. Modify LeMOverride.sdl, set "ExBootSequence_SUPPORT = 1" as the default value, and set "OemExBootOrder_SUPPORT = 0".
+9. Update "SecureBoot,Create OEM Variables" Module Code to "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_34.1".
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/09/24
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.24.20_008
+* Core Chipset          : AmiChipsetModulePkg_007 + ClientOneSiliconPkg_0B.01.24.20_008 + RocketLakePlatSamplePkg_0B.01.24.20_008
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.10.1344v4 (Please refer RomImage\RomImage.Chm)
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_33"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-09-16[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - Update LenovoFastBoot Module Parts to "EIP556886.rar"
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+* Innovation Minimum Patch : CertificateStorage Modules - 1.00
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "Intel_TrustedDeviceSetup_SUPPORT = 0" for Build Code Pass if TrustedDeviceWrapper Module doesn't Disable.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.24.20_008".
+2. Modify LeMOverride.sdl "LnvKeyboardLayoutSupported" "Value = 1" for LNV_PRODUCT_COMMERCILA SKU.
+3. Modify SmbiosStaticData.dt TYPE_12 "NUMBER_OF_OEM_STRINGS" to "NUMBER_OF_SYSTEM_CONFIG_STRINGS" in LeMOverride OVERRIDE Files sync with SMBIOS Module
+SmbiosStaticDataDt.sdl default define.
+4. Add LenovoFastBoot Module Parts solution "EIP556886.rar" to COMMON Code.
+5. Update ESA Minimum Patch to "2020-09-16".
+Fixed Issue
+- [EIP564552][Lenovo][ESA] To change button term "Close" to "OK" in F1 message box.
+- [EIP565519][Lenovo][Gaming][ESA] To fix issue where the both options of radio button can be selected.
+- [EIP561263][Lenovo][ESA] To sync "Pause Key" warning message content with text mode.
+6. Update ESA Minimum Patch to "2020-09-03".
+Fixed Issue
+- [EIP563313][Lenovo][Gaming][ESA] ESC key behavior incorrect
+- [EIP563409][Lenovo][Gaming][ESA] Radio button will show incorrect setting in front page while the advance setup item is adjusted
+- Revise 0820 release¡¦s TseEsaSwitch.c: Add define checking "#ifdef _PCD_TOKEN_PcdForceTseMode" at calling
+  "PcdGetBool(PcdForceTseMode)" in TseEsaSwitch.c to bypass NT32 project build error.
+7. Update "LeMOverride.sdl" that disable/adjust some Modules and ROM Size TOKEN dependence "AMI_FSP_BIN_SUPPORT = 1" and "DEBUG_MODE = 1".
+8. Add Innovation CertificateStorage Module Parts into platform and default as "Disable".
+9. Disable "ExBootSequence_SUPPORT = 0" Module Parts as default and set "OemExBootOrder_SUPPORT = 1".
+10. Update ShellPkg Module Code to "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_13".
+11. Enable "Lenovo_OemDataRegion_SUPPORT" in LeMOverride.sdl as default and added the OemDataRegionAddress.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/09/03
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.23.70_007
+* Core Chipset          : AmiChipsetModulePkg_006 + ClientOneSiliconPkg_0B.01.23.70_007 + RocketLakePlatSamplePkg_0B.01.23.70_007
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1109 (CML-S)
+* ME Firmware           : 15.0.10.1295
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_12"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_33"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-08-20[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - No Update
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "Intel_TrustedDeviceSetup_SUPPORT = 0" for Build Code Pass if TrustedDeviceWrapper Module doesn't Disable.
+*                       : Q2 - Keep RomImage to "SS: AptioV;$/AptioV/Source/Hardware/Chipset/Intel/RocketLake/RomImage;RomImage_003" for MeRegion.bin cannot create issue.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.23.70_007".
+2. Change TOKEN "AUTO_MEUD_SUPPORT = 0" as default in LeMOverride.sdl.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/08/24
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.23.40_006
+* Core Chipset          : AmiChipsetModulePkg_005 + ClientOneSiliconPkg_0B.01.23.40_006 + RocketLakePlatSamplePkg_0B.01.23.40_006
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1105 (CML-S)
+* ME Firmware           : 15.0.10.1253v2
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_12"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_33"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-08-20[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - No Update
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "Intel_TrustedDeviceSetup_SUPPORT = 0" for Build Code Pass if TrustedDeviceWrapper Module doesn't Disable.
+*                       : Q2 - Keep RomImage to "SS: AptioV;$/AptioV/Source/Hardware/Chipset/Intel/RocketLake/RomImage;RomImage_003" for MeRegion.bin cannot create issue.
+*                       :
+**********************************************************************************************************
+1. Update ESA Minimum Patch to "2020-08-20".
+Fixed Issue
+- [EIP559487][Lenovo][ESA] Pressing ESC will go to Master HDP page which is not expected.
+- [EIP543026][Lenovo][ESA] To modify setup password setting page for combining all steps in one popup window with keyboard layout.
+2. Add "RocketLake Sample" Code into LEMDeviceGuard Module Parts.
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/08/17
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.23.40_006
+* Core Chipset          : AmiChipsetModulePkg_005 + ClientOneSiliconPkg_0B.01.23.40_006 + RocketLakePlatSamplePkg_0B.01.23.40_006
+* VBIOS                 : 
+* GOP                   : 17.0.1042 (RKL-S)/9.0.1105 (CML-S)
+* ME Firmware           : 15.0.10.1253v2
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_12"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_33"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-08-06[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - No Update
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "Intel_TrustedDeviceSetup_SUPPORT = 0" for Build Code Pass if TrustedDeviceWrapper Module doesn't Disable.
+*                       : Q2 - Keep RomImage to "SS: AptioV;$/AptioV/Source/Hardware/Chipset/Intel/RocketLake/RomImage;RomImage_003" for MeRegion.bin cannot create issue.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.23.40_006".
+2. Update "SecureBoot,Create OEM Variables" Module Code to "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_33".
+
+**********************************************************************************************************
+* BIOS Version          : 
+* Date                  : 2020/08/11
+* Code Base             : RocketLake 5.19_1AWUT_RC0B.01.23.40_005
+* Core Chipset          : AmiChipsetModulePkg_005 + ClientOneSiliconPkg_0B.01.23.40_005 + RocketLakePlatSamplePkg_0B.01.23.40_005
+* VBIOS                 : 
+* GOP                   : 17.0.1039 (RKL-S)/9.0.1105 (CML-S)
+* ME Firmware           : 15.0.10.1253v2
+* Lenovo Module Version : LeM 20.03.08
+* ESA Module Version    : ESA Source/Binary 20.03.08
+* TCG2 Module Version   : TCG2_24_LeM20.03.08
+* Non LeM/Crb Module    : StdLib "SS: APTIOV;$/AptioV/Source/Interfaces/StdLib;StdLib_12"
+*                       : ShellPkg "SS: APTIOV;$/AptioV/Source/Interfaces/ShellPkg;ShellPkg_12"
+*                       : Pldm "SS: APTIOV;$/AptioV/Binary/Modules/Pldm;BiosConfigPreserveBin_09"
+*                       :      "SS: APTIOV;$/AptioV/Binary/Modules/Pldm/Library;BiosConfigPreserveBin_09"
+*                       : NTFSBinary "SS: APTIOV;$/AptioV/Binary/Modules/NTFSBinary;NTFSBinary_03"
+*                       : Keys "SS: APTIOV;$/AptioV/Source/Modules/SecureBoot/SecureVariables/CreateVariables;SecureBoot_32"
+*                       : SoftKbd "SS: APTIOV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_10"
+*                       : Keyboard Layout "SS: APTIOV;$/AptioV/Source/Modules/KeyboardLayouts;KeyboardLayouts_05"
+*                       : WifiBin "SS: APTIOV;$/AptioV/Binary/Modules/Wifi;WifiBin_03"
+*                       :
+* ESA Minimum Patch     : 2020-08-06[ESA_2_21_0052]
+* Innovation Minimum Patch : FastBoot - No Update
+* Innovation Minimum Patch : PLDM - No Update
+* Innovation Minimum Patch : BIOS Guard - No Update
+*                       :
+* EsaBinComm Folder     : For Commercial Project ESABin Lib files
+* EsaBinCons Folder     : For Consumer Project ESABin Lib files
+*                       : Please copy "EsaBinCons\*.*" or "EsaBinComm\*.*" into "AmiTsePkg\SkiaPkg\GraphicsLibBin" and replacement for EsaBinCons/EsaBinComm SKU.
+* BIOS Image Size       : 
+* Building Tool         : BuildTools_37.1
+*                       : Note: If your platform want to support Computrace function please remember rollback "LenovoModulePkg.mak" to 
+*                       : Original files or remove "AMI_TAG" in "LenovoModulePkg.mak".
+*                       : Q1 - Disable TOKEN "Intel_TrustedDeviceSetup_SUPPORT = 0" for Build Code Pass if TrustedDeviceWrapper Module doesn't Disable.
+*                       :
+**********************************************************************************************************
+1. Update RocketLake BIOS Code to "5.19_1AWUT_RC0B.01.23.40_005".
+2. Update Lenovo Module Code to "LeM20.03.08" and retired "LeM20.03.07" Module Code maintain.
+3. Update ESA Source/Binary Code to "ESA20.03.08" that included ESA Minimum Patch to "2020-08-06".
+4. Doesn't include FastBoot Innovation Minimum Patch Code.
+

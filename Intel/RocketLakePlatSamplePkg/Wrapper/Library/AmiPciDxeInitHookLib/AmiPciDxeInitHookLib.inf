@@ -1,0 +1,38 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiPciDxeInitHookLib
+  FILE_GUID                      = a0397ef4-5e43-45db-9e4c-9ae1026c9ec8
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiPciDxeInitHookLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  AmiPciDxeInitHookLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec  
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  BaseMemoryLib
+  PciLib
+  UefiRuntimeServicesTableLib
+
+[Guids]
+  gSaSetupVariableGuid
+
+[Pcd]
+

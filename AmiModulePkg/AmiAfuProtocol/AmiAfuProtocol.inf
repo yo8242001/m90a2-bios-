@@ -1,0 +1,78 @@
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = AmiAfuProtocol
+MODULE_TYPE = DXE_DRIVER
+FILE_GUID = aff347ca-aea4-4447-968a-e6fe751c24c6
+ENTRY_POINT = AFUProtocolEntryPoint
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources.X64]
+X64/AfuPwb.asm
+X64/AfuDriver.c
+X64/AfuDriver.h
+X64/MeInterface.c
+X64/MeInterface.h
+Afufile.c
+Afufile.h
+Afusysrom.c
+Afusysrom.h
+afucommon.h
+ofbd_cfg.c
+ofbd_cfg.h
+PldmHelper.c
+PldmHelper.h
+Acau.c
+Acau.h
+
+[Sources.AARCH64]
+AARCH64/MeInterface.c
+AARCH64/MeInterface.h
+
+[Sources.common]
+AmiAfuProtocol.c
+AfuProtocolLinks.c
+biosinfo.h
+acpihelperefi.c
+basictypes.h
+
+
+[LibraryClasses]
+AmiDxeLib
+UefiLib
+UefiDriverEntryPoint
+FlashInterface
+$(AmiRomIntegrityCheck_Library)
+$(ADDITIONAL_AfuProtocolHook1_Library)
+
+[Protocols]
+gFlashProtocolGuid
+gEfiCpuArchProtocolGuid
+gEfiSimpleFileSystemProtocolGuid
+
+[Guids]
+gEfiFirmwareFileSystemGuid
+gEfiFirmwareFileSystem2Guid
+gAmiSmbiosNvramGuid
+$(ADDITIONAL_AfuProtocolHook1_Guid)
+
+[Packages]
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+AmiCryptoPkg/AmiCryptoPkg.dec
+MdePkg/MdePkg.dec
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+
+$(ADDITIONAL_AfuProtocolHook1_Packages)
+$(ADDITIONAL_AfuProtocolHook2_Packages)
+
+[Depex]
+
+gFlashProtocolGuid
+AND
+gEfiCpuArchProtocolGuid
+

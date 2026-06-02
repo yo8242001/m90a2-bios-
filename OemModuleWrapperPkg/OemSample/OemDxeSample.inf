@@ -1,0 +1,62 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+
+[Defines]
+	INF_VERSION                    = 0x00010005
+	BASE_NAME                      = OemDxeSample
+	MODULE_TYPE                    = DXE_DRIVER
+	VERSION_STRING                 = 1.0
+	ENTRY_POINT                    = OemDxeSampleEntry
+	FILE_GUID                      = 47220BF6-19D4-45F8-A816-4618F0496402
+	PI_SPECIFICATION_VERSION       = 0x0001000A
+
+[Packages]
+	AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+	MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+	AmiModulePkg/AmiModulePkg.dec
+	OemModuleWrapperPkg/OemModuleWrapperPkg.dec
+
+[Sources]
+	OemDxeSample.c
+	OemDxeSample.h
+
+[LibraryClasses]
+    AmiDxeLib
+    UefiDriverEntryPoint
+    AmiCspLib
+    UefiLib                     
+    UefiBootServicesTableLib    
+
+[Guids]
+
+[Protocols]
+  gFlashProtocolGuid
+
+[Depex]
+  TRUE
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+

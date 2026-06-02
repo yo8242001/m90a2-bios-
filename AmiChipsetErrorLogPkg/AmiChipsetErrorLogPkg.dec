@@ -1,0 +1,51 @@
+ ## @file
+ #**********************************************************************
+ #**********************************************************************
+ #**                                                                  **
+ #**        (C)Copyright 1985-2014, American Megatrends, Inc.         **
+ #**                                                                  **
+ #**                       All Rights Reserved.                       **
+ #**                                                                  **
+ #**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+ #**                                                                  **
+ #**                       Phone: (770)-246-8600                      **
+ #**                                                                  **
+ #**********************************************************************
+ #**********************************************************************
+ ##
+
+ [Defines]
+ DEC_SPECIFICATION              = 0x00010005
+ PACKAGE_NAME                   = AmiChipsetErrorLoggingPkg
+ PACKAGE_GUID                   = 7D12AB12-EE6C-424c-9ADb-6FDCA0AD2E4D
+ PACKAGE_VERSION                = 0.1
+ 
+ #
+ # The following information is for reference only and not required by the build tools.
+ #
+ #  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+ #
+
+ [Includes]              
+   #
+   # Define include file paths
+   #
+   ../Build 
+   Include
+   Include/Protocol
+    
+ [Guids]
+   gAmiChipsetErrorLogHobGuid   = {0x5a2b453c, 0x9b4a, 0x3b4b, {0xb5, 0x12, 0x52, 0x9a, 0x42, 0xb4, 0x79, 0x23}}
+   gAmiSmmChipsetErrorStoreGuid   = {0x34ab4d3c, 0x9ca3, 0xb45d, {0x6a, 0x75, 0x8a, 0x9d, 0x42, 0xb4, 0x79, 0x23}}
+  
+ [Ppis]
+   ##Include/Ppi/ChipsetStorePpi.h
+   gAmiPeiChipsetErrorStorePpiGuid = { 0x23a2a231, 0x4982, 0x2311, {0x75, 0xb6, 0xc, 0xab, 0x75, 0x21, 0xa5, 0x43 } }
+  
+ [Protocols]     
+   ##Include/Protocol/ChipsetOutputProtocol.h
+   gAmiChipsetErrorReportProtocolGuid = { 0x17DA10B0, 0x71CA, 0x4A5E, {0xA9, 0xB8, 0xCB, 0x55, 0xA5, 0x89, 0x40, 0x8A} }
+   ##Include/Protocol/ChipsetStoreProtocol.h
+   gAmiDxeChipsetErrorStoreProtocolGuid = { 0x34C719A3, 0x525A, 0x9AAB, {0xC8, 0xAC, 0xBD, 0x7E, 0x6D, 0x5B, 0xC3, 0x4A} }
+  
+ [PcdsFixedAtBuild]

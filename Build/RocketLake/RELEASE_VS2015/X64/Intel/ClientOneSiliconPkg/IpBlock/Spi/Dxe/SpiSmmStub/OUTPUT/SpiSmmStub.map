@@ -1,0 +1,67 @@
+ SpiSmmStub
+
+ Timestamp is 69fc3042 (Thu May  7 14:25:06 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000214H .text                   CODE
+ 0001:00000214 000004ffH .text$mn                CODE
+ 0002:00000000 00000040H .data                   DATA
+ 0002:00000040 00000030H .rdata                  DATA
+ 0002:00000070 0000013cH .bss                    DATA
+ 0002:000001ac 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000024H .pdata                  DATA
+ 0004:00000000 00000020H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0001:00000000       SetJump                    0000000000001000     BaseLib:SetJump.obj
+ 0001:000000d0       InternalLongJump           00000000000010d0     BaseLib:LongJump.obj
+ 0001:00000180       InternalMemCopyMem         0000000000001180     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001c0       InternalMemSetMem          00000000000011c0     BaseMemoryLibRepStr:SetMem.obj
+ 0001:000001e0       InternalMemSetMem64        00000000000011e0     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:00000200       InternalMemSetMem32        0000000000001200     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:00000214       _ModuleEntryPoint          0000000000001214 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000029c       ProcessModuleEntryPointList 000000000000129c f   SpiSmmStub:AutoGen.obj
+ 0001:0000034c       SmmSpiHandler              000000000000134c f   SpiSmmStub:SpiSmmStub.obj
+ 0001:00000704       SmmEndOfDxeCallback        0000000000001704 f   SpiSmmStub:SpiSmmStub.obj
+ 0001:00000710       InternalAssertJumpBuffer   0000000000001710 f   BaseLib:SetJump.obj
+ 0002:00000000       gPchSmmSpiProtocolGuid     0000000000002000     SpiSmmStub:AutoGen.obj
+ 0002:00000010       gAmiSmmBufferValidationProtocolGuid 0000000000002010     SpiSmmStub:AutoGen.obj
+ 0002:00000020       gEfiSmmEndOfDxeProtocolGuid 0000000000002020     SpiSmmStub:AutoGen.obj
+ 0002:00000030       gEfiSmmBase2ProtocolGuid   0000000000002030     SpiSmmStub:AutoGen.obj
+ 0002:00000040       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000002040     SpiSmmStub:AutoGen.obj
+ 0002:00000070       gST                        0000000000002070     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000078       gBS                        0000000000002078     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000080       gSmst                      0000000000002080     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:00000088       SmmAmiBufferValidationLibValidationProtocol 0000000000002088     SmmAmiBufferValidationLib:SmmAmiBufferValidationLib.obj
+ 0002:00000198       mSmmSpiHandle              0000000000002198     <common>
+ 0002:000001a0       mSmmSpiProtocol            00000000000021a0     <common>
+ 0002:000001a8       mEndOfDxe                  00000000000021a8     <common>
+
+ entry point at        0001:00000214
+
+ Static symbols
+
+ 0001:00000043       CetDone                    0000000000001043     BaseLib:SetJump.obj
+ 0001:00000100       CetDone                    0000000000001100     BaseLib:LongJump.obj
+ 0001:0000019a       InternalMemCopyMem.0       000000000000119a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001aa       @CopyBackward              00000000000011aa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001b3       @CopyBytes                 00000000000011b3     BaseMemoryLibRepStr:CopyMem.obj
+ 0002:00000090       mJumpContext               0000000000002090     SpiSmmStub:AutoGen.obj
+ 0002:00000190       mDriverEntryPointStatus    0000000000002190     SpiSmmStub:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000003000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessModuleEntryPointList 000000000000300c     SpiSmmStub:AutoGen.obj
+ 0003:00000018       $pdata$SmmSpiHandler       0000000000003018     SpiSmmStub:SpiSmmStub.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000004000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000008       $unwind$ProcessModuleEntryPointList 0000000000004008     SpiSmmStub:AutoGen.obj
+ 0004:00000010       $unwind$SmmSpiHandler      0000000000004010     SpiSmmStub:SpiSmmStub.obj

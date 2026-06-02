@@ -1,0 +1,42 @@
+# Update BG Runtimer flash order
+# Project owern need to porting this txt.
+# Define at Runtimer flash update sequence order.
+# Please put the FV name as below.
+# Ref Build\Biosmap.map or Build\MeBiosMap.map
+
+# Please check the Build.log for "Runtime Update sequence list:"
+# Check the Update sequence order.
+# Reserver Flag data, at FV name add ',' then use Keyword
+# Like "DISABLE","TSON_FLASH","TSOFF_NO_FLASH"
+# DISABLE that FV don't need to update
+# TSON_FLASH that when TopSwap on that FV need to update.
+# TSOFF_NO_FLASH that TopSwap off this FV didn't update.
+# Example:FV_BB1, TSON_FLASH
+#
+
+FV_BB1_BACKUP
+FV_BB_AFTER_MEMORY_BACKUP
+FV_FSP_S_BACKUP
+FV_FSP_M_BACKUP
+FV_FSP_T_BACKUP
+FV_BB_BACKUP
+FV_DATA_BACKUP
+FV_BB1
+FV_BB_AFTER_MEMORY_WRAPPER
+FV_FSP_S
+FV_FSP_M
+FV_FSP_T
+FV_BB
+FV_DATA
+FV_MAIN_WRAPPER
+FV_NETWORK_WRAPPER
+FV_SMBIOS
+NVRAM 
+NVRAM_BACKUP 
+OA_TABLE 
+
+DescriptorRegion
+ECRegion
+GBERegion
+CSERegion
+RequiredPadding(Region9)

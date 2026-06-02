@@ -1,0 +1,31 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMCMOSLibSample
+FILE_GUID                       = 921b60e6-519a-4e72-97ef-92b627740b93
+MODULE_TYPE                     = PEIM
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMCMOSLib|PEIM
+
+[Sources]
+  LEMCMOSLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiPeiLib
+  
+[Protocols]
+  
+[Guids]

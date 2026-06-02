@@ -1,0 +1,92 @@
+TOKEN
+    Name  = "Overclock_Features_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable Overclock Features support in Project"
+    Token = "OVER_CLOCK_SUPPORT" "=" "1"    
+End
+
+PATH
+     Name  = "OVER_CLOCK_PATH"
+End
+
+TOKEN
+    Name  = "PERF_TUNE_SW_SMI"
+    Value  = "0xB2"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PFTU"
+    Value  = "$(PERF_TUNE_SW_SMI)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+PcdMapping
+    Name  = "PcdAcpiEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdOverclockEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdOverClockingInterfaceSwSmi"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(PERF_TUNE_SW_SMI)"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+ELINK
+    Name  = "-D OC_SUPPORT"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "PeiOverClock"
+    File  = "OverClockInit/PeiOverClock.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiOverClockLib"
+    File  = "OverClockInit/PeiOverClockLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+INFComponent
+    Name  = "DxeOverClockLib"
+    File  = "OverClockInit/DxeOverClockLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiOverClockLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiOverClockLib"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "DxeOverClockLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeOverClockLib"
+    ModuleTypes  = "DXE_DRIVER"
+End

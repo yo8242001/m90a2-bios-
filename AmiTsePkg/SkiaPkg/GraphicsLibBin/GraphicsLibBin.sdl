@@ -1,0 +1,51 @@
+TOKEN
+	Name  = "GraphicsLib_BIN_SUPPORT"
+	Value  = "1"
+	Help  = ""
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes    
+End
+
+PATH
+	Name  = "GraphicsLib_BIN_DIR"
+End
+
+MODULE
+    Help  = "Includes GraphicsLibBin.mak to Project"
+    File  = "GraphicsLibBin.mak"
+    Token = "ESA_SOURCES_SUPPORT" "=" "1"
+    Token = "CopyEsaLibs_SUPPORT" "=" "1" # ESA Libs Copy to Binary module.
+End
+
+INFComponent
+	Name  = "GraphicsLib"
+	File  = "GraphicsLibBin.inf"
+	Package  = "SkiaPkg"
+End
+
+LibraryMapping
+	Class  = "GraphicsLib"
+	Instance  = "SkiaPkg.GraphicsLib"
+End
+
+ELINK
+	Name  = "GraphicsLib"
+	Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+	InvokeOrder = AfterParent
+	Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+	Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+End
+ELINK
+	Name  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name  = "EFI_TIMESTAMP_SERVICE_SUPPORTED"
+    Value  = "1"
+    Help  = "Main switch to enable Time utility service support in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+End

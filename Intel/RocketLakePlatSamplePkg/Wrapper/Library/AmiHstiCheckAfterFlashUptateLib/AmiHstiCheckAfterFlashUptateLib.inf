@@ -1,0 +1,35 @@
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = AmiHstiCheckAfterFlashUptateLib
+  FILE_GUID                      = 429517f2-ad77-4fb4-849d-37c4cfea7339
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  LIBRARY_CLASS                  = AmiHstiCheckAfterFlashUptateLib
+#
+# The following information is for reference only and not required by the build tools.
+#
+# VALID_ARCHITECTURES = IA32 X64 IPF
+#
+
+[LibraryClasses]
+  DebugLib
+  BaseMemoryLib
+  SmmServicesTableLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[Sources]
+  AmiHstiCheckAfterFlashUptateLib.c
+
+[Protocols]
+  gEfiSmmVariableProtocolGuid
+
+[Guids]
+  gPlatformConfigChangeGuid
+  
+  
+

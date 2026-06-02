@@ -1,0 +1,34 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+TOKEN
+    Name  = "CachedVariableLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SetCachedVariable support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "CachedVariableLib"
+    File  = "CachedVariableLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "CachedVariableLib"
+    Instance  = "AmiModulePkg.CachedVariableLib"
+End
+
+Outputregister
+    Name = "CachedVariableLib"
+    Path = "Build"
+    File = "CachedVariableLib.h"
+    Template = "CachedVariableLib.txt"
+End

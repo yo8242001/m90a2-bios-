@@ -1,0 +1,43 @@
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = MultiLanguageSupport
+MODULE_TYPE = DXE_DRIVER
+LIBRARY_CLASS = MultiLanguageSupport
+FILE_GUID = debb7fe5-7f9c-4532-8a3a-cec63d95a55c
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+MultiLanguageSupport.c
+MultiLanguageSupport.h
+
+[LibraryClasses]
+AmiDxeLib
+
+[Protocols]
+gLEMHddPasswordStringProtocolGuid
+gLemPasswordStoreProtocolGuid
+gEfiLenovoPasswordEncodeProtocolGuid
+gAmiNvmeControllerProtocolGuid
+gAmiHddSecurityProtocolGuid
+gLemHdpBackupToNvramProtocolGuid
+
+[Packages]
+IntelFrameworkPkg/IntelFrameworkPkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+MdePkg/MdePkg.dec
+AmiTsePkg/AmiTsePkg.dec
+AmiTsePkg/AmiTsePrivatePkg.dec
+LenovoPkg/LenovoPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+
+[Depex.common.DXE_DRIVER]
+gEfiVariableArchProtocolGuid  AND
+gEfiVariableWriteArchProtocolGuid
+
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50  
+  GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50  
+  *_*_*_BUILD_FLAGS=-s
+
+

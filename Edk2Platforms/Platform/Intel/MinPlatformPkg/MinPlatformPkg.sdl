@@ -1,0 +1,39 @@
+TOKEN
+    Name = "MinPlatformPkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable MinPlatformPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "MINPLATFORM_PKG_DIR"
+End
+
+PcdMapping
+    Name  = "PcdFspWrapperBootMode"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"    
+End
+
+PcdMapping
+    Name  = "PcdFspWrapperBootMode"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+End
+
+PcdMapping
+    Name  = "PcdWsmtProtectionFlags"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x07"
+    TargetDSC = Yes
+End

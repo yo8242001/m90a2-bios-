@@ -1,0 +1,52 @@
+TOKEN
+    Name  = "OemSioDxeInit_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable OemPkg support in Project"
+End
+
+INFComponent
+    Name  = "OemSioDxeInit"
+    File  = "OemSioDxeInit.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.OemSioDxeInit"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.SioDxeInit"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.OemSioDxeInit"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Override  = "AmiModulePkg.SmmGenericSio"
+    Token = "SMM_SUPPORT" "=" "1"
+    Token = "AMI_SIO_MINOR_VERSION" ">=" "6"
+End
+
+LDEVICE
+    Name  = "Com1"
+    SioDevice  = "It8638"
+    Dev_Type  = "dsUART"
+    LDev_Num  = "01h"
+    UID  = "00h"
+    PnPID  = "0501h"
+    SIO_RES_Flag  = "0x0"
+    HasSetup = Yes
+    ResBaseAddr1  = "00h"
+    ResLength1  = "00h"
+    ResBaseAddr2  = "00h"
+    ResLength2  = "00h"
+    InitRoutine  = "OemSioComInit"
+    SleepNum  = 01h
+    ASLfile  = "'OemPkg/OemSioDxeInit/UART1.ASL'"
+    ASLdeviceName  = "UAR1"
+    Token = "IT8638_SERIAL_PORT1_PRESENT" "=" "1"
+End
+

@@ -1,0 +1,50 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2019  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file LEMProgressReportLib.inf
+#  Library INF that is used to display the flash progress during Flash update.
+##
+
+[Defines]
+  INF_VERSION               = 0x00010015
+  VERSION_STRING            = 1.0
+  BASE_NAME                 = LEMProgressReportLib
+  MODULE_TYPE               = BASE
+  LIBRARY_CLASS             = LEMProgressReportLib
+
+[Sources]
+  LEMProgressReportLib.c
+
+[Packages]
+  AmiTsePkg/AmiTsePkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  
+[Protocols]
+  gAmiPostManagerProtocolGuid
+  gLEMProgressBarProtocolGuid

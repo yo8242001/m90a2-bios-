@@ -1,0 +1,26 @@
+[Defines]
+  INF_VERSION                   = 0x00010015
+  VERSION_STRING                = 1.0
+  BASE_NAME                     = EcrotCmdLib
+  FILE_GUID                     = 8416163a-ad70-4717-bf0c-a73b6b979989
+  MODULE_TYPE                   = BASE
+  LIBRARY_CLASS                 = EcrotCmdLib
+  
+[Sources]
+  EcrotCmdLib.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiTsePkg/AmiTsePkg.dec	##EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+  
+[LibraryClasses]
+  BaseMemoryLib
+  MemoryAllocationLib
+  EcrotOemPortingLib
+  DebugLib
+  TimerLib
+
+[Protocols]
+  gAmiPostManagerProtocolGuid	##EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +

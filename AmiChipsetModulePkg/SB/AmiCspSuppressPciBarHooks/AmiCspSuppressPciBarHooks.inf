@@ -1,0 +1,41 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiCspSuppressPciBarHooks
+  FILE_GUID                      = 03A3053C-CAE4-45A5-977C-E8796FF6F133
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCspSuppressPciBarHooks | DXE_DRIVER
+
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+
+[Sources]
+  AmiCspSuppressPciBarHooks.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+ 
+[LibraryClasses]
+  BaseLib 
+  DebugLib
+  AmiPciBusLib
+
+[Protocols]
+  gAmiOpromPolicyProtocolGuid                           #CONSUME
+  gAmiCsmOpromPolicyProtocolGuid                        #CONSUME
+

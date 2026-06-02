@@ -1,0 +1,74 @@
+TOKEN
+    Name  = "SaveAndDelRomFileWA_INF_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SaveAndDelRomFile support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "SaveAndDelRomFile_INF_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "SAVE_AND_DEL_FILE_ROM_NAME"
+    Value  = "RECOVERY.CAP"
+    Help  = "DO NOT MODIFY !!! Save and delete functions will use it"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "SaveRomFileToEsp_Support"
+    Value = "1"
+    Help = "When Capsule update using AFU tool, BIOS will save file to ESP. 1: Open; 0: Close"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "DeleteRomFileFromEsp_Support"
+    Value = "0"
+    Help = "When Capsule update completed, it will delete RECOVERY.CAP from ESP. 1: Open; 0: Close"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "SaveRomFileToEsp,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "SaveRomFileToEsp_Support" "=" "1"
+End
+
+ELINK
+    Name  = "DeleteRomFileFromEsp,"
+    Parent  = "OemAfterFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "DeleteRomFileFromEsp_Support" "=" "1"
+End
+
+INFComponent
+    Name  = "SaveAndDelRomFileWA"
+    File  = "SaveAndDelRomFileWA.inf"
+    Package  = "LenovoModulePkg"
+    PreProcess = Yes
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SaveAndDelRomFileWA"
+    Override  = "AmiModulePkg.ReFlash"
+End
+
+ELINK
+    Name  = "ADDITIONAL_BIOSGUARD_MISC_LIBRARY"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiBiosGuardMiscLib"
+    Parent  = "ADDITIONAL_BIOSGUARD_MISC_LIBRARY"
+    InvokeOrder = AfterParent
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End

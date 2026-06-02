@@ -1,0 +1,31 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+#**                          Jiangsu, China 215301                           **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+
+TOKEN
+    Name = "FMP_EC_LOCK_LIB"
+    Help = "Provide the interface for developer to lock the Embedded Controller device\nIt will forbid anyone program the EC firmware\nMandatory and newest LenovoPkg always have this definition."
+End
+
+INFComponent
+    Name = "FmpEcLockLibNull"
+    File = "FmpEcLockLibNull.inf"
+    Package = "LenovoPkg"
+    Help = "It is empty library, the project developer should provide instance to make it meet the project design."
+End
+
+LibraryMapping
+    Class = "FmpEcLockLib"
+    Instance = "LenovoPkg.FmpEcLockLibNull"
+    Help = "Use empty library instance, the project develop should provide instance."
+End

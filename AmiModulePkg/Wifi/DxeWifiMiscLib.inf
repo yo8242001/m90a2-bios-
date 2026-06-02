@@ -1,0 +1,54 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  DxeWifiMiscLib.inf
+##
+
+[Defines]
+    INF_VERSION       = 0x00010005
+    BASE_NAME         = DxeWifiMiscLib
+    FILE_GUID         = 61B570F3-C8AA-407A-8EC6-DF21EC48DE2B
+    MODULE_TYPE       = DXE_DRIVER
+    VERSION_STRING    = 1.0
+    LIBRARY_CLASS     = WifiMiscLib | DXE_DRIVER UEFI_DRIVER
+
+[Sources]
+    DxeWifiMiscLib.c
+    DxeWifiMiscLib.h
+
+[Packages]
+    AmiNetworkPkg/AmiNetworkPkg.dec 
+    AmiModulePkg/AmiModulePkg.dec
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+    BaseLib
+    DebugLib
+    BaseMemoryLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+
+[Guids]
+    gEfiNetworkStackSetupGuid
+
+[BuildOptions]
+    MSFT:DEBUG_*_*_CC_FLAGS = /Z7 /Gm-
+
+[Depex]
+    gEfiVariableArchProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

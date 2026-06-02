@@ -1,0 +1,56 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+
+[Defines]
+  INF_VERSION = 0x00010005
+  VERSION_STRING = 1.0
+  BASE_NAME = SmbiosMFG
+  MODULE_TYPE = DXE_DRIVER
+  FILE_GUID = 1FEAEE73-F8DC-439f-9FD3-A0ED92B5EBDA
+  ENTRY_POINT = SmbiosMFG_EntryPoint
+  PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+  SmbiosMFG.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gAmiSmbiosProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+
+[Guids]
+  gEfiGlobalVariableGuid
+  gEfiManufactureModeVarGuid
+
+[Packages]
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg\IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+
+[Depex.common.DXE_DRIVER]
+  gAmiSmbiosProtocolGuid

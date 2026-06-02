@@ -1,0 +1,70 @@
+TOKEN
+	Name  = "LNVTVTRNR_SUPPORT" 
+	Value  = "1"
+	Help  = "Main switch to enable LNVTVT support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+	Name  = "RNR_USE_CMOS"
+	Value  = "1"
+	Help  = "1-detect RnR AP by CMOS, 0-by SW SMI "
+	TokenType = Boolean
+	TargetH = Yes
+	TargetEQU = Yes
+	LOCK = YES
+End
+
+TOKEN
+	Name  = "CMOS_RNR_OFFSET"
+	Value  = "0xeb"
+	Help  = "We use the Second bank cmos to save the AP flag during int 15 (4200) deal;"
+	TokenType = Integer
+	TargetH = Yes
+	TargetEQU = Yes
+	Token = "RNR_USE_CMOS" "=" "1"
+	Range  = "0x80 - 0xFF"
+End
+
+TOKEN
+    Name = "TVT_CMOS_ADDR_PORT"
+    Value = "0x70"
+    Help = "CMOS Address port"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    LOCK = YES
+End
+
+TOKEN
+    Name = "TVT_CMOS_DATA_PORT"
+    Value = "0x71"
+    Help = "CMOS Data port"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    LOCK = YES
+End
+
+TOKEN
+    Name = "TVT_CMOS_IO_EXT_INDEX"
+    Value = "0x72"
+    Help = "CMOS location used to check for CMOS corruption"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    LOCK = YES
+End
+
+TOKEN
+    Name = "TVT_CMOS_IO_EXT_DATA"
+    Value = "0x73"
+    Help = "CMOS location used to check for CMOS corruption"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    LOCK = YES
+End
+

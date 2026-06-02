@@ -1,0 +1,27 @@
+PATH
+    Name  = "ESA_CUSTOM_HIISTRING_DIR"
+End
+
+ELINK
+    Name  = "$(ESA_CUSTOM_HIISTRING_DIR)/EsaCustomHiiString.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ESA_CUSTOM_HIISTRING_DIR)/EsaCustomHiiString.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "EsaCustomHiiString,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEsaInterfacesForTseProtocolGuid"
+    Parent  = "AdditionalSetupProtocols" 
+    InvokeOrder = AfterParent
+End

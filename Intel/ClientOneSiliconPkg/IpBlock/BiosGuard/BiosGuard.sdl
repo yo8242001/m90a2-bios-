@@ -1,0 +1,15 @@
+TOKEN
+    Name  = "BiosGuard_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Pfat support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BiosGuardServices"
+    File  = "Smm/BiosGuardServices.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

@@ -1,0 +1,257 @@
+TOKEN
+    Name  = "PackBiosSignPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PackBiosSignPkg support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "PackBiosSignPkg_DIR"
+End
+
+MODULE
+    Help  = "Includes PackBiosSignPkg.mak to Project"
+    File  = "PackBiosSignPkg.mak"
+End
+
+Token
+    Name  = "BiosSignPkg_DIR"
+    Value = "BiosSignPkg"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+Token
+    Name  = "Intel_Board_Id"
+    Value = "1"
+    TokenType = Integer
+    Help  = "RocketLake TigerLake to 1,All to 2"
+    TargetMAK = Yes
+End
+
+ELINK
+    Name  = "SignPackagePrepare"
+    Help  = "Files necessary prepare after resign in Sign process"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SignPackageRequest"
+    Help  = "Sign process necessary execution"
+    InvokeOrder = ReplaceParent
+End
+
+## Key of Secure Flash
+TOKEN
+     Name  = "FWpub"
+     Value  = "pubKey"
+     Help  = "Root of trust Key for signed BIOS verification.\Public portion of the Key is inserted as ffs file inside BIOS RTU (FV_BB)\RSA Key formatted as PKCS#1v2.1 ASN.1 or X.509 DER file."
+     TokenType = Expression
+     TargetMAK = Yes
+End
+
+TOKEN
+     Name  = "FWpriv"
+     Value  = "priKey"
+     Help  = "A Signer Certificate Key in the FwCapsule Hdr.\Used as upgrade(new) key in 2-key signing model\RSA Key formatted as PKCS#1v2.1 ASN.1 or X.509 DER file."
+     TokenType = Expression
+     TargetMAK = Yes
+End
+
+## Key of Bios Guard
+TOKEN
+     Name  = "BIOS_GUARD_PUBKEY"
+     Value  = "BiosGuardPublic.key"
+     Help  = "Use for Bios Guard Publish Key"
+     TokenType = Expression
+     TargetMAK = Yes
+End
+
+TOKEN
+     Name  = "BIOS_GUARD_PRIKEY"
+     Value  = "BiosGuardPrivate.key"
+     Help  = "Use for Bios Guard Private Key"
+     TokenType = Expression
+     TargetMAK = Yes
+End
+
+## Key of Boot Guard
+TOKEN
+	Name  = "BOOT_GUARD_BPM_KEY_FILENAME"
+	Value  = "BpmPEM.key"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_KM_KEY_FILENAME"
+	Value  = "KmPEM.key"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "BOOT_GUARD_FV_AM_KEY_FILENAME"
+    Value  = "BpmPEM.key"
+    TokenType = File
+    TargetMAK = Yes
+End
+
+##Add dummy bin
+TOKEN
+    Name  = "ENABLE_FIXED_PUBKEYHASH1"
+    Value  = "1"
+    Help  = "Switch to use Fixed Pubkeyhash data/ Enable this token it will use FIXED_PUBKEYHASH1_FILE bin data"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+	Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FIXED_PUBKEYHASH1_FILE"
+    Value  = "PackBiosSignPkg/DummyBiosGuardPubKeyhash1.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+	Token = "BiosGuard_SUPPORT" "=" "1"
+End
+##Link of SignPackageRequest
+##Secure Flash
+ELINK
+    Name  = "CLEAR_FWCAPSULE_FILES"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BUILD_DIR)$(PATH_SLASH)FWKey.inf"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+##Bios Guard
+ELINK
+    Name  = "DEL_BS_IMAGS"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BIOS_GUARD_GENERATE_KEYS"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BUILD_DIR)$(PATH_SLASH)BiosGuardPubKeyhash_FdfFileStatement.txt"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BIOS_GUARD_NAME2)"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+##Me
+ELINK
+    Name  = "DelROMFiles"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DelAmiCrbMeRoms"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CheckAndGenKey"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OempMacro"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "SIGNPACKAGE_CRB_CONS_OEMP_BINARY"
+    Value  = "$(AMI_CRB_CONS_OEMP_BINARY)"
+    TargetMAK = Yes
+    Token = "Intel_Board_Id" "=" "2"
+End
+
+TOKEN
+    Name  = "SIGNPACKAGE_CRB_CORP_OEMP_BINARY"
+    Value  = "$(AMI_CRB_CORP_OEMP_BINARY)"
+    TargetMAK = Yes
+    Token = "Intel_Board_Id" "=" "2"
+End
+
+TOKEN
+    Name  = "SIGNPACKAGE_CRB_CONS_OEMP_BINARY"
+    Value  = "NULL"
+    TargetMAK = Yes
+    Token = "Intel_Board_Id" "=" "2"
+    Token = "AMI_CRB_CORP_OEMP_DIR" "=" "NULL"
+End
+
+TOKEN
+    Name  = "SIGNPACKAGE_CRB_CORP_OEMP_BINARY"
+    Value  = "NULL"
+    TargetMAK = Yes
+    Token = "Intel_Board_Id" "=" "2"
+    Token = "AMI_CRB_CORP_OEMP_DIR" "=" "NULL"
+End
+
+ELINK
+    Name  = "$(SIGNPACKAGE_CRB_CONS_OEMP_BINARY)"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+    Token = "Intel_Board_Id" "=" "2"
+End
+
+ELINK
+    Name  = "$(SIGNPACKAGE_CRB_CORP_OEMP_BINARY)"
+    Parent  = "SignPackagePrepare"
+    InvokeOrder = AfterParent
+    Token = "Intel_Board_Id" "=" "2"
+End
+
+##Link of SignPackageRequest
+ELINK
+    Name  = "$(SignPackagePrepare)"
+    Parent  = "SignPackageRequest"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BUILD_DIR)$(PATH_SLASH)FWKey.inf"
+    Parent  = "SignPackageRequest"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FixRom"
+    Parent  = "SignPackageRequest"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RomPatch"
+    Parent  = "SignPackageRequest"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BIOS_GUARD_NAME2)"
+    Parent  = "SignPackageRequest"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,135 @@
+#//*************************************************************************
+#//*************************************************************************
+#//**                                                                     **
+#//**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
+#//**                                                                     **
+#//**                       All Rights Reserved.                          **
+#//**                                                                     **
+#//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#//**                                                                     **
+#//**                       Phone: (770)-246-8600                         **
+#//**                                                                     **
+#//*************************************************************************
+#//*************************************************************************
+#/** @file
+# Component description file for the socket library.
+#
+# This module implements the socket library.
+# Copyright (c) 2011, Intel Corporation
+#
+#  All rights reserved. This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#**/
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BsdSocketLib
+  FILE_GUID                      = E7A79769-DD6E-48f7-B90B-D4C510AC1741
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = BsdSocketLib
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources.common]
+ ../StdLib/BsdSocketLib/accept.c
+ ../StdLib/BsdSocketLib/base64.c
+ ../StdLib/BsdSocketLib/bind.c
+ ../StdLib/BsdSocketLib/close.c
+ ../StdLib/BsdSocketLib/connect.c
+ ../StdLib/BsdSocketLib/getaddrinfo.c
+ ../StdLib/BsdSocketLib/gethostbydns.c
+ ../StdLib/BsdSocketLib/gethostbyht.c
+ ../StdLib/BsdSocketLib/gethostbynis.c
+ ../StdLib/BsdSocketLib/gethostname.c
+ ../StdLib/BsdSocketLib/gethostnamadr.c
+ ../StdLib/BsdSocketLib/gethostbynis.c
+ ../StdLib/BsdSocketLib/getnameinfo.c
+ ../StdLib/BsdSocketLib/getnetbydns.c
+ ../StdLib/BsdSocketLib/getnetbynis.c
+ ../StdLib/BsdSocketLib/getnetbyht.c
+ ../StdLib/BsdSocketLib/getnetnamadr.c
+ ../StdLib/BsdSocketLib/getpeername.c
+ ../StdLib/BsdSocketLib/getprotoent.c
+ ../StdLib/BsdSocketLib/getprotoname.c
+ ../StdLib/BsdSocketLib/getproto.c
+ ../StdLib/BsdSocketLib/getservbyname.c
+ ../StdLib/BsdSocketLib/getservbyport.c
+ ../StdLib/BsdSocketLib/getservent.c
+ ../StdLib/BsdSocketLib/getsockname.c
+ ../StdLib/BsdSocketLib/getsockopt.c
+ ../StdLib/BsdSocketLib/herror.c
+ ../StdLib/BsdSocketLib/inet_net_ntop.c
+ ../StdLib/BsdSocketLib/inet_net_pton.c
+ ../StdLib/BsdSocketLib/inet_neta.c
+ ../StdLib/BsdSocketLib/inet_pton.c
+ ../StdLib/BsdSocketLib/Ip6Addr_Any.c
+ ../StdLib/BsdSocketLib/Ip6Addr_Loopback.c
+ ../StdLib/BsdSocketLib/Ip6Addr_NodeLocal_AllNodes.c
+ ../StdLib/BsdSocketLib/Ip6Addr_LinkLocal_AllNodes.c
+ ../StdLib/BsdSocketLib/Ip6Addr_LinkLocal_AllRouters.c
+ ../StdLib/BsdSocketLib/listen.c
+ ../StdLib/BsdSocketLib/map_v4v6.c
+ ../StdLib/BsdSocketLib/ns_addr.c
+ ../StdLib/BsdSocketLib/ns_name.c
+ ../StdLib/BsdSocketLib/ns_netint.c
+ ../StdLib/BsdSocketLib/ns_ntoa.c
+ ../StdLib/BsdSocketLib/ns_parse.c
+ ../StdLib/BsdSocketLib/ns_print.c
+ ../StdLib/BsdSocketLib/ns_ttl.c
+ ../StdLib/BsdSocketLib/nsap_addr.c
+ ../StdLib/BsdSocketLib/poll.c
+ ../StdLib/BsdSocketLib/read.c
+ ../StdLib/BsdSocketLib/recv.c
+ ../StdLib/BsdSocketLib/recvfrom.c
+ ../StdLib/BsdSocketLib/res_comp.c
+ ../StdLib/BsdSocketLib/res_config.h
+ ../StdLib/BsdSocketLib/res_data.c
+ ../StdLib/BsdSocketLib/res_debug.c
+ ../StdLib/BsdSocketLib/res_init.c
+ ../StdLib/BsdSocketLib/res_mkquery.c
+ ../StdLib/BsdSocketLib/res_mkupdate.c
+ ../StdLib/BsdSocketLib/res_query.c
+ ../StdLib/BsdSocketLib/res_send.c
+ ../StdLib/BsdSocketLib/res_update.c
+ ../StdLib/BsdSocketLib/send.c
+ ../StdLib/BsdSocketLib/sendto.c
+ ../StdLib/BsdSocketLib/sethostname.c
+ ../StdLib/BsdSocketLib/setsockopt.c
+ ../StdLib/BsdSocketLib/shutdown.c
+ ../StdLib/BsdSocketLib/socket.c
+ ../StdLib/BsdSocketLib/SocketInternals.h
+ ../StdLib/BsdSocketLib/write.c
+
+[Packages]
+  StdLib/StdLib.dec
+  StdLibPrivateInternalFiles/DoNotUse.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  DevUtility
+  UefiBootServicesTableLib
+  UefiLib
+
+[Protocols]
+  gEfiSocketServiceBindingProtocolGuid
+  gEfiSocketProtocolGuid
+
+
+[Pcd]                                                        # AMI PORTING    
+  gStdLibTokenSpaceGuid.PcdDelayBetweenCommunication         # AMI PORTING   
+  
+[BuildOptions]  
+MSFT:*_*_*_CC_FLAGS = /DMINI_LIB_SUPPORT=1 # AMI PORTING
+GCC:*_*_*_CC_FLAGS  = -DMINI_LIB_SUPPORT=1 # AMI PORTING

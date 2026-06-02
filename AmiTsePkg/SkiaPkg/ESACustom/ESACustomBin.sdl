@@ -1,0 +1,204 @@
+TOKEN
+	Name  = "ESA_CUSTOM_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable ESA Custom support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "LenovoModulePKG_SUPPORT" "=" "1"#Lenovo_eModule_Files_Override
+End
+
+PATH
+	Name  = "ESACustom_DIR"
+End
+
+#Lenovo_eModule_Files_Override Start
+TOKEN
+    Name  = "MouseDriver_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Mouse Driver support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "MOUSE_BASE_SPEED"
+    Value  = "3"
+    Help  = "This token specifies the default base speed of the mouse cursor and can be modified in code by calling DXE_MOUSE_PROTOCOL.SetMouseSpeed."
+    TokenType = Integer
+    TargetH = Yes
+End
+#Lenovo_eModule_Files_Override End
+
+ELINK
+	Name  = "$(ESACustom_DIR)/ESACustomStr.uni"
+#   Parent  = "TSE_STRING_FILES"
+	Parent  = "$(TSEBIN_DIR)/AmiTSEStr.uni"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(ESACustom_DIR)/ESACustomTokens.c"
+#	Parent  = "TSE_STRING_CONSUMERS_LIST"
+    Parent  = "$(TSEBIN_DIR)/FakeTokens.c"
+	InvokeOrder = AfterParent
+End
+
+ELINK #[AMIASP_MOD] *
+    Name  = "$(ESACustom_DIR)/EsaStrings.c"
+#   Parent  = "TSE_STRING_CONSUMERS_LIST"
+    Parent  = "$(TSEBIN_DIR)/FakeTokens.c"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+	Name  = "$(ESACustom_DIR)\Include/ESACustom.h"
+	Parent  = "AMITSE_OEM_HEADER_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(ESACustom_DIR)\Include/ESACustom.h"
+	Parent  = "AMIESA_OEM_HEADER_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(ESACustom_DIR)\Include/LayoutCustom.h"
+	Parent  = "AMITSE_OEM_HEADER_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(ESACustom_DIR)\Include/LayoutCustom.h"
+	Parent  = "AMIESA_OEM_HEADER_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+##################################################################
+# Customization for LENOVO
+##################################################################
+TOKEN
+	Name  = "ESA_TRANSITION_2D"
+	Value  = "0"
+	Help  = "Switch for enabling 2d transition support"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "Frontpage_SUPPORT"
+    Value  = "0"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Switch for Enabling Frontpage_SUPPORT support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "ESA_HORIZONTAL_RESOLUTION"
+    Value  = "1920"
+    Help  = "Default  Horizontal Resolution"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_VERTICAL_RESOLUTION"
+    Value  = "1080"
+    Help  = "Default  Vertical Resolution"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_LAYOUT_HORIZONDAL_RESOLUTION"
+    Value  = "1920"
+    Help  = "Default  Horizondal Resolution"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_LAYOUT_VERTICAL_RESOLUTION"
+    Value  = "1080"
+    Help  = "Default  Vertical Resolution"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_LEFT_TRIM_STRING"
+    Value  = "0"
+    Help  = "Default ->0 String front spaces will not trim, If 1 String front spaces will be trim"
+    TokenType = Integer
+    TargetH = Yes
+End
+##################################################################
+
+TOKEN
+    Name  = "ESACUSTOM_OEM_KEYBOARD_LAYOUT_SUPPORT"
+    Value  = "1"
+    Help  = "ESACustom support oem keyboard layout."
+    TokenType = Boolean
+    TargetH = Yes
+END
+
+##################################################################
+
+TOKEN
+    Name  = "ESACustom_SOFTKBD_SUPPORT"
+    Value  = "0"
+    Help  = "0:Default- not support soft kbd. 1 - support soft kbd"
+    TokenType = Boolean
+    TargetH = Yes
+END
+
+TOKEN
+    Name  = "ESACustom_ESC_SOFTKBD_Button_SUPPORT" 
+    Value  = "1" #DO NOT MODIFY 
+    Help  = "0:Default- ESC, K/B buttons will be displayed in the upper right corner of the screen and not support soft kbd. 1 - ESC,K/B buttons will be displayed and support soft kbd"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SoftKbd_SUPPORT" "=" "1"
+    Token = "ESACustom_SOFTKBD_SUPPORT" "=" "1"    
+END
+
+##################################################################
+
+TOKEN
+    Name  = "SETUP_DEFAULT_MODE_SWITCH"
+    Value  = "1"
+    Help  = "Setup default mode switch. 1: ESA(default), 0:TSE"
+    TokenType = Boolean
+    TargetH = Yes
+End
+    
+ELINK
+    Name  = "DefaultEntryStatus,"
+    Parent  = "SetupEntryHook,"
+    InvokeOrder = AfterParent
+    Help  = "Build TSE and ESA with the same logic determining the winning driver. Default -> ESA wins."
+    TOKEN = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    TOKEN = "ESA_TSE_FULL_SUPPORT" "=" "1"
+    TOKEN = "ESA_CUSTOM_SUPPORT" "=" "0"
+    TOKEN = "SETUP_DEFAULT_MODE_SWITCH" "=" "1"
+End
+
+ELINK
+    Name  = "IsTseBuild,"
+    Parent  = "DefaultEntryStatus,"
+    InvokeOrder = ReplaceParent
+    Help  = "Build TSE and ESA with the same logic determining the winning driver. -> TSE wins"
+    TOKEN = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    TOKEN = "ESA_TSE_FULL_SUPPORT" "=" "1"
+    TOKEN = "ESA_CUSTOM_SUPPORT" "=" "0"
+    TOKEN = "SETUP_DEFAULT_MODE_SWITCH" "=" "1"
+End

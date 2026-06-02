@@ -1,0 +1,56 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = FwUpdatePlatformLib
+    FILE_GUID       = FA1FA8D0-07E2-4AFC-93E7-722E4F352B03
+    MODULE_TYPE     = DXE_RUNTIME_DRIVER
+    VERSION_STRING  = 1.0
+    LIBRARY_CLASS   = FwUpdatePlatformLib | DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER
+
+[Sources]
+ ../AmiModulePkg/Ofbd/Meud/MEFwUpdLcl/Me_15/FWUpdatePlatformLib.c
+ ../AmiModulePkg/Ofbd/Meud/MEFwUpdLcl/Me_15/FWUpdateLib.h
+ ../AmiModulePkg/Ofbd/Meud/MEFwUpdLcl/Me_15/errorlist.h
+ ../AmiModulePkg/Ofbd/Meud/MEFwUpdLcl/Me_15/fwudef.h
+
+
+[Packages] 
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    Intel/ClientOneSiliconPkg/SiPkg.dec
+IntelRoyalParkPkg/Intel/ClientSiliconPkg/ClientSiliconPkg.dec
+
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    HobLib
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+    AmiDxeLib
+    AmiProgressReportLib
+
+
+[Guids]
+    gEfiFirmwareFileSystem2Guid
+    gPchGlobalResetGuid
+gMeBiosPayloadHobGuid
+gMeEopDoneHobGuid
+
+
+[Protocols]
+    gEfiDecompressProtocolGuid
+    gHeciProtocolGuid
+gMeEopDoneProtocolGuid
+gPlatformMeHookProtocolGuid
+gWdtProtocolGuid
+gEfiPciRootBridgeIoProtocolGuid
+

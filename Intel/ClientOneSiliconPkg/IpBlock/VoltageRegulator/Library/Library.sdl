@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "VoltageRegulator_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling VoltageRegulator Library RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "GetMaxNumVrs"
+    File  = "PeiVrDomainLib/PeiVrDomainLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiVrDomainLib"
+    Instance  = "ClientOneSiliconPkg.GetMaxNumVrs"
+    ModuleTypes  = "PEIM"	
+End

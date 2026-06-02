@@ -1,0 +1,199 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Startup_BootSequence.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Startup_BootSequence.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Startup_BootSequence.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+
+//**********************************************************************
+//                              STARTUP
+//**********************************************************************
+#ifdef BOOT_FORM_SET
+
+#ifdef FORM_SET_FORM
+    // form 1
+    form formid = AUTO_ID(EX_PRIMARY_BOOT_SEQUENCE_ID),
+        title = STRING_TOKEN(STR_PRIMARY_BOOT_SEQUENCE);
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_PRIMARY_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_PRIMARY_BOOT_SEQUENCE),
+                help        = STRING_TOKEN(STR_BOOT_ORDER_PRIMARY_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+        
+        SEPARATOR
+        SUBTITLE(STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX))
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;            
+            orderedlist
+                varid       = EX_DISABLED_PRIMARY_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX),
+                help        = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+        
+    endform;
+    
+    // form 2
+    form formid = AUTO_ID(EX_AUTOMATIC_BOOT_SEQUENCE_ID),
+        title = STRING_TOKEN(STR_AUTOMATIC_BOOT_SEQUENCE);
+    
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_AUTOMATIC_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_AUTOMATIC_BOOT_SEQUENCE),
+                help        = STRING_TOKEN(STR_BOOT_ORDER_AUTOMATIC_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+        
+        SEPARATOR
+        SUBTITLE(STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX))
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_DISABLED_AUTOMATIC_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX),
+                help        = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+        
+    endform;
+    
+    // form 3
+    form formid = AUTO_ID(EX_ERROR_BOOT_SEQUENCE_ID),
+        title = STRING_TOKEN(STR_ERROR_BOOT_SEQUENCE);
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_ERROR_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_ERROR_BOOT_SEQUENCE),
+                help        = STRING_TOKEN(STR_BOOT_ORDER_ERROR_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+        
+        SEPARATOR
+        SUBTITLE(STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX))
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_DISABLED_ERROR_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX),
+                help        = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+        
+    endform;
+
+    // form 4
+    form formid = AUTO_ID(EX_MANUFACTURE_BOOT_SEQUENCE_ID),
+        title = STRING_TOKEN(STR_MANUFACTURE_BOOT_SEQUENCE);
+
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_MANUFACTURE_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_MANUFACTURE_BOOT_SEQUENCE),
+                help        = STRING_TOKEN(STR_BOOT_ORDER_MANUFACTURING_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist; 
+        endif;
+
+        SEPARATOR
+        SUBTITLE(STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX))
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;    
+            orderedlist
+                varid       = EX_DISABLED_MANUFACTURE_BOOT_ORDER.Value,
+                prompt      = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX),
+                help        = STRING_TOKEN(STR_DISABLED_BOOT_ORDER_EX_HELP),
+                option text = STRING_TOKEN(STR_EMPTY), value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_EMPTY), value = 2, flags = RESET_REQUIRED;
+            endlist;  
+        endif;
+
+    endform;
+    
+#endif  //FORM_SET_FORM
+
+#endif // BOOT_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

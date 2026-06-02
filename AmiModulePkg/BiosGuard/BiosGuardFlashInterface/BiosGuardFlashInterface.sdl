@@ -1,0 +1,34 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+TOKEN
+     Name = "BIOS_GUARD_FLASH_INTERFACE_SUPPORT"
+     Value = "1"
+     TokenType = Boolean
+     TargetMAK = Yes
+     Master = Yes
+     Help = "Main switch to enable BIOS_GUARD_FLASH_INTERFACE_SUPPORT support in Project"
+End
+
+TOKEN
+    Name  = "BIOSGUARD_UPDATE_HOOK_SUPPORT"
+    Value  = "0"
+    Help  = "Enable the Bgt runtime flash update hook support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "BiosGuardSecSMIFlash"
+    File  = "BiosGuardSecSMIFlash/BiosGuardSecSMIFlash.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "SMM_SUPPORT" "=" "1"    
+End

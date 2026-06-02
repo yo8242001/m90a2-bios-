@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Telemetry_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Telemetry Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "PeiDxeTelemetryLib"
+#    File  = "PeiDxeTelemetryLib/PeiDxeTelemetryLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "TelemetryLib"
+#    Instance  = "ClientOneSiliconPkg.PeiDxeTelemetryLib"
+#End
+
+INFComponent
+    Name  = "PeiDxeTelemetryLibNull"
+    File  = "PeiDxeTelemetryLibNull/PeiDxeTelemetryLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TelemetryLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeTelemetryLibNull"
+End

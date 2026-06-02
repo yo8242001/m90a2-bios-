@@ -1,0 +1,137 @@
+ CpuInitDxe
+
+ Timestamp is 69fc3070 (Thu May  7 14:25:52 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000154H .text                   CODE
+ 0001:00000154 00001114H .text$mn                CODE
+ 0002:00000000 000000d0H .data                   DATA
+ 0002:000000d0 00000020H .rdata                  DATA
+ 0002:000000f0 00000080H .bss                    DATA
+ 0002:00000170 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000000c0H .pdata                  DATA
+ 0004:00000000 00000088H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       AsmCpuidEx                 0000000000000260     BaseLib:CpuIdEx.obj
+ 0001:00000030       AsmCpuid                   0000000000000290     BaseLib:CpuId.obj
+ 0001:00000060       AsmReadCr0                 00000000000002c0     BaseLib:ReadCr0.obj
+ 0001:00000070       AsmWriteCr0                00000000000002d0     BaseLib:WriteCr0.obj
+ 0001:00000080       AsmWriteCr4                00000000000002e0     BaseLib:WriteCr4.obj
+ 0001:00000090       AsmReadCr4                 00000000000002f0     BaseLib:ReadCr4.obj
+ 0001:000000a0       InternalMemZeroMem         0000000000000300     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:000000c0       InternalMemCopyMem         0000000000000320     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000100       CpuPause                   0000000000000360     BaseLib:CpuPause.obj
+ 0001:00000110       AsmReadTsc                 0000000000000370     BaseLib:ReadTsc.obj
+ 0001:00000120       AsmWbinvd                  0000000000000380     BaseLib:Wbinvd.obj
+ 0001:00000130       EnableInterrupts           0000000000000390     BaseLib:EnableInterrupts.obj
+ 0001:00000140       DisableInterrupts          00000000000003a0     BaseLib:DisableInterrupts.obj
+ 0001:00000150       AsmReadEflags              00000000000003b0     BaseLib:ReadEflags.obj
+ 0001:00000154       _ModuleEntryPoint          00000000000003b4 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000210       RequestDeepestCStateForAps 0000000000000470 f   CpuInitDxe:CpuInitDxe.obj
+ 0001:00000304       CpuInitOnReadyToLockCallback 0000000000000564 f   CpuInitDxe:CpuInitDxe.obj
+ 0001:00000388       CollectCoreTypeCpuInfo     00000000000005e8 f   CpuInitDxe:CpuInitDxe.obj
+ 0001:000006bc       UpdateCoreInformation      000000000000091c f   CpuInitDxe:CpuInitDxe.obj
+ 0001:00000740       InitCpuInfo                00000000000009a0 f   CpuInitDxe:CpuInitDxe.obj
+ 0001:00000964       InitializeCpu              0000000000000bc4 f   CpuInitDxe:CpuInitDxe.obj
+ 0001:00000b64       CpuAcpiInit                0000000000000dc4 f   CpuInitDxe:CpuAcpi.obj
+ 0001:00000fe0       InternalAllocatePool       0000000000001240 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00001010       GetCpuFamily               0000000000001270 f   PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0001:0000103c       GetCpuSku                  000000000000129c f   PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0001:000010e4       IsSecondaryThread          0000000000001344 f   PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0001:00001150       GetPiPcdProtocol           00000000000013b0 f   DxePcdLib:DxePcdLib.obj
+ 0001:0000118c       EfiGetSystemConfigurationTable 00000000000013ec f   UefiLib:UefiLib.obj
+ 0001:000011ec       GetHobList                 000000000000144c f   DxeHobLib:HobLib.obj
+ 0001:0000121c       GetFirstGuidHob            000000000000147c f   DxeHobLib:HobLib.obj
+ 0002:00000000       gEfiMpServiceProtocolGuid  00000000000014e0     CpuInitDxe:AutoGen.obj
+ 0002:00000010       gUefiCpuPkgTokenSpaceGuid  00000000000014f0     CpuInitDxe:AutoGen.obj
+ 0002:00000020       gEfiEventLegacyBootGuid    0000000000001500     CpuInitDxe:AutoGen.obj
+ 0002:00000030       gEfiDxeSmmReadyToLockProtocolGuid 0000000000001510     CpuInitDxe:AutoGen.obj
+ 0002:00000040       gCpuInitDataHobGuid        0000000000001520     CpuInitDxe:AutoGen.obj
+ 0002:00000050       gEfiPcdProtocolGuid        0000000000001530     CpuInitDxe:AutoGen.obj
+ 0002:00000060       gBiosGuardNvsAreaProtocolGuid 0000000000001540     CpuInitDxe:AutoGen.obj
+ 0002:00000070       gCpuNvsAreaProtocolGuid    0000000000001550     CpuInitDxe:AutoGen.obj
+ 0002:00000080       gCpuInfoProtocolGuid       0000000000001560     CpuInitDxe:AutoGen.obj
+ 0002:00000090       gEfiHobListGuid            0000000000001570     CpuInitDxe:AutoGen.obj
+ 0002:000000a0       gEfiDxeServicesTableGuid   0000000000001580     CpuInitDxe:AutoGen.obj
+ 0002:000000b0       gBiosGuardHobGuid          0000000000001590     CpuInitDxe:AutoGen.obj
+ 0002:000000c0       mFrequencyHobGuid          00000000000015a0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000000f0       mCpuInitDataHob            00000000000015d0     CpuInitDxe:CpuInitDxe.obj
+ 0002:000000f8       mCpuConfigData             00000000000015d8     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000100       mNumSmallCore              00000000000015e0     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000101       mBigCoreThreads            00000000000015e1     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000102       mSmallCoreThreads          00000000000015e2     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000108       mFvidTable                 00000000000015e8     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000110       mModuleId                  00000000000015f0     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000111       mNumBigCore                00000000000015f1     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000114       mCoreInfo                  00000000000015f4     CpuInitDxe:CpuInitDxe.obj
+ 0002:00000118       gST                        00000000000015f8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000120       gBS                        0000000000001600     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000128       mPiPcd                     0000000000001608     DxePcdLib:DxePcdLib.obj
+ 0002:00000130       mHobList                   0000000000001610     DxeHobLib:HobLib.obj
+ 0002:00000138       gDS                        0000000000001618     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:00000140       mBiosGuardNvsAreaProtocol  0000000000001620     <common>
+ 0002:00000148       mCpuNvsAreaProtocol        0000000000001628     <common>
+ 0002:00000150       mMpService                 0000000000001630     <common>
+ 0002:00000158       mCommonFeatures            0000000000001638     <common>
+ 0002:00000160       mCpuInfo                   0000000000001640     <common>
+ 0002:00000168       mSiliconFeatures           0000000000001648     <common>
+
+ entry point at        0001:00000154
+
+ Static symbols
+
+ 0001:00000015       AsmCpuidEx.0               0000000000000275     BaseLib:CpuIdEx.obj
+ 0001:0000001c       AsmCpuidEx.1               000000000000027c     BaseLib:CpuIdEx.obj
+ 0001:00000023       AsmCpuidEx.2               0000000000000283     BaseLib:CpuIdEx.obj
+ 0001:0000002c       AsmCpuidEx.3               000000000000028c     BaseLib:CpuIdEx.obj
+ 0001:0000003f       AsmCpuid.0                 000000000000029f     BaseLib:CpuId.obj
+ 0001:00000044       AsmCpuid.1                 00000000000002a4     BaseLib:CpuId.obj
+ 0001:0000004b       AsmCpuid.2                 00000000000002ab     BaseLib:CpuId.obj
+ 0001:00000054       AsmCpuid.3                 00000000000002b4     BaseLib:CpuId.obj
+ 0001:000000da       InternalMemCopyMem.0       000000000000033a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000ea       @CopyBackward              000000000000034a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000f3       @CopyBytes                 0000000000000353     BaseMemoryLibRepStr:CopyMem.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   00000000000016e0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$RequestDeepestCStateForAps 00000000000016ec     CpuInitDxe:CpuInitDxe.obj
+ 0003:00000018       $pdata$CpuInitOnReadyToLockCallback 00000000000016f8     CpuInitDxe:CpuInitDxe.obj
+ 0003:00000024       $pdata$CollectCoreTypeCpuInfo 0000000000001704     CpuInitDxe:CpuInitDxe.obj
+ 0003:00000030       $pdata$UpdateCoreInformation 0000000000001710     CpuInitDxe:CpuInitDxe.obj
+ 0003:0000003c       $pdata$InitCpuInfo         000000000000171c     CpuInitDxe:CpuInitDxe.obj
+ 0003:00000048       $pdata$InitializeCpu       0000000000001728     CpuInitDxe:CpuInitDxe.obj
+ 0003:00000054       $pdata$CpuAcpiInit         0000000000001734     CpuInitDxe:CpuAcpi.obj
+ 0003:00000060       $pdata$InternalAllocatePool 0000000000001740     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000006c       $pdata$GetCpuFamily        000000000000174c     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0003:00000078       $pdata$GetCpuSku           0000000000001758     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0003:00000084       $pdata$IsSecondaryThread   0000000000001764     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0003:00000090       $pdata$GetPiPcdProtocol    0000000000001770     DxePcdLib:DxePcdLib.obj
+ 0003:0000009c       $pdata$EfiGetSystemConfigurationTable 000000000000177c     UefiLib:UefiLib.obj
+ 0003:000000a8       $pdata$GetHobList          0000000000001788     DxeHobLib:HobLib.obj
+ 0003:000000b4       $pdata$GetFirstGuidHob     0000000000001794     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  00000000000017a0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000010       $unwind$RequestDeepestCStateForAps 00000000000017b0     CpuInitDxe:CpuInitDxe.obj
+ 0004:0000001c       $unwind$GetFirstGuidHob    00000000000017bc     DxeHobLib:HobLib.obj
+ 0004:0000001c       $unwind$CpuInitOnReadyToLockCallback 00000000000017bc     CpuInitDxe:CpuInitDxe.obj
+ 0004:00000024       $unwind$CollectCoreTypeCpuInfo 00000000000017c4     CpuInitDxe:CpuInitDxe.obj
+ 0004:00000038       $unwind$UpdateCoreInformation 00000000000017d8     CpuInitDxe:CpuInitDxe.obj
+ 0004:00000040       $unwind$InitCpuInfo        00000000000017e0     CpuInitDxe:CpuInitDxe.obj
+ 0004:0000004c       $unwind$InitializeCpu      00000000000017ec     CpuInitDxe:CpuInitDxe.obj
+ 0004:00000058       $unwind$CpuAcpiInit        00000000000017f8     CpuInitDxe:CpuAcpi.obj
+ 0004:00000070       $unwind$GetHobList         0000000000001810     DxeHobLib:HobLib.obj
+ 0004:00000070       $unwind$InternalAllocatePool 0000000000001810     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000070       $unwind$GetPiPcdProtocol   0000000000001810     DxePcdLib:DxePcdLib.obj
+ 0004:00000078       $unwind$IsSecondaryThread  0000000000001818     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0004:00000078       $unwind$GetCpuFamily       0000000000001818     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0004:00000078       $unwind$GetCpuSku          0000000000001818     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0004:00000080       $unwind$EfiGetSystemConfigurationTable 0000000000001820     UefiLib:UefiLib.obj

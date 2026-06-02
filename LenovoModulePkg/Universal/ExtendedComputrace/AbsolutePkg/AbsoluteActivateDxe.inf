@@ -1,0 +1,64 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+
+
+[Defines]
+  INF_VERSION                  = 0x00010005
+  VERSION_STRING               = 1.0
+  BASE_NAME                    = AbsoluteActivateDxe 
+  MODULE_TYPE                  = DXE_DRIVER
+  FILE_GUID                    = 0065b106-eb27-4a3c-851c-ec77d51edcd6
+  ENTRY_POINT                  = AbsoluteActivateDxeEntry
+  PI_SPECIFICATION_VERSION     = 0x0001000A
+
+[Sources]
+  AbsoluteActivateDxe.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gAmiSmbiosProtocolGuid
+  gAbtPersistenceControlProtocolGuid
+
+  
+[Guids]
+  gEfiEndOfDxeEventGroupGuid
+
+[Depex.common.DXE_DRIVER]
+  gAbtPersistenceControlProtocolGuid
+
+
+	

@@ -1,0 +1,66 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+    INF_VERSION                    = 0x00010005
+    BASE_NAME                      = OemRaidDiskInfo
+    FILE_GUID                      = 99CA20D6-3BF8-4e90-A430-C6FDCC5A8E80
+    MODULE_TYPE                    = UEFI_DRIVER
+    VERSION_STRING                 = 1.0
+    ENTRY_POINT                    = OemRaidDiskInfoEntry
+
+[Sources]
+    OemRaidDiskInfo.h
+    OemRaidDiskInfo.c
+      
+[Packages]
+    MdePkg/MdePkg.dec
+    IntelFrameworkPkg/IntelFrameworkPkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    LenovoPkg/LenovoPkg.dec
+    
+[LibraryClasses]
+    AmiDxeLib
+    UefiDriverEntryPoint
+
+[Guids]
+    gEfiDiskInfoAhciInterfaceGuid
+    
+[Protocols]
+    gEfiDriverBindingProtocolGuid
+    gEfiDevicePathProtocolGuid
+    gEfiBlockIoProtocolGuid
+    gEfiSimpleFileSystemProtocolGuid
+    gEfiDiskInfoProtocolGuid
+#//KBL_OVERRIDE    gAhciPlatformPolicyProtocolGuid
+    gEfiLegacyBiosProtocolGuid
+    gEfiPciIoProtocolGuid
+    gEfiPciRootBridgeIoProtocolGuid
+    
+[Depex]
+    gEfiPciRootBridgeIoProtocolGuid
+

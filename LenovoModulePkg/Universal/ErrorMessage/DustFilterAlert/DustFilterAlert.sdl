@@ -1,0 +1,103 @@
+TOKEN
+    Name  = "DustFilterAlert_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Dust Filter Alert support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "DUST_FILTER_ALERT_DIR"
+End
+
+TOKEN
+    Name  = "Dust_Filter_Alert_Max_Time"
+    Value  = "4400"
+    Help  = "Max Hours"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HANG_DUST_FILTER_ALERT_POST_MESSAGE"
+    Value  = "0"
+    Help  = "0 : Wait 10s and continue the boot cycle; 1 : Hang at Dust Filter Alert Post Error Message;"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DUST_FILTER_ALERT_TIME_COLLECT_TYPE"
+    Value  = "1"
+    Help  = "1: System total Time include G3; 2: System operation Lead Time include S3 S4 S5 Restart"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "DustFilterAlertDxe"
+    File  = "DustFilterAlertDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "DustFilterAlertSmm"
+    File  = "DustFilterAlertSmm.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+PCIDEVICE
+    Title  = "DustFilterAlert"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'LenovoModulePkg\Universal\ErrorMessage\DustFilterAlert\DustFilterAlert.asl;After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+    ASL_PTS  = ""
+    ASL_WAK  = "Method;\DFOR(Arg0)"
+    Token = "DUST_FILTER_ALERT_TIME_COLLECT_TYPE" "=" "2" 
+End
+
+TOKEN
+    Name  = "DUST_FILTER_ALERT_SMI_VALUE"
+    Value  = "0xE4"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+#ELINK
+#    Name  = "$(DUST_FILTER_ALERT_SMI_VALUE),"
+#    Parent  = "OEM_SWSMI_VALUES_LIST"
+#    InvokeOrder = AfterParent
+#End
+
+TOKEN
+    Name  = "DFAV"
+    Value  = "$(DUST_FILTER_ALERT_SMI_VALUE)"
+    Help  = "Dust Filter Filter S3 Sw SMI value"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "B2PV"
+    Value  = "$(SW_SMI_IO_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End

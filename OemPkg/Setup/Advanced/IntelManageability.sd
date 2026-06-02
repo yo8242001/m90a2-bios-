@@ -1,0 +1,167 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Advanced\IntelManageability.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Advanced\IntelManageability.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: IntelManageability.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Advanced - Intel Manageability
+//**********************************************************************
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(MANAGEABILITY_SETUP_FORM_ID),
+            title     = STRING_TOKEN(MANAGEABILITY_SETUP);
+//-            SEPARATOR
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+//EIP590273 [USI][Lenovo-AIO][M90a2] "Onboard Ethernet Controller" set disable, some BIOS Item not gray. >>*       
+        grayoutif ideqval PCH_SETUP.PchLan == 0 ;
+        oneof varid     = ME_SETUP.Amt,
+                prompt      = STRING_TOKEN(MANAGEABILITY_CONTROL),
+                help        = STRING_TOKEN(MANAGEABILITY_CONTROL_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_ME_ENABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_ME_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        endif;
+//EIP590273 [USI][Lenovo-AIO][M90a2] "Onboard Ethernet Controller" set disable, some BIOS Item not gray. <<*         
+        oneof varid     = ME_SETUP.UnConfigureMe,
+                prompt      = STRING_TOKEN(MANAGEABILITY_RESET),
+                help        = STRING_TOKEN(MANAGEABILITY_RESET_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_ME_RESET_ENABLED, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_ME_RESET_DISABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+        endoneof;
+
+//EIP570577 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 02(End). >>
+        grayoutif ideqval PCH_SETUP.PchLan == 0 ;
+        oneof varid     = SETUP_DATA.IntelMebxEnter,
+                prompt      = STRING_TOKEN(MEBX_ENTER_SWITCH),
+                help        = STRING_TOKEN(MEBX_ENTER_SWITCH_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_ME_ENTER_ENABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_ME_ENTER_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        endif;
+        SEPARATOR
+//EIP570577 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 02(End). <<
+        text
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(ME_FIRMWARE_VER_INFO),
+            text   = STRING_TOKEN(ME_FIRMWARE_VER_INFO_VALUE), 
+
+            flags  = 0,
+            key    = 0;
+
+       text
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(MANAGEABILITY_TYPE_INFO),
+            text   = STRING_TOKEN(MANAGEABILITY_TYPE_INFO_VALUE),
+            flags  = 0,
+            key    = 0;
+        
+        SEPARATOR
+        
+        goto AMT_SOLCON_FORM_ID,
+            prompt  = STRING_TOKEN(SOL_CONFIGURATION),
+            help    = STRING_TOKEN(SOL_CONFIGURATION_HELP);
+
+        oneof varid     = ME_SETUP.UsbProvision,
+                prompt      = STRING_TOKEN(USB_PROVISIONING),
+                help        = STRING_TOKEN(USB_PROVISIONING_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_USB_PROV_ENABLED, flags = MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_USB_PROV_DISABLED, flags = RESET_REQUIRED | DEFAULT | RESET_REQUIRED;
+        endoneof;
+
+        endif;
+        endform;
+
+        form formid  = AUTO_ID(AMT_SOLCON_FORM_ID),
+        title   = STRING_TOKEN(SOL_CONFIGURATION);
+            oneof varid     = SETUP_DATA.IntelSolMode,
+                prompt      = STRING_TOKEN(STR_CONSOLE_TYPE_PROMPT),
+                help        = STRING_TOKEN(STR_CONSOLE_TYPE_HELP),
+                option text = STRING_TOKEN(INTEL_SOL_VT100), value = VALUE_INTEL_SOL_VT100, flags = MANUFACTURING;
+                option text = STRING_TOKEN(INTEL_SOL_VT100_8BIT), value = VALUE_INTEL_SOL_VT100_8BIT, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SOL_PC_ANSI_7BIT), value = VALUE_INTEL_SOL_PC_ANSI_7BIT, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SOL_PC_ANSI), value = VALUE_INTEL_SOL_PC_ANSI, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SOL_VT100P), value = VALUE_INTEL_SOL_VT100P, flags = RESET_REQUIRED | DEFAULT | RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SOL_VT_UTF8), value = VALUE_INTEL_SOL_VT_UTF8, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SOL_ASCII), value = VALUE_INTEL_SOL_ASCII, flags = RESET_REQUIRED;
+            endoneof;
+        endform;      
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

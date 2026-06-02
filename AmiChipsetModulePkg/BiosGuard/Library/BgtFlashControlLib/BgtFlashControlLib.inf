@@ -1,0 +1,33 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BgtFlashControlLib
+  FILE_GUID                      = ece3ce3f-5b3c-43dc-b3a6-b27c072913d9
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = BgtFlashControlLib|DXE_SMM_DRIVER
+
+[Sources]
+  BgtFlashControlLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  Build/ChipsetReference.dec
+  
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  BaseMemoryLib
+  
+[Protocols]
+  gEfiSmmVariableProtocolGuid
+

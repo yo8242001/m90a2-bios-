@@ -1,0 +1,128 @@
+#***********************************************************************
+#*                                                                     *
+#*                  Copyright (c) 1985-2020, AMI.                      *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiUpdatePeiPolicyLib
+  FILE_GUID                      = CC0B1677-6153-4d7e-B74D-DBEB3BD78343
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiUpdatePolicyLib | PEIM
+
+[Sources]
+  AmiUpdatePeiPolicy.c
+  AmiUpdatePeiCpuPolicy.c
+  AmiUpdatePeiCpuPolicyPreMem.c
+  AmiUpdatePeiPchPolicy.c
+  AmiUpdatePeiPchPolicyPreMem.c
+  AmiUpdatePeiSaPolicy.c
+  AmiUpdatePeiSaPolicyPreMem.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCpuModulePkg/AmiCpuModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeFspBinPkg/RocketLakeFspBinPkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+  UefiCpuPkg/UefiCpuPkg.dec
+  AmiTcgPkg/AmiTcgPkg.dec
+  SecurityPkg/SecurityPkg.dec
+
+[Ppis]
+  gEfiPeiReadOnlyVariable2PpiGuid
+  gSiPreMemPolicyPpiGuid
+  gEfiPeiStallPpiGuid
+  gEfiEndOfPeiSignalPpiGuid
+  gPeiTpmInitializedPpiGuid
+  gAmiPeiEndOfMemDetectGuid
+  gAmiPeiBeforeMrcGuid
+  gAmiPeiAfterMrcGuid
+
+[Guids]
+  gTxtBiosAcmPeiFileGuid
+  gSiConfigGuid
+  gAmiChipsetVariableGuid
+  gAmiCpuInternalInfoHobGuid
+  gPchConfigHobGuid
+  gSetupVariableGuid
+  gMemoryConfigGuid
+  gMemoryConfigNoCrcGuid
+  gSaMiscPeiPreMemConfigGuid
+  gHybridGraphicsConfigGuid
+  gHostBridgePeiConfigGuid
+  gFspHobGuid
+  gSaSetupVariableGuid
+  gCpuSetupVariableGuid
+  gPchSetupVariableGuid
+  gMeSetupVariableGuid
+  gSiSetupVariableGuid
+  gSerialIoConfigGuid
+  gIoApicConfigGuid
+  gSmbusPreMemConfigGuid
+  gRtcConfigGuid
+
+[LibraryClasses]
+  PeiServicesTablePointerLib
+  PciLib
+  BaseLib
+  BaseMemoryLib
+  ConfigBlockLib
+  DebugLib
+  IoLib
+  HobLib
+  EcLib
+  AmiCspLib
+  CpuPlatformLib
+  CpuCspPeiLib
+  SbGetSetupData
+  SbHdaVerbTableLib
+  SbPolicyUpdate
+  NbSystemMemoryConfigLib
+  GbeLib
+  PchInfoLib
+  PchPcieRpLib
+  AmiBoardInfoLib
+  AmiOemSsidLib
+  AmiOemUpdatePolicyLib
+  CachedVariableLib
+  SiPolicyLib
+  LzmaCustomDecompressLib
+  UefiDecompressLib
+  MemoryAllocationLib
+  PeiServicesLib
+  PcdLib
+  PciSegmentLib
+  PchPciBdfLib
+  AmiCspFlashLib
+
+[Pcd]
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOemUsbPerPortDisableSupport
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspmUpdDataAddress
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspsUpdDataAddress
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuMicrocodePatchAddress        ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuMicrocodePatchRegionSize     ## CONSUMES
+  gAmiTcgPkgTokenSpaceGuid.PcdAmiTpm2CurrentIrqNum
+  gEfiSecurityPkgTokenSpaceGuid.PcdTpm2CurrentIrqNum
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOrgSaDebugHook
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOrgSaMrcReturnFromSmc
+  gSiPkgTokenSpaceGuid.PcdSiliconInitTempMemBaseAddr
+  gSiPkgTokenSpaceGuid.PcdIpuEnable
+  gSiPkgTokenSpaceGuid.PcdBiosGuardEnable
+  
+[FixedPcd]
+  gSiPkgTokenSpaceGuid.PcdFspWrapperEnable
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection
+  gSiPkgTokenSpaceGuid.PcdSerialIoUartNumber
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdSmbusArpSupport

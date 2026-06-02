@@ -1,0 +1,1099 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\Usb.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\Usb.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Usb.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - USB
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+//-    #ifdef FORM_SET_VARSTORE
+//-        varstore _DEVICE_PHYSICAL_CONNECT, key = AUTO_ID(DEVICE_PHYSICAL_CONNECT_KEY),  
+//-            name = DevPhyConnSts, guid = DEVICE_PHYSICAL_CONNECT_GUID;
+//-    #endif
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(USB_SETUP_FORM_ID),
+            title     = STRING_TOKEN(USB_SETUP);
+//-            SEPARATOR
+
+	//USB Port Access
+          grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER; 
+            oneof varid     = SETUP_DATA.UsbSupport,
+                    questionid = AUTO_ID(OEM_USB_PORT_SUPPORT),
+                    prompt      = STRING_TOKEN(USB_SUPPORT),
+                    help        = STRING_TOKEN(USB_SUPPORT_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+
+          suppressif ideqval SETUP_DATA.UsbSupport == 0;  //EIP590463 [USI][Lenovo-AIO][M90a-2] After setting "USB Port Access" Disable, the other USB Item not be hidded. ++
+
+	//USB BIOS Support
+            suppressif TRUE;   //EIP567545 Device Page Setup Layout ++
+            suppressif ideqval SETUP_DATA.UsbSupport == VALUE_USB_DISABLED ;
+            oneof varid     = USB_SUPPORT_SETUP.UsbLegacySupport, 
+                    prompt      = STRING_TOKEN(USB_LEGACY_SUPPORT),
+                    help        = STRING_TOKEN(USB_LEGACY_SUPPORT_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_LEGACY_SUPPORT_ON, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_LEGACY_SUPPORT_OFF, flags = RESET_REQUIRED;
+            endoneof;
+            endif;		//EIP567545 Device Page Setup Layout ++
+            endif;		//EIP567545 Device Page Setup Layout ++
+
+	//USB Enumeration Delay    
+            // consumer haven't those features
+            oneof varid     = SETUP_DATA.UsbTimingEX,
+                    prompt      = STRING_TOKEN(USB_ENUMERATION_DELAY),
+                    help        = STRING_TOKEN(USB_ENUMERATION_DELAY_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+            endoneof;
+
+
+        suppressif TRUE; //EIP570571 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 01 ++
+          //Front USB Port
+            oneof varid     = SETUP_DATA.UsbFrontPort,
+                    questionid = AUTO_ID(USB_FRONT_KEY),
+                    prompt      = STRING_TOKEN(USB_FRONT_PORTS),
+                    help        = STRING_TOKEN(USB_FRONT_PORTS_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+                       
+            suppressif ideqval SETUP_DATA.UsbFrontPort == VALUE_USB_DISABLED ;   
+//EIP570571 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 01 >>--
+//                oneof varid     = SETUP_DATA.UsbPort[0],
+//                        questionid = AUTO_ID(USB_PORT0_KEY),
+//                        prompt      = STRING_TOKEN(USB_PORT_1),
+//                        help        = STRING_TOKEN(USB_PORT_1_HELP),
+//                        option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//                        option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//                endoneof;
+//                
+//                oneof varid     = SETUP_DATA.UsbPort[1],
+//                        questionid = AUTO_ID(USB_PORT1_KEY),
+//                        prompt      = STRING_TOKEN(USB_PORT_2),
+//                        help        = STRING_TOKEN(USB_PORT_2_HELP),
+//                        option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//                        option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//                endoneof; 
+//EIP570571 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 01 <<--
+            endif ;
+        endif;  //EIP570571 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 01 ++
+
+//EIP570571 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 01 >>++
+	        //Side USB Port
+            oneof varid     = SETUP_DATA.UsbSidePort,
+                    questionid = AUTO_ID(USB_SIDE_KEY),
+                    prompt      = STRING_TOKEN(USB_SIDE_PORTS),
+                    help        = STRING_TOKEN(USB_SIDE_PORTS_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+                       
+            suppressif ideqval SETUP_DATA.UsbSidePort == VALUE_USB_DISABLED;
+                oneof varid     = SETUP_DATA.UsbPort[0],
+                        questionid = AUTO_ID(USB_PORT0_KEY),
+                        prompt      = STRING_TOKEN(USB_PORT_1),
+                        help        = STRING_TOKEN(USB_PORT_1_HELP),
+                        option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+                endoneof;
+                
+                oneof varid     = SETUP_DATA.UsbPort[1],
+                        questionid = AUTO_ID(USB_PORT1_KEY),
+                        prompt      = STRING_TOKEN(USB_PORT_2),
+                        help        = STRING_TOKEN(USB_PORT_2_HELP),
+                        option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+                endoneof; 
+//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. >>++
+                oneof varid     = SETUP_DATA.UsbPort[2],
+                        questionid = AUTO_ID(USB_PORT2_KEY), 
+                        prompt      = STRING_TOKEN(USB_PORT_3),
+                        help        = STRING_TOKEN(USB_PORT_3_HELP),
+                        option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+                endoneof;
+//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. <<++
+            endif ;
+
+          //Rear USB Port
+            oneof varid     = SETUP_DATA.UsbRearPort,
+                questionid = AUTO_ID(USB_REAR_KEY),
+                prompt      = STRING_TOKEN(USB_REAR_PORTS),
+                help        = STRING_TOKEN(USB_REAR_PORTS_HELP),
+                option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+          
+            suppressif ideqval SETUP_DATA.UsbRearPort == VALUE_USB_DISABLED ; 
+//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. >>--
+//          oneof varid     = SETUP_DATA.UsbPort[2],
+//                  questionid = AUTO_ID(USB_PORT2_KEY), 
+//                  prompt      = STRING_TOKEN(USB_PORT_3),
+//                  help        = STRING_TOKEN(USB_PORT_3_HELP),
+//                  option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//                  option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//          endoneof;
+//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. <<--
+            
+            oneof varid     = SETUP_DATA.UsbPort[3],
+                    questionid = AUTO_ID(USB_PORT3_KEY),
+                    prompt      = STRING_TOKEN(USB_PORT_4),
+                    help        = STRING_TOKEN(USB_PORT_4_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+    
+            oneof varid     = SETUP_DATA.UsbPort[4],
+                    questionid = AUTO_ID(USB_PORT4_KEY), 
+                    prompt      = STRING_TOKEN(USB_PORT_5),
+                    help        = STRING_TOKEN(USB_PORT_5_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+            
+            oneof varid     = SETUP_DATA.UsbPort[5],
+                    questionid = AUTO_ID(USB_PORT5_KEY),
+                    prompt      = STRING_TOKEN(USB_PORT_6),
+                    help        = STRING_TOKEN(USB_PORT_6_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+
+//EIP583528 [Lenovo][USI] M838z2 doesn't have USB Port 7 >>/*
+          suppressif NOT ((ideqval SETUP_DATA.OemBoardID == 0) OR (ideqval SETUP_DATA.OemBoardID == 1) OR (ideqval SETUP_DATA.OemBoardID == 3));
+            oneof varid     = SETUP_DATA.UsbPort[6],
+                    questionid = AUTO_ID(USB_PORT6_KEY),
+                    prompt      = STRING_TOKEN(USB_PORT_7),
+                    help        = STRING_TOKEN(USB_PORT_7_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+          endif;
+//EIP583528 [Lenovo][USI] M838z2 doesn't have USB Port 7 >>*/
+
+//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. >>--            
+//          oneof varid     = SETUP_DATA.UsbPort[7],
+//                   questionid = AUTO_ID(USB_PORT7_KEY),
+//                  prompt      = STRING_TOKEN(USB_PORT_8),
+//                  help        = STRING_TOKEN(USB_PORT_8_HELP),
+//                  option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//                  option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//          endoneof; 
+//EIP575225 [USI][Lenovo-AIO][M90a-2] In BIOS Setup, USB Port Access set disable and function fail. <<--
+ 
+            endif ;
+         // endif ; //EIP567545 Device Page Setup Layout --
+            endif ; //EIP590463 [USI][Lenovo-AIO][M90a-2] After setting "USB Port Access" Disable, the other USB Item not be hidded. ++
+            endif ; //grayoutif
+
+	suppressif ideqval AMI_SETUP_FORMSET_VAR.Show == 0;
+        oneof varid     = SETUP_DATA.Usb2PP1PP2,
+                prompt      = STRING_TOKEN(STR_USB2_ADJUST_PROMPT),
+                help        = STRING_TOKEN(STR_USB2_ADJUST_PROMPT_HELP),
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+	endif;  
+                
+        suppressif ideqval SETUP_DATA.Usb2PP1PP2 == 0;
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_0_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_0_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 0 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[0],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[0],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[0],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 0 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[0],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_1_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_1_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 1 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[1],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[1],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[1],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 1 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[1],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_2_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_2_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 2 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[2],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[2],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[2],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 2 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[2],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_3_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_3_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 3 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[3],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[3],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[3],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 3 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[3],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_4_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_4_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 4 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[4],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[4],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[4],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 4 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[4],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_5_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_5_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 5 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[5],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[5],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[5],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 5 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[5],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_6_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_6_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 6 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[6],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[6],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[6],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 6 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[6],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_7_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_7_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 7 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[7],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[7],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[7],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 7 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[7],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_8_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_8_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 8 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[8],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[8],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[8],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 8 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[8],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_9_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_9_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 9 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[9],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[9],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[9],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 9 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[9],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_10_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_10_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 10 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[10],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[10],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[10],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 10 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[10],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_11_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_11_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 11 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[11],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[11],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[11],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 11 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[11],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_12_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_12_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 12 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[12],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[12],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[12],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 12 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[12],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_13_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_13_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 13 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[13],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[13],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[13],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 13 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[13],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_14_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_14_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 14 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[14],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[14],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[14],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 14 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[14],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        
+        text
+            help   = STRING_TOKEN(STR_USB_PORT_15_PROMPT),
+            text   = STRING_TOKEN(STR_USB_PORT_15_PROMPT),
+            text   = STRING_TOKEN(STR_NULL_STRING),
+            flags  = 0,
+            key    = 0;
+        //USB2 port 15 PP1
+        oneof varid     = SETUP_DATA.OemPetxiset[15],
+                prompt      = STRING_TOKEN(STR_PETXISET),
+                help        = STRING_TOKEN(STR_PETXISET_HELP),
+                option text = STRING_TOKEN(STR_PETXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PETXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PETXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        
+        oneof varid     = SETUP_DATA.OemTxiset[15],
+                prompt      = STRING_TOKEN(STR_TXISET),
+                help        = STRING_TOKEN(STR_TXISET_HELP),
+                option text = STRING_TOKEN(STR_TXISET_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_TXISET_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_4), value = 4, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_5), value = 5, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_6), value = 6, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_TXISET_7), value = 7, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+       
+        oneof varid     = SETUP_DATA.OemPehalfbit[15],
+                prompt      = STRING_TOKEN(STR_PEHALFBIT),
+                help        = STRING_TOKEN(STR_PEHALFBIT_HELP),
+                option text = STRING_TOKEN(STR_PEHALFBIT_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PEHALFBIT_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+        endoneof;
+
+        //USB2 port 15 PP2
+        oneof varid     = SETUP_DATA.OemPredeemp[15],
+                prompt      = STRING_TOKEN(STR_PREDEEMP),
+                help        = STRING_TOKEN(STR_PREDEEMP_HELP),
+                option text = STRING_TOKEN(STR_PREDEEMP_0), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_1), value = 1, flags = RESET_REQUIRED | INTERACTIVE;                
+                option text = STRING_TOKEN(STR_PREDEEMP_2), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_PREDEEMP_3), value = 3, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;        
+        SEPARATOR
+        endif;  //suppressif ideqval SETUP_DATA.Usb2PP1PP2 == 0; 
+        endform; 
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

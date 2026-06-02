@@ -1,0 +1,43 @@
+SPA release notes:
+====================
+Release Date : 20200806
+Git commit ID: b65e31cb8292e1f453d313b160e6e63c3922909a
+
+Add fault type print.
+
+Bug fixes:
+	
+
+------------------------------------
+Release Date : 20200804
+Git commit ID: b18acb5b6a6ca4c731f874c56073acdffacd22fe
+
+Fix API and protocol:
+Revert logging protocol to previous version (re-add the *this pointer)
+Remove output callback entries and number from SPA CTX.
+
+Bug fixes:
+	
+
+------------------------------------
+Release Date : 20200804
+Git commit ID: 3bf7527be9089f91a31553c0bede3aec4133c3b3
+
+Update output protocol (remove *this pointer to the logging callback).
+Bug fixes:
+	- Remove redundant sysenter at the end of logging
+
+------------------------------------
+Release Date : 20200716
+Git commit ID: 932bb674ef322539b2013fab7b022fe240d62198
+
+Update Smm entry point with State Save support
+Bug fixes:
+	- fix IBRS detection in entry point
+	- user mode callback now saves and restore callee saved registers
+------------------------------------
+Release Date : 20200514
+Git commit ID: a95387aefcd30bad36593af3c24bf1284930e88e
+
+First release with serial port output module for BIOS integration.
+Doesn't contain allowing smm state save access to user mode.

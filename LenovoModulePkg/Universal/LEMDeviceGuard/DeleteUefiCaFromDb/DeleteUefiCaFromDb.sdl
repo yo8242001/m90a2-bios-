@@ -1,0 +1,71 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+
+#[dependency] SecureBoot_21 or newer
+TOKEN
+    Name  = "DELETE_UEFICA_FROM_DB_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DeleteUefiCaFromDb support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Token = "AmiDeviceGuardApi_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "DeleteUefiCaFromDb"
+    File  = "DeleteUefiCaFromDb.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+##### AuthVariableLink Hook - Start #####
+INFComponent
+    Name  = "DeviceGuardAuthVariableHookLib"
+    File  = "DeviceGuardAuthVariableHookLib.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.DeviceGuardAuthVariableHookLib"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.DeviceGuardAuthVariableHookLib"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+
+ELINK
+    Name  = "DeviceGuardPhysicalUserPresentDetect,"
+    Parent  = "AuthVariablePhysicalUserOverride"
+    InvokeOrder = AfterParent
+End
+##### AuthVariableLink Hook - End #####
+
+INFComponent
+    Name  = "DeviceGuardProtocolOverride"
+    File  = "DeviceGuardProtocolOverride.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+    Name  = "DeviceGuardProtocolOverride"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "LenovoModulePkg.DeviceGuardProtocolOverride"
+    Apriori_Index  = "10"
+End

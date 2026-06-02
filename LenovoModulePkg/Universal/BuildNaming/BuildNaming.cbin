@@ -1,0 +1,83 @@
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+
+//*****************************************************************************
+/** @file 
+    This file contains the BuildNaming Data Structure definition.  This structure
+    is filled out a build time token definitions that give information about the current 
+    BIOS code.
+*/
+
+// Module specific Includes
+#include <Token.h>
+#include <AmiLib.h>
+
+
+typedef struct
+{
+    UINT8  Seperate[4];
+}LEM_BUILD_NAMING_SEPERATE;
+
+typedef struct
+{
+    CHAR8  String[];
+}LEM_BUILD_NAMING_STRING;
+
+typedef struct
+{
+    LEM_BUILD_NAMING_SEPERATE  Seperate;
+    LEM_BUILD_NAMING_STRING  String;
+}LEM_BUILD_NAMING_STRSPT;
+
+/// This data structure is completed at build time and stored in a binary file in the ROM image.
+
+LEM_BUILD_NAMING_STRING  String =
+{
+    CONVERT_TO_STRING(Build_Naming) 
+};
+
+LEM_BUILD_NAMING_STRSPT  StrSpt1 =
+{
+    {
+        0xFF,0xFF,0xFF,0xFF
+    },
+    "(C)COPYRIGHT 2007 LENOVO CORPORATION - ALL RIGHTS RESERVED"
+};
+
+LEM_BUILD_NAMING_STRSPT  StrSpt2 =
+{
+    {
+        0xFF,0xFF,0xFF,0xFF
+    },
+    "(C)COPYRIGHT 2007 IBM CORPORATION - ALL RIGHTS RESERVED"
+};
+
+LEM_BUILD_NAMING_SEPERATE  Seperate =
+{
+    0xFF,0xFF,0xFF,0xFF
+};
+
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

@@ -1,0 +1,60 @@
+TOKEN
+    Name  = "LenovoSelfHealing_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PerformanceMeasurementPei support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name = "LENOVO_INNOVATION_SELFHEALING_VERSION"
+    Value = "2.9"
+    Help = "Version Number of Lenovo Innovation Selfhealing module part."
+    TokenType = Expression
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP_SUPPORT"
+    Value  = "1"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "PLATFORM_NAME" "=" "CometLake"
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "1"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "PLATFORM_NAME" "=" "TigerLake"
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "1"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "PLATFORM_NAME" "=" "RocketLake"
+End
+
+ELINK
+    Name  = "ADDITIONAL_BIOSGUARD_MISC_LIBRARY"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiBiosGuardMiscLib"
+    Parent  = "ADDITIONAL_BIOSGUARD_MISC_LIBRARY"
+    InvokeOrder = AfterParent
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End

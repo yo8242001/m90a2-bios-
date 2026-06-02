@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "BINARIES_WIFIFW_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Binaries Wifi FW support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "BINARIES_WIFIFW_FILE_PATH"
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_WLANFW_BINARY"
+    Value  = "$(BINARIES_WIFIFW_FILE_PATH)/WlanFw.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+FFS_FILE
+    Name  = "WlanFwFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_WIFIFW_FILE_PATH)/WlanFwFdfFileStatement.txt"
+End

@@ -1,0 +1,1454 @@
+TOKEN
+    Name  = "ESA_BINARY_SUPPORT"
+    Value  = "1"
+    Help  = "ESA Binary support. Used by ESA Binary Template"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"#Lenovo_eModule_Files_Override
+End
+
+TOKEN
+    Name  = "ESA_MAJOR"
+    Value  = "0x02"
+    Help  = "ESA Major Version number"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_MINOR"
+    Value  = "0x21"
+    Help  = "ESA Minor Version number"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_BUILD"
+    Value  = "0x0052"
+    Help  = "ESA Build number"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_TSE_FULL_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to build ESA and TSE with full feature"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_TSE_FULL_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to build ESA and TSE with full feature"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_GUI_DRIVER_SUPPORT"
+    Value  = "0"
+    Help  = "GUI Driver Lite support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+
+End
+TOKEN
+    Name  = "ESAGUIDriverBin_SUPPORT"
+    Value  = "0"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "To enable Esa Gui Driver support when ESA module present in a project"
+    TokenType = Boolean
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TSE_USE_FILE_BROWSER_PROTOCOL"
+    Value  = "0"
+    Help  = "  1=> Will call File Browser library functions."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_GUI_DRIVER_SUPPORT"
+    Value  = "0"
+    Help  = "GUI Driver Lite support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SETUP_PNG_LOGO_SUPPORT"
+    Value  = "1"
+    Help  = "PNG Logo support in Setup"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_CURSOR_WIDTH"
+    Value  = "2"
+    Help  = "Cursor Width"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "ESA_CURSOR_BLINK_TIMER"
+    Value  = "0"
+    Help  = "Time after which cursor should blink"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_CURSOR_MOVEMENT_SUPPORT"
+    Value  = "1"
+    Help  = "Enable/Disable cursor movement Support by Keys/Mouse"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SETUP_IDE_SECURITY_SUPPORT"
+    Value  = "0"
+    Help = "0 =>IDE Security Interactive Password  1=> IDE Security Non interactive Password."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SECURITY_SUPPORT" "=" "1"
+    Token = "TSE_BUILD" "<=" "0x1249"
+    Token = "AMI_TSE_HDD_SECURITY_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEIDEPasswordCheck"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEIDEPasswordCheck function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SETUP_IDE_SECURITY_SUPPORT" "=" "0"
+    Token = "SECURITY_SUPPORT" "=" "1"
+    Token = "TSE_BUILD" "<=" "0x1249"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEIDEPasswordFreezeDevices"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEIDEPasswordFreezeDevices function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SETUP_IDE_SECURITY_SUPPORT" "=" "0"
+    Token = "SECURITY_SUPPORT" "=" "1"
+    Token = "TSE_BUILD" "<=" "0x1249"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEUnlockHDD"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEUnlockHDD function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SETUP_IDE_SECURITY_SUPPORT" "=" "0"
+    Token = "SECURITY_SUPPORT" "=" "1"
+    Token = "TSE_BUILD" "<=" "0x1249"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSESetHDDPassword"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSESetHDDPassword function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SETUP_IDE_SECURITY_SUPPORT" "=" "0"
+    Token = "SECURITY_SUPPORT" "=" "1"
+    Token = "TSE_BUILD" "<=" "0x1249"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "HIDE_MOUSE_CURSOR"
+    Value  = "1"
+    Help  = "Token to Enable(Show)/Disable(Hide) Mouse Cursor support."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SINGLE_CLICK_ACTIVATION"
+    Value  = "0"
+    Help  = "By default ESA supports single click, so we don't use this token value in ESA so we will override it and make it default as 0 in ESA irrespective of its value in AMITSE."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MOUSE_CURSOR_INACTIVE_TIME"
+    Value  = "5"
+    Help  = "Token to set inactive time, if we keep the mouse inactive for the mentioned amount of time, the mouse cursor will get hidden. The value set will be used only if HIDE_MOUSE_CURSOR is enabled."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_LINK_HISTORY_SUPPORT"
+    Value  = "1"
+    Help  = "1 -> Preserves navigation history of Ref linked pages. Pressing the <ESC> returns control to the previous page if the current page was linked from a REF control. 0 -> Returns to Parent page"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_MAX_NAVIGATION_DEPTH"
+    Value  = "20"
+    Help  = "Navigation depth for ESA link history stack"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_MainSetupLoopHook"
+    Value  = "1"
+    Help  = "ESA overrides the MainSetupLoopHook function to show graphics setup. Cannot be cloned"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_MainSetupLoopInitHook"
+    Value  = "1"
+    Help  = "Overrides by ESA to avoid text mode operations"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_UIUpdateCallbackHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token for dynamic form updates.Cannot be cloned"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessBrowserActionRequestHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token for ProcessBrowserActionRequest function.Cannot be cloned"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_FixMergePagesExtraHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token for Fixing the pageinfo in dynamic page operation.Cannot be cloned"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_PageRemoveHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token for removal of Page.Cannot be cloned"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessPackNotificationHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token for Processing the IFR notification queue.Cannot be cloned"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_SaveSetupGobalDataHook"
+    Value  = "1"
+    Help  = "ESA overriding this token to save the global variables before showing sendform"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_RestoreSetupGobalDataHook"
+    Value  = "1"
+    Help  = "ESA overriding this token to Restore the global variables "
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_GetCurrentSetupPageID"
+    Value  = "1"
+    Help  = "ESA overriding this token to Returns the PageID of current page which is displayed in setup."
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TIMER_TICK_INTERVALS_MS"
+    Value  = "100"
+    Help  = "Timer Tick intevals in ms."
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Range  = "10-1000"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_MOUSE_WHEEL_STEP_COUNT"
+    Value  = "60"
+    Help  = "This token controls the mouse wheel step count, both upward and down wards. If we increase this then it will scroll more area at one time."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+
+TOKEN
+    Name  = "ESA_VERTICAL_SCROLL_STEP_COUNT"
+    Value  = "60"
+    Help  = "This token controls the default advancement of vertical scroll view during navigation"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_HORIZONTAL_SCROLL_STEP_COUNT"
+    Value  = "60"
+    Help  = "This token controls the default advancement of horisontal scroll view during navigation."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_LOAD_IMAGE_FROM_FILESYSTEM_OR_ROM"
+    Value  = "1"
+    Help  = "This token decides the Loading of Images either from ROM or FileSystem.If 1 then,Load Images always from ROM (which is default).If 2 then, Load images From ROM if failed Load from FS.If 3 then, always Load Images from FS"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-3"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_LOAD_IMAGE_FROM_FILESYSTEM_OR_ROM"
+    Value  = "0"
+    Help  = "This token decides the Loading of Images either from ROM or FileSystem. If 0 then, based on the GUI driver location images will be loaded(ROM/FS). If 1 then,Load Images always from ROM (which is default).If 2 then, Load images From ROM if failed Load from FS.If 3 then, always Load Images from FS"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-3"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_BUILD_AS_SEPARATE_DRIVER"
+    Value  = "1"
+    Help  = "Main switch to enable building ESA as seperate driver"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_BUILD_AS_SEPARATE_DRIVER"
+    Value  = "0"
+    Help  = "Main switch to enable building ESA as seperate driver"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SETUP_GROUP_DYNAMIC_PAGES"
+    Value  = "0"
+    Help  = "Allows Dynamic IFR Pages to be relocated under subpages. Make sure to have the VFR changes to show the dynamic pages"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "TSE_BUILD_AS_APPLICATION" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_SCALING_RESOLUTION_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Scaling Resolution support in this project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_HORIZONTAL_RESOLUTION"
+    Value  = "1024"
+    Help  = "Default  Horizontal Resolution"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_VERTICAL_RESOLUTION"
+    Value  = "768"
+    Help  = "Default  Vertical Resolution"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_MAX_VISIBLE_LIST_OPTIONS"
+    Value  = "10"
+    Help  = "Default Maximum No.of visible options in a list"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_ESA_OFFSET"
+    Value  = "0"
+    Help  = "ESA will load ESA.efi from this FV if FV_ESA_OFFSET is not 0. To use it, a porting engineer would have to create an optional FV and place all the relevant FFS there."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 1 To: FLASH_SIZE - Size of ESA Optional FV"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_TRANSITION_2D"
+    Value  = "1"
+    Help  = "Switch for enabling 2d transition support"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SLIDE_ANIMATE_PAGE_DURATION"
+    Value  = "800"
+    Help  = "This token decides the time taken for the animation during page transition. Set the token to 0 to stop page animation."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SLIDE_ANIMATE_MOVING_DURATION"
+    Value  = "700"
+    Help  = "This token decides the time taken for the animation for the application bar. Set the token to 0 to stop application bar animation."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_DISPLAY_LAYERS_OPTIMIZATION"
+    Value  = "1"
+    Help  = "This token decides Displaying all layers or only active layers. If 1 then, Displays three layers only when page, popup and softkbd active at the same time, else it will show only the current active layers. If 0 then, Always display all three layers"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_IMAGE_RESIZE_OPTIMIZATION"
+    Value  = "1"
+    Help  = "Switch for enabling image resize optimization"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_ESAInitFvHook"
+    Value  = "1"
+    Help  = "ESA is using this token to load ESA.efi from the optional FV."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Lock = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_UefiBootFailHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token when LoadImage fails"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "TSE_BUILD" "<=" "0x1264"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_LegacyBootFailHook"
+    Value  = "1"
+    Help  = "ESA is overriding this token when Legacy LoadImage fails"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+    Token = "TSE_BUILD" "<=" "0x1264"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_BeforeProcessControlActionNavigation"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of control actions."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionNextUp"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionNextUp for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionNextDown"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionNextDown for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionNextLeft"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionNextLeft for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionNextRight"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionNextRight for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionNextSelection"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionNextSelection (Tab) for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionPrevSelection"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionPrevSelection (Shift+Tab) for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionHome"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionHome for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionEnd"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionNextEnd for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionPageUp"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionPageUp for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessControlActionPageDown"
+    Value  = "0"
+    Help  = "Navigation hook. Allows to override the default processing of ControlActionPageDown for specific controls."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_ProcessOn_Focus"
+    Value  = "0"
+    Help  = "On Focus hook. Is called when control gets focus."
+    TokenType = Boolean
+    TargetH = Yes
+
+End
+TOKEN
+    Name  = "OVERRIDE_ProcessOn_Blur"
+    Value  = "0"
+    Help  = "On Blur hook. Is called when control loses focus."
+    TokenType = Boolean
+    TargetH = Yes
+
+End
+TOKEN
+    Name  = "OVERRIDE_SetInitialFocus"
+    Value  = "0"
+    Help  = "Setting initial focus hook. Is called when new page is entered"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ESA_LEFT_TRIM_STRING"
+    Value  = "1"
+    Help  = "Default ->0 String front spaces will not trim, If 1 String front spaces will be trim"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_SETUP_FORM_BROWSER_SUPPORT"
+    Value  = "1"
+    Help  = "Default - 1. 1 - To enable Sendform support in ESA, 0 - to disable Sendform support in ESA"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SETUP_FORM_BROWSER_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_DUMP_MEMORY_PTR_IN_USE"
+    Value  = "0"
+    Help  = "Default->0,If 1 it will print the memory allocated from SkNEW/SkNEW_ARGS/SkNEW_ARRAY but not freed.It will print the data once existing from ESA.If 0 it won't print"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SOFTKBD_ALPHA_LAYERS_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    Help  = "ESA setup will consider the fourth reserved byte of EFI_GRAPHICS_OUTPUT_BLT_PIXEL as an indication for transparency support. That value should be 0xFF for ESA to get the accurate color appearance with Softkbd module. 1- sets the value to 0xFF , 0 - sets the value to 0. Softkbd module token. Check if available"
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_GET_SCREEN_BUFFER_KEY_SCAN"
+    Value  = "SCAN_F10"
+    Help  = "On pressing this key, current screen buffer will be captured and then used this buffer when Print Screen hot key pressed."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MOUSE_BASE_SPEED"
+    Value  = "3"
+    Help  = "This token specifies the default base speed of the mouse cursor and can be modified in code by calling DXE_MOUSE_PROTOCOL.SetMouseSpeed."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_BLT_OPTIMIZATION"
+    Value  = "1"
+    Help  = "This token specifies the GOP->Blt optimization support,if 1- reduces the time taken for blt operation, if 0- Blt operation is not optimized, 0- default value"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+
+PATH
+    Name  = "ESA_BIN_DIR"
+End
+
+ELINK #[AMIASP_MOD] *
+	Name  = "$(ESA_BIN_DIR)/EsaTokens.c"
+#	Parent  = "TSE_STRING_CONSUMERS_LIST"
+    Parent  = "$(TSEBIN_DIR)/FakeTokens.c"
+	InvokeOrder = AfterParent
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK #[AMIASP_MOD] *
+	Name  = "$(ESA_BIN_DIR)/Esa.uni"
+#	Parent  = "$(TSE_STYLE_DIR)/StyleStr.uni"
+    Parent  = "$(TSEBIN_DIR)/AmiTSEStr.uni"
+	InvokeOrder = AfterParent
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ADDITIONAL_ESA_LibraryClasses"
+    InvokeOrder = ReplaceParent
+End
+
+
+ELINK
+    Name  = "ESA_Hooks"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESAHOOK1,"
+    Parent  = "ESA_Hooks"
+    Priority  = 1
+    Help  = "Anchor for ESA hook #1 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "CreateNodeAttributesHookHook,"
+    Parent  = "ESAHOOK1,"
+    Priority  = 1
+    Help  = "Anchor for ESA hook #1 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK2,"
+    Parent  = "ESA_Hooks"
+    Priority  = 2
+    Help  = "Anchor for ESA hook #2 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "CreateControlByTypeHookHook,"
+    Parent  = "ESAHOOK2,"
+    Priority  = 2
+    Help  = "Anchor for ESA hook #2 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK3,"
+    Parent  = "ESA_Hooks"
+    Priority  = 3
+    Help  = "Anchor for ESA hook #3 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetValueHookHook,"
+    Parent  = "ESAHOOK3,"
+    Priority  = 3
+    Help  = "Anchor for ESA hook #3 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK4,"
+    Parent  = "ESA_Hooks"
+    Priority  = 4
+    Help  = "Anchor for ESA hook #4 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetDataSrcHookHook,"
+    Parent  = "ESAHOOK4,"
+    Priority  = 4
+    Help  = "Anchor for ESA hook #4 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK5,"
+    Parent  = "ESA_Hooks"
+    Priority  = 5
+    Help  = "Anchor for ESA hook #5 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetStateHookHook,"
+    Parent  = "ESAHOOK5,"
+    Priority  = 5
+    Help  = "Anchor for ESA hook #5 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK6,"
+    Parent  = "ESA_Hooks"
+    Priority  = 6
+    Help  = "Anchor for ESA hook #6 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetFocusableHookHook,"
+    Parent  = "ESAHOOK6,"
+    Priority  = 6
+    Help  = "Anchor for ESA hook #6 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK7,"
+    Parent  = "ESA_Hooks"
+    Priority  = 7
+    Help  = "Anchor for ESA hook #7 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ControlCallbackHandlerHookHook,"
+    Parent  = "ESAHOOK7,"
+    Priority  = 7
+    Help  = "Anchor for ESA hook #7 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "CreateNodeAttributesHook,"
+    Parent  = "CreateNodeAttributesHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "CreateControlByTypeHook,"
+    Parent  = "CreateControlByTypeHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetValueHook,"
+    Parent  = "GetValueHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetDataSrcHook,"
+    Parent  = "GetDataSrcHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetStateHook,"
+    Parent  = "GetStateHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "GetFocusableHook,"
+    Parent  = "GetFocusableHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ControlCallbackHandlerHook,"
+    Parent  = "ControlCallbackHandlerHookHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESAHOOK8,"
+    Parent  = "ESA_Hooks"
+    Priority  = 8
+    Help  = "Anchor for ESA hook #8 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxOkCallbackHook,"
+    Parent  = "ESAHOOK8,"
+    Priority  = 8
+    Help  = "Anchor for ESA hook #8 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxOkCallback,"
+    Parent  = "MsgBoxOkCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxPWDOkCallback,"
+    Parent  = "MsgBoxOkCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxPostOKCallback,"
+    Parent  = "MsgBoxOkCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESAHOOK9,"
+    Parent  = "ESA_Hooks"
+    Priority  = 9
+    Help  = "Anchor for ESA hook #9 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxCancelCallbackHook,"
+    Parent  = "ESAHOOK9,"
+    Priority  = 9
+    Help  = "Anchor for ESA hook #8 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxCancelCallback,"
+    Parent  = "MsgBoxCancelCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxPWDCancelCallback,"
+    Parent  = "MsgBoxCancelCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxPostCancelCallback,"
+    Parent  = "MsgBoxCancelCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESAHOOK10,"
+    Parent  = "ESA_Hooks"
+    Priority  = 10
+    Help  = "Anchor for ESA hook #10 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxEscCallbackHook,"
+    Parent  = "ESAHOOK10,"
+    Priority  = 10
+    Help  = "Anchor for ESA hook #10 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxPWDEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "MsgBoxPostEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "FileBrowserEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+ELINK
+    Name  = "ESAHOOK11,"
+    Parent  = "ESA_Hooks"
+    Priority  = 11
+    Help  = "Anchor for ESA hook #11 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ShowSetupStartingPageHook,"
+    Parent  = "ESAHOOK11,"
+    Priority  = 11
+    Help  = "Anchor for ESA hook #11 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ShowSetupStartingPage,"
+    Parent  = "ShowSetupStartingPageHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESAHOOK12,"
+    Parent  = "ESA_Hooks"
+    Priority  = 12
+    Help  = "Anchor for ESA hook #12 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "InitNodesAndViewsHook,"
+    Parent  = "ESAHOOK12,"
+    Priority  = 12
+    Help  = "Anchor for ESA hook #12 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "InitNodesAndViews,"
+    Parent  = "InitNodesAndViewsHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+ELINK
+    Name  = "ESAHOOK13,"
+    Parent  = "ESA_Hooks"
+    Priority  = 13
+    Help  = "Anchor for ESA hook #13 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "FreePageTreeNodesHook,"
+    Parent  = "ESAHOOK13,"
+    Priority  = 13
+    Help  = "Anchor for ESA hook #13 - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+ELINK
+    Name  = "FreePageTreeNodes,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESAHOOK14,"
+    Parent  = "ESA_Hooks"
+    Priority  = 14
+    Help  = "Anchor for ESA hook #14 - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESADriverEntryHookHook,"
+    Parent  = "ESAHOOK14,"
+    Priority  = 14
+    InvokeOrder = AfterParent
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ESADriverEntryHook,"
+    Parent  = "ESADriverEntryHookHook,"
+    Help  = "If ESA_BUILD_AS_SEPARATE_DRIVER off, then use MinisetupdriverEntryHook() "
+    InvokeOrder = AfterParent
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "LastESAHook"
+    Parent  = "ESAHOOK0,"
+    Help  = "Anchor for last hook - DO NOT MODIFY"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ESAHOOK0,"
+    Parent  = "ESA_Hooks"
+    Help  = "Anchor for last hook - DO NOT MODIFY."
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UpdatePasswordType,"
+    Parent  = "ProcessEnterSetup,"
+    InvokeOrder = BeforeParent
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"    
+End
+
+#ELINK
+#   Name  = "ESAProcessConInAvailability,"
+#   Parent  = "ProcessConInAvailability,"
+#   Priority  =  1
+#   InvokeOrder = ReplaceParent
+#End
+#ELINK
+#   Name  = "ESAProcessEnterSetup,"
+#   Parent  = "ProcessEnterSetup,"
+#   InvokeOrder = ReplaceParent
+#End
+
+ELINK
+    Name  = " "
+    Parent  = "$(TSEBIN_DIR)/commonoem.c"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "$(TSEBIN_DIR)/CommonHelper.c"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+
+ELINK
+    Name  = "Esa"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "TseAdvanced"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "TseLite"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "StyleHook"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "Uefi21"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "Ezport"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    InvokeOrder = ReplaceParent
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+
+ELINK
+	Name  = "ESA_TSE_SOURCE_FILES"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "$(TSE_ADVANCED_DIR)/Bbs.c"
+	Parent  = "ESA_TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "$(TSELITESRC_DIR)/variable.c"
+	Parent  = "ESA_TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "$(TSELITESRC_DIR)/AddBootOption.c"
+	Parent  = "ESA_TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "$(TSELITESRC_DIR)/callback.c"
+	Parent  = "ESA_TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+
+ELINK
+    Name  = "{{ESA_GET_SCREEN_BUFFER_KEY_SCAN, 0},0, HandleGetScreenBuffer, 0 },"
+    Parent  = "HOTKEY_LIST"
+    Token = "TSE_PRN_SCRN_EVENT_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(ESA_BIN_DIR)/esa.h"
+    Parent  = "AMITSE_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "Uefi21Bin"
+    Instance  = "AmiTsePkg.Uefi21"
+    Token = "TSE_SOURCES_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CryptoPkg.BaseCryptLib"
+    Override  = "SkiaPkg.ESA"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "TSE_HASH_PASSWORD" "=" "1"
+    Token = "BaseCryptLib_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CryptoPkg.BaseCryptLib"
+    Override  = "SkiaPkg.ESA-Gr"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "TSE_HASH_PASSWORD" "=" "1"
+    Token = "BaseCryptLib_SUPPORT" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "EsaFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "AmiTsePkg/SkiaPkg/EsaFdfFileStatement.txt"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "ESA_SKIP_PAGES_FOR_ANIMATION"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESA_POPUP_PAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESA_POPUP_PAGES"
+    Parent  = "ESA_SKIP_PAGES_FOR_ANIMATION"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderLoad"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
+    InvokeOrder = AfterParent
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderStart"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
+    InvokeOrder = AfterParent
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End

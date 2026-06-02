@@ -1,0 +1,2992 @@
+TOKEN
+    Name  = "AMI_FSP_BIN_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to build FSP source."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "FSP_SOURCE_PKG_DIR"
+End
+
+Token
+    Name = "INTEL_FSP_BIN_PKG"
+    Value = "RocketLakeFspBinPkg"
+End
+
+MODULE
+    Help  = "Includes FSP makefile to Project"
+    File  = "BuildFspBin.mak"
+End
+
+TOKEN
+    Name  = "FSP_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable common code support for FSP"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspBinaryEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "TRUE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+ELINK
+    Name  = "-DFSP_FLAG=1"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-DFSP_FLAG=1"
+    Parent  = "*_*_*_ASM_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-DFSP_FLAG=1"
+    Parent  = "*_*_*_NASM_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-DFSP_FLAG=1"
+    Parent  = "*_*_*_PP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name = "FSP_DSC"
+    Value = "RocketLakeFspPkg.dsc"
+    Help  = "Main switch to build FSP."
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name = "FSP_BIN_PKG_NAME"
+    Value = "RocketLakeFspBinPkg"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+ELINK
+    Name  = "Intel/RocketLakeFspPkg/FspFdfRules.txt"
+    Parent  = "FdfRules"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "====== ID & Version ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdFspImageIdString"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "0x245053464C4B5224"
+    Help = "#$RKLFSP$"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspVersionRevision"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "0x0E"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspVersionBuild"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "0x30"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspVersionMinor"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "0x00"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "====== Module Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CRB_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Chipset Reference Board support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IntelFsp2WrapperPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable IntelFsp2WrapperPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IntelSiliconPkg_VTd_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling IntelSiliconPkg VTd support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "RocketLakeFspBinPkg_Tools_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RocketLakeFspBinPkg Tools support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "FspWrapper_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable FspWrapper support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SAMPLEPKG_OVERRIDE_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Platform SamplePkg Override support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ACPI_PLATFORM_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RocketLakePlatSamplePkg Acpi support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "AcpiTablesWrap_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AcpiTablesWrap support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PlatformInfo_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OEM PlatformInfo support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PlatformWrapperLibrary_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Platform Wrapper Library support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PlatformWrapper_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Platform Wrapper support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name = "AmiSyncSetupData_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable AmiSyncSetupData support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "OverclockWrapper_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable PlatSample Wrapper support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Binaries_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Binaries support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "BootMediaInfo_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable BootMediaInfo support in Project"
+End
+
+TOKEN
+    Name  = "RcBoard_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Board support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PlatSamplePkg_Csm_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RocketLakePlatSamplePkg Csm support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "RocketLakePlatSamplePkg_Features_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Features support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Platform_Library_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Platform Library support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Platform_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Platform support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PlatformInitAdvanced_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PlatformInitAdvanced support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "RC_SETUP_SUPPORT"
+    Value  = "0"
+    Help  = "This is a master token that enables/disables the RC Setup in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name = "TELEMETRY_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable Telemetry support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MinPlatformPkg_PlatformInit_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PlatformInitAdvanced support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "VTIO_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Platform SamplePkg Vtio support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MeWrapper_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable MeWrapper support in Project"
+End
+
+TOKEN
+    Name  = "ResetSystemRuntimeDxe_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable ResetSystemRuntimeDxe support in Project"
+End
+
+TOKEN
+    Name  = "CpuAcpiTables_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling CpuAcpiTables support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "CpuInit_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling CpuInit support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PowerManagement_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PowerManagement support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "TxtInit_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling TxtInit support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "SaAcpiTables_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling SaAcpiTables support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "TcssAcpiTables_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling TcssAcpiTables support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "BdatAccessHandler_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling BdatAccessHandler support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PciHostBridge_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PciHostBridge support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "SmmAccess_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling SmmAccess support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "ActiveBios_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling ActiveBios support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "LegacyInterrupt_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling LegacyInterrupt support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PchSmiDispatcher_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PchSmiDispatcher support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "MinPlatformPkg_PlatformInit_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable MinPlatformPkg PlatformInit support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "RocketLakeBoardPkg_Setup_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RocketLakeBoardPkg Setup support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PchReset_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PchReset support in the project"
+    TokenType = Boolean
+End
+
+# TOKEN
+#     Name  = "Sata_RC_SUPPORT"
+#     Value  = "0"
+#     Help  = "Switch for Enabling PchSataController support in the project"
+#     TokenType = Boolean
+# End
+
+TOKEN
+    Name  = "PchSerialGpio_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PchSerialGpio support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PchSmartTimer_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PchSmartTimer support in the project"
+    TokenType = Boolean
+End
+
+# TOKEN
+#     Name  = "Smbus_RC_SUPPORT"
+#     Value  = "0"
+#     Help  = "Switch for Enabling PchSmbus support in the project"
+#     TokenType = Boolean
+# End
+
+TOKEN
+    Name  = "PchSmmControl_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling PchSmmControl support in the project"
+    TokenType = Boolean
+End
+
+# TOKEN
+#     Name  = "Spi_RC_SUPPORT"
+#     Value  = "0"
+#     Help  = "Switch for Enabling PchSpi support in the project"
+#     TokenType = Boolean
+# End
+
+# TOKEN
+#     Name  = "Wdt_RC_SUPPORT"
+#     Value  = "0"
+#     Help  = "Switch for Enabling PchWdt support in the project"
+#     TokenType = Boolean
+# End
+
+INFComponent
+    Name  = "SmbusDxe"
+    File  = "Dxe/SmbusDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "SmbusSmm"
+    File  = "Smm/SmbusSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "SpiSmm"
+    File  = "Smm/SpiSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "WdtDxe"
+    File  = "Dxe/WdtDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Disable  = Yes
+End
+
+TOKEN
+    Name  = "MeSsdt_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling MeSsdt support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "BiosExtensionLoader_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable BiosExtensionLoader support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "AlertStandardFormat_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AlertStandardFormat support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "ActiveManagement_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ActiveManagement support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Sol_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Sol support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "MeFwDowngrade_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable MeFwDowngrade support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "IntegratedTouch_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable IntegratedTouch support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PlatSamplePkg_HSTI_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling HSTI support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name = "RocketLakeBoardPkg_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable CRB Setup support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "BpCommonPkg_Library_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Platform Library support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name = "PcAtChipsetPkg_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable PcAtChipsetPkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "INTEL_FIT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Intel FIT in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BiosGuard_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling BiosGuard support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMICSPLIB_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable CSP Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiChipsetModulePkg_NB_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiChipsetModulePkg NB support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiChipsetModulePkg_SB_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable CSP AmiChipsetModulePkg SB support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name = "NB_AMI_MEMORY_INFO_CONFIG"
+    Value = "0"
+    Help  = "Main switch to enable AmiMemoryInfo protocol in project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMICSPGLOBALNVS_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable CSP Global Nvs support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiChipsetPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiChipsetPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiCpuModulePkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AmiCpuModulePkg support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Microcode_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Microcode support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name = "MinPlatformPkg_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable MinPlatformPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TPV_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Help  = "Main switch to enable SwitchableGraphics TPV support in Project"
+End
+
+TOKEN
+    Name  = "ME_ROM_IMAGE_BUILD_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiStatusCode_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Status Code support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+INFComponent
+    Name  = "SecCore"
+    File  = "SecCore/SecCore.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "SEC"
+    Disable  = Yes
+End
+
+TOKEN
+    Name  = "RomLayout_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RomLayout support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "DataHub_SUPPORT"
+    Value  = 0
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable DataHub support in Project"
+End
+
+TOKEN
+    Name  = "DevicePath_SUPPORT"
+    Value  = 0
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable DevicePath support in Project"
+End
+
+TOKEN
+    Name  = "Disk_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Disk support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Ebc_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Ebc support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "HiiDatabase_SUPPORT"
+    Value  = 0
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable HiiDatabase support in Project"
+End
+
+TOKEN
+    Name  = "SecurityStub_SUPPORT"
+    Value  = 0
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable SecurityStub support in Project"
+End
+
+TOKEN
+    Name  = "SmmLockBox_SUPPORT"
+    Value  = 0
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable SmmLockBox support in Project"
+End
+
+TOKEN
+    Name  = "OA2_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OA2 support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OA3_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable OA3 support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Setup_SUPPORT"
+    Value  = "0"
+    Help  = "This is a master token that enables/disables the Setup eModule in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_CUSTOMIZATION"
+    Value  = "0"
+    Help  = "Main switch to enable Setup Customization SUPPORT in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ACPI support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BlockS3Var_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable BlockS3Var support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "HARDWARE_SIGNATURE_MANAGEMENT_SUPPORT"
+    Value  = 0
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable HardwareSignatureManagement support in Project"
+End
+
+TOKEN
+    Name  = "TCG2Support"
+    Value  = "0"
+    Help  = "Enable or Disable TCG_generic support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TcgCoreFvOverrideSupport"
+    Value  = "0"
+    Help  = "Enable or Disable TcgCoreFvOverride"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PttHciSmm_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PttHciSmm support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "SMBIOS_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SMBIOS  support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMIUSB_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMI USB support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiNetworkPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Intel Gigabit Lan network chip support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FatBinPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FatBinPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiGopPolicy"
+    Value  = "0"
+    Help  = "Main Switch to Enable AmiGopPolicy in Platform"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FlashDriver_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Runtime support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Flash_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FLASH support in Project."
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FlashSmiSupport"
+    Value  = "0"
+    Help  = "Main switch to enable Flash SMI support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SMIFlash_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SMIFlash  support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SECURE_FLASH_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "OFBD_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OFBD support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "MEUD_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+End
+
+TOKEN
+    Name  = "NVRAM_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable NVRAM support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EnhancePeiVariable_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EnhancePeiVariable support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "GraphicsConsole_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable GraphicsConsole support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiBoardInfo_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMI Board Info support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Recovery_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Recovery support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Capsule_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Capsule support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "Esrt_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable Esrt support in Project"
+End
+
+TOKEN
+    Name  = "AMIDEBUGGERPKG_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AMIDebuggerPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMIDEBUG_RX_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AMIDebugRxPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_DEBUGGER_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Debugger support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMITraceHubDebugger_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMITraceHubDebugger support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AMITSE_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMITSE support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "TseDefaultBootOrder_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable TseDefaultBootOrder support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "EfiOsBootOptionNames_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EfiOsBootOptionNames support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "BcpBootOrder_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable BcpBootOrder support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RestoreSpecialBootOptions_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling RestoreSpecialBootOptions support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "CRB_EC_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EC_H8SMC support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GenericSio_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMI Generic SIO support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiCryptoPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AmiCryptoPkg support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "CryptoPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling CryptoPkg support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Terminal_SUPPORT"
+    Value  = "0"
+    Help  = "Enable/Disable 'Serial Redirection' module. \This module contains Terminal.lib/Terminalx64.lib,\the compiled binary of module 'Serial Redirection \Sources.' It also contains all setup related material\for the module.\"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CSM_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMI CSM support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiPciBus_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PciBus support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PS2Ctl_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PS2 Controller support in the project."
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EcPs2Kbd_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VirtualSerial_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Virtual Serial Device support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CMOS_MANAGER_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable CMOS manager support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PauseKey_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PauseKey support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "POST_TIME_TUNING_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FastBoot (Post Time Tuning) module in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RsdpPlus_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RsdpPlus support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SDIO_DRIVER_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SdioDriver support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ShellBinPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EdkShellBinPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "IntelGigabitLan_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Intel Gigabit Lan network chip support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AHCI_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AHCI support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AhciRecovery_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AhciSmm  support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AtaPassThru_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AtaPassThru support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IdeBusSrc_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable IdeBusSrc support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ACOUSTIC_MANAGEMENT_DRIVER_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Acoustic Management support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HddSmart_Support"
+    Value  = "0"
+    Help  = "Main switch to enable HddSMART support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HDD_SECURITY_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable HddSecurity support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NVMe_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable NVMe support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NvmeRecovery_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Nvme device recovery support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OpalSecurity_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OpalSecurity support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SERIAL_DEBUGGER_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Serial Debugger support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Usb3Statuscode_Support"
+    Value  = "0"
+    Help  = "Main switch to enable Usb3Statuscode support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiI2cPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiI2cPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiI2cHid_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "Switch for Enabling AmiI2cHid support in the project"
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MouseDriver_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Mouse Driver support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiHstiPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable MdePkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SecureBoot_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SecureBoot Module support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiSecureBootPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling SecureBootPkg support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "AmiChipsetErrorLogPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling BricklandSocketPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiWheaPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiWheaPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PeiPciEnumeration_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PeiPciEnumeration support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GenericElog_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling GenericElog support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "GpnvErrorLogging_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable GpnvErrorLogging support in Project"
+End
+
+TOKEN
+    Name  = "IPMI_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable IPMI support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RUNTIME_ERROR_LOGGING_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RtErrorLogging support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "WHEA_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WHEA support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RandomNumberGen_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling RandomNumberGen support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PCH_AN_ODD_DETECT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Logo Changer support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ACPIDEBUG_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for AcpiDebug support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "FFS_FILE_CHECKSUM_SUPPORT"
+    Value  = "0"
+    Help  = "Use this switch to enable/disable FFS file check-sum."
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "SmiVariable_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable SmiVariable support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "RamDisk_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RamDisk support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TcgStorageSecurity_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable TcgStorageSecurity support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiHidPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiHidPkg support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "AMISetupNVLock_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMISetupNVLock support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "AmiVtdExceptionDeviceLib_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiVtdExceptionDeviceLib support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name = "SaNvRamHook_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable SaNvRamHook support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FvNetwork_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FvNetwork_SUPPORT support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FmpCapsuleUpdate_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FmpCapsuleUpdate support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FmpDevicePkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FmpDevicePkg support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+    Value  = "0"
+    Help  = "The INTEL Top Swap and AMI fault tolerant support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "PchLateInitSmm"
+    File  = "Smm/PchInitSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "PcdDxe"
+    File  = "Dxe/Pcd.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "TimestampDxe"
+    File  = "TimestampDxe.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "CpuIo2Dxe"
+    File  = "CpuIo2Dxe/CpuIo2Dxe.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "PiSmmCpuDxeSmm"
+    File  = "PiSmmCpuDxeSmm/PiSmmCpuDxeSmm.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Disable = Yes
+End
+
+INFComponent
+    Name  = "Fid"
+    File  = "Fid.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "Bds"
+    File  = "Bds.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "ConSplitter"
+    File  = "ConSplitter.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "UEFI_DRIVER"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "DxeMain"
+    File  = "Dxe/DxeMain.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_CORE"
+    Disable  = Yes
+End
+
+INFComponent
+    Name  = "RuntimeDxe"
+    File  = "RuntimeDxe/RuntimeDxe.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+    Disable  = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== FSP UPD Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "GEN_CFG_OPT_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "FSP_T_UPD_TOOL_GUID"
+    Value  = "34686CA3-34F9-4901-B82A-BA630F0714C6"
+    Help  = "Fsp T UPD guid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "FSP_M_UPD_TOOL_GUID"
+    Value  = "39A250DB-E465-4DD1-A2AC-E2BD3C0E2385"
+    Help  = "Fsp M UPD guid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "FSP_S_UPD_TOOL_GUID"
+    Value  = "CAE3605B-5B34-4C85-B3D7-27D54273C40F"
+    Help  = "Fsp S UPD guid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "FSP_T_UPD_FFS_GUID"
+    Value  = "70BCF6A5-FFB1-47D8-B1AE-EFE5508E23EA"
+    Help  = "Fsp T UPD FFS guid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "FSP_M_UPD_FFS_GUID"
+    Value  = "D5B86AEA-6AF7-40D4-8014-982301BC3D89"
+    Help  = "Fsp M UPD FFS guid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "FSP_S_UPD_FFS_GUID"
+    Value  = "E3CD9B18-998C-4F76-B65E-98B154E5446F"
+    Help  = "Fsp S UPD FFS guid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name = "FSP_BUILD_TYPE"
+    Value = "0x0001"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_RELEASE_TYPE"
+    Value = "0x0002"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BUILD_TYPE"
+    Value = "0x0000"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name = "FSP_RELEASE_TYPE"
+    Value = "0x0000"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+#
+# FSP Binary for RocketLake U
+#
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklU$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklU$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name = "FSP_BSF_NAME"
+    Value = "RklU$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.bsf"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BSF_NAME"
+    Value = "RklU$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.bsf"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+#
+# FSP Binary for RocketLake S
+#
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklS$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BINARY_NAME"
+    Value = "RklS$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.fd"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BSF_NAME"
+    Value = "RklS$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Release$(PATH_SLASH)Fsp.bsf"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name = "FSP_BSF_NAME"
+    Value = "RklS$(PATH_SLASH)AmiFspBin$(PATH_SLASH)Debug$(PATH_SLASH)Fsp.bsf"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Chipset Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "PCI_EXPRESS_SUPPORT"
+    Value  = "0"
+    Help  = "Enables / Disables Pci Bus Driver Native PCI Express support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DynamicDebug_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable DynamicDebug support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+PcdMapping
+    Name  = "PcdPciExpressBaseAddress"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(PCIEX_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPciExpressRegionLength"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint32"
+    Value  = "0x10000000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+#PcdMapping
+#    Name  = "PcdCpuNumberOfReservedVariableMtrrs"
+#    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+#    PcdType  = "PcdsFixedAtBuild"
+#    Value  = "0"
+#    TargetDSC = Yes
+#End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Core Setting ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SMM_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SMM support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USE_TE_SECTION_FOR_UNCOMPRESSED_PEI_EXECUTABLES"
+    Value  = "1"
+    Help  = "When this token is enabled, uncompressed PEI executables with default packaging are packaged into a TE FFS section.\When the token is disabled, the executables are packaged into a PE section.\Note: Intel BCT only support TE images."
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PLATFORM_NAME"
+    Value  = "RocketLakeFsp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "PLATFORM_GUID"
+    Value  = "892f0664-c32e-988a-fb07-d2c1e2901027"
+    Help  = "The unique platform GUID that does into the description file.\MUST BE CLONED IN EVERY PROJECT!"
+    TokenType = Expression
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Flash Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FLASH_SIZE"
+    Value  = "$(AMI_FSP_FLASH_SIZE)"
+    Help  = "Size of the Flash Device in bytes."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FLASH_ADDRESS"
+    Value  = "0xFFFFFFFF - $(AMI_FSP_FLASH_SIZE) +1"
+    Help  = "Starting address of the FSP Binary. $(FLASH_START_ADDRESS) + $(FV_FSP_OFFSET). When building FspWrapper, RebaseAndPatchFspBinBaseAddress utility rebase FSP address automatically."
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "FV_FSP_S_OFFSET"
+    Value  = "0"
+    Help  = "Offset of FSP S area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_M_OFFSET"
+    Value  = "$(FV_FSP_S_SIZE)"
+    Help  = "Offset of FSP M area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_T_OFFSET"
+    Value  = "$(FV_FSP_S_SIZE)+$(FV_FSP_M_SIZE)"
+    Help  = "Offset of FSP T area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspAreaBaseAddress"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspAreaSize"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspBootFirmwareVolumeBase"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_S_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspBase"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspsBase"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_S_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspsSize"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FV_FSP_S_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspmBase"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_M_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspmSize"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FV_FSP_M_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFsptBase"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_T_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFsptSize"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FV_FSP_T_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== FSP Platform.fdf layout ======"
+    TokenType = Expression
+End
+
+FD_AREA
+    Name  = "FSP_T"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_T_OFFSET)"
+    Size  = "$(FV_FSP_T_SIZE)"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "7BEBD21A-A1E5-4C4C-9CA1-A0C168BCBD9D"
+End
+
+FD_AREA
+    Name  = "FSP_M"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_M_OFFSET)"
+    Size  = "$(FV_FSP_M_SIZE)"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "52F1AFB6-78A6-448f-8274-F370549AC5D0"
+End
+
+FD_AREA
+    Name  = "FSP_S"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_S_OFFSET)"
+    Size  = "$(FV_FSP_S_SIZE)"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "1B5C27FE-F01C-4fbc-AEAE-341B2E992A17"
+End
+
+FD_AREA
+    Name  = "NVRAM"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "0"
+    Size  = "0"
+    Layout_Attribute  = "0xd00"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Disable  = Yes
+End
+
+FD_AREA
+    Name  = "NVRAM_BACKUP"
+    TYPE  = "RAW"
+    FD_INFO  = "AMIROM"
+    Offset  = "0"
+    Size  = "0"
+    Layout_Attribute  = "0xd00"
+    Attributes  = "0x0"
+    Disable  = Yes
+End
+
+FD_AREA
+    Name  = "FV_MAIN"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "0"
+    Size  = "0"
+    Layout_Attribute  = "0xd09"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "5C60F367-A505-419A-859E-2A4FF6CA6FE5"
+    Disable  = Yes
+End
+
+FD_AREA
+    Name  = "FV_BB"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "0"
+    Size  = "0"
+    Layout_Attribute  = "0xd89"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "61C0F511-A691-4F54-974F-B9A42172CE53"
+    Disable  = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+#
+# INF and Library
+#
+
+INFComponent
+    Name  = "CpuMpPei"
+    File  = "CpuMpPei/CpuMpPei.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "PEIM"
+    Path  = "UEFI_CPU_PKG_DIR"
+End
+
+INFComponent
+    Name  = "BasePcdLibNull"
+    File  = "Library/BasePcdLibNull/BasePcdLibNull.inf"
+    Package  = "MdePkg"
+    Path  = "MDEPKG_DIR"
+End
+
+LibraryMapping
+    Class  = "PcdLib"
+    Instance  = "MdePkg.BasePcdLibNull"
+    Override  = "MdeModulePkg.PcdPei"
+End
+
+LibraryMapping
+    Class  = "PcdLib"
+    Instance  = "MdePkg.PeiPcdLib"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibNull"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.PcdPei"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibSerialPort"
+End
+
+INFComponent
+    Name  = "BaseDebugLibNull"
+    File  = "Library/BaseDebugLibNull/BaseDebugLibNull.inf"
+    Package  = "MdePkg"
+    Path  = "MDEPKG_DIR"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibNull"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "BaseSerialPortLib16550"
+    File  = "Library/BaseSerialPortLib16550/BaseSerialPortLib16550.inf"
+    Package  = "MdeModulePkg"
+    Path  = "MDEMODULEPKG_DIR"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "MdeModulePkg.BaseSerialPortLib16550"
+End
+
+LibraryMapping
+    Class  = "SmbusLib"
+    Instance  = "MdePkg.PeiSmbusLibSmbus2Ppi"
+    ModuleTypes  = "PEIM"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    ModuleTypes  = "SEC"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibPciExpress"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    Override  = "MdeModulePkg.PeiMain"
+End
+
+LibraryMapping
+    Class  = "PciExpressLib"
+    Instance  = "MdePkg.DxeRuntimePciExpressLib"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "S3PciSegmentLib"
+    Instance  = "MdePkg.BaseS3PciSegmentLib"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "CpuExceptionHandlerLib"
+    Instance  = "MdeModulePkg.CpuExceptionHandlerLibNull"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "CpuExceptionHandlerLib"
+    Instance  = "UefiCpuPkg.DxeCpuExceptionHandlerLib"
+    Arch  = "IA32 X64"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "CpuExceptionHandlerLib"
+    Instance  = "UefiCpuPkg.SmmCpuExceptionHandlerLib"
+    Arch  = "IA32 X64"
+    ModuleTypes  = "DXE_SMM_DRIVER SMM_CORE"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "ReportStatusCodeLib"
+    Instance  = "MdeModulePkg.PeiReportStatusCodeLib"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "PerformanceLib"
+    Instance  = "MdeModulePkg.PeiPerformanceLib"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "DxeTcssInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeTcssInitLibNull"
+    Arch  = "IA32"    
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.BaseResetSystemLibNull" 
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "LockBoxLib"
+    Instance  = "MdeModulePkg.LockBoxNullLib"
+    Disable = Yes
+End
+
+INFComponent
+    Name  = "PeiMpInitLib"
+    File  = "Library/MpInitLib/PeiMpInitLib.inf"
+    Package  = "UefiCpuPkg"
+    Path  = "UEFI_CPU_PKG_DIR"
+End
+
+LibraryMapping
+    Class  = "MpInitLib"
+    Instance  = "UefiCpuPkg.PeiMpInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+#
+# Library X64 for AMI_FSP_API_MODE_ENABLE = 0
+#
+INFComponent
+    Name  = "DxeS3BootScriptLib"
+    File  = "Library/PiDxeS3BootScriptLib/DxeS3BootScriptLib.inf"
+    Package  = "MdeModulePkg"
+    Path  = "MDEMODULEPKG_DIR"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "S3BootScriptLib"
+    Instance  = "MdeModulePkg.DxeS3BootScriptLib"
+    Arch  = "X64"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SiScheduleResetLib"
+    Instance  = "ClientOneSiliconPkg.BaseSiScheduleResetLib"
+    Arch  = "X64"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugPrintErrorLevelLib"
+    Instance  = "MdePkg.BaseDebugPrintErrorLevelLib"
+    Arch  = "X64"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SmmLockBoxDxeLib"
+    File  = "Library/SmmLockBoxLib/SmmLockBoxDxeLib.inf"
+    Package  = "MdeModulePkg"
+    Path  = "MDEMODULEPKG_DIR"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "LockBoxLib"
+    Instance  = "MdeModulePkg.SmmLockBoxDxeLib"
+    Arch  = "X64"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+#
+# FFS Definition
+#
+FFS_FILE
+    Name  = "FspSecCoreT"
+    FD_AREA  = "FSP_T"
+    INFComponent  = "IntelFsp2Pkg.FspSecCoreT"
+    Rule_Override  = "RELOC"
+End
+
+FFS_FILE
+    Name  = "FsptUpdFdfFileStatements"
+    FD_AREA  = "FSP_T"
+    FILE_Stmt  = "Intel/RocketLakeFspPkg/FsptUpdFdfFileStatements.txt"
+End
+
+FFS_FILE
+    Name  = "FspSecCoreM"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "IntelFsp2Pkg.FspSecCoreM"
+    Rule_Override  = "RELOC"
+End
+
+FFS_FILE
+    Name  = "PeiMain"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "MdeModulePkg.PeiMain"
+End
+
+FFS_FILE
+    Name  = "PcdPei"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "MdeModulePkg.PcdPei"
+End
+
+FFS_FILE
+    Name  = "ResetSystemPei"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "MdeModulePkg.ResetSystemPei"
+End
+
+FFS_FILE
+    Name  = "FspGlobalDataInitPei"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.FspGlobalDataInitPei"
+End
+
+FFS_FILE
+    Name  = "FspDebugServicePei"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.FspDebugServicePei"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "FspPcdInit"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.FspPcdInit"
+End
+
+FFS_FILE
+    Name  = "CmlComp"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.CmlComp"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"    
+End
+
+FFS_FILE
+    Name  = "RklComp"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.RklComp"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"    
+End
+
+FFS_FILE
+    Name  = "SiInitPreMemFsp"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.SiInitPreMemFsp"
+End
+
+FFS_FILE
+    Name  = "FspInitPreMem"
+    FD_AREA  = "FSP_M"
+    INFComponent  = "ClientOneSiliconPkg.FspInitPreMem"
+    Index  = '"AFTER" "SiInitPreMemFsp"'
+End
+
+FFS_FILE
+    Name  = "FspmUpdFdfFileStatements"
+    FD_AREA  = "FSP_M"
+    FILE_Stmt  = "Intel/RocketLakeFspPkg/FspmUpdFdfFileStatements.txt"
+End
+
+FFS_FILE
+    Name  = "Fsp22SecCoreS"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "IntelFsp2Pkg.Fsp22SecCoreS"
+    Rule_Override  = "RELOC"
+End
+
+FFS_FILE
+    Name  = "FspsUpdFdfFileStatements"
+    FD_AREA  = "FSP_S"
+    FILE_Stmt  = "Intel/RocketLakeFspPkg/FspsUpdFdfFileStatements.txt"
+End
+
+FFS_FILE
+    Name  = "DxeIpl"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "MdeModulePkg.DxeIpl"
+End
+
+FFS_FILE
+    Name  = "SiInitFsp"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.SiInitFsp"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "FspInit"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.FspInit"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "CpuMpPei"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "UefiCpuPkg.CpuMpPei"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "CpuFeaturesPei"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "UefiCpuPkg.CpuFeaturesPei"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "SaInitFsp"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.SaInitFsp"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "PchInitDxeFspTgl"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.PchInitDxeFspTgl"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "HeciInitFsp"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.HeciInitFsp"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "FspNotifyPhasePeim"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "IntelFsp2Pkg.FspNotifyPhasePeim"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "FspS3Notify"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.FspS3Notify"
+End
+
+FFS_FILE
+    Name  = "PcatSingleSegmentPciCfg2Pei"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "MdeModulePkg.PcatSingleSegmentPciCfg2Pei"
+    Rule_Override  = "Compressed"
+    Token = "Pcd_Pei_Display_Enable" "=" "1"
+End
+
+FFS_FILE
+    Name  = "IntelGraphicsPeim"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.IntelGraphicsPeim"
+    Rule_Override  = "Compressed"
+    Token = "Pcd_Pei_Display_Enable" "=" "1"
+End
+
+FFS_FILE
+    Name  = "IntelGraphicsPeimCml"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.IntelGraphicsPeimCml"
+    Rule_Override  = "Compressed"
+    Token = "Pcd_Pei_Display_Enable" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "FspEndOfPei2Peim"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.FspEndOfPei2Peim"
+    Rule_Override  = "Compressed"
+End
+
+FFS_FILE
+    Name  = "PchInitDxeFsp"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.PchInitDxeFsp"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "HeciInitDxeFsp"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.HeciInitDxeFsp"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "SaInitDxeFsp"
+    FD_AREA  = "FSP_S"
+    INFComponent  = "ClientOneSiliconPkg.SaInitDxeFsp"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+#
+# Pcd Setting
+#
+PcdMapping
+    Name  = "PcdReportStatusCodePropertyMask"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x07"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdDebugPropertyMask"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x27"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x00000001"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x80000044"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdCpuMaxLogicalProcessorNumber"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT32"
+    Value  = "20"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspTemporaryRamSize"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0x00020000"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspReservedMemoryLength"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0x003B0000"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPeiCoreMaxPeiStackSize"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0x40000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+#
+# BIT1: STATUS_CODE_USE_ISA_SERIAL, BIT4: STATUS_CODE_USE_SERIALIO, BIT5: STATUS_CODE_USE_TRACEHUB
+#
+PcdMapping
+    Name  = "PcdStatusCodeFlags"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x22"
+    TargetDSC = Yes
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "0"    
+End
+
+PcdMapping
+    Name  = "PcdStatusCodeFlags"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x30"
+    TargetDSC = Yes
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "1"    
+End
+
+PcdMapping
+    Name  = "PcdCpuApLoopMode"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT8"
+    Value  = "2"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuMicrocodePatchAddress"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT64"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuMicrocodePatchRegionSize"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT64"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuApTargetCstate"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT8"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuApInitTimeOutInMicroSeconds"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "10000"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuS3DataAddress"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuFeaturesSetting"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuProcTraceMemSize"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuProcTraceOutputScheme"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuFeaturesCapability"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}"
+    TargetDSC = Yes
+End
+
+#PcdMapping
+#    Name  = "PcdFspPermanentMemoryStackSize"
+#    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+#    PcdType  = "PcdsFixedAtBuild"
+#    DataType  = "UINT32"
+#    Value  = "0x2000"
+#    Offset  = 00h
+#    Length  = 04h
+#    TargetDSC = Yes
+#End
+
+PcdMapping
+    Name  = "Pcd2lmEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPsmiEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(Pcd_Psmi_Enable)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuPcieEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(PCD_CPUPCIE_ENABLE)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspHeaderSpecVersion"
+    GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x22"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSoftwareGuardEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdThcEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSymbolInReleaseEnable"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdMonoStatusCode"
+    GuidSpace  = "gRocketLakeFspPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspValidatePeiServiceTablePointer"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    Override = "IntelFsp2Pkg.FspSecCoreT"
+    TargetDSC = Yes 
+End
+
+PcdMapping
+    Name  = "PcdFspValidatePeiServiceTablePointer"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    Override = "IntelFsp2Pkg.FspSecCoreM"
+    TargetDSC = Yes 
+End
+
+PcdMapping
+    Name  = "PcdFspValidatePeiServiceTablePointer"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    Override = "IntelFsp2Pkg.Fsp22SecCoreS"
+    TargetDSC = Yes 
+End
+
+PcdMapping
+    Name  = "PcdGhcbBase"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint64"
+    Value  = "0"
+    TargetDSC = Yes 
+End
+
+PcdMapping
+    Name  = "PcdGhcbSize"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint64"
+    Value  = "0"
+    TargetDSC = Yes 
+End
+
+PcdMapping
+    Name  = "PcdSevEsIsEnabled"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    TargetDSC = Yes 
+End

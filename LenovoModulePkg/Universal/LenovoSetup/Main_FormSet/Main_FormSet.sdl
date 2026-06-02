@@ -1,0 +1,28 @@
+PATH
+    Name  = "Lenovo_Main_DIR"
+End
+
+ELINK
+    Name  = "$(Lenovo_Main_DIR)/Main_FormSet.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Main_DIR)/SystemSummary.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "MainPage_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Main_DIR)/SystemTimeDate.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Main_DIR)/Main_FormSet.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End

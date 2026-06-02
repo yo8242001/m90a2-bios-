@@ -1,0 +1,161 @@
+PATH
+    Name  = "Lenovo_Devices_DIR"
+End
+
+TOKEN
+    Name = "SETUP_SUPPORT_ADD_BOOT_OPTION"
+    Value = "1"
+    Help = "Set to enable Add/Delete boot option."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "LEM_NetworkSetup_Support"
+    Value = "0"
+    Help = "Control the Network Setup Item, switch on by enabling it."
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_NETWORK_ONBOARD_ETHERNET_CONTROLLER"
+    Value  = "1"
+    Help  = "Controls default value of network onboard ethernet controller"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - network disabled, 1 - network enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_NETWORK_WIRELESS_LAN"
+    Value  = "1"
+    Help  = "Controls default value of network wireless LAN support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - network disabled, 1 - network enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_HTTPS_BOOT"
+    Value  = "0"
+    Help  = "Controls default value of network https boot support"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - network disabled, 1 - network enabled"
+End
+
+ELINK
+    Name  = "$(Lenovo_Devices_DIR)/Devices_FormSet.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "$(Lenovo_Devices_DIR)/NetworkSetup.sd"
+#    Parent  = "SETUP_DEFINITIONS"
+#    InvokeOrder = AfterParent
+#    Token = "LEM_NetworkSetup_Support" "=" "1"
+#End
+
+ELINK
+    Name  = "$(Lenovo_Devices_DIR)/Devices_FormSet.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiNetworkPkg/UefiNetworkStack/Common/TlsAuthConfigDxe/TlsAuthConfigDxeStrings.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+    Token = "LEM_NetworkSetup_Support" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_PXE_OPROM_POLICY"
+    Value  = "$(CSMSETUP_LEGACY_ONLY_OPROMS)"
+    Help  = "Lenovo override the token to meet the LENOVO setup layout spcification"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+    Token = "CSM_SUPPORT" "=" "1"
+    Token = "LEM_NetworkSetup_Support" "=" "1"
+End
+
+TOKEN
+	Name  = "NETWORKSTACK_IPV4_PXE_SUPPORT"
+	Value  = "1"
+	Help  = "Lenovo override the token to meet the LENOVO setup layout specification"
+	TokenType = Boolean
+	TargetH = Yes
+	Token = "LEM_NetworkSetup_Support" "=" "1"	
+End
+
+#TOKEN
+#	Name  = "NETWORKSTACK_IPV4_PXE_SUPPORT"
+#	Value  = "1"
+#	Help  = "Lenovo override the token to meet the LENOVO setup layout specification"
+#	TokenType = Boolean
+#	TargetH = Yes
+#	Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "1"	
+#End
+
+
+TOKEN
+	Name  = "NETWORKSTACK_IPV6_PXE_SUPPORT"
+	Value  = "1"
+	Help  = "Lenovo override the token to meet the LENOVO setup layout specification"
+	TokenType = Boolean
+	TargetH = Yes
+	Token = "LEM_NetworkSetup_Support" "=" "1"
+End
+
+#TOKEN
+#	Name  = "NETWORKSTACK_IPV6_PXE_SUPPORT"
+#	Value  = "1"
+#	Help  = "Lenovo override the token to meet the LENOVO setup layout specification"
+#	TokenType = Boolean
+#	TargetH = Yes
+#	Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "1"
+#End
+
+
+
+TOKEN
+    Name  = "LEM_NETWORK_WLAN_PXE_BOOT_SUPPORT"
+    Value  = "0"
+    Help  = "Select whether to load Wireless LAN UNDI Driver to support Wieless LAN PXE Boot / Https boot."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_NETWORK_WLAN_PXE_BOOT_SUPPORT"
+    Value  = "0"
+    Help  = "Select whether to load Wireless LAN UNDI Driver to support Wieless LAN PXE Boot / Https boot."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "0 - disabled, 1 - enabled"
+    Token = "LEM_SETUP_DEFAULT_NETWORK_WIRELESS_LAN" "=" "0"
+End
+
+TOKEN
+    Name  = "NWSTACK_DEFAULT_VALUE"
+    Value  = "1"
+    Help  = "Lenovo override the token to meet the LENOVO setup layout specification"
+    TokenType = Boolean
+    TargetH = Yes
+    #Token = "LEM_NetworkSetup_Support" "=" "1"
+End
+
+TOKEN
+    Name = "RT_ACCESS_FOR_EFIVARSTORE"
+    Value = "1"
+    Help = "Add Runtime attribute to the NetworkStackVar to make it access during runtime"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LEM_NetworkSetup_Support" "=" "1"
+End

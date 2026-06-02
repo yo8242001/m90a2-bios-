@@ -1,0 +1,33 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = LEMBoardIdsSmmLibNull
+MODULE_TYPE = BASE
+LIBRARY_CLASS = LEMBoardIdsLib | DXE_SMM_DRIVER SMM_CORE
+
+[Sources]
+  LEMBoardIdsLibNull.c
+
+[LibraryClasses]
+  DebugLib
+  OemBoardIdLib  #EIP567015 [USI][Lenovo-AIO][M90a-2][Internal]LEM OEM porting - PART2.
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec

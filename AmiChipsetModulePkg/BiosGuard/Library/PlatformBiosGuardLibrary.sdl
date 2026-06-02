@@ -1,0 +1,75 @@
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_LIBRARY_SUPPORT"
+  Value  = "1"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+End
+
+TOKEN
+    Name  = "BIOSGUARD_FLASH_CONTROL_SUPPORT"
+    Value  = "0"
+    Help  = "Enable the Bgt runtime flash control support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+  Name  = "AmiBiosGuardMiscLib"
+  File  = "AmiBiosGuardMiscLib/AmiBiosGuardMiscLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+INFComponent
+  Name  = "BgtCheckMeStateLib"
+  File  = "BgtCheckMeStateLib/BgtCheckMeStateLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+INFComponent
+  Name  = "BiosGuardNvsLib"
+  File  = "BiosGuardNvsLib/BiosGuardNvsLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+INFComponent
+  Name  = "BiosGuardPeiApRecoveryCapsuleLib"
+  File  = "BiosGuardPeiApRecoveryCapsuleLib/BiosGuardPeiApRecoveryCapsuleLib.inf"
+  Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+  Class  = "AmiBiosGuardMiscLib"
+  Instance  = "AmiChipsetModulePkg.AmiBiosGuardMiscLib"
+End
+
+LibraryMapping
+  Class  = "BgtCheckMeStateLib"
+  Instance  = "AmiChipsetModulePkg.BgtCheckMeStateLib"
+End
+
+LibraryMapping
+  Class  = "BiosGuardNvsLib"
+  Instance  = "AmiChipsetModulePkg.BiosGuardNvsLib"
+End
+
+LibraryMapping
+  Class  = "BiosGuardPeiApRecoveryCapsuleLib"
+  Instance  = "AmiChipsetModulePkg.BiosGuardPeiApRecoveryCapsuleLib"
+  ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "BgtFlashControlLib"
+    File  = "BgtFlashControlLib/BgtFlashControlLib.inf"
+    Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "AmiChipsetModulePkg.BgtFlashControlLib"
+    Override = "AmiModulePkg.BiosGuardSecSMIFlash"
+    Token = "BIOSGUARD_FLASH_CONTROL_SUPPORT" "=" "1"
+End

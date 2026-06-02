@@ -1,0 +1,64 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010015
+  BASE_NAME                      = SmartUsbProtection
+  FILE_GUID                      = 09EB7679-2152-47f3-B832-EE9B947B29F5
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  PI_SPECIFICATION_VERSION       = 0x00010014
+  ENTRY_POINT                    = SmartUsbProtectionEntry
+  
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+# 
+
+[Sources]  
+  SmartUsbProtection.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  LenovoPkg/LenovoPkg.dec
+    
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  
+[Protocols]
+  gEfiUsbProtocolGuid  
+  gAmiUsbSmmProtocolGuid
+  
+[Depex]
+  gEfiSmmBase2ProtocolGuid       AND
+  gEfiSmmSwDispatch2ProtocolGuid AND
+  gFlashSmmProtocolGuid          AND
+  gAmiUsbSmmProtocolGuid         
+  

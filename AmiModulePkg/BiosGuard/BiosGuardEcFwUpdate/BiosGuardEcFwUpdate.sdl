@@ -1,0 +1,47 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name:	BiosGuardMeud.sdl
+#
+# Description: SDL file for BiosGuardMeud
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+     Name = "BIOS_GUARD_ECFW_UPDATE_SUPPORT"
+     Value = "0"
+     TokenType = Boolean
+     TargetMAK = Yes
+     TargetH = Yes
+     Master = Yes
+     Help = "Main switch to enable BiosGuard EC Firmware update support in Project"
+End
+
+TOKEN
+        Name = "EC_FIRMWARE_BIN_SIZE"
+        Value = "0x40000"
+        Help = "Third party firmware size"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name = "EC_FIRMWARE_BIN_PATH"
+        Value = "$(BIOS_GUARD_ECFW_UPDATE_PATH)$(PATH_SLASH)DummyEcFw.bin"
+        TokenType = Expression
+        TargetMAK = Yes
+End
+
+PATH
+        Name  = "BIOS_GUARD_ECFW_UPDATE_PATH"
+End
+

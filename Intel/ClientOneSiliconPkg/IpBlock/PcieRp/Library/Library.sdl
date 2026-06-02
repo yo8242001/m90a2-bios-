@@ -1,0 +1,41 @@
+TOKEN
+    Name  = "PcieRp_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PcieRp Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BasePcieHelperLib"
+    File  = "BasePcieHelperLib/BasePcieHelperLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "BasePcieHelperLib"
+    Instance  = "ClientOneSiliconPkg.BasePcieHelperLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchPcieRpLib"
+    File  = "PeiDxeSmmPchPcieRpLib/PeiDxeSmmPchPcieRpLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchPcieRpLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchPcieRpLib"
+End
+
+INFComponent
+    Name  = "PeiPcieRpLib"
+    File  = "PeiPcieRpLib/PeiPcieRpLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPcieRpLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieRpLib"
+    ModuleTypes  = "PEIM"
+End

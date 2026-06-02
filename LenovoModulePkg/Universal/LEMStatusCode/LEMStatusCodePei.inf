@@ -1,0 +1,52 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#  
+##{{4219A5FB-4519-4b85-B830-91EE29449EA3}}
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LemStatusCodePeiLib
+  FILE_GUID                      = 4219A5FB-4519-4b85-B830-91EE29449EA3
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  LIBRARY_CLASS                  = LemStatusCodePeiLib
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  LEMStatusCode.h
+  LEMStatusCodeMapPei.c
+  LEMStatusCodeCommon.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  OEMEMLib
+  LnvBeepLib
+
+[Protocols]
+
+[Guids]
+

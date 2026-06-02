@@ -1,0 +1,62 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemDxe
+  FILE_GUID                      = 11CAA2F5-4552-4AC3-95D0-8B5DB1FF6D4F
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = OemDxeInit
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  HOB Guid C Name: gEfiHtBistHobGuid Hob Type: GUID_EXTENSION
+#
+
+[Sources]
+  OemDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec       
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec   
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec  
+  LenovoPkg/LenovoPkg.dec	##EIP567526 [USI][Lenovo-AIO][M90a-2]In BIOS Setup Menu,the EC Version is wrong. +
+  ClientOneSiliconPkg/SiPkg.dec ##EIP569649 [USI][Lenovo-AIO][M90a-2] CardReader item displays by actual connecting. ++
+  RocketLakePlatSamplePkg/PlatformPkg.dec     ##EIP578283 [Lenovo][USI][M90a-2] TXT - system reboot when doing SENTER ++
+  RocketLakeBoardPkg/BoardPkg.dec #EIP599568 [USI][Lenovo-AIO][M90a-2] CML_S CPU, C State Support will be limited to C7 or below.++
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  DEFINE MDE = $(WORKSPACE)/MdePkg/Library
+  PciLib|$(MDE)/BasePciLibPciExpress/BasePciLibPciExpress.inf
+  AmiDxeLib 
+  AmiCspLib 
+  PchInfoLib
+  CpuPlatformLib #EIP599568 [USI][Lenovo-AIO][M90a-2] CML_S CPU, C State Support will be limited to C7 or below.++
+  
+[Protocols]
+  gEfiPciIoProtocolGuid
+  gEfiBootScriptSaveGuid 
+  gEfiDiskInfoProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gAmiSmbiosProtocolGuid        #EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error.+
+
+
+[Pcd]
+  gLenovoPkgTokenSpaceGuid.LnvRequirePswAtReadyToBootEnterMebx #EIP579007 & EIP579011  [USI][Lenovo-AIO][M90a-2] Set SVP or SMP, input Ctrl+P and can't show BIOS password message box. & Set SVP & POP, input Ctrl+P and input POP into Mebx menu. 
+  
+[Guids]  
+  gLenovoPkgTokenSpaceGuid	#EIP579007 & EIP579011  [USI][Lenovo-AIO][M90a-2] Set SVP or SMP, input Ctrl+P and can't show BIOS password message box. & Set SVP & POP, input Ctrl+P and input POP into Mebx menu. 
+  gLenovoGlobalVariableGuid		##EIP567526 [USI][Lenovo-AIO][M90a-2]In BIOS Setup Menu,the EC Version is wrong. +
+  gAmiSmbiosDynamicDataGuid     #EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error.+
+  gAmiSmbiosNvramGuid           #EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error.+
+  gCpuSetupVariableGuid         #EIP578283 [Lenovo][USI][M90a-2] TXT - system reboot when doing SENTER ++
+  gPchSetupVariableGuid	##EIP604426 [USI][Lenovo-AIO][M90a-2]"WMI command to disable the camera" test fail. ++
+[Depex]
+  BEFORE gAmiDxeNbGuid
+

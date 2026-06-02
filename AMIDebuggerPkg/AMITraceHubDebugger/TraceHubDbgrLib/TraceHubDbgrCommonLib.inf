@@ -1,0 +1,64 @@
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************
+
+## @file TraceHubDbgrLib.inf
+#  INF Component of AmiTraceHub Debugger Lib 
+##
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = TraceHubDbgrCommonLib
+MODULE_TYPE = BASE
+LIBRARY_CLASS = TraceHubDbgrCommonLib
+FILE_GUID = 3DDDC784-CFA2-4AFB-A144-D86D9FC83DF8
+
+[Sources]
+TraceHubDbgrCommonLib.c
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+BaseLib
+BaseMemoryLib
+#UefiLib
+DebugLib
+DebugSupportLib
+
+[Pcd]
+gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress  ## CONSUMES
+  
+[Guids]
+gEfiEventLegacyBootGuid                         ## CONSUMES
+gEfiEventReadyToBootGuid                        ## CONSUMES
+
+[Protocols]
+gPcdProtocolGuid 
+
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************

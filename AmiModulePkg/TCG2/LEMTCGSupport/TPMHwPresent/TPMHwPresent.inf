@@ -1,0 +1,43 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TPMHwPresent
+  FILE_GUID                      = 2D07DCE9-CF98-408f-A13C-20E41746AE95
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A       
+  ENTRY_POINT                    = CheckTPMHwPresentEntry     
+  
+[Sources]
+  TPMHwPresent.c
+  TPMHwPresent.h
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiTcgPkg/AmiTcgPkg.dec
+  LenovoPkg/LenovoPkg.dec
+  OemPkg/OemPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiDxeLib
+  BaseCrbLibDxe
+  BaseTisLib20
+  BaseAmiTcmlib
+  Lentcglib
+  LEMBSPLib
+  PttHeciLib
+  
+[Guids]
+  gEfiEndOfDxeEventGroupGuid
+  gLenovoGlobalVariableGuid
+  gTpm20HobGuid
+
+[Protocols]
+  gRomHoleReplacementProtocolGuid
+
+[Depex.common.DXE_DRIVER]
+  TRUE

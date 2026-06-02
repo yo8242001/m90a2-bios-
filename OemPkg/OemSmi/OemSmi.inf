@@ -1,0 +1,54 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  VERSION_STRING                 = 1.0
+  BASE_NAME                      = OemSmi
+  FILE_GUID                      = A9B54638-4F79-4369-BCA3-44B2B593ACB8
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = OemSmiEntry
+
+[Sources]
+  OemSmi.c
+  IntelCoolEngine.c                         #EIP581809 
+
+[Packages]
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec	    #EIP581809
+  RocketLakePlatSamplePkg/PlatformPkg.dec   #EIP581809
+  OemPkg/OemPkg.dec                         #EIP581809
+  AmiCpuModulePkg/AmiCpuModulePkg.dec       #EIP581809
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  SmmServicesTableLib
+  SbGetSetupData
+  AmiDxeLib
+  AmiCspLib
+  TimerLib 
+  IoLib
+  
+[Protocols]
+  gEfiSmmPowerButtonDispatchProtocolGuid        
+  gEfiSmmPowerButtonDispatch2ProtocolGuid   
+  gEfiSmmSxDispatch2ProtocolGuid     
+  gEfiSmmSwDispatch2ProtocolGuid
+  gEfiSmmAccess2ProtocolGuid
+  gEfiSmmBase2ProtocolGuid  
+  gOemSetupGuid                              #EIP581809
+  gEfiSmmVariableProtocolGuid                #EIP581809 
+  gPlatformNvsAreaProtocolGuid               #EIP581809
+  gOemCpuSetupGuid                           #EIP581809 
+  
+[Pcd]
+  gSiPkgTokenSpaceGuid.PcdMchBaseAddress     #EIP581809 
+  
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmPowerButtonDispatch2ProtocolGuid AND
+  gEfiSmmSxDispatch2ProtocolGuid AND
+  gEfiSmmSwDispatch2ProtocolGuid AND
+  gEfiSmmAccess2ProtocolGuid

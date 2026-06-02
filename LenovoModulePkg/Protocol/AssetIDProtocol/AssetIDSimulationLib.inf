@@ -1,0 +1,58 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+  INF_VERSION                     = 0x00010005
+  BASE_NAME                       = AssetIDSimulationLib
+  FILE_GUID                       = b188c0bf-d38a-48f2-806b-8a00cd595a2b
+  MODULE_TYPE                     = BASE
+  VERSION_STRING                  = 1.0
+  LIBRARY_CLASS                   = AssetIDSimulationLib  
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 
+#
+      
+[Sources]
+  AssetIDSimulationLib.h
+  AssetIDSimulationLib.c  
+    
+[Packages]      
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  LenovoPkg/LenovoPkg.dec
+        
+[LibraryClasses]
+  AESEncryptionLib
+  
+[Guids]
+  gAssetIDBlock6DataGuid
+  gAssetIDBlock7DataGuid
+  
+
+  

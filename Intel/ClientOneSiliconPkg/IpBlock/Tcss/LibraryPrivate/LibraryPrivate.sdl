@@ -1,0 +1,111 @@
+TOKEN
+    Name  = "Tcss_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Tcss LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeTcssInitLib"
+    File  = "DxeTcssInitLib/DxeTcssInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "DxeTcssInitLibNull"
+    File  = "DxeTcssInitLibNull/DxeTcssInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeTcssInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeTcssInitLibNull"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiDpInPolicyLib"
+    File  = "PeiDpInPolicyLibNull/PeiDpInPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiDpInPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiDpInPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiTcssPmcLib"
+    File  = "PeiDxeSmmTcssPmcLib/PeiDxeSmmTcssPmcLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TcssPmcLib"
+    Instance  = "ClientOneSiliconPkg.PeiTcssPmcLib"
+End
+
+INFComponent
+    Name  = "PeiTcssInitLib"
+    File  = "PeiTcssInitLib/PeiTcssInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "RklCpu_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "PeiTcssInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiTcssInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "RklCpu_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiTcssInitLibNull"
+    File  = "PeiTcssInitLibNull/PeiTcssInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "RklCpu_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiTcssInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiTcssInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "RklCpu_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiTcssPmcLib"
+    File  = "PeiTcssPmcLib/PeiTcssPmcLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiTcssPmcLibNull"
+    File  = "PeiTcssPmcLibNull/PeiTcssPmcLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TcssPmcLib"
+    Instance  = "ClientOneSiliconPkg.PeiTcssPmcLib"
+End
+
+INFComponent
+    Name  = "PeiTcssPolicyLib"
+    File  = "PeiTcssPolicyLib/PeiTcssPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiTcssPolicyLibNull"
+    File  = "PeiTcssPolicyLibNull/PeiTcssPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiTcssPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiTcssPolicyLibNull"
+    ModuleTypes  = "PEIM"
+End

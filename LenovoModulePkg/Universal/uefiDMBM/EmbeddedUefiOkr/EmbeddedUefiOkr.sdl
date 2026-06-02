@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "Embedded_Uefi_Okr_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Embedded Uefi Okr support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "Embedded_Uefi_Okr_DIR"
+End
+
+INFComponent
+    Name  = "EmbeddedUefiOkrProtocol"
+    File  = "EmbeddedUefiOkrProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "EmbeddedUefiOkr"
+    File  = "EmbeddedUefiOkr.inf"
+    ModuleTypes  = "USER_DEFINED"
+    Package  = "LenovoModulePkg"
+End
+
+FFS_FILE
+    Name = "EmbeddedUefiOkr"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "LenovoModulePkg.EmbeddedUefiOkr"
+    Rule_Override = "BINARY"
+End

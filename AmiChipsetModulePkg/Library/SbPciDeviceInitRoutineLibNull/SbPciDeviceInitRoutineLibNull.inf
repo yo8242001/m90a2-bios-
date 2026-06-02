@@ -1,0 +1,26 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SbPciDeviceInitRoutineLibNull
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SbPciDeviceInitRoutineLib|DXE_DRIVER
+
+[Sources]
+  SbPciDeviceInitRoutineLibNull.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  AmiPciBusLib
+  
+[Pcd]
+
+[Protocols]
+  gAmiBoardPciInitProtocolGuid

@@ -1,0 +1,58 @@
+##EIP495001 [USI][Lenovo-AIO][M90a] Add support RAID function. >>*
+TOKEN
+	Name  = "OemRaidDriver_SUPPORT"
+	Value  = "0"
+	Help  = "For OEM to replace SATA raid UFEI driver/Legacy option ROM"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+##EIP495001 [USI][Lenovo-AIO][M90a] Add support RAID function. <<*
+
+TOKEN
+    Name  = "RaidDriver_SUPPORT"    # Disable CRB raid driver(Replace by OemRaidDriver_SUPPORT)
+	Value  = "0"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+#EIP487148 [USI][Lenovo-AIO][M90a] Intel RST ROM for M90a power on BIOS. >>*
+PCIDEVICE #Override SATA Raid Option ROM
+    Title  = "SATA Controller"
+    Parent  = "PciRoot"
+    Attribute  = "0x0"
+    Dev_type  = "PciDevice"
+    Dev  = 017h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLdeviceName  = "SATA"
+#    ROMFile  = "AmiChipsetModulePkg/LegacyRom/Raid/RaidOrom.bin"
+    ROMFile  = "OemPkg/OemBins/OemRaidDriver/RaidOrom_M90a.bin" #Replace with OEM option ROM
+    IntA =  LNKA; 16
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    OptionROM = Yes
+    ROMMain = No
+    SuppressDeviceGeneration = Yes
+    LegacyRom = Yes
+    FFSFileName  = "ROM Storage"
+    ROMSectionGuid  = "d46346ca-82a1-4cde-9546-77c86f893888"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+#EIP487148 [USI][Lenovo-AIO][M90a] Intel RST ROM for M90a power on BIOS. <<*
+
+INFComponent
+	Name = "RaidDriver"
+	File = "RaidDriver.inf"
+	Package = "OemPkg"
+	ModuleTypes = "UEFI_DRIVER"
+End
+
+FFS_FILE
+    Name  = "RaidDriver"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "OemPkg.RaidDriver"
+    Rule_Override = "EfiBinary"
+End

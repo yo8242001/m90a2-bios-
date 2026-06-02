@@ -1,0 +1,12 @@
+#define GPNV_RTC_READ_HOOK_LIST @elink(GPNV_RTC_READ_HOOK, "@Child", "", "")
+
+#if (CUSTOM_EVENT_TYPE_STRINGS == 1)
+#define EVENT_LOG_CUSTOM_STRING_FUNCTIONS_LIST @elink(EVENT_LOGS_CUSTOM_STRING_FUNCTIONS, "@Child", "", "")
+#endif
+
+#if (OEM_SMBIOS_ERROR_LOGGING == 1)
+#define OEM_ERROR_OPERATION_TABLE @elink(OEM_ERROR_OPERATION_LOOKUP_TABLE, "@Child", "", "")
+#define OEM_SUB_CLASS_TABLE @elink(OEM_SUBCLASS_LOOKUP_TABLE, "@Child", "", "")
+#endif
+
+ 

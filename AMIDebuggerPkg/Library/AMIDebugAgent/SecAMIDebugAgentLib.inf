@@ -1,0 +1,57 @@
+//***********************************************************************
+//*                                                                     *
+//*                  Copyright (c) 1985-2020, AMI.                      *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SecAMIDebugAgentLib
+  FILE_GUID                      = 70F7FA89-6A52-4c2b-B23A-8DF113E1898C
+  MODULE_TYPE                    = SEC
+  VERSION_STRING                 = 0.1
+  LIBRARY_CLASS                  = DebugAgentLib|SEC
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Binaries.Ia32]
+  BIN | SecAMIDebugAgent/SecAMIDebugAgentLib.lib|*|*|MYTOOLS
+  BIN | SecAMIDebugAgent/SecAMIDebugAgentLib.lib|*|*|MSFT
+  BIN | SecAMIDebugAgent/SecAMIDebugAgentVS2015Lib.lib|*|*|VS2015
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  UefiCpuPkg/UefiCpuPkg.dec
+  AMIDebuggerPkg/AMIDebuggerPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  IoLib
+  HobLib
+  PcdLib
+  LocalApicLib
+  DebugLib
+[Guids]
+
+[Ppis]
+  gEfiVectorHandoffInfoPpiGuid                 
+
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdFSBClock                                  ## CONSUMES
+  gEfiAMIDebugRxPkgTokenSpaceGuid.PcdExceptionsIgnoredByDebugger  		## CONSUMES
+  
+//***********************************************************************
+//*                                                                     *
+//*                  Copyright (c) 1985-2020, AMI.                      *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************

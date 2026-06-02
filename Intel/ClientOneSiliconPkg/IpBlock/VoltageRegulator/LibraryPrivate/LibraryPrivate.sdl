@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "VoltageRegulator_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling VoltageRegulator LibraryPrivate RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiVrLib"
+    File  = "PeiVrLib/PeiVrLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiVrLib"
+    Instance  = "ClientOneSiliconPkg.PeiVrLib"
+    ModuleTypes  = "PEIM"	
+End
+
+INFComponent
+    Name  = "PeiVrPolicyLib"
+    File  = "PeiVrPolicyLib/PeiVrPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiVrPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiVrPolicyLib"
+    ModuleTypes  = "PEIM"	
+End

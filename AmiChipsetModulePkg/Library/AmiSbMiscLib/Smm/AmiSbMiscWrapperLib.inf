@@ -1,0 +1,27 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSbMiscWrapperSmmLib
+  FILE_GUID                      = e2a16653-aed2-453d-845d-b305fa7de198
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiSbMiscWrapperLib|DXE_SMM_DRIVER
+
+[Sources]
+  AmiSbMiscWrapperLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  IoLib
+  PcdLib
+  BaseLib
+  AmiChipsetIoLib
+  HobLib
+  DebugLib
+  AmiCspSmmServicesLib
+

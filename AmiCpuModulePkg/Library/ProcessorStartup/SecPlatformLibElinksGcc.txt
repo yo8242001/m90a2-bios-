@@ -1,0 +1,44 @@
+.title SecCoreLGcc.S -- KERNEL TABLES / PROCEDURES
+
+#include <SecCoreGcc.h>
+.INCLUDE "mbiosequGcc.equ"
+.INCLUDE "mbiosmacGcc.inc"
+
+#---------------------------------------------------------------------------
+# EXTERNS USED
+#---------------------------------------------------------------------------
+@Elink(SecPlatformLibEntry,"ASM_GLOBAL @Child","%n","")
+@Elink(SECCoreAtPowerOn,"ASM_GLOBAL @Child","%n","")
+@Elink(BeforeSECEntry,"ASM_GLOBAL @Child","%n","")
+
+#---------------------------------------------------------------------------
+#GLOBAL USED
+#---------------------------------------------------------------------------
+#ASM_GLOBAL   ASM_PFX((@Child)End)
+@Elink(SecPlatformLibEntry,"ASM_GLOBAL ASM_PFX(@trim(@Child)End)","%n","")
+@Elink(SECCoreAtPowerOn,"ASM_GLOBAL ASM_PFX(@trim(@Child)End)","%n","")
+@Elink(BeforeSECEntry,"ASM_GLOBAL ASM_PFX(@trim(@Child)End)","%n","")
+
+#---------------------------------------------------------------------------
+# SEGMENTS USED
+#---------------------------------------------------------------------------
+.text
+
+#First elink
+ASM_GLOBAL ASM_PFX(SecPlatformLibEntry)
+ASM_PFX(SecPlatformLibEntry):
+@Elink(SecPlatformLibEntry,"  mBODY_JMP_PROC_NEAR 0FFFFh, @Child","%n","")
+mEND_PROC_WITH_JMP_NEAR SecPlatformLibEntry
+
+#Second elink
+ASM_GLOBAL ASM_PFX(SECCoreAtPowerOn)
+ASM_PFX(SECCoreAtPowerOn):
+@Elink(SECCoreAtPowerOn,"  mBODY_JMP_PROC_NEAR 0FFFFh, @Child","%n","")
+mEND_PROC_WITH_JMP_NEAR SECCoreAtPowerOn
+
+#Third elink
+ASM_GLOBAL ASM_PFX(BeforeSECEntry)
+ASM_PFX(BeforeSECEntry):
+@Elink(BeforeSECEntry,"  mBODY_JMP_PROC_NEAR 0FFFFh, @Child","%n","")
+mEND_PROC_WITH_JMP_NEAR BeforeSECEntry
+

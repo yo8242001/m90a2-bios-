@@ -1,0 +1,33 @@
+TOKEN
+	Name  = "TSE_INTERFACES_USED_ON_LEM_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+    Name  = "TSE_INTERFACES_USED_ON_LEM_DIR"
+End
+
+ELINK
+    Name  = "$(TSE_INTERFACES_USED_ON_LEM_DIR)/TseInterfacesUsedOnLEMProtocol.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "$(TSE_INTERFACES_USED_ON_LEM_DIR)/TseKeyTimer.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InstallTseInterfacesUsedOnLEMProtocol,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gTseInterfacesUsedOnLEMProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End

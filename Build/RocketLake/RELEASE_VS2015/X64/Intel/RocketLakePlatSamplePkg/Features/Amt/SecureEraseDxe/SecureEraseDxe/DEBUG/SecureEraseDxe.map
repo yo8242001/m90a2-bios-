@@ -1,0 +1,444 @@
+ SecureEraseDxe
+
+ Timestamp is 69fc3093 (Thu May  7 14:26:27 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001d4H .text                   CODE
+ 0001:000001d4 000078c9H .text$mn                CODE
+ 0002:00000000 000002b0H .data                   DATA
+ 0002:000002b0 000008f0H .rdata                  DATA
+ 0002:00000ba0 00000c10H .bss                    DATA
+ 0002:000017b0 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000003f0H .pdata                  DATA
+ 0004:00000000 0000045cH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       InternalMemZeroMem         0000000000000280     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000020       InternalMemCopyMem         00000000000002a0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000060       InternalMemSetMem16        00000000000002e0     BaseMemoryLibRepStr:SetMem16.obj
+ 0001:00000080       InternalMemSetMem          0000000000000300     BaseMemoryLibRepStr:SetMem.obj
+ 0001:000000a0       InternalMemSetMem64        0000000000000320     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000c0       InternalMemSetMem32        0000000000000340     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000000e0       CpuPause                   0000000000000360     BaseLib:CpuPause.obj
+ 0001:000000f0       AsmReadTsc                 0000000000000370     BaseLib:ReadTsc.obj
+ 0001:00000100       AsmWbinvd                  0000000000000380     BaseLib:Wbinvd.obj
+ 0001:00000110       EnableInterrupts           0000000000000390     BaseLib:EnableInterrupts.obj
+ 0001:00000120       DisableInterrupts          00000000000003a0     BaseLib:DisableInterrupts.obj
+ 0001:00000130       AsmReadEflags              00000000000003b0     BaseLib:ReadEflags.obj
+ 0001:00000140       AsmCpuidEx                 00000000000003c0     BaseLib:CpuIdEx.obj
+ 0001:00000170       AsmCpuid                   00000000000003f0     BaseLib:CpuId.obj
+ 0001:000001a0       AsmReadCr0                 0000000000000420     BaseLib:ReadCr0.obj
+ 0001:000001b0       AsmWriteCr0                0000000000000430     BaseLib:WriteCr0.obj
+ 0001:000001c0       AsmWriteCr4                0000000000000440     BaseLib:WriteCr4.obj
+ 0001:000001d0       AsmReadCr4                 0000000000000450     BaseLib:ReadCr4.obj
+ 0001:000001d4       _ModuleEntryPoint          0000000000000454 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000001e8       ProcessLibraryConstructorList 0000000000000468 f   SecureEraseDxe:AutoGen.obj
+ 0001:00000388       ProcessModuleEntryPointList 0000000000000608 f   SecureEraseDxe:AutoGen.obj
+ 0001:0000050c       EraseDevices               000000000000078c f   SecureEraseDxe:SecureErase.obj
+ 0001:00000924       SecureEraseOnReadyToBoot   0000000000000ba4 f   SecureEraseDxe:SecureErase.obj
+ 0001:0000094c       SecureEraseNotificationEvent 0000000000000bcc f   SecureEraseDxe:SecureErase.obj
+ 0001:00000990       SetSecureEraseConsoleMode  0000000000000c10 f   SecureEraseDxe:Ui.obj
+ 0001:00000c74       PopupHddPasswordInputWindows 0000000000000ef4 f   SecureEraseDxe:Ui.obj
+ 0001:00000e68       AlocateFilledLine          00000000000010e8 f   SecureEraseDxe:Ui.obj
+ 0001:00000ebc       PreserveConsoleMode        000000000000113c f   SecureEraseDxe:Ui.obj
+ 0001:00000ef4       RestoreConsoleMode         0000000000001174 f   SecureEraseDxe:Ui.obj
+ 0001:00000f50       CreateRedYellowStripe      00000000000011d0 f   SecureEraseDxe:Ui.obj
+ 0001:00000fb0       OutputString               0000000000001230 f   SecureEraseDxe:Ui.obj
+ 0001:0000102c       ClearScreen                00000000000012ac f   SecureEraseDxe:Ui.obj
+ 0001:000013a8       ProgressBarDialog          0000000000001628 f   SecureEraseDxe:Ui.obj
+ 0001:000015ac       SimulateSecureEraseDone    000000000000182c f   SecureEraseDxe:SimulatedSecureErase.obj
+ 0001:000016d8       GetHddIdentifyData         0000000000001958 f   SecureEraseDxe:AtaSecureErase.obj
+ 0001:00001790       SendHddUnlockCommand       0000000000001a10 f   SecureEraseDxe:AtaSecureErase.obj
+ 0001:000018a4       SendEraseCommand           0000000000001b24 f   SecureEraseDxe:AtaSecureErase.obj
+ 0001:000019bc       SendSecureEraseCommands    0000000000001c3c f   SecureEraseDxe:AtaSecureErase.obj
+ 0001:00001adc       EraseAtaDevice             0000000000001d5c f   SecureEraseDxe:AtaSecureErase.obj
+ 0001:00002398       NvmeOpalDiskUpdateStatus   0000000000002618 f   SecureEraseDxe:NvmeSecureErase.obj
+ 0001:00002960       NvmeIdentifyController     0000000000002be0 f   SecureEraseDxe:NvmeSecureErase.obj
+ 0001:00002a18       NvmeFormatNvmCommand       0000000000002c98 f   SecureEraseDxe:NvmeSecureErase.obj
+ 0001:00002afc       EraseNvmeDevice            0000000000002d7c f   SecureEraseDxe:NvmeSecureErase.obj
+ 0001:00002dec       UnicodeSPrint              000000000000306c f   BasePrintLib:PrintLib.obj
+ 0001:00002e1c       BasePrintLibFillBuffer     000000000000309c f   BasePrintLib:PrintLibInternal.obj
+ 0001:00002e50       BasePrintLibSPrintMarker   00000000000030d0 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00003b28       BasePrintLibSPrint         0000000000003da8 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00003b4c       GetPiPcdProtocol           0000000000003dcc f   DxePcdLib:DxePcdLib.obj
+ 0001:00003b88       GetPcdProtocol             0000000000003e08 f   DxePcdLib:DxePcdLib.obj
+ 0001:00003bc4       InternalAllocatePool       0000000000003e44 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00003bf4       AllocateZeroPool           0000000000003e74 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00003c20       StrnLenS                   0000000000003ea0 f   BaseLib:SafeString.obj
+ 0001:00003c54       AsciiStrCpyS               0000000000003ed4 f   BaseLib:SafeString.obj
+ 0001:00003cd8       UnicodeStrToAsciiStrS      0000000000003f58 f   BaseLib:SafeString.obj
+ 0001:00003d5c       EfiGetSystemConfigurationTable 0000000000003fdc f   UefiLib:UefiLib.obj
+ 0001:00003dbc       UefiLibGetStringWidth      000000000000403c f   UefiLib:Console.obj
+ 0001:00003e64       CreatePopUp                00000000000040e4 f   UefiLib:Console.obj
+ 0001:00004320       GetHobList                 00000000000045a0 f   DxeHobLib:HobLib.obj
+ 0001:00004350       GetFirstGuidHob            00000000000045d0 f   DxeHobLib:HobLib.obj
+ 0001:0000439c       InternalAcpiDelay          000000000000461c f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:000043fc       GetRsePasswordV2           000000000000467c f   DxeAmtHeciLib:DxeAmtHeciLib.obj
+ 0001:00004510       OpalUtilRevert             0000000000004790 f   TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0001:00004680       OpalUtilUpdateGlobalLockingRange 0000000000004900 f   TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0001:00004790       OpalUtilGetMsid            0000000000004a10 f   TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0001:00004838       OpalUtilGetDataRemovalMechanismLists 0000000000004ab8 f   TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0001:00004950       GetRevertTimeOut           0000000000004bd0 f   TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0001:00004a34       OpalTrustedSend            0000000000004cb4 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00004ae0       OpalTrustedRecv            0000000000004d60 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00004c18       OpalPerformMethod          0000000000004e98 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00004d04       OpalStartSession           0000000000004f84 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00004e24       OpalEndSession             00000000000050a4 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00004fe8       OpalGetMsid                0000000000005268 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00005400       OpalPyrite2GetActiveDataRemovalMechanism 0000000000005680 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:000057b0       OpalPyrite2AdminRevert     0000000000005a30 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:0000590c       OpalSetPassword            0000000000005b8c f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:000059e4       OpalUpdateGlobalLockingRange 0000000000005c64 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00005c2c       OpalGetSupportedAttributesInfo 0000000000005eac f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00006044       OpalGetLockingInfo         00000000000062c4 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:00006100       OpalGetFeatureDescriptor   0000000000006380 f   TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0001:000061d8       LnvHardDiskPasswordEncryptioin 0000000000006458 f   LnvHddSecurityDxeLib:LnvHddSecurityLibDxe.obj
+ 0001:0000636c       TcgInitTcgCreateStruct     00000000000065ec f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:000063c0       TcgStartComPacket          0000000000006640 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:0000640c       TcgStartPacket             000000000000668c f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:0000653c       TcgStartSubPacket          00000000000067bc f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:0000664c       TcgEndSubPacket            00000000000068cc f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:0000674c       TcgEndPacket               00000000000069cc f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006774       TcgEndComPacket            00000000000069f4 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:000067d0       TcgAddRawTokenData         0000000000006a50 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:000069f8       TcgAddAtom                 0000000000006c78 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006b6c       TcgAddInteger              0000000000006dec f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006bb4       TcgAddUINT8                0000000000006e34 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006bb4       TcgAddBOOLEAN              0000000000006e34 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006be4       TcgAddTcgUid               0000000000006e64 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006c20       TcgAddStartList            0000000000006ea0 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006c4c       TcgAddEndList              0000000000006ecc f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006c78       TcgAddStartName            0000000000006ef8 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006ca4       TcgAddEndName              0000000000006f24 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006cd0       TcgInitTcgParseStruct      0000000000006f50 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006d70       TcgGetNextToken            0000000000006ff0 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00006f64       TcgGetAtomInfo             00000000000071e4 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:0000706c       TcgGetTokenUINT64          00000000000072ec f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00007124       TcgGetNextUINT8            00000000000073a4 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00007178       TcgGetNextUINT32           00000000000073f8 f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:000071cc       TcgGetNextTcgUid           000000000000744c f   TcgStorageCoreLib:TcgStorageCore.obj
+ 0001:00007260       TcgStartMethodCall         00000000000074e0 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:000072f0       TcgStartParameters         0000000000007570 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:00007318       TcgEndParameters           0000000000007598 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:00007340       TcgEndMethodCall           00000000000075c0 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:000073e0       TcgGetMethodStatus         0000000000007660 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:000074f8       TcgCreateStartSession      0000000000007778 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:000076a8       TcgParseSyncSession        0000000000007928 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:00007868       TcgStartMethodSet          0000000000007ae8 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:000078f0       TcgEndMethodSet            0000000000007b70 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:00007934       TcgCreateSetCPin           0000000000007bb4 f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:000079dc       TcgGetFeature              0000000000007c5c f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0001:00007a5c       TcgIsProtocolSupported     0000000000007cdc f   TcgStorageCoreLib:TcgStorageUtil.obj
+ 0002:00000000       gHeciProtocolGuid          0000000000007d20     SecureEraseDxe:AutoGen.obj
+ 0002:00000010       gMeBiosPayloadHobGuid      0000000000007d30     SecureEraseDxe:AutoGen.obj
+ 0002:00000020       gEfiAtaPassThruProtocolGuid 0000000000007d40     SecureEraseDxe:AutoGen.obj
+ 0002:00000030       gPcdProtocolGuid           0000000000007d50     SecureEraseDxe:AutoGen.obj
+ 0002:00000040       gEfiSimpleTextOutProtocolGuid 0000000000007d60     SecureEraseDxe:AutoGen.obj
+ 0002:00000050       gAmtWrapperProtocolGuid    0000000000007d70     SecureEraseDxe:AutoGen.obj
+ 0002:00000060       _gPcd_BinaryPatch_PcdConOutRow 0000000000007d80     SecureEraseDxe:AutoGen.obj
+ 0002:00000068       gEfiNvmExpressPassThruProtocolGuid 0000000000007d88     SecureEraseDxe:AutoGen.obj
+ 0002:00000078       gEfiPciIoProtocolGuid      0000000000007d98     SecureEraseDxe:AutoGen.obj
+ 0002:00000088       _gPcd_BinaryPatch_PcdConOutColumn 0000000000007da8     SecureEraseDxe:AutoGen.obj
+ 0002:00000090       gEfiHiiConfigRoutingProtocolGuid 0000000000007db0     SecureEraseDxe:AutoGen.obj
+ 0002:000000a0       gSetupVariableGuid         0000000000007dc0     SecureEraseDxe:AutoGen.obj
+ 0002:000000b0       gEfiPcdProtocolGuid        0000000000007dd0     SecureEraseDxe:AutoGen.obj
+ 0002:000000c0       gBdsSupportDeviceConnectedProtocolGuid 0000000000007de0     SecureEraseDxe:AutoGen.obj
+ 0002:000000d0       gEfiHiiImageProtocolGuid   0000000000007df0     SecureEraseDxe:AutoGen.obj
+ 0002:000000e0       gEfiGraphicsOutputProtocolGuid 0000000000007e00     SecureEraseDxe:AutoGen.obj
+ 0002:000000f0       gEfiHiiDatabaseProtocolGuid 0000000000007e10     SecureEraseDxe:AutoGen.obj
+ 0002:00000100       gEfiHiiStringProtocolGuid  0000000000007e20     SecureEraseDxe:AutoGen.obj
+ 0002:00000110       gAmtReadyToBootProtocolGuid 0000000000007e30     SecureEraseDxe:AutoGen.obj
+ 0002:00000120       gEfiHobListGuid            0000000000007e40     SecureEraseDxe:AutoGen.obj
+ 0002:00000130       gEfiSecurityPkgTokenSpaceGuid 0000000000007e50     SecureEraseDxe:AutoGen.obj
+ 0002:00000140       gEfiLenovoPasswordEncodeProtocolGuid 0000000000007e60     SecureEraseDxe:AutoGen.obj
+ 0002:00000150       gEfiStorageSecurityCommandProtocolGuid 0000000000007e70     SecureEraseDxe:AutoGen.obj
+ 0002:00000160       _gPcd_BinaryPatch_PcdVideoVerticalResolution 0000000000007e80     SecureEraseDxe:AutoGen.obj
+ 0002:00000168       gEfiSmmBase2ProtocolGuid   0000000000007e88     SecureEraseDxe:AutoGen.obj
+ 0002:00000178       gEfiDxeServicesTableGuid   0000000000007e98     SecureEraseDxe:AutoGen.obj
+ 0002:00000188       _gPcd_BinaryPatch_PcdVideoHorizontalResolution 0000000000007ea8     SecureEraseDxe:AutoGen.obj
+ 0002:00000190       gAmiNvmeControllerProtocolGuid 0000000000007eb0     SecureEraseDxe:AutoGen.obj
+ 0002:000001a0       gEfiHiiFontProtocolGuid    0000000000007ec0     SecureEraseDxe:AutoGen.obj
+ 0002:000001b0       mSecureEraseReadyToBoot    0000000000007ed0     SecureEraseDxe:SecureErase.obj
+ 0002:000001c0       mAfterEraseMsgFormat       0000000000007ee0     SecureEraseDxe:SimulatedSecureErase.obj
+ 0002:00000228       mEraseMsg                  0000000000007f48     SecureEraseDxe:SimulatedSecureErase.obj
+ 0002:00000240       mNoOsMsg                   0000000000007f60     SecureEraseDxe:SimulatedSecureErase.obj
+ 0002:00000280       mDefaultPassStr            0000000000007fa0     SecureEraseDxe:AtaSecureErase.obj
+ 0002:000002a0       mFrequencyHobGuid          0000000000007fc0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000002b0       ??_C@_1M@OAMLNNNM@?$AAS?$AAe?$AAt?$AAu?$AAp?$AA?$AA@ 0000000000007fd0     SecureEraseDxe:SecureErase.obj
+ 0002:000002c0       ??_C@_1BK@POIGLJPO@?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AA?5?$AAe?$AAr?$AAa?$AAs?$AAe?$AA?$AA@ 0000000000007fe0     SecureEraseDxe:SecureErase.obj
+ 0002:000002e0       ??_C@_1GO@KBKOLGFH@?$AAE?$AAn?$AAt?$AAe?$AAr?$AA?5?$AAh?$AAa?$AAr?$AAd?$AA?5?$AAd?$AAr?$AAi?$AAv?$AAe?$AAs?$AA?5?$AAm?$AAa?$AAs?$AAt?$AAe?$AAr?$AA?5?$AAp?$AAa?$AAs?$AAs?$AAw?$AAo?$AAr@ 0000000000008000     SecureEraseDxe:Ui.obj
+ 0002:00000350       ??_C@_1GE@IPLDKNHG@?$AAE?$AAn?$AAt?$AAe?$AAr?$AA?5?$AAa?$AAd?$AAm?$AAi?$AAn?$AA?5?$AAr?$AAe?$AAv?$AAe?$AAr?$AAt?$AA?5?$AAp?$AAa?$AAs?$AAs?$AAw?$AAo?$AAr?$AAd?$AA?5?$AAt?$AAo?$AA?5?$AAu@ 0000000000008070     SecureEraseDxe:Ui.obj
+ 0002:000003c0       ??_C@_1GM@NPEEIFMG@?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9?$AA?9@ 00000000000080e0     SecureEraseDxe:Ui.obj
+ 0002:00000430       ??_C@_1HO@PHJPEIBK@?$AAS?$AAy?$AAs?$AAt?$AAe?$AAm?$AA?5?$AAh?$AAa?$AAs?$AA?5?$AAf?$AAa?$AAi?$AAl?$AAe?$AAd?$AA?5?$AAt?$AAo?$AA?5?$AAe?$AAr?$AAa?$AAs?$AAe?$AA?5?$AAt?$AAh?$AAe?$AA?5?$AAd@ 0000000000008150     SecureEraseDxe:Ui.obj
+ 0002:000004b0       ??_C@_1GI@ENELBEDO@?$AAD?$AAi?$AAs?$AAk?$AA?5?$AAe?$AAr?$AAa?$AAs?$AAe?$AA?5?$AAc?$AAo?$AAm?$AAp?$AAl?$AAe?$AAt?$AAe?$AAd?$AA?4?$AA?5?$AAS?$AAy?$AAs?$AAt?$AAe?$AAm?$AA?5?$AAs?$AAh?$AAu@ 00000000000081d0     SecureEraseDxe:Ui.obj
+ 0002:00000520       ??_C@_1EA@OEIKBFEM@?$AAA?$AAt?$AAa?$AA?5?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AA?5?$AAE?$AAr?$AAa?$AAs?$AAe?$AA?5?$AAi?$AAn?$AA?5?$AAp?$AAr?$AAo?$AAg?$AAr?$AAe?$AAs?$AAs?$AA?4?$AA?4?$AA?4?$AA?$AA@ 0000000000008240     SecureEraseDxe:AtaSecureErase.obj
+ 0002:00000560       ??_C@_1DE@PKDKODAH@?$AAP?$AAr?$AAe?$AAs?$AAs?$AA?5?$AA?$FL?$AAE?$AAn?$AAt?$AAe?$AAr?$AA?$FN?$AA?5?$AAt?$AAo?$AA?5?$AAc?$AAo?$AAn?$AAt?$AAi?$AAn?$AAu?$AAe?$AA?$AA@ 0000000000008280     SecureEraseDxe:AtaSecureErase.obj
+ 0002:000005a0       ??_C@_1FG@GKFMANGP@?$AAF?$AAa?$AAi?$AAl?$AAe?$AAd?$AA?5?$AAt?$AAo?$AA?5?$AAe?$AAr?$AAa?$AAs?$AAe?$AA?5?$AAt?$AAh?$AAe?$AA?5?$AAH?$AAD?$AAD?$AA?0?$AA?5?$AAp?$AAl?$AAe?$AAa?$AAs?$AAe?$AA?5@ 00000000000082c0     SecureEraseDxe:AtaSecureErase.obj
+ 0002:00000600       ??_C@_1FO@GKBEDFPE@?$AAF?$AAa?$AAi?$AAl?$AAe?$AAd?$AA?5?$AAt?$AAo?$AA?5?$AAu?$AAn?$AAl?$AAo?$AAc?$AAk?$AA?5?$AAt?$AAh?$AAe?$AA?5?$AAd?$AAe?$AAv?$AAi?$AAc?$AAe?$AA?0?$AA?5?$AAp?$AAl?$AAe@ 0000000000008320     SecureEraseDxe:NvmeSecureErase.obj
+ 0002:00000660       ??_C@_1EC@EONHBLHH@?$AAN?$AAv?$AAm?$AAe?$AA?5?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AA?5?$AAE?$AAr?$AAa?$AAs?$AAe?$AA?5?$AAi?$AAn?$AA?5?$AAp?$AAr?$AAo?$AAg?$AAr?$AAe?$AAs?$AAs?$AA?4?$AA?4?$AA?4@ 0000000000008380     SecureEraseDxe:NvmeSecureErase.obj
+ 0002:000006a8       ??_C@_07PBILKAFL@Success?$AA@ 00000000000083c8     BasePrintLib:PrintLibInternal.obj
+ 0002:000006b0       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 00000000000083d0     BasePrintLib:PrintLibInternal.obj
+ 0002:000006c8       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 00000000000083e8     BasePrintLib:PrintLibInternal.obj
+ 0002:000006e0       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 0000000000008400     BasePrintLib:PrintLibInternal.obj
+ 0002:000006f8       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 0000000000008418     BasePrintLib:PrintLibInternal.obj
+ 0002:00000718       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 0000000000008438     BasePrintLib:PrintLibInternal.obj
+ 0002:00000730       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 0000000000008450     BasePrintLib:PrintLibInternal.obj
+ 0002:00000740       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 0000000000008460     BasePrintLib:PrintLibInternal.obj
+ 0002:00000758       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 0000000000008478     BasePrintLib:PrintLibInternal.obj
+ 0002:00000768       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 0000000000008488     BasePrintLib:PrintLibInternal.obj
+ 0002:00000778       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 0000000000008498     BasePrintLib:PrintLibInternal.obj
+ 0002:00000790       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 00000000000084b0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007a0       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 00000000000084c0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007b0       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 00000000000084d0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007c0       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 00000000000084e0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007d8       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 00000000000084f8     BasePrintLib:PrintLibInternal.obj
+ 0002:000007e8       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 0000000000008508     BasePrintLib:PrintLibInternal.obj
+ 0002:000007f8       ??_C@_08KEGAJDNN@No?5Media?$AA@ 0000000000008518     BasePrintLib:PrintLibInternal.obj
+ 0002:00000808       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 0000000000008528     BasePrintLib:PrintLibInternal.obj
+ 0002:00000818       ??_C@_09CFCBFJND@Not?5Found?$AA@ 0000000000008538     BasePrintLib:PrintLibInternal.obj
+ 0002:00000828       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 0000000000008548     BasePrintLib:PrintLibInternal.obj
+ 0002:00000838       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 0000000000008558     BasePrintLib:PrintLibInternal.obj
+ 0002:00000848       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 0000000000008568     BasePrintLib:PrintLibInternal.obj
+ 0002:00000858       ??_C@_08PAFJCNGP@Time?5out?$AA@ 0000000000008578     BasePrintLib:PrintLibInternal.obj
+ 0002:00000868       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 0000000000008588     BasePrintLib:PrintLibInternal.obj
+ 0002:00000878       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 0000000000008598     BasePrintLib:PrintLibInternal.obj
+ 0002:00000888       ??_C@_07LCKDCBKK@Aborted?$AA@ 00000000000085a8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000890       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 00000000000085b0     BasePrintLib:PrintLibInternal.obj
+ 0002:000008a0       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 00000000000085c0     BasePrintLib:PrintLibInternal.obj
+ 0002:000008b0       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 00000000000085d0     BasePrintLib:PrintLibInternal.obj
+ 0002:000008c0       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 00000000000085e0     BasePrintLib:PrintLibInternal.obj
+ 0002:000008d8       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 00000000000085f8     BasePrintLib:PrintLibInternal.obj
+ 0002:000008f0       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 0000000000008610     BasePrintLib:PrintLibInternal.obj
+ 0002:00000900       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 0000000000008620     BasePrintLib:PrintLibInternal.obj
+ 0002:00000910       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 0000000000008630     BasePrintLib:PrintLibInternal.obj
+ 0002:00000920       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 0000000000008640     BasePrintLib:PrintLibInternal.obj
+ 0002:00000930       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 0000000000008650     BasePrintLib:PrintLibInternal.obj
+ 0002:00000940       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 0000000000008660     BasePrintLib:PrintLibInternal.obj
+ 0002:00000958       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 0000000000008678     BasePrintLib:PrintLibInternal.obj
+ 0002:00000970       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 0000000000008690     BasePrintLib:PrintLibInternal.obj
+ 0002:00000980       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 00000000000086a0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000990       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 00000000000086b0     BasePrintLib:PrintLibInternal.obj
+ 0002:000009c8       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 00000000000086e8     BasePrintLib:PrintLibInternal.obj
+ 0002:000009d8       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 00000000000086f8     BasePrintLib:PrintLibInternal.obj
+ 0002:000009f4       ??_C@_04JIMNDDED@?$CF08X?$AA@ 0000000000008714     BasePrintLib:PrintLibInternal.obj
+ 0002:000009fc       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 000000000000871c     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a00       ??_C@_01LIIJDEN@?$AN?$AA@  0000000000008720     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a10       mStatusString              0000000000008730     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b50       mHexStr                    0000000000008870     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b60       ??_C@_17LGKOMLJ@?$AA?4?$AA?4?$AA?4?$AA?$AA@ 0000000000008880     UefiLib:Console.obj
+ 0002:00000ba0       mSetupDataAttr             00000000000088c0     SecureEraseDxe:SecureErase.obj
+ 0002:00000ba8       gST                        00000000000088c8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000bb0       gBS                        00000000000088d0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000bb8       gRT                        00000000000088d8     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00000bc0       mPiPcd                     00000000000088e0     DxePcdLib:DxePcdLib.obj
+ 0002:00000bc8       mPcd                       00000000000088e8     DxePcdLib:DxePcdLib.obj
+ 0002:00000bd0       mHobList                   00000000000088f0     DxeHobLib:HobLib.obj
+ 0002:00000bd8       gHiiString                 00000000000088f8     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00000be0       gHiiFont                   0000000000008900     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00000be8       gHiiConfigRouting          0000000000008908     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00000bf0       gHiiImage                  0000000000008910     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00000bf8       gHiiDatabase               0000000000008918     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00000c08       gDS                        0000000000008928     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:00000c10       mConOutRows                0000000000008930     <common>
+ 0002:00000c18       mConOutCols                0000000000008938     <common>
+ 0002:00000c20       mScreenTitle               0000000000008940     <common>
+ 0002:00000c40       mSetupData                 0000000000008960     <common>
+
+ entry point at        0001:000001d4
+
+ Static symbols
+
+ 0001:0000003a       InternalMemCopyMem.0       00000000000002ba     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000004a       @CopyBackward              00000000000002ca     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000053       @CopyBytes                 00000000000002d3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000155       AsmCpuidEx.0               00000000000003d5     BaseLib:CpuIdEx.obj
+ 0001:0000015c       AsmCpuidEx.1               00000000000003dc     BaseLib:CpuIdEx.obj
+ 0001:00000163       AsmCpuidEx.2               00000000000003e3     BaseLib:CpuIdEx.obj
+ 0001:0000016c       AsmCpuidEx.3               00000000000003ec     BaseLib:CpuIdEx.obj
+ 0001:0000017f       AsmCpuid.0                 00000000000003ff     BaseLib:CpuId.obj
+ 0001:00000184       AsmCpuid.1                 0000000000000404     BaseLib:CpuId.obj
+ 0001:0000018b       AsmCpuid.2                 000000000000040b     BaseLib:CpuId.obj
+ 0001:00000194       AsmCpuid.3                 0000000000000414     BaseLib:CpuId.obj
+ 0002:00000c00       mInSmm                     0000000000008920     MeUtilsLib:MeUtilsDxeSmmLib.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000009560     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000956c     SecureEraseDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000009578     SecureEraseDxe:AutoGen.obj
+ 0003:00000024       $pdata$EraseDevices        0000000000009584     SecureEraseDxe:SecureErase.obj
+ 0003:00000030       $pdata$SecureEraseOnReadyToBoot 0000000000009590     SecureEraseDxe:SecureErase.obj
+ 0003:0000003c       $pdata$SecureEraseNotificationEvent 000000000000959c     SecureEraseDxe:SecureErase.obj
+ 0003:00000048       $pdata$SetSecureEraseConsoleMode 00000000000095a8     SecureEraseDxe:Ui.obj
+ 0003:00000054       $pdata$PopupHddPasswordInputWindows 00000000000095b4     SecureEraseDxe:Ui.obj
+ 0003:00000060       $pdata$AlocateFilledLine   00000000000095c0     SecureEraseDxe:Ui.obj
+ 0003:0000006c       $pdata$PreserveConsoleMode 00000000000095cc     SecureEraseDxe:Ui.obj
+ 0003:00000078       $pdata$RestoreConsoleMode  00000000000095d8     SecureEraseDxe:Ui.obj
+ 0003:00000084       $pdata$CreateRedYellowStripe 00000000000095e4     SecureEraseDxe:Ui.obj
+ 0003:00000090       $pdata$OutputString        00000000000095f0     SecureEraseDxe:Ui.obj
+ 0003:0000009c       $pdata$ClearScreen         00000000000095fc     SecureEraseDxe:Ui.obj
+ 0003:000000a8       $pdata$ProgressBarDialog   0000000000009608     SecureEraseDxe:Ui.obj
+ 0003:000000b4       $pdata$SimulateSecureEraseDone 0000000000009614     SecureEraseDxe:SimulatedSecureErase.obj
+ 0003:000000c0       $pdata$GetHddIdentifyData  0000000000009620     SecureEraseDxe:AtaSecureErase.obj
+ 0003:000000cc       $pdata$SendHddUnlockCommand 000000000000962c     SecureEraseDxe:AtaSecureErase.obj
+ 0003:000000d8       $pdata$SendEraseCommand    0000000000009638     SecureEraseDxe:AtaSecureErase.obj
+ 0003:000000e4       $pdata$SendSecureEraseCommands 0000000000009644     SecureEraseDxe:AtaSecureErase.obj
+ 0003:000000f0       $pdata$EraseAtaDevice      0000000000009650     SecureEraseDxe:AtaSecureErase.obj
+ 0003:000000fc       $pdata$NvmeOpalDiskUpdateStatus 000000000000965c     SecureEraseDxe:NvmeSecureErase.obj
+ 0003:00000108       $pdata$NvmeIdentifyController 0000000000009668     SecureEraseDxe:NvmeSecureErase.obj
+ 0003:00000114       $pdata$NvmeFormatNvmCommand 0000000000009674     SecureEraseDxe:NvmeSecureErase.obj
+ 0003:00000120       $pdata$EraseNvmeDevice     0000000000009680     SecureEraseDxe:NvmeSecureErase.obj
+ 0003:0000012c       $pdata$UnicodeSPrint       000000000000968c     BasePrintLib:PrintLib.obj
+ 0003:00000138       $pdata$BasePrintLibSPrintMarker 0000000000009698     BasePrintLib:PrintLibInternal.obj
+ 0003:00000144       $pdata$BasePrintLibSPrint  00000000000096a4     BasePrintLib:PrintLibInternal.obj
+ 0003:00000150       $pdata$GetPiPcdProtocol    00000000000096b0     DxePcdLib:DxePcdLib.obj
+ 0003:0000015c       $pdata$GetPcdProtocol      00000000000096bc     DxePcdLib:DxePcdLib.obj
+ 0003:00000168       $pdata$InternalAllocatePool 00000000000096c8     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000174       $pdata$AllocateZeroPool    00000000000096d4     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000180       $pdata$UnicodeStrToAsciiStrS 00000000000096e0     BaseLib:SafeString.obj
+ 0003:0000018c       $pdata$EfiGetSystemConfigurationTable 00000000000096ec     UefiLib:UefiLib.obj
+ 0003:00000198       $pdata$UefiLibGetStringWidth 00000000000096f8     UefiLib:Console.obj
+ 0003:000001a4       $pdata$CreatePopUp         0000000000009704     UefiLib:Console.obj
+ 0003:000001b0       $pdata$GetHobList          0000000000009710     DxeHobLib:HobLib.obj
+ 0003:000001bc       $pdata$GetFirstGuidHob     000000000000971c     DxeHobLib:HobLib.obj
+ 0003:000001c8       $pdata$InternalAcpiDelay   0000000000009728     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000001d4       $pdata$GetRsePasswordV2    0000000000009734     DxeAmtHeciLib:DxeAmtHeciLib.obj
+ 0003:000001e0       $pdata$OpalUtilRevert      0000000000009740     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0003:000001ec       $pdata$OpalUtilUpdateGlobalLockingRange 000000000000974c     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0003:000001f8       $pdata$OpalUtilGetMsid     0000000000009758     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0003:00000204       $pdata$OpalUtilGetDataRemovalMechanismLists 0000000000009764     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0003:00000210       $pdata$GetRevertTimeOut    0000000000009770     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0003:0000021c       $pdata$OpalTrustedSend     000000000000977c     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000228       $pdata$OpalTrustedRecv     0000000000009788     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000234       $pdata$OpalPerformMethod   0000000000009794     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000240       $pdata$OpalStartSession    00000000000097a0     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:0000024c       $pdata$OpalEndSession      00000000000097ac     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000258       $pdata$OpalGetMsid         00000000000097b8     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000264       $pdata$OpalPyrite2GetActiveDataRemovalMechanism 00000000000097c4     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000270       $pdata$OpalPyrite2AdminRevert 00000000000097d0     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:0000027c       $pdata$OpalSetPassword     00000000000097dc     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000288       $pdata$OpalUpdateGlobalLockingRange 00000000000097e8     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:00000294       $pdata$OpalGetSupportedAttributesInfo 00000000000097f4     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:000002a0       $pdata$OpalGetLockingInfo  0000000000009800     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:000002ac       $pdata$OpalGetFeatureDescriptor 000000000000980c     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0003:000002b8       $pdata$LnvHardDiskPasswordEncryptioin 0000000000009818     LnvHddSecurityDxeLib:LnvHddSecurityLibDxe.obj
+ 0003:000002c4       $pdata$TcgInitTcgCreateStruct 0000000000009824     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:000002d0       $pdata$TcgStartPacket      0000000000009830     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:000002dc       $pdata$TcgAddRawTokenData  000000000000983c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:000002e8       $pdata$TcgAddAtom          0000000000009848     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:000002f4       $pdata$TcgAddInteger       0000000000009854     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000300       $pdata$TcgAddUINT8         0000000000009860     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000300       $pdata$TcgAddBOOLEAN       0000000000009860     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:0000030c       $pdata$TcgAddTcgUid        000000000000986c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000318       $pdata$TcgAddStartList     0000000000009878     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000324       $pdata$TcgAddEndList       0000000000009884     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000330       $pdata$TcgAddStartName     0000000000009890     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:0000033c       $pdata$TcgAddEndName       000000000000989c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000348       $pdata$TcgGetAtomInfo      00000000000098a8     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000354       $pdata$TcgGetTokenUINT64   00000000000098b4     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000360       $pdata$TcgGetNextUINT8     00000000000098c0     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:0000036c       $pdata$TcgGetNextUINT32    00000000000098cc     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000378       $pdata$TcgGetNextTcgUid    00000000000098d8     TcgStorageCoreLib:TcgStorageCore.obj
+ 0003:00000384       $pdata$TcgStartMethodCall  00000000000098e4     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:00000390       $pdata$TcgEndMethodCall    00000000000098f0     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:0000039c       $pdata$TcgGetMethodStatus  00000000000098fc     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:000003a8       $pdata$TcgCreateStartSession 0000000000009908     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:000003b4       $pdata$TcgParseSyncSession 0000000000009914     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:000003c0       $pdata$TcgStartMethodSet   0000000000009920     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:000003cc       $pdata$TcgEndMethodSet     000000000000992c     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:000003d8       $pdata$TcgCreateSetCPin    0000000000009938     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0003:000003e4       $pdata$TcgGetFeature       0000000000009944     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:00000000       $unwind$RestoreConsoleMode 0000000000009960     SecureEraseDxe:Ui.obj
+ 0004:00000000       $unwind$GetHobList         0000000000009960     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000009960     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$InternalAllocatePool 0000000000009960     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$GetPiPcdProtocol   0000000000009960     DxePcdLib:DxePcdLib.obj
+ 0004:00000000       $unwind$GetPcdProtocol     0000000000009960     DxePcdLib:DxePcdLib.obj
+ 0004:00000000       $unwind$AlocateFilledLine  0000000000009960     SecureEraseDxe:Ui.obj
+ 0004:00000000       $unwind$UnicodeStrToAsciiStrS 0000000000009960     BaseLib:SafeString.obj
+ 0004:00000000       $unwind$SecureEraseOnReadyToBoot 0000000000009960     SecureEraseDxe:SecureErase.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000009968     SecureEraseDxe:AutoGen.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000009974     SecureEraseDxe:AutoGen.obj
+ 0004:0000001c       $unwind$EraseDevices       000000000000997c     SecureEraseDxe:SecureErase.obj
+ 0004:00000034       $unwind$GetFirstGuidHob    0000000000009994     DxeHobLib:HobLib.obj
+ 0004:00000034       $unwind$TcgEndMethodSet    0000000000009994     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:00000034       $unwind$AllocateZeroPool   0000000000009994     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000034       $unwind$CreateRedYellowStripe 0000000000009994     SecureEraseDxe:Ui.obj
+ 0004:00000034       $unwind$SecureEraseNotificationEvent 0000000000009994     SecureEraseDxe:SecureErase.obj
+ 0004:0000003c       $unwind$SetSecureEraseConsoleMode 000000000000999c     SecureEraseDxe:Ui.obj
+ 0004:00000050       $unwind$PopupHddPasswordInputWindows 00000000000099b0     SecureEraseDxe:Ui.obj
+ 0004:0000006c       $unwind$PreserveConsoleMode 00000000000099cc     SecureEraseDxe:Ui.obj
+ 0004:00000074       $unwind$OutputString       00000000000099d4     SecureEraseDxe:Ui.obj
+ 0004:00000084       $unwind$ClearScreen        00000000000099e4     SecureEraseDxe:Ui.obj
+ 0004:00000098       $unwind$ProgressBarDialog  00000000000099f8     SecureEraseDxe:Ui.obj
+ 0004:00000098       $unwind$OpalTrustedRecv    00000000000099f8     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:000000b4       $unwind$SimulateSecureEraseDone 0000000000009a14     SecureEraseDxe:SimulatedSecureErase.obj
+ 0004:000000c4       $unwind$GetHddIdentifyData 0000000000009a24     SecureEraseDxe:AtaSecureErase.obj
+ 0004:000000e0       $unwind$SendEraseCommand   0000000000009a40     SecureEraseDxe:AtaSecureErase.obj
+ 0004:000000e0       $unwind$SendHddUnlockCommand 0000000000009a40     SecureEraseDxe:AtaSecureErase.obj
+ 0004:000000fc       $unwind$SendSecureEraseCommands 0000000000009a5c     SecureEraseDxe:AtaSecureErase.obj
+ 0004:0000011c       $unwind$EraseAtaDevice     0000000000009a7c     SecureEraseDxe:AtaSecureErase.obj
+ 0004:00000138       $unwind$NvmeOpalDiskUpdateStatus 0000000000009a98     SecureEraseDxe:NvmeSecureErase.obj
+ 0004:00000154       $unwind$NvmeIdentifyController 0000000000009ab4     SecureEraseDxe:NvmeSecureErase.obj
+ 0004:0000016c       $unwind$NvmeFormatNvmCommand 0000000000009acc     SecureEraseDxe:NvmeSecureErase.obj
+ 0004:00000184       $unwind$EraseNvmeDevice    0000000000009ae4     SecureEraseDxe:NvmeSecureErase.obj
+ 0004:000001a0       $unwind$UnicodeSPrint      0000000000009b00     BasePrintLib:PrintLib.obj
+ 0004:000001a8       $unwind$BasePrintLibSPrintMarker 0000000000009b08     BasePrintLib:PrintLibInternal.obj
+ 0004:000001c4       $unwind$BasePrintLibSPrint 0000000000009b24     BasePrintLib:PrintLibInternal.obj
+ 0004:000001cc       $unwind$EfiGetSystemConfigurationTable 0000000000009b2c     UefiLib:UefiLib.obj
+ 0004:000001cc       $unwind$TcgGetAtomInfo     0000000000009b2c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000001d4       $unwind$UefiLibGetStringWidth 0000000000009b34     UefiLib:Console.obj
+ 0004:000001e8       $unwind$CreatePopUp        0000000000009b48     UefiLib:Console.obj
+ 0004:00000200       $unwind$InternalAcpiDelay  0000000000009b60     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000210       $unwind$GetRsePasswordV2   0000000000009b70     DxeAmtHeciLib:DxeAmtHeciLib.obj
+ 0004:00000220       $unwind$OpalUtilRevert     0000000000009b80     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0004:00000238       $unwind$OpalUtilUpdateGlobalLockingRange 0000000000009b98     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0004:0000024c       $unwind$OpalUtilGetMsid    0000000000009bac     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0004:00000260       $unwind$OpalUtilGetDataRemovalMechanismLists 0000000000009bc0     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0004:00000268       $unwind$GetRevertTimeOut   0000000000009bc8     TcgStorageOpalLib:TcgStorageOpalUtil.obj
+ 0004:00000278       $unwind$OpalTrustedSend    0000000000009bd8     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:00000290       $unwind$OpalPerformMethod  0000000000009bf0     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:000002a0       $unwind$OpalStartSession   0000000000009c00     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:000002b8       $unwind$OpalEndSession     0000000000009c18     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:000002cc       $unwind$OpalGetMsid        0000000000009c2c     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:000002e4       $unwind$OpalPyrite2GetActiveDataRemovalMechanism 0000000000009c44     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:000002f8       $unwind$OpalPyrite2AdminRevert 0000000000009c58     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:00000310       $unwind$OpalSetPassword    0000000000009c70     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:00000328       $unwind$OpalUpdateGlobalLockingRange 0000000000009c88     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:0000033c       $unwind$OpalGetSupportedAttributesInfo 0000000000009c9c     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:00000358       $unwind$OpalGetLockingInfo 0000000000009cb8     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:00000368       $unwind$OpalGetFeatureDescriptor 0000000000009cc8     TcgStorageOpalLib:TcgStorageOpalCore.obj
+ 0004:0000037c       $unwind$LnvHardDiskPasswordEncryptioin 0000000000009cdc     LnvHddSecurityDxeLib:LnvHddSecurityLibDxe.obj
+ 0004:00000390       $unwind$TcgInitTcgCreateStruct 0000000000009cf0     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:0000039c       $unwind$TcgGetFeature      0000000000009cfc     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:0000039c       $unwind$TcgStartPacket     0000000000009cfc     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003a8       $unwind$TcgAddRawTokenData 0000000000009d08     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003c0       $unwind$TcgAddAtom         0000000000009d20     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003cc       $unwind$TcgAddInteger      0000000000009d2c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003d4       $unwind$TcgAddUINT8        0000000000009d34     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003d4       $unwind$TcgAddBOOLEAN      0000000000009d34     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003dc       $unwind$TcgAddTcgUid       0000000000009d3c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003e4       $unwind$TcgAddEndList      0000000000009d44     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003e4       $unwind$TcgAddStartList    0000000000009d44     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003e4       $unwind$TcgAddStartName    0000000000009d44     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003e4       $unwind$TcgAddEndName      0000000000009d44     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003ec       $unwind$TcgGetTokenUINT64  0000000000009d4c     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003f8       $unwind$TcgGetNextUINT8    0000000000009d58     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:000003f8       $unwind$TcgEndMethodCall   0000000000009d58     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:000003f8       $unwind$TcgGetNextUINT32   0000000000009d58     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:00000400       $unwind$TcgGetNextTcgUid   0000000000009d60     TcgStorageCoreLib:TcgStorageCore.obj
+ 0004:0000040c       $unwind$TcgStartMethodCall 0000000000009d6c     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:0000041c       $unwind$TcgGetMethodStatus 0000000000009d7c     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:0000042c       $unwind$TcgCreateStartSession 0000000000009d8c     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:00000438       $unwind$TcgParseSyncSession 0000000000009d98     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:00000448       $unwind$TcgStartMethodSet  0000000000009da8     TcgStorageCoreLib:TcgStorageUtil.obj
+ 0004:00000450       $unwind$TcgCreateSetCPin   0000000000009db0     TcgStorageCoreLib:TcgStorageUtil.obj

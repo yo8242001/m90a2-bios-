@@ -1,0 +1,4496 @@
+TOKEN
+    Name  = "CRB_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Chipset Reference Board support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "CRB_DIR"
+End
+
+TOKEN
+    Name  = "CRB_PROJECT_MAJOR_VERSION"
+    Value  = "0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_PROJECT_MINOR_VERSION"
+    Value  = "16"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_PROJECT_TAG"
+    Value  = "1AWUT"
+    Help  = "This value should only be 5 characters max"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROJECT_MAJOR_VERSION"
+    Value  = "$(CRB_PROJECT_MAJOR_VERSION)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROJECT_MINOR_VERSION"
+    Value  = "$(CRB_PROJECT_MINOR_VERSION)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROJECT_TAG"
+    Value  = "$(CRB_PROJECT_TAG)"
+    Help  = "This value should only be 5 characters max"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOS_TAG"
+    Value  = "$(PROJECT_TAG)$(PROJECT_MAJOR_VERSION)$(PROJECT_MINOR_VERSION)"
+    Help  = "BIOS Tag inserted into Firmware ID structure.\9 characters. \5 characters of project tag followed by 3 characters of project version and terminating zero"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_ROM"
+    Value  = "$(PROJECT_TAG)$(PROJECT_MAJOR_VERSION)$(PROJECT_MINOR_VERSION).rom"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End
+
+TOKEN
+    Name  = "PLATFORM_NAME"
+    Value  = "RocketLake"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "PLATFORM_GUID"
+    Value  = "c40dcd45-54b3-4944-94b9-669df8d561fa"
+    Help  = "The unique platform GUID that does into the description file.\MUST BE CLONED IN EVERY PROJECT!"
+    TokenType = Expression
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "FW_VERSION_GUID"
+    Value  = "{0xc40dcd45, 0x54b3, 0x4944, {0x94, 0xb9, 0x66, 0x9d, 0xf8, 0xd5, 0x61, 0xfa}}"
+    Help  = "FW Version GUID inserted into Firmware ID structure.\FW version has to be overridden for every project."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = "PLATFORM_RC_PACKAGE"
+    Value  = "Intel/ClientOneSiliconPkg"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CHIPSET_REF_DEC_PATH"
+    Value  = "Intel/ClientOneSiliconPkg/SiPkg.dec"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CHIPSET_REF_DEC_NAME"
+    Value  = "ChipsetReference.dec"
+    TokenType = Expression
+    TargetMAK = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "CRB_RECOVERY_BIN_STRING"
+    Value  = '"$(FWCAPSULE_FILE_NAME)"'
+    Help  = "Redirect FWCAPSULE_FILE_NAME to DSC for string type PCD"
+    TokenType = Expression
+    TargetDSC = Yes
+    Section  = "Defines"
+    Token = "SecureMod_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "CRB_RECOVERY_BIN_STRING"
+    Value  = '"$(RECOVERY_ROM)"'
+    Help  = "Redirect RECOVERY_ROM to DSC for string type PCD"
+    TokenType = Expression
+    TargetDSC = Yes
+    Section  = "Defines"
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "CRB_BOARD"
+    Value  = "0x12"
+    Help  = "Select CRB Broad, [0x11]:RKL S UDIMM 6L RVP, [0x12]:RKL S SODIMM RVP, [0x13] RKL S UDIMM 4L RVP, [0x14] RKL S OC UDIMM RVP, [0x15] RKL S Workstation/AMT-Server"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Core Setting ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ShellBinPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ShellBinPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "BUILT_IN_SHELL_SUPPORT"
+    Value  = "0"
+    Help  = "This SDL token defines if built-in Shell is supported in the project.\It controls installation of the boot option for a built-in Shell."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ShellBinPkg_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "USE_FSP_PEICORE_IN_DISPATCH_MODE"
+    Value  = "0"
+    Help  = "0 => Use PeiCore in FSP wrapper, 1 => Use PeiCore in FSP bin"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PCIDEVICE
+    Title  = "PS2MS Container"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/EcPs2Kbd/EcPs2Ms.asl';After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+    Disable = Yes
+    Token = "EcPs2Kbd_SUPPORT" "=" "1"
+    Token = "CRB_EC_SUPPORT" "=" "1"
+    Token = "NO_SIO_SUPPORT" "=" "1"
+End
+
+PCIDEVICE
+    Title  = "PS2KB Container"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'AmiModulePkg/EcPs2Kbd/EcPs2Kb.asl';After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+    Disable = Yes
+    Token = "EcPs2Kbd_SUPPORT" "=" "1"
+    Token = "CRB_EC_SUPPORT" "=" "1"
+    Token = "NO_SIO_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable MdeModulePkg DxeResetSystemLib in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "====== Virtual Serial Setting ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "VirtualSerial_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Virtual Serial Device support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiI2c Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "AmiI2cPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiI2cPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AmiI2cHid_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "Switch for Enabling AmiI2cHid support in the project"
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== MouseDriver Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "MouseDriver_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Mouse Driver support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== CPU Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DESKTOP_MICROCODE"
+    Value  = "1"
+    Help  = "Master Desktop CPU uCode Enable"
+    TokenType = Boolean
+    Range  = "On-Off"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "DESKTOP_A065X_COMETLAKE"
+    Value  = "1"
+    Help = "Intel(R) CometLake"
+    TokenType = Boolean
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "NON_PRODUCTION_MICROCODE"
+    Value  = "1"
+    Help  = "Enable Non-production Microcode"
+    TokenType = Boolean
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "DESKTOP_A067X_ROCKETLAKE"
+    Value  = "1"
+    Help = "Intel(R) RocketLake"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdCpuMicrocodePatchAddress"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint64"
+    Value  = "$(FV_MICROCODE_BINARY_BASE)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "FV_MICROCODE_SIZE"
+    Value  = "$(FV_DATA_SIZE) - $(INTEL_FIT_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "MICROCODE_SPLIT_BB_UPDATE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdCpuMicrocodePatchRegionSize"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint64"
+    Value  = "$(FV_MICROCODE_SIZE)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "ASSUME_MINIMUM_LLC_SIZE"
+    Value  = "4 * 1024 * 1024"
+    Help  = "Assume the smallest size of the cache of this series CPU."
+    TokenType = Integer
+    TargetMak = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ASSUME_MINIMUM_LLC_SIZE"
+    Value  = "5 * 1024 * 1024"
+    Help  = "Assume the smallest size of the cache of this series CPU."
+    TokenType = Integer
+    TargetMak = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name = "ASSUME_MINIMUM_LLC_SIZE"
+    Value = "6 * 1024 * 1024"
+    Help = "Assign the Min LLC size to 6MB, it can't bigger than your CPU LLC(L3 cache)."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "USE_INTEL_FSP_BIN" "=" "1" 
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Pci Bus Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BoardPciRes_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable PCI out of Resource support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PCI_OUT_OF_RESOURCE_SETUP_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable PCI out of Resource Setup Page support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "BoardPciRes_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PCI_DEVICE_64BIT_RESOURCE_THRESHOLD"
+    Value  = "0x4000000000"
+    Help  = "Forces PCI Bus driver to disable Device if it's 64bit resource request exceeds this value"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "Up to 256G"
+    Token = "BoardPciRes_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== CSM Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "PMM_EBDA_LOMEM_SIZE"
+    Value  = "0x40000"
+    Help  = "Amount of memory below 1MB in bytes to be allocated for EBDA and PMM. This size should be a multiple of 32K.\Value should not exceed 512 KB, the remaining part of 640K will be given to IVT, BDA, non-BBS compliant OpROMs. It can also be allocated by other EFI drivers, used for PCI3.0 OpROM execution, etc.\Recommended value is 128 KB."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_CSM_LAUNCH_POLICY"
+    Value  = "0"
+    Help  = "Controls default value of CSM Launch Policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not launch CSM, 1 - launch CSM"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_OPTION_FILTERING_POLICY"
+    Value  = "$(CSMSETUP_UEFI_ONLY_BOOT_OPTIONS)"
+    Help  = "Controls default value of Boot Option Filter setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "$(CSMSETUP_ENABLE_ALL_BOOT_OPTIONS) - Both UEFI and Legacy boot options enabled\$(CSMSETUP_LEGACY_ONLY_BOOT_OPTIONS) - Only Legacy boot options enabled\$(CSMSETUP_UEFI_ONLY_BOOT_OPTIONS) - Only UEFI boot options enabled"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_PXE_OPROM_POLICY"
+    Value  = "$(CSMSETUP_SKIP_OPROMS)"
+    Help  = "Default value of Launch PXE OpROM policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_VIDEO_OPROM_POLICY"
+    Value  = "$(CSMSETUP_UEFI_ONLY_OPROMS)"
+    Help  = "Default value of Launch Video OpROM policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "$(CSMSETUP_SKIP_OPROMS) - Do not launch\$(CSMSETUP_UEFI_ONLY_OPROMS) - Launch UEFI OpROM only\$(CSMSETUP_LEGACY_ONLY_OPROMS) - Launch Legacy OpROM only"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "CSM_VGA_64BITBAR_WORKAROUND"
+    Value  = "1"
+    Help  = "VBE is limited to 32 bit for an address of Video Linear Buffer.\If this token is on, the code will attempt to build the correct 64-bit linear buffer address."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Chipset Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "HOTPLUG_SUPPORT"
+    Value  = "1"
+    Help  = "Enables / Disables Pci Bus Driver Native PCI Hotplug support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ISA_IRQ_MASK"
+    Value  = "0xE305"
+    Help  = "This is an IRQ mask which may be used by ISA devices\ If BIT == 0 IRQ Available BIT == 1 IRQ Used.\DEFAULT VALUE == 0xE305."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0...0FFFFh"
+End
+
+TOKEN
+    Name  = "ISA_DMA_MASK"
+    Value  = "0x10"
+    Help  = "This is DEFAULT mask of ISA DMA channels which may be used by ISA devices.\Set BIT=1 means Channel CAN NOT be used, Reset BIT=0 means Channel is AVAILABLE.\Channel 4 of ISA DMA controller is tacken for CASCADE DMA channel. \All the rest are available."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0...0EFh"
+End
+
+TOKEN
+    Name  = "SRIOV_SUPPORT"
+    Value  = "0"
+    Help  = "Enables Single Root IO Virtualization (SRIOV) Support."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "On/Off"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Debug Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "USE_TE_SECTION_FOR_UNCOMPRESSED_PEI_EXECUTABLES"
+    Value  = "0"
+    Help  = "When this token is enabled, uncompressed PEI executables with default packaging are packaged into a TE FFS section.\When the token is disabled, the executables are packaged into a PE section.\\"
+    TokenType = Boolean
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "UNCOMPRESSED_PEI_EXECUTABLES_ALIGNMENT"
+    Value  = "Align = Auto"
+    Help  = "Defines alignment of the uncompressed PEI executables.\Blank value (default) sets 4-byte alignment (PI spec. requirement)\If value is not blank, it must have 'Align = X' format.\X must be one of: Auto, 8, 16, 32, 64, 128, 512, 1K, 4K, 32K, 64K.\'Align = Auto' sets alignment based on PE image header section alignment."
+    TokenType = Expression
+    TargetFDF = Yes
+    Range  = "Blank or 'Align = X', X is one of: Auto, 8, 16, 32, 64, 128, 512, 1K, 4K, 32K, 64K"
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "0"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "1"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "MmioSerialUart_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "SerialOutput,"
+    Parent  = "RtReportStringStatus"
+    Help  = "Serial port string status code"
+    Token = "SERIAL_STATUS_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdSerialUseHardwareFlowControl"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "SERIAL_DEBUGGER_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "CRB_AMI_GET_PEI_MEMORY_INFO_SUPPORT"
+    Value  = "0"
+    Help  = "Main token switch to enable the Get Pei Memory information of S3 resume and Normal boot."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.CrbPeiLib"
+    Override  = "AmiModulePkg.StatusCodePei"
+    Token = "CRB_AMI_GET_PEI_MEMORY_INFO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "DumpPeiMemoryInS3,"
+    Parent  = "PeiReportCheckpoint"
+    InvokeOrder = AfterParent
+    Token = "CRB_AMI_GET_PEI_MEMORY_INFO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(CRB_DIR)/Crb.ssp"
+    Parent  = "ADDON_SSP_FILES"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+    Token = "CRB_AMI_GET_PEI_MEMORY_INFO_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "CRB_CMOS_GET_FREE_PEI_MEM_SIZE_REG"
+    Value  = "0x80"
+    Help  = "It used 2 bytes[0x81..0x81]"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+    Token = "CRB_AMI_GET_PEI_MEMORY_INFO_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "Usb3Statuscode_Support"
+    Value  = "0"
+    Help  = "Main switch to enable Usb3Statuscode support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "XHCI_MMIO_BASEADDRESS"
+    Value  = "$(XHCI_MMIO_BASE_ADDRESS)"
+    Help  = "MMIO Base Address for first XHCI Controller"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "Usb3Statuscode_Support" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== IntelGigabitLan Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "GigabitLanDependency"
+    Value  = "1"
+    Help  = "Switch dependency file to \0-IntelGigabitLanBinFdfFileStatement.txt,\1-IntelGigabitLan.inf"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "IntelGigabitLan_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "GBE_EFI_FILE_PATH"
+    Value  = "CrbPkg/IntelGigabitLan.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "GBE X64 EFI File name and path"
+    Token = "IntelGigabitLan_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Ami Debugger Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "AMIDEBUGGERPKG_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AMIDebuggerPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMIDEBUG_RX_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AMIDebugRxPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_DEBUGGER_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Debugger support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMIDEBUGGERPKG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "USB_3_DEBUG_SUPPORT"
+    Value  = "0"
+    Help  = "Main token switch to enable the USB 3.0 Debug Port interface\installation into the project.Do Not Change this SDL Token."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_DEBUGGER_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DBG_PEI_XHCI_MMIOBASE"
+    Value  = "$(XHCI_MMIO_BASE_ADDRESS)"
+    Help  = "MMIO Base Address for first XHCI Controller"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "USB_3_DEBUG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DBG_PEI_XHCI_MMIOSIZE"
+    Value  = "0x10000"
+    Help  = "MMIO size for XHCI Controller during PEI phase"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "USB_3_DEBUG_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SERIAL_DEBUGGER_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling Serial Debugger support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMITraceHubDebugger_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMITraceHubDebugger support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "PLATFORM_DEBUG_CONSENT_DEFAULT" "=" "0"
+End
+
+LibraryMapping
+    Class = "DebugAgentLib"
+    Instance = "MdeModulePkg.DebugAgentLibNull"
+    Override = "MdeModulePkg.CapsulePei"
+End
+
+LibraryMapping
+    Class = "DebugAgentLib"
+    Instance = "MdeModulePkg.DebugAgentLibNull"
+    Override = "MdeModulePkg.CapsuleX64"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+LibraryMapping
+    Class  = "CpuExceptionHandlerLib"
+    Instance  = "MdeModulePkg.CpuExceptionHandlerLibNull"
+    Override  = "UefiCpuPkg.SecCore"
+    Token = "AMI_DEBUGGER_SUPPORT" "=" "1"
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "OPTIMIZATION" "=" "0"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AHCI Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "AHCI_BASE_ADDRESSES"
+    Value  = "0xFE900000"
+    Help  = "Base addresses to be Programmed in ABAR Register"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== SMBIOS Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SMBIOS_TABLE_LOCATION"
+    Value  = "0"
+    Help  = "SMBIOS Table location: \0 = Above 1MB only \1 = Auto (E000 Segment, if unable to allocate to E000, then put table above 1MB) Because PAM lock so we need put at above 1MB"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PROCESSOR_INFO"
+    Value  = "0"
+    Help  = "ON  -> Processor Information (Type 4) structure will be present\OFF -> Processor Information (Type 4) structure will not be present\The number of CPU is defined in CPU.SDL as NCPU.\Total number of processors will be NCPU ( specified in CPU.SDL) \Currenty there is support for 4 Processors. \To support more processores modify in SMBDESC.DEF and SMBIOS.SDL"
+    TokenType = Boolean
+    TargetEQU = Yes
+End
+
+TOKEN
+    Name  = "NUMBER_OF_PROC_CACHE"
+    Value  = "0"
+    Help  = "Number of Processor Cache Present.\NOTE: DO NOT CHANGE THE VALUE."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Lock = Yes
+    Range  = "1-8"
+End
+
+TOKEN
+    Name  = "TYPE16_STRUCTURE"
+    Value  = "0"
+    Help  = "ON  -> Physical Memory Array Information structure will be present\OFF -> Physical Memory Array Information structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "A1_MEMORY_SOCKETS"
+    Value  = "4"
+    Help  = "Number of Memory Modules/Slots in the first Physical Memory Array"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "CRB_BOARD" "<=" "0x1F"
+End
+
+TOKEN
+    Name  = "SMBIOS_TYPE_4_PROC_UPGRADE"
+    Value  = "0x21"
+    Help  = "0x21 - Mobile - Socket rPGA988B\0x22 - Mobile - Socket BGA1023\0x23 - Mobile - Socket LGA1224\0x24 - DT - Socket LGA1155 \0x25 - EN - Socket LGA1356\0x26 - EP  - Socket LGA2011\"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-ff"
+End
+
+TOKEN
+    Name  = "BIOS_SIZE"
+    Value  = "0x1000000"
+    TokenType = Integer
+    TargetEQU = Yes
+    Token = "SMBIOS_TABLES_BUILD_TYPE" "=" "0"
+End
+
+TOKEN
+    Name  = "BIOS_SIZE"
+    Value  = "(0x1000000 > 16) - 1"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "SMBIOS_TABLES_BUILD_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "VOLTAGE_PROBE_INFO"
+    Value  = "1"
+    Help  = "ON  -> Voltage Probe Information (Type 26) structure will be present\OFF -> Voltage Probe Information (Type 26) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "COOLING_DEVICE_INFO"
+    Value  = "1"
+    Help  = "ON  -> Cooling Device Information (Type 27) structure will be present\OFF -> Cooling Device Information (Type 27) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TEMPERATURE_PROBE_INFO"
+    Value  = "1"
+    Help  = "ON  -> Temperature Probe Information (Type 28) structure will be present\OFF -> Temprature Probe Information (Type 28) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ELECTRICAL_PROBE_INFO"
+    Value  = "1"
+    Help  = "ON  -> Electrical Probe Information (Type 29) structure will be present\OFF -> Electrical Probe Information (Type 29) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MANAGEMENT_DEVICE_INFO"
+    Value  = "1"
+    Help  = "ON  -> Management Device Information (Type 34) structure will be present\OFF -> Management Device Information (Type 34) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SYSTEM_POWER_SUPPLY_INFO"
+    Value  = "1"
+    Help  = "Type 39 - System Power Supply\OFF -> System Power Supply will not be Present\ON  -> System Power Supply will be Present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PORTABLE_BATTERY_INFO"
+    Value  = "1"
+    Help  = "ON  -> Portable Battery Information (Type 22) structure will be present\OFF -> Portable Battery Information (Type 22) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "NO_OF_PORTABLE_BATTERY"
+    Value  = "4"
+    Help  = "Specifies the Total number of Portable Batteries in the System."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "1 - 5"
+End
+
+TOKEN
+    Name  = "SYSTEM_SLOT_INFO"
+    Value  = "0"
+    Help  = "ON  -> System Slot Information structure will be present\OFF -> System Slot Information structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+    Token = "CRB_DYNAMIC_UPDATE_SMBIOS_TYPE9" "=" "1"
+End
+
+TOKEN
+    Name  = "UPDATE_SLOT_TYPE9"
+    Value  = "0"
+    Help  = "Alternate token name for SYSTEM_SLOT_INFO"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+    Token = "CRB_DYNAMIC_UPDATE_SMBIOS_TYPE9" "=" "1"
+End
+
+TOKEN
+    Name  = "CRB_DYNAMIC_UPDATE_SMBIOS_TYPE9"
+    Value  = "0"
+    Help  = "Enable for support dynamic update SMBIOS type9"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CRB_DYNAMIC_UPDATE_SMBIOS_TYPE9"
+    Value  = "1"
+    Help  = "Enable for support dynamic update SMBIOS type9"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "EXTRA_RESERVED_BYTES"
+    Value  = "6656"
+    Help  = "Number of extra bytes to reserve in addition to the static table."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NUMBER_OF_SYSTEM_SLOTS"
+    Value  = "5"
+    Help  = "Identifies the number of system slots available on the platform."
+    TokenType = Integer
+    TargetH = Yes
+    TargetEQU = Yes
+End
+
+INFComponent
+   Name  = "CrbSmbios"
+   File  = "CrbSmbios/CrbSmbiosType9.inf"
+   Package  = "CrbPkg"
+   ModuleTypes  = "DXE_DRIVER"
+   Token = "CRB_DYNAMIC_UPDATE_SMBIOS_TYPE9" "=" "1"
+End
+
+TOKEN
+    Name  = "SMBIOS_DYNAMIC_UPDATE_TPL"
+    Value  = "16"
+    Help  = "SmbiosDynamicUpdate callback registration level \8 = TPL_CALLBACK \16 = TPL_NOTIFY"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SMBIOS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== RsdpPlus Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "RsdpPlus_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RsdpPlus support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NB_F0000_PAM0"
+    Value  = "3"
+    Help  = "0: Didable. 1: Read Only. 2: Write Only. 3: R/W Enable."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - 3"
+    Token = "RsdpPlus_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Terminal Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "COM0_DEFAULT_CONSOLE_REDIRECTION_ENABLE"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TOTAL_PCI_SERIAL_PORTS"
+    Value  = "1"
+    Help  = "**PORTING NEEDED** Total number of PCI serial ports present."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "0-4"
+End
+
+TOKEN
+    Name  = "TOTAL_PCI_SERIAL_PORTS"
+    Value  = "4"
+    Help  = "**PORTING NEEDED** Total number of PCI serial ports present."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "0-4"
+    Token = "MmioSerialUart_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_ACPI_SPCR_CONSOLE_REDIRECTION_ENABLE"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TotalTemporaryRamSize"
+    Value  = "0x80000"
+    Help  = "DO NOT CHANGE THIS VALUE.\Cache-as-RAM physical base location"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Flash Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NVRAM_RT_GARBAGE_COLLECTION_SUPPORT"
+    Value  = "1"
+    Help  = "This token enables/disables support of the NVRAM garbage collection at runtime."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FLASH_SIZE"
+    Value  = "0xE00000"
+    Help  = "Size of the Flash Device in bytes"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FLASH_SIZE"
+    Value  = "0x1000000"
+    Help  = "Size of the Flash Device in bytes"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name = "FLASH_START_ADDRESS"
+    Value = "0xFFFFFFFF - $(FLASH_SIZE) + 1"
+    Help  = "ROM start address of the Flash part."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NVRAM_SIZE"
+    Value  = "0x30000"
+    Help  = "Size of NVRAM area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NVRAM_BACKUP_ADDRESS"
+    Value  = "$(NVRAM_ADDRESS) + $(NVRAM_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FAULT_TOLERANT_NVRAM_UPDATE" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_NCB_ADDRESS"
+    Value = "$(NVRAM_ADDRESS)+$(NVRAM_SIZE)*2"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_NCB_SIZE"
+    Value = "0x10000"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_NCB_BLOCKS"
+    Value  = "($(OEM_NCB_SIZE)/$(FLASH_BLOCK_SIZE))"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "12*(0x10000/$(FLASH_BLOCK_SIZE)) - ($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE)"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "10*(0x10000/$(FLASH_BLOCK_SIZE)) - ($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE)"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "18*(0x10000/$(FLASH_BLOCK_SIZE)) - ($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE)"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "25*(0x10000/$(FLASH_BLOCK_SIZE)) - ($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE)"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"    
+    Token = "DEBUG_MODE" "=" "1"
+    Token = "OPTIMIZATION" "=" "0"               
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "24*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "40*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "42*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_SIZE"
+    Value  = "$(FV_BB_BLOCKS) * $(FLASH_BLOCK_SIZE)"
+    Help  = "Size of the FV_BB area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE)"
+    Help  = "FV_BB Offset"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_BB_BASE"
+    Value  = "$(FLASH_START_ADDRESS) + $(FV_BB_OFFSET)"
+    Help  = "Base Address of the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_BLOCKS"
+    Value  = "12*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB_AFTER_MEMORY"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_BLOCKS"
+    Value  = "18*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB_AFTER_MEMORY"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_BLOCKS"
+    Value  = "23*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB_AFTER_MEMORY"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_SIZE"
+    Value  = "$(FV_BB_AFTER_MEMORY_BLOCKS) * $(FLASH_BLOCK_SIZE)"
+    Help  = "Size of the FV_BB_AFTER_MEMORY area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_BASE"
+    Value  = "$(FLASH_START_ADDRESS) + $(FD_AREA_FV_BB_AFTER_MEMORY_OFFSET)"
+    Help  = "Base Address of the FV_BB_AFTER_MEMORY"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(OEM_NCB_SIZE)"
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2"
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OA3_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_NETWORK_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FvNetwork_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_NETWORK_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "FvNetwork_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_ACTIVATION_TABLE_SIZE"
+    Value  = "$(OEM_NCB_SIZE)"
+    Help  = "OEM Activation Table size in the NCB. Port this token!"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_ACTIVATION_TABLE_ADDRESS"
+    Value = "$(OEM_NCB_ADDRESS)"
+    Help  = "OEM Activation Table address in the NCB. Port this token!"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "1"
+End
+
+TOKEN
+    Name  = "FAST_READ_SUPPORT"
+    Value  = "2"
+    Help  = "Fast Read Support(Need Hardware SPI Support). 0 - Read(03), 1 - Fast Read(0B), 2 - Dual Output Fast Read(3B)."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Nested Firmware Volume Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "LZMA_SUPPORT"
+    Value  = "1"
+    Help  = "This token is deprecated. Use COMPRESSION_TYPE instead.\When this token is on, LZMA compression is used.\When this token is off, compression defined by COMPRESSION_TYPE is used."
+    TokenType = Boolean
+    TargetH = Yes    
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "NESTED_FV_MAIN"
+    Value  = "1"
+    Help  = "Use this to turn on FV nesting for FV_MAIN"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "0: Disable FV_MAIN nesting; 1: Enable FV_MAIN nesting"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ConSplitter Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "FORCE_COMMON_MODE_FOR_DEVICES"
+    Value = "1"
+    TokenType = Boolean
+    Help = "As the console splitter binds on top of additional devices this token will force all devices to operate in a common mode.
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_NUMLOCK_STATE"
+    Value  = "0"
+    Help  = "Default value for the Numlock key on boot up. Value can be 1 or 0.\ 0 - Numlock OFF.\ 1 - Numlock ON."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEDS_AT_STARTUP"
+    Value  = "0"
+    Help  = "Keyboard LEDs after startup:\Bit0: ScrlLock is on/off;\Bit1: NumLock is on/off;\Bit2: CapsLock is on/off."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AMITSE Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SETUP_BBS_POPUP_ENABLE"
+    Value  = "1"
+    Help  = "Enable or disable the SETUP_BBS_POPUP_ENABLE. CAUTION This works only if complete TSE sources are present."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "POPUP_MENU_SHOW_ALL_BBS_DEVICES"
+    Value  = "1"
+    Help  = "1 => Shows all BBS devices in BBS POPup menu. 0 => Shows only the first device of a BBS type in BBS POPUP menu."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_SHOW_ALL_BBS_DEVICES"
+    Value  = "1"
+    Help  = "1 => Shows all BBS devices in boot override menu. 0 => Shows only the first device of a BBS type in override menu."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TSE_MULTILINE_CONTROLS"
+    Value  = "1"
+    Help  = "Turns on multi line controls. Currently subtitle and static text controls are supported. Default is DISABLE"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_PASSWORD_NON_CASE_SENSITIVE"
+    Value  = "0"
+    Help  = "Allow to use of case sensitive password. Note:This token should be OFF with SETUP_STORE_KEYCODE_PASSWORD value 1 or 2."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_QUIET_BOOT"
+    Value  = "1"
+    Help  = "Default value of the Quiet Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_HIDE_DISABLE_BOOT_OPTIONS"
+    Value  = "1"
+    Help  = "1 => Hide the disabled boot options in boot override menu. 0 => Shows all boot options boot override menu."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "POPUP_MENU_HIDE_DISABLE_BOOT_OPTIONS"
+    Value  = "1"
+    Help  = "1 => Hide the disabled boot options in BBS POPup menu. 0 => Shows all boot options in BBS POPup menu."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_CONDITIONAL_EXPRESSION_SUPPORT"
+    Value  = "0"
+    Help  = "0 is Default. 0 => To skip evaluating default value for Conditional Expression 1=> To evaluating default value for Conditional Expression"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "NV_SIMULATION" "=" "1"
+End
+
+TOKEN
+    Name  = "SETUP_PRINT_EVAL_MSG"
+    Value  = "1"
+    Help  = "Enable/Disable Evaluation message in Post screen"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_DELAY_LOGO_TILL_INPUT"
+    Value  = "1"
+    Help  = "DISABLE is default. 1 => delays logo display untill SIMPLE TEXT IN protocol is available.0 => logo is displayed as soon as UGA DRAW, CONSOLE SPLITTER & SIMPLE TEXT OUT IS AVAILABLE (Will increase code size)."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ACPI Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ACPI_PM_PROFILE"
+    Value  = "1"
+    Help  = "Power Management Profile ACPI 2.0\See acpi20.h"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-6 0 = Unspecified; 1 = Desktop; 2 = Modile; 3 = Workstation; 4 = Enterprise Server; 5 = SOHO Server; 6 = Application PC"
+    Token = "ACPI_BUILD_TABLES_2_0" "=" "1"
+End
+
+TOKEN
+    Name  = "S3_BASE_MEMORY_SIZE"
+    Value  = "0x400000"
+    Help  = "Number of bytes for S3 resume base memory."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0x40000 = 256K, increase/decrease it in units of 0x1000 = 4K"
+End
+
+TOKEN
+    Name  = "S3_BASE_MEMORY_SIZE"
+    Value  = "0x800000"
+    Help  = "Number of bytes for S3 resume base memory."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0x40000 = 256K, increase/decrease it in units of 0x1000 = 4K"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "S3_BASE_MEMORY_SIZE"
+    Value  = "0x800000"
+    Help  = "Number of bytes for S3 resume base memory."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0x40000 = 256K, increase/decrease it in units of 0x1000 = 4K"
+    Token = "PERFORMANCE_MEASUREMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FACP_FLAG_DCK_CAP"
+    Value  = "1"
+    Help  = "A zero indicates that the system cannot support \docking. A one indicates that the system can \support docking. Notice that this flag does not \indicate whether or not a docking station is \currently present; it only indicates that the system \is capable of docking."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "S3_VIDEO_REPOST_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable/disable S3 video repost support."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MPS_TABLE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MPS V 1.4 Table support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FACP_FLAG_PCI_EXP_WAK"
+    Value  = "1"
+    Help  = "If set, indicates the platform supports the \PCIEXP_WAKE_STS bit in the PM1 Status \register and the PCIEXP_WAKE_EN bit in \the PM1 Enable register."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = 'MdePkg/MdePkg.dec'
+    Parent  = "DSDT_Packages_List"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = 'ClientOneSiliconPkg/SiPkg.dec'
+    Parent  = "DSDT_Packages_List"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = 'RocketLakePlatSamplePkg/PlatformPkg.dec'
+    Parent  = "DSDT_Packages_List"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = 'RocketLakeBoardPkg/BoardPkg.dec'
+    Parent  = "DSDT_Packages_List"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== CMOS Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CMOS_BANK1_OFFSET"
+    Value  = "0x80"
+    Help  = "Value to be subtracted from the logical CMOS address when CMOS Manager accesses BANK1.\(In some chipsets, bit 7 must not be touched for bank 1.)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_SMM_SUPPORT"
+    Value  = "1"
+    Help  = "Specifies whether or not to the CMOS Access interface is available in SMM."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Recovery Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FtRecovery_SUPPORT"
+    Value  = "0"
+    Help  = "Switch to enable Fault tolerant recovery support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "IdeRecovery_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PEI_USB_DEVICE_CONNECT_TIMEOUT"
+    Value  = "5"
+    Help  = "Some devices may connect lately, polling process to wait for devices. The unit of timeout is the second."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PEI_USB_KEYBOARD_CONNECT_DELAY_MS"
+    Value  = "120"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "USB_PEI_KEYBOARD_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "{0x00, 0x1C, 0x00}, {0x00, 0x1C, 0x05}, {0x00, 0x1D, 0x00}, {0x00, 0x1B, 0x00}, {-1, -1, -1},"
+    Parent  = "NVME_ROOT_BRIDGE_LIST"
+    Help  = "List of Root Bridge's under which Nvme Device has to be searched \Format - {Bus, Dev, Func}"
+    InvokeOrder = AfterParent
+    Token = "NvmeRecovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_BB_ADDRESS"
+    Value  = "$(FV_BB_AFTER_MEMORY_BASE)"
+    Help  = "Address of FV_BB area in flash"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_BB_OFFSET"
+    Value  = "$(FV_BB_AFTER_MEMORY_BASE) - $(FLASH_START_ADDRESS)"
+    Help  = "Offset of FV_BB area in ROM file"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_BB_SIZE"
+    Value  = "$(FV_BB_SIZE) + $(FV_BB_AFTER_MEMORY_SIZE)"
+    Help  = "Size of FV_BB area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_BB_SIZE"
+    Value  = "$(FV_BB_SIZE) + $(FV_FSP_SIZE) + $(FV_BB_AFTER_MEMORY_SIZE)"
+    Help  = "Size of FV_BB area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_MAIN_ADDRESS"
+    Value  = "$(FV_MAIN_BASE)"
+    Help  = "Address of FV_MAIN area in flash"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_MAIN_OFFSET"
+    Value  = "$(FV_MAIN_OFFSET)"
+    Help  = "Offset of FV_MAIN area in ROM file"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_MAIN_SIZE"
+    Value  = "$(FV_MAIN_SIZE)"
+    Help  = "Size of FV_MAIN area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_NVRAM_ADDRESS"
+    Value  = "$(NVRAM_ADDRESS)"
+    Help  = "Address of NVRAM area in flash"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_NVRAM_OFFSET"
+    Value  = "$(NVRAM_OFFSET)"
+    Help  = "Offset of NVRAM area in ROM file"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_NVRAM_SIZE"
+    Value  = "$(NVRAM_SIZE)"
+    Help  = "Size of NVRAM area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_NVRAM_BACKUP_ADDRESS"
+    Value  = "$(NVRAM_ADDRESS) + $(NVRAM_SIZE)"
+    Help  = "Address of NVRAM area in flash"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "FAULT_TOLERANT_NVRAM_UPDATE" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_NVRAM_BACKUP_OFFSET"
+    Value  = "$(NVRAM_OFFSET) + $(NVRAM_SIZE)"
+    Help  = "Offset of NVRAM area in ROM file"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "FAULT_TOLERANT_NVRAM_UPDATE" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_DATA_ADDRESS"
+    Value  = "$(FV_DATA_BASE)"
+    Help  = "Address of NVRAM area in flash"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_DATA_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE)"
+    Help  = "Offset of NVRAM area in ROM file"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_DATA_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE)"
+    Help  = "Offset of NVRAM area in ROM file"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "AMI_ROM_LAYOUT_FV_DATA_SIZE"
+    Value  = "$(FV_DATA_SIZE)"
+    Help  = "Size of NVRAM area"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Pre-Boot IOMMU Support Configuration ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdVTdPeiDmaBufferSize"
+    GuidSpace  = "gIntelSiliconPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x04100000"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Declares VTd PEI DMA buffer size"
+    TargetDSC = Yes
+    TOKEN = "IntelSiliconPkg_VTd_SUPPORT" "=" "1"
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== On Flash Block Description (APTIO) - Intel ME Update Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ME_DEFINITIONS"
+    Value  = "{$(SPI_BASE), 0xB4, 0xB8, 0, 0x16, 0, 0x40, 0, 256}"
+    Help  = "ME Relating Registers Configuration (ME 11.0).\{SPI BAR, FDOC, FDOD, HECI Bus, HECI Device, HECI Function, HECI Host FW Status, ME/SeC Disable Bar, Disable Bit}"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "SPI_BASE" "!=" "0"
+    Token = "CSP_MEUD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Secure Flash and Flash Configuration ======"
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "CrbLib"
+    File  = "Library/CrbLib/CrbLib.inf"
+    Package  = "CrbPkg"
+End
+
+INFComponent
+    Name  = "CrbPeiLib"
+    File  = "Library/CrbPeiLib/CrbPeiLib.inf"
+    Package  = "CrbPkg"
+End
+
+INFComponent
+    Name  = "CrbDxeLib"
+    File  = "Library/CrbDxeLib/CrbDxeLib.inf"
+    Package  = "CrbPkg"
+End
+
+LibraryMapping
+    Class  = "CrbLib"
+    Instance  = "CrbPkg.CrbLib"
+End
+
+LibraryMapping
+    Class = "CrbPeiLib"
+    Instance = "CrbPkg.CrbPeiLib"
+End
+
+LibraryMapping
+    Class = "CrbDxeLib"
+    Instance = "CrbPkg.CrbDxeLib"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "CrbPkg.CrbDxeLib"
+    Override = "AmiModulePkg.SMIFlash"
+End
+
+ELINK
+    Name  = "CrbLib"
+    Parent  = "AMI_CSP_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "CrbSmmLib"
+    File  = "Library/CrbSmmLib/CrbSmmLib.inf"
+    Package  = "CrbPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.CrbSmmLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+ELINK
+    Name  = "CrbSmiFlashPreUpdate,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CrbSmiFlashEndUpdate,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "Recovery_Time_Delay"
+    Value  = "8"
+    Help  = "Loop count to calculate the delay for Atapi Recovery"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AUTO_MEUD_SUPPORT"
+    Help  = "Main switch to enable ME Firmware Update support in Project"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "MEUD_SUPPORT" "=" "1"
+    Token = "SecureMod_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MEFwUpdLcl_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Help  = "Main switch to enable MEFwUpdLcl support in Project"
+    Token = "AUTO_MEUD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MeEsrtUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MeEsrtUpdate support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "MEFwUpdLcl_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ME_ESRT_DEVICE_GUID"
+    Value = "{0x00000000, 0x0000, 0x0000, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}}"
+    Help  = "Define Guid Of the device firmware in the OS for updating ME."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = "FV_MEFW_CAPSULE_SIZE"
+    Value  = "0x600000"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "AUTO_ME_UPDATE_POLICY" "=" "2"
+End
+
+TOKEN
+    Name  = "ME_FW_IMAGE_VERSION"
+    Value  = "{0, 0, 0, 0}"
+    Help  = "File name of the ME FW image to be signed. Skip checking ME FW Version if set MajorVersion to 0."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FWCAPSULE_IMAGE_SIZE"
+    Value  = "$(FLASH_SIZE)+$(FWCAPSULE_MAX_HDR_SIZE)+$(FV_MEFW_CAPSULE_SIZE)"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AUTO_ME_UPDATE_POLICY" "=" "2"
+End
+
+TOKEN
+    Name  = "FWCAPSULE_MAX_PAYLOAD_SIZE"
+    Value  = "$(FLASH_SIZE)+$(FV_MEFW_CAPSULE_SIZE)"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "AUTO_ME_UPDATE_POLICY" "=" "2"
+End
+
+TOKEN
+    Name  = "DISABLE_PWR_BUTTON"
+    Value  = "1"
+    Help  = "1 - Disable PWR Button when flashing BIOS in DOS."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CSLIB_WARM_RESET_SUPPORTED"
+    Value  = "1"
+    Help  = "1 - Chipset provides SBLib_ResetSystem(EfiResetWarm).\0 - Simulate Warm Reset via S3 & RTC resume."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Intel Boot Guard Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BOOT_GUARD_ACM"
+    Value = "2"
+    Help  = "Must use the correct ACM binary for the matching CPUs, else platform will not behave as expected. You can check the Token AncACM to set value 0-3. For ES/Pre-Prod CPU set the token as 0-1, for QS/Prod CPU set the token as 2-3. Please be very careful when setting 3(The highest Level)."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "StartupAcm.bin"
+    Help  = "This ACM bin v1.14.16 is for ES CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "0"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "StartupAcmProd.bin"
+    Help  = "This ACM bin v1.14.16 is for QS CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "2"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "StartupAcmPWProd.bin"
+    Help  = "This ACM bin v1.14.16 is for QS CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "3"
+End
+
+TOKEN
+    Name  = "FV_BOOT_GUARD_ACM_BASE"
+    Value  = "0xFFFA0000 - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE)"
+    TokenType = Integer
+    TargetH = Yes
+    TargetFDF = Yes
+End
+
+FFS_FILE
+    Name  = "ReserveBootGuardSaveResigndata"
+    FD_AREA  = "FV_DATA"
+    INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardSaveResigndata"
+    Rule_Override  = "UncompressedBinaryNoChecksum"
+    Token = "INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT" "=" "1"
+    Token = "FV_BB_AFTER_MEMORY_SIZE" "!=" "0"
+End
+
+FFS_FILE
+    Name = "FvBbAfterMemInfo"
+    FD_AREA = "FV_BB_AFTER_MEMORY_WRAPPER"
+    FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/FvBbAfterMemInfoFdfFileStatement.txt"
+    Rule_Override  = "UncompressedNoChecksum"
+    Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+    Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== TCG2 Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "TCG_SKIP_MOR_FULL"
+    Value  = "1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+# For Add Improvement the Intel PTT Me Hob check,
+# When Intel PTT have been take locality and into ready status
+# we will not set TPM 2.0 into Idle status,
+# So remove the patch.
+TOKEN
+    Name  = "SetReadyStateOnExitBootServices"
+    Value  = "0"
+    Help  = "For SkyLake fTPM Patch."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "PTT_SX_HANG_WRKARND"
+    Value = "2"
+    Help  = "Set to 1 for 236769 Skylake Sightings Alert - Cycling Hang with Intel PTT - Rev. 2.0e"
+    TokenType = BOOLEAN
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MOR_RESET_S4S5"
+    Value  = "1"
+    Help  = "When OS Reset the systme under S4/S5, we can reset the MOR Bit"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_SHA1_BANK_ENABLE"
+    Value  = "00"
+    Help  = " 00h: Disable SHA1 Bank, 01h: Enable SHA1 Bank"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DTPTNAME"
+    Value  = "DTP1"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "4 characters max"
+End
+
+TOKEN
+    Name  = "DTPT"
+    Value  = "0"
+    TokenType = Integer
+    TargetASL = Yes
+    Disable = Yes
+End
+
+TOKEN
+    Name  = "DTP1"
+    Value  = "0"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "WORD_ACCESS_SMI_PORT"
+    Value  = "0"
+    Help  = "This will cause 16 bit read and write to the TPM SMI port required for some AMD platforms"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DONT_SEND_SELFTEST_TILL_READY_TO_BOOT"
+    Value  = "0"
+    Help  = "Main token TCG send selftest on ready to boot"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+PcdMapping
+    Name  = "PcdAmiTpm2CurrentIrqNum"
+    GuidSpace  = "gAmiTcgPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0x0"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    Token = "TCG2Support" "=" "1"
+End
+
+TOKEN
+    Name  = "SAVE_ENTIRE_FV_IN_MEM"
+    Value  = "1"
+    Help  = "Switch to enable to copy Entire Firmware Volume to Ram."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "PeiRamBootSupport" "=" "1"
+    Disable = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Fast Boot Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FAST_BOOT_PCI_SKIP_LIST"
+    Value  = "{{0x01,0xFF},{0x03,0xFF},{0x06,0xFF}, {0x08,0xFF}}"
+    Help  = "(EIP85135)When enabled XHCI support difficult into setup menu in fastboot mode'\{ClassCode,SubClassCode}\{0x01,0xFF}  Storage\{0x02,0xFF}  NetWrok\{0x03,0xFF}  VGA\{0x06,0xFF}  Bridge"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_SATA_SUPPORT_SETTING"
+    Value  = "0"
+    Help  = "Default value of SATA Support option"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SUPPORT_RAID_DRIVER" "=" "0"
+End
+
+TOKEN
+    Name  = "DEFAULT_SATA_SUPPORT_SETTING"
+    Value  = "1"
+    Help  = "Default value of SATA Support option"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SUPPORT_RAID_DRIVER" "=" "0"
+    Token = "PCH_AN_ODD_DETECT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_USB_SUPPORT_SETTING"
+    Value  = "1"
+    Help  = "Default value of USB Support option"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "CrbFastBootLib"
+    File  = "Library/CrbFastBootLib/CrbFastBootLib.inf"
+    Package  = "CrbPkg"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.CrbFastBootLib"
+    Override  = "AmiModulePkg.Bds"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "FbConnectEverything,"
+    Parent  = "BeforeConnectFastBootDeviceHook"
+    Help  = "(EIP85135)When enabled XHCI support difficult into setup menu in fastboot mode"
+    Token = "CONNECT_EVERYTHING_IN_FASTBOOT" "=" "1"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "FastbootUpdateAndShowPolicy,"
+    Parent  = "FastBootFlowList"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "DEBUG_MODE" "=" "0"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "IsFastBootFmpSupport,"
+    Parent  = "IsFastBootList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CrbBeforeBdsFlow,"
+    Parent  = "BeforeBdsFlow,"
+    InvokeOrder = AfterParent
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CrbFbConnectEverything,"
+    Parent  = "BeforeConnectFastBootDeviceHook"
+    Help  = "ConnectEverything for Fast boot path."
+    Token = "CONNECT_EVERYTHING_IN_FASTBOOT" "=" "1"
+    InvokeOrder = AfterParent
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== SIO Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CRB_SIO_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_SIO_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name = "NO_SIO_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "NO_SIO_SUPPORT"
+    Value = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SioStaticSetup_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable StaticSIO Setup support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "NO_SIO_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Generic SIO Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "GenericSio_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMI Generic SIO support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "EcPs2Kbd_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SioBdsPlugin"
+    File  = "../AmiModulePkg/GenericSio/SioBdsPlugin.inf"
+    Package  = "AmiModulePkg"
+    Token = "SioBdsPlugin_SUPPORT" "=" "1"
+    Token = "EcPs2Kbd_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.SioBdsPlugin"
+    Override  = "AmiModulePkg.Bds"
+    Token = "SioBdsPlugin_SUPPORT" "=" "1"
+    Token = "EcPs2Kbd_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Legacy Serial Redirection Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "UART_POLLING_REDIRECTION"
+    Value  = "1"
+    Help  = "Use polling method redirection to send and receive data from COM Port"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== CRB Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CRB_SWSMI"
+    Value  = "0xBF"
+    Help  = "Value to write into SMI command register to generate software SMI for CRB"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - 0xff"
+End
+
+TOKEN
+    Name  = "KBC_SUPPORT"
+    Value  = "1"
+    Help  = "Enable/Disable KBC support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PEI_XHCI_MMIOBASE"
+    Value  = "0xFE800000"
+    Help  = "MMIO Base Address for first XHCI Controller during PEI phase"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "INCLUDE_CRB_ASM_FILE_IN_SEC"
+    Value  = "1"
+    Help  = "Includes an ASM file and an eLink in SEC build process for CRB code modification."
+    TokenType = Boolean
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "SECCRB_EarlyInit"
+    Parent  = "SecPlatformLibEntry"
+    Help  = "CRB Early Init in SEC (before Cache as memory enabling)"
+    Token = "INCLUDE_CRB_ASM_FILE_IN_SEC" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "CRB_HDA_VERB_TABLE_PRESENT"
+    Value  = "1"
+    Help  = "0 = Remove all CRB verb tables.\1 = Build up CRB verb tables.\WARNING: Veb might building error if verb table is not exist."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EXECUTEVBIOS"
+    Value  = "0"
+    Help  = "0 = Do no execute\1 = Execute the secondary display device VBIOS (only if LoadVbios == 1)"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "{{0x8086, 0x280F, 0xFF, 0xFF, 18}, OemHdaVerbTableDisplayAudio},"
+    Parent  = "OEM_HDA_VERB_TABLE"
+    Help  = "CRB HDA Verb Table"
+    InvokeOrder = AfterParent
+    Token = "INTEL_DISPLAY_AUDIO_VERB_TABLE_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "{{0x10EC, 0x0700, 0xFF, 0xFF, 644}, OemHdaVerbTblSample},"
+    Parent  = "OEM_HDA_VERB_TABLE"
+    Help  = "CRB HDA Verb Table"
+    Token = "CRB_HDA_VERB_TABLE_PRESENT" "=" "1"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+MODULE
+    Help  = "Includes Crb.mak to Project"
+    File  = "Crb.mak"
+End
+
+#
+# This protocol is used in CsmSetup.c, it should be added in CSM module.
+#
+ELINK
+    Name  = "gEfiPciIoProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+#Override the iasl path defined in CommonDef.txt
+ELINK
+    Name  = "*_*_*_ASL_PATH"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+#
+# INF and Library
+#
+INFComponent
+    Name  = "CrbPei"
+    File  = "Pei/CrbPei.inf"
+    Package  = "CrbPkg"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "CrbDxe"
+    File  = "Dxe/CrbDxe.inf"
+    Package  = "CrbPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "CrbSmi"
+    File  = "Smm/CrbSmi.inf"
+    Package  = "CrbPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "CrbSecLib"
+    File  = "Library/CrbSecLib/CrbSecLib.inf"
+    Package  = "CrbPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.CrbSecLib"
+    Override  = "UefiCpuPkg.SecCore"
+End
+
+INFComponent
+    Name  = "CrbAmiPowerStateLib"
+    File  = "Library/CrbAmiPowerStateLib/CrbAmiPowerStateLib.inf"
+    Package  = "CrbPkg"
+End
+
+LibraryMapping
+    Class  = "AmiPowerStateLib"
+    Instance  = "CrbPkg.CrbAmiPowerStateLib"
+End
+
+INFComponent
+    Name  = "CrbAcpiLib"
+    File  = "Library/CrbAcpiLib/CrbAcpiLib.inf"
+    Package  = "CrbPkg"
+End
+
+LibraryMapping
+    Class  = "CrbAcpiLib"
+    Instance  = "CrbPkg.CrbAcpiLib"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.CrbAcpiLib"
+    Override  = "AmiChipsetModulePkg.AcpiModeEnable"
+End
+
+ELINK
+    Name  = "CRBAcpiEnabled,"
+    Parent  = "AcpiEnableCallbackList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CRBAcpiDisabled,"
+    Parent  = "AcpiDisableCallbackList"
+    InvokeOrder = AfterParent
+End
+
+#INFComponent
+#   Name  = "AfterMemoryDummyDriver"
+#   File  = "Pei/AfterMemoryDummyDriver/AfterMemoryDummyDriver.inf"
+#   Package  = "CrbPkg"
+#   ModuleTypes  = "PEIM"
+#End
+
+INFComponent
+    Name  = "BaseSerialPortLib16550"
+    File  = "../MdeModulePkg/Library/BaseSerialPortLib16550/BaseSerialPortLib16550.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "MdeModulePkg.BaseSerialPortLib16550"
+    Token = "SERIAL_DEBUGGER_SUPPORT" "=" "1"
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "MdeModulePkg.BaseSerialPortLib16550"
+    Token = "SerialRecovery_SUPPORT" "=" "1"
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "0"
+End
+
+INFComponent
+    Name  = "BaseDebugLibNull"
+    File  = "../MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf"
+    Package  = "MdePkg"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibNull"
+    ModuleTypes  = "SEC"
+End
+
+INFComponent
+    Name  = "BootScriptSaveOnS3SaveStateThunk"
+    File  = "BootScriptSaveOnS3SaveStateThunk.inf"
+    Package  = "EdkCompatibilityPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path  = "BootScriptSaveOnS3SaveStateThunk_DIR"
+    Disable = Yes
+End
+
+INFComponent
+    Name  = "PiSmmCommunicationPei"
+    File  = "PiSmmCommunication/PiSmmCommunicationPei.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "PEIM"
+    Path  = "UEFI_CPU_PKG_DIR"
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PiSmmCommunicationSmm"
+    File  = "PiSmmCommunication/PiSmmCommunicationSmm.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Path  = "UEFI_CPU_PKG_DIR"
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+#
+# Pcd Setting
+#
+PcdMapping
+    Name  = "PcdReportStatusCodePropertyMask"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x07"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFwStsSmbiosType"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xDB"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFwStsSmbiosType"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsPatchableInModule"
+    Value  = "0xDB"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFviSmbiosType"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xDD"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdDebugPropertyMask"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x00"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdDebugPropertyMask"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x27"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "CRB_DEBUG_PRINT_ERROR_LEVEL"
+    Value  = "0x80000044"
+    Help  = "Control the print out Debug message."
+    TokenType = Integer
+End
+
+PcdMapping
+    Name  = "PcdDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(CRB_DEBUG_PRINT_ERROR_LEVEL)"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSerialDebugLevel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes            
+End
+
+PcdMapping
+    Name  = "PcdSerialDebugLevel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "1"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "CRB_DEBUG_PRINT_ERROR_LEVEL" "&" "0x80000000"
+End
+
+PcdMapping
+    Name  = "PcdSerialDebugLevel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "2"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "CRB_DEBUG_PRINT_ERROR_LEVEL" "&" "0x00000002"
+End
+
+PcdMapping
+    Name  = "PcdSerialDebugLevel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "3"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "CRB_DEBUG_PRINT_ERROR_LEVEL" "&" "0x00000040"
+End
+
+PcdMapping
+    Name  = "PcdSerialDebugLevel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "4"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "CRB_DEBUG_PRINT_ERROR_LEVEL" "&" "0x00800000"
+End
+
+PcdMapping
+    Name  = "PcdSerialDebugLevel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint8"
+    Value  = "5"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "CRB_DEBUG_PRINT_ERROR_LEVEL" "&" "0x00400000"
+End
+
+PcdMapping
+    Name  = "PcdPeiCoreMaxPeiStackSize"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "0x40000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdMaxPeiPerformanceLogEntries"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "255"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuSmmApSyncTimeout"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "10000"
+    VarName  = "PcdCpuSmmApSyncTimeout"
+    VarGuid  = "gPlatformModuleTokenSpaceGuid"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuSmmStackSize"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x20000"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdRecoveryImageName"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Pointer"
+    Value  = "$(CRB_RECOVERY_BIN_STRING)"
+    Offset  = 00h
+    Length  = 01ah
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFirmwareBinariesBase"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT32"
+    Value  = "$(FV_BB_BASE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdS3BootScriptRuntimeTableReservePageNumber"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x4"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBiosAreaBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBiosSize"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+#
+# Apriori Setting
+#
+FFS_FILE
+    Name  = "CpuIo2Dxe"
+    FD_AREA  = "FV_Main"
+    INFComponent  = "UefiCpuPkg.CpuIo2Dxe"
+    Apriori_Index  = "1"
+End
+
+FFS_FILE
+    Name  = "CpuDxe"
+    FD_AREA  = "FV_Main"
+    INFComponent  = "UefiCpuPkg.CpuDxe"
+    Index  = '"BEFORE" "CpuInitDxe"'
+End
+
+FFS_FILE
+    Name  = "CpuIoPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "UefiCpuPkg.CpuIoPei"
+    Apriori_Index  = "3"
+End
+
+FFS_FILE
+    Name  = "PcatSingleSegmentPciCfg2Pei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "MdeModulePkg.PcatSingleSegmentPciCfg2Pei"
+    Index  = "1"
+End
+
+FFS_FILE
+    Name  = "AmiTxtPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "AmiCpuModulePkg.AmiTxtPei"
+    Index  = '"BEFORE" "PlatformInitPreMem"'
+    Token = "AMI_TXT_PEI_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CrbDxe"
+    FD_AREA  = "FV_Main"
+    INFComponent  = "CrbPkg.CrbDxe"
+    Apriori_Index  = "3"
+End
+
+TOKEN
+    Name  = "A_S1"
+    Value  = "0"
+    Help  = "S1 Sleep state enabled in BIOS"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "BEEP_ENABLE"
+    Value  = "0"
+    Help  = "This flag enables/disables all firmware beeps"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "ALWAYS_PUBLISH_HII_RESOURCES"
+    Value  = "0"
+    Help  = "This token controls loading of the Setup related HII resources \(setup screens and strings). If this token is 0, setup resources are \only published into HII database if the user enters setup. If \this token is ¡¥1¡¦, setup resources are always published into the HiiDatabase. Keep it off for speed \optimization.  Set it to on if Runtime resources processing support is required."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FD_AREA_FV_BB_AFTER_MEMORY_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE)"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "FD_AREA_FV_BB_AFTER_MEMORY_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE)"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+FD_AREA
+    Name  = "FV_BB_AFTER_MEMORY"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FD_AREA_FV_BB_AFTER_MEMORY_OFFSET)"
+    Size  = "$(FV_BB_AFTER_MEMORY_SIZE)"
+    Layout_Attribute  = "0xd8A"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "14E428FA-1A12-4875-B637-8B3CC87FDF07"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+FD_AREA
+    Name  = "FV_BB_AFTER_MEMORY"
+    TYPE  = "StandAlone"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE)"
+    Size  = "0"
+    Layout_Attribute  = "0xd8A"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "14E428FA-1A12-4875-B637-8B3CC87FDF07"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+FD_AREA
+    Name  = "FV_BB_AFTER_MEMORY_WRAPPER"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE)"
+    Size  = "$(FV_BB_AFTER_MEMORY_SIZE)"
+    Layout_Attribute  = "0x188"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "3DA4F21C-189D-46A3-98C0-AF814EBF01B0"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "FvBBAfterMemoryCompressed"
+    FD_AREA  = "FV_BB_AFTER_MEMORY_WRAPPER"
+    FILE_Stmt  = "CrbPkg/FvBBAfterMemoryFdfFileStatement.txt"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_DATA_SIZE"
+    Value  = "0xD0000"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_DATA_SIZE"
+    Value  = "0x70000"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_DATA_SIZE"
+    Value  = "0x50000"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_DATA_SIZE"
+    Value  = "0x30000"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_DATA_SIZE"
+    Value  = "0xC0000"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+FD_AREA
+    Name  = "FV_DATA"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE)"
+    Size  = "$(FV_DATA_SIZE)"
+    Alignment  = "16"
+    Guid  = "AFDD39F1-19D7-4501-A730-CE5A27E1154B"
+End
+
+FD_AREA
+    Name  = "FV_DATA"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE)"
+    Size  = "$(FV_DATA_SIZE)"
+    Alignment  = "16"
+    Guid  = "AFDD39F1-19D7-4501-A730-CE5A27E1154B"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_DATA_BASE"
+    Value  = "$(FV_BB_AFTER_MEMORY_BASE) - $(FV_DATA_SIZE)"
+    Help  = "Base Address of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== AMI Network Configuration ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdAllowHttpConnections"
+    GuidSpace  = "gEfiNetworkPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "AmiNetworkPkg_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "VLanConfigDxe_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable VLanConfigDxe support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "====== BcpBootOrder Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BCP_DEFAULT_BOOT_ORDER"
+    Value = "BCP_USB_FDD,BCP_USB_HDD,BCP_PM_HDD,BCP_PS_HDD,BCP_SM_HDD,BCP_SS_HDD,BCP_SATA0_HDD,BCP_SATA1_HDD,BCP_SATA2_HDD,BCP_SATA3_HDD,BCP_SATA4_HDD,BCP_SATA5_HDD,BCP_SATA6_HDD,BCP_SATA7_HDD,BCP_PM_CD,BCP_PS_CD,BCP_SM_CD,BCP_SS_CD,BCP_SATA0_CD,BCP_SATA1_CD,BCP_SATA2_CD,BCP_SATA3_CD,BCP_SATA4_CD,BCP_SATA5_CD,BCP_SATA6_CD,BCP_SATA7_CD,BCP_USB_CD,BCP_EMBEDDED_NETWORK,BCP_UEFI_USB,BCP_UEFI_HDD,BCP_UEFI_CD,BCP_UEFI_NETWORK,BCP_UEFI_FDD,BCP_UEFI_EMBEDDED_SHELL"
+    Help  = "This is default BCP Boot Order /To add support for UEFI Boot Options refer to the BCP Boot Order Porting Guide for details"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "BcpBootOrder_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== Txt Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BiosAc_Version"
+    Value  = "0"
+    Help  = "Selection of BIOS AC version. 0:Debug version\1:Production Npw version\2:Production version."
+    TokenType = Integer
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "====== BiosGuard Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name   = "AppendFvBBAfterMemoryToAFU,"
+    Parent = "SMIFlashEndHandlerList"
+    InvokeOrder = AfterParent
+    Token = "SMIFlash_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BiosGuardRunTimerUpdateoderFile"
+    Value  = "AmiChipsetModulePkg$(PATH_SLASH)BiosGuard$(PATH_SLASH)BGRuntimerOrder.txt"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== Change TimerLib Configuration ======"
+    TokenType = Expression
+End
+
+LibraryMapping
+    Class = "TimerLib"
+    Instance = "UefiCpuPkg.BaseCpuTimerLib"
+    Override = "MdeModulePkg.FirmwarePerformancePei"
+    Token = "FirmwarePerformanceDataTable_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "UefiCpuPkg.BaseCpuTimerLib"
+    Override  = "MdeModulePkg.CapsuleX64"
+    Token = "Capsule_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "UefiCpuPkg.BaseCpuTimerLib"
+    Override  = "UefiCpuPkg.CpuMpPei"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdCpuCoreCrystalClockFrequency"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT64"
+    Value  = "38400000"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "====== Platform.fdf layout of FV_BB_AFTER_MEMORY_SUPPORT ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "****** Don't change them ******"
+    TokenType = Expression
+End
+
+### EIP505666 >>>
+FFS_FILE
+    Name  = "FwKeyHobPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiCryptoPkg.FwKeyHobPei"
+    Index  = "1"
+    Token = "CryptoProtocols_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "FirmwarePerformancePei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "MdeModulePkg.FirmwarePerformancePei"
+    Index  = "1"
+    Token = "FirmwarePerformanceDataTable_SUPPORT" "=" "1"
+End
+### EIP505666 <<<
+
+FFS_FILE
+    Name  = "PeiBoardConfigInit"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.PeiBoardConfigInit"
+    Token = "RcBoardInit_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "PlatformInitPostMem"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "MinPlatformPkg.PlatformInitPostMem"
+End
+
+FFS_FILE
+    Name  = "CpuPeiBoard"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiCpuModulePkg.CpuPeiBoard"
+End
+
+FFS_FILE
+    Name  = "BiosGuardPolicyOverride"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiChipsetModulePkg.BiosGuardPolicyOverride"
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CpuMpPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "UefiCpuPkg.CpuMpPei"
+    Rule_Override  = "Compressed"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "PlatformInitAdvancedPostMem"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+    Token = "PlatformInitAdvanced_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CpuMpPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "UefiCpuPkg.CpuMpPei"
+    Rule_Override  = "Compressed"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CpuMpPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "UefiCpuPkg.CpuMpPei"
+    Rule_Override  = "Compressed"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "SiInit"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "ClientOneSiliconPkg.SiInit"
+    Token = "SI_INIT_RC_SUPPORT" "=" "1"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "S3Pei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "S3FeaturePkg.S3Pei"
+    TOKEN = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+FFS_FILE
+    Name  = "PiSmmCommunicationPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "UefiCpuPkg.PiSmmCommunicationPei"
+End
+
+FFS_FILE
+    Name  = "S3Resume2Pei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "UefiCpuPkg.S3Resume2Pei"
+End
+
+FFS_FILE
+    Name  = "MsegSmramPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.MsegSmramPei"
+    Token = "PlatSamplePkg_NiftyRock_SUPPORT" "=" "1"   
+End
+
+FFS_FILE
+    Name  = "PeiOverClock"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.PeiOverClock"
+    Token = "OVER_CLOCK_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "AmiPeiCreateDummyRcHob"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.AmiPeiCreateDummyRcHob"
+    Token = "AmiRecoveryRcHobResume_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TcgPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.TcgPei"
+    Token = "TCG2Support" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TrEEPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.TrEEPei"
+    Token = "TCG2Support" "=" "1"
+End
+
+FFS_FILE
+    Name  = "AmiTpm20PlatformPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.AmiTpm20PlatformPei"
+    Token = "TCG2Support" "=" "1"
+End
+
+FFS_FILE
+    Name  = "PcdRecoveryPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.PcdRecoveryPei"
+    Token = "PCD_RECOVERY_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CryptoPPI"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiCryptoPkg.CryptoPPI"
+    Rule_Override  = "Compressed"
+    Token = "CORE_BUILD_NUMBER" ">" "6"
+    Token = "CryptoProtocols_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "BiosGuardVerifyRomImage"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.BiosGuardVerifyRomImage"
+    Token = "BIOS_GUARD_PEI_AP_RECOVERY_CAPSULE_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "SmbiosPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiCompatibilityPkg.SmbiosPeim"
+    Token = "SMBIOS_SUPPORT" "=" "1"
+    Token = "SB_WAKEUP_TYPE_FN" "=" "1"
+End
+
+FFS_FILE
+    Name  = "UsbPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.UsbPei"
+    Rule_Override  = "Compressed"
+    Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "AmiTcgPlatformPeiAfterMem"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.AmiTcgPlatformPeiAfterMem"
+    Token = "TCG2Support" "=" "1"
+End
+
+FFS_FILE
+    Name  = "AmiTcgPlatformPeiBeforeMem"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.AmiTcgPlatformPeiBeforeMem"
+    Token = "TCG2Support" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TcgPeiplatform"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.TcgPeiplatform"
+    Token = "TCG2Support" "=" "1"
+End
+
+FFS_FILE
+    Name  = "AhciRecovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent = "AmiModulePkg.AhciRecovery"
+    Rule_Override = "Compressed"
+    Token = "AhciRecovery_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "Recovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.Recovery"
+    Rule_Override  = "Compressed"
+    Token = "Recovery_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "FsRecovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.FsRecovery"
+    Rule_Override  = "Compressed"
+    Token = "FsRecovery_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "SerialRecovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.SerialRecovery"
+    Rule_Override  = "Compressed"
+    Token = "SerialRecovery_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "NvmeRecovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.NvmeRecovery"
+    Token = "NvmeRecovery_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "SdioRecovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.SdioRecovery"
+    Token = "SDIO_RECOVERY_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "BiosGuardRecovery"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiModulePkg.BiosGuardRecovery"
+    Token = "BIOS_GUARD_RECOVERY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== PCIE size Dynamic Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "PCIE_DYNAMIC_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PCIE Length dynamic adjustment in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Intel Trace Hub Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "TRACE_HUB_STATUS_CODE_SUPPORT"
+    Value = "$(DEBUG_MODE)"
+    Help  = "Enables/Disables Trace Hub Status Code support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "TRACE_HUB_STATUS_CODE_SUPPORT"
+    Value = "0"
+    Help  = "Enables/Disables Trace Hub Status Code support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SERIAL_DEBUGGER_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name = "TRACEHUB_CHECKPOINT_ENABLE"
+    Value = "1"
+    Help = "Enables/Disables print POST code message through Intel Trace Hub."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_CONTROL_TRACEHUB_MESSAGE"
+    Value  = "1"
+    Help  = "Use CMOS to control Trace Hub status code enable/disable."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "|" "$(TRACEHUB_CHECKPOINT_ENABLE)"    
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== SMBIOS_DMIEDIT_DATA_LOC = 1 Rom Layout ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FV_SMBIOS_BASE"
+    Value  = "$(FV_BB_AFTER_MEMORY_BASE) - $(FV_DATA_SIZE) - $(FV_SMBIOS_SIZE)"
+    Help  = "Smbios FV Base Address"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_SMBIOS_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(OEM_NCB_SIZE)"
+    Help  = "Smbios FV Offset"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_SMBIOS_SIZE) - $(FV_NETWORK_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_SMBIOS_SIZE) - $(FV_NETWORK_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=== BIOS Guard Setting For FV_SMBIOS_DMIEDIT_DATA ==="
+    TokenType = Integer
+End
+
+ELINK
+    Name  = '1, FV_SMBIOS, BIOS_FV_SMBIOS.bin, /SMBIOS, $(FV_SMBIOS_OFFSET), $(FV_SMBIOS_SIZE)'
+    Parent  = "BuildBiosGuardmapList"
+    InvokeOrder = AfterParent
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Firmware Guid for ESRT table ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "OEM_ESRT_FIRMWARE_GUID"
+    Value = "{0x00000000, 0x0000, 0x0000, {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00}}"
+    Help  = "This is an invalid GUID, it can't be used for Windows Logo certification.\IT MUST BE CLONED TO OEM/ODM PROJECT AND UPDATE IT!"
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Hdd Security Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DSSP"
+    Value  = "$(DISABLE_SOFT_SET_PREV)"
+    Help  = "It is for ASL usage related to DISABLE_SOFT_SET_PREV "
+    TokenType = Integer
+    TargetASL = Yes
+    Disable = Yes
+    Token = "HDD_SECURITY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "HDD_SECURITY_PASSWORD_NON_CASE_SENSITIVE"
+    Value  = "$(SETUP_PASSWORD_NON_CASE_SENSITIVE)"
+    Help  = "Allow to use of case sensitive password."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== SdioDriver Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "HS200_MMC_SUPPORT"
+    Value  = "1"
+    Help  = "This token is to enable HS200 support for the MMC device in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HS400_MMC_SUPPORT"
+    Value  = "1"
+    Help  = "This token is to enable HS400 support for the MMC device in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Intel Fit Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "BPM_MIN_CPU_LLC_SIZE"
+    Value = "$(ASSUME_MINIMUM_LLC_SIZE)"
+    Help = "Assign the Min LLC size to 5MB, it can't bigger than your CPU LLC(L3 cache)."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.BootGuardPeiBeforeFvPublish"
+    Override  = "CrbPkg.CrbPei"
+    Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Bluetooth configuration =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "UEFI_BlUETOOTH_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling UEFI bluetooth support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== WiFi boot configuration =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "WIFI_BOOT_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Wifi boot support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiGopPolicy Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "OEM_EDID_OVERRIDE_PROTOCOL_SUPPORT"
+    Value  = "0"
+    Help  = "If set, Include EDID Override Protocol support in Project."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Release Mode symbol dump support ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "RELEASE_MODE_SYMBOL_SUPPORT"
+    Value  = "0"
+    Help  = "Support source level debug (PDB files) in release mode"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RELEASE_MODE_SYMBOL_SUPPORT"
+    Value  = "0"
+    Help  = "Support source level debug (PDB files) in release mode"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+ELINK
+    Name  = "/Zi"
+    Parent  = "MSFT:*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    Token = "RELEASE_MODE_SYMBOL_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "/Zi"
+    Parent  = "MSFT:*_*_*_ASM_FLAGS"
+    Type  = "BuildOptions"
+    Token = "RELEASE_MODE_SYMBOL_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "/DEBUG /PDB:$(DEBUG_DIR)/$(BASE_NAME).pdb"
+    Parent  = "MSFT:*_*_IA32_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    Token = "RELEASE_MODE_SYMBOL_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "/DEBUG"
+    Parent  = "MSFT:*_*_X64_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    Token = "RELEASE_MODE_SYMBOL_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== RocketLake Setting ====="
+    TokenType = Integer
+End
+
+PcdMapping
+    Name  = "PcdEcPresent"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "$(CRB_EC_SUPPORT)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBoardId"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "0x25"
+    TargetDSC = Yes
+    Token = "CRB_BOARD" "=" "0x11"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdBoardId"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "0x29"
+    TargetDSC = Yes
+    Token = "CRB_BOARD" "=" "0x12"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdBoardId"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "0x21"
+    TargetDSC = Yes
+    Token = "CRB_BOARD" "=" "0x13"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdBoardId"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "0x30"
+    TargetDSC = Yes
+    Token = "CRB_BOARD" "=" "0x14"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdBoardId"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "0x25"
+    TargetDSC = Yes
+    Token = "CRB_BOARD" "=" "0x15"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdBoardRev"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    Value  = "0x02"
+    TargetDSC = Yes
+    Token = "CRB_BOARD" "=" "0x14"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "PlatformInfo_BoardId"
+    Help  = "Refer Intel/RocketLakeBoardPkg/Include/PlatformBoardId.h"
+    Value  = "BoardIdRklSUdimm6Rvp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CRB_BOARD" "=" "0x11"
+End
+
+TOKEN
+    Name  = "PlatformInfo_BoardId"
+    Help  = "Refer Intel/RocketLakeBoardPkg/Include/PlatformBoardId.h"
+    Value  = "BoardIdRklSSodimmRvp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CRB_BOARD" "=" "0x12"
+End
+
+TOKEN
+    Name  = "PlatformInfo_BoardId"
+    Help  = "Refer Intel/RocketLakeBoardPkg/Include/PlatformBoardId.h"
+    Value  = "BoardIdRklSUdimm4Rvp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CRB_BOARD" "=" "0x13"
+End
+
+TOKEN
+    Name  = "PlatformInfo_BoardId"
+    Help  = "Refer Intel/RocketLakeBoardPkg/Include/PlatformBoardId.h"
+    Value  = "BoardIdRklSOcUdimmRvp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CRB_BOARD" "=" "0x14"
+End
+
+TOKEN
+    Name  = "PlatformInfo_BoardId"
+    Help  = "Refer Intel/RocketLakeBoardPkg/Include/PlatformBoardId.h"
+    Value  = "BoardIdRklSUdimm6Rvp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CRB_BOARD" "=" "0x15"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== DynamicDebug support ====="
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "DynamicDebug_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable DynamicDebug support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Boot Flow Of Dispatch Mode ======"
+    TokenType = Expression
+End
+
+INFComponent
+    Name = "AmiChipsetInitDoneLib"
+    File = "Library/AmiChipsetInitDoneLib/AmiChipsetInitDoneLib.inf"
+    Package = "CrbPkg"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "CrbPkg.AmiChipsetInitDoneLib"
+    Override = "AmiModulePkg.AhciRecovery"
+    Token = "AhciRecovery_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "CrbPkg.AmiChipsetInitDoneLib"
+    Override = "AmiModulePkg.NvmeRecovery"
+    Token = "NvmeRecovery_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.AmiChipsetInitDoneLib"
+    Override  = "AmiModulePkg.SerialRecovery"
+    Token = "SerialRecovery_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.AmiChipsetInitDoneLib"
+    Override  = "AmiModulePkg.SdioRecovery"
+    Token = "SDIO_RECOVERY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== EnhancePeiVariable Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "TUNE_CACHE_VARIABLE_TIME"
+    Value  = "1"
+    Help  = "Switch to optimize method to get variable in CacheVariablePei module part."
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== Runtime Error Logging Support =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "RUNTIME_ERROR_LOGGING_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RtErrorLogging support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiChipsetErrorLogPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling AmiChipsetErrorLogPkg support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AmiWheaPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AmiWheaPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GenericElog_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling GenericElog support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "GpnvErrorLogging_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable GpnvErrorLogging support in Project"
+End
+
+TOKEN
+    Name  = "WHEA_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WHEA support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== RocketLake Sku Id Setting ====="
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "SKUID_IDENTIFIER"
+    Value  = "ALL"
+    TokenType = Expression
+    TargetDSC = Yes
+End
+
+ELINK
+    Name  = "0|DEFAULT"
+    Type  = "SKUId"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "0x01|SkuIdRklU"
+    Type  = "SKUId"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "0x02|SkuIdRklS"
+    Type  = "SKUId"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "0x03|SkuIdTglU"
+    Type  = "SKUId"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== For Rocket Lake Configuration =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ECPS2_DEVICE_NAME"
+    Value  = "\_SB.PC00"
+    Help  = "PLATFORM PORTING!!! Update ASL device names of PCI root Bridge as defined in NB.sdl"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ABOVE_4G_PCI_DECODE_DEFAULT_VALUE"
+    Value  = "1"
+    Help  = "Sets Above 4G Address Space Decode Default option for BIOS Setup."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF default is OFF"
+End
+
+ELINK
+    Name  = "MbpDataLib"
+    Parent  = "FWUPDATELIB_INF_LIBRARY"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+PcdMapping
+    Name  = "PcdFmpDevicePkcs7CertBufferXdr"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "{0x00, 0x00, 0x03, 0xDE, 0x30, 0x82, 0x03, 0xDA, 0x30, 0x82, 0x02, 0xC2, 0xA0, 0x03, 0x02, 0x01, 0x02, 0x02, 0x09, 0x00, 0xE3, 0xE6, 0x06, 0x43, 0xA1, 0x11, 0xE8, 0x83, 0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x0B, 0x05, 0x00, 0x30, 0x7A, 0x31, 0x0B, 0x30, 0x09, 0x06, 0x03, 0x55, 0x04, 0x06, 0x13, 0x02, 0x54, 0x57, 0x31, 0x0C, 0x30, 0x0A, 0x06, 0x03, 0x55, 0x04, 0x0A, 0x0C, 0x03, 0x41, 0x4D, 0x49, 0x31, 0x0C, 0x30, 0x0A, 0x06, 0x03, 0x55, 0x04, 0x0B, 0x0C, 0x03, 0x43, 0x53, 0x50, 0x31, 0x0F, 0x30, 0x0D, 0x06, 0x03, 0x55, 0x04, 0x08, 0x0C, 0x06, 0x54, 0x61, 0x69, 0x77, 0x61, 0x6E, 0x31, 0x0F, 0x30, 0x0D, 0x06, 0x03, 0x55, 0x04, 0x07, 0x0C, 0x06, 0x54, 0x61, 0x69, 0x70, 0x65, 0x69, 0x31, 0x0E, 0x30, 0x0C, 0x06, 0x03, 0x55, 0x04, 0x03, 0x0C, 0x05, 0x74, 0x65, 0x73, 0x74, 0x31, 0x31, 0x1D, 0x30, 0x1B, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x01, 0x16, 0x0E, 0x74, 0x65, 0x73, 0x74, 0x31, 0x40, 0x74, 0x65, 0x73, 0x74, 0x2E, 0x63, 0x6F, 0x6D, 0x30, 0x1E, 0x17, 0x0D, 0x32, 0x30, 0x31, 0x30, 0x31, 0x35, 0x30, 0x36, 0x32, 0x32, 0x32, 0x38, 0x5A, 0x17, 0x0D, 0x33, 0x30, 0x31, 0x30, 0x31, 0x33, 0x30, 0x36, 0x32, 0x32, 0x32, 0x38, 0x5A, 0x30, 0x7A, 0x31, 0x0B, 0x30, 0x09, 0x06, 0x03, 0x55, 0x04, 0x06, 0x13, 0x02, 0x54, 0x57, 0x31, 0x0C, 0x30, 0x0A, 0x06, 0x03, 0x55, 0x04, 0x0A, 0x0C, 0x03, 0x41, 0x4D, 0x49, 0x31, 0x0C, 0x30, 0x0A, 0x06, 0x03, 0x55, 0x04, 0x0B, 0x0C, 0x03, 0x43, 0x53, 0x50, 0x31, 0x0F, 0x30, 0x0D, 0x06, 0x03, 0x55, 0x04, 0x08, 0x0C, 0x06, 0x54, 0x61, 0x69, 0x77, 0x61, 0x6E, 0x31, 0x0F, 0x30, 0x0D, 0x06, 0x03, 0x55, 0x04, 0x07, 0x0C, 0x06, 0x54, 0x61, 0x69, 0x70, 0x65, 0x69, 0x31, 0x0E, 0x30, 0x0C, 0x06, 0x03, 0x55, 0x04, 0x03, 0x0C, 0x05, 0x74, 0x65, 0x73, 0x74, 0x31, 0x31, 0x1D, 0x30, 0x1B, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x09, 0x01, 0x16, 0x0E, 0x74, 0x65, 0x73, 0x74, 0x31, 0x40, 0x74, 0x65, 0x73, 0x74, 0x2E, 0x63, 0x6F, 0x6D, 0x30, 0x82, 0x01, 0x22, 0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01, 0x05, 0x00, 0x03, 0x82, 0x01, 0x0F, 0x00, 0x30, 0x82, 0x01, 0x0A, 0x02, 0x82, 0x01, 0x01, 0x00, 0x97, 0x35, 0xA5, 0x4A, 0x07, 0x44, 0x2E, 0x1E, 0x50, 0x9B, 0x56, 0x15, 0xF2, 0x7E, 0x54, 0x7E, 0x68, 0x8A, 0x0E, 0x92, 0x7B, 0x65, 0xE1, 0x27, 0xF6, 0xDD, 0x17, 0xBB, 0xD3, 0x12, 0x0B, 0xC4, 0x03, 0x7C, 0xEB, 0x1C, 0x3B, 0x54, 0x63, 0x97, 0x1D, 0xC7, 0xDF, 0xB3, 0xAB, 0x7B, 0x0D, 0xCC, 0xFD, 0x63, 0x73, 0x9C, 0x87, 0x58, 0xD5, 0x01, 0x8D, 0x18, 0x6C, 0x73, 0xEB, 0xCD, 0xFC, 0x8B, 0xB5, 0x5D, 0xAB, 0x97, 0x6B, 0xE0, 0xB6, 0x0D, 0x31, 0x18, 0x04, 0x81, 0x61, 0x5C, 0x07, 0x39, 0x19, 0xCF, 0xB3, 0xFF, 0x29, 0xCE, 0x81, 0x5E, 0xD2, 0x89, 0x7B, 0x31, 0xA9, 0x71, 0xB9, 0x93, 0x75, 0xF7, 0xEF, 0xE9, 0x59, 0xFA, 0x46, 0x44, 0xE0, 0x6F, 0x79, 0x35, 0xBC, 0xFE, 0xE0, 0xEB, 0x26, 0xE5, 0x21, 0xAE, 0x73, 0xA1, 0x4A, 0xE5, 0x76, 0x87, 0xBD, 0x05, 0xB5, 0x7B, 0x58, 0x62, 0x64, 0x7E, 0xDB, 0x8F, 0x6E, 0xEF, 0x04, 0x6E, 0x42, 0x00, 0xBC, 0xD1, 0x5C, 0xE7, 0xD5, 0x11, 0x3B, 0x40, 0x3E, 0x62, 0xCB, 0xD2, 0xF3, 0x50, 0x31, 0xA5, 0xC9, 0xF6, 0x79, 0x1E, 0x09, 0xC3, 0xB4, 0x07, 0x48, 0xA5, 0xBB, 0x1D, 0x68, 0x15, 0x2F, 0xF5, 0xF1, 0xD8, 0xDB, 0xCC, 0x8B, 0x1F, 0x9C, 0x33, 0xE7, 0xDE, 0xA6, 0xC3, 0x75, 0x49, 0x2D, 0x75, 0x9D, 0x85, 0x35, 0x73, 0x5C, 0x3B, 0x5E, 0x7F, 0xEF, 0xB6, 0xFD, 0x15, 0x70, 0x68, 0x40, 0x2E, 0x08, 0xD6, 0xE4, 0x05, 0x1D, 0xD8, 0x61, 0x72, 0x37, 0xAE, 0x87, 0xF4, 0x18, 0x21, 0x2F, 0xAE, 0x6B, 0x3B, 0x27, 0xF1, 0x4F, 0x5F, 0x84, 0x14, 0xA7, 0x61, 0xB8, 0x23, 0x5B, 0x60, 0x29, 0x44, 0x9E, 0xA2, 0x90, 0xE8, 0x98, 0x3E, 0x80, 0xD9, 0xAD, 0xA5, 0xF3, 0x3E, 0x21, 0x87, 0x9F, 0x7A, 0x5D, 0x27, 0x6E, 0x95, 0x99, 0x4D, 0x02, 0x03, 0x01, 0x00, 0x01, 0xA3, 0x63, 0x30, 0x61, 0x30, 0x1D, 0x06, 0x03, 0x55, 0x1D, 0x0E, 0x04, 0x16, 0x04, 0x14, 0x79, 0x0C, 0xDF, 0x12, 0xC5, 0xF4, 0x20, 0x1C, 0x4C, 0x85, 0xAF, 0x23, 0xCD, 0xF1, 0xE6, 0xCF, 0x3A, 0x52, 0xBB, 0xB6, 0x30, 0x1F, 0x06, 0x03, 0x55, 0x1D, 0x23, 0x04, 0x18, 0x30, 0x16, 0x80, 0x14, 0x79, 0x0C, 0xDF, 0x12, 0xC5, 0xF4, 0x20, 0x1C, 0x4C, 0x85, 0xAF, 0x23, 0xCD, 0xF1, 0xE6, 0xCF, 0x3A, 0x52, 0xBB, 0xB6, 0x30, 0x0F, 0x06, 0x03, 0x55, 0x1D, 0x13, 0x01, 0x01, 0xFF, 0x04, 0x05, 0x30, 0x03, 0x01, 0x01, 0xFF, 0x30, 0x0E, 0x06, 0x03, 0x55, 0x1D, 0x0F, 0x01, 0x01, 0xFF, 0x04, 0x04, 0x03, 0x02, 0x01, 0x86, 0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x0B, 0x05, 0x00, 0x03, 0x82, 0x01, 0x01, 0x00, 0x1C, 0x6E, 0xC5, 0xBE, 0xEB, 0xC5, 0xED, 0x0B, 0x42, 0x4C, 0xF0, 0x67, 0x33, 0x3F, 0x74, 0xBF, 0x13, 0x6D, 0xD6, 0xEC, 0x6A, 0x05, 0x0A, 0xEE, 0x00, 0x12, 0xF8, 0x9D, 0x67, 0x79, 0xFC, 0x59, 0x37, 0xA1, 0xB7, 0x4C, 0x34, 0xDA, 0x84, 0x46, 0xD8, 0xE0, 0xA5, 0xAB, 0x05, 0xDB, 0x09, 0x89, 0xC0, 0x87, 0xBD, 0xB1, 0x3A, 0xA9, 0x8F, 0x77, 0x09, 0xBB, 0xED, 0x96, 0xC0, 0x52, 0x1E, 0x1B, 0x81, 0x09, 0x1A, 0xF3, 0x66, 0x86, 0xD3, 0x7A, 0x00, 0x5D, 0x12, 0x29, 0x5C, 0x32, 0x36, 0x22, 0x7F, 0xBB, 0x6E, 0xA8, 0x66, 0x52, 0xF1, 0x2A, 0xE4, 0xC7, 0x4A, 0x0A, 0x26, 0x0C, 0xC2, 0x58, 0x7A, 0xE7, 0xC4, 0x20, 0x12, 0x3C, 0x89, 0x4E, 0xBA, 0x02, 0x63, 0x7D, 0x1D, 0xCE, 0x67, 0x3F, 0x1D, 0x27, 0xDD, 0xCB, 0x6C, 0x50, 0xBF, 0x17, 0xB6, 0x29, 0xAB, 0x2C, 0x5D, 0x06, 0x58, 0xC2, 0x0B, 0xE4, 0x57, 0xD9, 0xE3, 0x6C, 0x50, 0x32, 0xE8, 0x0A, 0x17, 0xC7, 0xD9, 0xA5, 0xE1, 0xA9, 0xF0, 0xE4, 0x0E, 0x2C, 0xA7, 0x4F, 0x9A, 0xDA, 0xB7, 0x50, 0x59, 0xEB, 0xCA, 0xEB, 0x59, 0xC7, 0x09, 0xF0, 0x8A, 0xFB, 0x58, 0x0C, 0xF8, 0x35, 0x7E, 0x2A, 0x6E, 0xF7, 0xC1, 0x46, 0x57, 0xA7, 0x65, 0x56, 0x82, 0x11, 0x1A, 0x20, 0x99, 0x81, 0x17, 0xE6, 0x18, 0x29, 0x2F, 0xEA, 0xF0, 0x4B, 0x3E, 0x7A, 0xF5, 0x68, 0xF3, 0x03, 0x78, 0xBE, 0xDF, 0xCD, 0xC4, 0xFF, 0xA1, 0xBC, 0xF6, 0xE4, 0x85, 0xC7, 0x4D, 0x5F, 0x2E, 0x35, 0xAC, 0x4C, 0xD1, 0x85, 0x39, 0x90, 0x4D, 0xC3, 0x3C, 0x70, 0x13, 0x4F, 0x24, 0x80, 0xF2, 0xC9, 0xCE, 0xA2, 0xD9, 0x47, 0x6B, 0xAC, 0xD1, 0xB6, 0x84, 0xCD, 0x41, 0xD2, 0xAA, 0x38, 0x03, 0x09, 0xE2, 0xAC, 0xAD, 0x8F, 0xB2, 0x50, 0xD6, 0xFD, 0xDE, 0xA9, 0x00, 0x00}"
+    TargetDSC = Yes
+    TOKEN = "FmpDevicePkg_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFvAfterMemorybaseAddress"
+    GuidSpace  = "gCrbPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT32"
+    Value  = "$(FV_BB_AFTER_MEMORY_BASE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFvAfterMemorysize"
+    GuidSpace  = "gCrbPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "UINT32"
+    Value  = "$(FV_BB_AFTER_MEMORY_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "OEM_NCB_SIZE"
+    Value = "0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OA3_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_SMBIOS_SIZE"
+    Value  = "0"
+    Help  = "Smbios FV size"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "!=" "1"
+End
+
+TOKEN
+    Name  = "FV_DATA_BACKUP_SIZE"
+    Value  = "0"
+    Help  = "Size of the FV_DATA_BACKUP area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_NETWORK_SIZE"
+    Value  = "0"
+    Help  = "Size of FV_NETWORK"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FvNetwork_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_SIZE"
+    Value  = "0"
+    Help  = "Size of the FV_FSP"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_BB1_SIZE"
+    Value  = "0"
+    Help  = "Size of the FV_BB1 area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_BB1_BACKUP_SIZE"
+    Value  = "0"
+    Help  = "Size of the FV_BB1 area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "GPNV_SIZE"
+    Value  = "0"
+    Help  = "Size of GPNV area. It shouldn't overlap with other FD area's in the project."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "GpnvErrorLogging_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_WHEA_SIZE"
+    Value  = "0"
+    Help  = "Size of WHEA persistent store"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "WHEA_SUPPORT" "=" "0"
+End

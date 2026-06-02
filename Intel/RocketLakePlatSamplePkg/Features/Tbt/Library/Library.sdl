@@ -1,0 +1,73 @@
+INFComponent
+    Name  = "DTbtCommonLib"
+    File  = "DTbtCommonLib/DTbtCommonLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DTbtCommonLib"
+    Instance  = "RocketLakePlatSamplePkg.DTbtCommonLib"
+End
+
+INFComponent
+    Name  = "DxeDTbtPolicyLib"
+    File  = "DxeDTbtPolicyLib/DxeDTbtPolicyLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeDTbtPolicyLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeDTbtPolicyLib"
+End
+
+INFComponent
+    Name  = "DxeTbtSecurityLib"
+    File  = "DxeTbtSecurityLib/DxeTbtSecurityLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeTbtSecurityLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeTbtSecurityLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiDTbtPolicyLib"
+    File  = "PeiDTbtPolicyLib/PeiDTbtPolicyLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiDTbtPolicyLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiDTbtPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiDTbtInitLib"
+    File  = "Private/PeiDTbtInitLib/PeiDTbtInitLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "Discrete_TBT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiDTbtInitLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiDTbtInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "Discrete_TBT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiDTbtInitLib"
+    File  = "Private/PeiDTbtInitLibNull/PeiDTbtInitLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiDTbtInitLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiDTbtInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+End

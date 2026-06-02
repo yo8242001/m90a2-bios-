@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "LEM_BOOT_OPTION_DEVICE_FILTER_SUPPORT"
+    Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+	Help  = ""
+End
+
+PATH
+    Name  = "LEM_BOOT_OPTION_DEVICE_FILTER_DIR"
+End
+
+INFComponent
+    Name  = "BootOptionBootDeviceFilter"
+    File  = "BootOptionBootDeviceFilter.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "LEMBootOptionBootDeviceFilter,"
+    Parent  = "BootOptionBootDeviceFilteringFunctions"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.BootOptionBootDeviceFilter"
+    Override  = "AmiModulePkg.Bds"
+End

@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Smbus_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Smbus Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSmbusInfoLib"
+    File  = "PeiDxeSmmSmbusInfoLib/SmbusInfoLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmbusInfoLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSmbusInfoLib"
+End

@@ -1,0 +1,65 @@
+TOKEN
+    Name  = "Pmc_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Pmc LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPmcPrivateLib"
+    File  = "PeiDxeSmmPmcPrivateLib/PeiDxeSmmPmcPrivateLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PmcPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPmcPrivateLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPmcPrivateLibWithS3"
+    File  = "PeiDxeSmmPmcPrivateLib/PeiDxeSmmPmcPrivateLibWithS3.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PmcPrivateLibWithS3"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPmcPrivateLibWithS3"
+End
+
+INFComponent
+    Name  = "PeiPchAdrLib"
+    File  = "PeiPchAdrLib/PeiPchAdrLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchAdrLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchAdrLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPmcPolicyLib"
+    File  = "PeiPmcPolicyLib/PeiPmcPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPmcPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiPmcPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPmcPrivateLibVer2"
+    File  = "PeiPmcPrivateLib/PeiPmcPrivateLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPmcPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiPmcPrivateLibVer2"
+End
+

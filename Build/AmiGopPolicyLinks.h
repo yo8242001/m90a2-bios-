@@ -1,0 +1,5 @@
+#define OEM_GOP_DEVICE_CHECK_LIST AmiDefaultGopDeviceCheck,
+
+#define OEM_GOP_SWITCH_HOOK_LIST IntelGopSwitchFunction, AmiDefaultGopSwitchFunction,
+
+#define OEM_GOP_EDID_OVERRIDE_GET_EDID_LIST 

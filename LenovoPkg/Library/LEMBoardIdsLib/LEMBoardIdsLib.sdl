@@ -1,0 +1,91 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+#**                          Jiangsu, China 215301                           **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+
+TOKEN
+    Name = "LEM_BOARDIDS_LIB"
+    Help = "Provide the interface for LEMBoardIds"
+End
+
+#Lenovo Need Oem Porting
+TOKEN
+    Name  = "NEC_BOARDID_PRESENT"
+    Value  = "1"
+    Help  = "Project case by case override this TOKEN to 1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+#Lenovo Need Oem Porting
+TOKEN
+    Name  = "NEC_BOARDID_NUMBER"
+    Value  = "0x05"
+    Help  = "Project case by case override this TOKEN to the correct value"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "NEC_BOARDID_PRESENT" "=" "1"
+End
+
+INFComponent
+    Name = "LEMBoardIdsPeiLibNull"
+    File = "LEMBoardIdsPeiLibNull.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "PEIM PEI_CORE SEC"
+    Help = "Provide the instance used during Pei phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMBoardIdsLib"
+    Instance = "LenovoPkg.LEMBoardIdsPeiLibNull"
+    ModuleTypes = "PEIM PEI_CORE SEC"
+End
+
+INFComponent
+    Name = "LEMBoardIdsDxeLibNull"
+    File = "LEMBoardIdsDxeLibNull.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+    Help = "Provide the instance used during DXE phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMBoardIdsLib"
+    Instance = "LenovoPkg.LEMBoardIdsDxeLibNull"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+INFComponent
+    Name = "LEMBoardIdsSmmLibNull"
+    File = "LEMBoardIdsSmmLibNull.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+    Help = "Provide the instance used during runtime phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMBoardIdsLib"
+    Instance = "LenovoPkg.LEMBoardIdsSmmLibNull"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+End
+
+ELINK
+    Name  = "LEMBoardIdsLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "LEMBoardIdsLib"
+    Parent = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

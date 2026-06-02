@@ -1,0 +1,1 @@
+#define HOTCLICK_LIST 

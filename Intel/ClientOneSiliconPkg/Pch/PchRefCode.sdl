@@ -1,0 +1,56 @@
+TOKEN
+    Name = "PCH_RC_SUPPORT"
+    Value = "1"
+    Help = "Switch for Enabling Pch RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name = "PCIE_PORT_SWAP"
+    Value = "0"
+    Help = "Pch PCIE pport swap function"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "=============== PCH Regs Output =============="
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsLpc"
+    Path  = "Build"
+    File  = "AmiPchRegsLpc.h"
+    Template  = "../Include/Register/PchRegsLpc.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsPmc"
+    Path  = "Build"
+    File  = "AmiPchRegsPmc.h"
+    Template  = "../Include/Register/PmcRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsSata"
+    Path  = "Build"
+    File  = "AmiPchRegsSata.h"
+    Template  = "../Include/Register/SataRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsPsf"
+    Path  = "Build"
+    File  = "AmiPchRegsPsf.h"
+    Template  = "Include/Register/PchRegsPsf.h"
+End
+
+#OUTPUTREGISTER
+#    Name  = "AmiPchRegsLan"
+#    Path  = "Build"
+#    File  = "AmiPchRegsLan.h"
+#    Template  = "Include/Register/PchRegsLan.h"
+#End

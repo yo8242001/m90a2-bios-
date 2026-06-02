@@ -1,0 +1,45 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+## @file
+#   This module acts together with ReFlash module to import PLDM in recovery and capsule flash update
+##
+
+
+[Defines]
+	INF_VERSION 	= 0x00010005
+	VERSION_STRING 	= 1.0
+	BASE_NAME 		= AfuCommunicationBT32
+	MODULE_TYPE 	= BASE
+	LIBRARY_CLASS  	= AfuCommunication | DXE_CORE DXE_DRIVER UEFI_APPLICATION UEFI_DRIVER DXE_SMM_DRIVER
+
+[binaries.IA32]
+ 	LIB | AfuCommunicationx32.lib	
+ 
+[binaries.X64]
+	 LIB | AfuCommunicationx64.lib|*|*|MYTOOLS
+	 LIB | AfuCommunicationx64.lib|*|*|MSFT
+	 LIB | AfuCommunicationVS2015x64.lib|*|*|VS2015
+
+[Guids]
+    gEfiHashAlgorithmSha256Guid
+	
+[Protocols]
+    gEfiFirmwareVolumeBlockProtocolGuid
+    gEfiSmmBase2ProtocolGuid
+    gFlashSmmProtocolGuid
+    
+[Packages]
+	AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+	MdePkg/MdePkg.dec
+	MdeModulePkg/MdeModulePkg.dec
+	
+[LibraryClasses]
+    BCPWrapper
+    PldmSupportLib

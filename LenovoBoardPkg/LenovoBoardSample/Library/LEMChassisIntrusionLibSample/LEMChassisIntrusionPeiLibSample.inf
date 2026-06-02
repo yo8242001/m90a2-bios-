@@ -1,0 +1,31 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMChassisIntrusionPeiLibSample
+FILE_GUID                       = 4e2fa4bc-168e-4c8a-9634-2d3d319c511f
+MODULE_TYPE                     = BASE
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMChassisIntrusionLib
+
+[Sources]
+  LEMChassisIntrusionLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiPeiLib
+  
+[Protocols]
+  
+[Guids]

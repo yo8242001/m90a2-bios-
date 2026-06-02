@@ -1,0 +1,40 @@
+TOKEN
+	Name  = "AssociateControlBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling AssociateControlBin_SUPPORT support in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "AssociateControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "ASSOCIATE_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(ASSOCIATE_CONTROL_DIR)/AssociateDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_ASSOCIATE_CONTROL, CreateCAssociateControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_ASSOCIATE_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_9"
+    TokenType = Expression
+    TargetH = Yes
+End

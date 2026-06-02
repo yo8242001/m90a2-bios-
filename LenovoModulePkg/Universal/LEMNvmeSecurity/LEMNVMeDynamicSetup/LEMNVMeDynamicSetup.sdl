@@ -1,0 +1,57 @@
+TOKEN
+	Name  = "LEMNVMeDynamicSetup_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMNVMeDynamicSetup support in Project"
+	Token = "LEM_HDP_SET_UNLOCK_UI" "=" "1"
+End
+
+PATH
+    Name  = "LEM_NVME_DYNAMIC_SETUP_DIR"
+End
+
+ELINK
+    Name  = "$(LEM_NVME_DYNAMIC_SETUP_DIR)/LEMNVMeDynamicSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "NvmeDynamicInitContents,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "HiiLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiHiiUpdateLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLEMHddSecurityConfigVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "gAmiHddSecurityProtocolGuid"
+#    Parent  = "AdditionalSetupProtocols"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "gEfiIfrTianoGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End

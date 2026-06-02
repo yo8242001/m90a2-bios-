@@ -1,0 +1,9 @@
+#undef INTEL_DSDT_EARLY_AFTER_PCITREE
+
+include("@eLink(DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE,"@Child", "\")
+include(\"", "\")")
+
+Scope (\_SB.PC00.LPCB) {
+    include("@eLink(LPCB_ASL_INCLUDE_FILE,"@Child", "\")
+    include(\"", "\")")
+}

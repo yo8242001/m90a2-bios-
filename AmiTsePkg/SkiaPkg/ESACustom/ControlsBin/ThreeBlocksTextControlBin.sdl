@@ -1,0 +1,46 @@
+TOKEN
+	Name  = "ThreeBlocksTextControlBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling ThreeBlocksTextControl support in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "ThreeBlocksTextControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "THREEBLOCKSTEXT_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(THREEBLOCKSTEXT_CONTROL_DIR)/ThreeBlocksTextDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_THREEBLOCKSTEXT_CONTROL, CreateCThreeBlocksTextControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "THREE_BLOCKS_TEXT_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_THREEBLOCKSTEXT_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_13"
+    TokenType = Expression
+    TargetH = Yes
+End

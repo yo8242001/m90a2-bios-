@@ -1,0 +1,135 @@
+;//*************************************************************************
+;//*************************************************************************
+;//**                                                                     **
+;//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+;//**                                                                     **
+;//**                       All Rights Reserved.                          **
+;//**                                                                     **
+;//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+;//**                                                                     **
+;//**                       Phone: (770)-246-8600                         **
+;//**                                                                     **
+;//*************************************************************************
+;//*************************************************************************
+;//*************************************************************************
+;//**                                                                     **
+;//**                 (C)Copyright 1984-2009  Lenovo Group                **
+;//**                                                                     **
+;//**                       All Rights Reserved                           **
+;//**                                                                     **
+;//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;//**                                                                     **
+;//**                       Phone: 86-10-58868888                         **
+;//**                                                                     **
+;//*************************************************************************
+;//*************************************************************************
+;
+; $Header:$
+;
+;******************************************************************************
+; Revision History
+; ----------------
+;
+; 1     08/01/07 10:00a Duly Du
+;
+;******************************************************************************
+
+;----------------------------------------------------------------------------
+;	GENERAL EQUATES
+;----------------------------------------------------------------------------
+
+
+;; Add AssertID function to Lenovo eModule Kernel.
+;***************************************************************************************;
+;
+;               LENOVO ASSERT ID INTERFACE
+;
+;***************************************************************************************;
+;; For BLK
+ASSETID_EEPROM_BLK_0           EQU     000H
+ASSETID_EEPROM_BLK_1           EQU     001H
+ASSETID_EEPROM_BLK_2           EQU     002H
+ASSETID_EEPROM_BLK_3           EQU     003H
+ASSETID_EEPROM_BLK_4           EQU     004H
+ASSETID_EEPROM_BLK_5           EQU     005H
+ASSETID_EEPROM_BLK_6           EQU     006H
+ASSETID_EEPROM_BLK_7           EQU     007H
+
+;; For "LENGTH_FLAG" which defined in subroutine: "PROGRAM_CMOS_EEPROM_FAR"
+ASSETID_EEPROM_BYTE_ACC            EQU     000H
+ASSETID_EEPROM_WORD_ACC            EQU     001H
+ASSETID_EEPROM_DWORD_ACC           EQU     002H
+
+;; For "RW_FLAG" which defined in subroutine: "PROGRAM_CMOS_EEPROM_FAR"
+ASSETID_EEPROM_READ_FLAG           EQU     000H
+ASSETID_EEPROM_WRITE_FLAG          EQU     0FFH
+
+;; For CMOS EEPROM ACCESS PROTECT
+NO_ACC_PERMITTED            EQU     001H
+READ_ONLY                   EQU     002H
+READ_WRITE                  EQU     003H
+
+;; For SMBUS I/O space
+SMB_HST_CTRL                EQU     002H
+SMB_HST_CMD                 EQU     003H
+SMB_HST_ADDR                EQU     004H
+SMB_HST_DATA_0              EQU     005H
+
+;; For BIT MAP DEFINITION
+BIT0				equ	001h
+BIT1				equ	002h
+BIT2				equ	004h
+BIT3				equ	008h
+BIT4				equ	010h
+BIT5				equ	020h
+BIT6				equ	040h
+BIT7				equ	080h
+BIT8				equ	100h
+BIT9				equ	200h
+BIT10				equ	400h
+BIT11				equ	800h
+BIT12				equ	1000h
+BIT13				equ	2000h
+BIT14				equ	4000h
+BIT15				equ	8000h
+BIT16				equ	10000h
+BIT17				equ	20000h
+BIT18				equ	40000h
+BIT19				equ	80000h
+BIT20				equ	100000h
+BIT21				equ	200000h
+BIT22				equ	400000h
+BIT23				equ	800000h
+BIT24				equ	1000000h
+BIT25				equ	2000000h
+BIT26				equ	4000000h
+BIT27				equ	8000000h
+BIT28				equ	10000000h
+BIT29				equ	20000000h
+BIT30				equ	40000000h
+BIT31				equ	80000000h
+
+;//*************************************************************************
+;//**                                                                     **
+;//**                 (C)Copyright 1984-2009  Lenovo Group                **
+;//**                                                                     **
+;//**                       All Rights Reserved                           **
+;//**                                                                     **
+;//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;//**                                                                     **
+;//**                       Phone: 86-10-58868888                         **
+;//**                                                                     **
+;//*************************************************************************
+;//*************************************************************************
+;//*************************************************************************
+;//**                                                                     **
+;//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+;//**                                                                     **
+;//**                       All Rights Reserved.                          **
+;//**                                                                     **
+;//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+;//**                                                                     **
+;//**                       Phone: (770)-246-8600                         **
+;//**                                                                     **
+;//*************************************************************************
+;//*************************************************************************

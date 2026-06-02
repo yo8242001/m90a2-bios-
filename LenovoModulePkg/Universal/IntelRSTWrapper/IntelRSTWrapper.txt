@@ -1,0 +1,41 @@
+
+
+TG: Teton Glacier
+
+
+显示 follow 下表
+---------------------------------------------------------------------------------------------------------------------
+|Controller mode             |M.2 slot1  |M.2 slot2  |SATA Port      |RAID volume/Optane display                     |
+----------------------------------------------------------------------------------------------------------------------
+|Optane Enable(optane+HDD)   |Optane     |SSD        |HDD            |M.2 slot2显示SSD name, RAID显示在SATA           |
+----------------------------------------------------------------------------------------------------------------------
+|Optane Enable(M.2+M.2)      |SSD        |SSD        |HDD            |RAID 显示在M.2 slot1                            |
+----------------------------------------------------------------------------------------------------------------------
+
+
+LenovoModulePkg\Universal\IntelRSTWrapper\MapRstNvmeToPcieSlotTable.h
+please project modify case by case
+
+////////////////////////////// 如何Porting Start //////////////////////////////////////
+1>
+enable TOKEN "INTEL_RST_WRAPPER_SUPPORT"
+enable TOKEN "DEBUG_MODE"
+enable TOKEN "LEM_DEBUG_ENABLE"
+
+2>
+安装 Uefi Windows 到待测试的 M.2 device ( 不包括 TG !!!)
+移除其他的 Media 设备, 例如 SATA
+M.2 device 单根插入 (需要遍历  M.2 接口, 包含 Pcie 转 M.2 接口)
+
+M.2 接入, 进 Setup 设置 SATA MODE 为 AHCI, 重启, shutdown
+准备丢 TRACE, 开机
+进Setup, 修改 SATA MODE 为 OPTANE (set to "RST Controlled") 重启,
+boot 进 SHELL/OS
+TRACE 结束 
+(以上是单个 M.2 接口的 TRACE 信息, 每个 M.2 接口都需要保存单独的 TRACE 信息)
+
+Trace 信息中search "[IRST][LNOP]", 对照 MapRstNvmeToPcieSlotTable.h 将信息填入
+
+////////////////////////////// 如何Porting End //////////////////////////////////////
+
+

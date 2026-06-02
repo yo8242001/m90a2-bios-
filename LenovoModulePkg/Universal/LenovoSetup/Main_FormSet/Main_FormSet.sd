@@ -1,0 +1,274 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Main_FormSet.sd 2015/11/02 15:50:11  $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Main_FormSet.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Main_FormSet.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+
+//**********************************************************************
+//                              MAIN
+//**********************************************************************
+#ifdef MAIN_FORM_SET
+
+#ifdef LEM_FORM_SET_GOTO
+
+#if defined MainPage_SUPPORT && MainPage_SUPPORT == 1
+        goto SYSTEM_SUMMARY_FORM_ID, 
+          prompt  = STRING_TOKEN(STR_SYSTEM_SUMMARY_FORM),      //System Summary
+          help    = STRING_TOKEN(STR_SYSTEM_SUMMARY_FORM_HELP),
+          flags  = INTERACTIVE, key = AUTO_ID(SETUP_INTERACTIVE_KEY);
+#endif  //#if defined MainPage_SUPPORT && MainPage_SUPPORT == 1
+
+        goto SYSTEM_DATE_TIME_FORM_ID, 
+          prompt  = STRING_TOKEN(STR_SYSTEM_DATE_AND_TIME),     //System Time & Date
+          help    = STRING_TOKEN(STR_SYSTEM_DATE_AND_TIME_HELP);
+          
+#endif  //#ifdef LEM_FORM_SET_GOTO
+
+#ifdef LEM_FORM_SET_ITEM
+        //
+        // Define controls to be added to the main page of the formset
+        //
+        
+#if defined MainPage_SUPPORT && MainPage_SUPPORT == 1
+        SEPARATOR
+        text
+            help   = STRING_TOKEN(STR_SMB_MACHINE_YPTE_MODEL_HELP),       //Machine Type/Model
+            text   = STRING_TOKEN(STR_SMB_MACHINE_YPTE_MODEL_STRING),
+            text   = STRING_TOKEN(STR_SMB_MACHINE_YPTE_MODEL_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_SMB_SYSTEM_BOARD_IDENTIFIER_HELP),    //System Board Identifier
+            text   = STRING_TOKEN(STR_SMB_SYSTEM_BOARD_IDENTIFIER_STRING),
+            text   = STRING_TOKEN(STR_SMB_SYSTEM_BOARD_IDENTIFIER_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_SMB_SERIAL_NUMBER_HELP),      //System Serial Number
+            text   = STRING_TOKEN(STR_SMB_SERIAL_NUMBER_STRING),
+            text   = STRING_TOKEN(STR_SMB_SERIAL_NUMBER_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_SMB_ASSET_TAG_NUMBER_HELP),      //Asset Tag
+            text   = STRING_TOKEN(STR_SMB_ASSET_TAG_NUMBER_STRING),
+            text   = STRING_TOKEN(STR_SMB_ASSET_TAG_NUMBER_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_SMB_SYSTEM_UUID_HELP),            //UUID
+            text   = STRING_TOKEN(STR_SMB_SYSTEM_UUID_STRING),
+            text   = STRING_TOKEN(STR_SMB_SYSTEM_UUID_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_BIOS_MAC_ADDR_HELP),            //MAC Address
+            text   = STRING_TOKEN(STR_BIOS_MAC_ADDR),
+            text   = STRING_TOKEN(STR_BIOS_MAC_ADDR_VALUE),
+            flags  = 0,
+            key    = 0;
+            
+//EIP577757[USI][Lenovo-AIO][M90a2] No "ME Firmware Version" BIOS item in Main Page.>>+
+        text
+            help  = STRING_TOKEN(STR_ME_FW_VERSION_HELP),             //ME Firmware Version
+            text  = STRING_TOKEN(ME_FIRMWARE_VER_INFO),
+            text  = STRING_TOKEN(STR_ME_FW_VERSION_VALUE),
+            flags = 0,
+            key   = 0;
+//EIP577757[USI][Lenovo-AIO][M90a2] No "ME Firmware Version" BIOS item in Main Page.<<+
+  
+        text
+            help   = STRING_TOKEN(STR_EBD_CONTL_VER_STRING_HELP),     //EC version
+            text   = STRING_TOKEN(STR_EBD_CONTL_VER_STRING),
+            text   = STRING_TOKEN(STR_EBD_CONTL_VER_STRING_VALUE),
+            flags  = 0,
+            key    = 0;
+            
+       text
+            help   = STRING_TOKEN(STR_SMB_BIOS_VERSION_HELP),       //BIOS Revision Level
+            text   = STRING_TOKEN(STR_SMB_BIOS_VERSION_STRING),
+            text   = STRING_TOKEN(STR_SMB_BIOS_VERSION_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_SMB_BB_VERSION_HELP),         //Boot Block Revision Level
+            text   = STRING_TOKEN(STR_SMB_BB_VERSION_STRING),
+            text   = STRING_TOKEN(STR_SMB_BB_VERSION_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_SMB_BIOS_DATE_HELP),          //BIOS Date
+            text   = STRING_TOKEN(STR_SMB_BIOS_DATE_STRING),
+            text   = STRING_TOKEN(STR_SMB_BIOS_DATE_VALUE),
+            flags  = 0,
+            key    = 0;
+
+        text
+            help   = STRING_TOKEN(STR_EMPTY),     //License Status
+            text   = STRING_TOKEN(STR_SMB_LICENSE_STATUS_STRING),
+            text   = STRING_TOKEN(STR_SMB_LICENSE_STATUS_VALUE),
+            flags  = 0,
+            key    = 0;
+        text
+            help   = STRING_TOKEN(STR_EMPTY),     //OA3 License Key ID
+            text   = STRING_TOKEN(STR_OA3_LICENSE_KEY_ID_STRING),
+            text   = STRING_TOKEN(STR_OA3_LICENSE_KEY_ID_VALUE),
+            flags  = 0,
+            key    = 0;
+            
+#if defined SLIC_TABLE_SUPPORT && SLIC_TABLE_SUPPORT == 1
+        suppressif TRUE; //EIP570466 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement- Main Page. 
+        suppressif NOT ideqval OA21_MARKER.OA21Markerflag == 0;
+        text
+            help   = STRING_TOKEN(STR_EMPTY),     //OA2.1 Marker
+            text   = STRING_TOKEN(STR_OA21_MARKER_STRING),
+            text   = STRING_TOKEN(STR_OA21_MARKER_VALUE_N),
+            flags  = 0,
+            key    = 0;
+        endif;
+        
+        suppressif ideqval OA21_MARKER.OA21Markerflag == 0;
+        text
+            help   = STRING_TOKEN(STR_EMPTY),     //OA2.1 Marker
+            text   = STRING_TOKEN(STR_OA21_MARKER_STRING),
+            text   = STRING_TOKEN(STR_OA21_MARKER_VALUE_Y),
+            flags  = 0,
+            key    = 0;
+        endif;
+        endif; //EIP570466 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement- Main Page. 
+#endif  //#if defined SLIC_TABLE_SUPPORT && SLIC_TABLE_SUPPORT == 1
+
+        suppressif ideqval LANGUAGE_CODES.Value == 0xFFFF;
+            grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+                grayoutif ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                    oneof varid   = LANGUAGE.Value ,
+                        prompt    = STRING_TOKEN(LEM_STR_LANGUAGE_PROMPT) ,
+                        help      = STRING_TOKEN(STR_LANGUAGE_HELP) ,
+                        flags = 0 ,
+                        option text  = STRING_TOKEN(STR_EMPTY), value = 0, flags = 0 ;
+                        option text  = STRING_TOKEN(STR_EMPTY), value = 1, flags = 0 ;
+                        default = 0 ,
+                        default = 0 , defaultstore = AmiMfgDefault ,
+                    endoneof ;
+                endif ;
+            endif ;
+        endif ;
+
+#if defined TseEsaSwitch_SUPPORT && TseEsaSwitch_SUPPORT == 1
+
+//EIP603746 >>* //EIP582961 M838z2 not to support Legacy Text BIOS Layout >>+
+    #if defined Project_Type && Project_Type != 0
+        suppressif ideqval SETUP_DATA.OemBoardID == 2 OR ideqval SETUP_DATA.OemBoardID == 4; // M838 
+    #endif
+//EIP603746 <<* //EIP582961 M838z2 not to support Legacy Text BIOS Layout <<+
+        grayoutif  NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                oneof varid     = SETUP_DATA.TseEsaSwitch ,
+                    prompt      = STRING_TOKEN(LEM_STR_SETUP_MODE_SELECT) ,
+                    help        = STRING_TOKEN(STR_SETUP_MODE_SELECT_HELP) ,
+                    default     = DEFAULT_SETUP_MODE_POLICY ,
+                    option text = STRING_TOKEN(STR_ESA_MODE),  value = 1, flags = MANUFACTURING | RESET_REQUIRED ;
+                    option text = STRING_TOKEN(STR_TSE_MODE), value = 0, flags = RESET_REQUIRED ;
+                endoneof ;
+            endif ;
+       endif ;
+//EIP603746 >>* //EIP582961 M838z2 not to support Legacy Text BIOS Layout >>+
+    #if defined Project_Type && Project_Type !=0
+       endif ;
+    #endif
+//EIP603746 <<* //EIP582961 M838z2 not to support Legacy Text BIOS Layout <<+
+#endif
+
+        suppressif ideqval AMI_SETUP_FORMSET_VAR.Show == 0;
+        text
+            help   = STRING_TOKEN(STR_EMPTY),         //Lenovo Module Version
+            text   = STRING_TOKEN(STR_LENOVO_MODULE_VERSION_STRING),
+            text   = STRING_TOKEN(STR_LENOVO_MODULE_VERSION_VALUE),
+            flags  = 0,
+            key    = 0;
+        endif;
+
+        suppressif TRUE ;
+        subtitle text = STRING_TOKEN(STR_LENOVO_SPECIAL_CHARS) ;
+        endif ;
+#endif  //#if defined MainPage_SUPPORT && MainPage_SUPPORT == 1
+
+#endif  //#ifdef LEM_FORM_SET_ITEM
+
+#endif  // MAIN_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

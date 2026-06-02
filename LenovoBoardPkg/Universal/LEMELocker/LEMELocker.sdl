@@ -1,0 +1,36 @@
+TOKEN
+    Name  = "LEM_E_LOCKER_SAMPLE"
+    Value  = "1"
+    Help  = "Switch for E Locker feature"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "LEM_E_LOCKER_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "LEMELockerLockUnlockSample"
+    File  = "LEMELockerLockUnlockSample.inf"
+    Package  = "LenovoBoardPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoBoardPkg.LEMELockerLockUnlockSample"
+    Override  = "LenovoModulePkg.LEMELocker"
+End
+
+ELINK
+    Name  = "LEMELockerLockSample,"
+    Parent  = "LEMELockerLockList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMELockerUnlockSample,"
+    Parent  = "LEMELockerUnlockList"
+    InvokeOrder = AfterParent
+End

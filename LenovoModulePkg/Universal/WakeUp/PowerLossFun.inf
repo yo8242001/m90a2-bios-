@@ -1,0 +1,54 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+	INF_VERSION  =  0x00010005
+	VERSION_STRING  =  1.0
+	BASE_NAME  = PowerLossFun
+  	FILE_GUID                      = 654FE61B-2EDB-4740-A76B-56ED7ADE1CBF  
+  	MODULE_TYPE                    = PEIM
+  	PI_SPECIFICATION_VERSION       = 0x0001000A
+  	ENTRY_POINT                    = PeiAcPowerLossInit
+  
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 
+#  
+
+[Sources]
+	PowerLoss.c
+
+
+[Packages]
+  	MdePkg/MdePkg.dec   
+  	IntelFrameworkPkg/IntelFrameworkPkg.dec
+  	AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  	AmiModulePkg/AmiModulePkg.dec
+  	LenovoPkg\LenovoPkg.dec
+
+[Ppis]
+  	gEfiPeiReadOnlyVariablePpiGuid  
+
+[LibraryClasses]
+  	AmiPeiLib
+  	LEMCSPLib
+  	PeimEntryPoint
+
+[Depex]
+  	gEfiPeiMemoryDiscoveredPpiGuid  AND
+  	gEfiPeiReadOnlyVariable2PpiGuid AND
+  	gPeiPciCfgPpiInServiceTableGuid
+  
+	

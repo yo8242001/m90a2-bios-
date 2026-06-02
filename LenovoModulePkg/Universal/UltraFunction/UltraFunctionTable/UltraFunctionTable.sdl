@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "UltraFunctionTable"
+    Value  = "1"
+    Help  = "Main switch to creat a lenovo ultra function APCI table in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "ULTRA_FUNCTION_TABLE_DIR"
+End
+
+TOKEN
+    Name  = "LUFT_ROMHOLE_FV_ADDR"
+    Value  = "$(FV_MAIN_BASE)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "UltraFunctionTable"
+    File  = "UltraFunctionTable.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+ELINK
+    Name  = "UltraFunctionTableEntry,"
+    Parent  = "LEMAllDriversConnectedEventHookList"
+    Priority = 7
+    InvokeOrder = AfterParent
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.UltraFunctionTable"
+    Override  = "LenovoModulePkg.LEMAllDriversConnectedEventHook"
+End

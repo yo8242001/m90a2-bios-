@@ -1,0 +1,124 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\Audio.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\Audio.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Audio.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - Audio
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(AUDIO_SETUP_FORM_ID),
+            title     = STRING_TOKEN(AUDIO_SETUP);
+//-            SEPARATOR
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER; 
+        oneof varid     = PCH_SETUP.PchHdAudio,
+                prompt      = STRING_TOKEN(AUDIO_ONBOARD_CONTROLLER),
+                help        = STRING_TOKEN(AUDIO_ONBOARD_CONTROLLER_HELP),
+                option text = STRING_TOKEN(AUDIO_ENABLED), value = VALUE_AUDIO_ONBOARD_CONTROLLER_ON, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(AUDIO_DISABLED), value = VALUE_AUDIO_ONBOARD_CONTROLLER_OFF, flags = RESET_REQUIRED;
+        endoneof;
+
+        suppressif ideqval PCH_SETUP.PchHdAudio == VALUE_AUDIO_ONBOARD_CONTROLLER_OFF ;
+
+        oneof varid     = SETUP_DATA.AudioIntelSpeaker,
+                prompt      = STRING_TOKEN(AUDIO_INTERNAL_SPEAKER),
+                help        = STRING_TOKEN(AUDIO_INTERNAL_SPEAKER_HELP),
+                option text = STRING_TOKEN(AUDIO_ENABLED), value = VALUE_AUDIO_INTERNAL_SPEAKER_ON, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(AUDIO_DISABLED), value = VALUE_AUDIO_INTERNAL_SPEAKER_OFF, flags = RESET_REQUIRED;
+        endoneof;
+
+        //EIP567545 Device Page Setup Layout >> ++
+        oneof varid     = SETUP_DATA.AudioMicroPhone,
+                prompt      = STRING_TOKEN(AUDIO_MICROPHONE),
+                help        = STRING_TOKEN(AUDIO_MICROPHONE_HELP),
+                option text = STRING_TOKEN(AUDIO_ENABLED), value = VALUE_AUDIO_INTERNAL_SPEAKER_ON, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(AUDIO_DISABLED), value = VALUE_AUDIO_INTERNAL_SPEAKER_OFF, flags = RESET_REQUIRED;
+        endoneof;
+        //EIP567545 Device Page Setup Layout << ++
+
+        endif ; // suppressif ideqval SETUP_DATA.AudioOnboardCtrl == VALUE_AUDIO_ONBOARD_CONTROLLER_OFF ;
+
+        endif;
+
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

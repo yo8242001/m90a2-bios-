@@ -1,0 +1,132 @@
+TOKEN
+    Name  = "RomHole_Replacement_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable RomHole Replacement support in Project"
+End
+
+PATH
+    Name  = "ROMHOLE_REPLACEMENT_DIR"
+End
+
+INFComponent
+    Name  = "RomHoleReplacementPpi"
+    File  = "RomHoleReplacementPpi.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "PEIM"
+End
+FFS_FILE
+    Name  = "RomHoleReplacementPpi"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "LenovoModulePkg.RomHoleReplacementPpi"
+    Apriori_Index  = "10"
+End
+
+INFComponent
+    Name  = "RomHoleReplacementPostFlag"
+    File  = "RomHoleReplacementPostFlag.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "RomHoleReplacementProtocol"
+    File  = "RomHoleReplacementProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "RomHoleReplacementProtocolSmm"
+    File  = "RomHoleReplacementProtocolSmm.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#ELINK
+#    Name  = "AND gRomHoleReplacementSmmProtocolGuid"
+#    Parent  = "534D3220_DEPEX"
+#    InvokeOrder = AfterParent
+#    TOKEN = "534D3220_SUPPORT" "=" "1"
+#End
+
+ELINK
+    Name  = "gRomHoleReplacementSmmProtocolGuid"
+    Parent  = "SWSMI_534D3220_PROTOCOLS"
+    Token = "SWSMI_534D3220_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "RomHoleReplacementPreserve"
+    File  = "RomHoleReplacementPreserve.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.RomHoleReplacementPreserve"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+ELINK
+    Name  = "PreserveRomHoleReplacement,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreRomHoleReplacement,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gRomHoleReplacementProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gRomHoleReplacementSmmProtocolGuid"
+    Parent  = "SWSMI_534D0040_PROTOCOLS"
+    InvokeOrder = AfterParent
+    Token = "SWSMI_534D0040_SUPPORT" "=" "1
+End
+
+ELINK
+    Name  = "gRomHoleReplacementSmmProtocolGuid"
+    Parent  = "SWSMI_534D3220_PROTOCOLS"
+    InvokeOrder = AfterParent
+    Token = "SWSMI_534D3220_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = '{L"RomHoleReplaceOA2Var", {0xe102c8aa, 0xf10, 0x4a0e, { 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7 }} },'
+    Parent  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = AfterParent
+    Token = "NVRAMWrapper_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = '{L"RomHoleReplaceOA2BackupVar", {0xe102c8aa, 0xf10, 0x4a0e, { 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7 }} },'
+    Parent  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = AfterParent
+    Token = "NVRAMWrapper_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = '{L"RomHoleReplaceOA3Var", {0xe102c8aa, 0xf10, 0x4a0e, { 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7 }} },'
+    Parent  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = AfterParent
+    Token = "NVRAMWrapper_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = '{L"RomHoleReplaceLogoVar", {0xe102c8aa, 0xf10, 0x4a0e, { 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7 }} },'
+    Parent  = "LemVariableRuntimeReadOnlyList"
+    InvokeOrder = AfterParent
+    Token = "NVRAMWrapper_SUPPORT" "=" "1"
+End

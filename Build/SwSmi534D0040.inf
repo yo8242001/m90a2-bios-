@@ -1,0 +1,102 @@
+ #**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SwSmi534D0040
+  FILE_GUID                      = B6E17DD5-5CA0-4e3a-858C-A14345AE0B83
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = BiosSwSmi534D0040EntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../AmiModulePkg\NVRAM/NVRAM.h
+ ../AmiModulePkg\NVRAM/NvramRead.c
+ ../LenovoBoardPkg\Universal\SwSmi\BiosSwSmi\SwSmi534D0040/SrToolF9StoreRestore.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/BiosSwSmiCommon.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/BiosSwSmiCommon.h
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/SwSmi534D0040.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/SetupLoadDefault.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/StoreRestoreSetup.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/ComputeandUpdateNvRamCheckSum.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/SwSmi534D0040.h
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/ChangeBootSequence.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/ChangeValueofSetupItems.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/HdpEraseUnitAppSmi.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D0040/SwSmi534D0040.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  LEMBSPLib
+  LEMCSPLib
+  LnvOemSwSmiLib
+  AmiBufferValidationLib
+ OEMEMLib
+ CpuPlatformLib
+  
+[Protocols]
+  gEfiSmmBase2ProtocolGuid
+  gEfiOemSwSmiDispatchProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+ gLemPasswordSmmStoreProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+  gExBootManagerGuid
+  gEfiGlobalVariableGuid
+  gLenovoGlobalSmiFlashSaveVarGuid
+  gCpuSetupVariableGuid
+  
+[Packages] 
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+ RocketLakeBoardPkg/BoardPkg.dec
+  
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid AND
+  gEfiOemSwSmiDispatchProtocolGuid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+ 
+

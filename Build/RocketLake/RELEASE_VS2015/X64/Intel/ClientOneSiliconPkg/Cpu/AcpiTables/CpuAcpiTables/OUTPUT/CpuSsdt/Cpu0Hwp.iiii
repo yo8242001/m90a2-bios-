@@ -1,0 +1,145 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "Cpu0Hwp.aml",
+  "SSDT",
+  2,
+  "PmRef",
+  "Cpu0Hwp",
+  0x3000
+  )
+{
+
+External(\_SB.PR00, DeviceObj)
+External(\TCNT, FieldUnitObj)
+External(\_SB.HWPV, IntObj)
+External(\_SB.PR00.CPC2, PkgObj)
+External(\_SB.PR00.CPTB, PkgObj)
+External(\_SB.CFGD, IntObj)
+External(\_SB.LMPS, IntObj)
+External(\_SB.ITBM, IntObj)
+External(\_SB.OSCP, IntObj)
+External(\_SB.HWPE, IntObj)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.PR00)
+{
+  Name(CPOC, Package()
+  {
+    21, 
+    02, 
+    
+    
+    
+    255, 
+    ResourceTemplate() {Register(FFixedHW, 8, 8, 0xCE, 4)},  
+    ResourceTemplate() {Register(FFixedHW, 8, 16, 0x771, 4)},
+    ResourceTemplate() {Register(FFixedHW, 8, 24, 0x771, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 8, 8, 0x0771, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 8, 16, 0x0774, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 8, 0, 0x774, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 8, 8, 0x774, 4)}, 
+    ResourceTemplate() {Register(SystemMemory, 0, 0, 0, 0)}, 
+    ResourceTemplate() {Register(SystemMemory, 0, 0, 0, 0)}, 
+    ResourceTemplate() {Register(SystemMemory, 0, 0, 0, 0)}, 
+    ResourceTemplate() {Register(FFixedHW, 64, 0, 0xE7, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 64, 0, 0xE8, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 2, 1, 0x777, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 1, 0, 0x770, 4)}, 
+    1, 
+    ResourceTemplate() {Register(FFixedHW, 10, 32, 0x774, 4)}, 
+    ResourceTemplate() {Register(FFixedHW, 8, 24, 0x774, 4)}, 
+    0 
+  })
+
+  Method(_CPC,0)
+  {
+    
+    
+    
+    If(And(\_SB.CFGD, 0x01000000)) {
+      Return(CPOC) 
+    } Else {
+      If(LAnd(And(\_SB.CFGD, 0x02000000), LEqual(\_SB.ITBM, 0))) {
+        
+        
+        
+        
+        If(LNotEqual(\_SB.LMPS, 0)) {
+          Return(CPOC)
+        }
+      }
+      Return(CPC2)  
+    }
+  }
+}
+
+}

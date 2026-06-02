@@ -1,0 +1,135 @@
+//*****************************************************************************
+//*****************************************************************************
+//**                                                                         **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd  **
+//**                                                                         **
+//**                           All Rights Reserved.                          **
+//**                                                                         **
+//**  Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                          Jiangsu, China 215301                          **
+//**                                                                         **
+//**                         Phone (86)-512-57360204                         **
+//**                                                                         **
+//*****************************************************************************
+//*****************************************************************************
+
+/** @file
+  Power page
+**/
+
+//**********************************************************************
+//                              Power
+//**********************************************************************
+#ifdef POWER_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+		//
+		// Define controls to be added to the main page of the formset
+		//
+#if defined WakeUp_SUPPORT && WakeUp_SUPPORT == 1
+//NEED OEM+ODM Porting!!!
+//"OEM need to update them according to different platform."
+//RavenMyrtle 1AUIY SETUP_DATA.SBPowerState
+//CoffeeLake 1AUOK SETUP_DATA.StateAfterG3
+
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu >>++
+#if defined OemPkg_Setup_SUPPORT && OemPkg_Setup_SUPPORT == 1
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+        
+            oneof varid     = SETUP_DATA.AC_Support,
+              questionid = AUTO_ID(OEM_AFTERG3_KEY),
+                prompt      = STRING_TOKEN(STR_AFTER_POWER_LOSS),
+                help        = STRING_TOKEN(STR_AFTER_POWER_LOSS_HELP),
+//EIP568882 [USI][Lenovo-AIO][M90a-2] BIOS Item "After Power loss" test fail >>++
+//              option text = STRING_TOKEN(STR_POWER_OFF),  value = 0, flags = RESET_REQUIRED;
+//              option text = STRING_TOKEN(STR_POWER_ON), value = 1, flags =  RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_POWER_ON), value = 0, flags =  RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_POWER_OFF),  value = 1, flags = RESET_REQUIRED;
+//EIP568882 [USI][Lenovo-AIO][M90a-2] BIOS Item "After Power loss" test fail <<++
+                option text = STRING_TOKEN(STR_LAST_STATE), value = 2, flags = DEFAULT| MANUFACTURING | RESET_REQUIRED;
+            endoneof;
+        
+        endif ;           
+#endif
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu <<++
+
+//        SEPARATOR
+#endif
+//        SEPARATOR
+#endif
+
+#ifdef LEM_FORM_SET_ITEM_1
+        //
+        // Define controls to be added to the main page of the formset
+        //
+#if defined ErrorMessage_SUPPORT && ErrorMessage_SUPPORT == 1
+        suppressif NOT ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_WS;
+            grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+                grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                    oneof varid  = SETUP_DATA.PsuOverLoad,
+                        prompt      = STRING_TOKEN(STR_PSU_OVER_LOAD_ENABLE),
+                        help        = STRING_TOKEN(STR_PSU_OVER_LOAD_ENABLE_HELP),
+                        default     = LEM_SETUP_DEFAULT_PSU_OVER_LOAD,
+                        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  MANUFACTURING | RESET_REQUIRED;
+                        option text = STRING_TOKEN(STR_DISABLED ),  value = 0, flags = RESET_REQUIRED;
+                    endoneof;
+                endif ;
+            endif;
+        endif;
+#endif
+//        SEPARATOR
+#endif
+
+
+#ifdef LEM_FORM_SET_GOTO
+  	// Define goto commands for the forms defined in this file
+//EIP562393 [USI][Lenovo-AIO][M90a-2] Hyper Smart Fan Control >+
+        goto INTEL_COOL_ENGINE_FORM_ID, 
+            prompt  = STRING_TOKEN(INTEL_COOL_ENGINE),
+            help    = STRING_TOKEN(INTEL_COOL_ENGINE_HELP);
+//EIP562393 [USI][Lenovo-AIO][M90a-2] Hyper Smart Fan Control <+   
+#if defined WakeUp_SUPPORT && WakeUp_SUPPORT == 1
+   	    goto WAKEUP_EVENT_FORM_ID, 
+            prompt  = STRING_TOKEN(STR_WAKEUP_EVENT_FORM),
+            help    = STRING_TOKEN(STR_WAKEUP_EVENT_FORM_HELP);
+#endif
+  	#endif
+
+//EIP562393 [USI][Lenovo-AIO][M90a-2] Hyper Smart Fan Control >+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(INTEL_COOL_ENGINE_FORM_ID),
+        title     = STRING_TOKEN(INTEL_COOL_ENGINE);
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER; 
+                oneof varid     = SETUP_DATA.IcePerfMode,
+                    prompt      = STRING_TOKEN(ICE_PERFORMANCE_MODE),
+                    help        = STRING_TOKEN(ICE_PERFORMANCE_MODE_HELP),
+//EIP647217 [USI][Lenovo-AIO][M90a-2] Modify "Intelligent Cooling" item help string >>*                   
+                    //option text = STRING_TOKEN(ICE_PERFORMANCE_MODE_ACOUSTIC), value = VALUE_ICE_PERF_MODE_ACOUSTIC, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(ICE_PERFORMANCE_MODE_THERMAL),  value = VALUE_ICE_PERF_MODE_THERMAL,  flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(ICE_PERFORMANCE_MODE_ACOUSTIC), value = VALUE_ICE_PERF_MODE_ACOUSTIC, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+//EIP647217 [USI][Lenovo-AIO][M90a-2] Modify "Intelligent Cooling" item help string <<*                     
+                    option text = STRING_TOKEN(ICE_PERFORMANCE_MODE_FULL),     value = VALUE_ICE_PERF_MODE_FULL,     flags = RESET_REQUIRED;
+                endoneof;
+            endif; 
+        endform;
+        
+#endif//FORM_SET_FORM
+//EIP562393 [USI][Lenovo-AIO][M90a-2] Hyper Smart Fan Control <+
+
+#endif // POWER_FORM_SET
+
+//*****************************************************************************
+//*****************************************************************************
+//**                                                                         **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd  **
+//**                                                                         **
+//**                           All Rights Reserved.                          **
+//**                                                                         **
+//**  Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                          Jiangsu, China 215301                          **
+//**                                                                         **
+//**                         Phone (86)-512-57360204                         **
+//**                                                                         **
+//*****************************************************************************
+//*****************************************************************************

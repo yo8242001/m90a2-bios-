@@ -1,0 +1,111 @@
+TOKEN
+    Name = "LenovoPkg_Library_Support"
+    Value = "1"
+    TokenType = Boolean
+    Master = Yes
+    Help = "The switch control all LENOVO library class override, if disable it, LibraryNull will be used."
+End
+
+##
+## Below token for LnvCapsuleUpdateLib, if you need disable it, please disable all.
+##
+TOKEN
+    Name = "LnvCapsuleUpdateLib_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name = "LnvCapsuleUpdateLib"
+    File = "CapsuleUpdateLib\CapsuleUpdateLib.inf"
+    Package = "LenovoPkg"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "LnvCapsuleUpdateLib"
+    Instance = "LenovoPkg.LnvCapsuleUpdateLib"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "LNV_FW_CAPSULE_GUIDS"
+    Path  = "Build"
+    File  = "LnvFwCapsuleGuids.h"
+    Template  = "CapsuleUpdateLib/LnvFwCapsuleGuidsTemplate.h"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "LnvDevFwFmpUpdList"
+    InvokeOrder = ReplaceParent
+    Help = "LnvCapsuleUpdateLib is for Device Firmware Update through FMP, the link is the necessary"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "LnvCapsuleUpdateLib"
+    Instance = "LenovoPkg.LnvCapsuleUpdateLib"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "1"
+End
+
+
+
+##
+## Above for LnvCapsuleUpdateLib
+##
+
+## LnvDevFwUpdHookLib {
+TOKEN
+    Name = "LnvDevFwUpdHookLib_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name = "LnvDevFwUpdHookLibWrapper"
+    File = "DevFwUpdHookLib/DevFwUpdHookLib.inf"
+    Package = "LenovoPkg"
+    Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "LnvDevFwUpdHookLib"
+    Instance = "LenovoPkg.LnvDevFwUpdHookLibWrapper"
+    Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "LNV_DEV_FW_UPD_HOOK_FUNCS_LIST"
+    Path  = "Build"
+    File  = "LnvDevFwUpdHookFuncs.h"
+    Template  = "DevFwUpdHookLib/DevFwUpdHookTemplate.h"
+    Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+
+ELINK
+   Name = "LnvDevFwUpdBeforeSetImageHookList"
+   InvokeOrder = ReplaceParent
+   Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+
+ELINK
+   Name = "LnvDevFwUpdAfterSetImageHookList"
+   InvokeOrder = ReplaceParent
+   Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+
+ELINK
+   Name = "LnvOemOverrideDevVerHookList"
+   InvokeOrder = ReplaceParent
+   Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+
+ELINK
+   Name = "LnvOemOverrideLowestSupportedVerHookList"
+   InvokeOrder = ReplaceParent
+   Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "1"
+End
+## LnvDevFwUpdHookLib }

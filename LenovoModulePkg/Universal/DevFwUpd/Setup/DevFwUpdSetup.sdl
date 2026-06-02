@@ -1,0 +1,47 @@
+TOKEN
+    Name = "DevFwUpdSetup_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    Help = " internal test only, easy function debug \n"
+    Master = Yes
+    Token = "LEM_DEBUG_ENABLE" "!=" "0"
+End
+
+PATH
+   Name = "DevFwUpdSetup_DIR"
+End
+
+ELINK
+    Name = "$(DevFwUpdSetup_DIR)/DevFwUpdSetup.sd"
+    Parent = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(DevFwUpdSetup_DIR)/DevFwUpdSetup.uni"
+    Parent = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name = "DevFwUpdSetupLibBase"
+    File = "DevFwUpdSetupLib/DevFwUpdSetupLib.inf"
+    Package = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class = "DevFwUpdSetupLib"
+    Instance = "LenovoModulePkg.DevFwUpdSetupLibBase"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,DEV_FW_UPD_SETUP_KEY,DevFwUpdSetupFmpCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DevFwUpdSetupLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End

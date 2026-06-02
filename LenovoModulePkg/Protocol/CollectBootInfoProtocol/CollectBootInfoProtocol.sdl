@@ -1,0 +1,32 @@
+TOKEN
+	Name  = "CollectBootInfoProtocol_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable CollectBootInfoProtocol support in Project"
+End
+
+PATH
+    Name  = "COLLECT_BOOT_INFO_PROTOCOL_PATH"
+End
+
+INFComponent
+    Name  = "CollectBootInfoProtocol"
+    File  = "CollectBootInfoProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "gCollectBootInfoProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gCollectBootInfoProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End

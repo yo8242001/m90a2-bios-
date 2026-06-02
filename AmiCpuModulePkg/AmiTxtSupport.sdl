@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "AMI_TXT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMI TXT function that assist Intel TXT feature in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "AMI_CMOS_TXT_REG"
+    Value  = "0x85"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "AMI_TXT_DIR"
+End
+
+ELINK
+    Name  = "$(AMI_TXT_DIR)/AmiTxt.ssp"
+    Parent  = "ADDON_SSP_FILES"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End

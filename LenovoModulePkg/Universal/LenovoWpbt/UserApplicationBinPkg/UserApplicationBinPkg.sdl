@@ -1,0 +1,45 @@
+TOKEN
+    Name  = "UserApplicationBinPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable UserApplicationBinPkg support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+#    Token = "Computrace_SUPPORT" "=" "0"
+End
+
+#DO NOT MODIFY THE VALUE, OR WILL CAUSE SMART USB PROTECTION FUNCTION FAIL
+TOKEN
+    Name  = "LEM_WPBT_OEM_REVISION"
+    Value  = "0x00000001"
+    Help  = "Just use BCD of the current date"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "8 byte length"
+End
+
+ELINK
+    Name  = "{ 0xe859e40f, 0xcc24, 0x41b7, 0xb5, 0xa5, 0x68, 0x58, 0x22, 0xaa, 0xbc, 0xc6 },"
+    Parent  = "PE32_BINARY_GUID_LIST"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = '{L""},'
+#    Parent  = "TYPE1_COMMAND_LINE_ARGUMENTS_LIST"
+#    InvokeOrder = AfterParent
+#End
+
+INFComponent
+    Name  = "UserApplicationBin"
+    File  = "UserApplicationBin/UserApplicationBin.inf"
+    Package  = "LenovoModulePkg"
+    Arch  = "X64"
+    ModuleTypes  = "UEFI_APPLICATION"
+End
+
+PATH
+    Name  = "USER_APP_DIR"
+End
+

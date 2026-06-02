@@ -1,0 +1,680 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+    "HgRpSsdt.aml",
+    "SSDT",
+    2,
+    "HgRef",
+    "HgRpSsdt",
+    0x1000
+    )
+{
+External(OSYS)
+External(RPIN)
+External(GPRW, MethodObj)
+
+
+External(\_SB.PC00.RP01._ADR, MethodObj)
+External(\RPA1)
+
+
+
+
+External(P8XH, MethodObj)
+External(\_SB.PC00, DeviceObj)
+External(\_SB.SGOV, MethodObj)
+External(\_SB.GGOV, MethodObj)
+External(\RPA5)
+External(\RPBA)
+External(\EECP)
+External(\XBAS)
+External(\GBAS)
+External(\HGMD)
+External(\SGGP)
+External(\DLPW)
+External(\DLHR)
+External(\HRE0)
+External(\HRG0)
+External(\HRA0)
+External(\PWE0)
+External(\PWG0)
+External(\PWA0)
+
+
+Scope(\_SB.PC00)
+{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  Name (IVID, 0xFFFF) 
+  Name (ELCT, 0x00000000)
+  Name (HVID, 0x0000)
+  Name (HDID, 0x0000)
+  Name (TCNT, 0)
+  
+  
+
+
+  
+  
+  
+  
+  
+  
+  Name (LTRE, 0x0000)
+  
+  
+  OperationRegion(RPCF,SystemMemory,Add(Add(\XBAS,ShiftLeft(ShiftRight(And(\_SB.PC00.RP01._ADR(),0xFF0000),0x10),0xF)), ShiftLeft(And(\RPA1,0xF),12)),0x1000)
+  
+
+
+  
+  Field(RPCF,DWordAcc,NoLock,Preserve)
+  {
+      Offset(0),
+      PVID,   16,
+      PDID,   16,
+      Offset(0x18),
+      PRBN,   8,                      
+      SCBN,   8,                      
+  
+      Offset(0x4A),                   
+      CEDN, 1,
+  
+      Offset(0x50),                   
+      ASPN,   2,                      
+      ,       2,
+      LKDN,   1,                      
+  
+      Offset(0x69),                   
+      , 2,
+      LREN, 1,
+  
+      Offset(0x328),                  
+      ,       19,
+      LKSN,   4,                      
+  }
+  
+  OperationRegion (RTPN, SystemMemory, Add(\XBAS,ShiftLeft(SCBN,20)), 0xF0)
+  Field(RTPN, AnyAcc, Lock, Preserve)
+  {
+      Offset(0x0),
+      DVID, 16,
+      Offset(0xB),
+      CBCN, 8,
+      Offset(0x2C),
+      SVID, 16,
+      SDID, 16,
+  }
+  
+  OperationRegion(PCAN, SystemMemory, Add(Add(\XBAS,ShiftLeft(SCBN,20)),\EECP),0x14)
+  Field(PCAN,DWordAcc, NoLock,Preserve)
+  {
+      Offset(0x10),
+      LCTR,   16,                      
+  }
+  
+  OperationRegion(PCBN, SystemMemory, Add(Add(Add(\XBAS,ShiftLeft(SCBN,20)),0x1000),\EECP),0x14)
+  Field(PCBN,DWordAcc, NoLock,Preserve)
+  {
+      Offset(0x10),
+      LCTZ,   16,                      
+  }
+  
+  
+  
+  
+  
+  
+  Method(HGON,0,Serialized)
+  {
+  
+      If(LNotEqual(SGGP,0x01))
+      {
+        Return ()
+      }
+  
+  
+      If (LEqual(CCHK(1), 0))
+      {
+        Return ()
+      }
+  
+      
+      
+      
+      
+      
+      
+  
+      
+      
+      
+  
+      
+      HGPO(PWE0, PWG0, PWA0, 1)                  
+      Sleep(DLPW)                                
+      HGPO(HRE0, HRG0, HRA0, 0)                  
+      Sleep(DLHR)                                
+  
+      
+      
+      Store(0,LKDN)
+  
+      
+  
+  
+
+
+
+
+
+
+
+
+
+
+      While(LLess(LKSN,7))
+      {
+        Sleep(1)
+      }        
+
+  
+  
+      
+      
+      Store(HVID,SVID)
+      Store(HDID,SDID)
+      Or(And(ELCT,0x0043),And(LCTR,0xFFBC),LCTR)
+      Or(And(ELCT,0x0043),And(LCTZ,0xFFBC),LCTZ)
+  
+      While(LLess(\_SB.PC00.LKSN, 0x07)) 
+      {
+        Sleep(One)
+      }
+      Store(LTRE, LREN)
+      Store(1, CEDN)
+  
+      Return ()
+  }
+  
+  
+  
+  
+  
+  
+  Method(HGOF,0,Serialized)
+  {
+  
+      If(LNotEqual(SGGP,0x01))
+      {
+        Return ()
+      }
+  
+  
+      If (LEqual(CCHK(0), 0))
+      {
+        Return ()
+      }
+  
+      
+      
+      
+      
+      
+      
+      
+      
+  
+      
+      Store(LCTR,ELCT)
+      Store(SVID,HVID)
+      Store(SDID,HDID)
+  
+      Store(LREN,LTRE)
+  
+      Store(1, LKDN)
+  
+      
+  
+  
+
+
+
+
+
+
+
+
+
+
+      While(LNotEqual(LKSN,0))
+      {
+        Sleep(1)
+      }        
+
+  
+  
+      
+      HGPO(HRE0, HRG0, HRA0, 1)                   
+      Sleep(DLHR)                                 
+      HGPO(PWE0, PWG0, PWA0, 0)                   
+  
+      Return ()
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(HGPO, 4, Serialized)
+  {
+    
+    If (LEqual(Arg2,0))
+    {
+      Not(Arg3, Arg3)
+      And(Arg3, 0x01, Arg3)
+    }
+    If (LEqual(SGGP, 0x01))
+    {
+     
+      If (CondRefOf(\_SB.SGOV))
+      {
+        \_SB.SGOV(Arg1, Arg3)
+      }
+    }
+  } 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(HGPI, 4, Serialized)
+  {
+    If (LEqual(Arg0, 0x01))
+    {
+      
+      
+      
+      If (CondRefOf(\_SB.GGOV))
+      {
+        Store(\_SB.GGOV(Arg2), Local0)
+      }
+    }
+    
+    
+    
+    If (LEqual(Arg3,0))
+    {
+      Not(Local0, Local0)
+    }
+    And(Local0, 0x01, Local0)
+  
+    Return(Local0)
+  
+  } 
+  
+  
+  
+  
+  
+  
+  
+  Method(CCHK,1)
+  {
+  
+    
+    If(LEqual(PVID, IVID)) {
+      Return(0)
+    }
+    
+    
+    If(LEqual(Arg0, 0))
+    {
+      
+      If(LEqual(HGPI(SGGP, PWE0, PWG0, PWA0), 0))
+      {
+        Return(0)
+      }
+    }
+    ElseIf(LEqual(Arg0, 1))
+    {
+      
+      If(LEqual(HGPI(SGGP, PWE0, PWG0, PWA0), 1))
+      {
+        Return(0)
+      }
+    }
+  
+    Return(1)
+  } 
+  
+  
+
+
+}
+}

@@ -1,0 +1,140 @@
+TOKEN
+	Name  = "BuildNaming_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable BuildNaming support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "BUILD_NAMING_DIR"
+End
+
+TOKEN
+	Name  = "BB_NAME"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+	TokenType = Expression
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+#EIP502699 >>
+TOKEN
+	Name  = "BB_NAME"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)"
+	TokenType = Expression
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "Odm_Test_String_Support" "=" "1"
+End
+#EIP502699 <<
+
+TOKEN
+	Name  = "Build_Naming"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+	TokenType = Expression
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+#EIP502699 >>
+TOKEN
+	Name  = "Build_Naming"
+	Value  = "$(Lenovo_BIOS_ID)$(Lenovo_VERSION)$(Lenovo_SubVersion)$(Lenovo_TestString)"
+	TokenType = Expression
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "Odm_Test_String_Support" "=" "1"
+End
+#EIP502699 <<
+
+TOKEN
+	Name  = "BuildNaming_Region"
+	Value  = "0"
+	Help  = "0/1; 0 - FV_BB;1 - FV_MAIN"
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "IBM_PC_BIOS"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+	Name  = "BuildNaming_FV_ADDRESS"
+	Value  = "$(FV_BB_BASE)"
+	Help  = "BuildNaming in FV_BB "
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetH = Yes
+	Token = "BuildNaming_Region" "=" "0"
+End
+
+TOKEN
+	Name  = "BuildNaming_FV_ADDRESS"
+	Value  = "$(FV_MAIN_BASE)"
+	Help  = "BuildNaming in FV_MAIN "
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetH = Yes
+	Token = "BuildNaming_Region" "=" "1"
+End
+
+INFComponent
+    Name  = "BuildNaming"
+    File  = "BuildNaming.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Skip_Packaging = Yes
+End
+
+FFS_FILE
+    Name  = "BuildNamingDesc"
+    FD_AREA  = "FV_BB"
+    FILE_Stmt  = "LenovoModulePkg\Universal\BuildNaming\BuildNaming.txt"
+    Token = "BuildNaming_Region" "=" "0"
+End
+
+FFS_FILE
+    Name  = "BuildNamingDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    FILE_Stmt  = "LenovoModulePkg\Universal\BuildNaming\BuildNaming.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "BuildNaming_Region" "=" "1"
+End
+
+FFS_FILE
+    Name  = "BuildNamingDesc"
+    FD_AREA  = "FV_MAIN_WRAPPER"
+    Index  = '"BEFORE" "FvCsmCompressed"'
+    FILE_Stmt  = "LenovoModulePkg\Universal\BuildNaming\BuildNaming.txt"
+    Token = "NESTED_FV_MAIN" "=" "1"
+    Token = "BuildNaming_Region" "=" "1"
+    Token = "CRB_LAST_FFS_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "BuildNamingDesc"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "LenovoModulePkg\Universal\BuildNaming\BuildNaming.txt"
+    Token = "NESTED_FV_MAIN" "=" "0"
+    Token = "BuildNaming_Region" "=" "1"
+End
+
+INFComponent
+    Name  = "BBVersionHob"
+    File  = "BBVersionHob.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+End

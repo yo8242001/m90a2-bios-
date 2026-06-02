@@ -1,0 +1,177 @@
+TOKEN
+	Name  = "Lenovo_OemDataRegion_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable OemModuleWrapperPkg Support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_REVISION"
+    Value  = "0x01" 
+    Help  = "Module revision"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_For_INTEL"
+    Value  = "1"
+    Help  = "Since INTEL platform will reserved OEM_DATA_REGION before NVRAM, and AMD didn't"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PATH
+	Name  = "OEM_WRAPPER_BS_DIR"
+End
+
+
+INFComponent
+    Name  = "OemFlashSample"
+    File  = "OemFlashSample\OemFlashSample.inf"
+    Package  = "OemModuleWrapperPkg"
+    ModuleTypes  = "BASE"
+End
+
+INFComponent
+    Name  = "OemFlashBeforeFlash"
+    File  = "OemFlashBeforeFlash\OemFlashBeforeFlash.inf"
+    Package  = "OemModuleWrapperPkg"
+    ModuleTypes  = "BASE"
+End
+
+LibraryMapping
+    Class  = "OemFlashSample"
+    Instance  = "OemModuleWrapperPkg.OemFlashSample"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "OemModuleWrapperPkg.OemFlashSample"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "OemModuleWrapperPkg.OemFlashSample"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "OemModuleWrapperPkg.OemFlashBeforeFlash"
+    Override  = "AmiModulePkg.ReFlash"
+End
+
+ELINK
+    Name  = "OemDataRegionSetVariable,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "OemDataRegionRestore"
+    File  = "OemDataRegionRestore\OemDataRegionRestore.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "OemModuleWrapperPkg"
+    Token = "LenovoModulePKG_SUPPORT" "=" "1"
+End
+
+#OEM Data Region Define>>>
+FD_AREA
+    Name  = "LNV_OEM_DATA_REGION"
+    Help  = "Definition and reserve 128KB FV for Lenovo OEM Data Region"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(OEM_DATA_REGION_OFFSET)"
+    Size  = "$(OEM_DATA_REGION_SIZE)"
+    Layout_Attribute  = "0"
+    Attributes  = "0xffff"
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_BASE"
+    Value  = "$(FLASH_BASE)" 
+    Help  = "0xFFFFFFFF - $(FLASH_SIZE) + 1"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_OFFSET"
+    Value  = "0" 
+    Help  = "OEM DATA REGION OFFSET of AMI BIOS ROM"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_SIZE"
+    Value  = "0x20000" 
+    Help  = "Default OEM Data Region Size 128KB"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(OEM_DATA_REGION_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "OEM_DATA_REGION_For_INTEL" "=" "1" 
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_BACKUP_SETUP_ITEM_OFFSET"
+    Value  = "0x8000" 
+    Help  = "OEM Data Region backup setup item offset"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_DATA_REGION_BACKUP_SETUP_ITEM_SIZE"
+    Value  = "0x6" 
+    Help  = "OEM Data Region backup setup item Size"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#OEM Data Region Define<<<
+
+TOKEN
+    Name  = "LPCFlash_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable LPC Flash support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "STDFlash_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable STD Flash support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End

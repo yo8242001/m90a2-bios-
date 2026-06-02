@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "LnvBeepLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LnvBeepLib support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "LnvBeepLib"
+    File  = "LnvBeepLib.inf"
+    Package  = "LenovoPkg" 
+End
+
+LibraryMapping 
+    Class  = "LnvBeepLib"
+    Instance  = "LenovoPkg.LnvBeepLib"
+End
+
+TOKEN
+    Name  = "-- AMITSE --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "LnvBeepLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoPkg.LnvBeepLib"
+    Override  = "AmiModulePkg.Recovery"
+    Token = "Recovery_SUPPORT" "=" "1"
+End
+

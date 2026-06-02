@@ -1,0 +1,24 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = RtErrorLoggingLib
+  FILE_GUID                      = 1ac1b5b7-3212-46a1-bb28-25c260574044
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = RtErrorLoggingLib
+
+[Sources]
+  RtErrorLoggingLib.c
+  RtErrorLoggingLib.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  $(RT_ERRORLOGGING_LIB_PKG)
+
+[LibraryClasses]
+  BaseLib
+  PciLib
+  DebugLib

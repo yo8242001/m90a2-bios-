@@ -1,0 +1,93 @@
+TOKEN
+    Name  = "PostScreenInfo_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable PostScreenInfo support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LEM_POST_SCREEN_DIR"
+    Help  = "Path to post screen module"
+End
+
+INFComponent
+    Name  = "PostScreenInfo"
+    File  = "PostScreenInfo.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "BIOSVer"
+    File  = "BIOSVer.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "$(LEM_POST_SCREEN_DIR)/PostScreenTseLib.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+
+
+ELINK
+    Name  = "ShowPostScreenInfo,"
+    #   Parent  = "PostManagerHandShakeHookHook,"
+    Parent  = "SwitchToPostScreen,"
+    Help  = "[Mod]LEM_D20150921_FL_PostScreen+;"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "PauseKeyCustomize_SUPPORT"
+    Value  = "0"# EIP580229**
+    Help  = "Main switch to enable PostScreenInfo support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "PauseKeyCustomize"
+    File  = "PauseKeyCustomize.inf"
+    Package  = "LenovoPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "PauseKeyCustomize_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "PauseKeyCustomizeEntry,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+    Token = "PauseKeyCustomize_SUPPORT" "=" "1"
+End
+
+#ELINK
+#    Name  = "$(LEM_POST_SCREEN_DIR)/LemPauseKey.c"
+#    Parent  = "TSE_SOURCE_FILES"
+#    InvokeOrder = AfterParent
+#End
+
+LibraryMapping
+    Class  = "PauseKeyCustomize"
+    Instance  = "LenovoPkg.PauseKeyCustomize"
+    ModuleTypes  = "UEFI_APPLICATION UEFI_DRIVER DXE_DRIVER"
+    Token = "PauseKeyCustomize_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "PauseKeyCustomize"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "PauseKeyCustomize_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(LEM_POST_SCREEN_DIR)/LemPauseKey.uni"
+    Parent  = "TSE_STRING_FILES"
+    InvokeOrder = AfterParent
+End

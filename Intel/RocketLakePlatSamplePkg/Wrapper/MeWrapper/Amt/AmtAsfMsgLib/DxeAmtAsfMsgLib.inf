@@ -1,0 +1,34 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+  INF_VERSION = 0x00010017
+  BASE_NAME = DxeAmtAsfMsgLib
+  FILE_GUID = D0F22DD9-52D8-4A90-B49E-BD9FBC4A4EED
+  VERSION_STRING = 1.0
+  MODULE_TYPE = DXE_DRIVER
+  LIBRARY_CLASS = DxeAmtAsfMsgLib
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  AsfMsgLib
+  BaseMemoryLib
+  UefiBootServicesTableLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[Sources]
+  DxeAmtAsfMsgLib.c
+
+[Protocols]
+  gHeciProtocolGuid

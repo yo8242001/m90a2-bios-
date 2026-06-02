@@ -1,0 +1,25 @@
+TOKEN
+    Name  = "I2cHcOperation_SUPPORT"
+    Value  = "1"
+    Help  = "I2C HC Operation Support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "MAX_I2C_BUS"
+    Value  = "sizeof(gPciI2cDeviceList)/sizeof(PCI_I2C_DEVICE_INFO)"
+    Help  = "The maximum number of I2C Controllers. Ex: sizeof(gPciI2cDeviceList)/sizeof(PCI_I2C_DEVICE_INFO)"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "I2cHcOperation"
+    File  = "I2cHcOperation.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+

@@ -1,0 +1,27 @@
+TOKEN
+	Name  = "LEMSAPAMLock_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable LEMSAPAMLock support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "LEMSAPAMLock"
+    File  = "LEMSAPAMLock.inf"
+    Package  = "ThinkCenterPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "-D AMI_PAM_LOCK_ENABLE"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = "SA_PAM_LOCK_ENABLE" "=" "1"
+End
+

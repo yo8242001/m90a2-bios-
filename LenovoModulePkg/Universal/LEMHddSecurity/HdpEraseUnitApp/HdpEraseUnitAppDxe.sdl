@@ -1,0 +1,51 @@
+TOKEN
+	Name  = "HdpEraseUnitAppDxe_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable HdpEraseUnitAppDxe support in Project"
+End
+
+PATH
+    Name  = "HDD_ERASE_UNIT_APP_DXE_DIR"
+End
+
+TOKEN
+    Name  = HDP_ERASE_APP_USE_HIGH_MEMORY
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+INFComponent
+    Name  = "HdpEraseUnitAppDxe"
+    File  = "HdpEraseUnitAppDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "HdpEraseAppScreen"
+    File  = "HdpEraseAppScreen.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "$(ABS_BUILD_DIR)$(PATH_SLASH)$(PLATFORM_NAME)$(PATH_SLASH)$(TARGET)_$(TOOL_CHAIN_TAG)\X64\LenovoModulePkg\Universal\LEMHddSecurity\HdpEraseUnitApp\HdpEraseAppScreen\OUTPUT"
+    Parent  = "IFR_DIR_LIST"
+    InvokeOrder = BeforeParent
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(ABS_BUILD_DIR)$(PATH_SLASH)$(PLATFORM_NAME)$(PATH_SLASH)$(TARGET)_$(TOOL_CHAIN_TAG)\IA32\LenovoModulePkg\Universal\LEMHddSecurity\HdpEraseUnitApp\HdpEraseAppScreen\OUTPUT"
+    Parent  = "IFR_DIR_LIST"
+    InvokeOrder = BeforeParent
+    Token = "X64_SUPPORT" "=" "0"
+End
+

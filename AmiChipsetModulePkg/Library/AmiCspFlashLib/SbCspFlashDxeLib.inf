@@ -1,0 +1,51 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2021, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file
+# SbCspFlashDxeLib instance
+##
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SbCspFlashDxeLib
+  FILE_GUID                      = 47970A28-8F4A-4CB2-91DE-BF344153189A  
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCspFlashLib|DXE_DRIVER DXE_CORE DXE_RUNTIME_DRIVER UEFI_DRIVER SMM_CORE DXE_SMM_DRIVER UEFI_APPLICATION
+  CONSTRUCTOR                    = AmiCspLibDxeConstructor
+  
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  SbCspFlashDxeLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  BaseMemoryLib
+  BaseLib
+  DebugLib
+  AmiChipsetIoLib
+  IoLib
+  PchPcrLib
+  UefiBootServicesTableLib
+  TopSwapLib
+  CpuPlatformLib
+
+[Protocols]
+  gEfiSmmBase2ProtocolGuid                  ## CONSUMES
+  

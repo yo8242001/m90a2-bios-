@@ -1,0 +1,56 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2011, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+# This package is Oem Module Wrapper Package.
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = OemModuleWrapperPkg
+  PACKAGE_GUID                   = 8FAB3BAE-881F-4C38-93C5-6B73DEED3069                                                   
+  PACKAGE_VERSION                = 0.1
+
+[Includes]
+  ../Build
+  $(WORKSPACE)
+  ../AmiModulePkg/Include
+  ../MdePkg/Include
+  ../MdeModulePkg/Include
+  ../MdePkg/Include/Library
+  OemProtocol
+#  Include
+
+[LibraryClasses]
+#  ##  @libraryclass  Provides Aptio4 PEI API
+#  AmiPeiLib|Include/AmiPeiLib.h
+
+#  ##  @libraryclass  Provides Aptio4 DXE API
+#  AmiDxeLib|Include/AmiDxeLib.h
+
+[Protocols]
+#  ## Include/Protocol/AmiSioCompatibility.h
+#  gAmiSioPortCompatibilityProtocolGuid = { 0x4250cec2, 0xdddb, 0x400b, { 0x8c, 0x62, 0xcf, 0x98, 0x64, 0xf6, 0xd1, 0x54 }}
+
+gOemDxeFlashProtocolGuid =    { 0x5e3607db, 0xeb71, 0x4927, {0xb1, 0x46, 0x5f, 0x48, 0x07, 0x78, 0x59, 0x44} }
+gOemSmmFlashProtocolGuid =    { 0x63799209, 0x51d7, 0x4050, {0x9c, 0xd7, 0x7e, 0x8c, 0x98, 0x0c, 0xc4, 0xcc} }
+ 
+[PPIs]
+#  ## Include/PPI/SmmControl.h
+#  gPeiSmmControlPpiGuid          = { 0x61c68702, 0x4d7e, 0x4f43, { 0x8d, 0xef, 0xa7, 0x43, 0x5, 0xce ,0x74, 0xc5 }}
+  
+gOemPeiFlashPpiGuid =    { 0xecde847a, 0xfb4b, 0x4004, {0xab, 0x1c, 0xc8, 0xe0, 0xd7, 0x7a, 0x74, 0x18} }
+
+[Guids]
+#  ## Include/AmiHobs.h
+#  gAmiRecoveryImageHobGuid       = { 0xdac3cb98, 0x2295, 0x412e, { 0x82, 0x6d, 0xfd, 0xee, 0xa3, 0x20, 0xcf, 0x31 }}
+

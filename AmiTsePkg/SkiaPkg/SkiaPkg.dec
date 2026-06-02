@@ -1,0 +1,43 @@
+## @file
+#//***********************************************************************
+#//*                                                                     *
+#//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#//*                                                                     *
+#//*      All rights reserved. Subject to AMI licensing agreement.       *
+#//*                                                                     *
+#//***********************************************************************
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = SkiaPkg
+  PACKAGE_GUID                   = C6BF147C-425A-4F6D-AD50-25BDAFB30421
+  PACKAGE_VERSION                = 0.91
+
+[Includes]
+
+ ../../AmiModulePkg/Include/Protocol
+../../AmiModulePkg/Include
+../../AmiModulePkg/MouseDriver
+../../AmiCompatibilityPkg/Include
+../../AmiCompatibilityPkg/Include/Protocol 
+../../IntelFrameworkModulePkg/Include
+../../StdLib/Include
+../Core/em/AMITSE
+../../Build
+../../
+    
+[LibraryClasses]
+  SkCoreLib
+  SkPortsLib
+
+[Guids]
+  gSkiaPkgTokenSpaceGuid = { 0xADF05D43, 0x1E44, 0x4A95, { 0xA5, 0x8B, 0x39, 0x6C, 0xAC, 0xB8, 0x3A, 0x51 }}
+  gSetupCompleteRedrawGuid = { 0x12cadd30, 0x6007, 0x4c83,{ 0x89, 0xd7, 0xff, 0x23, 0x7f, 0x7b, 0x94, 0x7a }}
+  gNvramPreserveStatusGuid = { 0x2dc6ea3a, 0xc7d5, 0x487c, { 0x9d, 0x35, 0x51, 0xb4, 0x9e, 0xb, 0x72, 0xbd }}
+  gAmiTseEventAfterBootGuid = { 0x8c12a959, 0x70bc, 0x4362, {0xb4, 0x37, 0xb8, 0x05, 0x14, 0xa1, 0x91, 0x6e}}
+  
+[Protocols]
+  gDataSourceProtocolGuid = { 0xb0c1621f, 0x8c63, 0x4655, {0x83, 0xf6, 0xb4, 0xb4, 0xbe, 0xfa, 0x1d, 0x75 }}
+  gEsaGuiDrvGuid = {0xA2DF5376, 0xC2ED, 0x49C0, {0x90, 0xFF, 0x8B, 0x17, 0x3B, 0x0F, 0xD0, 0x66}}
+ 
+[PcdsFixedAtBuild]

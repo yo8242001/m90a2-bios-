@@ -1,0 +1,39 @@
+TOKEN
+	Name  = "Legacy_Region_Plus_Support"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+    Token = "RsdpPlus_SUPPORT" "=" "1"	
+	Help  = "Main switch to enable Legacy Region Plus support in Project"
+End
+
+PATH
+    Name  = "LEGACY_REGION_PLUS_DIR"
+End
+
+ELINK
+    Name  = "$(LEGACY_REGION_PLUS_DIR)\BiosVerPlus.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEGACY_REGION_PLUS_DIR)\SMBIOSTablePlus.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BiosVerPlusEntryPoint,"
+    Parent  = "UpdateShadow,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "SMBIOSTablePlusEntryPoint,"
+    Parent  = "UpdateShadow,"
+    InvokeOrder = BeforeParent
+End
+

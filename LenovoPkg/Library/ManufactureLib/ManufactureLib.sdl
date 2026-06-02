@@ -1,0 +1,66 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+TOKEN
+    Name = "LEN_MFG_LIB_SUPPORT"
+    Help = "Lenovo manufacture library is used to provide the function that judge if current process is in manufacture mode.\nI will add other function in the future.\nIt is mandatory library for LENOVO and can't close it\n"
+End
+
+INFComponent
+    Name = "LenManufacturePeiLib"
+    File = "ManufacturePeiLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "PEIM PEI_CORE SEC"
+    Help = "Provide the instance used during Pei phase.\n"
+End
+LibraryMapping
+    Class = "LenManufactureLib"
+    Instance = "LenovoPkg.LenManufacturePeiLib"
+    ModuleTypes = "PEIM PEI_CORE SEC"
+End
+
+INFComponent
+    Name = "LenManufactureDxeLib"
+    File = "ManufactureDxeLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+    Help = "Provide the instance used during DXE phase.\n"
+End
+
+LibraryMapping
+    Class = "LenManufactureLib"
+    Instance = "LenovoPkg.LenManufactureDxeLib"
+    ModuleTypes = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_DRIVER UEFI_APPLICATION" #EIP595132*
+End
+
+INFComponent
+    Name = "LenManufactureSmmLib"
+    File = "ManufactureSmmLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+    Help = "Provide the instance used during runtime phase.\n"
+End
+
+LibraryMapping
+    Class = "LenManufactureLib"
+    Instance = "LenovoPkg.LenManufactureSmmLib"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+End
+
+ELINK
+    Name  = "LenManufactureLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+    Token = "OFBD_SUPPORT" "=" "1"
+End

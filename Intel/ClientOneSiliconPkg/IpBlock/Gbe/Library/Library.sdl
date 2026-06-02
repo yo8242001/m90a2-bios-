@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Gbe_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Gbe Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmGbeLib"
+    File  = "PeiDxeSmmGbeLib/PeiDxeSmmGbeLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GbeLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmGbeLib"
+End

@@ -1,0 +1,57 @@
+ DpcDxe
+
+ Timestamp is 69fc3071 (Thu May  7 14:25:53 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000060H .text                   CODE
+ 0001:00000060 0000030aH .text$mn                CODE
+ 0002:00000000 00000030H .data                   DATA
+ 0002:00000030 00000030H .rdata                  DATA
+ 0002:00000060 00000240H .bss                    DATA
+ 0002:000002a0 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000030H .pdata                  DATA
+ 0004:00000000 00000044H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000000280     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002c0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       _ModuleEntryPoint          00000000000002e0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000000b8       DpcQueueDpc                0000000000000338 f   DpcDxe:Dpc.obj
+ 0001:00000230       DpcDispatchDpc             00000000000004b0 f   DpcDxe:Dpc.obj
+ 0001:00000334       InternalAllocatePool       00000000000005b4 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0002:00000000       gEfiDpcProtocolGuid        0000000000000600     DpcDxe:AutoGen.obj
+ 0002:00000010       mDpc                       0000000000000610     DpcDxe:Dpc.obj
+ 0002:00000020       mDpcEntryFreeList          0000000000000620     DpcDxe:Dpc.obj
+ 0002:00000060       mDpcQueueDepth             0000000000000660     DpcDxe:Dpc.obj
+ 0002:00000068       mDpcHandle                 0000000000000668     DpcDxe:Dpc.obj
+ 0002:00000070       mMaxDpcQueueDepth          0000000000000670     DpcDxe:Dpc.obj
+ 0002:00000078       gST                        0000000000000678     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000080       gBS                        0000000000000680     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000a0       mDpcQueue                  00000000000006a0     <common>
+
+ entry point at        0001:00000060
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000029a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              00000000000002aa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 00000000000002b3     BaseMemoryLibRepStr:CopyMem.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000000940     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$DpcQueueDpc         000000000000094c     DpcDxe:Dpc.obj
+ 0003:00000018       $pdata$DpcDispatchDpc      0000000000000958     DpcDxe:Dpc.obj
+ 0003:00000024       $pdata$InternalAllocatePool 0000000000000964     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000000980     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000008       $unwind$DpcQueueDpc        0000000000000988     DpcDxe:Dpc.obj
+ 0004:00000024       $unwind$DpcDispatchDpc     00000000000009a4     DpcDxe:Dpc.obj
+ 0004:0000003c       $unwind$InternalAllocatePool 00000000000009bc     UefiMemoryAllocationLib:MemoryAllocationLib.obj

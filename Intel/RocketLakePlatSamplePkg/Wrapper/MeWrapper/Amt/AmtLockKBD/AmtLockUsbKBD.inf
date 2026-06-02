@@ -1,0 +1,48 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AMTLockUsbKBD
+  FILE_GUID                      = 9173C39B-08DA-429A-BE15-0F7481CF72CE
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = AmtLockUsbKbdEntryPoint
+
+[Sources]
+  AmtLockUsbKBD.c
+
+[Packages]
+  MdePkg/MdePkg.dec  
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec 
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  MemoryAllocationLib
+  BaseMemoryLib
+  UefiBootServicesTableLib
+  DebugLib
+  
+[Guids]
+  gEfiEventLegacyBootGuid
+  
+[Protocols]
+  gAmiUsbSmmProtocolGuid 
+  gEfiSmmBase2ProtocolGuid
+  gAlertStandardFormatProtocolGuid
+
+[Depex]
+  gEfiSmmBase2ProtocolGuid AND
+  gAmiUsbSmmProtocolGuid AND
+  gAlertStandardFormatProtocolGuid
+

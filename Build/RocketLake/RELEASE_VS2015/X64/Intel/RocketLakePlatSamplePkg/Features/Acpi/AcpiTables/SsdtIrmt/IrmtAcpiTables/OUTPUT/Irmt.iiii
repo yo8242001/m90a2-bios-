@@ -1,0 +1,121 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "IrmtAcpi.aml",
+  "SSDT",
+  2,
+  "Intel_",
+  "IrmtTabl",
+  0x1000
+  )
+
+{
+  External(IRMC) 
+  External(\_SB.PC00.GFX0.TCHE)                 
+  External(\_SB.PC00.GFX0.STAT)                 
+
+
+  Scope (\_SB) {
+    Device (AOAA) {
+      Name (_HID, "INT3398")
+
+      Name (NSMD, 0x00)  
+      
+
+
+
+
+
+
+
+
+      Method (_STA, 0)
+      {
+        
+        
+        
+        
+        Return (0x0B)
+      }
+
+      
+
+
+
+
+
+
+
+
+      Method (GNSC, 0, NotSerialized, 0, IntObj) {
+        Return (IRMC)
+      }
+
+      
+
+
+
+
+
+
+
+
+
+
+      Method (GNSM, 0, NotSerialized, 0, IntObj) {
+        Return (NSMD)
+      }
+
+      
+
+
+
+
+
+
+
+
+
+
+      Method (SNSM, 1, NotSerialized, 0, UnknownObj, IntObj) {
+        And(Arg0, 0x3, NSMD)
+      }
+
+    } 
+  } 
+} 

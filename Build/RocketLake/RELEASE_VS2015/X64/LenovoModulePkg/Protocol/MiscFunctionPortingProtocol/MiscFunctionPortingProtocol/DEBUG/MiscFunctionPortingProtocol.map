@@ -1,0 +1,139 @@
+ MiscFunctionPortingProtocol
+
+ Timestamp is 69fc3081 (Thu May  7 14:26:09 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000160H .text                   CODE
+ 0001:00000160 000007beH .text$mn                CODE
+ 0002:00000000 00000050H .data                   DATA
+ 0002:00000050 00000090H .rdata                  DATA
+ 0002:000000e0 00000088H .bss                    DATA
+ 0002:00000168 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000000b4H .pdata                  DATA
+ 0004:00000000 00000034H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         00000000000002a0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002e0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       CpuPause                   0000000000000300     BaseLib:CpuPause.obj
+ 0001:00000070       AsmReadTsc                 0000000000000310     BaseLib:ReadTsc.obj
+ 0001:00000080       AsmWbinvd                  0000000000000320     BaseLib:Wbinvd.obj
+ 0001:00000090       AsmCpuidEx                 0000000000000330     BaseLib:CpuIdEx.obj
+ 0001:000000c0       AsmCpuid                   0000000000000360     BaseLib:CpuId.obj
+ 0001:000000f0       EnableInterrupts           0000000000000390     BaseLib:EnableInterrupts.obj
+ 0001:00000100       DisableInterrupts          00000000000003a0     BaseLib:DisableInterrupts.obj
+ 0001:00000110       AsmReadEflags              00000000000003b0     BaseLib:ReadEflags.obj
+ 0001:00000120       AsmReadCr0                 00000000000003c0     BaseLib:ReadCr0.obj
+ 0001:00000130       AsmWriteCr0                00000000000003d0     BaseLib:WriteCr0.obj
+ 0001:00000140       AsmWriteCr4                00000000000003e0     BaseLib:WriteCr4.obj
+ 0001:00000150       AsmReadCr4                 00000000000003f0     BaseLib:ReadCr4.obj
+ 0001:00000160       _ModuleEntryPoint          0000000000000400 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000017c       ProcessLibraryConstructorList 000000000000041c f   MiscFunctionPortingProtocol:AutoGen.obj
+ 0001:0000024c       ProcessModuleEntryPointList 00000000000004ec f   MiscFunctionPortingProtocol:AutoGen.obj
+ 0001:00000338       DefaultCheckBatteryLevel   00000000000005d8 f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:00000338       LemGetCpuFSBValue          00000000000005d8 f   LenovoBoardLib:GetCpuRelatedValue.obj
+ 0001:00000344       DefaultCheckEthernetState  00000000000005e4 f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:00000398       DefaultCheckAudioState     0000000000000638 f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:000003ec       DefaultGetCpuSpeed         000000000000068c f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:00000440       DefaultGetCpuFsb           00000000000006e0 f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:00000494       DefaultGetCpuCoreCount     0000000000000734 f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:000004e8       DefaultGetMemorySpeed      0000000000000788 f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:0000053c       DefaultGetMemorySize       00000000000007dc f   MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0001:00000590       GetHobList                 0000000000000830 f   DxeHobLib:HobLib.obj
+ 0001:000005fc       GetFirstGuidHob            000000000000089c f   DxeHobLib:HobLib.obj
+ 0001:0000064c       GetOnboardEthernetValueRoutine 00000000000008ec f   LenovoBoardLib:Ethernet.obj
+ 0001:00000660       LemGetCpuSpeedValue        0000000000000900 f   LenovoBoardLib:GetCpuRelatedValue.obj
+ 0001:00000688       LemGetCpuCoreCountValue    0000000000000928 f   LenovoBoardLib:GetCpuRelatedValue.obj
+ 0001:0000070c       LemGetMemoryTotalSize      00000000000009ac f   LenovoBoardLib:GetMemoryRelatedValue.obj
+ 0001:0000074c       LemGetMemoryBusSpeed       00000000000009ec f   LenovoBoardLib:GetMemoryRelatedValue.obj
+ 0001:0000078c       GetOnboardAudioValueRoutine 0000000000000a2c f   LenovoBoardLib:Audio.obj
+ 0001:000007b0       GetCpuTimer                0000000000000a50 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:000007c0       CPULib_CpuID               0000000000000a60 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00000800       memset                     0000000000000aa0     AmiDxeLib:MemSet.obj
+ 0001:0000080e       MemSetAsm                  0000000000000aae f   AmiDxeLib:MemSet.obj
+ 0001:00000860       MemCpyAsm                  0000000000000b00 f   AmiDxeLib:MemCpy.obj
+ 0001:00000860       memcpy                     0000000000000b00 f   AmiDxeLib:MemCpy.obj
+ 0001:00000910       ReadMsr                    0000000000000bb0 f   AmiDxeLib:ReadMsr.obj
+ 0002:00000000       gMiscFunctionPortingProtocolGuid 0000000000000bc0     MiscFunctionPortingProtocol:AutoGen.obj
+ 0002:00000010       gMemInfoProtocolGuid       0000000000000bd0     MiscFunctionPortingProtocol:AutoGen.obj
+ 0002:00000020       gEfiHobListGuid            0000000000000be0     MiscFunctionPortingProtocol:AutoGen.obj
+ 0002:00000030       gEfiSmmBase2ProtocolGuid   0000000000000bf0     MiscFunctionPortingProtocol:AutoGen.obj
+ 0002:00000040       mFrequencyHobGuid          0000000000000c00     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000050       MainSystemSummaryOnboardEthernetList 0000000000000c10     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:00000060       GetCpuFsbList              0000000000000c20     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:00000070       GetCpuSpeedList            0000000000000c30     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:00000080       GetMemorySizeList          0000000000000c40     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:00000090       MainSystemSummaryOnboardAudioList 0000000000000c50     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:000000a0       GetCoreCountList           0000000000000c60     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:000000b0       GetMemorySpeedList         0000000000000c70     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0002:000000e0       gST                        0000000000000ca0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000e8       gBS                        0000000000000ca8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000f0       pBS                        0000000000000cb0     AmiDxeLib:EfiLib.obj
+ 0002:000000f8       pRS                        0000000000000cb8     AmiDxeLib:EfiLib.obj
+ 0002:00000100       pST                        0000000000000cc0     AmiDxeLib:EfiLib.obj
+ 0002:00000108       mHobList                   0000000000000cc8     DxeHobLib:HobLib.obj
+ 0002:00000120       gMiscFunctionPortingProtocol 0000000000000ce0     <common>
+
+ entry point at        0001:00000160
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       00000000000002ba     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              00000000000002ca     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 00000000000002d3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000a5       AsmCpuidEx.0               0000000000000345     BaseLib:CpuIdEx.obj
+ 0001:000000ac       AsmCpuidEx.1               000000000000034c     BaseLib:CpuIdEx.obj
+ 0001:000000b3       AsmCpuidEx.2               0000000000000353     BaseLib:CpuIdEx.obj
+ 0001:000000bc       AsmCpuidEx.3               000000000000035c     BaseLib:CpuIdEx.obj
+ 0001:000000cf       AsmCpuid.0                 000000000000036f     BaseLib:CpuId.obj
+ 0001:000000d4       AsmCpuid.1                 0000000000000374     BaseLib:CpuId.obj
+ 0001:000000db       AsmCpuid.2                 000000000000037b     BaseLib:CpuId.obj
+ 0001:000000e4       AsmCpuid.3                 0000000000000384     BaseLib:CpuId.obj
+ 0001:000007b0       $$000000                   0000000000000a50     AmiDxeLib:GetCpuTimer.obj
+ 0001:000007c0       $$000000                   0000000000000a60     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00000800       $$000000                   0000000000000aa0     AmiDxeLib:MemSet.obj
+ 0001:00000860       $$000000                   0000000000000b00     AmiDxeLib:MemCpy.obj
+ 0001:00000910       $$000000                   0000000000000bb0     AmiDxeLib:ReadMsr.obj
+ 0002:00000110       gAmiCspSmmBase2            0000000000000cd0     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000118       gAmiCspInSmm               0000000000000cd8     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000000dc0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000000dcc     MiscFunctionPortingProtocol:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000000dd8     MiscFunctionPortingProtocol:AutoGen.obj
+ 0003:00000024       $pdata$DefaultCheckEthernetState 0000000000000de4     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:00000030       $pdata$DefaultCheckAudioState 0000000000000df0     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:0000003c       $pdata$DefaultGetCpuSpeed  0000000000000dfc     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:00000048       $pdata$DefaultGetCpuFsb    0000000000000e08     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:00000054       $pdata$DefaultGetCpuCoreCount 0000000000000e14     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:00000060       $pdata$DefaultGetMemorySpeed 0000000000000e20     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:0000006c       $pdata$DefaultGetMemorySize 0000000000000e2c     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0003:00000078       $pdata$GetFirstGuidHob     0000000000000e38     DxeHobLib:HobLib.obj
+ 0003:00000084       $pdata$LemGetCpuSpeedValue 0000000000000e44     LenovoBoardLib:GetCpuRelatedValue.obj
+ 0003:00000090       $pdata$LemGetCpuCoreCountValue 0000000000000e50     LenovoBoardLib:GetCpuRelatedValue.obj
+ 0003:0000009c       $pdata$LemGetMemoryTotalSize 0000000000000e5c     LenovoBoardLib:GetMemoryRelatedValue.obj
+ 0003:000000a8       $pdata$LemGetMemoryBusSpeed 0000000000000e68     LenovoBoardLib:GetMemoryRelatedValue.obj
+ 0004:00000000       $unwind$LemGetCpuSpeedValue 0000000000000e80     LenovoBoardLib:GetCpuRelatedValue.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000000e80     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$LemGetMemoryBusSpeed 0000000000000e80     LenovoBoardLib:GetMemoryRelatedValue.obj
+ 0004:00000000       $unwind$LemGetMemoryTotalSize 0000000000000e80     LenovoBoardLib:GetMemoryRelatedValue.obj
+ 0004:00000008       $unwind$DefaultGetMemorySpeed 0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000008       $unwind$DefaultGetCpuCoreCount 0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000008       $unwind$DefaultGetCpuFsb   0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000008       $unwind$DefaultCheckAudioState 0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000008       $unwind$DefaultGetCpuSpeed 0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000008       $unwind$DefaultGetMemorySize 0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000000e88     MiscFunctionPortingProtocol:AutoGen.obj
+ 0004:00000008       $unwind$DefaultCheckEthernetState 0000000000000e88     MiscFunctionPortingProtocol:MiscFunctionPortingProtocol.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000000e94     MiscFunctionPortingProtocol:AutoGen.obj
+ 0004:0000001c       $unwind$GetFirstGuidHob    0000000000000e9c     DxeHobLib:HobLib.obj
+ 0004:00000024       $unwind$LemGetCpuCoreCountValue 0000000000000ea4     LenovoBoardLib:GetCpuRelatedValue.obj

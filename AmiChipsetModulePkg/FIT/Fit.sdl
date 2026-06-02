@@ -1,0 +1,2163 @@
+TOKEN
+	Name  = "INTEL_FIT_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Intel FIT in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "INTEL_FIT_MODULE_MAJOR_VERSION"
+	Value  = "21"
+	Help  = "The major version of IntelFIT module"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "INTEL_FIT_MODULE_MINOR_VERSION"
+	Value  = "0"
+	Help  = "The minor version of IntelFIT module"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Intel Boot Guard in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "IntelFITDecFile"
+    Path  = "Build"
+    File  = "Fit.dec"
+    Template  = "Fit.txt"
+End
+
+OUTPUTREGISTER
+    Name  = "BtgCpuAccess"
+    Path  = "Build"
+    File  = "AmiCpuAccess.h"
+    Template  = "Pei/AmiCpuAccess.h"
+End
+
+TOKEN
+	Name  = "AMI_TCG_PACKAGES"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "SKIP_TPM_STARTUP_GUID"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "AMI_TCG_PACKAGES"
+	Value  = "AmiTcgPkg/AmiTcgPkg.dec"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "TCG2_VERSION" ">" "12"
+End
+
+TOKEN
+	Name  = "SKIP_TPM_STARTUP_GUID"
+	Value  = "gSkipTpmStartupGuid"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "TCG2_VERSION" ">" "12"
+End
+
+TOKEN
+	Name  = "HANDLE_TPM_S3_RESUME_FAILURE_GUID"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "HANDLE_TPM_S3_RESUME_FAILURE_GUID"
+	Value  = "gHandleTpmS3ResumeFailure"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "TCG2Support" "=" "1"
+End
+
+TOKEN
+	Name  = "MICROCODE_SPLIT_BB_UPDATE"
+	Value  = "0"
+	Help  = "Does not support when Boot Guard enable. Once enable Microcode will update to FV_MAIN by INT15h than BootGuard fail."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INTEL_FIT_SIZE"
+	Value  = "0X400"
+	Help  = "Size of the FIT"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FV_MICROCODE_BASE"
+	Value  = "$(FV_DATA_BASE)"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetFDF = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FV_MICROCODE_BINARY_BASE"
+	Value  = "$(FV_DATA_BASE)+ $(INTEL_FIT_SIZE)"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetFDF = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT"
+	Value  = "1"
+	Help  = "If enable, FV_MAIN will protect by BootGuard, if disable, FV_MAIN will not be protect by BootGuard."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_S3_VERIFY_ON_ACM_SKIP"
+	Value  = "1"
+	Help  = "0: Verification depend on verified status of IBB form ACM. If IBB is trusted, then continue the rest of verification. 1: if ACM don't verify IBB on S3, still perform this verification."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION"
+	Value  = "0"
+	Help  = "This token can select the behavior when FV_MAIN verify. It should input value 0-1. If set 0, the BootGuard will entry recovery mode. If set 1, BootGuard will hung at PEI phase and show post code."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_POSTCODE"
+	Value  = "0xb699"
+	Help  = "This token is useful when INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION set 1."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_SECURITY_FUNCTION_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to select verify boot code for security. Set 0: AMI Boot Guard will verify before all PEI FV publishing expect FvAM, if verify fail, then all PEI FV will not publish. Set 1: AMI Boot Guard will verify in each Notify event expect FvAM."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY"
+	Value  = "0"
+	Help  = "Main switch to enable two Parts's security check. BootGuard ACM ->(check by ACM ) FV_BB -> (check by BIOS ) FV_BB_AFTER_MEMORY ->(check by BIOS ) FV_MAIN"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY"
+	Value  = "1"
+	Help  = "Main switch to enable two Parts's security check. BootGuard ACM ->(check by ACM ) FV_BB -> (check by BIOS ) FV_BB_AFTER_MEMORY ->(check by BIOS ) FV_MAIN"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+	Token = "BPM_MIN_CPU_LLC_SIZE" "=" "2097152"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY"
+	Value  = "0"
+	Help  = "Main switch to enable two Parts's security check. BootGuard ACM ->(check by ACM ) FV_BB -> (check by BIOS ) FV_BB_AFTER_MEMORY ->(check by BIOS ) FV_MAIN"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+	Token = "FV_BB_AFTER_MEMORY_SIZE" "=" "0"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY_METHOD"
+	Value  = "0"
+	Help  = "0: Use RSA 2048 or 3072 SHA256 to verify, 1: Use SHA256 to verify"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FV_AFTER_MEMORY_FAILED_POSTCODE"
+	Value  = "0xb688"
+	Help  = "This token is useful when INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION set 1."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP"
+	Value  = "1"
+	Help  = "If enable FV_BB_VERIFY_FV_AFTER_MEMORY and support Top Swap, please enable this Token for support Boot Guard verify Boot when Top Swap. Boot Guard will create two verify hash for FV_BB_AFTER_MEMORY."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FtRecovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INPUT_FV_AFTER_MEMORY_BACKUP_BINARY"
+	Value  = "0"
+	Help  = "If enable FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP, and want to input the backup binary, please enable this token, if not enable this token, then Boot Guard will use default FV_BB_AFTER_MEMORY section to calculate the hash of FV_BB_AFTER_MEMORY."
+	TokenType = Boolean
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FtRecovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INPUT_FV_AFTER_MEMORY_BACKUP_BINARY_LOCATION"
+	Value  = "NOUSE"
+	Help  = "When enable INPUT_FV_AFTER_MEMORY_BACKUP_REBASE_BINARY please input the binary location."
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "INPUT_FV_AFTER_MEMORY_BACKUP_BINARY_LOCATION"
+	Value  = "$(FIT_DIR)$(PATH_SLASH)FV_BB_AFTER_MEMORY.FV"
+	Help  = "When enable INPUT_FV_AFTER_MEMORY_BACKUP_REBASE_BINARY please input the binary location."
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "INPUT_FV_AFTER_MEMORY_BACKUP_BINARY" "=" "1"
+	Token = "FtRecovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_AFTER_MEMORY_BACKUP_ADDRESS"
+	Value  = "0"
+	Help  = "Please input decimal.When enable FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP, please make sure the backup Offset or it will use default backup offset. "
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FV_AFTER_MEMORY_BACKUP_ADDRESS"
+	Value  = "$(FV_BB_AFTER_MEMORY_BACKUP_ADDRESS) + 0"
+	Help  = "Please input decimal.When enable FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP, please make sure the backup Offset or it will use default backup offset. "
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FtRecovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_SAVE_DATA_ON_THE_ROM_SUPPORT"
+	Value  = "1"
+	Help  = "If enable it, Boot Guard save Resign need data on the ROM. This function can reduce input parameters when resign BIOSROM."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_SIGNING_SERVER_TIMEOUT"
+	Value  = "0"
+	Help  = "Wait Signing Server response time. The unit of timeout is the second"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AREA"
+	Value  = "0"
+	Help  = "Main switch to enable other FV_AREA security check."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AREA_START_ADDRESS"
+	Value  = "0"
+	Help  = "The FV_AREA Base address."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AREA_SIZE"
+	Value  = "0"
+	Help  = "The FV_AREA Size."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AREA_START_ADDRESS"
+	Value  = "$(FV_FSP_S_BASE) + 0"
+	Help  = "The FV_AREA Base address."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AREA" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_VERIFY_FV_AREA_SIZE"
+	Value  = "$(FV_FSP_SIZE) - $(FV_FSP_M_T_SIZE) + 0"
+	Help  = "The FV_AREA Size."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AREA" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_ACM_MAX_LOCATION"
+	Value  = "0x200000"
+	Help  = "Boot Guard ACM must be within the range of 4GB to 4GB minus this Token Value. KBL:2M; CNL:2M; Other Platform:8M."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_ACMSVN"
+	Value  = "0"
+	Help  = "The ACM version of Boot Guard ACM."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "BOOT_GUARD_ACM" "=" "0"
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_ACMSVN"
+	Value  = "1"
+	Help  = "The ACM version of Boot Guard ACM."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "BOOT_GUARD_ACM" "=" "1"
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_ACMSVN"
+	Value  = "0"
+	Help  = "The ACM version of Boot Guard ACM."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "BOOT_GUARD_ACM" "=" "2"
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_ACMSVN"
+	Value  = "2"
+	Help  = "The ACM version of Boot Guard ACM."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "BOOT_GUARD_ACM" "=" "3"
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_BPMSVN"
+	Value  = "0"
+	Help  = "The BPM version of Boot Guard."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_KMSVN"
+	Value  = "0"
+	Help  = "The KM version of Boot Guard."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_PBULIC_KEY_EXPONENT"
+	Value  = "0x10001"
+	Help  = "The token for the KeyGen.exe"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_MCHBAR"
+	Value  = "$(NB_MCH_BASE_ADDRESS) + 0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_VARIOUS_FLAGS"
+	Value  = "0"
+	Help  = "The Various Flags for IBB Element. Please input decimal value. If want to enable AuthorityMeasure, please input 4."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_VTD_BAR"
+	Value  = "$(NB_VTD_BASE_ADDRESS) + 0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_BASE"
+	Value  = "$(FV_BB_BASE) + 0"
+	Help  = "Base address of IBB Segment 1, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_BASE"
+	Value  = "$(FV_FSP_M_T_BASE) + 0"
+	Help  = "Base address of IBB Segment 1, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_BASE"
+	Value  = "$(FV_BB_AFTER_MEMORY_BASE) + 0"
+	Help  = "Base address of IBB Segment 1, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "0"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_SIZE"
+	Value  = "$(FV_BB_SIZE) + 0"
+	Help  = "Size of IBB Segment 1, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_SIZE"
+	Value  = "$(FV_BB_SIZE) + $(FV_BB_AFTER_MEMORY_SIZE) + 0"
+	Help  = "Size of IBB Segment 1, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "0"
+	Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_SIZE"
+	Value  = "$(FV_BB_SIZE) + $(FV_FSP_M_T_SIZE)"
+	Help  = "Size of IBB Segment 1, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_SIZE"
+	Value  = "$(FV_BB_SIZE) +$(FV_FSP_SIZE)+ $(FV_BB_AFTER_MEMORY_SIZE) + 0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "0"
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_2_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 2, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_2_SIZE"
+	Value  = "0 + 0"
+	Help  = "Size of IBB Segment 2, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_3_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 3, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_3_SIZE"
+	Value  = "0"
+	Help  = "Size of IBB Segment 3, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_4_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 4, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_4_SIZE"
+	Value  = "0"
+	Help  = "Size of IBB Segment 4, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_5_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 5, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_5_SIZE"
+	Value  = "0"
+	Help  = "Size of IBB Segment 5, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_6_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 6, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_6_SIZE"
+	Value  = "0"
+	Help  = "Size of IBB Segment 6, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_7_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 7, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_7_SIZE"
+	Value  = "0"
+	Help  = "Size of IBB Segment 7, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_8_BASE"
+	Value  = "0 + 0"
+	Help  = "Base address of IBB Segment 8, BpmKmGen.exe only support the decimal value."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_8_SIZE"
+	Value  = "0"
+	Help  = "Size of IBB Segment 8, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_1_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 1, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_2_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 2, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_3_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 3, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_4_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 4, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_5_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 5, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_6_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 6, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_7_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 7 BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENT_8_FLAG"
+	Value  = "0 + 0"
+	Help  = "Flag of IBB Segment 8, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENTS_2_to_8"
+	Value  = "$(BPM_IBB_SEGMENT_2_BASE) $(BPM_IBB_SEGMENT_2_SIZE) $(BPM_IBB_SEGMENT_3_BASE) $(BPM_IBB_SEGMENT_3_SIZE) $(BPM_IBB_SEGMENT_4_BASE) $(BPM_IBB_SEGMENT_4_SIZE) $(BPM_IBB_SEGMENT_5_BASE) $(BPM_IBB_SEGMENT_5_SIZE) $(BPM_IBB_SEGMENT_6_BASE) $(BPM_IBB_SEGMENT_6_SIZE) $(BPM_IBB_SEGMENT_7_BASE) $(BPM_IBB_SEGMENT_7_SIZE) $(BPM_IBB_SEGMENT_8_BASE) $(BPM_IBB_SEGMENT_8_SIZE)"
+	Help  = "Token value of IBB Segments form 2 ~ 8"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENTS_SIZE"
+	Value  = "$(BPM_IBB_SEGMENT_1_SIZE)+$(BPM_IBB_SEGMENT_2_SIZE)+$(BPM_IBB_SEGMENT_3_SIZE)+$(BPM_IBB_SEGMENT_4_SIZE)+$(BPM_IBB_SEGMENT_5_SIZE)+$(BPM_IBB_SEGMENT_6_SIZE)+$(BPM_IBB_SEGMENT_7_SIZE)+$(BPM_IBB_SEGMENT_8_SIZE)"
+	Help  = "Token size of hashed IBB Segments"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_IBB_SEGMENTS_FLAG_1_to_8"
+	Value  = "$(BPM_IBB_SEGMENT_1_FLAG) $(BPM_IBB_SEGMENT_2_FLAG) $(BPM_IBB_SEGMENT_3_FLAG) $(BPM_IBB_SEGMENT_4_FLAG) $(BPM_IBB_SEGMENT_5_FLAG) $(BPM_IBB_SEGMENT_6_FLAG) $(BPM_IBB_SEGMENT_7_FLAG) $(BPM_IBB_SEGMENT_8_FLAG)"
+	Help  = "Token value of IBB Segments Flags form 1 ~ 8"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_PBET"
+	Value  = "15"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KM_KEY_MANIFEST_ID"
+	Value  = "1"
+	Help  = "BpmKmGen.exe only support the decimal value, and this field must match the Key Manifest ID of Secure boot of FITC."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_AFTER_MEMORY_SEGMENT_BASE"
+	Value  = "0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "0"
+End
+
+TOKEN
+	Name  = "FV_BB_AFTER_MEMORY_SEGMENT_BASE"
+	Value  = "$(FV_BB_AFTER_MEMORY_BASE) + 0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_AFTER_MEMORY_SEGMENT_SIZE"
+	Value  = "0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "0"
+End
+
+TOKEN
+	Name  = "FV_BB_AFTER_MEMORY_SEGMENT_SIZE"
+	Value  = "$(FV_BB_AFTER_MEMORY_SIZE)+0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+TOKEN
+	Name  = "FV_BB_AFTER_MEMORY_SEGMENT_SIZE"
+	Value  = "$(FV_BB_AFTER_MEMORY_SIZE)+$(FV_FSP_SIZE)-$(FV_FSP_M_T_SIZE)"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+	Name  = "DXE_SEGMENT_BASE"
+	Value  = "$(FV_MAIN_BASE) + 0"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "DXE_SEGMENT_SIZE"
+	Value  = "$(FV_MAIN_BLOCKS) * $(FLASH_BLOCK_SIZE)"
+	Help  = "BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "NESTED_FV_BASE"
+	Value  = "0"
+	Help  = "The base of nested FV in FvMain. The DXE_SEGMENT_SIZE must include the size of FvMain and the size of this FV."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_MIN_CPU_LLC_SIZE"
+	Value  = "2 * 1024 * 1024"
+	Help  = "Assign the Min LLC size to 2MB, it can't bigger than your CPU LLC(L3 cache)."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FSP_WRAPPER_ENABLE" "=" "0"
+	Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+	Name  = "BPM_MIN_CPU_LLC_SIZE"
+	Value  = "4 * 1024 * 1024"
+	Help  = "Assign the Min LLC size to 4MB, it can't bigger than your CPU LLC(L3 cache)."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+	Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+	Name  = "BPM_MIN_CPU_LLC_SIZE"
+	Value  = "4 * 1024 * 1024"
+	Help  = "Assign the Min LLC size to 4MB, it can't bigger than your CPU LLC(L3 cache)."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+	Name  = "MODIFY_ACMSIZE"
+	Value  = "32768"
+	Help  = "Set Boot Guard ACM FFS size. Please set size of 2^N >= actual ACM binary size"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "MODIFY_ACMSIZE"
+	Value  = "131072"
+	Help  = "Set Boot Guard ACM FFS size. Please set size of 2^N >= actual ACM binary size"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+End
+
+TOKEN
+	Name  = "MIN_FIT_SIZE"
+	Value  = "16*4"
+	Help  = "Size of one entry is 16 bytes. Header + uCode + BPM + KM"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BPM_NEM_DATA_STACK_SIZE"
+	Value  = "$(TotalTemporaryRamSize) / 4096"
+	Help  = "Follow core team suggest, please use TotalTemporaryRamSize / 4096 as NemDataSize"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BIOS_STARTING_ADDRESS"
+	Value  = "0xFFFFFFFF - $(FLASH_SIZE) + 1"
+	Help  = "Support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_FV_BB_OFFSET"
+	Value  = "$(FV_BB_BASE) - $(FLASH_START_ADDRESS) + 0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_FV_BB_BACKUP_OFFSET"
+	Value  = "0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_FV_BB_BACKUP_OFFSET"
+	Value  = "$(FV_BB_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "FtRecovery_SUPPORT" "=" "1"
+	Token = "BUILD_TIME_BACKUP" "=" "1"
+End
+
+TOKEN
+	Name  = "SUPPORT_BUILD_TIME_FV_BB_OFFSET"
+	Value  = "0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "SUPPORT_BUILD_TIME_FV_BB_OFFSET"
+	Value  = "$(FV_BB_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "FtRecovery_SUPPORT" "=" "1"
+	Token = "BUILD_TIME_BACKUP" "=" "1"
+End
+
+TOKEN
+	Name  = "FIT_FV_BB_BACKUP_SUPPORT_TOPSWAP"
+	Value  = "0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_FV_BB_BACKUP_SUPPORT_TOPSWAP"
+	Value  = "1"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "FtRecovery_SUPPORT" "=" "1"
+	Token = "BUILD_TIME_BACKUP" "=" "1"
+End
+
+TOKEN
+	Name  = "FIT_DATA_FV_OFFSET"
+	Value  = "0 + 0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_DATA_FV_BACKUP_OFFSET"
+	Value  = "0 + 0"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "HASH_KM_WITH_EXP"
+	Value  = "1"
+	Help  = "Hash OEM Key with Exponent for CFL and later platform (NOT for SKL, KBL)."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "HASH_AREA_USED"
+	Value  = "1"
+	Help  = "1 : Only hash used area in FV. ; 0 : Hash all FV"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FITEntryPointToOtherFVBBRomAddress"
+	Value  = "0"
+	Help  = "FitUtil.exe only support the decimal value. If you don't have other FV_BB, please set the OtherFVBBRomAddress to 0."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_ACM_GUID"
+	Value  = "6520F532-2A27-4195-B331-C0854683E0BA"
+	Help  = "If you want to skip the area of ACM in FV_BB, input the ACM GUID or enter the '0'."
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetFDF = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_MICROCODE_GUID"
+	Value  = "0"
+	Help  = "If you want to skip the area of MICROCODE in FV_BB, input the MICROCODE GUID or enter the '0'."
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FIT_MICROCODE_GUID"
+	Value  = "17088572-377F-44ef-8F4E-B09FFF46A070"
+	Help  = "When TopSwap is Enabled/Supported, Microcode will be included in FV_BB. So we must skip Microcode hash."
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "FtRecovery_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FIT_TABLE_GUID"
+	Value  = "B52282EE-9B66-44B9-B1CF-7E5040F787C1"
+	Help  = "When TopSwap is Enabled/Supported, FIT table will be included in FV_BB. So we must skip FIT table hash."
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetFDF = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BootGuardSaveTokenValue1_PartA"
+	Value  = "$(BPM_IBB_MCHBAR) $(BPM_VTD_BAR) $(BPM_IBB_SEGMENT_1_BASE) $(BPM_IBB_SEGMENT_1_SIZE) $(BPM_PBET) $(BIOS_STARTING_ADDRESS) $(KM_KEY_MANIFEST_ID) $(BOOT_GUARD_ACMSVN) $(BPM_NEM_DATA_STACK_SIZE) $(BOOT_GUARD_BPMSVN) $(BOOT_GUARD_KMSVN) $(BPM_IBB_VARIOUS_FLAGS) $(BOOT_GUARD_SIGNING_SERVER_TIMEOUT) $(FIT_ACM_GUID) $(FIT_MICROCODE_GUID) $(FIT_TABLE_GUID) $(HASH_KM_WITH_EXP) $(DXE_SEGMENT_BASE) $(DXE_SEGMENT_SIZE) $(FV_BB_AFTER_MEMORY_SEGMENT_BASE) $(FV_BB_AFTER_MEMORY_SEGMENT_SIZE) $(FV_AFTER_MEMORY_BACKUP_ADDRESS) $(SUPPORT_BUILD_TIME_FV_BB_OFFSET) $(BOOT_GUARD_SPECIFICATION_VERSION) "
+	Help  = "Support the decimal value"
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "BootGuardSaveTokenValue1_PartB"
+	Value  = "$(TXT_CONTROL_FLAG) $(FV_BB_VERIFY_FV_AFTER_MEMORY_METHOD) $(RESERVE_BPM_BIN_SIZE) $(RESERVE_KM_BIN_SIZE) $(TXT_PWR_DOWN_INTERVAL) $(TXT_PTT_CMOS_OFFSET_0) $(TXT_PTT_CMOS_OFFSET_1) $(TXT_ACPI_BASE_OFFSET) $(TXT_PWRM_BASE_OFFSET) $(HASH_AREA_USED) $(NESTED_FV_BASE)"
+	Help  = "Support the decimal value"
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "BootGuardSaveTokenValue2"
+	Value  = "$(HASH_ALGORITHM) $(SIGN_ALGORITHM) $(FV_BB_VERIFY_FV_AREA_START_ADDRESS) $(FV_BB_VERIFY_FV_AREA_SIZE) $(BPM_PFR_SETTING)"
+	Help  = "Support the decimal value"
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "SIGN_ALGORITHM"
+	Value  = "0"
+	Help  = "0: RSA-PKCS#1 v1.5, 1: RSA-PSS"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALGORITHM"
+	Value  = "$(HASH_ALGORITHM_LO) + $(HASH_ALGORITHM_UP)*65536"
+	Help  = "Support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALGORITHM_UP"
+	Value  = "$(HASH_ALG_IBB) + $(HASH_ALG_PIBB)*16 + $(HASH_ALG_POBB)*256 + $(HASH_ALG_TBD)*4096"
+	Help  = "Support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALGORITHM_LO"
+	Value  = "$(HASH_ALG_KM_PUB) + $(HASH_ALG_BPM_PUB)*16 + $(HASH_ALG_KM_SIG)*256 + $(HASH_ALG_BPM_SIG)*4096"
+	Help  = "Support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_KM_PUB"
+	Value  = "0"
+	Help  = "Hash algorithm for KM public key, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_BPM_PUB"
+	Value  = "0"
+	Help  = "Hash algorithm for BPM public key, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_KM_SIG"
+	Value  = "0"
+	Help  = "Hash algorithm in KM signature(RSASSA), 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_BPM_SIG"
+	Value  = "0"
+	Help  = "Hash algorithm in BPM signature(RSASSA), 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_IBB"
+	Value  = "0"
+	Help  = "Hash algorithm for IBB, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_PIBB"
+	Value  = "0"
+	Help  = "Hash algorithm for Post IBB, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_POBB"
+	Value  = "0"
+	Help  = "Hash algorithm for Post OBB, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "HASH_ALG_TBD"
+	Value  = "0"
+	Help  = "TBD, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "=============== BSIS Element Setting ==============="
+    Help  = "Boot Guard Spec cbnt version 1.2.0 new element"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BPM_BSI_SEGMENTS_SUPPORT"
+    Value  = "0"
+    Help  = "Switch platform support Bpm BSI Segment."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BPM_BSI_SEGMENTS_DATA_STRUCTER"
+    Value  = "0 0 0 0 0 0 0 0"
+    Help  = "Token value of BSI Segment for BSS1 and BSS2 IBB Segment"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "BPM_BSI_SEGMENTS_DATA_STRUCTER"
+    Value  = "$(BPM_BSI_ELEMENT_OFFSET) $(BPM_TXT_STRUCTURE_VERSION_CHECK) $(BSS1_IBB_SEGEMENT_FLAG) $(BSS1_IBB_SEGEMENT_BASE) $(BSS1_IBB_SEGEMENT_SIZE) $(BSS2_IBB_SEGEMENT_FLAG) $(BSS2_IBB_SEGEMENT_BASE) $(BSS2_IBB_SEGEMENT_SIZE)"
+    Help  = "Token value of BSI Segment for BSS1 and BSS2 IBB Segment"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BPM_BSI_ELEMENT_OFFSET"
+    Value  = "1"
+    Help  = "Use to switch Gen BSI Segment or not."
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BPM_TXT_STRUCTURE_VERSION_CHECK"
+    Value  = "0x22 + 0"
+    Help  = "Use to check Bpm and Txt version, If ACM support Btg cbnt ver 1.2.0 (Bpm StructVersion : 0x23), please change value to [0x23 + 0]"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BSS1_IBB_SEGEMENT_FLAG"
+    Value  = "0 + 0"
+    Help  = "Flag of IBB Segment 1, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BSS1_IBB_SEGEMENT_BASE"
+    Value  = "0 + 0"
+    Help  = "Use to decided Bss1_Ibb_Segment.Base"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BSS1_IBB_SEGEMENT_SIZE"
+    Value  = "0 + 0"
+    Help  = "Use to decided Bss1_Ibb_Segment.Size"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BSS2_IBB_SEGEMENT_FLAG"
+    Value  = "0 + 0"
+    Help  = "Flag of Bss Segment 2, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BSS2_IBB_SEGEMENT_BASE"
+    Value  = "0 + 0"
+    Help  = "Use to decided Bss2_Ibb_Segment.Base"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BSS2_IBB_SEGEMENT_SIZE"
+    Value  = "0 + 0"
+    Help  = "Use to decided Bss2_Ibb_Segment.Size"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "BPM_BSI_SEGMENTS_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "====== Boot Guard Signing Interlock Support ======"
+	TokenType = Expression
+End
+
+TOKEN
+	Name  = "BootGuardSignInterLockTokens"
+	Value  = "NOUSE"
+	Help  = "Support the decimal value"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT"
+	Value  = "0"
+	Help  = "The feature is for OEM to change the sign tool for lock the private key. If enable this feature, please input BPMPublic.key, KmPublic.key, and Signing Comment or Script."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD"
+	Value  = "0"
+	Help  = "0: Use Script to sign; 1: Use Comment to sign."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "SIGN_TOOL_NAME_PATH"
+	Value  = "AmiChipsetModulePkg\FIT\FitTools\CryptoCon.exe"
+	Help  = "Please input the path and the name of sign tool which you want to use. ex: (AmiChipsetModulePkg/FIT/CryptoCon.exe)"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "1"
+End
+
+TOKEN
+	Name  = "SIGN_TOOL_INPUT_BPM_COMMENT"
+	Value  = " -s -k AmiChipsetModulePkg\FIT\BootGuardKeys\BpmPEM.key -f BpmWithoutSigElement.bin -o Bpm.sig"
+	Help  = "Please input the BPM comment for sign tool use. The input file name must be BpmWithoutSigElement.bin, the output file name must be Bpm.sig."
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "1"
+End
+
+TOKEN
+	Name  = "SIGN_TOOL_INPUT_SEPARATE"
+	Value  = "*"
+	Help  = "Please don't change this token. This symbol is separate BPM and KM comment."
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "1"
+End
+
+TOKEN
+	Name  = "SIGN_TOOL_INPUT_KM_COMMENT"
+	Value  = " -s -k AmiChipsetModulePkg\FIT\BootGuardKeys\KmPEM.key -f KmWithoutSigElement.bin -o Km.sig"
+	Help  = "Please input the KM comment for sign tool use. The input file name must be KmWithoutSigElement.bin, the output file name must be Km.sig."
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "1"
+End
+
+TOKEN
+	Name  = "BootGuardSignInterLockTokens"
+	Value  = "$(SIGN_TOOL_NAME_PATH) $(SIGN_TOOL_INPUT_BPM_COMMENT) $(SIGN_TOOL_INPUT_SEPARATE) $(SIGN_TOOL_INPUT_KM_COMMENT)"
+	Help  = "Support the decimal value"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "1"
+End
+
+TOKEN
+	Name  = "SIGN_SCRIPT_PATH"
+	Value  = "AmiChipsetModulePkg\FIT\FitTools\SignScript_Cryptocon.bat"
+	Help  = "Please input the path and the name of sign tool which you want to use. ex: (AmiChipsetModulePkg/FIT/CryptoCon.exe)"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "0"
+End
+
+TOKEN
+	Name  = "SIGN_SCRIPT_PATH"
+	Value  = "AmiChipsetModulePkg/FIT/FitTools/SignScript_Cryptocon.sh"
+	Help  = "Please input the path and the name of sign tool which you want to use. ex: (AmiChipsetModulePkg/FIT/CryptoCon.exe)"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "0"
+	Token = "TOOL_CHAIN_TAG" "=" "GCC"
+End
+
+TOKEN
+	Name  = "BootGuardSignInterLockTokens"
+	Value  = "$(SIGN_SCRIPT_PATH)"
+	Help  = "Support the decimal value"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SIGNING_INTERLOCK_METHOD" "=" "0"
+End
+
+TOKEN
+	Name  = " "
+	Value  = "0"
+	TokenType = Integer
+End
+
+TOKEN
+	Name  = "FitFirstEndPatchBIOSRomPath"
+	Value  = "$(ROM_FILE_NAME)"
+	Help  = "Patch BIOS ROM Path"
+	TokenType = Expression
+	TargetMAK = Yes
+End
+
+PcdMapping
+	Name  = "AmiPcdForceShutdownOnFailedRecovery"
+	GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+	PcdType  = "PcdsDynamicDefault"
+	DataType  = "Boolean"
+	Value  = "FALSE"
+	Offset  = 00h
+	Length  = 00h
+	TargetDSC = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION" "=" "0"
+End
+
+PATH
+	Name  = "FIT_DIR"
+End
+
+MODULE
+	Help  = "Includes Fit.mak to Project"
+	File  = "Fit.mak"
+End
+
+INFComponent
+	Name  = "BtGCryptLib"
+	File  = "Library/RSA/BtGCryptLib.inf"
+	Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+	Class  = "BtGCryptLib"
+	Instance  = "AmiChipsetModulePkg.BtGCryptLib"
+	Arch  = "IA32 AARCH64"
+End
+
+TOKEN
+	Name  = "=============== Txt Element Setting ==============="
+	TokenType = Expression
+End
+
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_TXT_ELEMENT_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Intel Boot Guard TXT element"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_CONTROL_FLAG"
+	Value  = "$(TXT_CF_EXECUTION_PROFILE) + $(TXT_CF_MEM_SCRUB_POLICY)*0x20 + $(TXT_CF_BACKUP_ACT_POLICY)*0x80 + $(TXT_CF_TFS_CONTROL)*0x200 + $(TXT_CF_RESET_AUX_CONTROL)*0x80000000"
+	Help  = "The TXT Element Control Flag, Bit 4:0 : TXT Execution Profile selection, Bit 6:5 : Memory Scrubbing Policy, Bit 8:7 : Backup action policy, Bit 9   : TXT Force SRTM policy, Bit 31  : Reset AUX control"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_CF_RESET_AUX_CONTROL"
+	Value  = "1"
+	Help  = "[Bit 31] 0 - AUX Reset leaf will reset AUX index; 1 - AUX Reset leaf will delete AUX Index"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_CF_TFS_CONTROL"
+	Value  = "0"
+	Help  = "[Bit 9] 0 - default setting. SACM is requested to extend static PCRs; 1 - SACM is not requested to extend static PCRs."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_CF_BACKUP_ACT_POLICY"
+	Value  = "0"
+	Help  = "[Bit 8:7] 0 - Default policy; 1 - Force Memory Power Down; 2 - Force BtG Unbreakable Shutdown; 3 - Force PFR Recovery"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_CF_MEM_SCRUB_POLICY"
+	Value  = "1"
+	Help  = "[Bit 6:5] 0 - Default policy; 1 - BIOS Action to scrub memory; 2 - S-ACM Action to scrub memory"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_CF_EXECUTION_PROFILE"
+	Value  = "1"
+	Help  = "[Bit 4:0] 0 - Default profile A; 1 - Profile B: Server model; 2 - Profile D: Client model"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_PWR_DOWN_INTERVAL"
+	Value  = "62"
+	Help  = "Duration of power down (in 5 sec increments) [1::120]"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_PTT_CMOS_OFFSET_0"
+	Value  = "126"
+	Help  = "[14::127]. CMOS byte in bank 0 to store platform wakeup time."
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_PTT_CMOS_OFFSET_1"
+	Value  = "127"
+	Help  = "[14::127]. Second CMOS byte in bank 0 to store platform wakeup time."
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_PTT_CMOS_OFFSET_0"
+	Value  = "126"
+	Help  = "[14::127]. CMOS byte in bank 0 to store platform wakeup time."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "CMOS_MANAGER_VERSION" ">=" "8"
+End
+
+TOKEN
+	Name  = "TXT_PTT_CMOS_OFFSET_1"
+	Value  = "127"
+	Help  = "[14::127]. Second CMOS byte in bank 0 to store platform wakeup time."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "CMOS_MANAGER_VERSION" ">=" "8"
+End
+
+TOKEN
+	Name  = "TXT_ACPI_BASE_OFFSET"
+	Value  = "$(ACPI_BASE_ADDRESS) + 0"
+	Help  = "ACPI IO offset"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TXT_PWRM_BASE_OFFSET"
+	Value  = "$(PWRM_BASE_ADDRESS) + 0"
+	Help  = "Set ACPI MMIO offset. If set 0, TXT element will not be created."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+ELINK
+	Name  = "$(FIT_DIR)/Fit.ssp"
+	Parent  = "ADDON_SSP_FILES"
+	Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+	Token = "INTEL_BOOT_GUARD_TXT_ELEMENT_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+	Name  = "TXT_PWRM_BASE_OFFSET"
+	Value  = "0"
+	Help  = "Set ACPI MMIO offset. If set 0, TXT element will not be created."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_TXT_ELEMENT_SUPPORT" "=" "0"
+End
+
+TOKEN
+	Name  = "MULTI_KM_HASH_SUPPORT"
+	Value  = "0"
+	Help  = "Switch for mulitple KM key support"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_1_USAGE"
+	Value  = "0x00000001 + 0"
+	Help  = "The usage for KMHASH key 1, Normally, this assign to BPM PubKey. value 0: N/A; bit 0: BPM PubKey digest; bit 1: FIT Patch Manifest PubKey digest; bit 2: ACM Manifest PubKey digest; bit 3: SDEV PubKey digest; bit 4: PFR CPLD Root of Trust pubkey digest."
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_1_HASH_ALG"
+	Value  = "$(HASH_ALG_BPM_PUB)"
+	Help  = "The hash algorithm for KMHASH key 1, Normally, this assign to BPM PubKey. 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_1_KEY"
+	Value  = "$(BOOT_GUARD_BPM_KEY_FILENAME)"
+	Help  = "The path for KMHASH key 1, Normally, this assign to BPM PubKey."
+	TokenType = File
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_2_USAGE"
+	Value  = "0x00000000 + 0"
+	Help  = "The usage for KMHASH key 2. value 0: N/A; bit 0: BPM PubKey digest; bit 1: FIT Patch Manifest PubKey digest; bit 2: ACM Manifest PubKey digest; bit 3: SDEV PubKey digest; bit 4: PFR CPLD Root of Trust pubkey digest."
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_2_HASH_ALG"
+	Value  = "0"
+	Help  = "The hash algorithm for KMHASH key 2, Normally, this specfic to BPM PubKey. 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_2_KEY"
+	Value  = "NOUSE"
+	Help  = "The path for KMHASH key 2."
+	TokenType = File
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_3_USAGE"
+	Value  = "0x00000000 + 0"
+	Help  = "The usage for KMHASH key 3. value 0: N/A; bit 0: BPM PubKey digest; bit 1: FIT Patch Manifest PubKey digest; bit 2: ACM Manifest PubKey digest; bit 3: SDEV PubKey digest; bit 4: PFR CPLD Root of Trust pubkey digest."
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_3_HASH_ALG"
+	Value  = "0"
+	Help  = "The hash algorithm for KMHASH key 3, Normally, this specfic to BPM PubKey. 0: SHA256; 1: SHA384"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_3_KEY"
+	Value  = "NOUSE"
+	Help  = "The path for KMHASH key 3."
+	TokenType = File
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_4_USAGE"
+	Value  = "0x00000000 + 0"
+	Help  = "The usage for KMHASH key 4. value 0: N/A; bit 0: BPM PubKey digest; bit 1: FIT Patch Manifest PubKey digest; bit 2: ACM Manifest PubKey digest; bit 3: SDEV PubKey digest; bit 4: PFR CPLD Root of Trust pubkey digest."
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_4_HASH_ALG"
+	Value  = "0"
+	Help  = "The hash algorithm for KMHASH key 4, Normally, this specfic to BPM PubKey. 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+	TokenType = Integer
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KMHASH_4_KEY"
+	Value  = "NOUSE"
+	Help  = "The path for KMHASH key 4."
+	TokenType = File
+	TargetMAK = Yes
+	Token = "MULTI_KM_HASH_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "MULTIPLE_KM_TOKENS"
+	InvokeOrder = ReplaceParent
+End
+
+TOKEN
+	Name  = "KM_KEY_MANIFEST_ID2"
+	Value  = "0"
+	Help  = "BpmKmGen.exe only support the decimal value, and this field must match the Key Manifest ID of Secure boot of FITC."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "KM_KEY_MANIFEST_ID3"
+	Value  = "0"
+	Help  = "BpmKmGen.exe only support the decimal value, and this field must match the Key Manifest ID of Secure boot of FITC."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_KM2_KEY_FILENAME"
+	Value  = "$(BootGuradKey_DIR)$(PATH_SLASH)Km2.key"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "BOOT_GUARD_KM3_KEY_FILENAME"
+	Value  = "$(BootGuradKey_DIR)$(PATH_SLASH)Km3.key"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+ELINK
+	Name  = "-KMID $(KM_KEY_MANIFEST_ID2) $(BOOT_GUARD_KM2_KEY_FILENAME)"
+	Parent  = "MULTIPLE_KM_TOKENS"
+	Token = "KM_KEY_MANIFEST_ID2" "!=" "0"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "-KMID $(KM_KEY_MANIFEST_ID3) $(BOOT_GUARD_KM3_KEY_FILENAME)"
+	Parent  = "MULTIPLE_KM_TOKENS"
+	Token = "KM_KEY_MANIFEST_ID3" "!=" "0"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "FIT_INPUT_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "-GUIDACM $(FIT_ACM_GUID)"
+	Parent  = "FIT_INPUT_CMD"
+	Token = "FIT_ACM_GUID" "!=" "0"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "-GUIDFIT $(FIT_TABLE_GUID)"
+	Parent  = "FIT_INPUT_CMD"
+	Token = "FIT_TABLE_GUID" "!=" "0"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+	Name  = "=============== PFR Element Setting ==============="
+	TokenType = Expression
+End
+
+TOKEN
+	Name  = "BTG_PFR_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable Boot Guard PFR support"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_PFR_SETTING"
+	Value  = "0 0 0 0 0 0 0 0"
+	Help  = "Token value for PFR setting"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "BPM_PFR_SETTING"
+	Value  = "$(PFR_CONTROL_FLAG) $(PFR_CPLD_SMBUS_ADDR) $(PFR_ACT_REG_PCH_OFFSET) $(PFR_RCV_REG_PCH_OFFSET) $(PFR_STG_REG_PCH_OFFSET) $(PFR_ACT_REG_BMC_OFFSET) $(PFR_RCV_REG_BMC_OFFSET) $(PFR_STG_REG_BMC_OFFSET)"
+	Help  = "Token value for PFR setting"
+	TokenType = Expression
+	TargetMAK = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "BTG_PFR_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "PFR_CONTROL_FLAG"
+	Value  = "0 + 0"
+	Help  = "SControl Flags, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_CPLD_SMBUS_ADDR"
+	Value  = "0 + 0"
+	Help  = "SMBUS Address of CPLD Device, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_ACT_REG_PCH_OFFSET"
+	Value  = "0 + 0"
+	Help  = "Active Region Offset in PCH SPI, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_RCV_REG_PCH_OFFSET"
+	Value  = "0 + 0"
+	Help  = "Recovery Region Offset in PCH SPI, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_STG_REG_PCH_OFFSET"
+	Value  = "0 + 0"
+	Help  = "Staging Region Offset in PCH SPI, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_ACT_REG_BMC_OFFSET"
+	Value  = "0 + 0"
+	Help  = "Active Region Offset in BMC SPI, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_RCV_REG_BMC_OFFSET"
+	Value  = "0 + 0"
+	Help  = "Recovery Region Offset in BMC SPI, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "PFR_STG_REG_BMC_OFFSET"
+	Value  = "0 + 0"
+	Help  = "Staging Region Offset in BMC SPI, BpmKmGen.exe only support the decimal value"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "===============    FIT Type A Setting    ================="
+	TokenType = Expression
+End
+
+TOKEN
+	Name  = "FIT_TYPE_A_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable FIT Type A support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_TYPE_A_CMOS_OFFSET"
+	Value  = "0x7D"
+	Help  = "The CMOS offset for FIT type A, control TXT default enable state."
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_TYPE_A_CMOS_OFFSET"
+	Value  = "0x7D"
+	Help  = "The CMOS offset for FIT type A, control TXT default enable state."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "CMOS_MANAGER_VERSION" ">=" "8"
+End
+
+TOKEN
+	Name  = "FIT_TYPE_A_CMOS_ACCESS_WIDTH"
+	Value  = "1"
+	Help  = "CMOS Access Width In Bytes"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIT_TYPE_A_CMOS_BIT_POSITION"
+	Value  = "5"
+	Help  = "CMOS Bit Position"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+ELINK
+	Name  = "$(FIT_DIR)/FitTypeA.ssp"
+	Parent  = "ADDON_SSP_FILES"
+	Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+	Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+	Token = "FIT_TYPE_A_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+	Name  = "=============== Event Log Setting ================="
+	TokenType = Expression
+End
+
+TOKEN
+	Name  = "CBNT_TCG_EVENT"
+	Value  = "0"
+	Help  = "Define TCG event for different CBnT platform. CNL:0, CML:1"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "=============== CML XCOMP RKL Cpu Check ================="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CML_RKL_CPU_CHECK"
+    Value  = "0"
+    Help  = " Rkl cpu check, if use RKL/XCOMP project please set:1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BOOTGUARD_CPUPLATFORMLIB"
+    Value = " "
+    Help  = "For each project please set correct CpuPlatformLib for Intel FIT."
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+	Name  = "=============== Extra BpmKmGen Command ================="
+	TokenType = Expression
+End
+
+ELINK
+	Name  = "BPMKMGEN_INPUT_SBPMKM_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "BPMKMGEN_INPUT_BPMKMHASH_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "BPMKMGEN_INPUT_PFVBBAMSW_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "BPMKMGEN_INPUT_PFVBBAM_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "BPMKMGEN_INPUT_PFVMAIN_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "BPMKMGEN_INPUT_PFVAREA_CMD"
+	InvokeOrder = ReplaceParent
+End
+
+TOKEN
+	Name  = "=============== Platform Related Setting ================="
+	TokenType = Expression
+End
+
+TOKEN
+	Name  = "BOOTGUARD_SAREG_HEADERFILE"
+	Value  = "<SaRegs.h>"
+	Help  = "For each project please set correct SaReg Header file for Intel FIT."
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BOOTGUARD_SAREG_HEADERFILE"
+	Value  = "<Register/SaRegsHostBridge.h>"
+	Help  = "For each project please set correct SaReg Header file for Intel FIT."
+	TokenType = Expression
+	TargetH = Yes
+	Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+End
+

@@ -1,0 +1,30 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSgxPreserveLib
+  FILE_GUID                      = 56fe24b7-f206-4509-886e-537df1f4bfc1                   
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiSgxPreserveLib
+	
+[Sources]
+  AmiSgxPreserveLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec  
+  MdeModulePkg/MdeModulePkg.dec
+      
+[LibraryClasses]
+  BaseMemoryLib
+  SmmServicesTableLib
+  DebugLib
+
+[Protocols]
+  gEfiSmmVariableProtocolGuid

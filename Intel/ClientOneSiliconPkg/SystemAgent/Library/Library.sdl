@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "SA_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SA Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeSaPolicyLib"
+    File  = "DxeSaPolicyLib/DxeSaPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeSaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeSaPolicyLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSaPlatformLib"
+    File  = "PeiDxeSmmSaPlatformLib/PeiDxeSmmSaPlatformLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SaPlatformLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSaPlatformLib"
+End
+
+INFComponent
+    Name  = "PeiSaPolicyLib"
+    File  = "PeiSaPolicyLib/PeiSaPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiSaPolicyLibFsp"
+    File  = "PeiSaPolicyLib/PeiSaPolicyLibFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPolicyLibFsp"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+

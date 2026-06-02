@@ -1,0 +1,26 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file RaidDriverSmm.inf
+##
+[Defines]
+  INF_VERSION                = 0x00010017
+  BASE_NAME                  = RaidDriverSmm
+  FILE_GUID                  = 4F4EA4C0-8603-4AB8-8C4B-C5145C8C86F6
+  MODULE_TYPE                = DXE_SMM_DRIVER
+  VERSION_STRING             = 1.0
+  PI_SPECIFICATION_VERSION   = 0x0001000A
+
+[Packages.X64]
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+
+[Binaries.X64]
+  PE32|RaidDriverSmm.efi
+  SMM_DEPEX|RaidDriverSmm.depex
+
+[PatchPcd.X64]
+  gEfiRstTokenSpaceGuid.PcdRstPciExpressBaseAddress|0x00000000E0000000|0x6E60

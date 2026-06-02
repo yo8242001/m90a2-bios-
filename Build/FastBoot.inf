@@ -1,0 +1,49 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FastBoot
+  FILE_GUID                      = aad784d2-87c8-44d0-b82f-edc51f6cb572
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = NULL
+  UEFI_HII_RESOURCE_SECTION      = TRUE
+
+[Sources]
+  ../AmiModulePkg\FastBoot/FastBoot.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DevicePathLib
+  DebugLib
+  PcdLib
+  PrintLib
+
+[Guids]
+  gEfiGlobalVariableGuid
+
+[Protocols]
+  gEfiUsbPolicyProtocolGuid
+  gEfiPciIoProtocolGuid
+  gEfiSioProtocolGuid
+
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdDebugPropertyMask
+  gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderLoad
+
+[BuildOptions]
+ MSFT:*_*_*_CC_FLAGS = /DPTT_BUILD
+ GCC:*_*_*_CC_FLAGS = -DPTT_BUILD
+
+[Depex]
+  gEfiVariableArchProtocolGuid AND
+  gEfiVariableWriteArchProtocolGuid
+

@@ -1,0 +1,50 @@
+TOKEN
+    Name  = "MemoryInitRkl_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling MemoryInit RKL Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmMemoryAddressEncodeLib"
+    File  = "PeiDxeSmmMemAddrEncodeLib/PeiDxeSmmMemAddrEncodeLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "MemoryAddressEncodeLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmMemoryAddressEncodeLib"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiMemPolicyLib"
+    File  = "PeiMemPolicyLib/PeiMemPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemPolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "RklCpu_ENABLE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiMemPolicyLibFsp"
+    File  = "PeiMemPolicyLib/PeiMemPolicyLibFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemPolicyLibFsp"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "RklCpu_ENABLE" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+End

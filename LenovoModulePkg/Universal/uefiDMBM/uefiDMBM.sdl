@@ -1,0 +1,134 @@
+TOKEN
+    Name  = "UEFI_DMBM_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable uefiDMBM support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "UEFI_DMBM_DIR"
+End
+
+TOKEN
+    Name = "UEFI_DMBM_EDU_SUPPORT"
+    Value = "1"
+    Help = "enable it if need support Lenovo EDU system."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_LENOVO_LOGO_WIDTH"
+    Value  = "408"
+    TokenType = Integer
+    TargetH = Yes
+    Help = "the lenovo logo bmp default width"
+End
+
+TOKEN
+    Name  = "DEFAULT_LENOVO_LOGO_HEIGHT"
+    Value  = "240"
+    TokenType = Integer
+    TargetH = Yes
+    Help = "the lenovo logo bmp default height"
+End
+
+TOKEN
+    Name  = "EDU_SW_SMI_VALUE"
+    Value  = "0x534DDD20"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+ELINK
+    Name = "$(EDU_SW_SMI_VALUE),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UefiDMBMEntry,"
+    Parent  = "PostManagerHandShakeHookHook,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "uefiDMBMLib"
+    File  = "uefiDMBMLib.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "uefiDMBMLib"
+    Instance  = "LenovoModulePkg.uefiDMBMLib"
+End
+
+ELINK
+    Name  = "uefiDMBMLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "UefiDMBMHooKInt13Protocol"
+    File  = "HooKInt13Protocol.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "uefiDMBMLegacyBin"
+    File  = "uefiDMBMLegacyBin.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name = "uefiDMBMLegacyBin"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "LenovoModulePkg.uefiDMBMLegacyBin"
+    Rule_Override = "BINARY"
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "UefiDMBMEDUSmi"
+    File  = "UefiDMBMEDUSmi.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"    
+End
+
+INFComponent
+    Name  = "EDUDxe"
+    File  = "EDUDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1" 
+End
+
+INFComponent
+    Name  = "BootOptionFilter"
+    File  = "BootOptionFilter.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "UEFIDMBMBootOptionFilter,"
+    Parent  = "BootOptionBootDeviceFilteringFunctions"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.BootOptionFilter"
+    Override  = "AmiModulePkg.Bds"
+End

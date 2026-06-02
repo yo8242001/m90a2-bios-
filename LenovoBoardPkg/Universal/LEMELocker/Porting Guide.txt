@@ -1,0 +1,21 @@
+
+
+1 - after Module enabled, need project case by case
+add suppressif to
+\LenovoModulePkg\Universal\LenovoSetup\Security_FormSet\Security_FormSet.sd
+
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+            oneof varid = SETUP_DATA.LEMELock, questionid = AUTO_ID(LEM_LEMELOCK_KEY),
+                prompt = STRING_TOKEN(STR_E_LOKER),
+                help = STRING_TOKEN(STR_E_LOKER_HELP),
+                option text = STRING_TOKEN(STR_E_LOCKER_LOCKED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+                option text = STRING_TOKEN(STR_E_LOCKER_UNLOCKED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+            endoneof;
+        endif;  // grayout
+        
+according to E-Locker HW status
+
+2 - \LenovoBoardPkg\Universal\LEMELocker\LEMELockerLockUnlockSample.c
+ need project porting case by case
+
+3 - 

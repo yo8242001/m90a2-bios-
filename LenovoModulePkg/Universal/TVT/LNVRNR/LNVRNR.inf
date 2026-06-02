@@ -1,0 +1,67 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#  
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LNVRNR
+  FILE_GUID                      = B0FC49FA-4F5F-4542-81C4-E54DB9592022
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = LNVRNR_EntryPoint
+
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  LNVRNR.c
+  LNVRNR.h
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+
+[Protocols]
+  gEfiLegacyBiosProtocolGuid
+  gEfiConsoleControlProtocolGuid
+  gEfiSimpleTextOutProtocolGuid
+  gEfiSimpleTextInputExProtocolGuid
+  gAmiSmbiosProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+
+[Guids]
+  gLenovoGlobalVariableGuid
+  
+#[Guids]
+  
+[Depex.common.DXE_DRIVER]
+  gAmiConInStartedProtocolGuid  AND
+  gAmiSmbiosProtocolGuid

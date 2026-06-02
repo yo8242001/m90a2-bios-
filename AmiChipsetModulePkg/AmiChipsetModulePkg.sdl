@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "AmiChipsetModulePkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmiChipsetModulePkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "AmiChipsetModulePkg_DIR"
+End
+
+MODULE
+    Help  = "Includes AmiBuildOption.mak to Project"
+    File  = "AmiBuildOption.mak"
+End
+
+ELINK
+    Name  = "PACKAGES_PATH"
+    Help  = "Support multiple work spaces"
+    InvokeOrder = ReplaceParent
+End
+
+#
+# Below is the sample of PACKAGES_PATH ELINK
+# It will set the folder "abc" as  an additional work space
+#
+#ELINK
+#    Name  = "$(WORKSPACE)/abc;"
+#    Parent  = "PACKAGES_PATH"
+#    InvokeOrder = AfterParent
+#End
+

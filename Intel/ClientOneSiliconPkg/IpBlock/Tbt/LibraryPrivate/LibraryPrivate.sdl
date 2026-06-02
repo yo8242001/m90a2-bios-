@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "Tbt_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Tbt LibraryPrivate support in the project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "PeiITbtInitLib"
+    File  = "PeiITbtInitLib/PeiITbtInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiITbtInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiITbtInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiITbtInitLibNull"
+    File  = "PeiITbtInitLibNull/PeiITbtInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Integrated_TBT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiITbtInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiITbtInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "Integrated_TBT_SUPPORT" "=" "0"
+End

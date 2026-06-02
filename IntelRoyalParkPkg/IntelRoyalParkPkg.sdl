@@ -1,0 +1,59 @@
+TOKEN
+    Name  = "IntelRoyalParkPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IntelRoyalParkPkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes    
+End
+
+PATH
+    Name  = "INTEL_ROYAL_PARK_PKG_DIR"
+End
+
+MODULE
+    Help  = "Includes IntelRoyalParkPkg.mak to Project"
+    File  = "IntelRoyalParkPkg.mak"
+End
+
+PcdMapping
+    Name  = "PcdFspModeSelection"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(AMI_FSP_API_MODE_ENABLE)"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)IntelRoyalParkPkg;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)IntelRoyalParkPkg$(PATH_SLASH)Edk2;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)IntelRoyalParkPkg$(PATH_SLASH)Intel;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "BaseCacheAsRamLibNull"
+    File  = "Edk2/IntelFsp2Pkg/Library/BaseCacheAsRamLibNull/BaseCacheAsRamLibNull.inf"
+    Package  = "IntelFsp2Pkg"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "CacheAsRamLib"
+    Instance  = "IntelFsp2Pkg.BaseCacheAsRamLibNull"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+End
+

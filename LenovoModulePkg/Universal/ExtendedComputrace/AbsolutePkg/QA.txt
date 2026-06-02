@@ -1,0 +1,13 @@
+
+
+Q0001: 在 Persistence Module 激活 ，RSVP功能也是 ok 的情况下， 刷写 bios，再次进入系统，可以看到 Persistence Active 是 keep 住的,
+ 但是Authkey installed ， Authkey Saved  以及 Vendor GUIDs 状态被清除了， 导致RSVP 功能无法验证通过.
+  请问这是正常现象吗？ (这时应该需要再次Send Authblob才能使用RSVP功能吧)
+
+A: Short answer is yes, it’s normal about re-sending AuthKey and Nonce scenario.  But I’m not sure why vendor guid will be removed?  Suppose this is registered by RSVP UEFI driver during DXE runtime, and doesn’t save in NVRAM?
+Long answer – As you know Persistence 2.0 is based on modern security concept to design.  The protection include authorized key and nonce to prevent middle man attack.  Before process secure command 
+  (ex: activate, extended, etc…), the authorized key (AuthKey) and nonce (Nonce) are delivered to device (via AuthBlob) first, then send secure command.  The AuthKey and Nonce will be approved and saved after Persistence module process secure command.  
+  If saved AuthKey and Nonce are removed whether during BIOS upgrade or clean NVRAM, it’s fine since server will read device status and send AuthBlob again before sending secure command.  
+  If this is offline test, tester needs to simulate designed behavior to send AuthBlob before sending secure command while there has no saved AuthKey and Nonce. 
+
+

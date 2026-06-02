@@ -1,0 +1,36 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                                                                          **
+#**                                                                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemFlashBeforeFlash
+  FILE_GUID                      = 6537a723-5cb8-493b-8841-85a7af511072
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = OemFlashBeforeFlash
+ 
+
+[Sources]
+  OemFlashBeforeFlash.c
+  
+[Packages]
+  MdePkg/MdePkg.dec                               
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  OemModuleWrapperPkg/OemModuleWrapperPkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[Protocols]
+gEfiSmiFlashProtocolGuid
+ 
+
+
+
+

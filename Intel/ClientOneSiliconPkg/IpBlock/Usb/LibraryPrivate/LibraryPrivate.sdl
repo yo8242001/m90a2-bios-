@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "Usb_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Usb LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiUsb2PhyLib"
+    File  = "PeiUsb2PhyLib/PeiUsb2PhyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "Usb2PhyLib"
+    Instance  = "ClientOneSiliconPkg.PeiUsb2PhyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiUsbDeviceControllerInitLib"
+    File  = "PeiUsbDeviceControllerInitLib/PeiUsbDeviceControllerInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "UsbDeviceControllerInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiUsbDeviceControllerInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiUsbHostControllerInitLib"
+    File  = "PeiUsbHostControllerInitLib/PeiUsbHostControllerInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "UsbHostControllerInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiUsbHostControllerInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiUsbPolicyLib"
+    File  = "PeiUsbPolicyLib/PeiUsbPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiUsbPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiUsbPolicyLib"
+    ModuleTypes  = "PEIM"
+End

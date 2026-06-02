@@ -1,0 +1,46 @@
+TOKEN
+    Name  = "IntelEdk2Platforms_Features_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Features support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "Build_Features"
+    Value  = "0"
+    Help  = "Switch for building Features Package"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "PLATFORM_NAME"
+    Value  = "Features"
+    TokenType = Expression
+    TargetDSC = Yes
+    Token = "Build_Features" "=" "1"
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Features$(PATH_SLASH)Intel;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Features$(PATH_SLASH)Intel$(PATH_SLASH)UserInterface;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Features$(PATH_SLASH)Intel$(PATH_SLASH)Debugging;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WORKSPACE)$(PATH_SLASH)Edk2Platforms$(PATH_SLASH)Features$(PATH_SLASH)Intel$(PATH_SLASH)OutOfBandManagement;"
+    Parent  = "PACKAGES_PATH"
+    InvokeOrder = AfterParent
+End

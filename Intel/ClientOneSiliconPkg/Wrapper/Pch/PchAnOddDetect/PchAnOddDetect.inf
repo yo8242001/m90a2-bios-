@@ -1,0 +1,43 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION       = 0x00010015
+  VERSION_STRING    = 1.0
+  BASE_NAME         = PchAnOddDetect
+  MODULE_TYPE       = DXE_DRIVER
+  FILE_GUID         = AC44EB5B-286B-4a41-BF5C-B75B8286454B
+  ENTRY_POINT       = PchAnOddInitEntry
+	
+[Sources]
+  PchAnOddDetect.c
+
+[LibraryClasses]
+  BaseLib
+  UefiLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  MmPciLib
+  IoLib
+  DebugLib
+  PciSegmentLib
+  PchPciBdfLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+[Protocols]
+  gEfiAtaPassThruProtocolGuid
+  gEfiPciIoProtocolGuid
+  gAmiAhciBusProtocolGuid
+
+[Depex]
+  gAmiAhciBusProtocolGuid

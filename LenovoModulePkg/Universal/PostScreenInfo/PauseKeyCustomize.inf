@@ -1,0 +1,48 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+    INF_VERSION     =  0x00010005
+    BASE_NAME       =  PauseKeyCustomize
+    FILE_GUID       =  431255b5-b7a7-4e58-9033-d4646cbbdd7a
+    MODULE_TYPE     =  DXE_DRIVER
+    VERSION_STRING  =  1.0
+    LIBRARY_CLASS   =  PauseKeyCustomize
+    
+[Sources]
+    LemPauseKey.c
+    
+[Packages]
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    MdePkg/MdePkg.dec
+    LenovoPkg/LenovoPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiTsePkg/AmiTsePkg.dec
+    AmiTsePkg/AmiTsePrivatePkg.dec
+      
+[LibraryClasses]
+    AmiDxeLib
+    HiiLib
+    UefiLib
+    OEMEMLib
+    
+[Protocols]
+    gAmiPauseProtocolGuid
+    gEfiSimpleTextInputExProtocolGuid
+    gEfiLEMPostFlagProtocolGuid
+    gEsaInterfacesForTseProtocolGuid
+[Guids]
+    
+    
+[Depex]
+    gAmiPauseProtocolGuid
+    
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50  
+  GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50  

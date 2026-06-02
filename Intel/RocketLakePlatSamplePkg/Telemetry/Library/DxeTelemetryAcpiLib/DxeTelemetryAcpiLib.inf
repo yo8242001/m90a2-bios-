@@ -1,0 +1,79 @@
+## @file
+# Component description file for the DxeTelemetryAcpiLib
+#
+# Copyright (c) 2018-2019, Intel Corporation. All rights reserved.<BR>
+# This program and the accompanying materials
+# are licensed and made available under the terms and conditions of the BSD License
+# which accompanies this distribution. The full text of the license may be found at
+# http://opensource.org/licenses/bsd-license.php
+
+# THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+# WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = DxeTelemetryAcpiLib
+  FILE_GUID                      = E7EE119C-5492-44E2-9E4B-56C6F496C837
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_DRIVER
+  LIBRARY_CLASS                  = DxeTelemetryAcpiLib
+  CONSTRUCTOR                    = DxeTelemetryAcpiLibConstructor
+#
+# The following information is for reference only and not required by the build tools.
+#
+# VALID_ARCHITECTURES = IA32 X64 EBC
+#
+
+[LibraryClasses]
+  BaseLib
+  IoLib
+  HobLib
+  DebugLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[Sources]
+  DxeTelemetryAcpiLib.c
+  DxeTelemetryAcpiLib.h
+  DxeTelemetryHwErrRec.c
+  DxeTelemetryHwErrRec.h
+
+[Protocols]
+  gEfiAdapterInformationProtocolGuid            ## SOMETIMES_PRODUCES
+  gEfiAcpiTableProtocolGuid                     ## CONSUMES
+  gEfiRscHandlerProtocolGuid                    ## CONSUMES
+  gEfiFirmwareManagementProtocolGuid            ## CONSUMES
+  gEfiSmbiosProtocolGuid                        ## CONSUMES
+
+[Guids]
+  gEfiAdapterInfoTelemetryVersionRecordGuid     ## SOMETIMES_CONSUMES
+  gEfiTelemetryVersionHobGuid                   ## SOMETIMES_CONSUMES
+  gEfiAcpi10TableGuid                           ## SOMETIMES_CONSUMES ## SystemTable
+  gEfiAcpiTableGuid                             ## SOMETIMES_CONSUMES ## SystemTable
+  gMotherBoardHealthVariableGuid                ## SOMETIMES_CONSUMES ## Variable:L"MotherBoardHealth"
+  gEfiAdapterInfoMotherBoardHealthGuid          ## SOMETIMES_CONSUMES
+  gMotherBoardHealthDevicePathGuid              ## SOMETIMES_CONSUMES
+  gEfiSystemResourceTableGuid                   ## SOMETIMES_CONSUMES ## SystemTable
+  gEfiAdapterInfoCsmeGuid                       ## SOMETIMES_CONSUMES
+  gEfiAdapterInfoMrcGuid                        ## SOMETIMES_CONSUMES
+  gEfiHardwareErrorVariableGuid                 ## SOMETIMES_CONSUMES
+  gEfiAdapterInfoMrcGuid                        ## SOMETIMES_CONSUMES
+  gEfiAdapterInfoNvmeHealthGuid                 ## SOMETIMES_CONSUMES ## GUID
+  gEfiEventVirtualAddressChangeGuid             ## SOMETIMES_CONSUMES
+  gEfiEventNotificationTypeBootGuid             ## SOMETIMES_CONSUMES
+
+[Pcd]
+  gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderLoad       ## CONSUMES
+  gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderStart      ## CONSUMES
+  gEfiTelemetryTokenSpaceGuid.PcdBootTimeOverPercentage            ## CONSUMES
+
+[Depex]
+   TRUE

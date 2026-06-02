@@ -1,0 +1,51 @@
+
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemPei
+  FILE_GUID                      = 0F7BDE7C-AAF3-48D0-931F-475750DDE209
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = OemPeiInit
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  HOB Guid C Name: gEfiHtBistHobGuid Hob Type: GUID_EXTENSION
+#
+
+[Sources]
+  OemPei.c
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec   # Optional. should use Mde Library instead.
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec   # Optional. should use Mde Library instead.
+  
+  
+[LibraryClasses]
+  PeimEntryPoint
+  PciLib
+  AmiPeiLib # Optional. should use Mde Library instead.
+  AmiCspLib # Optional. should use Mde Library instead.
+  GpioLib
+
+[Ppis]
+  gPeiResetPpiGuid		#EIP206992
+  gEfiPeiSmbus2PpiGuid
+  gPeiSmbusPpiGuid
+  gAmiPeiNbCustomPpiGuid
+  gAmiPeiSbCustomPpiGuid
+  gAmiPeiSbInitPolicyGuid
+  gEfiEndOfPeiSignalPpiGuid
+  gAmiReadyToLoadDxeCorePpiGuid     ## PRODUCES
+  gEfiPeiReadOnlyVariable2PpiGuid
+  
+[Depex]
+  TRUE

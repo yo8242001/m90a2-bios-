@@ -1,0 +1,217 @@
+TOKEN
+    Name  = "AcpiTablesWrap_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AcpiTablesWrap support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "ACPI_TABLES_WRAP_DIR"
+End
+
+TOKEN
+    Name  = "RTCWakeup_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RTC wake up from S5 support in Project"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RTCWakeup_SUPPORT_FLAG"
+    Value  = "1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "RTCWakeup_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "=== Platform Flavor Definition ======"
+    Help  = "Define Platform Flavor Tokens: Mobile, Desktop etc"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "Desktop_Platform"
+    Value  = "0"
+    Help  = "This is a tag for MB/DT platform decision. DON NOT CHANGE IT!"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "Mobile_Platform"
+    Value  = "1"
+    Help  = "This is a tag for MB/DT platform decision. DON NOT CHANGE IT!"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "UpServer_Platform"
+    Value  = "2"
+    Help  = "Platform Flavor UP Server"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "FlavorMobile"
+    Value  = "1"
+    Help  = "Platform Flavor Mobile"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FMBL"
+    Value  = "$(FlavorMobile)"
+    Help  = "Platform Flavor - Mobile flavor for ASL code."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "FlavorDesktop"
+    Value  = "2"
+    Help  = "Platform Flavor Desktop"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FDTP"
+    Value  = "$(FlavorDesktop)"
+    Help  = "Platform Flavor - Desktop flavor for ASL code."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "FlavorUpServer"
+    Value  = "4"
+    Help  = "Platform Flavor UP Server"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FUPS"
+    Value  = "$(FlavorUpServer)"
+    Help  = "Platform Flavor - UP Server flavor for ASL code."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "FlavorWorkStation"
+    Value  = "3"
+    Help  = "Platform Flavor UP Server"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FUWS"
+    Value  = "$(FlavorWorkStation)"
+    Help  = "Platform Flavor - WorkStation flavor for ASL code."
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "FEMD"
+    Value  = "0x4"
+    Help  = "Platform Flavor - Embedded flavor for ASL code."
+    TokenType = Integer
+    TargetASL = Yes
+    Range  = "16-bit IO register"
+End
+
+TOKEN
+    Name  = "FlavorPlatformMax"
+    Value  = "6"
+    Help  = "Platform Flavor Max: This is the last entry for Platform Flavor!"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name = "TOKEN_ASLH"
+    Path = "Build"
+    File = "tokenAslDef.h"
+End
+
+ELINK
+    Name  = "/FI$(WORKSPACE)\Build\tokenAslDef.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "IFDEF_ASL_SUPPORT" "=" "0"    
+End
+
+ELINK
+    Name  = "-include $(WORKSPACE)/Build/tokenAslDef.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "IFDEF_ASL_SUPPORT" "=" "0"    
+End
+
+ELINK
+    Name  = "/FI$(WORKSPACE)\Build\TokenAsl.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "IFDEF_ASL_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "-include $(WORKSPACE)/Build/TokenAsl.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "IFDEF_ASL_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "/FI$(WORKSPACE)\Intel\RocketLakeBoardPkg\Include\PlatformBoardId.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-include $(WORKSPACE)/Intel/RocketLakeBoardPkg/Include/PlatformBoardId.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "/FI$(WORKSPACE)\MdePkg\Include\Base.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-include $(WORKSPACE)/MdePkg/Include/Base.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End

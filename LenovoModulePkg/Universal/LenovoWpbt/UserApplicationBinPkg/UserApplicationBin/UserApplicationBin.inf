@@ -1,0 +1,41 @@
+## @file
+#
+#  Binary FAT32 EFI Driver for IA32, X64, IPF and EBC arch.
+#
+#  This UEFI driver detects the FAT file system in the disk.
+#  It also produces the Simple File System protocol for the consumer to
+#  perform file and directory operations on the disk.
+#
+#  Copyright (c) 2007 - 2010, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+INF_VERSION                    = 0x00010005
+BASE_NAME                      = UserApplicationBin
+FILE_GUID                      = e859e40f-cc24-41b7-b5a5-685822aabcc6
+MODULE_TYPE                    = UEFI_APPLICATION
+VERSION_STRING                 = 1.0
+
+# {e859e40f-cc24-41b7-b5a5-685822aabcc6} 
+#
+# {0xe859e40f, 0xcc24, 0x41b7, 0xb5, 0xa5, 0x68, 0x58, 0x22, 0xaa, 0xbc, 0xc6}
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+
+[Binaries]
+PE32|wpbbin.exe|*
+
+

@@ -1,0 +1,63 @@
+TOKEN
+    Name  = "Vmd_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Vmd LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiVmdInitLib"
+    File  = "PeiVmdInitLib/PeiVmdInitLib.inf"
+    Package  = "ClientOneSiliconPkg
+    Token = "PCD_VMD_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiVmdInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiVmdInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_VMD_ENABLE" "=" "1"     
+End
+
+INFComponent
+    Name  = "PeiVmdInitLibNull"
+    File  = "PeiVmdInitLibNull/PeiVmdInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_VMD_ENABLE" "=" "0"     
+End
+
+LibraryMapping
+    Class  = "PeiVmdInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiVmdInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_VMD_ENABLE" "=" "0"     
+End
+
+INFComponent
+    Name  = "PeiVmdPolicyLib"
+    File  = "PeiVmdPolicyLib/PeiVmdPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_VMD_ENABLE" "=" "1"     
+End
+
+LibraryMapping
+    Class  = "PeiVmdPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiVmdPolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_VMD_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "VmdPeiPolicyLibNull"
+    File  = "PeiVmdPolicyLibNull/PeiVmdPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_VMD_ENABLE" "=" "0"     
+End
+
+LibraryMapping
+    Class  = "PeiVmdPolicyLib"
+    Instance  = "ClientOneSiliconPkg.VmdPeiPolicyLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_VMD_ENABLE" "=" "0"     
+End

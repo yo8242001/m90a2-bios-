@@ -1,0 +1,53 @@
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = FlashUcAcmDxe
+    FILE_GUID       = 4aedaa65-00f5-42f8-b737-b6bd1a4b5c48
+    MODULE_TYPE     = DXE_DRIVER
+    VERSION_STRING  = 1.0
+    ENTRY_POINT     = FlashUcAcmDxeEntry
+  
+[Sources]
+    FlashUcAcmDxe.c
+    FlashUcAcmDxe.h
+    FindUcCapsule.c
+
+[Packages]
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    UefiCpuPkg/UefiCpuPkg.dec
+    AmiCpuModulePkg/AmiCpuModulePkg.dec
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+    FmpDevicePkg/FmpDevicePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    DebugLib
+    HobLib
+    BaseLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiDriverEntryPoint
+    UefiLib
+    UefiRuntimeServicesTableLib
+    CpuCspLib
+    AmiCapsuleUpdateLib
+    AmiCspFlashLib
+    FmpAuthenticationLib
+    PcdLib
+    FlashUcAcmLib
+
+[Guids]
+    gEfiEndOfDxeEventGroupGuid
+    gEfiFmpCapsuleGuid
+
+[Protocols]
+    gAmiFlashUcAcmProtocolGuid  #produce
+
+[Pcd]
+    gFmpDevicePkgTokenSpaceGuid.PcdFmpDevicePkcs7CertBufferXdr
+
+[Depex]
+    gEfiVariableArchProtocolGuid        AND
+    gEfiVariableWriteArchProtocolGuid

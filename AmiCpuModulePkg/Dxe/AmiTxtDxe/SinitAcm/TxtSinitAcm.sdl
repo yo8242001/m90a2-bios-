@@ -1,0 +1,23 @@
+TOKEN
+	Name  = "SinitAcm_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable TXT BIOS AC Module support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "SinitAcmFile"
+	Value  = "AmiCpuModulePkg/Dxe/AmiTxtDxe/SinitAcm/Blank.bin"
+	Help  = "Porting require if TXT support"
+	TokenType = File
+	TargetFDF = Yes
+End
+
+FFS_FILE
+	Name  = "SinitAcmFdfFileStatement"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "AmiCpuModulePkg/Dxe/AmiTxtDxe/SinitAcm/SinitAcmFdfFileStatement.txt"
+End
+

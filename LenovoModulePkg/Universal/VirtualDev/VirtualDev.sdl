@@ -1,0 +1,42 @@
+PCIDEVICE
+	Title  = "Virtual"
+	Parent  = "PciHost (Virtual)"
+	Attribute  = "0x0"
+	Dev_type  = "Container"
+	Dev  = 00h
+	Fun  = 00h
+	SleepNum  = 01h
+	ASLfile  = "'LenovoModulePkg\Universal\VirtualDev\VirtualDev.ASL;After Pci Tree'"
+	DeviceType = OnBoard
+	PCIBusSize = 32bit
+	ROMMain = No
+	Virtual = Yes
+End
+
+TOKEN
+	Name  = "VirDevice_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OEM ModulePart - Lenovo Virtual Device Support support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "VDFG"
+	Value  = "0"
+	Help  = "TPM ASL update Variable"
+	TokenType = Integer
+	TargetASL = Yes
+	TargetH = Yes
+End
+								
+INFComponent
+	Name  = "VirtualDev"
+	File  = "VirtualDev.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+	Token = "VirDevice_SUPPORT" "=" "1"
+End
+		

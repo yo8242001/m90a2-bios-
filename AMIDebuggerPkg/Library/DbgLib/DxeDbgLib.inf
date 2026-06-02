@@ -1,0 +1,58 @@
+//***********************************************************************
+//*                                                                     *
+//*                  Copyright (c) 1985-2020, AMI.                      *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+	INF_VERSION            =  0x00010005
+	VERSION_STRING         =  1.0
+	BASE_NAME              = DxeDbgLib
+	FILE_GUID              = 326cf318-d383-497e-8dac-2720058a6a4d
+    MODULE_TYPE             = DXE_DRIVER
+    LIBRARY_CLASS           = DbgLib|DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_APPLICATION
+
+
+
+[Binaries.common]
+  BIN | DxeDbgLib.lib|*|*|MYTOOLS
+  BIN | DxeDbgLib.lib|*|*|MSFT
+  BIN | DxeDbgVS2015Lib.lib|*|*|VS2015
+
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+UefiCpuPkg/UefiCpuPkg.dec
+AMIDebuggerPkg/AMIDebuggerPkg.dec
+
+
+[LibraryClasses]
+BaseLib
+BaseMemoryLib
+IoLib
+HobLib
+PcdLib
+LocalApicLib
+DebugLib
+
+
+[Ppis]
+gEfiVectorHandoffInfoPpiGuid
+
+
+[Pcd]
+## CONSUMES
+gEfiMdePkgTokenSpaceGuid.PcdFSBClock                                  
+## CONSUMES
+gEfiAMIDebugRxPkgTokenSpaceGuid.PcdExceptionsIgnoredByDebugger    
+
+//***********************************************************************
+//*                                                                     *
+//*                  Copyright (c) 1985-2020, AMI.                      *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************

@@ -1,0 +1,118 @@
+TOKEN
+	Name  = "LEMSataPortOverrideProtocol_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMSataPortOverrideProtocol support in Project"
+End
+
+PATH
+    Name  = "LEM_SATAPORT_OVERRIDE_PROTOCOL_DIR"
+End
+
+TOKEN
+    Name  = "MAX_THEORETICAL_NUMBER"
+    Value  = "8"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAX_BOARD_ID_VALUE"
+    Value  = "0"
+    Help  = "!!ODM can override this token but value must be decimal number,start from 0 and 0 means just one board.Modify&Add this token must check&add BOARD X_SATA_PORTY_MAPPING, X must be one of BOARDID value}"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+#-FFS_FILE
+#-	Name  = "LEMSataPortOverrideProtocol"
+#-	FD_AREA  = "FV_MAIN"
+#-	INFComponent  = "LenovoModulePkg.LEMSataPortOverrideProtocol"
+#   Apriori_Index  = "0" //LEM_SK_D20150414_ImproveForPurley
+#-	Apriori_Index  = "2"
+#-End
+
+INFComponent
+    Name  = "LEMSataPortOverrideProtocol"
+    File  = "LEMSataPortOverrideProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+##################################################
+
+ELINK
+    Name  = "UpdateLEMPcieSlotPciInfo,"
+    Parent  = "ConnectRootBridgeHandles,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "UpdateLEMPcieSlotPciInfo"
+    File  = "UpdateLEMPcieSlotPciInfo.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.UpdateLEMPcieSlotPciInfo"
+    Override  = "AmiModulePkg.Bds"
+End
+
+##################################################
+
+ELINK
+    Name  = "BuildSataPortOverrideTableHook,"
+    Parent  = "/* Connect Console Devices */"
+    InvokeOrder = BeforeParent
+End
+
+INFComponent
+    Name  = "BuildSataPortOverrideTable"
+    File  = "BuildSataPortOverrideTable.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.BuildSataPortOverrideTable"
+    Override  = "AmiModulePkg.Bds"
+End
+
+##################################################
+INFComponent
+    Name  = "NvmeFilter"
+    File  = "NvmeFilter.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NvmeFilter"
+    Instance  = "LenovoModulePkg.NvmeFilter"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.NvmeFilter"
+    Override  = "LenovoModulePkg.LEMEfiNvmExpressPassThruProtocolHook"
+End
+ELINK
+    Name  = "NvmeFilter,"
+    Parent  = "LEMEfiNvmExpressPassThruProtocolHookList"
+    Priority = 6
+    InvokeOrder = AfterParent
+End
+
+##################################################
+
+ELINK
+    Name  = "gEfiLEMSataPortOverride2ProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+

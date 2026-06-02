@@ -1,0 +1,74 @@
+TOKEN
+    Name = "SecurityPkg_EDK2_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable Royal Park SecurityPkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes      
+End
+
+PcdMapping
+    Name  = "PcdFirmwareDebuggerInitialized"
+    GuidSpace  = "gEfiSecurityPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+INFComponent
+    Name  = "FmpAuthenticationLibPkcs7"
+    File  = "Library/FmpAuthenticationLibPkcs7/FmpAuthenticationLibPkcs7.inf"
+    Package  = "SecurityPkg"
+End
+
+LibraryMapping
+    Class  = "FmpAuthenticationLib"
+    Instance  = "SecurityPkg.FmpAuthenticationLibPkcs7"
+End
+
+INFComponent
+    Name  = "TcgStorageCoreLib"
+    File  = "Library/TcgStorageCoreLib/TcgStorageCoreLib.inf"
+    Package  = "SecurityPkg"
+End
+
+LibraryMapping
+    Class  = "TcgStorageCoreLib"
+    Instance  = "SecurityPkg.TcgStorageCoreLib"
+End
+
+INFComponent
+    Name  = "TcgStorageOpalLib"
+    File  = "Library/TcgStorageOpalLib/TcgStorageOpalLib.inf"
+    Package  = "SecurityPkg"
+End
+
+LibraryMapping
+    Class  = "TcgStorageOpalLib"
+    Instance  = "SecurityPkg.TcgStorageOpalLib"
+End
+
+INFComponent
+    Name  = "Tpm2CommandLib"
+    File  = "Library/Tpm2CommandLib/Tpm2CommandLib.inf"
+    Package  = "SecurityPkg"
+End
+
+LibraryMapping
+    Class  = "Tpm2CommandLib"
+    Instance  = "SecurityPkg.Tpm2CommandLib"
+End
+
+INFComponent
+    Name  = "Tpm2DeviceLibTcg2"
+    File  = "Library/Tpm2DeviceLibTcg2/Tpm2DeviceLibTcg2.inf"
+    Package  = "SecurityPkg"
+End
+
+LibraryMapping
+    Class  = "Tpm2DeviceLib"
+    Instance  = "SecurityPkg.Tpm2DeviceLibTcg2"  
+End

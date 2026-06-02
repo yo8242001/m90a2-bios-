@@ -1,0 +1,46 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FingerPrintSwSmi
+  FILE_GUID                      = 9FAA80EE-21D1-4331-93F5-D6485689C53D
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = FingerPrintSwSmiEntry
+  
+[Sources]
+  FingerPrintSwSmi.c
+ 
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+[Protocols]
+  gEfiOemSwSmiDispatchProtocolGuid
+  
+[Guids]
+  gAmiTseSetupVarGuid
+  gLenovoGlobalVariableGuid
+  gEfiGlobalVariableGuid
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid  AND
+  gEfiOemSwSmiDispatchProtocolGuid 
+  

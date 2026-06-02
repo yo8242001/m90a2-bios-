@@ -1,0 +1,68 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**                 (C)Copyright 1984-2009  Lenovo Group             **
+#**                                                                  **
+#**                       All Rights Reserved                        **
+#**                                                                  **
+#**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                  **
+#**                       Phone: 86-10-58868888                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION = 0x00010015
+  VERSION_STRING = 1.0
+  BASE_NAME = ExMethodsLib
+  MODULE_TYPE = BASE
+  LIBRARY_CLASS = ExMethodsLib
+  FILE_GUID = 967d64a4-acf2-4899-a29a-0e4f2fd9a4a3
+
+[Sources]
+  ExOrderedList.h
+  ExOrderedList.c
+  ExPopupBox.h
+  ExPopupBox.c
+  ExStyleOverriding.c
+# EIP603145 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0324. >> +
+  ExOrderedListCommon.h
+  ExOrderedListCommon.c
+# EIP603145 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0324. << +
+  
+[LibraryClasses]
+  PcdLib
+#  ExBootSequenceLib
+  
+[Packages]
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[Depex]
+  TRUE
+  
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50  
+  GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50  
+
+

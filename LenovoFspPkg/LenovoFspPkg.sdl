@@ -1,0 +1,83 @@
+TOKEN
+    Name = "LENOVO_FSP_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    Master = Yes
+    Help = "Many code will depend on FSP, LENOVO override many code depended by FSP, so use this module to avoid BUIDL error when enable FSP"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name = "LnvLibraryNull"
+    File = "../LenovoPkg/LibraryNull/LibraryNull.inf"
+    Package = "LenovoFspPkg"
+End
+
+LibraryMapping
+    Class = "LnvCapsuleUpdateLib"
+    Instance = "LenovoFspPkg.LnvLibraryNull"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "TpmFwUpdSupport"
+    Value  = "0"
+    Help  = "Main switch to enable Tpm Fw Update support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+
+TOKEN
+    Name = "LEM_DEBUG"
+    Value = " "
+    TokenType = Expression
+    TargetH = Yes
+    Help = "For LENOVO debug purpose, set it according to your purpose\n"
+End
+
+TOKEN
+    Name  = "MAX_HDP_UNI_STRING_LENGTH"
+    Value  = "128"
+    Help  = "used in HDD password input string. 64, 128 unicode string; DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0x20-0xff"
+End
+
+TOKEN
+    Name  = "HDD_SETUP_PASSWORD_LENGTH"
+    Value  = "$(MAX_HDP_UNI_STRING_LENGTH)"
+    Help  = "The length of Hdd password for Lenovo"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1--64"
+End
+
+TOKEN
+    Name  = "SETUP_PASSWORD_LENGTH"
+    Value  = "128"
+    Help  = "Default maximum password length. DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TSE_SOURCES_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable MiniSetup support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ESA_BINARY_TEMPLATE_2_SUPPORT"
+    Value  = "0"
+    Help  = "ESA Binary module Template"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   =Yes
+End

@@ -1,0 +1,30 @@
+
+
+
+1>Set token "PERFORMANCE_MEASUREMENTS_SUPPORT" To 1
+
+2>change this Pcd to 0x00080000 and rebuild FSP binary.
+PcdMapping
+   Name  = "PcdTemporaryRamSize"
+   GuidSpace  = "gIntelFsp2PkgTokenSpaceGuid"
+   PcdType  = "PcdsFixedAtBuild"
+   DataType  = "UINT32"
+   Value  = "0x00040000"
+   Offset  = 00h
+   Length  = 04h
+   TargetDSC = Yes
+End
+
+3>refer to AmiModulePkg\PerformanceMeasurement\PerformanceMeasurement.chm
+
+
+------------------------------------------------------------------------------
+----------------------------- Q & A ------------------------------------------
+------------------------------------------------------------------------------
+
+1. how to read regedit PostTime
+On Windows desktop, press "Windows key" + "R" and execute command "regedit".
+Select "Edit" -> "Find", search key word "FWPOSTTIME" value and record it. (The number in parentheses is in milliseconds.)
+
+
+

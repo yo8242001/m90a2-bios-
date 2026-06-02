@@ -1,0 +1,24 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BiosGuardSmmLib
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = BiosGuardSmmLib
+  CONSTRUCTOR                    = AmiBiosGuardSmmConstructor  
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  AmiModulePkg/AmiModulePkg.dec
+  
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  SmmServicesTableLib
+  DebugLib
+
+[Sources]
+  BiosGuardSmmLib.c
+
+[Protocols]
+  gAmiSmmNvramUpdateProtocolGuid

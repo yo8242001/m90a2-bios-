@@ -1,0 +1,47 @@
+TOKEN
+	Name  = "LEMReFlash_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable LBBRecovery support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "LEMAfterReFlash_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable LEMAfterReFlash support in Project"
+	TokenType = Boolean
+End
+
+ELINK
+	Name  = "LEMApplySecureFlashUpdateProgress,"
+	Parent  = "OemBeforeFlashUpdateList"
+	Token = "LEMReFlash_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "LEMEpilogue,"
+	Parent  = "OemAfterFlashUpdateList"
+	Token = "LEMReFlash_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+	Priority = -255
+End
+
+INFComponent
+	Name  = "LEMBeforReFlash"
+	File  = "LEMBeforReFlash.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+	Token = "LEMReFlash_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "NULL"
+	Instance  = "LenovoModulePkg.LEMBeforReFlash"
+	Override  = "AmiModulePkg.ReFlash"
+End
+

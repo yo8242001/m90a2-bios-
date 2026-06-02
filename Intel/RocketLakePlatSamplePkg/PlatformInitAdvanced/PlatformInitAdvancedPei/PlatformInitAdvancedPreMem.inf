@@ -1,0 +1,177 @@
+### @file
+# Component information file for the Platform Init Advanced Pre-Memory PEI module.
+#
+#@copyright
+#  INTEL CONFIDENTIAL
+#  Copyright 2014 - 2020 Intel Corporation.
+#
+#  The source code contained or described herein and all documents related to the
+#  source code ("Material") are owned by Intel Corporation or its suppliers or
+#  licensors. Title to the Material remains with Intel Corporation or its suppliers
+#  and licensors. The Material may contain trade secrets and proprietary and
+#  confidential information of Intel Corporation and its suppliers and licensors,
+#  and is protected by worldwide copyright and trade secret laws and treaty
+#  provisions. No part of the Material may be used, copied, reproduced, modified,
+#  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+#  without Intel's prior express written permission.
+#
+#  No license under any patent, copyright, trade secret or other intellectual
+#  property right is granted to or conferred upon you by disclosure or delivery
+#  of the Materials, either expressly, by implication, inducement, estoppel or
+#  otherwise. Any license under such intellectual property rights must be
+#  express and approved by Intel in writing.
+#
+#  Unless otherwise agreed by Intel in writing, you may not remove or alter
+#  this notice or any other notice embedded in Materials by Intel or
+#  Intel's suppliers or licensors in any way.
+#
+#  This file contains a 'Sample Driver' and is licensed as such under the terms
+#  of your license agreement with Intel or your vendor. This file may be modified
+#  by the user, subject to the additional terms of the license agreement.
+#
+# @par Specification Reference:
+#
+# @par Glossary:
+###
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = PlatformInitAdvancedPreMem
+  FILE_GUID                      = 56BBC314-B442-4D5A-BA5C-D842DAFDBB24
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = PEIM
+  ENTRY_POINT                    = PlatformInitAdvancedPreMemEntryPoint
+
+[LibraryClasses]
+  PeimEntryPoint
+  BaseMemoryLib
+  DebugLib
+  HobLib
+  IoLib
+  PcdLib
+  PciSegmentLib
+  PostCodeLib
+  PmcLib
+# AMI_OVERRIDE_START >>> not use.  
+#  PeiPlatformRecoveryLib
+# AMI_OVERRIDE_END <<< not use.
+  PlatformNvRamHookLib
+  PeiWdtAppLib
+# AMI_OVERRIDE_START >>> not use.   
+#  PlatformPostCodeMapLib
+# AMI_OVERRIDE_END <<< not use.  
+  EcMiscLib
+  PchCycleDecodingLib
+  PeiDTbtPolicyLib
+  BiosIdLib
+  PeiPolicyInitLib
+  PeiMeLib
+  TimerLib
+  SpiAccessLib
+  EcTcssLib
+  GpioLib
+# AMI_OVERRIDE_START >>> Run AmiBoardInit when EC disable.
+  AmiBoardInfoLib
+# AMI_OVERRIDE_END <<< Run AmiBoardInit when EC disable.
+# AMI_OVERRIDE_START >>> Support multiple VBIOS and VBT.
+  MultipleVBiosVbtLib
+# AMI_OVERRIDE_END <<< Support multiple VBIOS and VBT.
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  UefiCpuPkg/UefiCpuPkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+  BoardModulePkg/BoardModulePkg.dec
+#APTIOV_OVERRIDE_RC_START: Not use.  
+#  PostCodeDebugFeaturePkg/PostCodeDebugFeaturePkg.dec
+#APTIOV_OVERRIDE_RC_END: Not use.  
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  MinPlatformPkg/MinPlatformPkg.dec
+  SecurityPkg/SecurityPkg.dec
+# AMI_OVERRIDE_START >>> Install PPI after Gpio Config done
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+# AMI_OVERRIDE_END <<< Install PPI after Gpio Config done
+
+[Pcd]
+  gPlatformModuleTokenSpaceGuid.PcdEcExtraIoBase                ## CONSUMES
+  gPlatformModuleTokenSpaceGuid.PcdPlatformInitPreMem
+  gBoardModuleTokenSpaceGuid.PcdBiosVersion                     ## PRODUCES
+  gBoardModuleTokenSpaceGuid.PcdReleaseDate                     ## PRODUCES
+  gBoardModuleTokenSpaceGuid.PcdReleaseTime                     ## PRODUCES
+  gBoardModuleTokenSpaceGuid.PcdEcPresent                       ## CONSUMES
+  gPlatformModuleTokenSpaceGuid.PcdDTbtEnable                   ## CONSUMES
+  gPlatformModuleTokenSpaceGuid.PcdRamDebugEnable               ## CONSUMES
+  gPlatformModuleTokenSpaceGuid.PcdSerialPortEnable             ## CONSUMES
+  gPlatformModuleTokenSpaceGuid.PcdUsb3SerialStatusCodeEnable   ## CONSUMES
+  gSiPkgTokenSpaceGuid.PcdSerialIoUartEnable                    ## CONSUMES
+  gBoardModuleTokenSpaceGuid.PcdPcieWwanEnable                  ## PRODUCES
+  gBoardModuleTokenSpaceGuid.PcdWwanResetWorkaround             ## PRODUCES
+
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOnEarlyPreMem
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOnEarlyPreMemSize
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOffEarlyPreMem
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOffEarlyPreMemSize
+  gBoardModuleTokenSpaceGuid.PcdPlatformType
+  gBoardModuleTokenSpaceGuid.PcdWwanBbrstGpio                   ## CONSUMES
+  gEfiSecurityPkgTokenSpaceGuid.PcdCRBIdleByPass                ## SOMETIMES_PRODUCES
+  #
+  # EC FailSafe Cpu Temp and Fan Speed Setting
+  #
+  gBoardModuleTokenSpaceGuid.PcdEcFailSafeActionCpuTemp
+  gBoardModuleTokenSpaceGuid.PcdEcFailSafeActionFanPwm
+
+  gEfiMdeModulePkgTokenSpaceGuid.PcdStatusCodeUseSerial         ## PRODUCES
+  gSiPkgTokenSpaceGuid.PcdStatusCodeUseTraceHub                 ## PRODUCES
+  gSiPkgTokenSpaceGuid.PcdResiliencyEnable                      ## CONSUMES
+[FixedPcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress             ## CONSUMES
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection           ## CONSUMES
+  gPlatformModuleTokenSpaceGuid.PcdNct677FPresent               ## CONSUMES
+
+[Sources]
+  PlatformInitAdvancedPreMem.c
+  # FvCallback.c  #@todo: FvCallBack.c needs to align with MinPlatform FV layout.
+
+[Ppis]
+  gEfiPeiReadOnlyVariable2PpiGuid                               ## SOMETIMES_CONSUMES ## NOTIFY
+  gEfiPeiMemoryDiscoveredPpiGuid                                ## NOTIFY
+  gSiPreMemPolicyReadyPpiGuid                                   ## NOTIFY
+  gPchSpiPpiGuid                                                ## CONSUMES
+  gEfiPeiResetPpiGuid                                           ## NOTIFY
+  gEfiPeiMasterBootModePpiGuid                                  ## PRODUCES
+  gEfiPeiVirtualBlockIoPpiGuid                                  ## NOTIFY
+  gEfiPeiDeviceRecoveryModulePpiGuid                            ## CONSUMES
+  gEfiPeiRecoveryModulePpiGuid                                  ## CONSUMES
+  gEfiPeiBootInRecoveryModePpiGuid                              ## CONSUMES
+  gEfiPeiVirtualBlockIo2PpiGuid                                 ## CONSUMES
+  gSiPreMemDefaultPolicyInitPpiGuid                             ## SOMETIMES_CONSUMES
+  gPeiFvCnvDispatchFlagPpiGuid
+  gWdtPpiGuid                                                   ## NOTIFY
+  gMeBeforeDidSentPpiGuid                                       ## CONSUMES
+# AMI_OVERRIDE_START >>> Install PPI after Gpio Config done
+  gAmiSbGpioConfigDonePpiGuid
+  gPatchConfigurationDataPreMemPpiGuid
+# AMI_OVERRIDE_END <<< Install PPI after Gpio Config done
+
+[Guids]
+  gCpuSetupVariableGuid                                         ## CONSUMES ## Variable
+  gFastBootFunctionEnabledHobGuid                               ## PRODUCES ## HOB
+  gDebugConfigHobGuid                                           ## PRODUCES ## HOB
+  gTcoWdtHobGuid                                                ## PRODUCES ## HOB
+  gFastBootExceptionInfoHobGuid                                 ## PRODUCES ## HOB
+  gDebugConfigVariableGuid                                      ## CONSUMES ## Variable
+  gPchSetupVariableGuid                                         ## CONSUMES ## Variable
+  gSetupVariableGuid                                            ## CONSUMES ## Variable
+  gSaSetupVariableGuid                                          ## CONSUMES ## Variable
+  gEfiGlobalVariableGuid                                        ## CONSUMES ## Variable
+  gSysFwUpdateProgressGuid
+  gFvTsnMacAddressGuid                                          ## CONSUMES
+  gMeDisabledEventHobGuid                                       ## CONSUMES
+
+[Depex]
+  gEfiPeiReadOnlyVariable2PpiGuid

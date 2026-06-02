@@ -1,0 +1,40 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+INF_VERSION                    = 0x00010015
+BASE_NAME                      = LnvWlanPxeBoot
+FILE_GUID                      = 90c35cc1-c3a5-4f48-9ae6-922fce6d827e
+MODULE_TYPE                    = DXE_DRIVER
+VERSION_STRING                 = 1.0
+ENTRY_POINT                    = LnvWlanPxeBootEntryPoint
+   
+[Sources]  
+  LnvWlanPxeBoot.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  DebugLib
+  
+[Depex]
+  TRUE

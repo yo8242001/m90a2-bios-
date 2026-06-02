@@ -1,0 +1,49 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+TOKEN
+    Name  = "BIOS_GUARD_NVS_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling BIOS_GUARD_NVS support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+ELINK
+    Name  = "AmiModulePkg/BiosGuard/BiosGuardNvs/BiosGuardNvs.asl"
+    Parent  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into DSDT.asl."
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name = "BiosGuardNvs"
+    File = "BiosGuardNvs.inf"
+    Package = "AmiModulePkg"
+    ModuleTypes="DXE_DRIVER"
+End
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

@@ -1,0 +1,1653 @@
+PCIDEVICE
+    Title  = "PciHost (Virtual)"
+    Attribute  = "0x2"
+    Dev_type  = "HostBridge"
+    Dev  = 00h
+    SleepNum  = 03h
+    ASLfile  = "'Build\DsdtBeforePciTreeAsl.asl;Before Pci Tree','Build\DsdtEarlyAfterPciTreeAsl.asl;After Pci Tree','Build\DsdtAfterPciTreeAsl.asl;After Pci Tree'"
+    ASLdeviceName  = "HST0"
+    DeviceType = OnBoard
+    PCIBusSize = 64bit
+    ROMMain = No
+    Virtual = Yes
+    PCIExpress = Yes
+    Enforce = Yes
+    Token = "PCI_FIXED_BUS_ASSIGNMENT" "=" "1"
+    Token = "AmiPciBus_SUPPORT" "=" "1"
+End
+
+PCIDEVICE
+    Title  = "PciHost (Virtual)"
+    Attribute  = "0x2"
+    Dev_type  = "HostBridge"
+    Dev  = 00h
+    SleepNum  = 03h
+    ASLfile  = "'Build\DsdtBeforePciTreeAsl.asl;Before Pci Tree','Build\DsdtEarlyAfterPciTreeAsl.asl;After Pci Tree','Build\DsdtAfterPciTreeAsl.asl;After Pci Tree'"
+    ASLdeviceName  = "HST0"
+    DeviceType = OnBoard
+    PCIBusSize = 64bit
+    ROMMain = No
+    Virtual = Yes
+    PCIExpress = Yes
+    Enforce = No
+    Token = "PCI_FIXED_BUS_ASSIGNMENT" "=" "0"
+    Token = "AmiPciBus_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== AMI Usb Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "EHCI_PEI_SUPPORT"
+    Value  = "0"
+    Help  = "Enable/Disable EHCI controller(s) in PEI"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "XHCI_PEI_SUPPORT"
+    Value  = "1"
+    Help  = "Enable/Disable XHCI controller(s) in PEI"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PEI_XHCI_CONTROLLER_PCI_ADDRESS"
+    Value  = "{0x1, 0x0, 0x14, 0x0}"
+    Help  = "Default value if XHCI controllers are not supported, format:{ hostcount N, (UINT8)Bus#1,(UINT8)Dev#1,(UINT8)Func#1,(UINT8)Bus#2,(UINT8)Dev#2,(UINT8)Func#2,..N}"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PEI_XHCI_CONTROLLER_PCI_REGISTER_VALUES"
+    Value  = "{0x00,  0x00,  0x00,  0x00,  0x00,0x00,0x00,0x00,  0x00,  0x00,0x0,0x0,0x0,  0x00,0x0,0x0,0x0}"
+    Help  = "Enable PCIe slot by programming bridge with the secondary/subordinate bus number and memory window.\Information format (AccessWidth is decimal), with a comma at the end:\   {Count N, (UINT8)Bus#1, (UINT8)Device#1, (UINT8)Function#1, (UINT32)Register#1, (UINT8)AccessWidth#1, (UINT32)BitsToSet#1, (UINT32)BitsToClear#1,....N},"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "USB_DXE_EDKII_IOMMU_PROTOCOL_SUPPORT"
+    Value  = "1"
+    Help  = "Enable/disable support for remapping memory for controller when EdkiiIoMmuProtocol support."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "USBSRC" "=" "1"
+End
+
+TOKEN
+    Name  = "USB_PEI_EDKII_IOMMU_PPI_SUPPORT"
+    Value  = "1"
+    Help  = "Enable/disable EdkiiIoMmuPpi support for Usb Pei."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "USBPEI_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Flash Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ENABLE_ROM_CACHE_IN_DXE"
+    Value  = "1"
+    Help  = "Switch to enable ROM cache in DXE"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SPI_USE_HARDWARE_SEQUENCE"
+    Value  = "2"
+    Help  = "Sets to use SPI Hardware Sequence.\0 - Use SPI Software Sequence, 1 - ICH/PCH Hardware Sequence, 2 - SKYLAKE-PCH Hardware Sequence or Later ."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SPI_INITIALIZE_WITH_VSCC"
+    Value  = "1"
+    Help  = "Program Host Lower/Upper Vendor Specific Component Capabilities Register."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== CMOS Manager Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CMOS_USES_STANDARD_BATTERY_TEST"
+    Value  = "0"
+    Help  = "Specifies whether or not to use CMOS Manager's default battery test function.  If a platform provides a different battery test function this token should be disabled."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAX_MANAGED_CMOS_ADDRESS"
+    Value  = "256"
+    Help  = "Last CMOS address + 1 use to specify the maximum address that is manages by CMOS Manager"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+LibraryMapping
+    Class  = "AmiCmosLib"
+    Instance  = "AmiChipsetModulePkg.AmiCmosLib"
+    Override  = "AmiCompatibilityPkg.CmosPei"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "AmiCmosLib"
+    Instance  = "AmiChipsetModulePkg.AmiCmosLib"
+    Override  = "AmiCompatibilityPkg.CmosDxe"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "AmiCmosLib"
+    Instance  = "AmiChipsetModulePkg.AmiCmosLib"
+    Override  = "AmiCompatibilityPkg.CmosSmm"
+    Token = "CMOS_SMM_SUPPORT" "=" "1"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== KbcEmulation Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SW_IRQ_GENERATION_REG"
+    Value  = "$(TCO_BASE_ADDRESS)+0x10"
+    Help  = "Software IRQ generation regsiter from SB to generate the IRQ12 and IRQ1."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "IRQ_EMUL_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "INTEL_LEGACY_USB_KBC_EMUL_CONTROL_REG_PCI_DEVICES"
+    Value = "{0xF8, 0x00, 0x01, 0x06, 0x94}"
+    Help  = "List of supported Legacy USB Control register PCI devices in the following format: {dev1, ITF, SCC, BCC, offset}, {dev2, ITF, SCC, BCC, offset},...,{devN, ITF, SCC, BCC, offset}\dev represents the location of Legacy USB control register PCI device on PCI bus: dev = Bus << 8 + Dev << 3 + Func.\ITF represents the interface type of PCI device, for UHCI it must be 0.\SCC represents the sub class code of PCI device, for UHCI it must be 0x03.\BCC represents the base class code of PCI device, for UHCI it must be 0x0C.\offset represents the offset of legacy usb control register, for UHCI it must be 0xC0."
+    TokenType = Expression
+    TargetH = Yes
+    Token = "UHCI_EMUL_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "UHCI_A20PASSEN_SUPPORT"
+    Value  = "0"
+    Help  = "Used to disable A20PASSEnable bit in chipsets which does not support  A20PASSEnable"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "EMUL6064_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "KBCTIMEOUT"
+    Value  = "0xFFFF"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "EMUL6064_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ACPI Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DUTY_OFFSET_VAL"
+    Value  = "0"
+    Help  = "The zero-based index of where the processor’s duty cycle setting is within the processor’s P_CNT register.\(for more information, ACPI SPEC)."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-0xf0"
+End
+
+TOKEN
+    Name  = "DUTY_WIDTH_VAL"
+    Value  = "0"
+    Help  = "The bit width of the processor’s duty cycle setting value in the P_CNT register. Each processor’s duty cycle setting\allows the software to select a nominal processor frequency below its absolute frequency.\(for more information, ACPI SPEC)."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-0xff: depends on 'duty_offset'"
+End
+
+# Refer to Intel\RocketLakePlatSamplePkg\Acpi\AcpiTables\Fadt\Fadt6.1.h
+TOKEN
+    Name  = "FACP_FLAG_FIX_RTC"
+    Value  = "1"
+    Help  = "A zero indicates the RTC wake status is supported \in fixed register space; a one indicates the RTC \wake status is not supported in fixed register space."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "DSDT_BEFORE_PCI_TREE_ASL_INCLUDE_FILE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "DSDT_EARLY_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "DSDT_AFTER_PCI_TREE_ASL_INCLUDE_FILE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "PC00_ASL_INCLUDE_FILE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LPCB_ASL_INCLUDE_FILE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiModulePkg/ACPI/AMLUPD.ASL"
+    Parent  = "DSDT_BEFORE_PCI_TREE_ASL_INCLUDE_FILE"
+    Help  = "Link the ASL file into Dsdt.asl."
+    InvokeOrder = AfterParent
+End
+
+OUTPUTREGISTER
+    Name  = "DsdtBeforePciTreeAslIncludeList"
+    Path  = "Build"
+    File  = "DsdtBeforePciTreeAsl.asl"
+    Template  = "ASL/DsdtBeforePciTreeAsl.txt"
+End
+
+OUTPUTREGISTER
+    Name  = "DsdtEarlyAfterPciTreeAslIncludeList"
+    Path  = "Build"
+    File  = "DsdtEarlyAfterPciTreeAsl.asl"
+    Template  = "ASL/DsdtEarlyAfterPciTreeAsl.txt"
+End
+
+OUTPUTREGISTER
+    Name  = "DsdtAfterPciTreeAslIncludeList"
+    Path  = "Build"
+    File  = "DsdtAfterPciTreeAsl.asl"
+    Template  = "ASL/DsdtAfterPciTreeAsl.txt"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Smbios Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "NO_OF_PHYSICAL_MEMORY_ARRAY"
+    Value  = "$(MEMORY_ARRAY_NUM)"
+    Help  = "Specifies the Total number of Physical Arrays in the System."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "1 - 5"
+    Token = "SMBIOS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ONBOARD_DEVICE_EXTENDED_INFO"
+    Value  = "0"
+    Help  = "ON  -> Onboard Devices Extended Information (Type 41) will be Present.\OFF -> Onboard Devices Extended Information (Type 41) will not be Present."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "UPDATE_SMBIOS_TYPE_41_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_VERSION_BACKWARD_COMPATIBILITY"
+    Value  = "0"
+    Help  = "Backward compatibility control token for Type 0 BIOS Version/System BIOS Major Release/System BIOS Minor Release\ON = Backward compatible\           BIOS Version = CORE_MAJOR_VERSION.CORE_MINOR_VERSION.CORE_REVISION\           System BIOS Major Release = CORE_MAJOR_VERSION\           System BIOS Minor Release = CORE_MINOR_VERSION\OFF = Not backward compatible\            BIOS Version = CORE_MAJOR_VERSION.CORE_BUILD_NUMBER\            System BIOS Major Release = CORE_MAJOR_VERSION\            System BIOS Minor Release = CORE_BUILD_NUMBER\            or OEM customized strings)"
+    TokenType = Boolean
+    TargetEQU = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Aptio 4.x PCI Compatibility Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+#
+# Override AmiPciHotPlugLib LibraryClass because PciBusLibraryInstances.sdl is behind Sb.sdl.
+#
+LibraryMapping
+    Class  = "AmiPciHotPlugLib"
+    Instance  = "AmiChipsetModulePkg.SbPciHotPlugLib"
+    ModuleTypes  = "DXE_DRIVER UEFI_DRIVER"
+    Token = "HOTPLUG_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "CmosManagerBuild"
+    File  = "CmosManagerBuild.inf"
+    Package  = "AmiCompatibilityPkg"
+    Disable = Yes
+End
+
+ELINK
+    Name  = "AmiChipsetModulePkg/AmiChipsetModulePkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "-D SIO_PTS=\_SB.PC00.LPCB.SIO1.SIOS"
+    Parent = "-D SIO_PTS=\_SB.PCI0.SBRG.SIO1.SIOS"
+    InvokeOrder = ReplaceParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "-D SIO_WAK=\_SB.PC00.LPCB.SIO1.SIOW"
+    Parent = "-D SIO_WAK=\_SB.PCI0.SBRG.SIO1.SIOW"
+    InvokeOrder = ReplaceParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = " "
+    Parent = "-D SIO_PTS=\_SB.PC00.LPCB.SIO1.SIOS"
+    Type = "Grouping"
+    InvokeOrder = ReplaceParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = " "
+    Parent = "-D SIO_WAK=\_SB.PC00.LPCB.SIO1.SIOW"
+    Type = "Grouping"
+    InvokeOrder = ReplaceParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "/D SIO_PTS=\_SB.PC00.LPCB.SIO1.SIOS"
+    Parent = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "/D SIO_WAK=\_SB.PC00.LPCB.SIO1.SIOW"
+    Parent = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "SIO_BUILD_OPTIONS"
+    Help = "For SIO Build Option"
+    InvokeOrder = ReplaceParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "$(SIO_BUILD_OPTIONS)"
+    Parent = "GCC:*_*_*_ASLPP_FLAGS"
+    Type = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "-D SIO_PTS=\\_SB.PC00.LPCB.SIO1.SIOS"
+    Parent = "SIO_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "SIO_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "-D SIO_WAK=\\_SB.PC00.LPCB.SIO1.SIOW"
+    Parent = "SIO_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "SIO_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "AMI_PCI_HOST_BRIDGE_COMBINE_MEM_PMEM_MODE"
+    Value  = "0"
+    Help  = "1 = Non-prefetchable, 0 = prefetchable"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PCI_AMI_COMBINE_MEM_PMEM32"
+    Value  = "1"
+    Help  = "Tells to map 32 bit sized PF MMIO BARs trough NON PF MMIO Bridge registers."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF. Default is OFF!"
+End
+
+TOKEN
+    Name  = "PCI_AMI_COMBINE_MEM_PMEM32"
+    Value  = "0"
+    Help  = "Tells to map 32 bit sized PF MMIO BARs trough NON PF MMIO Bridge registers."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF. Default is OFF!"
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+#
+# BuildOptions Setting
+#
+ELINK
+    Name  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "MSFT:*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "GCC:*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_ASM_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "MSFT:*_*_*_ASM_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_NASM_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_PP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_ASLCC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_BUILD_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_APP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "*_*_*_VFRPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "MSFT:*_*_*_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    Arch  = "common.EDKII.DXE_SMM_DRIVER common.EDKII.SMM_CORE"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "GCC:*_*_*_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    Arch  = "common.EDKII.DXE_SMM_DRIVER common.EDKII.SMM_CORE"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "MSFT:*_*_X64_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "MSFT:*_*_IA32_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "- s"
+    Parent  = "*_*_*_BUILD_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EXTERNAL_CC_FLAGS)"
+    Parent  = "*_*_*_APP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+LibraryMapping
+    Class  = "SmmCpuFeaturesLib"
+    Instance  = "ClientOneSiliconPkg.SmmCpuFeaturesLib"
+End
+
+TOKEN
+    Name  = "====== UefiCpuPkg Configuration ======"
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "CpuDxe"
+    File  = "CpuDxe/CpuDxe.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path  = "UEFI_CPU_PKG_DIR"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "CpuS3DataDxe"
+    File  = "CpuS3DataDxe/CpuS3DataDxe.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path  = "UEFI_CPU_PKG_DIR"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PiSmmCpuDxeSmm"
+    File  = "PiSmmCpuDxeSmm/PiSmmCpuDxeSmm.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Path  = "UEFI_CPU_PKG_DIR"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiMpInitLib"
+    File  = "Library/MpInitLib/PeiMpInitLib.inf"
+    Package  = "UefiCpuPkg"
+    Path  = "UEFI_CPU_PKG_DIR"
+End
+
+LibraryMapping
+    Class  = "MpInitLib"
+    Instance  = "UefiCpuPkg.PeiMpInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "DxeMpInitLib"
+    File  = "Library/MpInitLib/DxeMpInitLib.inf"
+    Package  = "UefiCpuPkg"
+    Path  = "UEFI_CPU_PKG_DIR"
+End
+
+LibraryMapping
+    Class  = "MpInitLib"
+    Instance  = "UefiCpuPkg.DxeMpInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+    Name  = "PcdCpuSmmEnableBspElection"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFeatureFlag"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuNumberOfReservedVariableMtrrs"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Intel Secure Erase Setting ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "MASTER_PASSWORD_ENABLE"
+    Value  = "1"
+    Help  = "Enables support for Master passwords."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DISPLAY_MASTER_PASSWORD"
+    Value  = "1"
+    Help  = "Displays Master Password in the Setup Security Page"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== MdeModulePkg Configuration ======"
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "UefiBootManagerLib"
+    File  = "../MdeModulePkg/Library/UefiBootManagerLib/UefiBootManagerLib.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "UefiBootManagerLib"
+    Instance  = "MdeModulePkg.UefiBootManagerLib"
+    ModuleTypes  = "DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== PcAtChipsetPkg Configuration ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPciBarRegisterOffset"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x00"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== MdePkg Configuration ======"
+    TokenType = Expression
+End
+
+#
+# Since PeiPchInitLib.inf of ClientOneSiliconPkg include S3BootScriptLib,
+# so use MdePkg.BaseS3BootScriptLibNull for it.
+#
+LibraryMapping
+    Class  = "S3BootScriptLib"
+    Instance  = "MdePkg.BaseS3BootScriptLibNull"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibPciExpress"
+End
+
+#
+# ClientOneSiliconPkg\Pch\Library\BaseSmbusLib\BaseSmbusLib.inf support SmbusLib.
+#
+LibraryMapping
+    Class  = "SmbusLib"
+    Instance  = "MdePkg.DxeSmbusLib"
+    ModuleTypes  = "DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+    Disable = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiWdatLib Configuration ======"
+    TokenType = Expression
+End
+
+LibraryMapping
+    Class  = "AmiWdatLib"
+    Instance  = "AmiModulePkg.AmiWdatLib"
+    ModuleTypes  = "DXE_DRIVER UEFI_DRIVER"
+    Disable = YES
+    Token = "WDAT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "AmiWdatLib"
+    Instance  = "AmiChipsetModulePkg.AmiWdatLib"
+    ModuleTypes  = "DXE_DRIVER UEFI_DRIVER"
+    Token = "WDAT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== PciBus Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SETUP_SHOW_ABOVE_4G_DECODE"
+    Value  = "0"
+    Help  = "Sets visibility of the Above 4G Address Space Decode Setup Item."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF default is ON"
+End
+
+TOKEN
+    Name  = "SETUP_SHOW_HOTPLUG_SUPPORT"
+    Value  = "0"
+    Help  = "Sets visibility of the Hot-Plug Support Setup Item."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF default is ON"
+End
+
+TOKEN
+    Name  = "AmiPciRootBridgeDxe_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMI PCI Root Bridge DXE Driver in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "PciHostBridge_RC_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PCI_DO_NOT_RESET_VC_MAPPING"
+    Value  = "1"
+    Help  = "If system has Virtual Channels, Software can reset Traffic Class mapping through the Virtual Channels to it's default state. Setting this option to Enabled will not modify VC Resources."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF"
+End
+
+TOKEN
+    Name  = "RESIZABLE_BAR_SUPPORT"
+    Value  = "0"
+    Help  = "Enables Re-Sizable BAR Support."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "On/Off"
+    Token = "PCI_EXPRESS_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RESIZABLE_BAR_SUPPORT_DEFAULT_VALUE"
+    Value  = "0"
+    Help  = "Sets Re-Sizable BAR Support Setup Item Default option for BIOS Setup."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "ON or OFF default is OFF"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiBoardInfo ======"
+    TokenType = Expression
+End
+
+FFS_FILE
+    Name  = "BrdInfoOutputPei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    FILE_Stmt  = "CrbPkg/BrdInfoOutputPei.txt"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== PcieSataController Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "-D AMI_PCIE_SATA_CONTROLLER_SUPPORT_FLAG"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "PcieSataController_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Recovery Configuration ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdRecoveryImageSize"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== On Flash Block Description (APTIO) - Intel ME Update Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "FWUpdateLib.lib"
+    Parent  = "FWUPDATELIB_INF_BINARIES"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Mmio Serial Uart Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SERIALIO_PCI_SERIAL_SUPPORT"
+    Value  = "1"
+    Help  = "0-Serial IO doesnt support the PCI serial Devices.1- Serial Io Driver installs the Serial IO for PCI serial Device."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MmioSerialUart_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "PCI_SERIAL_MMIO_WIDTH"
+    Value  = "4"
+    Help  = "MMIO Com device width size. 1- Byte, 2- Word, 4-Dword. Default Set to Dword"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1...4h"
+    Token = "MmioSerialUart_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "COM_MMIO_WIDTH"
+    Value  = "4"
+    Help  = "MMIO Com device width size. 1- Byte, 2- Word, 4-Dword. Default Set to Dword"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1...4h"
+    Token = "MmioSerialUart_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "1"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "MmioSerialUart_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Csm Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ACPI_TIMER_IN_LEGACY_SUPPORT"
+    Value  = "1"
+    Help  = "Enable - CSM16 fixed_delay function will use ACPI timer.\DISABLE - fixed_delay will use BIT4 of port 61h.\NOTE: generally enabling this token is optional; it must be enabled if the chipset does not implement port 61."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ACPI_SUPPORT" "=" "1"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== SecureFlash Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "-y -m -r $(ROM_LAYOUT_EX)"
+    Parent  = "CRYPTOCON_CMDLINE_MAP"
+    InvokeOrder = AfterParent
+    Disable = Yes
+    Token = SECURE_FLASH_MODULE_REVISION "=" "28"
+End
+
+ELINK
+    Name  = "-m -r $(ROM_LAYOUT_EX)"
+    Parent  = "CRYPTOCON_CMDLINE_MAP"
+    InvokeOrder = AfterParent
+    Token = SECURE_FLASH_MODULE_REVISION "=" "28"
+End
+
+ELINK
+    Name  = "CRYPTOCON_CMDLINE_MAP"
+    InvokeOrder = ReplaceParent
+    Disable = Yes
+    Token = "FWCAPSULE_FILE_FORMAT" "=" "1"
+End
+
+ELINK
+    Name  = "-r $(ROM_LAYOUT_EX)"
+    Parent  = "CRYPTOCON_CMDLINE_SIG"
+    InvokeOrder = AfterParent
+    Token = "FWCAPSULE_FILE_FORMAT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Cpu Configuration ======"
+    TokenType = Expression
+End
+
+# Increase Temp Ram Size for EDK build to avoid HobLib Assert
+TOKEN
+    Name  = "DEFAULT_PRESERVED_CACHE_SIZE"
+    Value  = "$(TotalTemporaryRamSize) + 0x80000"
+    Help  = "The preserved cache size."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "DEFAULT_AVAILABLE_LLC_SIZE"
+    Value  = "$(ASSUME_MINIMUM_LLC_SIZE) - $(DEFAULT_PRESERVED_CACHE_SIZE)"
+    Help  = "The usable cache size."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "FV_FSP_M_T_SIZE"
+    Value  = "0"
+    Help  = "Size for the FV_FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "TOTAL_CONSUMED_FV_BB_SIZE"
+    Value  = "$(FV_BB_SIZE) + $(FV_FSP_M_T_SIZE)"
+    Help  = "FV_BB + FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "TOTAL_CONSUMED_FV_BB_SIZE"
+    Value  = "$(FV_BB_SIZE)"
+    Help  = "FV_BB + FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name = "LLC_SIZE_TOO_SMALL_FLAG"
+    Value = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== EnhancePeiVariable Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SET_CACHED_VARIABLE"
+    Value  = "1"
+    Help  = "Set variables which are cached by EnhancePeiVariable in DXE phase"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiModulePkg Configuration ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "AmiPcdPerformanceProfilingSupport"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFeatureFlag"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "PERFORMANCE_MEASUREMENTS_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name = "AmiPcdSmmCommInterfaceProperties"
+    GuidSpace = "gAmiModulePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    Value = "3"
+    Offset = 00h
+    Length = 00h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Intel Setup GUID Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = '{L"SaSetup", { 0x72c5e28c, 0x7783, 0x43a1, 0x87, 0x67, 0xfa, 0xd7, 0x3f, 0xcc, 0xaf, 0xa4 }},'
+    Parent  = "VariableToBeCachedElink"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"MeSetup", { 0x5432122d, 0xd034, 0x49d2, 0xa6, 0xde, 0x65, 0xa8, 0x29, 0xeb, 0x4c, 0x74 }},'
+    Parent  = "VariableToBeCachedElink"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"CpuSetup", { 0xb08f97ff, 0xe6e8, 0x4193, 0xa9, 0x97, 0x5e, 0x9e, 0x9b, 0xa,  0xdb, 0x32 }},'
+    Parent  = "VariableToBeCachedElink"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"PchSetup", { 0x4570b7f1, 0xade8, 0x4943, 0x8d, 0xc3, 0x40, 0x64, 0x72, 0x84, 0x23, 0x84 }},'
+    Parent  = "VariableToBeCachedElink"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"SiSetup", { 0xAAF8E719, 0x48F8, 0x4099, 0xA6, 0xF7, 0x64, 0x5F, 0xBD, 0x69, 0x4C, 0x3D }},'
+    Parent  = "VariableToBeCachedElink"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L"AmiWrapperSetup", {0xc61c31a3, 0xcb5d, 0x46dd, 0x9f, 0xe5, 0x8a, 0x82, 0xbb, 0xc7, 0x24, 0x83 }},'
+    Parent  = "VariableToBeCachedElink"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== OfbdMeud Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ME_FW_UPDATE_API_CONTROL"
+    Value = "6"
+    Help  = "Switch for FWUpdate API Control.\0 - ME 9/10.\1 - ME 11.\2 - TXE 2.0.\3 - ME 12.\4 - ME 13.\ 5 - Me 14.\ 6 - Me 15"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Skip Intel RC Patch Setup Data ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SKIP_RC_PATCH_SETUP_DATA"
+    Value  = "0"
+    Help  = "Skip Intel RC patching setup data during POST. Value can be 1 or 0.\ 0 - Follow Intel RC behavior.\ 1 - Skip Intel RC patching setup data."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== TCG Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "TMRQ"
+    Value  = "$(TPM_IRQ_NUM)"
+    TokenType = Integer
+    TargetASL = Yes
+    Help  = "TPM IRQ value for TPM ASL code"
+    Disable = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "DEBUG_MESSAGES_INTERFACE"
+    Value  = "0"
+    Help  = "0: Legacy UART.\1: Serial IO UART."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PlatformHookLib"
+    Instance  = "MdeModulePkg.BasePlatformHookLibNull"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+#
+# If need debug messages in CRB_EC_SUPPORT disabled on the OC RVP, please enable the following libraryMapping.
+#
+#LibraryMapping
+#    Class  = "PlatformHookLib"
+#    Instance  = "RocketLakeBoardPkg.BasePlatformHookLib"
+#    Token = "CRB_EC_SUPPORT" "=" "0"
+#    Token = "CRB_BOARD" "=" "0x14"  
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0" 
+#End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== IntelFIT Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FIT_TYPE_A_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FIT Type A support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FIT_TYPE_A_CMOS_OFFSET"
+    Value  = "0x7A"
+    Help  = "The CMOS offset for FIT type A, control TXT default enable state."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FIT_TYPE_A_CMOS_OFFSET"
+    Value  = "0x7A"
+    Help  = "The CMOS offset for FIT type A, control TXT default enable state."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CMOS_MANAGER_VERSION" ">=" "8"
+End
+
+TOKEN
+    Name  = "FIT_TYPE_A_CMOS_ACCESS_WIDTH"
+    Value  = "1"
+    Help  = "CMOS Access Width In Bytes"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "FIT_TYPE_A_CMOS_BIT_POSITION"
+    Value  = "4"
+    Help  = "CMOS Bit Position"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+ELINK
+    Name  = "$(FIT_DIR)/FitTypeA.ssp"
+    Parent  = "ADDON_SSP_FILES"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+    Token = "FIT_TYPE_A_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE"
+    Value = "262144"
+    Help  = "Set Boot Guard ACM FFS size. Please set size of 2^N >= actual ACM binary size"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+    Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+End
+
+TOKEN
+    Name = "BPM_NEM_DATA_STACK_SIZE"
+    Value = "3"
+    Help = "Stack/Data < LLC - (FIT + IBB[BPM, KM, ACM] + 0.5M)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "HASH_ALG_KM_PUB"
+    Value  = "1"
+    Help  = "Hash algorithm for KM public key, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+    TokenType = Integer
+    TargetMAK = Yes
+    Lock = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "HASH_ALG_BPM_PUB"
+    Value  = "1"
+    Help  = "Hash algorithm for BPM public key, 0: SHA256; 1: SHA384; 2: SHA1; 3: SM3, 4: SHA512"
+    TokenType = Integer
+    TargetMAK = Yes
+    Lock = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TXT_CF_RESET_AUX_CONTROL"
+    Value  = "0"
+    Help  = "[Bit 31] 0 - AUX Reset leaf will reset AUX index; 1 - AUX Reset leaf will delete AUX Index"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TXT_CF_MEM_SCRUB_POLICY"
+    Value  = "0"
+    Help  = "[Bit 6:5] 0 - Default policy; 1 - BIOS Action to scrub memory; 2 - S-ACM Action to scrub memory"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TXT_CF_EXECUTION_PROFILE"
+    Value  = "0"
+    Help  = "[Bit 4:0] 0 - Default profile A; 1 - Profile B: Server model; 2 - Profile D: Client model"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiGopPolicy Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "ConnectAmiGopPolicyConOut,"
+    Parent  = "StartIgdController,"
+    InvokeOrder = BeforeParent
+    Token  = "AmiGopPolicy" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== BDS Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "Platform_Driver_Override_SUPPORT"
+    Value  = "1"
+    Help  = "This token is used to enable or disable the support of the code to produce a single PlatformDriverOverride Protocol"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== ThirdPartyVideo Configuration ======"
+    TokenType = Expression
+End
+
+FFS_FILE
+    Name  = "TpvPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "AmiChipsetModulePkg.TpvPei"
+    Apriori_Index  = "10"
+    Index  = '"BEFORE" "PlatformInitAdvancedPreMem"'
+    Disable = Yes
+    Token = "TPV_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "TpvPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "AmiChipsetModulePkg.TpvPei"
+    Apriori_Index  = "9"
+    Token = "TPV_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "=============== WiFi boot configuration =============="
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "ConstructWifiBootOptionNameByHandle,"
+    Parent  = "ConstructBootOptionNameByHandle,"
+    InvokeOrder = AfterParent
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmiWifiDxeLib"
+    File  = "Library/AmiWifiDxeLib/AmiWifiDxeLib.inf"
+    Package  = "AmiChipsetModulePkg"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.AmiWifiDxeLib"
+    Override  = "AmiModulePkg.Bds"
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "=============== RKL BootGuard Setting ================="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "CML_RKL_CPU_CHECK"
+    Value  = "1"
+    Help  = " Rkl cpu check, if use RKL/XCOMP project please set:1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BOOTGUARD_CPUPLATFORMLIB"
+    Value = "CpuPlatformLib"
+    Help  = "For each project please set correct CpuPlatformLib for Intel FIT."
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "BPM_VTD_BAR"
+    Value  = "$(NB_VTD_BASE_ADDRESS) + 0x1000"
+    Help  = "BpmKmGen.exe only support the decimal value"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== PeiPciEnumeration Configuration ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name = "{0x00, 0x00, 0x00},{0x00, 0x1B, 0x00},{0x00, 0x1B, 0x01},{0x00, 0x1B, 0x02},{0x00, 0x1B, 0x03},{0x00, 0x1B, 0x04},{0x00, 0x1B, 0x05},{0x00, 0x1B, 0x06},{0x00, 0x1B, 0x07},{0x00, 0x1C, 0x00},{0x00, 0x1C, 0x01},{0x00, 0x1C, 0x02},{0x00, 0x1C, 0x03},{0x00, 0x1C, 0x04},{0x00, 0x1C, 0x05}, {0x00, 0x1C, 0x06}, {0x00, 0x1C, 0x07},{0x00, 0x1D, 0x00},{0x00, 0x1D, 0x01},{0x00, 0x1D, 0x02},{0x00, 0x1D, 0x03},{0x00, 0x1D, 0x04},{0x00, 0x1D, 0x05},{0x00, 0x1D, 0x06},{0x00, 0x1D, 0x07},"
+    Parent = "PEI_PCI_BRIDGE_LIST"
+    InvokeOrder = AfterParent
+    Token = "PeiPciEnumeration_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "{0x01,0x04,0x00,0x00},"
+    Parent = "PEI_PCI_CLASSCODE_LIST"
+    InvokeOrder = AfterParent
+    Token = "PeiPciEnumeration_SUPPORT" "=" "1"
+End

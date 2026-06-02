@@ -1,0 +1,83 @@
+ FlashSmiSmm
+
+ Timestamp is 69fc3067 (Thu May  7 14:25:43 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001e0H .text                   CODE
+ 0001:000001e0 000004a5H .text$mn                CODE
+ 0002:00000000 00000060H .data                   DATA
+ 0002:00000060 00000030H .rdata                  DATA
+ 0002:00000090 00000170H .bss                    DATA
+ 0002:00000200 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000048H .pdata                  DATA
+ 0004:00000000 0000002cH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       SetJump                    0000000000001000     BaseLib:SetJump.obj
+ 0001:000000d0       InternalLongJump           00000000000010d0     BaseLib:LongJump.obj
+ 0001:00000180       InternalMemCopyMem         0000000000001180     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001c0       InternalMemZeroMem         00000000000011c0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:000001e0       _ModuleEntryPoint          00000000000011e0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000254       ProcessLibraryConstructorList 0000000000001254 f   FlashSmiSmm:AutoGen.obj
+ 0001:00000344       FlashSmiHandler            0000000000001344 f   FlashSmiSmm:FlashSmiSmm.obj
+ 0001:000004a4       FlashSmiSmmEntry           00000000000014a4 f   FlashSmiSmm:FlashSmiSmm.obj
+ 0001:00000568       InternalAssertJumpBuffer   0000000000001568 f   BaseLib:SetJump.obj
+ 0001:0000056c       BufferInSmram              000000000000156c f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000005b0       InternalAllocatePool       00000000000015b0 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000005e0       FreePool                   00000000000015e0 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:0000061c       GetHobList                 000000000000161c f   DxeHobLib:HobLib.obj
+ 0002:00000000       gAmiSmmFlashProtocolGuid   0000000000002000     FlashSmiSmm:AutoGen.obj
+ 0002:00000010       gAmiSmmBufferValidationProtocolGuid 0000000000002010     FlashSmiSmm:AutoGen.obj
+ 0002:00000020       gEfiHobListGuid            0000000000002020     FlashSmiSmm:AutoGen.obj
+ 0002:00000030       gEfiSmmBase2ProtocolGuid   0000000000002030     FlashSmiSmm:AutoGen.obj
+ 0002:00000040       gEfiSmmAccess2ProtocolGuid 0000000000002040     FlashSmiSmm:AutoGen.obj
+ 0002:00000050       gFlashSmiGuid              0000000000002050     FlashSmiSmm:FlashSmiSmm.obj
+ 0002:00000060       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000002060     FlashSmiSmm:AutoGen.obj
+ 0002:00000090       gFlashSmm                  0000000000002090     FlashSmiSmm:FlashSmiSmm.obj
+ 0002:00000098       gST                        0000000000002098     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000a0       gBS                        00000000000020a0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000a8       gSmst                      00000000000020a8     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:000000b0       mHobList                   00000000000020b0     DxeHobLib:HobLib.obj
+ 0002:000000b8       SmmAmiBufferValidationLibValidationProtocol 00000000000020b8     SmmAmiBufferValidationLib:SmmAmiBufferValidationLib.obj
+ 0002:000001c8       mSmramRangeCount           00000000000021c8     <common>
+ 0002:000001d0       mSmramRanges               00000000000021d0     <common>
+ 0002:000001d8       gSavedFlashEraseSmm        00000000000021d8     <common>
+ 0002:000001e0       gSavedWriteEnableSmm       00000000000021e0     <common>
+ 0002:000001e8       gSavedFlashUpdateSmm       00000000000021e8     <common>
+ 0002:000001f0       gSavedWriteDisableSmm      00000000000021f0     <common>
+ 0002:000001f8       gSavedFlashWriteSmm        00000000000021f8     <common>
+
+ entry point at        0001:000001e0
+
+ Static symbols
+
+ 0001:00000043       CetDone                    0000000000001043     BaseLib:SetJump.obj
+ 0001:00000100       CetDone                    0000000000001100     BaseLib:LongJump.obj
+ 0001:0000019a       InternalMemCopyMem.0       000000000000119a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001aa       @CopyBackward              00000000000011aa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000001b3       @CopyBytes                 00000000000011b3     BaseMemoryLibRepStr:CopyMem.obj
+ 0002:000000c0       mJumpContext               00000000000020c0     FlashSmiSmm:AutoGen.obj
+ 0002:000001c0       mDriverEntryPointStatus    00000000000021c0     FlashSmiSmm:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000003000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000300c     FlashSmiSmm:AutoGen.obj
+ 0003:00000018       $pdata$FlashSmiHandler     0000000000003018     FlashSmiSmm:FlashSmiSmm.obj
+ 0003:00000024       $pdata$FlashSmiSmmEntry    0000000000003024     FlashSmiSmm:FlashSmiSmm.obj
+ 0003:00000030       $pdata$InternalAllocatePool 0000000000003030     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000003c       $pdata$FreePool            000000000000303c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000004000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000004008     FlashSmiSmm:AutoGen.obj
+ 0004:00000010       $unwind$FlashSmiHandler    0000000000004010     FlashSmiSmm:FlashSmiSmm.obj
+ 0004:0000001c       $unwind$FlashSmiSmmEntry   000000000000401c     FlashSmiSmm:FlashSmiSmm.obj
+ 0004:00000024       $unwind$FreePool           0000000000004024     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000024       $unwind$InternalAllocatePool 0000000000004024     SmmMemoryAllocationLib:MemoryAllocationLib.obj

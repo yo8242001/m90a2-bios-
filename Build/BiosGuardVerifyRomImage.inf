@@ -1,0 +1,51 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION                = 0x00010005
+    BASE_NAME                  = BiosGuardVerifyRomImage
+    FILE_GUID                  = b8d62377-7970-4ce1-87f4-9dde56ae8982
+    MODULE_TYPE                = PEIM
+    VERSION_STRING             = 1.0
+    PI_SPECIFICATION_VERSION   = 0x0001000A
+    ENTRY_POINT                = BiosGuardVerifyRomImageEntry
+
+[Sources]
+ ../AmiModulePkg/BiosGuard/BiosGuardPeiApRecoveryCapsule/BiosGuardVerifyRomImage/BiosGuardVerifyRomImage.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec # Capusle.h AmiHobs.h
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+    ClientOneSiliconPkg/SiPkg.dec
+
+
+[LibraryClasses]
+    PeimEntryPoint
+    PeiServicesLib
+    DebugLib
+    BaseMemoryLib
+    PcdLib
+    AmiBiosGuardVerifyRomPeiLib
+    AmiBiosGuardMiscLib
+    
+[Pcd]
+    gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiBiosGuard
+    
+[Ppis]
+
+[Guids]
+
+[Depex]
+    gEndOfSiInitPpiGuid AND
+
+    gEfiPeiReadOnlyVariable2PpiGuid AND
+    gEfiPeiMemoryDiscoveredPpiGuid

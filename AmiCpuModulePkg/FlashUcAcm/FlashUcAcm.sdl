@@ -1,0 +1,121 @@
+TOKEN
+  Name  = "FlashUcAcm_SUPPORT"
+  Value  = "0"
+  Help  = "Main switch to enable Microcode and ACM update support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+End
+
+INFComponent
+  Name  = "FlashUcAcmDxe"
+  File  = "FlashUcAcmDxe.inf"
+  Package  = "AmiCpuModulePkg"
+  ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+  Name  = "FlashUcAcmSmm"
+  File  = "FlashUcAcmSmm.inf"
+  Package  = "AmiCpuModulePkg"
+  ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+  Name  = "FlashUcAcmLib"
+  File  = "FlashUcAcmLib.inf"
+  Package  = "AmiCpuModulePkg"
+End
+
+LibraryMapping
+  Class  = "FlashUcAcmLib"
+  Instance  = "AmiCpuModulePkg.FlashUcAcmLib"
+End
+
+PcdMapping
+  Name  = "PcdFmpDeviceImageIdName"
+  GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+  PcdType  = "PcdsFixedAtBuild"
+  Value  = "L'Microcode Device'"
+  Override  = "FmpDevicePkg.FmpDxeMicrocode"
+  TargetDSC = Yes
+End
+
+INFComponent
+  Name  = "FmpDxeMicrocode"
+  File  = "FmpDxe/FmpDxe.inf"
+  Package  = "FmpDevicePkg"
+  ModuleTypes  = "DXE_DRIVER"
+  Path  = "FMPDEVICEPKG_DIR"
+  FILE_GUID  = "69585d92-b50a-4ad7-b265-2eb1ae066574"
+End
+
+INFComponent
+  Name  = "FmpDeviceLibuCode"
+  File  = "FmpDeviceLibuCode.inf"
+  Package  = "AmiCpuModulePkg"
+End
+
+LibraryMapping
+  Class  = "FmpDeviceLib"
+  Instance  = "AmiCpuModulePkg.FmpDeviceLibuCode"
+  ModuleTypes  = "DXE_DRIVER"
+  Override  = "FmpDevicePkg.FmpDxeMicrocode"
+End
+
+INFComponent
+  Name  = "FmpPayloadHeaderLibV1"
+  File  = "Library/FmpPayloadHeaderLibV1/FmpPayloadHeaderLibV1.inf"
+  Package  = "FmpDevicePkg"
+  Path  = "FMPDEVICEPKG_DIR"
+End
+
+LibraryMapping
+  Class  = "FmpPayloadHeaderLib"
+  Instance  = "FmpDevicePkg.FmpPayloadHeaderLibV1"
+  ModuleTypes  = "DXE_DRIVER"
+  Override  = "FmpDevicePkg.FmpDxeMicrocode"
+End
+
+INFComponent
+  Name  = "AmiBiosGuardFMPUpdateLibNull"
+  File  = "AmiBiosGuardFMPUpdateLibNull.inf"
+  Package  = "AmiCpuModulePkg"
+End
+
+LibraryMapping
+  Class  = "AmiBiosGuardFMPUpdateLib"
+  Instance  = "AmiCpuModulePkg.AmiBiosGuardFMPUpdateLibNull"
+End
+
+TOKEN
+  Name  = "UC_ESRT_DEVICE_GUID"
+  Value  = "{0x69585D92, 0xB50A, 0x4AD7, {0xB2, 0x65, 0x2E, 0xB1, 0xAE, 0x06, 0x65, 0x74}}"
+  Help  = "Define Guid Of the device firmware in the OS for updating UC."
+  TokenType = Expression
+  TargetH = Yes
+  Range  = "GUID"
+End
+
+TOKEN
+  Name  = "BTGACM_ESRT_DEVICE_GUID"
+  Value  = "{0x4E88068B, 0x41B2, 0x4E05, {0x89, 0x3C, 0xDB, 0x0B, 0x43, 0xF7, 0xD3, 0x48}}"
+  Help  = "Define Guid Of the device firmware in the OS for updating BtGAcm."
+  TokenType = Expression
+  TargetH = Yes
+  Range  = "GUID"
+End
+
+ELINK
+  Name  = "$(UC_ESRT_DEVICE_GUID)"
+  Parent  = "AmiEsrtCapsuleGuids"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "$(BTGACM_ESRT_DEVICE_GUID)"
+  Parent  = "AmiEsrtCapsuleGuids"
+  InvokeOrder = AfterParent
+End
+

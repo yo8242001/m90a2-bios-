@@ -1,0 +1,59 @@
+TOKEN
+	Name  = "CustomFrontPageMisc_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable CustomFrontPageMisc support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+    TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "CustomFrontPageMisc_DIR"
+End
+
+ELINK
+    Name  = "$(CustomFrontPageMisc_DIR)/CustomFrontPageMisc.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(CustomFrontPageMisc_DIR)/CustomFrontPageMisc.h"
+    Parent  = "AMITSE_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(CustomFrontPageMisc_DIR)/CustomFrontPageMisc.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "CustomFrontPageMisc"
+	File  = "CustomFrontPageMisc.inf"
+	Package  = "SkiaPkg"
+	PreProcess = Yes
+End
+
+#####################################################################################################################################
+ELINK
+	Name  = "CUSTOMFRONTPAGE_MISC_PROTOCOL_ELINK"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "gLenovoGamingFunctionProtocolGuid"
+    Parent  = "CUSTOMFRONTPAGE_MISC_PROTOCOL_ELINK"
+    InvokeOrder = AfterParent
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gLenovoGamingFunctionProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+    Token = "LenovoPKG_SUPPORT" "=" "1"
+End
+#####################################################################################################################################

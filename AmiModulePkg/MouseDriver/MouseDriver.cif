@@ -1,0 +1,21 @@
+<component>
+    name = "MouseDriver"
+    category = eModule
+    Rank = 32
+    LocalRoot = "AmiModulePkg\MouseDriver\"
+    RefName = "MouseDriver"
+[INF]
+"MouseDriver.inf"
+[files]
+"MouseDriver.sdl"	
+"MouseDriver.chm"	
+"MouseDriverElinks.txt"	
+[parts]
+"MouseProtocol"
+"AmiTseMouse"
+[dependency]
+AMITSE >= "SS: AptioV;$/AptioV/Binary/Modules/AMITSE;AmiTse_2_17_1249"
+[dependency.optional]
+SoftKbd >= "SS: AptioV;$/AptioV/Source/Modules/SoftKeyboard;SoftKbd_09"
+USB >= "SS: AptioV;$/AptioV/Source/Modules/Usb;AmiUsb_12"
+<endComponent>

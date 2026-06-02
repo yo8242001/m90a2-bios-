@@ -1,0 +1,23 @@
+TOKEN
+	Name  = "SmbiosType0_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling SmbiosType0 support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "TYPE0_Lenovo_VERSION"
+	Value  = "$(Lenovo_VERSION)"
+	Help  = "2 decimal digits only. (01,02,03..99)"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+INFComponent
+	Name  = "SmbiosType0"
+	File  = "SmbiosType0.inf"
+	ModuleTypes  = "DXE_DRIVER"
+	Package  = "LenovoModulePkg"
+End
+

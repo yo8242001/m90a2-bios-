@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "SpcrFeaturePkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SpcrFeaturePkg Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SpcrDeviceLibNull"
+    File  = "SpcrDeviceLibNull/SpcrDeviceLibNull.inf"
+    Package  = "SpcrFeaturePkg"
+End
+
+LibraryMapping
+    Class  = "SpcrDeviceLib"
+    Instance  = "SpcrFeaturePkg.SpcrDeviceLibNull"
+End
+

@@ -1,0 +1,28 @@
+TOKEN
+    Name  = "USBTimingEx_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling USBTimingEx support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes    
+    Master = Yes
+End
+
+TOKEN
+    Name  = "USB_TIMING_DELAY"
+    Value  = "3"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PATH
+    Name  = "USB_TIMING_EX_DIR"
+End
+
+INFComponent
+    Name  = "USBTimingEx"
+    File  = "USBTimingEx.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

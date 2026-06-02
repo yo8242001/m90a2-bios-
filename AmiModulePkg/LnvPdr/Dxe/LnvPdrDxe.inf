@@ -1,0 +1,36 @@
+[Defines]
+    INF_VERSION                 = 0x00010005
+    BASE_NAME                   = LnvPdrDxe
+    FILE_GUID                   = 8C8BC8DB-1930-470B-B6C4-0D8C2E6A9FD4
+    MODULE_TYPE                 = DXE_DRIVER
+    VERSION_STRING              = 1.0
+    PI_SPECIFICATION_VERSION    = 0x0001000A
+    ENTRY_POINT                 = LnvPdrDxeEntry
+
+[Sources]
+    LnvPdrDxe.c
+    LnvPdrDxe.h
+
+[Packages]
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    DebugLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiDriverEntryPoint
+    UefiRuntimeServicesTableLib
+    AmiCriticalSectionLib
+
+[Guids]
+
+[Protocols]
+    gEfiMmCommunicationProtocolGuid
+    gEfiVariableArchProtocolGuid
+
+[Depex]
+    gEfiMmCommunicationProtocolGuid AND
+    gEfiVariableArchProtocolGuid

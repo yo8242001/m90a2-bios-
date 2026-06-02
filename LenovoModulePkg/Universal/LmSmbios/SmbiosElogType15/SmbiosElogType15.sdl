@@ -1,0 +1,27 @@
+TOKEN
+    Name  = "SmbiosElogType15_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SmbiosElogType15 support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Token = "GpnvErrorLogging_SUPPORT" "!=" "1"
+End
+
+TOKEN
+    Name  = "FV_ERROR_LOGGING_SIZE"
+    Value  = "0x1000"
+    Help  = "Size of the ErrorLogging Area in bytes;"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "SmbiosElogType15"
+    File  = "SmbiosElogType15.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

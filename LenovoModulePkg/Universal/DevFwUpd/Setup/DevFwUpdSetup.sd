@@ -1,0 +1,28 @@
+#ifdef SETUP_DATA_DEFINITION
+    UINT8 LockFwUpdDevs ;
+#endif
+
+#ifdef MAIN_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+    SEPARATOR
+    suppressif ideqval AMI_SETUP_FORMSET_VAR.Show == 0 ;
+        oneof varid = SETUP_DATA.LockFwUpdDevs ,
+            prompt = STRING_TOKEN(LEM_STR_UNFREEZE_DEVICES) ,
+            help   = STRING_TOKEN(LEM_STR_UNFREEZE_DEVICES_HELP) ,
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED ;
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED ;
+        endoneof ;
+    endif ;
+
+    suppressif ideqval AMI_CALLBACK.Value == AUTO_ID(DEV_FW_UPD_SETUP_KEY) ;
+        suppressif ideqval AMI_SETUP_FORMSET_VAR.Show == 0 ;
+            goto LEM_MAIN_MAIN ,
+                prompt = STRING_TOKEN(LEM_STR_DEV_PKG_PATH) ,
+                help = STRING_TOKEN(LEM_STR_DEV_PKG_PATH_HELP) ,
+                flags = INTERACTIVE , key = DEV_FW_UPD_SETUP_KEY ;
+        endif ;
+    endif ;
+#endif
+
+#endif

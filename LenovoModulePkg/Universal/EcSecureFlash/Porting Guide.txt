@@ -1,0 +1,51 @@
+
+
+1 - 下面 TOKEN 的值请修改
+TOKEN
+    Name  = "EC_FW_LENGTH"
+    Value  = "0x40000"
+    Help  = "NEED OEM+ODM Porting!!! ;total EC FW SIZE ,0x1000 4K; 0x10000 64K; 0x40000 256K"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+2 - 将需要数字签名的 EC bin 放到
+LenovoModulePkg\Universal\EcSecureFlash\OFBDEcFlash\EcDigitalSignature 目录
+同时替换
+TOKEN Name  = "ORG_EC_BIN"
+
+如:
+TOKEN
+    Name  = "ORG_EC_BIN"
+    Value  = "$(SECURE_EC_DIR)\Q370_Tiny5_M1UCT08B.BIN"
+    TokenType = Expression
+    TargetMAK = Yes
+    Help  = "NEED OEM+ODM Porting!!! ;the EC BIN FILE need Sign"
+End
+
+Build source code 后会在 code 根目录生成sign 过的EC 文件
+命名如Name  = "OUTPUT_SIGNED_EC_BIN",   default命名是 Ec_Digital_Signature.bin (这个就是用来刷新的ec 文件)
+
+3 - 
+LenovoModulePkg\Universal\EcSecureFlash\OFBDEcFlash\IteEcSecureFlash\
+LenovoModulePkg\Universal\EcSecureFlash\OFBDEcFlash\EcUpdateLibForNct668x\
+
+这几个 Module 默认设置成  "0"
+这几个 Module 是 sample code 仅供参考, 包含了EC (SIO) 的刷新source code, source 从 SIO Vender 获取. 不建议直接使用.
+建议 project 从Vender 获取对应的source code, 再 case by case porting
+
+请将Vender code 中的 Main 入口函数
+修改为 LEM 需要的入口函数  EFI_STATUS UpdateEcFw(UINT8 *EcFwBin, CHAR8 **ErrorMessage)
+
+4 - 
+LenovoModulePkg\Universal\EcSecureFlash\
+ 包含了其他需要 porting 的code 
+search Label "NEED OEM+ODM Porting!!!"
+
+5 - 
+刷新指令
+  AFU /ecx:Ec_Digital_Signature.bin
+
+
+

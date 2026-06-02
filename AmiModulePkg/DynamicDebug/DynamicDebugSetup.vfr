@@ -1,0 +1,260 @@
+//***********************************************************************
+//***********************************************************************
+//**                                                                   **
+//**        (C)Copyright 1985-2018, American Megatrends, Inc.          **
+//**                                                                   **
+//**                       All Rights Reserved.                        **
+//**                                                                   **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+//**                                                                   **
+//**                       Phone: (770)-246-8600                       **
+//**                                                                   **
+//***********************************************************************
+//***********************************************************************
+
+/** @file DynamicDebugSetup.vfr
+    Dynamic Debug Setup Page. Dynamic IFR implementation.
+**/
+
+#include "DynamicDebugSetup.h"
+
+formset guid = DYNAMIC_DEBUG_FORM_SET_GUID,
+    title = STRING_TOKEN(STR_DD_SUBTITLE_STRING),
+    help = STRING_TOKEN(STR_DD_HELP_STRING),
+    class = DYNAMIC_DEBUG_FORM_SET_CLASS, subclass = 0,
+
+    efivarstore DYNAMIC_DEBUG_DATABASE, varid = DYNAMIC_DEBUG_VARSTORE_ID, attribute = 0x03, name  = DynamicDebug, guid  = DYNAMIC_DEBUG_DATABASE_GUID;
+
+    form
+        formid = DYNAMIC_DEBUG_MAIN_FORM_ID,
+        title = STRING_TOKEN(STR_DD_SUBTITLE_STRING);
+
+        subtitle text = STRING_TOKEN(STR_DD_CONFIG_FORM);
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        oneof varid    = DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport,
+            prompt   = STRING_TOKEN(STR_DD_GLOBAL_ERROR_LEVEL_SUPPORT),
+            help     = STRING_TOKEN(STR_DD_GLOBAL_ERROR_LEVEL_SUPPORT_HELP),
+            option text = STRING_TOKEN(STR_DD_MODULE_LEVEL), value=DD_MODULE_LEVEL_VALUE, flags= RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_DD_PHASE_LEVEL), value=DD_PHASE_LEVEL_VALUE, flags= RESET_REQUIRED;
+            option text = STRING_TOKEN(STR_DD_GLOBAL_LEVEL), value=DD_GLOBAL_LEVEL_VALUE, flags= RESET_REQUIRED;
+            default = DEFAULT_GLOBAL_PRINT_SUPPORT_VALUE,
+        endoneof;
+
+        suppressif NOT ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE;
+        numeric varid    = DYNAMIC_DEBUG_DATABASE.GlobalPrintErrorLevel,
+            prompt       = STRING_TOKEN (STR_DD_GLOBAL_ERROR_LEVEL),
+            help         = STRING_TOKEN (STR_DD_PRINT_ERROR_LEVEL_HELP),
+            flags        = DISPLAY_UINT_HEX | RESET_REQUIRED,
+            minimum      = MIN_ERROR_LEVEL_VALUE,
+            maximum      = MAX_ERROR_LEVEL_VALUE,
+            step         = 1,
+            default      = DEFAULT_GLOBAL_ERROR_LEVEL_VALUE,
+        endnumeric;
+        endif;
+
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        suppressif NOT ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE;
+            oneof varid    = DYNAMIC_DEBUG_DATABASE.PeiPrintSupport,
+                prompt   = STRING_TOKEN(STR_DD_PEI_ERROR_LEVEL_SUPPORT),
+                help     = STRING_TOKEN(STR_DD_PEI_ERROR_LEVEL_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_DD_MODULE_LEVEL), value=DD_MODULE_LEVEL_VALUE, flags= RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DD_PHASE_LEVEL), value=DD_PHASE_LEVEL_VALUE, flags= RESET_REQUIRED;
+                default = DEFAULT_PEI_PRINT_SUPPORT_VALUE,
+            endoneof;
+
+            suppressif NOT ideqval DYNAMIC_DEBUG_DATABASE.PeiPrintSupport == DD_PHASE_LEVEL_VALUE;
+                numeric varid    = DYNAMIC_DEBUG_DATABASE.PeiPrintErrorLevel,
+                    prompt       = STRING_TOKEN (STR_DD_PEI_ERROR_LEVEL),
+                    help         = STRING_TOKEN (STR_DD_PRINT_ERROR_LEVEL_HELP),
+                    flags        = DISPLAY_UINT_HEX | RESET_REQUIRED,
+                    minimum      = MIN_ERROR_LEVEL_VALUE,
+                    maximum      = MAX_ERROR_LEVEL_VALUE,
+                    step         = 1,
+                    default      = DEFAULT_PEI_ERROR_LEVEL_VALUE,
+                endnumeric;
+            endif;
+        endif;
+
+        suppressif  ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE OR 
+                   (ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE AND
+                    ideqval DYNAMIC_DEBUG_DATABASE.PeiPrintSupport == DD_PHASE_LEVEL_VALUE);
+            oneof varid    = DYNAMIC_DEBUG_DATABASE.PeiModuleView,
+                prompt       = STRING_TOKEN (STR_DD_PEI_MODULE_VIEW),
+                help         = STRING_TOKEN (STR_DD_PEI_MODULE_VIEW_HELP),
+                option text = STRING_TOKEN(STR_DD_MODULE_VIEW_ALL), value=MODULE_VIEW_ALL, flags= RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DD_MODULE_VIEW_USER), value=MODULE_VIEW_USER, flags= RESET_REQUIRED;
+                default = DEFAULT_PEI_MODULE_VIEW_VALUE,
+            endoneof;
+        endif;
+
+        suppressif NOT ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE;
+            subtitle text = STRING_TOKEN(STR_EMPTY);
+            oneof varid    = DYNAMIC_DEBUG_DATABASE.DxePrintSupport,
+                prompt   = STRING_TOKEN(STR_DD_DXE_ERROR_LEVEL_SUPPORT),
+                help     = STRING_TOKEN(STR_DD_DXE_ERROR_LEVEL_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_DD_MODULE_LEVEL), value=DD_MODULE_LEVEL_VALUE, flags= RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DD_PHASE_LEVEL), value=DD_PHASE_LEVEL_VALUE, flags= RESET_REQUIRED;
+                default = DEFAULT_DXE_PRINT_SUPPORT_VALUE,
+            endoneof;
+
+            suppressif NOT ideqval DYNAMIC_DEBUG_DATABASE.DxePrintSupport == DD_PHASE_LEVEL_VALUE;
+                numeric varid    = DYNAMIC_DEBUG_DATABASE.DxePrintErrorLevel,
+                    prompt       = STRING_TOKEN (STR_DD_DXE_ERROR_LEVEL),
+                    help         = STRING_TOKEN (STR_DD_PRINT_ERROR_LEVEL_HELP),
+                    flags        = DISPLAY_UINT_HEX | RESET_REQUIRED,
+                    minimum      = MIN_ERROR_LEVEL_VALUE,
+                    maximum      = MAX_ERROR_LEVEL_VALUE,
+                    step         = 1,
+                    default      = DEFAULT_DXE_ERROR_LEVEL_VALUE,
+                endnumeric;
+            endif;
+        endif;
+
+        suppressif  ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE OR 
+                   (ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE AND
+                    ideqval DYNAMIC_DEBUG_DATABASE.DxePrintSupport == DD_PHASE_LEVEL_VALUE);
+            oneof varid    = DYNAMIC_DEBUG_DATABASE.DxeModuleView,
+                prompt       = STRING_TOKEN (STR_DD_DXE_MODULE_VIEW),
+                help         = STRING_TOKEN (STR_DD_DXE_MODULE_VIEW_HELP),
+                option text = STRING_TOKEN(STR_DD_MODULE_VIEW_ALL), value=MODULE_VIEW_ALL, flags= RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DD_MODULE_VIEW_USER), value=MODULE_VIEW_USER, flags= RESET_REQUIRED;
+                default = DEFAULT_DXE_MODULE_VIEW_VALUE,
+            endoneof;
+        endif;
+
+        suppressif  ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE OR 
+                   (ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE AND
+                    ideqval DYNAMIC_DEBUG_DATABASE.PeiPrintSupport == DD_PHASE_LEVEL_VALUE) OR
+                    ideqval DYNAMIC_DEBUG_DATABASE.PeiModuleView == MODULE_VIEW_USER;
+            subtitle text = STRING_TOKEN(STR_EMPTY);
+            goto DD_CONFIG_PEI_ALL_FORM_ID,
+            prompt = STRING_TOKEN (STR_DD_CONFIG_PEI_ALL_FORM),
+            help   = STRING_TOKEN (STR_DD_CONFIG_PEI_FORM_HELP);
+        endif;
+
+        suppressif  ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE OR 
+                   (ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE AND
+                    ideqval DYNAMIC_DEBUG_DATABASE.PeiPrintSupport == DD_PHASE_LEVEL_VALUE) OR
+                    ideqval DYNAMIC_DEBUG_DATABASE.PeiModuleView == MODULE_VIEW_ALL;
+            subtitle text = STRING_TOKEN(STR_EMPTY);
+            goto DD_CONFIG_PEI_USER_FORM_ID,
+            prompt = STRING_TOKEN (STR_DD_CONFIG_PEI_USER_FORM),
+            help   = STRING_TOKEN (STR_DD_CONFIG_PEI_FORM_HELP);
+        endif;
+
+        suppressif  ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE OR 
+                   (ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE AND
+                    ideqval DYNAMIC_DEBUG_DATABASE.DxePrintSupport == DD_PHASE_LEVEL_VALUE) OR
+                    ideqval DYNAMIC_DEBUG_DATABASE.DxeModuleView == MODULE_VIEW_USER;
+            subtitle text = STRING_TOKEN(STR_EMPTY);
+            goto DD_CONFIG_DXE_ALL_FORM_ID,
+            prompt = STRING_TOKEN (STR_DD_CONFIG_DXE_ALL_FORM),
+            help   = STRING_TOKEN (STR_DD_CONFIG_DXE_FORM_HELP);
+        endif;
+
+        suppressif  ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_GLOBAL_LEVEL_VALUE OR 
+                   (ideqval DYNAMIC_DEBUG_DATABASE.GlobalPrintSupport == DD_PHASE_LEVEL_VALUE AND
+                    ideqval DYNAMIC_DEBUG_DATABASE.DxePrintSupport == DD_PHASE_LEVEL_VALUE) OR
+                    ideqval DYNAMIC_DEBUG_DATABASE.DxeModuleView == MODULE_VIEW_ALL;
+            subtitle text = STRING_TOKEN(STR_EMPTY);
+            goto DD_CONFIG_DXE_USER_FORM_ID,
+            prompt = STRING_TOKEN (STR_DD_CONFIG_DXE_USER_FORM),
+            help   = STRING_TOKEN (STR_DD_CONFIG_DXE_FORM_HELP);
+        endif;
+
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_TEXT1);
+        //subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_TEXT2);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT0);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT1);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT2);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT3);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT4);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT5);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT6);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT7);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT8);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT10);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT12);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT14);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT16);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT17);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT19);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT20);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT21);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT22);
+        subtitle text = STRING_TOKEN(STR_DD_PRINT_ERROR_LEVEL_BIT31);
+
+    endform;
+
+     form
+        formid = DD_CONFIG_PEI_ALL_FORM_ID,
+        title = STRING_TOKEN(STR_DD_CONFIG_PEI_ALL_FORM);
+
+        subtitle text = STRING_TOKEN(STR_DD_CONFIG_PEI_ALL_FORM);
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        label DD_CONFIG_PEI_ALL_FORM_LABEL_START;
+        // dynamic content here
+        ///.....
+        label DD_CONFIG_PEI_ALL_FORM_LABEL_END;
+    endform;
+
+     form
+        formid = DD_CONFIG_PEI_USER_FORM_ID,
+        title = STRING_TOKEN(STR_DD_CONFIG_PEI_USER_FORM);
+
+        subtitle text = STRING_TOKEN(STR_DD_CONFIG_PEI_USER_FORM);
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        label DD_CONFIG_PEI_USER_FORM_LABEL_START;
+        // dynamic content here
+        ///.....
+        label DD_CONFIG_PEI_USER_FORM_LABEL_END;
+    endform;
+
+     form
+        formid = DD_CONFIG_DXE_ALL_FORM_ID,
+        title = STRING_TOKEN(STR_DD_CONFIG_DXE_ALL_FORM);
+
+        subtitle text = STRING_TOKEN(STR_DD_CONFIG_DXE_ALL_FORM);
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        label DD_CONFIG_DXE_ALL_FORM_LABEL_START;
+        // dynamic content here
+        ///.....
+        label DD_CONFIG_DXE_ALL_FORM_LABEL_END;
+    endform;
+
+     form
+        formid = DD_CONFIG_DXE_USER_FORM_ID,
+        title = STRING_TOKEN(STR_DD_CONFIG_DXE_USER_FORM);
+
+        subtitle text = STRING_TOKEN(STR_DD_CONFIG_DXE_USER_FORM);
+        subtitle text = STRING_TOKEN(STR_EMPTY);
+
+        label DD_CONFIG_DXE_USER_FORM_LABEL_START;
+        // dynamic content here
+        ///.....
+        label DD_CONFIG_DXE_USER_FORM_LABEL_END;
+    endform;
+
+
+endformset;
+
+//***********************************************************************
+//***********************************************************************
+//**                                                                   **
+//**        (C)Copyright 1985-2018, American Megatrends, Inc.          **
+//**                                                                   **
+//**                       All Rights Reserved.                        **
+//**                                                                   **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+//**                                                                   **
+//**                       Phone: (770)-246-8600                       **
+//**                                                                   **
+//***********************************************************************
+//***********************************************************************

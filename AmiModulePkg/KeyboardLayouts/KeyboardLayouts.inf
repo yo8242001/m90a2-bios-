@@ -1,0 +1,35 @@
+[Defines]
+    INF_VERSION                    = 0x00010005
+    BASE_NAME                      = KeyboardLayouts
+    FILE_GUID                      = F99C0302-9256-4050-B41D-F24B87F702D2
+    MODULE_TYPE                    = DXE_DRIVER 
+    VERSION_STRING                 = 1.0
+    PI_SPECIFICATION_VERSION       = 0x0001000A
+    ENTRY_POINT                    = KeyboardLayoutsEntry
+    UEFI_HII_RESOURCE_SECTION      = TRUE
+    
+[Sources]
+    KeyboardLayouts.c
+    KeyboardLayouts.h
+    KeyboardLayoutsLanguages.uni
+    $(KEYBOARD_LAYOUT_TRANSLATIONS)
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    UefiDriverEntryPoint
+    UefiRuntimeServicesTableLib
+    UefiBootServicesTableLib
+    AmiDxeLib
+    HiiLib
+  
+[Protocols]
+    gEfiHiiDatabaseProtocolGuid
+    gBdsAllDriversConnectedProtocolGuid
+
+[Depex]
+    gEfiHiiDatabaseProtocolGuid
+

@@ -1,0 +1,25 @@
+
+TOKEN
+    Name  = "MAPPING_ID_CONFLITC_TEST_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "REPORT_MAPPING_ID_CONFLITCS_IN_FILE"
+    Value  = "1"
+    Help  = "0 is Default. 0=>Do not write the Missing/Duplicate Mapping Language strings into File 1=> Writes the Missing/Duplicate Mapping language strings into File"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+## if enable PLDM, MUST MAKE SURE 'x-AMI' in RFC_LANGUAGES
+TOKEN
+    Name  = "RFC_LANGUAGES"
+    Value  = '"$(SUPPORTED_LANGUAGES);x-AMI"'
+    Help  = "Semicolon separated list of human readable and configuration languages. The build process will strip out strings for languages that are not listed here.\Typically should be set to '$(SUPPORTED_LANGUAGES)' (Don't forget the quotes!).\If project uses configuration languages such as x-AMI, add them after $(SUPPORTED_LANGUAGES) and before the ending quote.\Do not add human readable languages here. Use SUPPORTED_LANGUAGES instead."
+    TokenType = Expression
+    TargetDSC = Yes
+End

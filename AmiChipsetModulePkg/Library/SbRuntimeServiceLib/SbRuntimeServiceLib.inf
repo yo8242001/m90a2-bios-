@@ -1,0 +1,55 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SbRuntimeServiceLib
+  MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiChipsetRuntimeServiceLib|DXE_RUNTIME_DRIVER
+  CONSTRUCTOR                    = SbRuntimeServiceLibConstructor
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+ SbRuntimeServiceLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec   
+  AmiCpuModulePkg/AmiCpuModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec 
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  Build/ChipsetReference.dec
+  
+[LibraryClasses]
+  BaseLib
+  CpuCspLib
+  AmiDxeLib
+  AmiChipsetIoLib
+  AmiSbMiscLib
+  ReportStatusCodeLib
+
+[Guids]
+  gEfiTimeVariableGuid
+  gAmiCmosBadHobGuid
+  gEfiHobListGuid
+  
+[Depex]
+  gEfiVariableArchProtocolGuid AND
+  gEfiVariableWriteArchProtocolGuid
+
+[BuildOptions] 
+  MSFT:*_*_*_CC_FLAGS = /D SB_RUNTIME_SERVICE_NON_SMM
+  GCC:*_*_*_CC_FLAGS = -D SB_RUNTIME_SERVICE_NON_SMM
+

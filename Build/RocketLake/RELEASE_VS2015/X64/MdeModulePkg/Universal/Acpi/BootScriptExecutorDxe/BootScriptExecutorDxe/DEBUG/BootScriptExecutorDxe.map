@@ -1,0 +1,444 @@
+ BootScriptExecutorDxe
+
+ Timestamp is 69fc3091 (Thu May  7 14:26:25 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000924H .text                   CODE
+ 0001:00000924 00005409H .text$mn                CODE
+ 0002:00000000 00000180H .data                   DATA
+ 0002:00000180 00000ba0H .rdata                  DATA
+ 0002:00000d20 00000d38H .bss                    DATA
+ 0002:00001a58 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000002f4H .pdata                  DATA
+ 0004:00000000 000002c0H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       AsmTransferControl         0000000000000280     BootScriptExecutorDxe:S3Asm.obj
+ 0001:00000059       AsmTransferControl32       00000000000002d9     BootScriptExecutorDxe:S3Asm.obj
+ 0001:0000005e       AsmFixAddress16            00000000000002de     BootScriptExecutorDxe:S3Asm.obj
+ 0001:00000066       AsmTransferControl16       00000000000002e6     BootScriptExecutorDxe:S3Asm.obj
+ 0001:00000083       AsmJmpAddr32               0000000000000303     BootScriptExecutorDxe:S3Asm.obj
+ 0001:00000087       PageFaultHandlerHook       0000000000000307     BootScriptExecutorDxe:S3Asm.obj
+ 0001:00000120       AsmWbinvd                  00000000000003a0     BaseLib:Wbinvd.obj
+ 0001:00000130       AsmCpuid                   00000000000003b0     BaseLib:CpuId.obj
+ 0001:00000160       AsmReadCr3                 00000000000003e0     BaseLib:ReadCr3.obj
+ 0001:00000170       AsmReadCr2                 00000000000003f0     BaseLib:ReadCr2.obj
+ 0001:00000180       AsmReadCs                  0000000000000400     BaseLib:ReadCs.obj
+ 0001:00000190       InternalX86DisablePaging64 0000000000000410     BaseLib:DisablePaging64.obj
+ 0001:00000200       InternalX86ReadIdtr        0000000000000480     BaseLib:ReadIdtr.obj
+ 0001:00000210       InternalSwitchStack        0000000000000490     BaseLib:SwitchStack.obj
+ 0001:00000220       InternalX86WriteIdtr       00000000000004a0     BaseLib:WriteIdtr.obj
+ 0001:00000230       InternalMemZeroMem         00000000000004b0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000461       CommonInterruptEntry       00000000000006e1     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000630       AsmGetTemplateAddressMap   00000000000008b0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000076e       AsmVectorNumFixup          00000000000009ee     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000780       CpuPause                   0000000000000a00     BaseLib:CpuPause.obj
+ 0001:00000790       AsmReadTsc                 0000000000000a10     BaseLib:ReadTsc.obj
+ 0001:000007a0       AsmFlushCacheLine          0000000000000a20     BaseLib:FlushCacheLine.obj
+ 0001:000007b0       AsmInvd                    0000000000000a30     BaseLib:Invd.obj
+ 0001:000007c0       AsmWriteTr                 0000000000000a40     BaseLib:WriteTr.obj
+ 0001:000007d0       EnableInterrupts           0000000000000a50     BaseLib:EnableInterrupts.obj
+ 0001:000007e0       DisableInterrupts          0000000000000a60     BaseLib:DisableInterrupts.obj
+ 0001:000007f0       InternalX86ReadGdtr        0000000000000a70     BaseLib:ReadGdtr.obj
+ 0001:00000800       InternalX86WriteGdtr       0000000000000a80     BaseLib:WriteGdtr.obj
+ 0001:00000810       AsmReadEflags              0000000000000a90     BaseLib:ReadEflags.obj
+ 0001:00000820       InternalMemCopyMem         0000000000000aa0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000860       InternalMemSetMem          0000000000000ae0     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000880       InternalMemSetMem64        0000000000000b00     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000008a0       InternalMemSetMem32        0000000000000b20     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000008c0       AsmCpuidEx                 0000000000000b40     BaseLib:CpuIdEx.obj
+ 0001:000008f0       AsmReadCr0                 0000000000000b70     BaseLib:ReadCr0.obj
+ 0001:00000900       AsmWriteCr0                0000000000000b80     BaseLib:WriteCr0.obj
+ 0001:00000910       AsmWriteCr4                0000000000000b90     BaseLib:WriteCr4.obj
+ 0001:00000920       AsmReadCr4                 0000000000000ba0     BaseLib:ReadCr4.obj
+ 0001:00000924       _ModuleEntryPoint          0000000000000ba4 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000094c       ProcessLibraryConstructorList 0000000000000bcc f   BootScriptExecutorDxe:AutoGen.obj
+ 0001:00000a1c       ProcessLibraryDestructorList 0000000000000c9c f   BootScriptExecutorDxe:AutoGen.obj
+ 0001:00000b38       ProcessModuleEntryPointList 0000000000000db8 f   BootScriptExecutorDxe:AutoGen.obj
+ 0001:00000c34       S3BootScriptExecutorEntryFunction 0000000000000eb4 f   BootScriptExecutorDxe:ScriptExecute.obj
+ 0001:00000dfc       ReadyToLockEventNotify     000000000000107c f   BootScriptExecutorDxe:ScriptExecute.obj
+ 0001:00000fbc       HookPageFaultHandler       000000000000123c f   BootScriptExecutorDxe:SetIdtEntry.obj
+ 0001:000010cc       AcquirePage                000000000000134c f   BootScriptExecutorDxe:SetIdtEntry.obj
+ 0001:00001158       PageFaultHandler           00000000000013d8 f   BootScriptExecutorDxe:SetIdtEntry.obj
+ 0001:00001258       SwitchStack                00000000000014d8 f   BaseLib:SwitchStack.obj
+ 0001:00001278       GetPiPcdProtocol           00000000000014f8 f   DxePcdLib:DxePcdLib.obj
+ 0001:000012b4       EfiGetSystemConfigurationTable 0000000000001534 f   UefiLib:UefiLib.obj
+ 0001:00001314       EfiCreateProtocolNotifyEvent 0000000000001594 f   UefiLib:UefiLib.obj
+ 0001:00001370       GetHobList                 00000000000015f0 f   DxeHobLib:HobLib.obj
+ 0001:000013a0       GetFirstGuidHob            0000000000001620 f   DxeHobLib:HobLib.obj
+ 0001:000013f0       InternalAcpiDelay          0000000000001670 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001450       MicroSecondDelay           00000000000016d0 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001484       InternalSmBusNonBlock      0000000000001704 f   BaseSmbusLib:BaseSmbusLib.obj
+ 0001:000015b0       InternalSmBusBlock         0000000000001830 f   BaseSmbusLib:BaseSmbusLib.obj
+ 0001:00001734       LockBoxGetSmmCommProtocol  00000000000019b4 f   SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0001:00001784       LockBoxGetSmmCommBuffer    0000000000001a04 f   SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0001:00001800       SaveLockBox                0000000000001a80 f   SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0001:000018f4       SetLockBoxAttributes       0000000000001b74 f   SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0001:000019c8       RestoreLockBox             0000000000001c48 f   SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0001:00001a88       S3BootScriptInternalCloseTable 0000000000001d08 f   DxeS3BootScriptLib:BootScriptSave.obj
+ 0001:00001af0       S3BootScriptEventCallBack  0000000000001d70 f   DxeS3BootScriptLib:BootScriptSave.obj
+ 0001:00001b80       S3BootScriptSmmEventCallBack 0000000000001e00 f   DxeS3BootScriptLib:BootScriptSave.obj
+ 0001:00001be0       S3BootScriptSmmAtRuntimeCallBack 0000000000001e60 f   DxeS3BootScriptLib:BootScriptSave.obj
+ 0001:00001c58       S3BootScriptLibInitialize  0000000000001ed8 f   DxeS3BootScriptLib:BootScriptSave.obj
+ 0001:00001e58       InternalSmbusExecute       00000000000020d8 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002130       BuildLoopData              00000000000023b0 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002180       ScriptIoRead               0000000000002400 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002258       ScriptIoWrite              00000000000024d8 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002370       ScriptMemoryRead           00000000000025f0 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002448       ScriptMemoryWrite          00000000000026c8 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002568       ScriptPciCfg2Read          00000000000027e8 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:000026dc       ScriptPciCfg2Write         000000000000295c f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:000028a0       BootScriptExecuteMemPoll   0000000000002b20 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002964       CheckAndOrMask             0000000000002be4 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002a14       BootScriptExecuteIoPoll    0000000000002c94 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002ae8       BootScriptPciCfgPoll       0000000000002d68 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002bb8       BootScriptPciCfg2Poll      0000000000002e38 f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00002c8c       S3BootScriptExecute        0000000000002f0c f   DxeS3BootScriptLib:BootScriptExecute.obj
+ 0001:00003250       PeCoffLoaderGetPeHeader    00000000000034d0 f   BasePeCoffLib:BasePeCoff.obj
+ 0001:0000377c       PeCoffLoaderGetImageInfo   00000000000039fc f   BasePeCoffLib:BasePeCoff.obj
+ 0001:00003ad0       PeCoffLoaderRelocateImage  0000000000003d50 f   BasePeCoffLib:BasePeCoff.obj
+ 0001:00003d90       PeCoffLoaderLoadImage      0000000000004010 f   BasePeCoffLib:BasePeCoff.obj
+ 0001:0000435c       PeCoffLoaderImageReadFromMemory 00000000000045dc f   BasePeCoffLib:BasePeCoff.obj
+ 0001:00004380       InternalImageHandleToFvHandle 0000000000004600 f   DxeServicesLib:DxeServicesLib.obj
+ 0001:000043c0       InternalGetSectionFromFv   0000000000004640 f   DxeServicesLib:DxeServicesLib.obj
+ 0001:00004440       GetSectionFromAnyFv        00000000000046c0 f   DxeServicesLib:DxeServicesLib.obj
+ 0001:0000453c       CommonExceptionHandler     00000000000047bc f   DxeCpuExceptionHandlerLib:DxeException.obj
+ 0001:0000454c       InitializeCpuExceptionHandlers 00000000000047cc f   DxeCpuExceptionHandlerLib:DxeException.obj
+ 0001:000045ec       CommonExceptionHandlerWorker 000000000000486c f   DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0001:00004898       UpdateIdtTable             0000000000004b18 f   DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0001:00004990       DumpCpuContext             0000000000004c10 f   DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0001:00004cc4       InternalPrintMessage       0000000000004f44 f   DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0001:00004d20       BasePrintLibFillBuffer     0000000000004fa0 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00004d54       BasePrintLibSPrintMarker   0000000000004fd4 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00005a20       BasePrintLibSPrint         0000000000005ca0 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00005a44       UartInitialize             0000000000005cc4 f   BaseSerialPortLib:BaseSerialPortLib.obj
+ 0001:00005b00       SerialPortWrite            0000000000005d80 f   BaseSerialPortLib:BaseSerialPortLib.obj
+ 0001:00005b4c       StrnLenS                   0000000000005dcc f   BaseLib:SafeString.obj
+ 0001:00005b78       AsciiStrnLenS              0000000000005df8 f   BaseLib:SafeString.obj
+ 0001:00005b9c       LocalApicBaseAddressMsrSupported 0000000000005e1c f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00005bd8       GetLocalApicBaseAddress    0000000000005e58 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00005c14       ReadLocalApicReg           0000000000005e94 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00005c40       GetApicMode                0000000000005ec0 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00005c78       GetApicId                  0000000000005ef8 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0002:00000000       gEfiLoadedImageProtocolGuid 0000000000005fc0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000010       gEdkiiPiSmmCommunicationRegionTableGuid 0000000000005fd0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000020       gEfiBootScriptExecutorVariableGuid 0000000000005fe0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000030       gEfiSmmCommunicationProtocolGuid 0000000000005ff0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000040       gEdkiiSmmLegacyBootProtocolGuid 0000000000006000     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000050       gEfiDxeSmmReadyToLockProtocolGuid 0000000000006010     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000060       gEdkiiSmmExitBootServicesProtocolGuid 0000000000006020     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000070       gEfiFirmwareVolume2ProtocolGuid 0000000000006030     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000080       gEfiPcdProtocolGuid        0000000000006040     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000090       gEfiBootScriptExecutorContextGuid 0000000000006050     BootScriptExecutorDxe:AutoGen.obj
+ 0002:000000a0       gEfiSmmLockBoxCommunicationGuid 0000000000006060     BootScriptExecutorDxe:AutoGen.obj
+ 0002:000000b0       gEfiMdeModulePkgTokenSpaceGuid 0000000000006070     BootScriptExecutorDxe:AutoGen.obj
+ 0002:000000c0       gEfiSmmReadyToLockProtocolGuid 0000000000006080     BootScriptExecutorDxe:AutoGen.obj
+ 0002:000000d0       gEfiHobListGuid            0000000000006090     BootScriptExecutorDxe:AutoGen.obj
+ 0002:000000e0       gEfiSmmBase2ProtocolGuid   00000000000060a0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:000000f0       gEfiDxeServicesTableGuid   00000000000060b0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000100       gEfiCallerIdGuid           00000000000060c0     BootScriptExecutorDxe:AutoGen.obj
+ 0002:00000110       mBootScriptExecutorImageGuid 00000000000060d0     BootScriptExecutorDxe:ScriptExecute.obj
+ 0002:00000120       mFrequencyHobGuid          00000000000060e0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000130       mBootScriptSmmPrivateDataGuid 00000000000060f0     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000140       mBootScriptDataBootTimeGuid 0000000000006100     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000150       mBootScriptTableBaseGuid   0000000000006110     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000160       mBootScriptDataGuid        0000000000006120     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000170       mAcpiS3Enable              0000000000006130     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000180       mDoFarReturnFlag           0000000000006140     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0002:00000188       ??_C@_0DN@OILJOCCP@?$CB?$CB?$CB?$CB?5X64?5Exception?5Type?5?9?5?$CF02x?$CI?$CF@ 0000000000006148     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000001c8       ??_C@_0BH@GDPLHCJG@ExceptionData?5?9?5?$CF016lx?$AA@ 0000000000006188     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000001e0       ??_C@_0CO@BBEHDOI@?5?5I?3?$CFx?5R?3?$CFx?5U?3?$CFx?5W?3?$CFx?5P?3?$CFx?5PK?3?$CFx@ 00000000000061a0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000210       ??_C@_01EEMJAFIK@?6?$AA@   00000000000061d0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000218       ??_C@_0CO@OABPHBNC@RIP?5?5?9?5?$CF016lx?0?5CS?5?5?9?5?$CF016lx?0?5RFL@ 00000000000061d8     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000248       ??_C@_0CL@EBCIBAPN@RAX?5?5?9?5?$CF016lx?0?5RCX?5?9?5?$CF016lx?0?5RDX@ 0000000000006208     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000278       ??_C@_0CL@NEKHLEEE@RBX?5?5?9?5?$CF016lx?0?5RSP?5?9?5?$CF016lx?0?5RBP@ 0000000000006238     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000002a8       ??_C@_0BN@KJEBEAEC@RSI?5?5?9?5?$CF016lx?0?5RDI?5?9?5?$CF016lx?6?$AA@ 0000000000006268     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000002c8       ??_C@_0CL@IAICEOHO@R8?5?5?5?9?5?$CF016lx?0?5R9?5?5?9?5?$CF016lx?0?5R10@ 0000000000006288     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000002f8       ??_C@_0CL@JAMCECPD@R11?5?5?9?5?$CF016lx?0?5R12?5?9?5?$CF016lx?0?5R13@ 00000000000062b8     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000328       ??_C@_0BN@PKAAKNBO@R14?5?5?9?5?$CF016lx?0?5R15?5?9?5?$CF016lx?6?$AA@ 00000000000062e8     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000348       ??_C@_0CL@DLLIMCBJ@DS?5?5?5?9?5?$CF016lx?0?5ES?5?5?9?5?$CF016lx?0?5FS?5@ 0000000000006308     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000378       ??_C@_0BN@EICEFBKL@GS?5?5?5?9?5?$CF016lx?0?5SS?5?5?9?5?$CF016lx?6?$AA@ 0000000000006338     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000398       ??_C@_0CL@DIOBDFLD@CR0?5?5?9?5?$CF016lx?0?5CR2?5?9?5?$CF016lx?0?5CR3@ 0000000000006358     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000003c8       ??_C@_0BN@JAPKHAJM@CR4?5?5?9?5?$CF016lx?0?5CR8?5?9?5?$CF016lx?6?$AA@ 0000000000006388     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000003e8       ??_C@_0CL@DONNALBH@DR0?5?5?9?5?$CF016lx?0?5DR1?5?9?5?$CF016lx?0?5DR2@ 00000000000063a8     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000418       ??_C@_0CL@JNPELAID@DR3?5?5?9?5?$CF016lx?0?5DR6?5?9?5?$CF016lx?0?5DR7@ 00000000000063d8     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000448       ??_C@_0CF@MGIBIPBB@GDTR?5?9?5?$CF016lx?5?$CF016lx?0?5LDTR?5?9?5?$CF01@ 0000000000006408     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000470       ??_C@_0CF@DMFPLAJK@IDTR?5?9?5?$CF016lx?5?$CF016lx?0?5?5?5TR?5?9?5?$CF01@ 0000000000006430     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:00000498       ??_C@_0BH@PFOFIBPH@FXSAVE_STATE?5?9?5?$CF016lx?6?$AA@ 0000000000006458     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0002:000004b0       mErrorCodeFlag             0000000000006470     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000004b8       ??_C@_0BD@PANICNEP@?$CDDE?5?9?5Divide?5Error?$AA@ 0000000000006478     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000004d0       ??_C@_0M@BENGJJME@?$CDDB?5?9?5Debug?$AA@ 0000000000006490     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000004e0       ??_C@_0O@PELAMGDH@NMI?5Interrupt?$AA@ 00000000000064a0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000004f0       ??_C@_0BB@ONIBFOGK@?$CDBP?5?9?5Breakpoint?$AA@ 00000000000064b0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000508       ??_C@_0P@BBLCINEF@?$CDOF?5?9?5Overflow?$AA@ 00000000000064c8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000518       ??_C@_0BL@FGFNPPKN@?$CDBR?5?9?5BOUND?5Range?5Exceeded?$AA@ 00000000000064d8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000538       ??_C@_0BF@PAJDEHLF@?$CDUD?5?9?5Invalid?5Opcode?$AA@ 00000000000064f8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000550       ??_C@_0BL@HAMCGOMD@?$CDNM?5?9?5Device?5Not?5Available?$AA@ 0000000000006510     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000570       ??_C@_0BD@POLKFCFP@?$CDDF?5?9?5Double?5Fault?$AA@ 0000000000006530     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000588       ??_C@_0BM@LFJODCLN@Coprocessor?5Segment?5Overrun?$AA@ 0000000000006548     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000005a8       ??_C@_0BC@NJGFAHLO@?$CDTS?5?9?5Invalid?5TSS?$AA@ 0000000000006568     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000005c0       ??_C@_0BK@CJDBEANG@?$CDNP?5?9?5Segment?5Not?5Present?$AA@ 0000000000006580     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000005e0       ??_C@_0BI@DKNGHJJN@?$CDSS?5?9?5Stack?5Fault?5Fault?$AA@ 00000000000065a0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000005f8       ??_C@_0BJ@OPPOMNHK@?$CDGP?5?9?5General?5Protection?$AA@ 00000000000065b8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000618       ??_C@_0BB@CJKCEJGM@?$CDPF?5?9?5Page?9Fault?$AA@ 00000000000065d8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000630       ??_C@_08NKCLJDKG@Reserved?$AA@ 00000000000065f0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000640       ??_C@_0CD@DAPDALEP@?$CDMF?5?9?5x87?5FPU?5Floating?9Point?5Err@ 0000000000006600     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000668       ??_C@_0BG@JJECJFKO@?$CDAC?5?9?5Alignment?5Check?$AA@ 0000000000006628     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000680       ??_C@_0BE@CIGFNHHH@?$CDMC?5?9?5Machine?9Check?$AA@ 0000000000006640     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000698       ??_C@_0BK@IKBNPED@?$CDXM?5?9?5SIMD?5floating?9point?$AA@ 0000000000006658     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000006b8       ??_C@_0BF@MIEADEIE@?$CDVE?5?9?5Virtualization?$AA@ 0000000000006678     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000006d0       ??_C@_0CB@LDMPFCKF@?$CDCP?5?9?5Control?5ProtectionReserved@ 0000000000006690     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:000006f8       ??_C@_0BI@HOPEKCJH@?$CDVC?5?9?5VMM?5Communication?$AA@ 00000000000066b8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000710       ??_C@_0CJ@NIJFIMND@?$CB?$CB?$CB?$CB?5Can?8t?5find?5image?5informatio@ 00000000000066d0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000740       mExceptionNameStr          0000000000006700     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000828       mExceptionReservedStr      00000000000067e8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0002:00000838       ??_C@_07PBILKAFL@Success?$AA@ 00000000000067f8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000840       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 0000000000006800     BasePrintLib:PrintLibInternal.obj
+ 0002:00000858       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 0000000000006818     BasePrintLib:PrintLibInternal.obj
+ 0002:00000870       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 0000000000006830     BasePrintLib:PrintLibInternal.obj
+ 0002:00000888       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 0000000000006848     BasePrintLib:PrintLibInternal.obj
+ 0002:000008a8       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 0000000000006868     BasePrintLib:PrintLibInternal.obj
+ 0002:000008c0       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 0000000000006880     BasePrintLib:PrintLibInternal.obj
+ 0002:000008d0       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 0000000000006890     BasePrintLib:PrintLibInternal.obj
+ 0002:000008e8       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 00000000000068a8     BasePrintLib:PrintLibInternal.obj
+ 0002:000008f8       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 00000000000068b8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000908       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 00000000000068c8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000920       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 00000000000068e0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000930       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 00000000000068f0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000940       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 0000000000006900     BasePrintLib:PrintLibInternal.obj
+ 0002:00000950       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 0000000000006910     BasePrintLib:PrintLibInternal.obj
+ 0002:00000968       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 0000000000006928     BasePrintLib:PrintLibInternal.obj
+ 0002:00000978       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 0000000000006938     BasePrintLib:PrintLibInternal.obj
+ 0002:00000988       ??_C@_08KEGAJDNN@No?5Media?$AA@ 0000000000006948     BasePrintLib:PrintLibInternal.obj
+ 0002:00000998       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 0000000000006958     BasePrintLib:PrintLibInternal.obj
+ 0002:000009a8       ??_C@_09CFCBFJND@Not?5Found?$AA@ 0000000000006968     BasePrintLib:PrintLibInternal.obj
+ 0002:000009b8       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 0000000000006978     BasePrintLib:PrintLibInternal.obj
+ 0002:000009c8       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 0000000000006988     BasePrintLib:PrintLibInternal.obj
+ 0002:000009d8       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 0000000000006998     BasePrintLib:PrintLibInternal.obj
+ 0002:000009e8       ??_C@_08PAFJCNGP@Time?5out?$AA@ 00000000000069a8     BasePrintLib:PrintLibInternal.obj
+ 0002:000009f8       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 00000000000069b8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a08       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 00000000000069c8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a18       ??_C@_07LCKDCBKK@Aborted?$AA@ 00000000000069d8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a20       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 00000000000069e0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a30       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 00000000000069f0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a40       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 0000000000006a00     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a50       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 0000000000006a10     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a68       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 0000000000006a28     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a80       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 0000000000006a40     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a90       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 0000000000006a50     BasePrintLib:PrintLibInternal.obj
+ 0002:00000aa0       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 0000000000006a60     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ab0       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 0000000000006a70     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ac0       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 0000000000006a80     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ad0       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 0000000000006a90     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ae8       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 0000000000006aa8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b00       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 0000000000006ac0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b10       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 0000000000006ad0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b20       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 0000000000006ae0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b58       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 0000000000006b18     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b68       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 0000000000006b28     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b84       ??_C@_04JIMNDDED@?$CF08X?$AA@ 0000000000006b44     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b8c       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 0000000000006b4c     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b90       ??_C@_01LIIJDEN@?$AN?$AA@  0000000000006b50     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ba0       mStatusString              0000000000006b60     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ce0       mHexStr                    0000000000006ca0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d20       mAddressEncMask            0000000000006ce0     BootScriptExecutorDxe:ScriptExecute.obj
+ 0002:00000d28       mPage1GSupport             0000000000006ce8     BootScriptExecutorDxe:ScriptExecute.obj
+ 0002:00000d30       mPageFaultIndex            0000000000006cf0     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0002:00000d38       gST                        0000000000006cf8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000d40       gBS                        0000000000006d00     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000d48       gImageHandle               0000000000006d08     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000d50       mPiPcd                     0000000000006d10     DxePcdLib:DxePcdLib.obj
+ 0002:00000d58       mHobList                   0000000000006d18     DxeHobLib:HobLib.obj
+ 0002:00000d60       mSmbusIoBase               0000000000006d20     BaseSmbusLib:BaseSmbusLib.obj
+ 0002:00000d68       mLockBoxSmmCommBuffer      0000000000006d28     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0002:00000d70       mLockBoxSmmCommProtocol    0000000000006d30     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0002:00000d78       mRegistrationSmmLegacyBoot 0000000000006d38     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000d80       mS3BootScriptTableAllocated 0000000000006d40     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000d88       mEventDxeSmmReadyToLock    0000000000006d48     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000d90       mBootScriptSmst            0000000000006d50     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000d98       mRegistrationSmmExitBootServices 0000000000006d58     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000da0       mRegistrationSmmReadyToLock 0000000000006d60     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000da8       mS3BootScriptTableSmmAllocated 0000000000006d68     DxeS3BootScriptLib:BootScriptSave.obj
+ 0002:00000db0       gDS                        0000000000006d70     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:00000dc0       mExceptionHandlerData      0000000000006d80     <common>
+ 0002:00000de0       mReservedVectorsData       0000000000006da0     <common>
+ 0002:000018e0       mExternalInterruptHandlerTable 00000000000078a0     <common>
+ 0002:000019e0       mS3BootScriptTablePtr      00000000000079a0     <common>
+ 0002:000019e8       mS3BootScriptTableSmmPtr   00000000000079a8     <common>
+ 0002:00001a00       mPageFaultUplink           00000000000079c0     <common>
+ 0002:00001a40       mPhyMask                   0000000000007a00     <common>
+ 0002:00001a48       mOriginalHandler           0000000000007a08     <common>
+ 0002:00001a50       mPageFaultBuffer           0000000000007a10     <common>
+
+ entry point at        0001:00000924
+
+ Static symbols
+
+ 0001:00000025       AsmTransferControl.0       00000000000002a5     BootScriptExecutorDxe:S3Asm.obj
+ 0001:00000054       @jmp_addr                  00000000000002d4     BootScriptExecutorDxe:S3Asm.obj
+ 0001:0000010c       PageFaultHandlerHook.1     000000000000038c     BootScriptExecutorDxe:S3Asm.obj
+ 0001:0000013f       AsmCpuid.0                 00000000000003bf     BaseLib:CpuId.obj
+ 0001:00000144       AsmCpuid.1                 00000000000003c4     BaseLib:CpuId.obj
+ 0001:0000014b       AsmCpuid.2                 00000000000003cb     BaseLib:CpuId.obj
+ 0001:00000154       AsmCpuid.3                 00000000000003d4     BaseLib:CpuId.obj
+ 0001:000001ca       InternalX86DisablePaging64.0 000000000000044a     BaseLib:DisablePaging64.obj
+ 0001:000001f1       mTransitionEnd             0000000000000471     BaseLib:DisablePaging64.obj
+ 0001:00000250       AsmIdtVectorBegin          00000000000004d0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000430       AsmIdtVectorEnd            00000000000006b0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000430       HookAfterStubHeaderBegin   00000000000006b0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000431       @VectorNum                 00000000000006b1     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000043d       JmpAbsoluteAddress         00000000000006bd     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000043f       HookAfterStubHeaderEnd     00000000000006bf     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000045b       HookAfterStubHeaderEnd.0   00000000000006db     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000047c       NoErrorCode                00000000000006fc     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000488       HasErrorCode               0000000000000708     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000556       VcDebugRegs                00000000000007d6     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000055f       DrFinish                   00000000000007df     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000604       ErrorCode                  0000000000000884     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000060c       DoReturn                   000000000000088c     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000062e       DoIret                     00000000000008ae     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000083a       InternalMemCopyMem.0       0000000000000aba     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000084a       @CopyBackward              0000000000000aca     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000853       @CopyBytes                 0000000000000ad3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000008d5       AsmCpuidEx.0               0000000000000b55     BaseLib:CpuIdEx.obj
+ 0001:000008dc       AsmCpuidEx.1               0000000000000b5c     BaseLib:CpuIdEx.obj
+ 0001:000008e3       AsmCpuidEx.2               0000000000000b63     BaseLib:CpuIdEx.obj
+ 0001:000008ec       AsmCpuidEx.3               0000000000000b6c     BaseLib:CpuIdEx.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000007ac0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000007acc     BootScriptExecutorDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessLibraryDestructorList 0000000000007ad8     BootScriptExecutorDxe:AutoGen.obj
+ 0003:00000024       $pdata$ProcessModuleEntryPointList 0000000000007ae4     BootScriptExecutorDxe:AutoGen.obj
+ 0003:00000030       $pdata$S3BootScriptExecutorEntryFunction 0000000000007af0     BootScriptExecutorDxe:ScriptExecute.obj
+ 0003:0000003c       $pdata$ReadyToLockEventNotify 0000000000007afc     BootScriptExecutorDxe:ScriptExecute.obj
+ 0003:00000048       $pdata$HookPageFaultHandler 0000000000007b08     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0003:00000054       $pdata$AcquirePage         0000000000007b14     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0003:00000060       $pdata$PageFaultHandler    0000000000007b20     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0003:0000006c       $pdata$SwitchStack         0000000000007b2c     BaseLib:SwitchStack.obj
+ 0003:00000078       $pdata$GetPiPcdProtocol    0000000000007b38     DxePcdLib:DxePcdLib.obj
+ 0003:00000084       $pdata$EfiGetSystemConfigurationTable 0000000000007b44     UefiLib:UefiLib.obj
+ 0003:00000090       $pdata$EfiCreateProtocolNotifyEvent 0000000000007b50     UefiLib:UefiLib.obj
+ 0003:0000009c       $pdata$GetHobList          0000000000007b5c     DxeHobLib:HobLib.obj
+ 0003:000000a8       $pdata$GetFirstGuidHob     0000000000007b68     DxeHobLib:HobLib.obj
+ 0003:000000b4       $pdata$InternalAcpiDelay   0000000000007b74     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000000c0       $pdata$MicroSecondDelay    0000000000007b80     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000000cc       $pdata$InternalSmBusNonBlock 0000000000007b8c     BaseSmbusLib:BaseSmbusLib.obj
+ 0003:000000d8       $pdata$InternalSmBusBlock  0000000000007b98     BaseSmbusLib:BaseSmbusLib.obj
+ 0003:000000e4       $pdata$LockBoxGetSmmCommProtocol 0000000000007ba4     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0003:000000f0       $pdata$LockBoxGetSmmCommBuffer 0000000000007bb0     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0003:000000fc       $pdata$SaveLockBox         0000000000007bbc     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0003:00000108       $pdata$SetLockBoxAttributes 0000000000007bc8     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0003:00000114       $pdata$RestoreLockBox      0000000000007bd4     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0003:00000120       $pdata$S3BootScriptInternalCloseTable 0000000000007be0     DxeS3BootScriptLib:BootScriptSave.obj
+ 0003:0000012c       $pdata$S3BootScriptEventCallBack 0000000000007bec     DxeS3BootScriptLib:BootScriptSave.obj
+ 0003:00000138       $pdata$S3BootScriptSmmEventCallBack 0000000000007bf8     DxeS3BootScriptLib:BootScriptSave.obj
+ 0003:00000144       $pdata$S3BootScriptSmmAtRuntimeCallBack 0000000000007c04     DxeS3BootScriptLib:BootScriptSave.obj
+ 0003:00000150       $pdata$S3BootScriptLibInitialize 0000000000007c10     DxeS3BootScriptLib:BootScriptSave.obj
+ 0003:0000015c       $pdata$InternalSmbusExecute 0000000000007c1c     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:00000168       $pdata$ScriptIoRead        0000000000007c28     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:00000174       $pdata$ScriptIoWrite       0000000000007c34     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:00000180       $pdata$ScriptMemoryRead    0000000000007c40     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:0000018c       $pdata$ScriptMemoryWrite   0000000000007c4c     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:00000198       $pdata$ScriptPciCfg2Read   0000000000007c58     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001a4       $pdata$ScriptPciCfg2Write  0000000000007c64     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001b0       $pdata$BootScriptExecuteMemPoll 0000000000007c70     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001bc       $pdata$BootScriptExecuteIoPoll 0000000000007c7c     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001c8       $pdata$BootScriptPciCfgPoll 0000000000007c88     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001d4       $pdata$BootScriptPciCfg2Poll 0000000000007c94     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001e0       $pdata$S3BootScriptExecute 0000000000007ca0     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0003:000001ec       $pdata$PeCoffLoaderGetPeHeader 0000000000007cac     BasePeCoffLib:BasePeCoff.obj
+ 0003:000001f8       $pdata$PeCoffLoaderGetImageInfo 0000000000007cb8     BasePeCoffLib:BasePeCoff.obj
+ 0003:00000204       $pdata$PeCoffLoaderRelocateImage 0000000000007cc4     BasePeCoffLib:BasePeCoff.obj
+ 0003:00000210       $pdata$PeCoffLoaderLoadImage 0000000000007cd0     BasePeCoffLib:BasePeCoff.obj
+ 0003:0000021c       $pdata$PeCoffLoaderImageReadFromMemory 0000000000007cdc     BasePeCoffLib:BasePeCoff.obj
+ 0003:00000228       $pdata$InternalImageHandleToFvHandle 0000000000007ce8     DxeServicesLib:DxeServicesLib.obj
+ 0003:00000234       $pdata$InternalGetSectionFromFv 0000000000007cf4     DxeServicesLib:DxeServicesLib.obj
+ 0003:00000240       $pdata$GetSectionFromAnyFv 0000000000007d00     DxeServicesLib:DxeServicesLib.obj
+ 0003:0000024c       $pdata$CommonExceptionHandler 0000000000007d0c     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0003:00000258       $pdata$InitializeCpuExceptionHandlers 0000000000007d18     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0003:00000264       $pdata$CommonExceptionHandlerWorker 0000000000007d24     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0003:00000270       $pdata$UpdateIdtTable      0000000000007d30     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0003:0000027c       $pdata$DumpCpuContext      0000000000007d3c     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000288       $pdata$InternalPrintMessage 0000000000007d48     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000294       $pdata$BasePrintLibSPrintMarker 0000000000007d54     BasePrintLib:PrintLibInternal.obj
+ 0003:000002a0       $pdata$BasePrintLibSPrint  0000000000007d60     BasePrintLib:PrintLibInternal.obj
+ 0003:000002ac       $pdata$UartInitialize      0000000000007d6c     BaseSerialPortLib:BaseSerialPortLib.obj
+ 0003:000002b8       $pdata$LocalApicBaseAddressMsrSupported 0000000000007d78     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0003:000002c4       $pdata$GetLocalApicBaseAddress 0000000000007d84     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0003:000002d0       $pdata$ReadLocalApicReg    0000000000007d90     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0003:000002dc       $pdata$GetApicMode         0000000000007d9c     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0003:000002e8       $pdata$GetApicId           0000000000007da8     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000000       $unwind$MicroSecondDelay   0000000000007dc0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000000       $unwind$S3BootScriptInternalCloseTable 0000000000007dc0     DxeS3BootScriptLib:BootScriptSave.obj
+ 0004:00000000       $unwind$LockBoxGetSmmCommProtocol 0000000000007dc0     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000007dc0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$LockBoxGetSmmCommBuffer 0000000000007dc0     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000007dc8     BootScriptExecutorDxe:AutoGen.obj
+ 0004:00000008       $unwind$AcquirePage        0000000000007dc8     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0004:00000014       $unwind$ProcessLibraryDestructorList 0000000000007dd4     BootScriptExecutorDxe:AutoGen.obj
+ 0004:00000014       $unwind$S3BootScriptEventCallBack 0000000000007dd4     DxeS3BootScriptLib:BootScriptSave.obj
+ 0004:00000014       $unwind$S3BootScriptSmmEventCallBack 0000000000007dd4     DxeS3BootScriptLib:BootScriptSave.obj
+ 0004:00000014       $unwind$S3BootScriptSmmAtRuntimeCallBack 0000000000007dd4     DxeS3BootScriptLib:BootScriptSave.obj
+ 0004:00000014       $unwind$GetLocalApicBaseAddress 0000000000007dd4     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000014       $unwind$PeCoffLoaderImageReadFromMemory 0000000000007dd4     BasePeCoffLib:BasePeCoff.obj
+ 0004:00000014       $unwind$CommonExceptionHandler 0000000000007dd4     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0004:00000014       $unwind$ReadLocalApicReg   0000000000007dd4     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000014       $unwind$GetApicMode        0000000000007dd4     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000014       $unwind$GetPiPcdProtocol   0000000000007dd4     DxePcdLib:DxePcdLib.obj
+ 0004:00000014       $unwind$GetHobList         0000000000007dd4     DxeHobLib:HobLib.obj
+ 0004:00000014       $unwind$GetFirstGuidHob    0000000000007dd4     DxeHobLib:HobLib.obj
+ 0004:0000001c       $unwind$ProcessModuleEntryPointList 0000000000007ddc     BootScriptExecutorDxe:AutoGen.obj
+ 0004:00000028       $unwind$S3BootScriptExecutorEntryFunction 0000000000007de8     BootScriptExecutorDxe:ScriptExecute.obj
+ 0004:0000003c       $unwind$ReadyToLockEventNotify 0000000000007dfc     BootScriptExecutorDxe:ScriptExecute.obj
+ 0004:00000050       $unwind$HookPageFaultHandler 0000000000007e10     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0004:0000005c       $unwind$PageFaultHandler   0000000000007e1c     BootScriptExecutorDxe:SetIdtEntry.obj
+ 0004:0000005c       $unwind$InternalAcpiDelay  0000000000007e1c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:0000006c       $unwind$SwitchStack        0000000000007e2c     BaseLib:SwitchStack.obj
+ 0004:0000006c       $unwind$EfiCreateProtocolNotifyEvent 0000000000007e2c     UefiLib:UefiLib.obj
+ 0004:00000074       $unwind$EfiGetSystemConfigurationTable 0000000000007e34     UefiLib:UefiLib.obj
+ 0004:0000007c       $unwind$InternalSmBusNonBlock 0000000000007e3c     BaseSmbusLib:BaseSmbusLib.obj
+ 0004:0000008c       $unwind$InternalSmBusBlock 0000000000007e4c     BaseSmbusLib:BaseSmbusLib.obj
+ 0004:000000a4       $unwind$SaveLockBox        0000000000007e64     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0004:000000b8       $unwind$SetLockBoxAttributes 0000000000007e78     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0004:000000c8       $unwind$RestoreLockBox     0000000000007e88     SmmLockBoxDxeLib:SmmLockBoxDxeLib.obj
+ 0004:000000d4       $unwind$S3BootScriptLibInitialize 0000000000007e94     DxeS3BootScriptLib:BootScriptSave.obj
+ 0004:000000e4       $unwind$InternalSmbusExecute 0000000000007ea4     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:000000ec       $unwind$ScriptIoRead       0000000000007eac     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:000000fc       $unwind$ScriptIoWrite      0000000000007ebc     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:0000010c       $unwind$ScriptMemoryRead   0000000000007ecc     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:0000011c       $unwind$ScriptMemoryWrite  0000000000007edc     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:00000130       $unwind$ScriptPciCfg2Read  0000000000007ef0     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:00000144       $unwind$ScriptPciCfg2Write 0000000000007f04     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:0000015c       $unwind$BootScriptExecuteMemPoll 0000000000007f1c     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:0000015c       $unwind$BootScriptExecuteIoPoll 0000000000007f1c     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:00000170       $unwind$BootScriptPciCfg2Poll 0000000000007f30     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:00000170       $unwind$BootScriptPciCfgPoll 0000000000007f30     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:00000184       $unwind$S3BootScriptExecute 0000000000007f44     DxeS3BootScriptLib:BootScriptExecute.obj
+ 0004:0000019c       $unwind$PeCoffLoaderGetPeHeader 0000000000007f5c     BasePeCoffLib:BasePeCoff.obj
+ 0004:000001b4       $unwind$PeCoffLoaderGetImageInfo 0000000000007f74     BasePeCoffLib:BasePeCoff.obj
+ 0004:000001d4       $unwind$PeCoffLoaderRelocateImage 0000000000007f94     BasePeCoffLib:BasePeCoff.obj
+ 0004:000001f0       $unwind$PeCoffLoaderLoadImage 0000000000007fb0     BasePeCoffLib:BasePeCoff.obj
+ 0004:00000208       $unwind$InternalImageHandleToFvHandle 0000000000007fc8     DxeServicesLib:DxeServicesLib.obj
+ 0004:00000210       $unwind$InternalGetSectionFromFv 0000000000007fd0     DxeServicesLib:DxeServicesLib.obj
+ 0004:00000218       $unwind$GetSectionFromAnyFv 0000000000007fd8     DxeServicesLib:DxeServicesLib.obj
+ 0004:0000022c       $unwind$InitializeCpuExceptionHandlers 0000000000007fec     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0004:00000238       $unwind$CommonExceptionHandlerWorker 0000000000007ff8     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0004:00000250       $unwind$UpdateIdtTable     0000000000008010     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0004:00000268       $unwind$DumpCpuContext     0000000000008028     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0004:00000278       $unwind$InternalPrintMessage 0000000000008038     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0004:00000280       $unwind$BasePrintLibSPrintMarker 0000000000008040     BasePrintLib:PrintLibInternal.obj
+ 0004:0000029c       $unwind$BasePrintLibSPrint 000000000000805c     BasePrintLib:PrintLibInternal.obj
+ 0004:000002a4       $unwind$UartInitialize     0000000000008064     BaseSerialPortLib:BaseSerialPortLib.obj
+ 0004:000002b0       $unwind$LocalApicBaseAddressMsrSupported 0000000000008070     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000002b8       $unwind$GetApicId          0000000000008078     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj

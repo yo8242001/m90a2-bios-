@@ -1,0 +1,128 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_RAID_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel Raid support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_RAID_PATH"
+End
+
+TOKEN
+    Name  = "RaidDriver_SUPPORT"
+    Value  = "1"
+    Help  = "Install SATA UEFI RAID driver GUID for PCH SataDriver"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RAID_DRIVER_SMM_SUPPORT"
+    Value  = "1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name = "RstPeim32"
+    File = "RstPeim32/RstPeim32.inf"
+    Package = "RocketLakeBoardPkg"
+    Arch  = "IA32"
+    ModuleTypes = "PEIM"
+    Token = "RstPeim_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name = "RaidDriver"
+    File = "RaidDriver.inf"
+    Package = "RocketLakeBoardPkg"
+    ModuleTypes = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name = "RaidDriverSmm"
+    File = "RaidDriverSmm.inf"
+    Package = "RocketLakeBoardPkg"
+    ModuleTypes = "DXE_SMM_DRIVER"
+    Token = "RAID_DRIVER_SMM_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "RstPeim32"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakeBoardPkg.RstPeim32"
+    Rule_Override  = "Compressed"
+    Token = "RstPeim_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "RaidDriver"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakeBoardPkg.RaidDriver"
+    Rule_Override = "EfiBinary"
+End
+
+FFS_FILE
+    Name  = "RaidDriverSmm"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakeBoardPkg.RaidDriverSmm"
+    Token = "RAID_DRIVER_SMM_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdRstPciExpressBaseAddress"
+    GuidSpace  = "gEfiRstTokenSpaceGuid"
+    PcdType  = "PcdsPatchableInModule"
+    DataType  = "Uint64"
+    Value  = "$(PCIEX_BASE_ADDRESS)"
+    Override  = "RocketLakeBoardPkg.RaidDriverSmm"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+    Token = "RAID_DRIVER_SMM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RstSecPeim_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RstSecPeim support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "NvmeUnlockPei_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name = "RstSecPeim"
+    File = "RstPeim32/RstSecPeim.inf"
+    Package = "RocketLakeBoardPkg"
+    Arch  = "IA32"
+    ModuleTypes = "PEIM"
+    Token = "RstSecPeim_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "RstSecPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakeBoardPkg.RstSecPeim"
+    Token = "RstSecPeim_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "RstSecPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakeBoardPkg.RstSecPeim"
+    Token = "RstSecPeim_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "NvmeUnlockPei"
+    FD_AREA = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiChipsetModulePkg.NvmeUnlockPei"
+    Token = "NvmeUnlockPei_SUPPORT" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

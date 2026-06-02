@@ -1,0 +1,144 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\LEMSecureBoot.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\LEMSecureBoot.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: LEMSecureBoot.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Security
+//**********************************************************************
+
+#ifdef SECURITY_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+    form formid = AUTO_ID(LEM_SECURE_BOOT_FORM_ID),
+    title     = STRING_TOKEN(STR_LEM_SECURE_BOOT);
+    
+        suppressif  ideqval SETUP_MODE_VAR.Value == 1;
+        text 
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(STR_SECURE_BOOT_STATUS),
+            text   = STRING_TOKEN(STR_USER_MDOE),
+            flags  = 0,
+            key    = 0;
+        endif;
+        
+        suppressif  ideqval SETUP_MODE_VAR.Value == 0;
+        text 
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(STR_SECURE_BOOT_STATUS),
+            text   = STRING_TOKEN(STR_SETUP_MDOE),
+            flags  = 0,
+            key    = 0;
+        endif;
+    
+            //
+        // Define controls to be added to the main page of the formset
+        //
+//#if defined CSM_SUPPORT && CSM_SUPPORT == 1         
+        SEPARATOR
+        grayoutif   ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT
+        OR ideqval SETUP_DATA.LEMDeviceGuard == 1
+#endif
+        ;	
+        oneof varid  = SECURE_BOOT_SETUP_VAR.SecureBootSupport,
+        questionid = AUTO_ID(LEM_SECURE_BOOT_SUPPORT_CHANGE_KEY),
+            prompt = STRING_TOKEN(STR_LEM_SECURE_BOOT),
+            help = STRING_TOKEN(STR_LEMSECURE_BOOT_HELP),
+            default = DEFAULT_SECURE_BOOT_ENABLE,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;
+        endoneof;
+        endif;
+        
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;	
+        suppressif  ideqval SETUP_MODE_VAR.Value == 1; //OR ideqval SECURE_BOOT_SETUP_VAR.DefaultKeyProvision == 1;
+            goto LEM_SECURE_BOOT_FORM_ID,
+            prompt  = STRING_TOKEN(STR_RESET_TO_SETUPMODE),
+            help    = STRING_TOKEN(STR_CHANGE_MODE_HELP),
+            flags   = INTERACTIVE | RESET_REQUIRED, key = AUTO_ID(LEM_FORCE_SETUP_KEY);
+        endif;
+        endif;
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;	
+        suppressif  ideqval SETUP_MODE_VAR.Value == 0; //AND ideqval SECURE_BOOT_SETUP_VAR.DefaultKeyProvision == 0;
+            goto LEM_SECURE_BOOT_FORM_ID,
+            prompt  = STRING_TOKEN(STR_RESTORE_FACTORY_KEY),
+            help    = STRING_TOKEN(STR_CHANGE_MODE_HELP),
+            flags   = INTERACTIVE | RESET_REQUIRED, key = AUTO_ID(LEM_FORCE_DEFAULT_KEY);
+        endif;
+        endif;
+//#endif    //#if defined CSM_SUPPORT && CSM_SUPPORT == 1
+        suppressif TRUE;//ideqval SETUP_DATA.LEM_HIDE_ITEM == 0;
+        
+        oneof varid  = SECURE_BOOT_SETUP_VAR.DefaultKeyProvision,
+            questionid = AUTO_ID(LEM_KEY_PROVISION_CHANGE_KEY),
+            prompt = STRING_TOKEN(STR_DEFAULT_KEY_PROVISION_MODE),
+            help = STRING_TOKEN(STR_KEY_PROVISION_MODE_HELP),
+     #if (defined(DEFAULT_PROVISION_SECURE_VARS) && DEFAULT_PROVISION_SECURE_VARS == 1)
+            default     = LEM_SETUP_DEFAULT_FACTORY_KEY_PROVISION1,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+            option text = STRING_TOKEN(STR_ENABLED), value = 1,  flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+     #else
+            default     = LEM_SETUP_DEFAULT_FACTORY_KEY_PROVISION2,
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED | INTERACTIVE;
+            option text = STRING_TOKEN(STR_ENABLED), value = 1,  flags = RESET_REQUIRED | INTERACTIVE;
+     #endif
+        endoneof;
+        endif;
+     
+    endform;
+#endif  //FORM_SET_FORM
+
+#endif // SECURITY_FORM_SET
+    

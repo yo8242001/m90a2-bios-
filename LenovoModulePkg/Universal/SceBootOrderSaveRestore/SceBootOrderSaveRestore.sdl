@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "SceBootOrderSaveRestore_Support"
+    Value  = "1"
+    Help  = "Main switch to enable SceBootOrderSaveRestore support in Project"
+    TokenType = Boolean
+    TargetH  = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SceBootOrderSaveRestore"
+    File  = "SceBootOrderSaveRestore.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+TOKEN
+    Name  = "SCE_BOOT_ORDER_SW_SMI_VALUE"
+    Value  = "0xE8"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name = "$(SCE_BOOT_ORDER_SW_SMI_VALUE),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End

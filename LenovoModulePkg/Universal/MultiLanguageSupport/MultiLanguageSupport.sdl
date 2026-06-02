@@ -1,0 +1,49 @@
+TOKEN
+	Name  = "MultiLanguageSupport_SUPPORT"
+	Value  = "1"
+	Help  = "DO NOT MODIFY THIS !!!"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "LEM_ADD_STRING_DIR"
+End
+
+INFComponent
+	Name  = "MultiLanguageSupport"
+	File  = "MultiLanguageSupport.inf"
+	Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "$(LEM_ADD_STRING_DIR)/MultiLanguageSupport.uni"
+    Parent  = "TSE_STRING_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_ADD_STRING_DIR)\MultiLanguageSupportTokens.c"
+    Parent  = "TSE_STRING_CONSUMERS_LIST"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "MultiLanguageSupport"
+    Instance  = "LenovoModulePkg.MultiLanguageSupport"
+End
+
+ELINK
+    Name  = "MultiLanguageSupport"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_ADD_STRING_DIR)\MultiLanguageSupport.h"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,150 @@
+TOKEN
+    Name  = "ESA_BINARY_TEMPLATE_2_SUPPORT"
+    Value  = "1"
+    Help  = "ESA Binary module Template"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   =Yes
+    Master = Yes
+End
+
+MODULE
+    Help  = "Includes EsaBinary.mak to Project"
+    File  = "EsaBinary.mak"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "Frontpage_SUPPORT"
+    Value  = "0"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Controls inclusion of the images used in ESA front page. If ESA driver is built with this token off, turn it off here as well"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "messagebox_SUPPORT"
+    Value  = "0"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Needed for message box inclusion"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "SoftkbdMgr_SUPPORT"
+    Value  = "1"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Needed for Softkbd inclusion"
+    TokenType = Boolean
+    Token = "SoftKbd_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "TseAddons_SUPPORT"
+    Value  = "1"
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Needed for TseAddons inclusion"
+    TokenType = Boolean
+End
+
+ELINK
+    Name  = "ImageDecoder"
+    Parent  = "ADDITIONAL_ESA_LibraryClasses"
+    InvokeOrder = AfterParent
+    Help  = "Include this if ESA is using Image Decoding functions from TSE"
+    Token = "TseAddons_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "ImageDecoder"
+    Instance  = "SkiaPkg.GraphicsLib"
+    ModuleTypes  = "UEFI_APPLICATION UEFI_DRIVER DXE_DRIVER"
+    Token = "TseAddons_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "EsaBin"
+    File  = "EsaBinT.inf"
+    Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "EsaBin"
+    Instance  = "SkiaPkg.EsaBin"
+End
+
+##ESA_BUILD_AS_SEPARATE_DRIVER = 1, no full TSE SUPPORT
+## Default ESA build
+
+INFComponent
+    Name  = "ESA-Gr"
+    File  = "../../Build/Esa.inf"
+    Package  = "SkiaPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Skip_Packaging = Yes
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CryptoPkg.BaseCryptLib"
+    Override  = "SkiaPkg.ESA-Gr"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "TSE_HASH_PASSWORD" "=" "1"
+    Token = "BaseCryptLib_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "EsaFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "AmiTsePkg/SkiaPkg/EsaFdfFileStatement.txt"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+End
+
+##ESA_BUILD_AS_SEPARATE_DRIVER = 0, no full TSE SUPPORT
+## ESA gets linked to TSE as a library
+
+INFComponent
+    Name  = "ESA"
+    File  = "../../Build/Esa.inf"
+    Package  = "SkiaPkg"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "Esa"
+    Instance  = "SkiaPkg.Esa"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CryptoPkg.BaseCryptLib"
+    Override  = "SkiaPkg.ESA"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    Token = "TSE_HASH_PASSWORD" "=" "1"
+    Token = "BaseCryptLib_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "Esa"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+    InvokeOrder = AfterParent
+End

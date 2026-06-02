@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "SetupLoadDefault_SAMPLE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "SetupLoadDefault_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "SETUP_LOAD_DEFAULT_SAMPLE_DIR"
+End
+
+ELINK
+    Name  = "$(SETUP_LOAD_DEFAULT_SAMPLE_DIR)/SetupLoadDefaultStoreRestore.c"
+    Parent  = "SETUP_LOAD_DEFAULT_SOURCES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OemBeforeSetupLoadDefaultList,"
+    Parent  = "BeforeSetupLoadDefaultList"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OemAfterSetupLoadDefaultList,"
+    Parent  = "AfterSetupLoadDefaultList"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,47 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+ INF_VERSION                    = 0x00010015
+ BASE_NAME                      = RecoveryControl
+ FILE_GUID                      = 2AAEBE5F-BD22-4E05-B714-1B2B2338CD6A
+ MODULE_TYPE                    = PEIM
+ VERSION_STRING                 = 1.0
+ ENTRY_POINT                    = RecoveryControlEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES             = IA32 X64
+#
+#
+
+[Sources]  
+  RecoveryControl.c
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+
+
+[LibraryClasses]
+  PeimEntryPoint
+  IoLib
+  DebugLib
+  MemoryAllocationLib
+  PeiServicesLib
+  AmiCspPcieLib
+
+[Ppis]
+  gAmiReadyForRecoveryDeviceExecutionPpiGuid
+  gAmiReadyForRstResourcePpiGuid
+
+[Depex]
+  gEfiPeiBootInRecoveryModePpiGuid AND
+  gEfiPeiMemoryDiscoveredPpiGuid
+

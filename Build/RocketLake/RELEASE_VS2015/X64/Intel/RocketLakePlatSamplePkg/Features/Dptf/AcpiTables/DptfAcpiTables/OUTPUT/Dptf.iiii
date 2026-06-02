@@ -1,0 +1,6643 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "Dptf.aml",
+  "SSDT",
+  2,
+  "DptfTb",
+  "DptfTabl",
+  0x1000
+  )
+{
+
+External(\P8XH, MethodObj)
+External(\TSOD, IntObj)
+External(\PNHM, IntObj)
+External(\TCNT, IntObj)
+External(\PWRS, IntObj)
+External(\CRTT, IntObj)
+External(\ACTT, IntObj)
+External(\PSVT, IntObj)
+External(\ATPC, IntObj)
+External(\PTPC, IntObj)
+
+External(\DPTF, IntObj) 
+External(\DCFE, IntObj) 
+
+External(\SADE, IntObj) 
+
+External(\FND1, IntObj) 
+External(\FND2, IntObj) 
+External(\FND3, IntObj) 
+External(\CFPS, IntObj) 
+
+External(\S2DE, IntObj) 
+External(\SSP2, IntObj) 
+
+External(\S3DE, IntObj) 
+External(\SSP3, IntObj) 
+
+External(\S4DE, IntObj) 
+External(\SSP4, IntObj) 
+
+External(\S5DE, IntObj) 
+External(\SSP5, IntObj) 
+
+External(\S6DE, IntObj) 
+External(\SSP6, IntObj) 
+
+External(\CHGE, IntObj) 
+External(\PWRE, IntObj) 
+External(\PPPR, IntObj) 
+
+External(\BATR, IntObj) 
+External(\IN34, IntObj) 
+
+External(\PPSZ, IntObj) 
+External(\PF00, IntObj) 
+
+External(\ODV0, IntObj) 
+External(\ODV1, IntObj) 
+External(\ODV2, IntObj) 
+External(\ODV3, IntObj) 
+External(\ODV4, IntObj) 
+External(\ODV5, IntObj) 
+
+External(\GUMA, IntObj) 
+External(\DPDS, IntObj) 
+
+External(\_TZ.ETMD, IntObj)
+External(\_TZ.TZ00, ThermalZoneObj)
+
+External(\_SB.PC00, DeviceObj)
+External(\_SB.PC00.TCPU, DeviceObj)
+External(\_SB.PC00.MC.MHBR, FieldUnitObj)
+
+External(\_SB.PC00.LPCB.H_EC, DeviceObj)
+External(\_SB.PC00.LPCB.H_EC.ECAV, IntObj)
+External(\_SB.PC00.LPCB.H_EC.ECMD, MethodObj)    
+External(\_SB.PC00.LPCB.H_EC.ECRD, MethodObj)    
+External(\_SB.PC00.LPCB.H_EC.ECWT, MethodObj)    
+External(\_SB.PC00.LPCB.H_EC.ECF2, OpRegionObj)
+
+
+
+
+External(\_SB.PC00.LPCB.H_EC.TSR1, FieldUnitObj) 
+External(\_SB.PC00.LPCB.H_EC.TSR2, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSR3, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSR4, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSR5, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSI,  FieldUnitObj)  
+External(\_SB.PC00.LPCB.H_EC.HYST, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSHT, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSLT, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.TSSR, FieldUnitObj)
+
+External(\_SB.PC00.LPCB.H_EC.PPSL, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PPSH, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PINV, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PENV, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PSTP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.CMDR, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.CFSP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.DFSP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.GFSP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.CPUP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PMAX, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PLMX, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PECH, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.CFAN, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.B1RC, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.B1FC, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.BAT1._BST, MethodObj)
+External(\_SB.PC00.LPCB.H_EC.BAT1._BIX, MethodObj)
+External(\_SB.PC00.LPCB.H_EC.BMAX, FieldUnitObj)
+
+
+
+External(\_SB.PC00.LPCB.H_EC.PWRT, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PBSS, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.VMIN, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PSOC, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.AVOL, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.ACUR, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.ARTG, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.CTYP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.BICC, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.PROP, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.AP01, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.AP02, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.AP10, FieldUnitObj)
+
+External(\_SB.PC00.LPCB.H_EC.PPWR, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.CHGR, FieldUnitObj)
+External(\_SB.PC00.LPCB.H_EC.FCHG, FieldUnitObj)
+
+External(\_SB.CPPC, FieldUnitObj)
+External(\_SB.PR00, ProcessorObj)
+External(\_SB.PR00._PSS, MethodObj)
+External(\_SB.PR00.TPSS, PkgObj)
+External(\_SB.PR00.LPSS, PkgObj)
+External(\_SB.PR00._PPC, MethodObj)
+External(\_SB.PR00._TSS, MethodObj)
+External(\_SB.CFGD, FieldUnitObj)
+External(\_SB.PR00.TSMF, PkgObj)
+External(\_SB.PR00.TSMC, PkgObj)
+External(\_SB.PR00._PTC, MethodObj)
+External(\_SB.PR00._TSD, MethodObj)
+External(\_SB.PR00._TPC, IntObj)
+External(\_SB.PR01, ProcessorObj)
+External(\_SB.PR02, ProcessorObj)
+External(\_SB.PR03, ProcessorObj)
+External(\_SB.PR04, ProcessorObj)
+External(\_SB.PR05, ProcessorObj)
+External(\_SB.PR06, ProcessorObj)
+External(\_SB.PR07, ProcessorObj)
+External(\_SB.PR08, ProcessorObj)
+External(\_SB.PR09, ProcessorObj)
+External(\_SB.PR10, ProcessorObj)
+External(\_SB.PR11, ProcessorObj)
+External(\_SB.PR12, ProcessorObj)
+External(\_SB.PR13, ProcessorObj)
+External(\_SB.PR14, ProcessorObj)
+External(\_SB.PR15, ProcessorObj)
+
+External(\_SB.CLVL, FieldUnitObj)
+External(\_SB.CBMI, FieldUnitObj)
+External(\_SB.PL10, FieldUnitObj)
+External(\_SB.PL20, FieldUnitObj)
+External(\_SB.PLW0, FieldUnitObj)
+External(\_SB.CTC0, FieldUnitObj)
+External(\_SB.TAR0, FieldUnitObj)
+External(\_SB.PL11, FieldUnitObj)
+External(\_SB.PL21, FieldUnitObj)
+External(\_SB.PLW1, FieldUnitObj)
+External(\_SB.CTC1, FieldUnitObj)
+External(\_SB.TAR1, FieldUnitObj)
+External(\_SB.PL12, FieldUnitObj)
+External(\_SB.PL22, FieldUnitObj)
+External(\_SB.PLW2, FieldUnitObj)
+External(\_SB.CTC2, FieldUnitObj)
+External(\_SB.TAR2, FieldUnitObj)
+External(\_SB.APSV, FieldUnitObj)
+External(\_SB.AAC0, FieldUnitObj)
+External(\_SB.ACRT, FieldUnitObj)
+External(\_SB.PAGD, DeviceObj)
+External(\_SB.PAGD._PUR, PkgObj)
+External(\_SB.PAGD._STA, MethodObj)
+
+External(\_SB.LBAI, DeviceObj)
+
+
+External(\_SB.OSCP, IntObj)
+
+
+External(\_SB.HIDD.HPEM, MethodObj)
+External(\_SB.SLPB, DeviceObj)
+External(HIDW, MethodObj)
+External(HIWC, MethodObj)
+
+External(\PCHE, FieldUnitObj) 
+
+External(\FANF, IntObj) 
+
+
+External(\_SB.CPID) 
+
+Name(PDPS, 1) 
+
+
+Scope(\_SB)
+{
+  
+  
+  
+  
+  Device(IETM)
+  {
+    
+    
+    
+    Name(_HID, "INTC1040")
+
+    
+    
+    
+    Method(_DSM, 0x4, Serialized, 0, {IntObj, BuffObj}, {BuffObj, IntObj, IntObj, PkgObj})
+    {
+      If(CondRefOf(HIWC)) {
+        If(HIWC(Arg0)) {
+          If(CondRefOf(HIDW)) {
+            Return (HIDW(Arg0, Arg1, Arg2, Arg3))
+          }
+        }
+      }
+      Return(Buffer(One) { 0x00 }) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+     If(LAnd(LEqual(\DPTF,1),LEqual(\IN34,1))){
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    Name (PTRP,0)  
+    Name (PSEM,0)  
+    Name (ATRP,0)  
+    Name (ASEM,0)  
+    Name (YTRP,0)  
+    Name (YSEM,0)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_OSC, 4,Serialized,,BuffObj,{BuffObj,IntObj,IntObj,BuffObj})
+    {
+
+      
+      CreateDWordField(Arg3, 0, STS1)
+
+      
+      CreateDWordField(Arg3, 4, CAP1)
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+
+      Store (1, DPDS)
+
+
+      If(LNot(LEqual(Arg1, 1)))
+      {
+        
+        
+        
+        And(STS1,0xFFFFFF00,STS1)
+        Or(STS1,0xA,STS1)
+        Return(Arg3)
+      }
+
+      If(LNot(LEqual(Arg2, 2)))
+      {
+        
+        
+        
+        And(STS1,0xFFFFFF00,STS1)
+        Or(STS1,0x2,STS1)
+        Return(Arg3)
+      }
+
+      
+      
+      
+      If(CondRefOf(\_SB.APSV)){
+        If(LEqual(PSEM,0)){
+          Store(1,PSEM)
+          Store(\_SB.APSV,PTRP)  
+        }
+      }
+      
+      
+      
+      If(CondRefOf(\_SB.AAC0)){
+        If(LEqual(ASEM,0)){
+          Store(1,ASEM)
+          Store(\_SB.AAC0,ATRP)  
+        }
+      }
+      
+      
+      
+      If(CondRefOf(\_SB.ACRT)){
+        If(LEqual(YSEM,0)){
+          Store(1,YSEM)
+          Store(\_SB.ACRT,YTRP)  
+        }
+      }
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+
+      
+      
+      
+      If(LEqual(Arg0, ToUUID ("B23BA85D-C8B7-3542-88DE-8DE2FFCFD698"))){  
+        If(Not(And(STS1, 0x01))) 
+        { 
+          If(And(CAP1, 0x1)){  
+            If(And(CAP1, 0x2)){  
+              Store(110,\_SB.AAC0)
+              Store(0, \_TZ.ETMD)  
+            } Else{  
+              Store(ATRP,\_SB.AAC0)
+              Store(1, \_TZ.ETMD)
+            }
+            If(And(CAP1,0x4)){  
+              Store(110,\_SB.APSV)
+            }Else{  
+              Store(PTRP,\_SB.APSV)
+            }
+            If(And(CAP1, 0x8)){  
+              Store(210,\_SB.ACRT)
+            }Else{  
+              Store(YTRP,\_SB.ACRT)
+            }
+          } Else{
+            Store(YTRP,\_SB.ACRT) 
+            Store(PTRP,\_SB.APSV) 
+            Store(ATRP,\_SB.AAC0) 
+            Store(1, \_TZ.ETMD)
+          }
+          
+          If(CondRefOf(\_TZ.TZ00)){
+            Notify(\_TZ.TZ00, 0x81)
+          }
+        }
+        Return(Arg3)
+      }
+
+      Return(Arg3)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(DCFG)
+    {
+      Return(\DCFE)
+    }
+
+    
+    
+    
+    
+    Name(ODVX,Package(){0,0,0,0,0,0})
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(ODVP,0,Serialized,,PkgObj)
+    {
+      Store(\ODV0,Index(ODVX,0))
+      Store(\ODV1,Index(ODVX,1))
+      Store(\ODV2,Index(ODVX,2))
+      Store(\ODV3,Index(ODVX,3))
+      Store(\ODV4,Index(ODVX,4))
+      Store(\ODV5,Index(ODVX,5))
+      Return(ODVX)
+    }
+
+  } 
+} 
+
+Scope(\_SB.PC00.LPCB.H_EC) 
+{
+  
+  
+  
+  Mutex(PATM, 0)
+
+  
+  Name (CYCE, 0)
+  
+  OperationRegion(PRT0,SystemIO,0x80,2)
+  Field(PRT0,WordAcc,Lock,Preserve)
+  {
+    P80B, 16
+  }
+  
+  Name(P80T, 0) 
+
+  Method(D8XH,2,Serialized)
+  {
+      If(LEqual(Arg0,0))    
+      {
+        Store(Or(And(P80T,0xFF00),Arg1),P80T)
+      }
+      If(LEqual(Arg0,1))    
+      {
+        Store(Or(And(P80T,0x00FF),ShiftLeft(Arg1,8)),P80T)
+      }
+      Store(P80T,P80B)
+  }
+  
+  
+  OperationRegion(HWMP, SystemIO, 0xA20, 7)                                          
+  Field(HWMP, ByteAcc, NoLock,Preserve)
+  {
+      Offset(0x05),
+      HWMI, 8,            
+      HWMD, 8             
+  }
+
+  OperationRegion(TPMP, SystemIO, 0xB2, 1)
+  Field(TPMP, ByteAcc, NoLock, Preserve) 
+  {
+      SMIL, 8,
+  }
+  
+  Method(_Q86)
+  {
+  
+      D8XH(0, 0x86)
+      D8XH(1, 0x86)
+      
+      Notify (\_SB.LBAI,0x81)
+
+  }
+  
+  Method(_Q57)
+  {   
+        D8XH(0, 0x57)
+        D8XH(1, 0x57)
+  
+        Notify (\_SB.IETM, 0xA0)
+        Store(0, CYCE)
+        Store(0, FANF)
+        While (LLess (CYCE, 5))
+        {
+            Store (\_SB.IETM.IOKV, Local4)
+            
+            
+            Store (0x18, HWMI)
+            Store (HWMD, Local2)
+            
+            Store (0x0D, HWMI)
+            Store (HWMD, Local3)
+            If (LAnd(LEqual (Local2, 0xff),LEqual (Local3, 0xff)))
+            {
+            
+                D8XH(0, 0x58)
+                D8XH(1, 0x58)
+                Store (1, \FANF)
+                
+            }Elseif(LGreater (Local2, 0x5))
+            {
+            
+                D8XH(0, 0x59)
+                D8XH(1, 0x59)
+                Store (1, \FANF)
+                
+            }Elseif(LAnd(LEqual (Local2, 0x5),LGreaterEqual(Local3, 0x46))) 
+            {
+                       
+                D8XH(0, 0x60)
+                D8XH(1, 0x60)
+                Store (1, \FANF)
+                
+            }
+            Elseif(LAnd(LEqual (Local2, 0x5),LLess(Local3, 0x46)))         
+            {
+            
+                D8XH(0, 0x61)
+                D8XH(1, 0x61)
+                Store (0, \FANF)  
+            }
+            
+            If (LNotEqual (\FANF, ODV1))
+            {           
+                D8XH(0, 0x66)
+                D8XH(1, 0x66)
+                
+                Store (\FANF, ODV1)                  
+            }           
+
+            If (LNotEqual (Local4, 0xff))  
+            {
+                If (LEqual (\FANF, 0))  
+                {
+                    Break
+                }
+            }
+            Else{
+                D8XH(0, 0x67)
+                D8XH(1, 0x67)
+                Store (\FANF, ODV1)            
+            }
+            
+            Sleep(50)
+            Increment (CYCE)
+        }
+        
+        If (LNotEqual (Local4, 0xff))  
+        {
+            
+            
+
+            
+            Store (0xff, \_SB.IETM.IOKV) 
+            
+            \_SB.IETM.GECS (0x4F, 0xff)
+        }
+        Else{
+            Store (0x1, ODV1)
+        }
+
+  	If (LNotEqual (DPDS, PDPS))  
+        { 
+  	    Store(DPDS, PDPS)
+            Store(0x91, SMIL)
+        } 
+
+        Notify(\_SB.IETM, 0x88)
+  }
+  
+  Method(_Q4E)
+  {
+  
+      D8XH(0, 0x4E)
+      D8XH(1, 0x4E)
+      
+      
+      \_SB.IETM.GECS (0x4E, 0xff)
+  }
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+
+    
+    OperationRegion(PMCA, SystemIO, 0x60, 10)
+    Field(PMCA, ByteAcc, NoLock, Preserve) {
+    Offset(0x02),
+         IO62, 8,
+    Offset(0x06),
+         IO66, 8,
+    }
+
+    Method(WCMF, 0){
+        Store(30,Local0)
+        While(Local0)
+        { 
+            Decrement(Local0)
+            If(LEqual(And(IO66,0x08), 0))
+            {
+                Break
+            }
+            Sleep(1)
+        }
+    }
+
+    Method(WIBF, 0){
+        Store(3000,Local0)
+        While(Local0)
+        { 
+            Decrement(Local0)
+            If(LEqual(And(IO66,0x02), 0))
+            {
+                Break
+            }
+            Stall(1)
+        }
+    }
+    
+    Method(WOBF, 0){
+        Store(3000,Local0)
+        While(Local0)
+        { 
+            Decrement(Local0)
+            If(LEqual(And(IO66,0x01), 0))
+            {
+                Break
+            }
+            Stall(1)
+        }
+    }
+            
+    Mutex(MECS, 0)  
+            
+    
+    
+    
+    
+    Method (GECS, 2) {
+      WIBF()
+      Acquire(MECS, 0xFFFF)
+      Store(Arg0, IO66)
+      Sleep(10)
+      WCMF()
+      If(LNotEqual(Arg1,0xff))
+      {
+          Store(Arg1, IO62)
+          Sleep(10)
+          WOBF()
+          Store(IO62, Local0)     
+      }
+      Release(MECS)
+      Return(Local0)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(KTOC,1,Serialized)
+    {
+      If(LGreater(Arg0,2732)) 
+      {
+        Return(Divide(Subtract(Arg0, 2732), 10))
+      } Else {
+        Return(0) 
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(CTOK,1,Serialized)
+    {
+      Return(Add(Multiply(Arg0,10),2732))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(C10K,1,Serialized)
+    {
+      Name(TMP1, Buffer(16) {0})
+      CreateByteField(TMP1, 0x00, TMPL)
+      CreateByteField(TMP1, 0x01, TMPH)
+
+      Add(Arg0, 2732, Local0)
+      Store(And(Local0,0xFF),TMPL)
+      Store(ShiftRight(And(Local0,0xFF00),0x8),TMPH)
+
+      ToInteger(TMP1, Local1)
+      Return(Local1)
+
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(K10C,1,Serialized)
+    {
+      If(LGreater(Arg0,2732)) 
+      {
+        Return(Subtract(Arg0, 2732))
+      } Else {
+        Return(0) 
+      }
+
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External (\_SB.PC00.LPCB.H_EC.UVTH, FieldUnitObj)
+
+Scope(\_SB.PC00.TCPU) 
+{
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\SADE,1)){
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    OperationRegion (MBAR, SystemMemory, Add(ShiftLeft(\_SB.PC00.MC.MHBR,15),0x5000), 0x1000)
+      Field (MBAR, ByteAcc, NoLock, Preserve)
+      {
+        Offset (0x930), 
+        PTDP, 15,       
+        ,      1,       
+        PMIN, 15,       
+        ,      1,       
+        PMAX, 15,       
+        ,      1,       
+        TMAX,  7,       
+        Offset (0x938), 
+        PWRU,  4,       
+        ,      4,       
+        EGYU,  5,       
+        ,      3,       
+        TIMU,  4,       
+        Offset (0x958), 
+            , 32,       
+        LPMS,  1,       
+        CTNL,  2,       
+        Offset(0x978),
+        PCTP,  8,       
+        Offset (0x998), 
+        RP0C,  8,       
+        RP1C,  8,       
+        RPNC,  8,       
+        Offset (0xF3C), 
+        TRAT,  8,       
+        Offset (0xF40), 
+        PTD1, 15,       
+        ,      1,       
+        TRA1,  8,       
+        ,      8,       
+        PMX1, 15,       
+        ,      1,       
+        PMN1, 15,       
+        Offset (0xF48), 
+        PTD2, 15,       
+        ,      1,       
+        TRA2,  8,       
+        ,      8,       
+        PMX2, 15,       
+        ,      1,       
+        PMN2, 15,       
+        Offset (0xF50), 
+        CTCL,  2,       
+        ,     29,       
+        CLCK,  1,       
+        Offset (0xF54), 
+        MNTR,  8,       
+      }
+
+    Name(XPCC,0) 
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PPCC,0,Serialized,,PkgObj)
+    {
+      If(LAnd(LEqual(XPCC,0),CondRefOf(\_SB.CBMI))){
+        Switch(ToInteger(\_SB.CBMI)){ 
+          case(0){
+            If(LAnd(LGreaterEqual(\_SB.CLVL,1),LLessEqual(\_SB.CLVL,3))){
+              CPL0() 
+              Store(1,XPCC)
+            }
+          }
+          case(1){
+            If(LOr(LEqual(\_SB.CLVL,2),LEqual(\_SB.CLVL,3))){
+              CPL1() 
+              Store(1,XPCC)
+            }
+          }
+          case(2){
+            If(LEqual(\_SB.CLVL,3)){
+              CPL2() 
+              Store(1,XPCC)
+            }
+          }
+        }
+      }
+      Return(NPCC)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Name (NPCC, Package()
+    {                          
+      2,                       
+
+      Package ()               
+      {
+        0,                     
+        35000,                 
+        45000,                 
+        28000,                 
+        32000,                 
+        1000                   
+      },
+      Package ()               
+      {
+        1,                     
+        56250,                 
+        56250,                 
+        0,                     
+        0,                     
+        1000                   
+      }
+    }) 
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(CPNU,2,Serialized,,IntObj)
+    {
+      Name(CNVT,0) 
+      Name(PPUU,0) 
+      Name(RMDR,0) 
+
+      if (LEqual(PWRU,0)) {  
+        Store(1,PPUU)
+      } else {
+        ShiftLeft(Decrement(PWRU),2,PPUU) 
+      }
+      Divide(Arg0,PPUU,RMDR,CNVT) 
+
+      if(LEqual(Arg1,0)){
+        Return(CNVT)              
+      } else {
+        Multiply(CNVT,1000,CNVT)  
+        Multiply(RMDR,1000,RMDR)  
+        Divide(RMDR,PPUU,,RMDR)   
+        Add(CNVT,RMDR,CNVT)       
+        Return(CNVT)              
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    Method(CPL0,0)
+    {
+      Store (2,Index(\_SB.PC00.TCPU.NPCC,0))                                         
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),0))                       
+      Store (125,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),1))                     
+      Store (CPNU(\_SB.PL10,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),2))       
+      Multiply (\_SB.PLW0,1000,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),3))       
+      Add (Multiply(\_SB.PLW0,1000),4000,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),4))
+      Store (PPSZ,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),5))                    
+      Store (1,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),0))                       
+      Store (CPNU(\_SB.PL20,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),1))       
+      Store (CPNU(\_SB.PL20,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),2))       
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),3))                       
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),4))                       
+      Store (PPSZ,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),5))                    
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    Method(CPL1,0)
+    {
+      Store (2,Index(\_SB.PC00.TCPU.NPCC,0))                                         
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),0))                       
+      Store (125,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),1))                     
+      Store (CPNU(\_SB.PL11,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),2))       
+      Multiply (\_SB.PLW1,1000,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),3))       
+      Add (Multiply(\_SB.PLW1,1000),4000,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),4))
+      Store (PPSZ,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),5))                    
+      Store (1,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),0))                       
+      Store (CPNU(\_SB.PL21,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),1))       
+      Store (CPNU(\_SB.PL21,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),2))       
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),3))                       
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),4))                       
+      Store (PPSZ,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),5))                    
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    Method(CPL2,0)
+    {
+      Store (2,Index(\_SB.PC00.TCPU.NPCC,0))                                         
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),0))                       
+      Store (125,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),1))                     
+      Store (CPNU(\_SB.PL12,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),2))       
+      Multiply (\_SB.PLW2,1000,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),3))       
+      Add (Multiply(\_SB.PLW2,1000),4000,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),4))
+      Store (PPSZ,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,1)),5))                    
+      Store (1,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),0))                       
+      Store (CPNU(\_SB.PL22,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),1))       
+      Store (CPNU(\_SB.PL22,1),Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),2))       
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),3))                       
+      Store (0,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),4))                       
+      Store (PPSZ,Index(DerefOf(Index(\_SB.PC00.TCPU.NPCC,2)),5))                    
+    }
+
+    Name (LSTM,0)            
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Name(_PPC,0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(SPPC,1,Serialized)
+    {
+      If (CondRefOf(\_SB.CPPC)){
+        Store(Arg0, \_SB.CPPC) 
+      }
+      Switch(ToInteger(\TCNT)){
+        Case(16){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+          Notify(\_SB.PR06, 0x80)  
+          Notify(\_SB.PR07, 0x80)  
+          Notify(\_SB.PR08, 0x80)  
+          Notify(\_SB.PR09, 0x80)  
+          Notify(\_SB.PR10, 0x80)  
+          Notify(\_SB.PR11, 0x80)  
+          Notify(\_SB.PR12, 0x80)  
+          Notify(\_SB.PR13, 0x80)  
+          Notify(\_SB.PR14, 0x80)  
+          Notify(\_SB.PR15, 0x80)  
+        }
+        Case(14){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+          Notify(\_SB.PR06, 0x80)  
+          Notify(\_SB.PR07, 0x80)  
+          Notify(\_SB.PR08, 0x80)  
+          Notify(\_SB.PR09, 0x80)  
+          Notify(\_SB.PR10, 0x80)  
+          Notify(\_SB.PR11, 0x80)  
+          Notify(\_SB.PR12, 0x80)  
+          Notify(\_SB.PR13, 0x80)  
+        }
+        Case(12){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+          Notify(\_SB.PR06, 0x80)  
+          Notify(\_SB.PR07, 0x80)  
+          Notify(\_SB.PR08, 0x80)  
+          Notify(\_SB.PR09, 0x80)  
+          Notify(\_SB.PR10, 0x80)  
+          Notify(\_SB.PR11, 0x80)  
+        }
+        Case(10){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+          Notify(\_SB.PR06, 0x80)  
+          Notify(\_SB.PR07, 0x80)  
+          Notify(\_SB.PR08, 0x80)  
+          Notify(\_SB.PR09, 0x80)  
+        }
+        Case(8){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+          Notify(\_SB.PR06, 0x80)  
+          Notify(\_SB.PR07, 0x80)  
+        }
+        Case(7){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+          Notify(\_SB.PR06, 0x80)  
+        }
+        Case(6){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+          Notify(\_SB.PR05, 0x80)  
+        }
+        Case(5){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+          Notify(\_SB.PR04, 0x80)  
+        }
+        Case(4){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+          Notify(\_SB.PR03, 0x80)  
+        }
+        Case(3){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+          Notify(\_SB.PR02, 0x80)  
+        }
+        Case(2){
+          Notify(\_SB.PR00, 0x80)  
+          Notify(\_SB.PR01, 0x80)  
+        }
+        Default{
+          Notify(\_SB.PR00, 0x80)  
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(SPUR,1,,,IntObj)
+    {
+      If(LLessEqual(Arg0,\TCNT)){ 
+        If(LEqual(\_SB.PAGD._STA, 0x0F)){ 
+          Store(Arg0, Index(\_SB.PAGD._PUR, 1))
+          Notify (\_SB.PAGD, 0x80)
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PCCC,0,Serialized,,PkgObj)
+    {
+      Store (1,Index(PCCX,0))  
+      Switch(ToInteger(CPNU(PTDP,0))){    
+        case(57){
+          Store (43000,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (95000,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+        case(47){
+          Store (39000,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (85000,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+        case(37){
+          Store (29000,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (55000,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+        case(25){
+          Store (16000,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (32000,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+        case(15){
+          Store (14000,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (32000,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+        case(11){
+          Store (14000,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (25000,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+        Default{ 
+          Store (0xFF,Index(DerefOf(Index(PCCX,1)),0))       
+          Store (0xFF,Index(DerefOf(Index(PCCX,1)),1))       
+        }
+      } 
+
+      Return(PCCX)
+    } 
+
+    
+    
+    
+    
+    Name (PCCX, Package()
+    {
+      0x80000000,       
+
+      Package ()
+      {
+        0x80000000,     
+        0x80000000      
+      }
+    }) 
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Name(KEFF, Package()
+    {
+      
+      Package () {444, 0},
+      Package () {463, 39},
+      Package () {481, 75},
+      Package () {499, 108},
+      Package () {518, 139},
+      Package () {536, 168},
+      Package () {554, 195},
+      Package () {573, 221},
+      Package () {591, 244},
+      Package () {609, 267},
+      Package () {628, 287},
+      Package () {812, 445},
+      Package () {983, 551},
+      Package () {1163, 621},
+      Package () {1342, 673},
+      Package () {1527, 710},
+      Package () {1704, 742},
+      Package () {1885, 767},
+      Package () {2072, 785},
+      Package () {2255, 802},
+      Package () {6044, 897},
+      Package () {11740, 924},
+      Package () {17576, 926},
+      Package () {23605, 919},
+      Package () {29821, 909},
+      Package () {36223, 898},
+      Package () {42856, 886},
+      Package () {49723, 873},
+      Package () {56870, 858},
+      Package () {64380, 842}
+    })
+
+    Name (CEUP, Package()
+    {
+      0x80000000,
+      0x80000000,
+      0x80000000,
+      0x80000000,
+      0x80000000,
+      0x80000000
+    })
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    Method(TMPX,0,Serialized)
+
+    {
+      Return((\_SB.IETM.CTOK(PCTP)))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_DTI, 1)
+    {
+      Store(Arg0,LSTM)
+      Notify(\_SB.PC00.TCPU, 0x91) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_NTT, 0)
+    {
+      Return(2782)  
+    }
+
+    Name(PTYP, 0x00)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSS,,,,PkgObj)
+    {
+      If(CondRefOf(\_SB.PR00._PSS))
+      { 
+        Return(\_SB.PR00._PSS())
+      } Else {
+        Return(Package()
+          {
+            Package(){0,0,0,0,0,0},
+            Package(){0,0,0,0,0,0}
+          }
+        )
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSS,)
+    {
+      If(CondRefOf(\_SB.PR00._TSS))
+      { 
+        Return(\_SB.PR00._TSS())
+      } Else {
+        Return(Package()
+          {
+            Package(){1,0,0,0,0}
+          }
+        )
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TPC)
+    {
+      If(CondRefOf(\_SB.PR00._TPC))
+      { 
+        Return(\_SB.PR00._TPC)
+      } Else {
+        Return(0)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PTC,,,,PkgObj)
+    {
+      If(LAnd(CondRefOf(\PF00),LNotEqual(\PF00,0x80000000))) 
+      {
+        If(And(\PF00, 0x0004)) { 
+          Return(Package() {
+          ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},
+          ResourceTemplate(){Register(FFixedHW, 0, 0, 0)} }) 
+        } Else {
+          Return(Package() {
+          ResourceTemplate(){Register(SystemIO, 5, 0, 0x1810)},
+          ResourceTemplate(){Register(SystemIO, 5, 0, 0x1810)} }) 
+        }
+      } Else {
+        Return(Package() {
+        ResourceTemplate(){Register(FFixedHW, 0, 0, 0)},
+        ResourceTemplate(){Register(FFixedHW, 0, 0, 0)} }) 
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSD,)
+    {
+      If(CondRefOf(\_SB.PR00._TSD))
+      { 
+        Return(\_SB.PR00._TSD())
+      } Else {
+        Return(Package()
+          {
+            Package(){5,0,0,0xFC,0}
+          }
+        )
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TDL)
+    {
+      If(LAnd(CondRefOf(\_SB.PR00._TSS),CondRefOf(\_SB.CFGD)))
+      { 
+        If(And(\_SB.CFGD, 0x00002000))
+        {
+          Return(Subtract(SizeOf(\_SB.PR00.TSMF),1))
+        } Else {
+          Return(Subtract(SizeOf(\_SB.PR00.TSMC),1))
+        }
+      } Else {
+        Return(0)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PDL)
+    {
+      If(CondRefOf(\_SB.PR00._PSS))
+      { 
+        
+        
+        
+        If(And(\_SB.OSCP, 0x0400))
+        {
+          Return(Subtract(SizeOf(\_SB.PR00.TPSS),1))
+        } Else {
+          Return(Subtract(SizeOf(\_SB.PR00.LPSS),1))
+        }
+      } Else {
+        Return(0)
+      }
+    }
+
+    
+    Name (TJMX,110)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSP,0,Serialized)
+    {
+      
+      Return(0)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC0,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(TJMX),Local1) 
+      Subtract(Local1, 10, Local1)       
+
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC1,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(TJMX),Local1) 
+      Subtract(Local1, 30, Local1)       
+
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    Method(_AC2,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(TJMX),Local1) 
+      Subtract(Local1, 40, Local1)       
+
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    Method(_AC3,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(TJMX),Local1) 
+      Subtract(Local1, 55, Local1)       
+
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    Method(_AC4,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(TJMX),Local1) 
+      Subtract(Local1, 70, Local1)       
+
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSV,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(TJMX)) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CRT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(TJMX))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CR3,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(TJMX))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_HOT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(TJMX))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(UVTH,1,Serialized)
+    {
+      If (LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+      {
+        Store (Arg0, Local0)
+        \_SB.PC00.LPCB.H_EC.ECWT (Arg0, RefOf(\_SB.PC00.LPCB.H_EC.UVTH)) 
+        \_SB.PC00.LPCB.H_EC.ECMD (0x17)
+      }
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+   Name (CTSP, Package ()
+    {
+    
+    
+    
+      ToUUID("E145970A-E4C1-4d73-900E-C9C5A69DD067")
+    })
+}
+
+Scope(\_SB.PC00.TCPU)
+{
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(TDPL,0,Serialized,,PkgObj)
+    {
+        Name(AAAA,0) 
+        Name(BBBB,0) 
+        Name(CCCC,0) 
+
+        Store(CTNL, Local0)  
+        If(LOr(LEqual(Local0,1),LEqual(Local0,2))){ 
+          Store(\_SB.CLVL,Local0)  
+        }
+        Else{
+          Return(Package (){0}) 
+        }
+
+        If(LEqual(CLCK,1)){  
+          Store(1,Local0)
+        }
+
+        Store(CPNU(\_SB.PL10,1),AAAA)  
+        Store(CPNU(\_SB.PL11,1),BBBB)  
+        Store(CPNU(\_SB.PL12,1),CCCC)  
+
+        
+        
+        
+        Name (TMP1, Package (1){
+            Package (){0x80000000,0x80000000,0x80000000,0x80000000,0x80000000}
+        })
+        Name (TMP2, Package (2){
+            Package (){0x80000000,0x80000000,0x80000000,0x80000000,0x80000000},
+            Package (){0x80000000,0x80000000,0x80000000,0x80000000,0x80000000}
+        })
+        Name (TMP3, Package (3){
+            Package (){0x80000000,0x80000000,0x80000000,0x80000000,0x80000000},
+            Package (){0x80000000,0x80000000,0x80000000,0x80000000,0x80000000},
+            Package (){0x80000000,0x80000000,0x80000000,0x80000000,0x80000000}
+        })
+
+        
+        
+        
+        If(LEqual(Local0,3)){
+          If (LGreater(AAAA,BBBB)){
+            If (LGreater(AAAA,CCCC)){
+              If (LGreater(BBBB,CCCC)){
+                
+                Store(0,Local3)
+                Store(0,LEV0)
+                Store(1,Local4)
+                Store(1,LEV1)
+                Store(2,Local5)
+                Store(2,LEV2)
+                }Else{
+                
+                Store(0,Local3)
+                Store(0,LEV0)
+                Store(1,Local5)
+                Store(2,LEV1)
+                Store(2,Local4)
+                Store(1,LEV2)
+              }
+            }Else{
+              
+              Store(0,Local5)
+              Store(2,LEV0)
+              Store(1,Local3)
+              Store(0,LEV1)
+              Store(2,Local4)
+              Store(1,LEV2)
+            }
+          }Else{  
+            If(LGreater(BBBB,CCCC)){
+              If(LGreater(AAAA,CCCC)){
+                
+                Store(0,Local4)
+                Store(1,LEV0)
+                Store(1,Local3)
+                Store(0,LEV1)
+                Store(2,Local5)
+                Store(2,LEV2)
+              }Else{
+                
+                Store(0,Local4)
+                Store(1,LEV0)
+                Store(1,Local5)
+                Store(2,LEV1)
+                Store(2,Local3)
+                Store(0,LEV2)
+              }
+            }Else{
+              
+              Store(0,Local5)
+              Store(2,LEV0)
+              Store(1,Local4)
+              Store(1,LEV1)
+              Store(2,Local3)
+              Store(0,LEV2)
+            }
+          }
+
+          
+          Store(Add(\_SB.TAR0,1),Local1)
+          Multiply(Local1,100,Local2)
+          Store(AAAA,Index(DeRefOf(Index(TMP3, Local3)),0))
+          Store(Local2,Index(DeRefOf(Index(TMP3, Local3)),1))
+          Store(\_SB.CTC0,Index(DeRefOf(Index(TMP3, Local3)),2))
+          Store(Local1,Index(DeRefOf(Index(TMP3, Local3)),3))
+          Store(0,Index(DeRefOf(Index(TMP3, Local3)),4))
+
+          
+          Store(Add(\_SB.TAR1,1),Local1)
+          Multiply(Local1,100,Local2)
+          Store(BBBB,Index(DeRefOf(Index(TMP3, Local4)),0))
+          Store(Local2,Index(DeRefOf(Index(TMP3, Local4)),1))
+          Store(\_SB.CTC1,Index(DeRefOf(Index(TMP3, Local4)),2))
+          Store(Local1,Index(DeRefOf(Index(TMP3, Local4)),3))
+          Store(0,Index(DeRefOf(Index(TMP3, Local4)),4))
+
+          
+          Store(Add(\_SB.TAR2,1),Local1)
+          Multiply(Local1,100,Local2)
+          Store(CCCC,Index(DeRefOf(Index(TMP3, Local5)),0))
+          Store(Local2,Index(DeRefOf(Index(TMP3, Local5)),1))
+          Store(\_SB.CTC2,Index(DeRefOf(Index(TMP3, Local5)),2))
+          Store(Local1,Index(DeRefOf(Index(TMP3, Local5)),3))
+          Store(0,Index(DeRefOf(Index(TMP3, Local5)),4))
+
+          Return(TMP3)
+        }
+
+        
+        
+        
+        If(LEqual(Local0,2)){
+          If(LGreater(AAAA,BBBB)){
+            Store(0,Local3) 
+            Store(1,Local4) 
+            Store(0,LEV0)
+            Store(1,LEV1)
+            Store(0,LEV2) 
+          }Else{
+            Store(0,Local4) 
+            Store(1,Local3) 
+            Store(1,LEV0)
+            Store(0,LEV1)
+            Store(0,LEV2) 
+          }
+
+          
+          Store(Add(\_SB.TAR0,1),Local1)
+          Multiply(Local1,100,Local2)
+          Store(AAAA,Index(DeRefOf(Index(TMP2, Local3)),0))
+          Store(Local2,Index(DeRefOf(Index(TMP2, Local3)),1))
+          Store(\_SB.CTC0,Index(DeRefOf(Index(TMP2, Local3)),2))
+          Store(Local1,Index(DeRefOf(Index(TMP2, Local3)),3))
+          Store(0,Index(DeRefOf(Index(TMP2, Local3)),4))
+
+          
+          Store(Add(\_SB.TAR1,1),Local1)
+          Multiply(Local1,100,Local2)
+          Store(BBBB,Index(DeRefOf(Index(TMP2, Local4)),0))
+          Store(Local2,Index(DeRefOf(Index(TMP2, Local4)),1))
+          Store(\_SB.CTC1,Index(DeRefOf(Index(TMP2, Local4)),2))
+          Store(Local1,Index(DeRefOf(Index(TMP2, Local4)),3))
+          Store(0,Index(DeRefOf(Index(TMP2, Local4)),4))
+
+          Return(TMP2)
+        }
+
+        
+        
+        
+        If(LEqual(Local0,1)){
+          Switch(ToInteger(\_SB.CBMI)){
+            case(0){
+              
+              Store(Add(\_SB.TAR0,1),Local1)
+              Multiply(Local1,100,Local2)
+              Store(AAAA,Index(DeRefOf(Index(TMP1, 0)),0))
+              Store(Local2,Index(DeRefOf(Index(TMP1, 0)),1))
+              Store(\_SB.CTC0,Index(DeRefOf(Index(TMP1, 0)),2))
+              Store(Local1,Index(DeRefOf(Index(TMP1, 0)),3))
+              Store(0,Index(DeRefOf(Index(TMP1, 0)),4))
+              Store(0,LEV0)
+              Store(0,LEV1)
+              Store(0,LEV2)
+            }
+
+            case(1){
+              
+              Store(Add(\_SB.TAR1,1),Local1)
+              Multiply(Local1,100,Local2)
+              Store(BBBB,Index(DeRefOf(Index(TMP1, 0)),0))
+              Store(Local2,Index(DeRefOf(Index(TMP1, 0)),1))
+              Store(\_SB.CTC1,Index(DeRefOf(Index(TMP1, 0)),2))
+              Store(Local1,Index(DeRefOf(Index(TMP1, 0)),3))
+              Store(0,Index(DeRefOf(Index(TMP1, 0)),4))
+              Store(1,LEV0)
+              Store(1,LEV1)
+              Store(1,LEV2)
+            }
+
+            case(2){
+              
+              Store(Add(\_SB.TAR2,1),Local1)
+              Multiply(Local1,100,Local2)
+              Store(CCCC,Index(DeRefOf(Index(TMP1, 0)),0))
+              Store(Local2,Index(DeRefOf(Index(TMP1, 0)),1))
+              Store(\_SB.CTC2,Index(DeRefOf(Index(TMP1, 0)),2))
+              Store(Local1,Index(DeRefOf(Index(TMP1, 0)),3))
+              Store(0,Index(DeRefOf(Index(TMP1, 0)),4))
+              Store(2,LEV0)
+              Store(2,LEV1)
+              Store(2,LEV2)
+            }
+          }
+
+          Return(TMP1)
+        }
+
+        Return(0) 
+    } 
+
+    
+    
+    
+    Name(MAXT,0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(TDPC)  
+    {
+      Return(MAXT)    
+    }
+
+    Name(LEV0,0)
+    Name(LEV1,0)
+    Name(LEV2,0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(STDP,1,Serialized)
+    {
+      If (LGreaterEqual(Arg0,\_SB.CLVL)){ 
+        Return() 
+      }
+
+      
+      
+      
+      Switch (ToInteger(Arg0)){
+        Case (0) {
+          Store(LEV0,Local0)
+        }
+        Case (1) {
+          Store(LEV1,Local0)
+        }
+        Case (2) {
+          Store(LEV2,Local0)
+        }
+      }
+
+      Switch (ToInteger(Local0)){
+        Case (0) {
+          CPL0() 
+        }
+        Case (1) {
+          CPL1() 
+        }
+        Case (2) {
+          CPL2() 
+        }
+      }
+
+      Notify (\_SB.PC00.TCPU, 0x83)    
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.PC00.LPCB.H_EC)
+{
+
+  Device(TFN1)
+  {
+    Name(_HID, "INTC1044")  
+    Name(_UID, "TFN1")
+    Name(_STR, Unicode ("Fan 1"))
+    Name(PTYP, 0x04)
+
+    Name(FON, 1) 
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(FND1,1)){
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FIF)
+    {
+        Return (Package (){
+        0,                            
+        1,                            
+        2,                            
+        0                             
+        })
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FPS,,,,PkgObj)
+    {
+        Return (Package()
+        {
+          0,    
+          
+          Package(){100,      0xFFFFFFFF,   12000,  500,        5000},
+          Package(){ 95,      0xFFFFFFFF,   11600,  475,        4750},
+          Package(){ 90,      0xFFFFFFFF,   11200,  450,        4500},
+          Package(){ 85,      0xFFFFFFFF,   10500,  425,        4250},
+          Package(){ 80,      0xFFFFFFFF,    9800,  400,        4000},
+          Package(){ 70,      0xFFFFFFFF,    9300,  350,        3500},
+          Package(){ 60,      0xFFFFFFFF,    7400,  300,        3000},
+          Package(){ 50,      0xFFFFFFFF,    6300,  250,        2500},
+          Package(){ 40,      0xFFFFFFFF,    5100,  200,        2000},
+          Package(){ 30,      0xFFFFFFFF,    3800,  150,        1500},
+          Package(){ 25,      0xFFFFFFFF,    3200,  125,        1250},
+          Package(){  0,      0xFFFFFFFF,       0,    0,           0} 
+        })
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FSL,1,Serialized)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        If(LNot(LEqual(Arg0,\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)))))
+        { 
+          \_SB.PC00.LPCB.H_EC.ECWT(CFPS, RefOf(\_SB.PC00.LPCB.H_EC.PPSL))
+          \_SB.PC00.LPCB.H_EC.ECWT(0, RefOf(\_SB.PC00.LPCB.H_EC.PPSH))
+          \_SB.PC00.LPCB.H_EC.ECWT(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), RefOf(\_SB.PC00.LPCB.H_EC.PINV))
+          \_SB.PC00.LPCB.H_EC.ECWT(Arg0, RefOf(\_SB.PC00.LPCB.H_EC.PENV))
+          \_SB.PC00.LPCB.H_EC.ECWT(100, RefOf(\_SB.PC00.LPCB.H_EC.PSTP))
+          \_SB.PC00.LPCB.H_EC.ECMD(0x1a)      
+        }
+      }
+    }
+
+    Name(TFST, Package()
+    {
+        0,          
+        0xFFFFFFFF, 
+        0xFFFFFFFF  
+    })
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FST,0,Serialized,,PkgObj)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), Index(TFST, 1))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.CFSP)), Index(TFST, 2))
+      }
+      Return(TFST)
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.PC00.LPCB.H_EC)
+{
+
+  Device(TFN2)
+  {
+    Name(_HID, EISAID("INT3404"))  
+    Name(_UID, "TFN2")
+    Name(_STR, Unicode ("DDR Fan"))
+    Name(PTYP, 0x04)
+
+    Name(FON, 1) 
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(FND2,1)){
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FIF)
+    {
+        Return (Package (){
+        0,                            
+        1,                            
+        2,                            
+        0                             
+        })
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FPS,,,,PkgObj)
+    {
+        Return (Package()
+        {
+          0,    
+          
+          Package(){100,      0xFFFFFFFF,   12000,  500,        5000},
+          Package(){ 95,      0xFFFFFFFF,   11600,  475,        4750},
+          Package(){ 90,      0xFFFFFFFF,   11200,  450,        4500},
+          Package(){ 85,      0xFFFFFFFF,   10500,  425,        4250},
+          Package(){ 80,      0xFFFFFFFF,    9800,  400,        4000},
+          Package(){ 70,      0xFFFFFFFF,    9300,  350,        3500},
+          Package(){ 60,      0xFFFFFFFF,    7400,  300,        3000},
+          Package(){ 50,      0xFFFFFFFF,    6300,  250,        2500},
+          Package(){ 40,      0xFFFFFFFF,    5100,  200,        2000},
+          Package(){ 30,      0xFFFFFFFF,    3800,  150,        1500},
+          Package(){ 25,      0xFFFFFFFF,    3200,  125,        1250},
+          Package(){  0,      0xFFFFFFFF,       0,    0,           0} 
+        })
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FSL,1,Serialized)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        If(LNot(LEqual(Arg0,\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)))))
+        { 
+          \_SB.PC00.LPCB.H_EC.ECWT(7, RefOf(\_SB.PC00.LPCB.H_EC.PPSL))
+          \_SB.PC00.LPCB.H_EC.ECWT(0, RefOf(\_SB.PC00.LPCB.H_EC.PPSH))
+          \_SB.PC00.LPCB.H_EC.ECWT(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), RefOf(\_SB.PC00.LPCB.H_EC.PINV))
+          \_SB.PC00.LPCB.H_EC.ECWT(Arg0, RefOf(\_SB.PC00.LPCB.H_EC.PENV))
+          \_SB.PC00.LPCB.H_EC.ECWT(100, RefOf(\_SB.PC00.LPCB.H_EC.PSTP))
+          \_SB.PC00.LPCB.H_EC.ECMD(0x1a)      
+        }
+      }
+    }
+
+    Name(TFST, Package()
+    {
+        0,          
+        0xFFFFFFFF, 
+        0xFFFFFFFF  
+    })
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FST,0,Serialized,,PkgObj)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), Index(TFST, 1))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.DFSP)), Index(TFST, 2))
+      }
+      Return(TFST)
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.PC00.LPCB.H_EC)
+{
+
+  Device(TFN3)
+  {
+    Name(_HID, EISAID("INT3404"))  
+    Name(_UID, "TFN3")
+    Name(_STR, Unicode ("GFX Fan"))
+    Name(PTYP, 0x04)
+
+    Name(FON, 1) 
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(FND3,1)){
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FIF)
+    {
+        Return (Package (){
+        0,                            
+        1,                            
+        2,                            
+        0                             
+        })
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FPS,,,,PkgObj)
+    {
+        Return (Package()
+        {
+          0,    
+          
+          Package(){100,      0xFFFFFFFF,   12000,  500,        5000},
+          Package(){ 95,      0xFFFFFFFF,   11600,  475,        4750},
+          Package(){ 90,      0xFFFFFFFF,   11200,  450,        4500},
+          Package(){ 85,      0xFFFFFFFF,   10500,  425,        4250},
+          Package(){ 80,      0xFFFFFFFF,    9800,  400,        4000},
+          Package(){ 70,      0xFFFFFFFF,    9300,  350,        3500},
+          Package(){ 60,      0xFFFFFFFF,    7400,  300,        3000},
+          Package(){ 50,      0xFFFFFFFF,    6300,  250,        2500},
+          Package(){ 40,      0xFFFFFFFF,    5100,  200,        2000},
+          Package(){ 30,      0xFFFFFFFF,    3800,  150,        1500},
+          Package(){ 25,      0xFFFFFFFF,    3200,  125,        1250},
+          Package(){  0,      0xFFFFFFFF,       0,    0,           0} 
+        })
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FSL,1,Serialized)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        If(LNot(LEqual(Arg0,\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)))))
+        { 
+          \_SB.PC00.LPCB.H_EC.ECWT(4, RefOf(\_SB.PC00.LPCB.H_EC.PPSL))
+          \_SB.PC00.LPCB.H_EC.ECWT(0, RefOf(\_SB.PC00.LPCB.H_EC.PPSH))
+          \_SB.PC00.LPCB.H_EC.ECWT(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), RefOf(\_SB.PC00.LPCB.H_EC.PINV))
+          \_SB.PC00.LPCB.H_EC.ECWT(Arg0, RefOf(\_SB.PC00.LPCB.H_EC.PENV))
+          \_SB.PC00.LPCB.H_EC.ECWT(100, RefOf(\_SB.PC00.LPCB.H_EC.PSTP))
+          \_SB.PC00.LPCB.H_EC.ECMD(0x1a)      
+        }
+      }
+    }
+
+    Name(TFST, Package()
+    {
+        0,          
+        0xFFFFFFFF, 
+        0xFFFFFFFF  
+    })
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_FST,0,Serialized,,PkgObj)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PENV)), Index(TFST, 1))
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.GFSP)), Index(TFST, 2))
+      }
+      Return(TFST)
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.PC00.LPCB.H_EC)
+{
+
+  Device(CHRG)  
+  {
+    Name(_HID, "INTC1043")
+    Name(_UID, "CHRG")
+    Name(_STR, Unicode ("Charger"))
+    Name(PTYP, 0x0B)
+
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\CHGE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    Name(PSSS, 0) 
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Name (PPS1, Package()
+    {
+      Package ()     
+      {
+        100,         
+        0,           
+        0,           
+        0,           
+        0,           
+        3500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        85,          
+        0,           
+        0,           
+        0,           
+        1,           
+        3000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        71,          
+        0,           
+        0,           
+        0,           
+        2,           
+        2500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        57,          
+        0,           
+        0,           
+        0,           
+        3,           
+        2000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        42,          
+        0,           
+        0,           
+        0,           
+        4,           
+        1500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        28,          
+        0,           
+        0,           
+        0,           
+        5,           
+        1000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        14,          
+        0,           
+        0,           
+        0,           
+        6,           
+        500,         
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        0,           
+        0,           
+        0,           
+        0,           
+        7,           
+        0,           
+        "MilliAmps", 
+        0            
+      }
+    })
+
+    Name (PPS2, Package()  
+    {
+      Package ()     
+      {
+        100,         
+        0,           
+        0,           
+        0,           
+        0,           
+        4500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        88,          
+        0,           
+        0,           
+        0,           
+        1,           
+        4000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        77,          
+        0,           
+        0,           
+        0,           
+        2,           
+        3500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        66,          
+        0,           
+        0,           
+        0,           
+        3,           
+        3000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        55,          
+        0,           
+        0,           
+        0,           
+        4,           
+        2500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        44,          
+        0,           
+        0,           
+        0,           
+        5,           
+        2000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        33,          
+        0,           
+        0,           
+        0,           
+        6,           
+        1500,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        22,          
+        0,           
+        0,           
+        0,           
+        7,           
+        1000,        
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        11,          
+        0,           
+        0,           
+        0,           
+        8,           
+        500,         
+        "MilliAmps", 
+        0            
+      },
+      Package ()     
+      {
+        0,           
+        0,           
+        0,           
+        0,           
+        9,           
+        0,           
+        "MilliAmps", 
+        0            
+      }
+    })
+
+    Method(PPSS, 0, Serialized, ,PkgObj)
+    {
+      If (LEqual(ECRD(RefOf(FCHG)), 1)) { 
+        Return (PPS2)
+      } Else {
+        Return (PPS1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PCAL, 0, Serialized)
+    {
+      If (LEqual(ECRD(RefOf(FCHG)), 1)) { 
+        Store(SizeOf(PPS2), PSSS)
+      } Else {
+        Store(SizeOf(PPS1), PSSS)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PPPC, 0)
+    {
+      PCAL() 
+      If (\PWRS) { 
+        Return(0)
+      } Else {
+        Return(Subtract(PSSS,1))
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(SPPC,1,Serialized)
+    {
+      PCAL() 
+
+      
+      If (LLessEqual(ToInteger(Arg0), Subtract(PSSS, 1))) { 
+        If (LEqual(ECRD(RefOf(FCHG)), 1)) { 
+          Store(DeRefOf(Index(DeRefOf(Index(PPS2,Arg0)),5)),Local1) 
+        } Else {
+          Store(DeRefOf(Index(DeRefOf(Index(PPS1,Arg0)),5)),Local1) 
+        }
+        \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.CHGR)) 
+        \_SB.PC00.LPCB.H_EC.ECMD(0x37) 
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PPDL, 0)
+    {
+      PCAL() 
+      Return(Subtract(PSSS,1))
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External (\_SB.PC00.LPCB.H_EC.PBOK, FieldUnitObj)
+
+Scope(\_SB)
+{
+
+  Device(TPWR)  
+  {
+    Name(_HID, "INTC1047") 
+    Name(_UID, "TPWR")
+    Name(_STR, Unicode ("Platform Power"))
+    Name(PTYP, 0x11)
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If(LEqual(\PWRE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PSOC)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,0)) 
+      {
+        Return (0) 
+      }
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)),0)) 
+      {
+        Return (0) 
+      }
+      If(LGreater(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1RC)),\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)))) 
+      {
+        Return(0) 
+      }
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1RC)),\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)))) 
+      {
+        Return(100) 
+      }
+      If(LLess(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1RC)),\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)))) 
+      {
+        Multiply(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1RC)),100,Local0) 
+        Divide(Local0,\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)),Local2,Local1) 
+        Divide(Local2,100,,Local2) 
+        Divide(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.B1FC)),200,,Local3) 
+        If(LGreaterEqual(Local2,Local3)){ 
+          Add(Local1,1,Local1)
+        }
+        Return(Local1) 
+      } Else {
+        Return (0) 
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    Method (PSRC, 0, Serialized)
+    {
+     If (LEqual(\_SB.PC00.LPCB.H_EC.ECAV,0))
+      {
+        Return(0) 
+      } Else {
+        Store (\_SB.PC00.LPCB.H_EC.ECRD (RefOf(\_SB.PC00.LPCB.H_EC.PWRT)),Local0)
+        And (Local0, 0xF0, Local1) 
+      }
+
+        Switch (ToInteger(And(ToInteger(Local0),0x07))) 
+        {
+          Case (0x0) { 
+            Or (Local1, 0x00, Local1)
+          }
+          Case (0x1) { 
+            Or (Local1, 0x01, Local1)
+          }
+          Case (0x2) { 
+            Or (Local1, 0x02, Local1)
+          }
+          Default {
+            Or (Local1, 0x00, Local1) 
+          }
+        } 
+      Return(Local1)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(ARTG)
+    {
+      If(LEqual((And(PSRC(),0x07)),1)) 
+      {
+        If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+        {
+          Multiply(\_SB.PC00.LPCB.H_EC.ARTG,10,Local0) 
+          Return(Local0)
+        } Else {
+          Return(90000) 
+        }
+      } Else {
+        Return(0)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PROP)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+      {
+        Multiply(\_SB.PC00.LPCB.H_EC.PROP,1000,Local0) 
+        Return(Local0)
+      } Else {
+       Return(25000) 
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PBOK,1,Serialized)
+    {
+      If (LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+      {
+        Store (And(Arg0, 0x000F), Local0)
+        \_SB.PC00.LPCB.H_EC.ECWT (Local0, RefOf(\_SB.PC00.LPCB.H_EC.PBOK)) 
+        \_SB.PC00.LPCB.H_EC.ECMD (0x15)
+      }
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External(IPCS, MethodObj)  
+
+Scope(\_SB)
+{
+  Device(TPCH)  
+  {
+    Name(_HID, "INTC1045")
+    Name(_UID, "TPCH")
+    Name(_STR, Unicode("Intel PCH FIVR Participant"))
+    Name(PTYP, 0x05)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If(LEqual(\PCHE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(RFC0, 1, Serialized)
+    {
+      
+      
+      
+      IPCS(0xA3, 0x01, 0x8, 0, Arg0, 0, 0)
+      Return(Package(){0})
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(RFC1, 1, Serialized)
+    {
+      
+      
+      
+      IPCS(0xA3, 0x01, 0x8, 1, Arg0, 0, 0)
+      Return(Package(){0})
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(SEMI, 1, Serialized)
+    {
+      
+      
+      
+      IPCS(0xA3, 0x01, 0x8, 2, Arg0, 0, 0)
+      Return(Package(){0})
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PKGC, 1, Serialized)
+    {
+      
+      
+      
+      Name(PPKG, Package (2) {
+        Zero, 
+        Zero  
+      })
+      Store(DerefOf(Index(Arg0, 0)), Index(PPKG, 0))
+      Store(DerefOf(Index(Arg0, 1)), Index(PPKG, 1))
+      Return(PPKG)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(GFC0, 0, Serialized)
+    {
+      
+      
+      
+      Store(IPCS(0xA3, 0x00, 0x8, 0, 0, 0, 0), Local0)
+      Store(\_SB.TPCH.PKGC(Local0), Local1)
+      Return(Local1)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(GFC1, 0, Serialized)
+    {
+      
+      
+      
+      Store(IPCS(0xA3, 0x00, 0x8, 1, 0, 0, 0), Local0)
+      Store(\_SB.TPCH.PKGC(Local0), Local1)
+      Return(Local1)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(GEMI, 0, Serialized)
+    {
+      
+      
+      
+      Store(IPCS(0xA3, 0x00, 0x8, 2, 0, 0, 0), Local0)
+      Store(\_SB.TPCH.PKGC(Local0), Local1)
+      Return(Local1)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(GFFS, 0, Serialized)
+    {
+      
+      
+      
+      Store(IPCS(0xA3, 0x00, 0x8, 3, 0, 0, 0), Local0)
+      Store(\_SB.TPCH.PKGC(Local0), Local1)
+      Return(Local1)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(GFCS, 0, Serialized)
+    {
+      
+      
+      
+      Store(IPCS(0xA3, 0x00, 0x8, 4, 0, 0, 0), Local0)
+      Store(\_SB.TPCH.PKGC(Local0), Local1)
+      Return(Local1)
+    }
+
+  } 
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+External (\_SB.PC00.LPCB.H_EC.RBHF, FieldUnitObj)
+External (\_SB.PC00.LPCB.H_EC.VBNL, FieldUnitObj)
+External (\_SB.PC00.LPCB.H_EC.CMPP, FieldUnitObj)
+
+Scope(\_SB)
+{
+
+  Device(BAT1)  
+  {
+    Name(_HID, "INTC1050") 
+    Name(_UID, "1")
+    Name(_STR, Unicode ("Battery 1 Participant"))
+    Name(PTYP, 0x0C)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If(LEqual(\BATR,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PMAX,0,Serialized)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+      {
+        
+        
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.BMAX)),Local0)
+        If(Local0){ 
+          Not(Or(0xFFFF0000,Local0,Local0),Local0) 
+          Multiply(Add(1,Local0,Local0),10,Local0) 
+        }
+        Return(Local0)
+      } Else {
+        Return(0) 
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(CTYP)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) 
+      {
+        Return(\_SB.PC00.LPCB.H_EC.CTYP)
+      } Else {
+        Return(3)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PBSS)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.PBSS)),Local0)
+        Return(Local0)
+       }
+       Return(100)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(DPSP,0,Serialized)
+    {
+      Return(\PPPR)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    Method(RBHF)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.RBHF)),Local0)
+        Return(Local0)
+       }
+       Return(0xFFFFFFFF)   
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    Method(VBNL)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.VBNL)),Local0)
+        Return(Local0)
+       }
+       Return(0xFFFFFFFF)   
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+    Method(CMPP)
+    {
+      If(LEqual(\_SB.PC00.LPCB.H_EC.ECAV,1)) {
+        Store(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.CMPP)),Local0)
+        Return(Local0)
+       }
+       Return(0xFFFFFFFF)   
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB) 
+{
+
+  Device(SEN2)
+  {
+    Name(_HID, "INTC1043")  
+    Name(_UID, "SEN2")
+    Name(_STR, Unicode ("eSIO VR Sen")) 
+    Name(PTYP, 0x03)
+    Name(CTYP,0)  
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\S2DE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TMP, 0, Serialized)
+    {
+
+      
+
+
+
+
+
+
+
+
+
+      
+      Store (0x2A, \_SB.PC00.LPCB.H_EC.HWMI)
+      Store(\_SB.PC00.LPCB.H_EC.HWMD, Local0)
+      
+
+
+      Return (\_SB.IETM.CTOK(Local0)) 
+
+    }
+
+    
+    Name(PATC, 2)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT0, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x1, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSLT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT1, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x1, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSHT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    Name(GTSH, 20)
+
+    Name(LSTM,0)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_DTI, 1)
+    {
+      Store(Arg0,LSTM)
+      Notify(\_SB.SEN2, 0x91) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_NTT, 0)
+    {
+      Return(2782)  
+    }
+
+   
+    Name (S2AC,60)  
+    Name (S2A1,50)  
+    Name (S2A2,40)  
+    Name (S2PV,65)  
+    Name (S2CC,80)  
+    Name (S2C3,70)  
+    Name (S2HP,75)  
+    Name (SSP2,0)   
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSP,0,Serialized)
+    {
+      Return(SSP2)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC0,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(S2AC),Local1) 
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC1,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S2A1))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC2,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S2A2))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSV,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S2PV)) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CRT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S2CC))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CR3,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S2C3))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_HOT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S2HP))
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB) 
+{
+
+  Device(SEN3)
+  {
+    Name(_HID, "INTC1043")  
+    Name(_UID, "SEN3")
+    Name(_STR, Unicode ("eSIO SYS Sen")) 
+    Name(PTYP, 0x03)
+    Name(CTYP,0)  
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\S3DE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TMP,0,Serialized)
+    {
+
+      
+
+
+
+
+
+
+
+
+
+      Store (0x29, \_SB.PC00.LPCB.H_EC.HWMI)
+      Store(\_SB.PC00.LPCB.H_EC.HWMD, Local0)    
+      
+      
+
+
+      Return (\_SB.IETM.CTOK(Local0)) 
+
+    }
+
+    
+    Name(PATC, 2)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT0, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSLT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A)
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT1, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSHT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    Name(GTSH, 20)
+
+    Name(LSTM,0)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_DTI, 1)
+    {
+      Store(Arg0,LSTM)
+      Notify(\_SB.SEN3, 0x91) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_NTT, 0)
+    {
+      Return(2782)  
+    }
+
+   
+    Name (S3AC,60)  
+    Name (S3A1,50)  
+    Name (S3A2,40)  
+    Name (S3PV,65)  
+    Name (S3CC,80)  
+    Name (S3C3,70)  
+    Name (S3HP,75)  
+    Name (SSP3,0)   
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSP,0,Serialized)
+    {
+      Return(SSP3)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC3,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(S3AC),Local1) 
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC4,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S3A1))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC5,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S3A2))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSV,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S3PV)) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CRT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S3CC))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CR3,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S3C3))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_HOT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S3HP) )
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB) 
+{
+
+  Device(SEN4)
+  {
+  
+
+    OperationRegion( ECBM, SystemIO, 0xA60, 0x02 )
+    Field( ECBM, ByteAcc, NoLock, Preserve ) {
+        ECMX, 8,
+        ECMD, 8,
+    }
+
+            
+    Name(_HID, "INTC1043")  
+    Name(_UID, "SEN4")
+
+    Name(_STR, Unicode ("eSIO GPU Sen")) 
+    Name(PTYP, 0x03)
+    Name(CTYP,0)  
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\S4DE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TMP,0,Serialized)
+    {
+
+      
+
+
+
+
+
+
+
+
+
+      
+      Store(0x62, ECMX)
+      Store(ECMD, Local0)
+      
+
+
+      Return (\_SB.IETM.CTOK(Local0)) 
+
+    }
+
+    
+    Name(PATC, 2)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT0, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x3, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSLT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT1, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x3, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSHT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    Name(GTSH, 20)
+
+    Name(LSTM,0)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_DTI, 1)
+    {
+      Store(Arg0,LSTM)
+      Notify(\_SB.SEN4, 0x91) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_NTT, 0)
+    {
+      Return(2782)  
+    }
+
+   
+    Name (S4AC,60)  
+    Name (S4A1,50)  
+    Name (S4A2,40)  
+    Name (S4PV,65)  
+    Name (S4CC,80)  
+    Name (S4C3,70)  
+    Name (S4HP,75)  
+    Name (SSP4,0)   
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSP,0,Serialized)
+    {
+      Return(SSP4)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC0,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(S4AC),Local1) 
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC1,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S4A1))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC2,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S4A2))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSV,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S4PV)) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CRT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S4CC))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CR3,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S4C3))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_HOT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S4HP))
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB) 
+{
+
+  Device(SEN5)
+  {
+    Name(_HID, "INTC1043")  
+    Name(_UID, "SEN5")
+    Name(_STR, Unicode ("eSIO M2 Sen")) 
+    Name(PTYP, 0x03)
+    Name(CTYP,0)  
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\S5DE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TMP,0,Serialized)
+    {
+
+      
+
+
+
+
+
+
+
+
+
+      Store (0x2B, \_SB.PC00.LPCB.H_EC.HWMI)
+      Store(\_SB.PC00.LPCB.H_EC.HWMD, Local0)      
+      
+      
+
+
+      Return (\_SB.IETM.CTOK(Local0)) 
+
+    }
+
+    
+    Name(PATC, 2)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT0,1,Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x4, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSLT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT1,1,Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x4, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSHT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    Name(GTSH, 20)
+
+    Name(LSTM,0)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_DTI, 1)
+    {
+      Store(Arg0,LSTM)
+
+      Notify(\_SB.SEN5, 0x91) 
+
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_NTT, 0)
+    {
+      Return(2782)  
+    }
+
+   
+    Name (S5AC,60)  
+    Name (S5A1,50)  
+    Name (S5A2,40)  
+    Name (S5PV,65)  
+    Name (S5CC,80)  
+    Name (S5C3,70)  
+    Name (S5HP,75)  
+    Name (SSP5,0)   
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSP,0,Serialized)
+    {
+      Return(SSP5)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC0,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(S5AC),Local1) 
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      } Else {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC1,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S5A1))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC2,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S5A2))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSV,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S5PV)) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CRT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S5CC))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CR3,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S5C3))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_HOT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S5HP) )
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.PC00.LPCB.H_EC)
+{
+
+  Device(DGPU)
+  {
+    Name(_HID, "INTC1043")  
+    Name(_UID, "DGPU")
+    Name(_STR, Unicode ("Discrete Gpu Sensor"))
+    Name(PTYP, 0x03)
+    Name(CTYP,0)  
+    
+    
+    
+    
+    
+    Name(PFLG, 0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_STA)
+    {
+      If (LEqual(\S6DE,1)) {
+        Return(0x0F)
+      } Else {
+        Return(0x00)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TMP, 0, Serialized)
+    {
+      If(\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Return(\_SB.IETM.C10K(\_SB.PC00.LPCB.H_EC.ECRD(RefOf(\_SB.PC00.LPCB.H_EC.TSR1))))
+      } Else {
+        Return(3000)
+      }
+    }
+
+    
+    Name(PATC, 2)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT0, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x0, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSLT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(PAT1, 1, Serialized)
+    {
+      If (\_SB.PC00.LPCB.H_EC.ECAV)
+      {
+        Store (Acquire(\_SB.PC00.LPCB.H_EC.PATM, 100),Local0)  
+        If (LEqual(Local0, Zero))  
+        {
+          Store(\_SB.IETM.K10C(Arg0),Local1)
+          \_SB.PC00.LPCB.H_EC.ECWT(0x0, RefOf(\_SB.PC00.LPCB.H_EC.TSI)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(0x2, RefOf(\_SB.PC00.LPCB.H_EC.HYST)) 
+          \_SB.PC00.LPCB.H_EC.ECWT(Local1, RefOf(\_SB.PC00.LPCB.H_EC.TSHT)) 
+          \_SB.PC00.LPCB.H_EC.ECMD(0x4A) 
+          Release(\_SB.PC00.LPCB.H_EC.PATM)
+        }
+      }
+    }
+
+    
+    Name(GTSH, 20)
+
+    Name(LSTM,0)  
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_DTI, 1)
+    {
+      Store(Arg0,LSTM)
+      Notify(\_SB.PC00.LPCB.H_EC.DGPU, 0x91) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_NTT, 0)
+    {
+      Return(2782)  
+    }
+
+   
+    Name (S6AC,60)  
+    Name (S6A1,50)  
+    Name (S6A2,40)  
+    Name (S6PV,65)  
+    Name (S6CC,80)  
+    Name (S6C3,70)  
+    Name (S6HP,75)  
+    Name (S6P2,0)   
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TSP,0,Serialized)
+    {
+      Return(SSP6)
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC0,0,Serialized)
+    {
+      Store(\_SB.IETM.CTOK(S6AC),Local1) 
+      If(LGreaterEqual(LSTM,Local1))
+      {
+        Return(Subtract(Local1,20)) 
+      }
+      Else
+      {
+        Return(Local1)
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC1,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S6A1))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_AC2,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S6A2))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_PSV,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S6PV)) 
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CRT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S6CC))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_CR3,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S6C3))
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_HOT,0,Serialized)
+    {
+      Return(\_SB.IETM.CTOK(S6HP))
+    }
+
+  } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+
+   Name(TRT0, Package()    
+   {
+      
+      Package(){\_SB.PC00.TCPU,           \_SB.SEN2, 40,        100,      0, 0, 0, 0},
+      Package(){\_SB.PC00.LPCB.H_EC.CHRG, \_SB.SEN4, 20,        200,      0, 0, 0, 0}
+    })
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_TRT,,,,PkgObj)
+    {
+      Return(TRT0)
+
+    } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+
+  
+  
+  
+  
+  
+  Name (PTTL, 20) 
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Name (PSVT, Package()
+  {
+    2,
+    Package(){\_SB.PC00.LPCB.H_EC.CHRG, \_SB.SEN3, 1, 200, 3182, 14, 0x000A0000, "MAX",   1, 10, 10, 0}, 
+    Package(){\_SB.PC00.LPCB.H_EC.CHRG, \_SB.SEN3, 1, 200, 3232, 14, 0x000A0000,     1,   1, 10, 10, 0}, 
+    Package(){\_SB.PC00.LPCB.H_EC.CHRG, \_SB.SEN3, 1, 200, 3282, 14, 0x000A0000,     2,   1, 10, 10, 0}, 
+    Package(){\_SB.PC00.LPCB.H_EC.CHRG, \_SB.SEN3, 1, 200, 3382, 14, 0x000A0000, "MIN",   1, 10, 10, 0}  
+  })
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+
+    Name(ART1, Package()    
+    {
+      0, 
+      
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.PC00.TCPU,           100,             80,          60,           40,           30,           20,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF},
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN2, 100,             80,          60,           30,    0xFFFFFFFF,  0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN3, 100,     0xFFFFFFFF,  0xFFFFFFFF,   0xFFFFFFFF,           80,           60,           30,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN4, 100,             80,          60,           30,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN5, 100,             80,          60,           30,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+    })
+
+    Name(ART0, Package()    
+    {
+      0,    
+      
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.PC00.TCPU,           100,            100,          80,           50,           40,           30,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF},
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN2, 100,             80,          50,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN3, 100,     0xFFFFFFFF,  0xFFFFFFFF,   0xFFFFFFFF,          100,           80,           50,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN4, 100,            100,          80,           50,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}, 
+      Package(){\_SB.PC00.LPCB.H_EC.TFN1, \_SB.SEN5, 100,            100,          80,           50,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF,   0xFFFFFFFF}  
+    })
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(_ART,,,,PkgObj)
+    {
+      If(\_SB.SEN3.CTYP)
+      {
+        Return(ART1)
+      } Else {
+        Return(ART0)
+      }
+    } 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+
+    
+    
+    
+    Name (DP2P, Package ()
+    {
+      ToUUID("9E04115A-AE87-4D1C-9500-0F3E340BFE75")
+    })
+
+    
+    
+    
+    Name (DPSP, Package ()
+    {
+      ToUUID("42A441D6-AE6A-462B-A84B-4A8CE79027D3")
+    })
+
+    
+    
+    
+    Name (DASP, Package ()
+    {
+      ToUUID("3A95C389-E4B8-4629-A526-C52C88626BAE")
+    })
+
+    
+    
+    
+    Name (DA2P, Package ()
+    {
+      ToUUID("0E56FAB6-BDFC-4E8C-8246-40ECFD4D74EA")
+    })
+
+    
+    
+    
+    Name (DCSP, Package ()
+    {
+      ToUUID("97C68AE7-15FA-499c-B8C9-5DA81D606E0A")
+    })
+
+    
+    
+    
+    Name (RFIP, Package ()
+    {
+      ToUUID("C4CE1849-243A-49F3-B8D5-F97002F38E6A")
+    })
+
+    
+    
+    
+    Name (POBP, Package ()
+    {
+      ToUUID("F5A35014-C209-46A4-993A-EB56DE7530A1")
+    })
+
+    
+    
+    
+    Name (DAPP, Package ()
+    {
+      ToUUID("63BE270F-1C11-48fd-A6F7-3AF253FF3E2D")
+    })
+
+    
+    
+    
+    Name (DVSP, Package ()
+    {
+      ToUUID("6ED722A7-9240-48a5-B479-31EEF723D7CF")
+    })
+
+    
+    
+    
+    Name (DPID, Package ()
+    {
+      ToUUID("42496E14-BC1B-46E8-A798-CA915464426F")
+    })
+
+
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(TEVT,2,Serialized,,,{StrObj,IntObj})
+  {
+    Switch(Arg0)
+    {
+      case("IETM") {
+        Notify(\_SB.IETM, Arg1) 
+      }
+
+      case("TCPU") {
+        Notify(\_SB.PC00.TCPU, Arg1) 
+      }
+
+      case("CHRG") {
+        Notify(\_SB.PC00.LPCB.H_EC.CHRG, Arg1) 
+      }
+
+      case("TPCH") {
+        Notify(\_SB.TPCH, Arg1) 
+      }
+
+      case("DGPU") {
+        Notify(\_SB.PC00.LPCB.H_EC.DGPU, Arg1) 
+      }
+
+      case("SEN2") {
+        Notify(\_SB.SEN2, Arg1) 
+      }
+
+      case("SEN3") {
+        Notify(\_SB.SEN3, Arg1) 
+      }
+
+      case("SEN4") {
+        Notify(\_SB.SEN4, Arg1) 
+      }
+
+      case("SEN5") {
+        Notify(\_SB.SEN5, Arg1) 
+      }
+
+      case("TFN1") {
+        
+      }
+
+      case("TFN2") {
+        
+      }
+
+      case("TFN3") {
+        
+      }
+
+      case("TPWR") {
+        Notify(\_SB.TPWR, Arg1) 
+      }
+    }
+  }
+
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scope(\_SB.IETM)
+{
+
+  Name (IOKV, 0xff)
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(GDDV,0,Serialized,0,PkgObj)
+  {
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        If (LEqual(GUMA, 1))    
+        {
+            Return(Package()
+            {
+                Buffer()
+                {
+
+                    0xE5,0x1F,0x94,0x00,0x00,0x00,0x00,0x02,0x00,0x00,0x00,0x40,0x67,0x64,0x64,0x76,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x4F,0x45,0x4D,0x20,
+                    0x45,0x78,0x70,0x6F,0x72,0x74,0x65,0x64,0x20,0x44,0x61,0x74,0x61,0x56,0x61,0x75,
+                    0x6C,0x74,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x53,0x6C,0xAF,0x1C,
+                    0x77,0xBE,0x91,0x61,0x48,0x4A,0x77,0x36,0xB0,0xC7,0x68,0x29,0x0B,0x87,0xFC,0xFB,
+                    0x79,0xE2,0xB5,0xA6,0x8E,0xEE,0x32,0x80,0xBB,0xAE,0xAA,0xC8,0x42,0x04,0x00,0x00,
+                    0x52,0x45,0x50,0x4F,0x5D,0x00,0x00,0x00,0x01,0x1B,0x39,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x72,0x87,0xCD,0xFF,0x6D,0x24,0x47,0xDB,0x3D,0x24,0x92,0xB4,0x16,0x6F,
+                    0x45,0xD8,0xC3,0xF5,0x66,0x14,0x9F,0x22,0xD7,0xF7,0xDE,0x67,0x90,0x9A,0xA2,0x0D,
+                    0x39,0x25,0xAD,0xC3,0x1A,0xAD,0x52,0x0B,0x75,0x38,0xE1,0xA4,0x14,0x41,0x1D,0x90,
+                    0xB6,0xCE,0x5E,0xAC,0xC4,0x88,0x5D,0xEC,0xEE,0xE3,0x9B,0x7A,0x01,0x37,0x62,0x59,
+                    0xC5,0x51,0x08,0x5B,0xD6,0xBC,0xF9,0xA5,0xDB,0xC5,0x7F,0xE9,0xAB,0x38,0xA0,0x0B,
+                    0xF1,0xF9,0x45,0x10,0x7F,0x82,0xDC,0x60,0x30,0x72,0x10,0xE8,0x46,0x23,0x7A,0x59,
+                    0xE5,0x2B,0xC0,0x87,0x6E,0x36,0x9D,0xEF,0x06,0x93,0x0C,0x8C,0x60,0x12,0x13,0x3C,
+                    0x51,0x3E,0xA2,0xD1,0x85,0x61,0x42,0xB6,0xA1,0x98,0x49,0xE6,0x6E,0xA0,0xCB,0x65,
+                    0x43,0xBE,0x42,0x9D,0x50,0x5B,0xBA,0x3F,0x1C,0x4B,0x1C,0x82,0xDB,0xD4,0xA3,0x60,
+                    0x0A,0x75,0x6C,0x36,0x11,0x25,0x14,0x90,0xA5,0x25,0x32,0xB5,0xDE,0x44,0x97,0xBF,
+                    0xFB,0x13,0x65,0xBF,0xB3,0xAD,0xCA,0xA8,0xCC,0xB0,0xA2,0xB6,0x0E,0xAB,0x6E,0xC6,
+                    0x21,0x8F,0x9A,0x7C,0x2B,0xC2,0x45,0x14,0x39,0x6F,0xFD,0xB3,0x8E,0x84,0x23,0xAE,
+                    0x49,0xE8,0x1B,0x75,0x91,0xD4,0x8E,0x37,0x77,0xED,0xEF,0xE7,0x87,0x10,0xDF,0x29,
+                    0xE4,0x5E,0x7C,0x1E,0xE7,0xD1,0x6F,0xA6,0xAD,0xF7,0x50,0x72,0x8A,0x87,0xFD,0xA2,
+                    0xBE,0xA6,0x98,0xDF,0xD5,0x27,0xEC,0x7F,0x20,0x61,0xE6,0x80,0xCA,0x4B,0xA4,0xD8,
+                    0x93,0x6D,0x86,0xCC,0x64,0xA4,0x43,0x2A,0x22,0xA1,0xA8,0x58,0xE4,0xB1,0x2C,0x9A,
+                    0xCE,0xA7,0x38,0x06,0x2C,0xCC,0x08,0x31,0xD1,0x42,0xCE,0x3F,0x7C,0x7A,0x1D,0x21,
+                    0xC4,0x61,0xBE,0xE9,0xC0,0x02,0xEE,0x66,0x7D,0x88,0xAE,0x08,0xA2,0x69,0xF8,0x0D,
+                    0xFA,0x8C,0x07,0x0F,0xEB,0xD7,0xBD,0xCD,0x84,0x2A,0x55,0x8D,0xAB,0x14,0x6E,0x4C,
+                    0xA5,0x30,0xE2,0x4C,0xBB,0xBA,0x31,0xA1,0x40,0x0E,0xA5,0x78,0x26,0x26,0x50,0x7A,
+                    0xC5,0x01,0xAD,0xFD,0x7E,0xC4,0x86,0xAF,0xBA,0xBA,0x5F,0xBA,0x7A,0x22,0x31,0x64,
+                    0xD9,0xEB,0xB4,0xBF,0x50,0x10,0xBF,0x4C,0xC9,0xFB,0x71,0x5C,0xD1,0x87,0xEA,0xB2,
+                    0x05,0x04,0xDC,0x39,0xE7,0x5F,0x2C,0x4E,0xE7,0xC0,0xEF,0xC5,0xC6,0x5F,0x26,0xB2,
+                    0xD3,0x2C,0x2B,0x55,0xEC,0x7A,0xC8,0x3A,0x20,0xEA,0x12,0xD9,0xCA,0xA3,0x7D,0x41,
+                    0x2D,0xBE,0x46,0x86,0x82,0xA8,0x45,0x8D,0x79,0x9F,0x2B,0xF2,0xAC,0x11,0x0A,0x45,
+                    0x9F,0x47,0x58,0x18,0x45,0xBF,0x5B,0x2C,0x99,0x2E,0x7A,0x5E,0xC0,0x5E,0x26,0xE5,
+                    0x44,0x37,0x1D,0xA0,0x36,0xE4,0x2B,0x27,0xC1,0x2B,0xD9,0x70,0xEF,0x9C,0xA4,0x84,
+                    0x03,0xB0,0xC6,0x65,0x70,0x2D,0x0F,0x2B,0x0B,0xCC,0x0D,0x30,0x4C,0xE8,0xAC,0x48,
+                    0xE6,0x9D,0xC5,0x57,0xC8,0x55,0x6C,0x2F,0x05,0x15,0x25,0x9B,0x54,0xD8,0xBE,0xAF,
+                    0x62,0x18,0x01,0xAB,0xED,0xDC,0x76,0xFF,0xAB,0x6C,0x00,0xC1,0xDE,0xD4,0x98,0xB6,
+                    0x1E,0xBF,0xB3,0x78,0x1A,0xD5,0x50,0xCE,0x48,0x3B,0x74,0xF9,0x87,0xD3,0xA5,0x9F,
+                    0x17,0x42,0x2A,0x14,0x19,0x35,0x9E,0x27,0xCF,0x6F,0xB0,0x15,0x63,0x14,0x71,0x72,
+                    0x10,0xCF,0xA4,0xB3,0x41,0x81,0xD2,0xE3,0xD4,0x8F,0x94,0x7F,0x68,0x19,0xEA,0x37,
+                    0xE5,0xAB,0xD4,0x06,0xAB,0x4A,0x46,0xD0,0xBE,0xA9,0x26,0x4E,0x5F,0x63,0x5A,0x05,
+                    0x19,0xD7,0x82,0xAB,0xA0,0x85,0x5E,0x19,0x4A,0xBD,0x79,0xDB,0xDE,0x16,0xC6,0x0B,
+                    0xA0,0x37,0xC6,0x7B,0x58,0xF9,0x03,0x67,0x46,0x74,0x79,0x8B,0x66,0x29,0xA3,0x9C,
+                    0x2C,0x07,0xF0,0xBF,0xD7,0x62,0x2C,0x71,0x49,0xAA,0xC0,0x6C,0x35,0x64,0x0B,0xDE,
+                    0x00,0x10,0x3A,0x87,0xFD,0xE8,0x6F,0x2D,0x86,0x5B,0xFD,0x72,0x73,0x47,0x24,0xEE,
+                    0x2B,0xF0,0xF1,0x8B,0x2C,0xC0,0x87,0x6C,0x31,0xCB,0x56,0xC8,0x7B,0xEF,0x48,0x3E,
+                    0x82,0x7E,0x87,0x39,0x5C,0x5D,0x40,0xAD,0xA7,0x5C,0x81,0xAD,0x68,0xD5,0xE2,0x21,
+                    0xC8,0x09,0x6C,0x59,0x79,0xA0,0xF0,0xB0,0x18,0xA1,0xD6,0x77,0xF4,0x6F,0xEE,0x57,
+                    0x37,0xA4,0xBF,0xA9,0x1E,0x51,0x76,0xF5,0x4E,0x09,0x08,0x78,0x32,0xE9,0x8E,0xC9,
+                    0xDC,0x10,0xB7,0xB1,0x16,0xE5,0xC0,0x00,0x7C,0xAE,0x25,0xFE,0xA3,0x6A,0x84,0x48,
+                    0x93,0x7A,0xD8,0x4E,0xA3,0xDD,0x88,0xC5,0x98,0xEC,0x13,0xDF,0xB0,0x8E,0x21,0x17,
+                    0xED,0xC2,0x0C,0x48,0xA3,0x00,0x8A,0x67,0xED,0x95,0x7B,0xF8,0x16,0xAF,0x22,0x38,
+                    0x30,0xCA,0xB5,0xEE,0x07,0x49,0x76,0x41,0xBA,0xB8,0x9B,0x02,0xFA,0x63,0xB6,0xBC,
+                    0xB0,0x71,0x27,0xDD,0x27,0xCD,0x2C,0x6B,0x04,0x3D,0x59,0x95,0x88,0x74,0xDC,0xB7,
+                    0x0D,0x89,0xEC,0x03,0x73,0x47,0x09,0x5C,0xBA,0x6A,0x18,0xA7,0xFA,0x33,0x31,0x40,
+                    0x0B,0xF9,0xD4,0xC9,0xEB,0xF5,0xA4,0x9D,0xD2,0xC0,0xAC,0xF2,0xC8,0xE3,0xD8,0x82,
+                    0xB3,0x9C,0x1D,0x68,0xDF,0x46,0x45,0x6F,0xF9,0x89,0x52,0x19,0xCB,0x9E,0xC5,0x3F,
+                    0x24,0x15,0x9E,0x52,0x36,0x67,0xF5,0x70,0xFC,0x09,0xA4,0xC3,0x1D,0xD5,0x8E,0x05,
+                    0xFC,0x23,0x9D,0xF1,0xBD,0x0B,0x5E,0x6D,0xD5,0xC3,0x52,0xE2,0x9B,0x35,0x12,0xF1,
+                    0x06,0x3C,0x7E,0xC5,0x14,0x90,0x4D,0x52,0xAE,0x38,0xAC,0x23,0x50,0xA4,0x36,0x3A,
+                    0x9A,0x0B,0xFA,0xDE,0x8D,0x53,0xFB,0x7F,0x2E,0x46,0xA2,0xAF,0x55,0x33,0xE6,0x70,
+                    0x4F,0xB2,0xB3,0x2D,0xC1,0x41,0xF6,0xC7,0x70,0xDF,0x2B,0xD8,0x51,0x0C,0x89,0x44,
+                    0x4B,0x24,0x63,0x01,0x51,0xA2,0xBC,0xBB,0xE4,0x80,0x16,0x45,0xC0,0xAC,0xD7,0x10,
+                    0x23,0xD8,0xFB,0xCF,0x21,0x7F,0x11,0x8E,0x9C,0x1B,0x10,0x62,0xB3,0x48,0x34,0x86,
+                    0x0A,0x8E,0x0F,0x58,0x4C,0xB1,0xB0,0xF7,0xE4,0x89,0xFE,0xA3,0xEE,0xEF,0x9F,0x78,
+                    0x3D,0xAB,0xB6,0x4E,0x54,0x84,0x42,0xC2,0x37,0xB2,0x7E,0xE8,0x41,0xAB,0xE8,0x39,
+                    0x53,0xB5,0x03,0x48,0x99,0x11,0x45,0xAF,0xBE,0x53,0x42,0xBF,0xB0,0x61,0x1E,0xC3,
+                    0x82,0xA4,0x92,0xC2,0xB4,0x91,0xD2,0xC6,0x10,0x0E,0xE6,0x65,0x8D,0x6A,0xDA,0xA0,
+                    0x98,0x51,0x6D,0xEA,0xF3,0xEA,0x6A,0x26,0x38,0xE9,0xBD,0x4F,0x7B,0xDD,0xAC,0xD4,
+                    0x21,0x3D,0xF1,0x8C,0xD0,0x98,0xE1,0x5D,0x65,0xCF,0x60,0xDB,0xEF,0x35,0x03,0x52,
+                    0x6E,0x12,0x36,0xD1,0x42,0x25,0x4A,0x87,0xC2,0xEF,0xBA,0x5B,0x3F,0x74,0xD4,0xC3,
+                    0x0F,0x01,0x6F,0x22,0xA6,0xFB,0x08,0xB9,0x50,0x77,0xDB,0x5C,0x44,0xDE,0xB4,0x38,
+                    0x47,0x4B,0xF5,0x72,0x41,0x44,0x52,0xF3,0x6F,0x5A,0x32,0x00,0x61,0x67,0xD0,0xD3,
+                    0xF0,0x50,0xEE,0xE2,0x16,0x3F,0xEA,0xD4,0x41,0x49,0xF8,0x93,0xB2,0xC0,0xFB,0x50,
+                    0x36,0xEB,0xA9,0xA3,0x73,0x0A
+                    
+
+
+                }
+            })  
+        }
+        Else                    
+        {
+            Return(Package()
+            {
+                Buffer()
+                {
+                    0xE5,0x1F,0x94,0x00,0x00,0x00,0x00,0x02,0x00,0x00,0x00,0x40,0x67,0x64,0x64,0x76,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x4F,0x45,0x4D,0x20,
+                    0x45,0x78,0x70,0x6F,0x72,0x74,0x65,0x64,0x20,0x44,0x61,0x74,0x61,0x56,0x61,0x75,
+                    0x6C,0x74,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x53,0x6C,0xAF,0x1C,
+                    0x77,0xBE,0x91,0x61,0x48,0x4A,0x77,0x36,0xB0,0xC7,0x68,0x29,0x0B,0x87,0xFC,0xFB,
+                    0x79,0xE2,0xB5,0xA6,0x8E,0xEE,0x32,0x80,0xBB,0xAE,0xAA,0xC8,0x42,0x04,0x00,0x00,
+                    0x52,0x45,0x50,0x4F,0x5D,0x00,0x00,0x00,0x01,0x1B,0x39,0x00,0x00,0x00,0x00,0x00,
+                    0x00,0x00,0x72,0x87,0xCD,0xFF,0x6D,0x24,0x47,0xDB,0x3D,0x24,0x92,0xB4,0x16,0x6F,
+                    0x45,0xD8,0xC3,0xF5,0x66,0x14,0x9F,0x22,0xD7,0xF7,0xDE,0x67,0x90,0x9A,0xA2,0x0D,
+                    0x39,0x25,0xAD,0xC3,0x1A,0xAD,0x52,0x0B,0x75,0x38,0xE1,0xA4,0x14,0x41,0x1D,0x90,
+                    0xB6,0xCE,0x5E,0xAC,0xC4,0x88,0x5D,0xEC,0xEE,0xE3,0x9B,0x7A,0x01,0x37,0x62,0x59,
+                    0xC5,0x51,0x08,0x5B,0xD6,0xBC,0xF9,0xA5,0xDB,0xC5,0x7F,0xE9,0xAB,0x38,0xA0,0x0B,
+                    0xF1,0xF9,0x45,0x10,0x7F,0x82,0xDC,0x60,0x30,0x72,0x10,0xE8,0x46,0x23,0x7A,0x59,
+                    0xE5,0x2B,0xC0,0x87,0x6E,0x36,0x9D,0xEF,0x06,0x93,0x0C,0x8C,0x60,0x12,0x13,0x3C,
+                    0x51,0x3E,0xA2,0xD1,0x85,0x61,0x42,0xB6,0xA1,0x98,0x49,0xE6,0x6E,0xA0,0xCB,0x65,
+                    0x43,0xBE,0x42,0x9D,0x50,0x5B,0xBA,0x3F,0x1C,0x4B,0x1C,0x82,0xDB,0xD4,0xA3,0x60,
+                    0x0A,0x75,0x6C,0x36,0x11,0x25,0x14,0x90,0xA5,0x25,0x32,0xB5,0xDE,0x44,0x97,0xBF,
+                    0xFB,0x13,0x65,0xBF,0xB3,0xAD,0xCA,0xA8,0xCC,0xB0,0xA2,0xB6,0x0E,0xAB,0x6E,0xC6,
+                    0x21,0x8F,0x9A,0x7C,0x2B,0xC2,0x45,0x14,0x39,0x6F,0xFD,0xB3,0x8E,0x84,0x23,0xAE,
+                    0x49,0xE8,0x1B,0x75,0x91,0xD4,0x8E,0x37,0x77,0xED,0xEF,0xE7,0x87,0x10,0xDF,0x29,
+                    0xE4,0x5E,0x7C,0x1E,0xE7,0xD1,0x6F,0xA6,0xAD,0xF7,0x50,0x72,0x8A,0x87,0xFD,0xA2,
+                    0xBE,0xA6,0x98,0xDF,0xD5,0x27,0xEC,0x7F,0x20,0x61,0xE6,0x80,0xCA,0x4B,0xA4,0xD8,
+                    0x93,0x6D,0x86,0xCC,0x64,0xA4,0x43,0x2A,0x22,0xA1,0xA8,0x58,0xE4,0xB1,0x2C,0x9A,
+                    0xCE,0xA7,0x38,0x06,0x2C,0xCC,0x08,0x31,0xD1,0x42,0xCE,0x3F,0x7C,0x7A,0x1D,0x21,
+                    0xC4,0x61,0xBE,0xE9,0xC0,0x02,0xEE,0x66,0x7D,0x88,0xAE,0x08,0xA2,0x69,0xF8,0x0D,
+                    0xFA,0x8C,0x07,0x0F,0xEB,0xD7,0xBD,0xCD,0x84,0x2A,0x55,0x8D,0xAB,0x14,0x6E,0x4C,
+                    0xA5,0x30,0xE2,0x4C,0xBB,0xBA,0x31,0xA1,0x40,0x0E,0xA5,0x78,0x26,0x26,0x50,0x7A,
+                    0xC5,0x01,0xAD,0xFD,0x7E,0xC4,0x86,0xAF,0xBA,0xBA,0x5F,0xBA,0x7A,0x22,0x31,0x64,
+                    0xD9,0xEB,0xB4,0xBF,0x50,0x10,0xBF,0x4C,0xC9,0xFB,0x71,0x5C,0xD1,0x87,0xEA,0xB2,
+                    0x05,0x04,0xDC,0x39,0xE7,0x5F,0x2C,0x4E,0xE7,0xC0,0xEF,0xC5,0xC6,0x5F,0x26,0xB2,
+                    0xD3,0x2C,0x2B,0x55,0xEC,0x7A,0xC8,0x3A,0x20,0xEA,0x12,0xD9,0xCA,0xA3,0x7D,0x41,
+                    0x2D,0xBE,0x46,0x86,0x82,0xA8,0x45,0x8D,0x79,0x9F,0x2B,0xF2,0xAC,0x11,0x0A,0x45,
+                    0x9F,0x47,0x58,0x18,0x45,0xBF,0x5B,0x2C,0x99,0x2E,0x7A,0x5E,0xC0,0x5E,0x26,0xE5,
+                    0x44,0x37,0x1D,0xA0,0x36,0xE4,0x2B,0x27,0xC1,0x2B,0xD9,0x70,0xEF,0x9C,0xA4,0x84,
+                    0x03,0xB0,0xC6,0x65,0x70,0x2D,0x0F,0x2B,0x0B,0xCC,0x0D,0x30,0x4C,0xE8,0xAC,0x48,
+                    0xE6,0x9D,0xC5,0x57,0xC8,0x55,0x6C,0x2F,0x05,0x15,0x25,0x9B,0x54,0xD8,0xBE,0xAF,
+                    0x62,0x18,0x01,0xAB,0xED,0xDC,0x76,0xFF,0xAB,0x6C,0x00,0xC1,0xDE,0xD4,0x98,0xB6,
+                    0x1E,0xBF,0xB3,0x78,0x1A,0xD5,0x50,0xCE,0x48,0x3B,0x74,0xF9,0x87,0xD3,0xA5,0x9F,
+                    0x17,0x42,0x2A,0x14,0x19,0x35,0x9E,0x27,0xCF,0x6F,0xB0,0x15,0x63,0x14,0x71,0x72,
+                    0x10,0xCF,0xA4,0xB3,0x41,0x81,0xD2,0xE3,0xD4,0x8F,0x94,0x7F,0x68,0x19,0xEA,0x37,
+                    0xE5,0xAB,0xD4,0x06,0xAB,0x4A,0x46,0xD0,0xBE,0xA9,0x26,0x4E,0x5F,0x63,0x5A,0x05,
+                    0x19,0xD7,0x82,0xAB,0xA0,0x85,0x5E,0x19,0x4A,0xBD,0x79,0xDB,0xDE,0x16,0xC6,0x0B,
+                    0xA0,0x37,0xC6,0x7B,0x58,0xF9,0x03,0x67,0x46,0x74,0x79,0x8B,0x66,0x29,0xA3,0x9C,
+                    0x2C,0x07,0xF0,0xBF,0xD7,0x62,0x2C,0x71,0x49,0xAA,0xC0,0x6C,0x35,0x64,0x0B,0xDE,
+                    0x00,0x10,0x3A,0x87,0xFD,0xE8,0x6F,0x2D,0x86,0x5B,0xFD,0x72,0x73,0x47,0x24,0xEE,
+                    0x2B,0xF0,0xF1,0x8B,0x2C,0xC0,0x87,0x6C,0x31,0xCB,0x56,0xC8,0x7B,0xEF,0x48,0x3E,
+                    0x82,0x7E,0x87,0x39,0x5C,0x5D,0x40,0xAD,0xA7,0x5C,0x81,0xAD,0x68,0xD5,0xE2,0x21,
+                    0xC8,0x09,0x6C,0x59,0x79,0xA0,0xF0,0xB0,0x18,0xA1,0xD6,0x77,0xF4,0x6F,0xEE,0x57,
+                    0x37,0xA4,0xBF,0xA9,0x1E,0x51,0x76,0xF5,0x4E,0x09,0x08,0x78,0x32,0xE9,0x8E,0xC9,
+                    0xDC,0x10,0xB7,0xB1,0x16,0xE5,0xC0,0x00,0x7C,0xAE,0x25,0xFE,0xA3,0x6A,0x84,0x48,
+                    0x93,0x7A,0xD8,0x4E,0xA3,0xDD,0x88,0xC5,0x98,0xEC,0x13,0xDF,0xB0,0x8E,0x21,0x17,
+                    0xED,0xC2,0x0C,0x48,0xA3,0x00,0x8A,0x67,0xED,0x95,0x7B,0xF8,0x16,0xAF,0x22,0x38,
+                    0x30,0xCA,0xB5,0xEE,0x07,0x49,0x76,0x41,0xBA,0xB8,0x9B,0x02,0xFA,0x63,0xB6,0xBC,
+                    0xB0,0x71,0x27,0xDD,0x27,0xCD,0x2C,0x6B,0x04,0x3D,0x59,0x95,0x88,0x74,0xDC,0xB7,
+                    0x0D,0x89,0xEC,0x03,0x73,0x47,0x09,0x5C,0xBA,0x6A,0x18,0xA7,0xFA,0x33,0x31,0x40,
+                    0x0B,0xF9,0xD4,0xC9,0xEB,0xF5,0xA4,0x9D,0xD2,0xC0,0xAC,0xF2,0xC8,0xE3,0xD8,0x82,
+                    0xB3,0x9C,0x1D,0x68,0xDF,0x46,0x45,0x6F,0xF9,0x89,0x52,0x19,0xCB,0x9E,0xC5,0x3F,
+                    0x24,0x15,0x9E,0x52,0x36,0x67,0xF5,0x70,0xFC,0x09,0xA4,0xC3,0x1D,0xD5,0x8E,0x05,
+                    0xFC,0x23,0x9D,0xF1,0xBD,0x0B,0x5E,0x6D,0xD5,0xC3,0x52,0xE2,0x9B,0x35,0x12,0xF1,
+                    0x06,0x3C,0x7E,0xC5,0x14,0x90,0x4D,0x52,0xAE,0x38,0xAC,0x23,0x50,0xA4,0x36,0x3A,
+                    0x9A,0x0B,0xFA,0xDE,0x8D,0x53,0xFB,0x7F,0x2E,0x46,0xA2,0xAF,0x55,0x33,0xE6,0x70,
+                    0x4F,0xB2,0xB3,0x2D,0xC1,0x41,0xF6,0xC7,0x70,0xDF,0x2B,0xD8,0x51,0x0C,0x89,0x44,
+                    0x4B,0x24,0x63,0x01,0x51,0xA2,0xBC,0xBB,0xE4,0x80,0x16,0x45,0xC0,0xAC,0xD7,0x10,
+                    0x23,0xD8,0xFB,0xCF,0x21,0x7F,0x11,0x8E,0x9C,0x1B,0x10,0x62,0xB3,0x48,0x34,0x86,
+                    0x0A,0x8E,0x0F,0x58,0x4C,0xB1,0xB0,0xF7,0xE4,0x89,0xFE,0xA3,0xEE,0xEF,0x9F,0x78,
+                    0x3D,0xAB,0xB6,0x4E,0x54,0x84,0x42,0xC2,0x37,0xB2,0x7E,0xE8,0x41,0xAB,0xE8,0x39,
+                    0x53,0xB5,0x03,0x48,0x99,0x11,0x45,0xAF,0xBE,0x53,0x42,0xBF,0xB0,0x61,0x1E,0xC3,
+                    0x82,0xA4,0x92,0xC2,0xB4,0x91,0xD2,0xC6,0x10,0x0E,0xE6,0x65,0x8D,0x6A,0xDA,0xA0,
+                    0x98,0x51,0x6D,0xEA,0xF3,0xEA,0x6A,0x26,0x38,0xE9,0xBD,0x4F,0x7B,0xDD,0xAC,0xD4,
+                    0x21,0x3D,0xF1,0x8C,0xD0,0x98,0xE1,0x5D,0x65,0xCF,0x60,0xDB,0xEF,0x35,0x03,0x52,
+                    0x6E,0x12,0x36,0xD1,0x42,0x25,0x4A,0x87,0xC2,0xEF,0xBA,0x5B,0x3F,0x74,0xD4,0xC3,
+                    0x0F,0x01,0x6F,0x22,0xA6,0xFB,0x08,0xB9,0x50,0x77,0xDB,0x5C,0x44,0xDE,0xB4,0x38,
+                    0x47,0x4B,0xF5,0x72,0x41,0x44,0x52,0xF3,0x6F,0x5A,0x32,0x00,0x61,0x67,0xD0,0xD3,
+                    0xF0,0x50,0xEE,0xE2,0x16,0x3F,0xEA,0xD4,0x41,0x49,0xF8,0x93,0xB2,0xC0,0xFB,0x50,
+                    0x36,0xEB,0xA9,0xA3,0x73,0x0A
+                    
+
+                }
+            })  
+        }
+  }
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(IMOK,1,,,IntObj)
+  {
+    
+    
+
+    Store (Arg0, IOKV)
+
+    Return (Arg0)
+  }
+
+} 
+
+
+} 
+

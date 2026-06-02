@@ -1,0 +1,45 @@
+TOKEN
+    Name  = "Ipu_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Ipu RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "Ipu_ENABLE"
+    Value  = "0"
+    Help  = "Main switch to enable Ipu in Project"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdIpuEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdIpuEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "Ipu_ENABLE" "=" "0"
+End
+
+#INFComponent
+#    Name  = "IpuSsdt"
+#    File  = "AcpiTables/IpuSsdt.inf"
+#    Package  = "ClientOneSiliconPkg"
+#    ModuleTypes="USER_DEFINED"
+#End
+
+#FFS_FILE
+#    Name  = "IpuSsdt"
+#    FD_AREA  = "FV_MAIN"
+#    INFComponent  = "ClientOneSiliconPkg.IpuSsdt"
+#    Rule_Override  = "ACPITABLE"
+#End

@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Thermal_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Thermal LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiThermalLib"
+    File  = "PeiThermalLib/PeiThermalLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiThermalLib"
+    Instance  = "ClientOneSiliconPkg.PeiThermalLib"
+End
+
+INFComponent
+    Name  = "PeiThermalPolicyLib"
+    File  = "PeiThermalPolicyLib/PeiThermalPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiThermalPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiThermalPolicyLib"
+End

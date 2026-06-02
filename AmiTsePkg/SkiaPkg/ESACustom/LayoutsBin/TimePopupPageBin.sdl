@@ -1,0 +1,139 @@
+TOKEN
+	Name  = "TimePopupPageBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling TimePopupPageBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "TIME_POPUPPAGE_BIN_DIR"
+End
+
+MODULE
+    Help  = "Includes TimePopupPage.mak to Project"
+    File  = "TimePopupPageBin.mak"
+End
+
+ELINK
+	Name  = "TimePopupPage"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "TimePopupPageEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FreeTimePopupPageTreeNodes,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_PAGE_CONTAINER, 0, NodeID_Time_PopupPage, DisplayID_Time_PopupPage},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Time_PopupPage, NodeID_Time_PopupPage_BG, DisplayID_Time_PopupPage_BG},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL, NodeID_Time_PopupPage, NodeID_Time_BG_Shadow, DisplayID_Time_BG_Shadow},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_CUSTOM_IMAGE_CONTROL, NodeID_Time_PopupPage, NodeID_Time_MsgBox, DisplayID_Time_MsgBox},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_TIME_POPUPPAGE_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_Time_PopupPage, NodeID_Time_PopupPage_Title, DisplayID_Time_Title},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_HourPlusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_Hour_Plus, DisplayID_Time_Hour_Plus},"   #Hour puls
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_HourValueBtnCallback, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_HourVal, DisplayID_Time_HourVal},"   #Hour Value
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_HourMinusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_Hour_Minus, DisplayID_Time_Hour_Minus},"   #Hour minus
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_MinutePlusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_Minute_Plus, DisplayID_Time_Minute_Plus},"   #Minute puls
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_MinuteValueBtnCallback, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_MinuteVal, DisplayID_Time_MinuteVal},"   #Minute Value
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_MinuteMinusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_Minute_Minus, DisplayID_Time_Minute_Minus},"   #Minute minus
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_SecondPlusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_Second_Plus, DisplayID_Time_Second_Plus},"   #Second puls
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_SecondValueBtnCallback, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_SecondVal, DisplayID_Time_SecondVal},"   #Second Value
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPage_SecondMinusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Time_PopupPage, NodeID_Time_Second_Minus, DisplayID_Time_Second_Minus},"   #Second minus
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPageOkCallback, STR_DATETIME_POPUPPAGE_OK, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, NodeID_Time_PopupPage, NodeID_Time_PopupPage_Ok, DisplayID_Time_ButtonOk},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{TimePopupPageCancelCallback, STR_DATETIME_POPUPPAGE_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, NodeID_Time_PopupPage, NodeID_Time_PopupPage_Cancel, DisplayID_Time_ButtonCancel},"
+    Parent  = "TIME_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End

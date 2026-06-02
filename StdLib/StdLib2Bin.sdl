@@ -1,0 +1,28 @@
+TOKEN
+	Name  = "StdLib2Bin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling StdLib support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "MINI_LIB_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling MinLib support in the project"
+	TokenType = Boolean
+	TargetH = Yes     # AMI PORTING
+End
+
+INFComponent
+	Name  = "LibCpp"
+	File  = "LibCpp/LibCppBin.inf"
+	Package  = "StdLib2"
+	ModuleTypes  = "UEFI_APPLICATION"
+End
+
+LibraryMapping
+	Class  = "LibCpp"
+	Instance  = "StdLib2.LibCpp"
+End
+

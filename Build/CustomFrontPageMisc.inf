@@ -1,0 +1,31 @@
+[Defines]
+ INF_VERSION                    = 0x00010015
+ BASE_NAME                      = CustomFrontPageMisc
+ MODULE_TYPE                    = BASE
+ VERSION_STRING                 = 1.0
+ LIBRARY_CLASS                  = CustomFrontPageMisc
+
+[Sources]
+ ../AmiTsePkg/SkiaPkg/ESACustom/Miscellaneous/CustomFrontPageMisc/CustomFrontPageMisc.c
+ ../AmiTsePkg/SkiaPkg/ESACustom/Miscellaneous/CustomFrontPageMisc/CustomFrontPageMisc.h
+
+[Protocols]
+ gLenovoGamingFunctionProtocolGuid
+
+
+[Packages]
+ MdePkg/MdePkg.dec
+ MdeModulePkg/MdeModulePkg.dec
+ IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+ IntelFrameworkPkg/IntelFrameworkPkg.dec
+ AmiModulePkg/AmiModulePkg.dec
+ AmiTsePkg/SkiaPkg/SkiaPkg.dec
+ AmiTsePkg/AmiTsePkg.dec
+ AmiTsePkg/AmiTsePrivatePkg.dec
+ AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+ StdLib/StdLib.dec
+
+[LibraryClasses]
+ UefiLib
+ DebugLib
+ AmiDxeLib

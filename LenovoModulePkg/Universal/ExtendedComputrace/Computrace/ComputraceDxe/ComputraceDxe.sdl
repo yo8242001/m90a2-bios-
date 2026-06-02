@@ -1,0 +1,60 @@
+TOKEN
+    Name  = "ComputraceDxe_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Computrace support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "Computrace_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LenovoComputraceefiInstnats"
+    Value  = "1"
+    Help  = " \0-not include Lenovo Computrace efiInstnats,\1-include Lenovo Computrace efiInstnats"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "LoadCptImage"
+    File  = "LoadComputraceImage.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "CptImage"
+    File  = "ComputraceImage.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+End
+
+FFS_FILE
+    Name = "CptImage"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "LenovoModulePkg.CptImage"
+    Rule_Override = "UncompressedBinary"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "0"
+End
+
+FFS_FILE
+    Name = "CptImage"
+    FD_AREA = "FV_MAIN_WRAPPER"
+    INFComponent = "LenovoModulePkg.CptImage"
+    Rule_Override = "UncompressedBinary"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+    Token = "NESTED_FV_MAIN" "=" "1"
+End
+
+FFS_FILE
+    Name  = "CptImage"
+    FD_AREA  = "LEM_FV_DATA"
+    INFComponent  = "LenovoModulePkg.CptImage"
+    Token = "LEM_FV_DATA_SUPPORT" "=" "1"
+    Rule_Override = "UncompressedBinary"
+    TOKEN = "LenovoComputraceefiInstnats" "=" "1"
+End

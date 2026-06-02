@@ -1,0 +1,48 @@
+
+[Defines]
+  INF_VERSION 				= 0x00010005
+  VERSION_STRING 			= 1.0
+  BASE_NAME 				= DMBM
+  MODULE_TYPE 				= DXE_DRIVER
+  FILE_GUID 				= 38C03ADC-2115-4fed-8002-714906AFBBF6
+  ENTRY_POINT 				= DMBM_EntryPoint
+  PI_SPECIFICATION_VERSION 	= 0x0001000A
+
+[Sources]
+  DMBM.c
+  DMBM.h
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  OEMEMLib
+  UefiDriverEntryPoint
+
+[Protocols]
+  gEfiDiskInfoProtocolGuid
+  gEfiLegacyRegion2ProtocolGuid
+  gEfiLegacyBiosProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolumeProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiPciRootBridgeIoProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+
+[Guids]
+  gLenovoGlobalVariableGuid
+  gLenovoDmVariableGuid
+  gLenovoSkipSAPAMLockGuid
+ 
+[Depex]
+  gEfiLegacyRegion2ProtocolGuid
+  
+
+

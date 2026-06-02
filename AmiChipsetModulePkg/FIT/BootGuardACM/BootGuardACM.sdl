@@ -1,0 +1,167 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name: BootGuardACM.sdl
+#
+# Description: SDL file for BootGuardACM
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable BOOT_GUARD_ACM_SUPPORT in Project"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+        Master = Yes
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM"
+        Value = "0"
+        Help  = "Must use the correct ACM binary for the matching CPUs, else platform will not behave as expected. You can check the Token AncACM to set value 0-3. For ES/Pre-Prod CPU set the token as 0-1, for QS/Prod CPU set the token as 2-3. Please be very careful when setting 3(The highest Level)."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_SPECIFICATION_VERSION"
+        Value = "11"
+        Help  = "The SkyLake, KabyLake and CoffeeLake project use BootGuard 1.0, please set to 10. The ConnonLake and IceLake project use Boot Guard 1.1, please set to 11."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BOOTGUARD_SILICON_PACKAGES"
+        Value = "ClientOneSiliconPkg/SiPkg.dec"
+        Help  = "For each project please set correct SiPkg.dec for Intel FIT."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "BOOTGUARD_FVMAIN_NOTIFY_GUID"
+        Value = "gSiPolicyReadyPpiGuid"
+        Help  = "For each project please set proper Notify event Guid for verification of FvMain."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_BOOT_GUARD_ACM_BASE"
+        Value  = "0xFFFC0000"
+        TokenType = Integer
+        TargetH = Yes
+        TargetFDF = Yes
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "Boot_Guard_ACM_DBG_SVN0.bin"
+        Help  = "This ACM bin is for ES CPU."
+        TokenType = Expression
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "0"
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "Boot_Guard_ACM_DBG_SVN1.bin"
+        Help  = "This ACM bin is for ES CPU."
+        TokenType = Expression
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "1"
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "Boot_Guard_ACM_NPW.bin"
+        Help  = "This ACM bin is for QS CPU."
+        TokenType = Expression
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "2"		
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE_FILENAME"
+        Value = "Boot_Guard_ACM_PW.bin"
+        Help  = "This ACM bin is for QS CPU."
+        TokenType = Expression
+        TargetMAK = Yes
+		Token = "BOOT_GUARD_ACM" "=" "3"
+End
+
+TOKEN
+        Name  = "MODIFY_ACMSIZE"
+        Value = "131072"
+        Help  = "Set Boot Guard ACM FFS size. Please set size of 2^N >= actual ACM binary size"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes 
+End
+
+FFS_FILE
+        Name  = "AnCACM"
+        FD_AREA  = "FV_BB"
+        FILE_Stmt  = "AmiChipsetModulePkg/FIT/BootGuardACM/Boot_Guard_ACM_FdfFileStatement.txt"
+        Help  = ""
+End
+
+PATH
+        Name  = "BOOT_GUARD_ACM_DIR"
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM_MAX_LOCATION"
+        Value = "0x800000"
+        Help  = "Boot Guard ACM must be within the range of 4GB to 4GB minus this Token Value. KBL:2M; CNL:2M; Other Platform:8M."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY_METHOD"
+        Value = "1"
+        Help  = "0: Use RSA 2048 or 3072 SHA256 to verify, 1: Use SHA256 to verify"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+#*********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

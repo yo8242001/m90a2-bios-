@@ -1,0 +1,52 @@
+TOKEN
+    Name  = "PciHostBridge_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling MdeModulePkg PciHostBridge support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "TOP_LOW_MEM_GRANULARITY"
+    Value  = "0x10000000"
+    Help  = "Adjust the MMIO granularity size 256MB."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AMI_PCI_HOST_BRIDGE_COMBINE_MEM_PMEM_MODE"
+    Value  = "1"
+    Help  = "1 = Non-prefetchable, 0 = prefetchable"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "PciHostBridge"
+    File  = "PciHostBridgeDxe/PciHostBridgeDxe.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+OUTPUTREGISTER
+    Name  = "Edk2PciHostBridge"
+    Path  = "Build"
+    File  = "Edk2PciHostBridge.h"
+    Template  = "PciHostBridgeDxe/PciHostBridge.h"
+End
+
+OUTPUTREGISTER
+    Name  = "PciRootBridge"
+    Path  = "Build"
+    File  = "PciRootBridge.h"
+    Template  = "PciHostBridgeDxe/PciRootBridge.h"
+End
+
+OUTPUTREGISTER
+    Name  = "PciHostResource"
+    Path  = "Build"
+    File  = "PciHostResource.h"
+    Template  = "PciHostBridgeDxe/PciHostResource.h"
+End

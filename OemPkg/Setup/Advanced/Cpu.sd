@@ -1,0 +1,253 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Advanced\Cpu.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Advanced\Cpu.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Cpu.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID >>+
+#ifdef SETUP_DATA_DEFINITION
+/***********************************************************/
+/* Put NVRAM data definitions here.
+/* For example: UINT8 Data1;
+/* These definitions will be converted by the build process
+/* to a definitions of SETUP_DATA fields.
+/***********************************************************/
+    UINT8 CometlakeCpuPresent;
+#endif
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID <<+
+
+//**********************************************************************
+//                              Advanced - CPU Page
+//**********************************************************************
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(CPU_SETUP_PAGE_FORM_ID),
+            title     = STRING_TOKEN(CPU_SETUP_PAGE);
+//-            SEPARATOR
+
+        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+//EIP591593 [USI][Lenovo-AIO][M90a-2] EIST Support BIOS Item need be hidden. >>*        
+        suppressif TRUE;        
+        oneof varid     = CPU_SETUP.EnableGv, questionid = AUTO_ID(EIST_SUPPORT_KEY),
+                prompt      = STRING_TOKEN(EIST_SUPPORT),
+                help        = STRING_TOKEN(EIST_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_EIST_ENABLED, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_EIST_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+        endoneof;
+        endif; 
+//EIP591593 [USI][Lenovo-AIO][M90a-2] EIST Support BIOS Item need be hidden. <<*        
+//EIP590282 [USI][Lenovo-AIO][M90a-2]Can't find "Intel(R) Speed Shift Technology" BIOS item>>+
+      oneof varid     = CPU_SETUP.EnableHwp,
+          prompt      = STRING_TOKEN(STR_LEM_CPU_ISST_PROMPT),
+          help        = STRING_TOKEN(STR_LEM_CPU_ISST_HELP),
+          option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;        
+//EIP590282 [USI][Lenovo-AIO][M90a-2]Can't find "Intel(R) Speed Shift Technology" BIOS item<<+
+
+        grayoutif ideqval CPU_SETUP.Txt == VALUE_INTEL_TXT_ENABLED;
+        suppressif ideqval SETUP_CPU_FEATURES.HTAvailable == 0;
+        oneof varid     = CPU_SETUP.HyperThreading,
+                prompt      = STRING_TOKEN(HYPER_THREADING_SUPPORT),
+                help        = STRING_TOKEN(HYPER_THREADING_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_HT_ENABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_HT_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        endif;
+
+        oneof varid     = CPU_SETUP.ActiveCoreCount,
+                prompt      = STRING_TOKEN(CORE_MULTI_PROCESSING_SUPPORT),
+                help        = STRING_TOKEN(CORE_MULTI_PROCESSING_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_CORE_MULTI_ENABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_CORE_MULTI_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        endif;
+
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT
+        grayoutif ideqval SETUP_DATA.LEMDeviceGuard == 1 ; 
+#endif
+        oneof varid     = CPU_SETUP.VT, questionid = AUTO_ID(VIRTUALIZATION_TECHNOLOGY_SUPPORT_KEY),
+                prompt      = STRING_TOKEN(VIRTUALIZATION_TECHNOLOGY_SUPPORT),
+                help        = STRING_TOKEN(VIRTUALIZATION_TECHNOLOGY_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_VT_ENABLED, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_VT_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+        endoneof;
+
+        grayoutif ideqval CPU_SETUP.VT == VALUE_INTEL_VT_DISABLED ;
+
+        oneof varid     = SA_SETUP.EnableVtd, questionid = AUTO_ID(INTEL_VTD_KEY),
+                prompt      = STRING_TOKEN(INTEL_VTD),
+                help        = STRING_TOKEN(INTEL_VTD_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_VTD_ENABLED, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_VTD_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+        endoneof;
+
+//EIP570576 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 01. >>
+        suppressif  ideqval SETUP_CPU_FEATURES.TXTAvailable == 0 OR ideqval SETUP_DATA.TpmHWPresent == 2; //EIP602938 [Lenovo][USI][M90a-2] fTPM TXT BIOS Item set disable and hiden *
+        grayoutif ideqval SA_SETUP.EnableVtd == VALUE_INTEL_VTD_DISABLED ;
+        oneof varid     = CPU_SETUP.Txt, questionid = AUTO_ID(INTEL_TXT_KEY),
+                prompt      = STRING_TOKEN(INTEL_TXT),
+                help        = STRING_TOKEN(INTEL_TXT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_TXT_ENABLED, flags = INTERACTIVE | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_TXT_DISABLED, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+        endoneof;
+        endif ;
+        endif ;
+
+#if defined LEMDeviceGuard_SUPPORT && LEMDeviceGuard_SUPPORT
+        endif;
+#endif
+        endif ; 
+
+//EIP567547 Advanced Page Setup Layout >> ++
+//IO MMU
+        oneof varid   = SETUP_DATA.ControlIommu,
+                prompt      = STRING_TOKEN(STR_SYSTEM_CTR_IOMMU),
+                help        = STRING_TOKEN(STR_SYSTEM_CTR_IOMMU_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags =  DEFAULT | MANUFACTURING | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0 , flags = RESET_REQUIRED;
+        endoneof;
+//EIP567547 Advanced Page Setup Layout << ++
+//EIP570576 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Advanced 01. <<
+
+        oneof varid     = CPU_SETUP.EnableC1e,
+                prompt      = STRING_TOKEN(INTEL_C1E_SUPPORT),
+                help        = STRING_TOKEN(INTEL_C1E_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_INTEL_C1E_ENABLED, flags = RESET_REQUIRED | MANUFACTURING | DEFAULT; //O3Q_CN_20171116_OW_SETUP1.2_EIP374255++>>
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_INTEL_C1E_DISABLED, flags = RESET_REQUIRED; //O3Q_CN_20171116_OW_SETUP1.2_EIP374255++>>
+        endoneof;
+
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID >>*
+        suppressif ideqval SETUP_DATA.CometlakeCpuPresent == 1; //Hide if CML_S CPU 
+        oneof varid     = CPU_SETUP.PkgCStateLimit,
+                prompt      = STRING_TOKEN(INTEL_CSTATE_SUPPORT),
+                help        = STRING_TOKEN(INTEL_CSTATE_SUPPORT_HELP),
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1), value = VALUE_INTEL_CSTATE_C1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3), value = VALUE_INTEL_CSTATE_C1C3, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3C6), value = VALUE_INTEL_CSTATE_C1C3C6, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3C6C7), value = VALUE_INTEL_CSTATE_C1C3C6C7, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3C6C7C8), value = VALUE_INTEL_CSTATE_C1C3C6C7C8, flags = RESET_REQUIRED;    
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3C6C7C8C10), value = VALUE_INTEL_CSTATE_C1C3C6C7C8C10, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;  
+        endoneof;
+        endif ;
+
+        suppressif ideqval SETUP_DATA.CometlakeCpuPresent == 0; //Hide if Rocketlake CPU
+        oneof varid     = CPU_SETUP.PkgCStateLimit,
+                prompt      = STRING_TOKEN(INTEL_CSTATE_SUPPORT),
+                help        = STRING_TOKEN(INTEL_CML_CSTATE_SUPPORT_HELP),
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1), value = VALUE_INTEL_CSTATE_C1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3), value = VALUE_INTEL_CSTATE_C1C3, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3C6), value = VALUE_INTEL_CSTATE_C1C3C6, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_CSTATE_SUPPORT_C1C3C6C7), value = VALUE_INTEL_CSTATE_C1C3C6C7, flags = RESET_REQUIRED;
+        endoneof;
+        endif ; 
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID <<*
+       
+        suppressif ideqval SETUP_CPU_FEATURES.TurboModeAvailable == 0;
+        grayoutif ideqval CPU_SETUP.EnableGv == VALUE_EIST_DISABLED ;
+        
+        oneof varid     = CPU_SETUP.TurboMode,
+                prompt      = STRING_TOKEN(TURBO_MODE_SUPPORT),
+                help        = STRING_TOKEN(TURBO_MODE_SUPPORT_HELP),
+                option text = STRING_TOKEN(STR_ENABLED), value = VALUE_TURBO_MODE_ENABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(STR_DISABLED), value = VALUE_TURBO_MODE_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        
+        endif ; 
+        endif ;
+
+        SEPARATOR
+        text
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(CPUID_INFO),
+            text   = STRING_TOKEN(CPUID_INFO_VALUE),
+            flags  = 0,
+            key    = 0;
+       
+       text
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(MICROCODE_REVISION_INFO),
+            text   = STRING_TOKEN(MICROCODE_REVISION_INFO_VALUE),
+            flags  = 0,
+            key    = 0;
+        endif;
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

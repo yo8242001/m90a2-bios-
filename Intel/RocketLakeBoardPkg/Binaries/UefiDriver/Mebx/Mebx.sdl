@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_MEBX_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Mebx support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_MEBX_PATH"
+End
+
+TOKEN
+    Name  = "EFIMebx_FILE_PATH"
+    Value  = "$(BINARIES_UEFIDRIVER_MEBX_PATH)/Mebx.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Mebx File name and path"
+End
+
+FFS_FILE
+    Name  = "Mebx"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_MEBX_PATH)/MebxRuleOverride.txt"
+End
+
+ELINK
+    Name  = "{0xe58809f8, 0xfbc1, 0x48e2, {0x88, 0x3a, 0xa3, 0xf, 0xdc, 0x4b, 0x44, 0x1e}}, "
+    Parent  = "AMITSE_FILTER_CLASSGUID_FORMSETS"
+    InvokeOrder = AfterParent
+End

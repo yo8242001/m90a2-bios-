@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "SETUPLOOP_OVERRIDE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SetupLoop Override Support"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "OVERRIDE_MainSetupLoopHook"
+    Value  = "1"
+    Help  = "set to 1 if OEM wants to override the MainSetupLoopHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SETUPLOOP_OVERRIDE_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "SETUPLOOP_OVERRIDE_DIR"
+End
+
+MODULE
+    Help  = "Includes SetupLoopOverride.mak to Project"
+    File  = "SetupLoopOverride.mak"
+End
+
+INFComponent
+    Name  = "SetupLoopOverride"
+    File  = "SetupLoopOverride.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "SetupLoopOverride"
+    Instance  = "LenovoModulePkg.SetupLoopOverride"
+    Arch  = "X64"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SetupLoopOverride"
+    Override  = "AmiTsePkg.AMITSE"
+End
+
+ELINK
+    Name  = "LenovoPreSetupLoopHook"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "$(SETUPLOOP_OVERRIDE_DIR)/LemPreSetupLoopHook.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

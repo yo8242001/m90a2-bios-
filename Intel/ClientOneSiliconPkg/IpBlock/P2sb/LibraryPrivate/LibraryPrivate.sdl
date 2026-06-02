@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "P2sb_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling P2sb LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchSbiAccessLib"
+    File  = "PeiDxeSmmPchSbiAccessLib/PeiDxeSmmPchSbiAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchSbiAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchSbiAccessLib"
+End
+
+INFComponent
+    Name  = "PeiP2sbPolicyLib"
+    File  = "PeiP2sbPolicyLib/PeiP2sbPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiP2sbPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiP2sbPolicyLib"
+    Arch  = "IA32"
+End
+
+INFComponent
+    Name  = "PeiP2sbPrivateLibVer1"
+    File  = "PeiP2sbPrivateLib/PeiP2sbPrivateLibVer1.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiP2sbPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiP2sbPrivateLibVer1"
+    Arch  = "IA32"
+End

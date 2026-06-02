@@ -1,0 +1,66 @@
+TOKEN
+    Name  = "TwoLm_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling TwoLm LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "FmssMbLib"
+#    File  = "FmssMbLib/FmssMbLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "FmssMbLib"
+#    Instance  = "ClientOneSiliconPkg.FmssMbLib"
+#End
+
+#INFComponent
+#    Name  = "TwoLmInitLib"
+#    File  = "TwoLmInitLib/TwoLmInitLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "TwoLmInitLib"
+#    Instance  = "ClientOneSiliconPkg.TwoLmInitLib"
+#    ModuleTypes  = "PEIM"
+#End
+
+INFComponent
+    Name  = "TwoLmInitLibNull"
+    File  = "TwoLmInitLibNull/TwoLmInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TwoLmInitLib"
+    Instance  = "ClientOneSiliconPkg.TwoLmInitLibNull"
+    ModuleTypes  = "PEIM"
+End
+
+#INFComponent
+#    Name  = "TwoLmPreMemPolicyLib"
+#    File  = "TwoLmPreMemPolicyLib/TwoLmPreMemPolicyLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "TwoLmPreMemPolicyLib"
+#    Instance  = "ClientOneSiliconPkg.TwoLmPreMemPolicyLib"
+#    ModuleTypes  = "PEIM"
+#End
+
+INFComponent
+    Name  = "TwoLmPreMemPolicyLibNull"
+    File  = "TwoLmPreMemPolicyLibNull/TwoLmPreMemPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TwoLmPreMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.TwoLmPreMemPolicyLibNull"
+    ModuleTypes  = "PEIM"
+End

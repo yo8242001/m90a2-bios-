@@ -1,0 +1,37 @@
+#define PLDM_FUNCTION_LIST @Elink(PldmFunctions,"@Child","","%n") 
+
+typedef VOID (PLDM_IMPORT_HOOK) (VOID);
+@elink(PldmImportTblBeforeHookList,
+"VOID @replace(@child,@token(NVRAM_SDL_TEMPLATE_COMMA),@token(NON_EXISTENT_TOKEN))(VOID);", "%n", "")
+@elink(PldmImportTblAfterHookList,
+"VOID @replace(@child,@token(NVRAM_SDL_TEMPLATE_COMMA),@token(NON_EXISTENT_TOKEN))(VOID);", "%n", "")
+
+
+    PLDM_IMPORT_HOOK *PldmImportTblBefore_HookList[] = {
+@elink(PldmImportTblBeforeHookList,
+"   @child", "%n", "%n   NULL")
+};
+	
+	PLDM_IMPORT_HOOK *PldmImportTblAfter_HookList[] = {
+@elink(PldmImportTblAfterHookList,
+"   @child", "%n", "%n   NULL")
+};
+
+typedef VOID (PLDM_EXPORT_HOOK) (VOID);
+@elink(PldmExportTblBeforeHookList,
+"VOID @replace(@child,@token(NVRAM_SDL_TEMPLATE_COMMA),@token(NON_EXISTENT_TOKEN))(VOID);", "%n", "")
+@elink(PldmExportTblAfterHookList,
+"VOID @replace(@child,@token(NVRAM_SDL_TEMPLATE_COMMA),@token(NON_EXISTENT_TOKEN))(VOID);", "%n", "")
+
+
+    PLDM_EXPORT_HOOK *PldmExportTblBefore_HookList[] = {
+@elink(PldmExportTblBeforeHookList,
+"   @child", "%n", "%n   NULL")
+};
+    
+    PLDM_EXPORT_HOOK *PldmExportTblAfter_HookList[] = {
+@elink(PldmExportTblAfterHookList,
+"   @child", "%n", "%n   NULL")
+};
+
+#include <Token.h>

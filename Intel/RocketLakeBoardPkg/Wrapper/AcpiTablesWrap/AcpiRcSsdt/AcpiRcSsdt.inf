@@ -1,0 +1,36 @@
+[Defines]
+  INF_VERSION          = 0x00010005
+  BASE_NAME            = AcpiRcSsdt
+#
+# The FILE GUID is the same with gEfiAcpiTableStorageGuid.
+#
+  FILE_GUID            = 7e374e25-8e01-4fee-87f2-390c23c606cd
+  MODULE_TYPE          = USER_DEFINED
+  VERSION_STRING       = 1.0
+    
+[Sources]
+  $(ACPI_RC_SSDT_LIST)
+
+[Packages]
+  MdePkg/MdePkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[LibraryClasses]
+
+[Pcd]
+
+[FixedPcd]
+  gPlatformModuleTokenSpaceGuid.PcdApicLocalAddress
+  gPlatformModuleTokenSpaceGuid.PcdApicIoAddress
+  gPlatformModuleTokenSpaceGuid.PcdApicIoIdPch
+
+[Protocols]
+
+[PPIs]
+
+[Guids]
+
+[Depex]
+

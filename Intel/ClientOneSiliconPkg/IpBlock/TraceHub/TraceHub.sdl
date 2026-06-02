@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "TraceHub_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling TraceHub RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "CpuTraceHubSsdt"
+    File  = "AcpiTables/CpuTraceHub/CpuTraceHubSsdt.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "CpuTraceHubSsdt"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.CpuTraceHubSsdt"
+    Rule_Override  = "ACPITABLE"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

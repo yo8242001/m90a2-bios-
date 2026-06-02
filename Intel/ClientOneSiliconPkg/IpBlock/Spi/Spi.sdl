@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "Spi_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Spi RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "SpiRuntime"
+#    File  = "RuntimeDxe/SpiRuntime.inf"
+#    Package  = "ClientOneSiliconPkg"
+#    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+#End
+
+INFComponent
+    Name  = "SpiSmm"
+    File  = "Smm/SpiSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "SpiSmmStub"
+    File  = "Dxe/SpiSmmStub.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "SpiDxe"
+    File  = "Dxe/SpiSmmDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End

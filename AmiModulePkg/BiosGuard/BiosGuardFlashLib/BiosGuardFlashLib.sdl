@@ -1,0 +1,82 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name:	BiosGuardFlashLib.sdl
+#
+# Description: SDL file for BiosGuardFlashLib
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+  Name  = "BIOS_GUARD_FLASH_LIB_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable BIOS_GUARD_FLASH_LIB support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  Master = Yes
+End
+
+PATH
+  Name  = "BIOS_GUARD_FLASH_LIB_PATH"
+End
+
+ELINK
+  Name  = "IdentifyBiosGuardFlash,"
+  Parent  = "FlashList"
+  Priority  = 60
+  Token = "BiosGuard_SUPPORT" "=" "1"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "BIOSGUARDFLASH_PROTOCOLS"
+  InvokeOrder = ReplaceParent
+  OutDSC = Yes
+End
+
+INFComponent
+  Name  = "BiosGuardFlashLib"
+  File  = "BiosGuardFlashLib.inf"
+  Package  = "AmiModulePkg"
+End
+
+INFComponent
+  Name  = "BiosGuardFlashPeiLib"
+  File  = "BiosGuardFlashPeiLib.inf"
+  Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+     Class = "CspFlashLib"
+     Instance = "AmiModulePkg.BiosGuardFlashLib"
+     ModuleTypes = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER SMM_CORE UEFI_APPLICATION UEFI_DRIVER"
+End
+
+LibraryMapping
+     Class = "BiosGuardFlashLib"
+     Instance = "AmiModulePkg.BiosGuardFlashLib"
+     ModuleTypes = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER SMM_CORE UEFI_APPLICATION UEFI_DRIVER"
+     Token = "FLASH_VERSION" ">=" "30"
+End
+
+LibraryMapping
+     Class = "CspFlashLib"
+     Instance = "AmiModulePkg.BiosGuardFlashPeiLib"
+     ModuleTypes = "PEIM"
+End
+
+LibraryMapping
+     Class = "BiosGuardFlashLib"
+     Instance = "AmiModulePkg.BiosGuardFlashPeiLib"
+     ModuleTypes = "PEIM"
+     Token = "FLASH_VERSION" ">=" "30"
+End

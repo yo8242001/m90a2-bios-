@@ -1,0 +1,56 @@
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************
+
+## @file SmmAmiTraceHubDebugAgentLib.inf
+#  INF Component of AmiTraceHub Smm DebugAgent Lib 
+##
+
+[Defines]
+  INF_VERSION             = 0x00010005
+  BASE_NAME               = SmmAmiTraceHubDebugAgentLib
+  FILE_GUID               = 9FDB232A-B8E3-42FD-B208-92393AF46BE4
+  MODULE_TYPE             = DXE_SMM_DRIVER
+  VERSION_STRING          = 0.1
+  LIBRARY_CLASS           = DebugAgentLib|SMM_CORE DXE_SMM_DRIVER
+
+
+[Sources]
+  SmmTraceHubDbgMain.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  CommonTraceHubDbgAgentLib
+  TraceHubDbgrLib
+  DebugLib
+  DebugSupportLib
+
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************

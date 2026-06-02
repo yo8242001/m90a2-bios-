@@ -1,0 +1,163 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+    "HgSsdt.aml",
+    "SSDT",
+    2,
+    "HgRef",
+    "HgPeg",
+    0x1000
+    )
+{
+  External(P8XH, MethodObj)
+  External(GPRW, MethodObj)
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  External(\_SB.PC00.PEG1.PEGP, DeviceObj)
+  
+
+  
+  External(\_SB.PC00.PGON, MethodObj)
+  External(\_SB.PC00.PGOF, MethodObj)
+  External(\_SB.SGOV, MethodObj)
+  External(\GBAS)
+  External(\HGMD)
+  External(\SGGP)
+  
+  
+  
+  Scope(\_SB.PC00.PEG1.PEGP)
+  
+
+
+  
+  {
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(SGPO, 4, Serialized)
+    {
+      
+      
+      
+      If (LEqual(Arg2,0))
+      {
+        Not(Arg3, Arg3)
+        And(Arg3, 0x01, Arg3)
+      }
+      If (LEqual(SGGP, 0x01))
+      {
+        
+        
+        
+        If (CondRefOf(\_SB.SGOV))
+        {
+          \_SB.SGOV(Arg1, Arg3)
+        }
+      }
+    } 
+  } 
+
+}

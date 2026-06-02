@@ -1,0 +1,125 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+## @file
+#  This module produces EFI IPv4 Protocol and EFI IPv4 Service Binding Protocol.
+#
+#  This module produces EFI IPv4 Protocol upon EFI MNP Protocol and EFI ARP Protocol,
+#  to provide basic network IPv4 packet I/O services, which includes support for a
+#  subset of the Internet Control Message Protocol (ICMP) and may include support for
+#  the Internet Group Management Protocol (IGMP).
+#
+#  Copyright (c) 2007 - 2018, Intel Corporation. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Ip4Dxe
+  FILE_GUID                      = 9FB1A1F3-3B71-4324-B39A-745CBB015FFF
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = Ip4DriverEntryPoint
+  UNLOAD_IMAGE                   = NetLibDefaultUnload
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+#  DRIVER_BINDING                =  gIp4DriverBinding
+#  COMPONENT_NAME                =  gIp4ComponentName
+#  COMPONENT_NAME2               =  gIp4ComponentName2
+#
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Driver.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Option.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Route.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4If.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Igmp.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Output.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Icmp.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Igmp.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Impl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Common.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Impl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Driver.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Common.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4If.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Option.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Output.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/ComponentName.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Input.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Route.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Icmp.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Input.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Config2Impl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Config2Impl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Config2.vfr
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4DxeStrings.uni
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4NvData.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Config2Nv.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv4/Ip4Dxe/Ip4Config2Nv.c
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+
+
+[LibraryClasses]
+  UefiLib
+  BaseLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  DebugLib
+  NetLib
+  DpcLib
+  HiiLib
+  PrintLib
+  DevicePathLib
+  UefiHiiServicesLib
+  AmiNetworkCommonLib
+
+  AmiNetworkCommonLib				            # AMI PORTING.
+
+[Guids]
+  MACNamesListVarDataGuid
+
+  
+[Protocols]
+  ## BY_START
+  ## UNDEFINED # variable
+  gEfiIp4ServiceBindingProtocolGuid
+  gEfiIp4ProtocolGuid                           ## BY_START
+  gEfiManagedNetworkServiceBindingProtocolGuid  ## TO_START
+  gEfiManagedNetworkProtocolGuid                ## TO_START
+  gEfiArpServiceBindingProtocolGuid             ## TO_START
+  gEfiIp4Config2ProtocolGuid                    ## BY_START
+  gEfiArpProtocolGuid                           ## TO_START
+  gEfiDhcp4ServiceBindingProtocolGuid           ## TO_START
+  gEfiDhcp4ProtocolGuid                         ## TO_START
+  gEfiIpSec2ProtocolGuid                        ## SOMETIMES_CONSUMES
+  gEfiHiiConfigAccessProtocolGuid               ## BY_START
+  gEfiDevicePathProtocolGuid                    ## TO_START
+
+[Guids]
+  ## SOMETIMES_CONSUMES ## GUID # HiiIsConfigHdrMatch   EFI_NIC_IP4_CONFIG_VARIABLE
+  ## SOMETIMES_PRODUCES ## GUID # HiiConstructConfigHdr EFI_NIC_IP4_CONFIG_VARIABLE
+  ## SOMETIMES_PRODUCES ## GUID # HiiGetBrowserData     EFI_NIC_IP4_CONFIG_VARIABLE
+  ## SOMETIMES_CONSUMES ## HII
+  gIp4Config2NvDataGuid
+  
+[Depex]
+  gEfiVariableArchProtocolGuid  
+  

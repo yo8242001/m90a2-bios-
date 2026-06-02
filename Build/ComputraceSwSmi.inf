@@ -1,0 +1,81 @@
+ #**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = CptSwSmi
+  FILE_GUID                      = 75189FA6-7BCF-4f4f-81BD-A4F1C3BEA95A
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = CptSwSmi_EntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../LenovoModulePkg\Universal\ExtendedComputrace/Computrace/ComputraceLib.h
+ ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/BiosSwSmiCommon.c
+ ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/BiosSwSmiCommon.h
+  ../LenovoModulePkg\Universal\ExtendedComputrace\AbsoluteSwSmi/ComputraceSwSmi.c
+  ../LenovoModulePkg\Universal\ExtendedComputrace\AbsoluteSwSmi/ComputraceSwSmi.h
+[Packages] 
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  AmiBufferValidationLib
+  LEMComputraceLib
+  
+[Protocols]
+  gEfiOemSwSmiDispatchProtocolGuid
+  gAssetIDSmmProtocolGuid
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  gLEMComputraceSmmProtocolGuid
+  
+[Guids]
+  gAmiTseSetupVarGuid
+  gLenovoGlobalVariableGuid
+  
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiOemSwSmiDispatchProtocolGuid AND
+  gAssetIDSmmProtocolGuid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+ 
+

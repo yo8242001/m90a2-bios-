@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\IA32\Intel\ClientOneSiliconPkg\IpBlock\SerialIo\I2c\LibraryPrivate\PeiDxeSerialIoI2cMasterCommonLib\PeiDxeSerialIoI2cMasterCommonLib\Makefile

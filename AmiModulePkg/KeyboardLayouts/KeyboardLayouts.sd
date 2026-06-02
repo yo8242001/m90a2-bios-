@@ -1,0 +1,131 @@
+#ifdef SETUP_DATA_DEFINITION
+    UINT16 KeyboardSelection;
+#endif
+
+#ifdef FORM_SET_TYPEDEF
+    typedef struct
+    {
+        BOOLEAN Present[20];
+    } KEYBOARDS_PRESENT;
+#endif
+
+#ifdef FORM_SET_VARSTORE
+    varstore KEYBOARDS_PRESENT,
+        key = AUTO_ID(KEYBOARDS_PRESENT_KEY),
+        name = KeyboardsPresent,
+        guid = SETUP_GUID;
+#endif
+
+#ifdef MAIN_FORM_SET
+    #ifdef FORM_SET_ITEM
+    // Define controls to be added to the main page of the formset
+    suppressif  ideqval KEYBOARDS_PRESENT.Present[00] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[01] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[02] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[03] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[04] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[05] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[06] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[07] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[08] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[09] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[10] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[11] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[12] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[13] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[14] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[15] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[16] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[17] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[18] == 0
+            AND ideqval KEYBOARDS_PRESENT.Present[19] == 0;
+            
+        SEPARATOR
+        oneof varid = SETUP_DATA.KeyboardSelection,
+            questionid = AUTO_ID(NOTIFY_KEYBOARD_CHANGE_KEY),
+            prompt = STRING_TOKEN(STR_KEYBOARD_SELECTION),
+            help = STRING_TOKEN(STR_KEYBOARD_SELECTION_HELP),
+            suppressif ideqval KEYBOARDS_PRESENT.Present[00] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_0), value = 0, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[01] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_1), value = 1, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[02] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_2), value = 2, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[03] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_3), value = 3, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[04] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_4), value = 4, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[05] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_5), value = 5, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[06] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_6), value = 6, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[07] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_7), value = 7, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[08] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_8), value = 8, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[09] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_9), value = 9, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[10] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_10), value = 10, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[11] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_11), value = 11, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[12] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_12), value = 12, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[13] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_13), value = 13, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[14] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_14), value = 14, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[15] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_15), value = 15, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[16] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_16), value = 16, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[17] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_17), value = 17, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[18] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_18), value = 18, flags = INTERACTIVE;
+            endif
+            
+            suppressif ideqval KEYBOARDS_PRESENT.Present[19] == 0;
+                option text = STRING_TOKEN(STR_KEYBOARD_19), value = 19, flags = INTERACTIVE;
+            endif
+        endoneof;
+    endif;  // suppressif
+    #endif
+
+#endif  // MAIN_FORM_SET

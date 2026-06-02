@@ -1,0 +1,1436 @@
+TOKEN
+  Name  = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT"
+  Value  = "1"
+  Help  = "The INTEL Top Swap and AMI fault tolerant support."
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Master = Yes
+  Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+MODULE
+  Help  = "Includes AmiCrbIntelTopSwap2.mak to Project"
+  File  = "AmiCrbIntelTopSwap2.mak"
+End
+
+TOKEN
+    Name  = "====== ROMLAYOUT For INTEL TOP SWAP 2  ======"
+    TokenType = Expression
+End
+
+# FV_BB1
+TOKEN
+    Name  = "FV_BB1_SIZE"
+    Value  = "0x40 * $(FLASH_BLOCK_SIZE)"
+    Help  = "Size of the FV_BB1 area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB1_BASE"
+    Value  = "$(FLASH_START_ADDRESS) + $(FV_BB1_OFFSET)"
+    Help  = "Base Address of the FV_BB1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB1_OFFSET"
+    Value  = "$(FLASH_SIZE)-$(FV_BB1_SIZE)"
+    Help  = "FV_BB1 Offset"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+FD_AREA
+    Name  = "FV_BB1"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_BB1_OFFSET)"
+    Size  = "$(FV_BB1_SIZE)"
+    Layout_Attribute  = "0xd89"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "289efb98-9f4c-47f5-9ac4-35a4d847b0a9"
+End
+
+# FV_BB1_BACKUP
+TOKEN
+  Name  = "FV_BB1_BACKUP_SIZE"
+  Value  = "$(FV_BB1_SIZE)"
+  Help  = "Size of the FV_BB1 area"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB1_BACKUP_BASE"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_BB1_BACKUP_OFFSET)"
+  Help  = "Base Address of the FV_BB1_BACKUP"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB1_BACKUP_OFFSET"
+  Value  = "$(FLASH_SIZE)-$(FV_BB1_SIZE)-$(FV_BB1_BACKUP_SIZE)"
+  Help  = "FV_BB1_BACKUP Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+# FV_BB
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "14*(0x10000/$(FLASH_BLOCK_SIZE)) - (($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "18*(0x10000/$(FLASH_BLOCK_SIZE)) - (($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_BLOCKS"
+    Value  = "25*(0x10000/$(FLASH_BLOCK_SIZE)) - (($(FV_BB1_SIZE)+$(FV_BB1_BACKUP_SIZE))/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_BB_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_BB_SIZE)"
+    Help  = "FV_BB Offset"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+FD_AREA
+    Name  = "FV_BB"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_BB_OFFSET)"
+    Size  = "$(FV_BB_SIZE)"
+    Layout_Attribute  = "0xd89"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "61C0F511-A691-4F54-974F-B9A42172CE53"
+End
+
+# FV_BB_AFTER_MEMORY
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_BLOCKS"
+    Value  = "9*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB_AFTER_MEMORY"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_BB_AFTER_MEMORY_BLOCKS"
+    Value  = "12*(0x10000/$(FLASH_BLOCK_SIZE))"
+    Help  = "Number of Blocks occupied by the FV_BB_AFTER_MEMORY"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "FD_AREA_FV_BB_AFTER_MEMORY_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE)"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+FD_AREA
+    Name  = "FV_BB_AFTER_MEMORY"
+    TYPE  = "StandAlone"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FD_AREA_FV_BB_AFTER_MEMORY_OFFSET)"
+    Size  = "0"
+    Layout_Attribute  = "0xd8A"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "14E428FA-1A12-4875-B637-8B3CC87FDF07"
+End
+
+FD_AREA
+    Name  = "FV_BB_AFTER_MEMORY_WRAPPER"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FD_AREA_FV_BB_AFTER_MEMORY_OFFSET)"
+    Size  = "$(FV_BB_AFTER_MEMORY_SIZE)"
+    Layout_Attribute  = "0x188"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "3DA4F21C-189D-46A3-98C0-AF814EBF01B0"
+End
+
+# FV_MAIN
+TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(GPNV_SIZE)+$(FV_WHEA_SIZE)+$(OEM_NCB_SIZE)+$(FV_SMBIOS_SIZE)"
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_MAIN_SIZE"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(FV_WHEA_SIZE) - $(GPNV_SIZE) - $(NVRAM_SIZE)*2"
+    Help  = "Size of the FV_MAIN area"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+# FV_SMBIOS
+TOKEN
+    Name  = "FV_SMBIOS_BASE"
+    Value  = "$(FLASH_START_ADDRESS) + $(FV_SMBIOS_OFFSET)"
+    Help  = "Smbios FV Base Address"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "1"
+End
+
+# FV_DATA
+TOKEN
+    Name  = "FV_DATA_SIZE"
+    Value  = "0x130000"
+    Help  = "Size of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_DATA_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_DATA_SIZE)"
+    Help  = "Offset to the start of the FV_DATA area from the start of the ROM image"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE"
+End
+
+TOKEN
+    Name  = "FV_DATA_BASE"
+    Value  = "$(FLASH_START_ADDRESS) + $(FV_DATA_OFFSET)"
+    Help  = "Base Address of the FV_DATA"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+FD_AREA
+    Name  = "FV_DATA"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_DATA_OFFSET)"
+    Size  = "$(FV_DATA_SIZE)"
+    Alignment  = "16"
+    Guid  = "AFDD39F1-19D7-4501-A730-CE5A27E1154B"
+End
+
+TOKEN
+    Name  = "FV_MICROCODE_BINARY_BASE"
+    Value  = "$(FV_DATA_BASE)+0x1000"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetFDF = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "FV_BOOT_GUARD_ACM_BASE"
+    Value  = "($(FV_DATA_BASE)+$(FV_DATA_SIZE)-$(MODIFY_ACMSIZE))&0xFFFC0000"
+    Help  = "Alignment must be 256K"
+    TokenType = Integer
+    TargetFDF = Yes
+    TargetH = Yes
+End
+
+FFS_FILE
+    Name  = "Microcode"
+    FD_AREA  = "FV_DATA"
+    FILE_Stmt  = "AmiChipsetModulePkg/FIT/FitTable/FitMicrocodeFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "AnCACM"
+    FD_AREA  = "FV_DATA"
+    FILE_Stmt  = "AmiChipsetModulePkg/FIT/BootGuardACM/Boot_Guard_ACM_FdfFileStatement.txt"
+End
+
+# FV_DATA_BACKUP
+TOKEN
+  Name  = "FV_DATA_BACKUP_SIZE"
+  Value  = "0x160 * $(FLASH_BLOCK_SIZE)"
+  Help  = "Size of the FV_DATA_BACKUP area"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_DATA_BACKUP_BASE"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_DATA_BACKUP_OFFSET)"
+  Help  = "Base Address of the FV_DATA_BACKUP"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_DATA_BACKUP_OFFSET"
+  Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE)*2 - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE)"
+  Help  = "FV_DATA_BACKUP Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+    Name  = "TOTAL_CONSUMED_FV_BB_SIZE"
+    Value  = "$(FV_BB1_SIZE) + $(FV_BB1_BACKUP_SIZE) + $(FV_BB_SIZE) + $(FV_FSP_M_T_SIZE)"
+    Help  = "FV_BB + FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Intel Fit Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "BPM_IBB_SEGMENT_1_BASE"
+    Value  = "$(FV_BB1_BASE) + 0"
+    Help  = "Base address of IBB Segment 1, BpmKmGen.exe only support the decimal value. +0: hashed, +1: nonhashed."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "BPM_IBB_SEGMENT_1_SIZE"
+    Value  = "$(FV_BB1_SIZE)"
+    Help  = "Size of IBB Segment 1, BpmKmGen.exe only support the decimal value"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "BPM_IBB_SEGMENT_2_BASE"
+    Value  = "$(FV_FSP_M_T_BASE) + 0"
+    Help  = "Base address of IBB Segment 2, BpmKmGen.exe only support the decimal value. +0: hashed, +1: nonhashed."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "BPM_IBB_SEGMENT_2_SIZE"
+    Value  = "$(FV_BB_SIZE) + $(FV_FSP_M_T_SIZE)"
+    Help  = "Size of IBB Segment 2, BpmKmGen.exe only support the decimal value"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "FV_FIT_ADDR_UPDATE"
+    Value  = "$(FV_BB1_OFFSET) + 0"
+    Help  = "The offset of FV where the FIT address will be updated(0x40)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "FIT_FV_BB_OFFSET"
+    Value  = "$(FV_BB1_OFFSET) + 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "FIT_DATA_FV_OFFSET"
+    Value  = "$(FV_DATA_OFFSET) + 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "BTG_BF_FV_PUBLISH_ELINK"
+    Value  = "0"
+    Help  = "Main switch to enable verify FvBB After Memory before publish"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ASSUME_MINIMUM_LLC_SIZE"
+    Value  = "4 * 1024 * 1024"
+    Help  = "Assume the smallest size of the cache of this series CPU."
+    TokenType = Integer
+    TargetMak = Yes
+    TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BOOT_GUARD_ACM_BACKUP_BASE"
+  Value  = "($(FV_DATA_BACKUP_BASE)+$(FV_DATA_BACKUP_SIZE)-$(MODIFY_ACMSIZE))&0xFFFC0000"
+  Help  = "Alignment must be 256K"
+  TokenType = Integer
+  TargetFDF = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_MICROCODE_BACKUP_BASE"
+  Value  = "$(FV_DATA_BACKUP_BASE)"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "FV_MICROCODE_BINARY_BACKUP_BASE"
+  Value  = "$(FV_DATA_BACKUP_BASE)+0x1000"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetFDF = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "PACK_MICROCODE"
+  Value  = "0"
+  Help  = "This packs the microcode with no gaps.\If Split microcode is disabled, it is recommended for this to be disabled\for compatibility with earlier CPU modules.\The CPU module must support this. "
+  TokenType = Boolean
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "MICROCODE_ALIGNMENT"
+  Value  = "0x20000"
+  TokenType = Integer
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE)"
+    Help  = "Offset of the FV_FSP"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_BACKUP_OFFSET"
+  Value  = "$(FD_AREA_FV_BB_AFTER_MEMORY_OFFSET) - $(FV_BB_SIZE)"
+  Help  = "FV_BB1 Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_BACKUP_BASE"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_BB_BACKUP_OFFSET)"
+  Help  = "Base Address of the FV_BB"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetDSC = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_BACKUP_ADDRESS"
+  Value  = "$(FV_BB_BACKUP_BASE)"
+  Help  = "Address of FV_BB backup area in flash"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_T_BACKUP_OFFSET"
+  Value  = "$(FV_BB_BACKUP_OFFSET) - $(FV_FSP_T_SIZE)"
+  Help  = "FV_BB1 Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_T_BACKUP_ADDRESS"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_FSP_T_BACKUP_OFFSET)"
+  Help  = "Address of FV_BB backup area in flash"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_M_T_BACKUP_OFFSET"
+  Value  = "$(FV_BB_BACKUP_OFFSET) - $(FV_FSP_M_T_SIZE)"
+  Help  = "FV_FSP_M_T_BACKUP Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_M_T_BACKUP_BASE"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_FSP_M_T_BACKUP_OFFSET)"
+  Help  = "Base Address of the FV_FSP_M_T"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_M_T_BACKUP_ADDRESS"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_FSP_M_T_BACKUP_OFFSET)"
+  Help  = "Address of FV_BB backup area in flash"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_S_BACKUP_SIZE"
+  Value  = "$(FV_FSP_SIZE) - $(FV_FSP_M_T_SIZE)"
+  Help  = "Address of FV_BB backup area in flash"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_S_BACKUP_OFFSET"
+  Value  = "$(FV_BB_BACKUP_OFFSET) - $(FV_FSP_SIZE)"
+  Help  = "FV_BB1 Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_S_BACKUP_ADDRESS"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_FSP_S_BACKUP_OFFSET)"
+  Help  = "Address of FV_BB backup area in flash"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSP_S_BACKUP_BASE"
+  Value  = "$(FV_FSP_S_BACKUP_ADDRESS)"
+  Help  = "Base Address of the FV_FSP_S"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_AFTER_MEMORY_BACKUP_OFFSET"
+  Value  = "$(FV_FSP_S_BACKUP_OFFSET) - $(FV_BB_AFTER_MEMORY_SIZE)"
+  Help  = "FV_BB1 Offset"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_AFTER_MEMORY_BACKUP_ADDRESS"
+  Value  = "$(FLASH_START_ADDRESS) + $(FV_BB_AFTER_MEMORY_BACKUP_OFFSET)"
+  Help  = "Address of FV_BB backup area in flash"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_AFTER_MEMORY_BACKUP_BASE"
+  Value  = "$(FV_BB_AFTER_MEMORY_BACKUP_ADDRESS)"
+  Help  = "Base Address of the FV_BB_AFTER_MEMORY"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB1_BB_BACKUP_SIZE"
+  Value  = "$(FV_BB_SIZE)+$(FV_FSP_SIZE)+$(FV_BB_AFTER_MEMORY_SIZE)"
+  Help  = "Size of FV BB1/BB/FSP"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FtRecovery_SUPPORT"
+  Value  = "1"
+  Help  = "Switch to enable Fault tolerant recovery support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+ELINK
+  Name  = "-DFlashFvFirmwareBinariesBpBase=$(FV_BB_BACKUP_BASE)"
+  Parent  = "*_*_*_CC_FLAGS"
+  Type  = "BuildOptions"
+  InvokeOrder = AfterParent
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== AMIROM FD_AREA Configuration ======"
+  TokenType = Expression
+End
+
+FD_AREA
+  Name  = "FV_BB1_BACKUP"
+  TYPE  = "FV"
+  FD_INFO  = "AMIROM"
+  Offset  = "$(FV_BB1_BACKUP_OFFSET)"
+  Size  = "$(FV_BB1_SIZE)"
+  Layout_Attribute  = "0x100"
+  Attributes  = "0xffff"
+  Alignment  = "16"
+  REF_FD_AREA  = "FV_BB1"
+  Address  = "$(FV_BB1_BASE)"
+  Guid  = "8487985b-65ad-44d1-ba36-fd65190ceacd"
+End
+
+FD_AREA
+  Name  = "FV_DATA_BACKUP"
+  TYPE  = "FV"
+  FD_INFO  = "AMIROM"
+  Offset  = "$(FV_DATA_BACKUP_OFFSET)"
+  Size  = "$(FV_DATA_BACKUP_SIZE)"
+  Alignment  = "16"
+  Guid  = "4409a1b5-8d3e-436c-b424-b0c9f7af1c9f"
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== AMIROM2 FD_AREA Configuration ======"
+  TokenType = Expression
+End
+
+FD_INFO
+  Name  = "AMIROM2"
+  Size  = "$(FLASH_SIZE)"
+  Blk_Size  = "$(FLASH_BLOCK_SIZE)"
+  Address  = "$(FLASH_ADDRESS)"
+  ErasePolarity  = "0x01"
+End
+
+FD_AREA
+  Name  = "DUMMY1"
+  TYPE  = "RAW"
+  FD_INFO  = "AMIROM2"
+  Offset  = "$(FV_BB_BACKUP_OFFSET)+$(FV_BB_SIZE)"
+  Size  = "$(FLASH_SIZE)-$(FV_BB_BACKUP_OFFSET)-$(FV_BB_SIZE)"
+  Attributes  = "0x0"
+End
+
+FD_AREA
+  Name  = "FV_BB_BACKUP"
+  TYPE  = "FV"
+  FD_INFO  = "AMIROM2"
+  Offset  = "$(FV_BB_BACKUP_OFFSET)"
+  Size  = "$(FV_BB_SIZE)"
+  Layout_Attribute  = "0x100"
+  Attributes  = "0xffff"
+  Alignment  = "16"
+  REF_FD_AREA  = "FV_BB"
+  Address  = "$(FV_BB_BACKUP_BASE)"
+  Guid  = "61C0F511-A691-4F54-974F-B9A42172CE53"
+End
+
+FD_AREA
+  Name  = "FV_FSP_T_BACKUP"
+  TYPE  = "File"
+  FD_INFO  = "AMIROM2"
+  Offset  = "$(FV_FSP_T_BACKUP_OFFSET)"
+  Size  = "$(FV_FSP_T_SIZE)"
+  Layout_Attribute  = "0x100"
+  Alignment  = "16"
+  Guid  = "7BEBD21A-A1E5-4C4C-9CA1-A0C168BCBD9D"
+  File  = "Build/Fsp_Rebased_T_BP.fd"
+End
+
+FD_AREA
+  Name  = "FV_FSP_M_BACKUP"
+  TYPE  = "File"
+  FD_INFO  = "AMIROM2"
+  Offset  = "$(FV_FSP_M_T_BACKUP_OFFSET)"
+  Size  = "$(FV_FSP_M_T_SIZE) - $(FV_FSP_T_SIZE)"
+  Layout_Attribute  = "0x100"
+  Alignment  = "16"
+  Guid  = "52F1AFB6-78A6-448f-8274-F370549AC5D0"
+  File  = "Build/Fsp_Rebased_M_BP.fd"
+End
+
+FD_AREA
+  Name  = "FV_FSP_S_BACKUP"
+  TYPE  = "FV"
+  FD_INFO  = "AMIROM2"
+  Offset  = "$(FV_FSP_S_BACKUP_OFFSET)"
+  Size  = "$(FV_FSP_S_BACKUP_SIZE)"
+  Layout_Attribute  = "0x100"
+  Attributes  = "0xffff"
+  Alignment  = "16"
+End
+
+FD_AREA
+  Name  = "FV_BB_AFTER_MEMORY_BACKUP"
+  TYPE  = "FV"
+  FD_INFO  = "AMIROM2"
+  Offset  = "$(FV_BB_AFTER_MEMORY_BACKUP_OFFSET)"
+  Size  = "$(FV_BB_AFTER_MEMORY_SIZE)"
+  Layout_Attribute  = "0x100"
+  Attributes  = "0xffff"
+  Alignment  = "16"
+  REF_FD_AREA  = "FV_BB_AFTER_MEMORY_WRAPPER"
+  Guid  = "3DA4F21C-189D-46A3-98C0-AF814EBF01B0"
+End
+
+TOKEN
+  Name  = "====== FV_DATA_BACKUP FFS Configuration ======"
+  TokenType = Expression
+End
+
+FFS_FILE
+  Name  = "FvDataBackupFdf"
+  FD_AREA  = "FV_DATA_BACKUP"
+  FILE_Stmt  = "CrbPkg/AmiCrbIntelTopSwap2/FvDataBackupFdfFileStatement.txt"
+End
+
+FFS_FILE
+  Name  = "AnCACMBackup"
+  FD_AREA  = "FV_DATA_BACKUP"
+  FILE_Stmt  = "CrbPkg/AmiCrbIntelTopSwap2/Boot_Guard_ACM_FdfFileStatement.txt"
+End
+
+TOKEN
+  Name  = "====== FV_FSP_S_BACKUP FFS Configuration ======"
+  TokenType = Expression
+End
+
+FFS_FILE
+  Name  = "FvFspSBackup"
+  FD_AREA  = "FV_FSP_S_BACKUP"
+  FILE_Stmt  = "CrbPkg/AmiCrbIntelTopSwap2/FvFspSBpFdfFileStatement.txt"
+End
+
+OUTPUTREGISTER
+  Name  = "FspRebasedFdf"
+  Path  = "Build"
+  File  = "FspRebasedFdf.fdf"
+  Template  = "FspRebasedFdf.txt"
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== Reflash Configuration ======"
+  TokenType = Expression
+End
+
+INFComponent
+  Name  = "CrbFvRebaseLib"
+  File  = "CrbFvRebaseLib.inf"
+  Package  = "CrbPkg"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "CrbPkg.CrbFvRebaseLib"
+  Override  = "AmiModulePkg.Reflash"
+End
+
+ELINK
+  Name  = "CrbFtRecoveryBeforeFlashUpdate,"
+  Parent  = "OemBeforeFlashUpdateList"
+  InvokeOrder = AfterParent
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== Bios Guard Configuration ======"
+  TokenType = Expression
+End
+
+TOKEN
+  Name  = "BIOS_GURAD_ROM_FILE"
+  Value  = "$(subst /,$(PATH_SLASH),$(OUTPUT_DIRECTORY))$(PATH_SLASH)$(TARGET)_$(TOOL_CHAIN_TAG)$(PATH_SLASH)FV$(PATH_SLASH)BiosGuard.rom"
+  Help  = "Name of the ROM image used to produce BIOS Guard image."
+  TokenType = Expression
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "ChasmFalls_BackUp_File_PATH"
+  Value  = "$(BUILD_DIR)$(PATH_SLASH)AMIROMBbBp.bin"
+  TokenType = Expression
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "ChasmFalls_BackUp_File"
+  Value  = "echo ChasmFalls_Extra_File $(BUILD_DIR)$(PATH_SLASH)AMIROMBbBp.bin >> $(BUILD_BIOS_GARD_VARIABLE_TXT)"
+  TokenType = Expression
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "BIOS_GUARD_RESERVE_SIZE"
+  Value  = "0x500000"
+  Help  = "BIOS Guard reserve size for all Ami BIOS Guard header, BGUPs, BGUPCs"
+  TokenType = Integer
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "FV_AB_ROMStartingAddress"
+  Value  = "$(FLASH_SIZE)"
+  Help  = "ROM address"
+  TokenType = Integer
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSPS_ROMStartingAddress"
+  Value  = "$(FV_AB_ROMStartingAddress) + $(FV_BB_AFTER_MEMORY_SIZE)"
+  Help  = "ROM address"
+  TokenType = Integer
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSPM_ROMStartingAddress"
+  Value  = "$(FV_FSPS_ROMStartingAddress) + $(FV_FSP_S_BACKUP_SIZE)"
+  Help  = "ROM address"
+  TokenType = Integer
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_FSPT_ROMStartingAddress"
+  Value  = "$(FV_FSPM_ROMStartingAddress) + $(FV_FSP_M_SIZE)"
+  Help  = "ROM address"
+  TokenType = Integer
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_BACKUP_ROMStartingAddress"
+  Value  = "$(FV_FSPT_ROMStartingAddress) + $(FV_FSP_T_SIZE)"
+  Help  = "ROM address"
+  TokenType = Integer
+  TargetEQU = Yes
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BIOSGUARD_FLASH_CONTROL_SUPPORT"
+  Value  = "1"
+  Help  = "Enable the Bgt runtime flash control support"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+ELINK
+  Name  = "9, FV_BB_AFTER_MEMORY_BACKUP, AB_BU.bin, /ABU, $(FV_AB_ROMStartingAddress), $(FV_BB_AFTER_MEMORY_SIZE), $(FV_BB_AFTER_MEMORY_BACKUP_OFFSET)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "9, FV_FSP_S_BACKUP, FSPS_BU.bin, /FSPSU, $(FV_FSPS_ROMStartingAddress), $(FV_FSP_S_BACKUP_SIZE), $(FV_FSP_S_BACKUP_OFFSET)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "9, FV_FSP_M_BACKUP, FSPM_BU.bin, /FSPMU, $(FV_FSPM_ROMStartingAddress), $(FV_FSP_M_SIZE), $(FV_FSP_M_T_BACKUP_OFFSET)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "9, FV_FSP_T_BACKUP, FSPT_BU.bin, /FSPTU, $(FV_FSPT_ROMStartingAddress), $(FV_FSP_T_SIZE), $(FV_FSP_T_BACKUP_OFFSET)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "9, FV_BB_BACKUP, BB_BU.bin, /BBU, $(FV_BB_BACKUP_ROMStartingAddress), $(FV_BB_SIZE), $(FV_BB_BACKUP_OFFSET), $(FV_MAIN_OFFSET)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "1, FV_DATA, BIOS_FV_DATA.bin, /DATA, $(FV_DataStartingAddress), $(FV_DataLength), $(FV_DataStartingAddress), $(FV_DataStartingAddress), clearts"
+  Parent  = "1, FV_DATA, BIOS_FV_DATA.bin, /DATA, $(FV_DataStartingAddress), $(FV_DataLength)"
+  InvokeOrder = ReplaceParent
+End
+
+ELINK
+  Name  = "1, FV_DATA_BACKUP, BIOS_FV_DATA_BACKUP.bin, /DATABACKUP, $(FV_DATA_BACKUP_OFFSET), $(FV_DATA_BACKUP_SIZE)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "1, FV_BB1, BIOS_FV_BB1.bin, /BB1, $(FV_BB1_OFFSET), $(FV_BB1_SIZE), $(FV_BB1_OFFSET), $(FV_BB1_OFFSET), setts"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "1, FV_BB1_BACKUP, BIOS_FV_BB1_BACKUP.bin, /BB1BACKUP, $(FV_BB1_BACKUP_OFFSET), $(FV_BB1_BACKUP_SIZE), $(FV_BB1_BACKUP_OFFSET), $(FV_MAIN_OFFSET)"
+  Parent  = "BuildBiosGuardmapList"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "BiosGuardRecoveryBeforeFlash,"
+  Parent  = "OemBeforeFlashUpdateList"
+  Disable = Yes
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "BiosGuardRecoveryBeforeFlash,"
+  Parent  = "CrbFtRecoveryBeforeFlashUpdate,"
+  Token = "BIOS_GUARD_RECOVERY_SUPPORT" "=" "1"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "1, Build\ACM.BIN, /acm, 0x0, $(MODIFY_ACMSIZE), $(FV_BOOT_GUARD_ACM_BG_ROM_OFFSET)"
+  Parent  = "BuildBiosGuardmapList1"
+  Help  = "Type-keep 1, Binname, command, offset, length, updateaddrr, BackUpAddress-option"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "1, Build\MICROCODE.BIN, /mcu, 0x0, $(Microcode_Whole_Size), $(FV_MICROCODE_BG_ROM_OFFSET)"
+  Parent  = "BuildBiosGuardmapList1"
+  Help  = "Type-keep 1, Binname, command, offset, length, updateaddrr, BackUpAddress-option"
+  InvokeOrder = AfterParent
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== MICROCODE_BACKUP_FILES Configuration ======"
+  TokenType = Expression
+End
+
+TOKEN
+  Name  = "Number_of_Microcode"
+  Value  = "5"
+  Help  = "# of Microcode in Build\MICROCODE.BIN"
+  TokenType = Integer
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "Microcode_Whole_Size"
+  Value  = "$(Number_of_Microcode)*$(MICROCODE_ALIGNMENT)"
+  Help  = "# of Microcode in Build\MICROCODE.BIN"
+  TokenType = Integer
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BOOT_GUARD_ACM_BG_ROM_OFFSET"
+  Value  = "$(FV_BOOT_GUARD_ACM_BASE) - 0xFE000000"
+  Help  = "# of Microcode in Build\MICROCODE.BIN"
+  TokenType = Integer
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_MICROCODE_BG_ROM_OFFSET"
+  Value  = "$(FV_MICROCODE_BINARY_BASE) - 0xFE000000"
+  Help  = "# of Microcode in Build\MICROCODE.BIN"
+  TokenType = Integer
+  TargetH = Yes
+End
+
+ELINK
+  Name  = "MICROCODE_BACKUP_FILES"
+  InvokeOrder = ReplaceParent
+End
+
+ELINK
+  Name  = "$(MICROCODE_FILES)"
+  Parent  = "MICROCODE_BACKUP_FILES"
+  InvokeOrder = AfterParent
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== FV_BB1 FFS Configuration ======"
+  TokenType = Expression
+End
+
+FFS_FILE
+  Name  = "SecCore"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "UefiCpuPkg.SecCore"
+End
+
+FFS_FILE
+  Name  = "PeiMain"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "MdeModulePkg.PeiMain"
+End
+
+FFS_FILE
+  Name  = "PcdPei"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "MdeModulePkg.PcdPei"
+  Apriori_Index  = "1"
+End
+
+FFS_FILE
+  Name  = "ResetSystemPei"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "MdeModulePkg.ResetSystemPei"
+  Apriori_Index  = "2"
+End
+
+INFComponent
+  Name  = "FvBb1Pei"
+  File  = "FvBb1Pei.inf"
+  Package  = "CrbPkg"
+  ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+  Name  = "FvBb1Pei"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "CrbPkg.FvBb1Pei"
+  Apriori_Index  = "3"
+End
+
+FFS_FILE
+  Name  = "RomLayout"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "AmiModulePkg.RomLayout"
+  Rule_Override  = "SubtypeGuidUncompressed"
+End
+
+FFS_FILE
+  Name  = "RomLayoutPei"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "AmiModulePkg.RomLayoutPei"
+  Apriori_Index  = "4"
+End
+
+FFS_FILE
+  Name  = "ReserveBootGuardFvBbAfterMemKey"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardFvBbAfterMemKey"
+  Rule_Override  = "UncompressedBinaryNoChecksum"
+  Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+  Token = "FV_BB_VERIFY_FV_AFTER_MEMORY" "=" "1"
+End
+
+FFS_FILE
+  Name  = "ReserveBootGuardFvArea"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardFvArea"
+  Rule_Override  = "UncompressedBinaryNoChecksum"
+  Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+  Token = "FV_BB_VERIFY_FV_AREA" "=" "1"
+End
+
+FFS_FILE
+  Name  = "ReserveBootGuardFvMainHashKey"
+  FD_AREA  = "FV_BB1"
+  INFComponent  = "AmiChipsetModulePkg.ReserveBootGuardFvMainHashKey"
+  Rule_Override  = "UncompressedBinaryNoChecksum"
+  Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+  Class  = "NULL"
+  Instance  = "AmiChipsetModulePkg.BootGuardPeiBeforeFvPublish"
+  Override  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+End
+
+FFS_FILE
+  Name = "ReserveBpmTable"
+  FD_AREA = "FV_DATA"
+  FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/BpmTableFdfFileStatement.txt"
+  Rule_Override  = "UncompressedNoChecksum"
+  Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+  Name = "ReserveKmTable"
+  FD_AREA = "FV_DATA"
+  FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/KmTableFdfFileStatement.txt"
+  Rule_Override  = "UncompressedNoChecksum"
+  Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== PCD Configuration ======"
+  TokenType = Expression
+End
+
+PcdMapping
+  Name  = "PcdFspmBaseAddress"
+  GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+  PcdType  = "PcdsDynamicExDefault"
+  DataType  = "Uint32"
+  Value  = "$(FLASH_ADDRESS) + $(FV_FSP_M_OFFSET)"
+  Offset  = 00h
+  Length  = 04h
+  TargetDSC = Yes
+  TargetFDF = Yes
+End
+
+PcdMapping
+  Name  = "PcdFaultToleranceOffset"
+  GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+  PcdType  = "PcdsFixedAtBuild"
+  DataType  = "Uint32"
+  Value  = "$(FV_FSP_T_OFFSET)-$(FV_FSP_T_BACKUP_OFFSET)"
+  Offset  = 00h
+  Length  = 04h
+  TargetDSC = Yes
+  TargetFDF = Yes
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+  Name  = "====== Boot Guard Configuration ======"
+  TokenType = Expression
+End
+
+TOKEN
+  Name  = "BOOT_GUARD_ACM_FILE"
+  Value  = "AmiChipsetModulePkg/FIT/BootGuardACM/ModifyCNLACMSize.bin"
+  TokenType = File
+  TargetMAK = Yes
+  TargetFDF = Yes
+  Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+End
+
+TOKEN
+  Name  = "BOOT_GUARD_BUILD_TIME_BACKUP"
+  Value  = "1"
+  Help  = "Main switch to enable BOOT_GUARD_BUILD_TIME_BACKUP in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY"
+  Value  = "1"
+  Help  = "Main switch to enable two Parts's security check. BootGuard ACM ->(check by ACM ) FV_BB -> (check by BIOS ) FV_BB_AFTER_MEMORY ->(check by BIOS ) FV_MAIN"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+  Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+  Name  = "SUPPORT_BUILD_TIME_FV_BB_OFFSET"
+  Value  = "0"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BAK_DXE_SEGMENT_SIZE"
+  Value  = "$(FV_MAIN_SIZE)"
+  Help  = "BpmKmGen.exe only support the decimal value"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "BAK_BPM_IBB_SEGMENT_1_BASE"
+  Value  = "$(FV_BB1_BACKUP_BASE) + 0"
+  Help  = "Base address of IBB Segment 1, BpmKmGen.exe only support the decimal value. +0: hashed, +1: nonhashed."
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BAK_BPM_IBB_SEGMENT_1_SIZE"
+  Value  = "$(FV_BB1_SIZE)"
+  Help  = "Size of IBB Segment 1, BpmKmGen.exe only support the decimal value"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BAK_BPM_IBB_SEGMENT_2_BASE"
+  Value  = "$(FV_FSP_M_T_BACKUP_BASE) + 0"
+  Help  = "Base address of IBB Segment 2, BpmKmGen.exe only support the decimal value. +0: hashed, +1: nonhashed."
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BAK_BPM_IBB_SEGMENT_2_SIZE"
+  Value  = "$(FV_BB_SIZE) + $(FV_FSP_M_T_SIZE)"
+  Help  = "Size of IBB Segment 2, BpmKmGen.exe only support the decimal value"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "BAK_FV_BB_AFTER_MEMORY_SEGMENT_BASE"
+  Value  = "$(FV_BB_AFTER_MEMORY_BACKUP_ADDRESS) + 0"
+  Help  = "BpmKmGen.exe only support the decimal value"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "FV_BAK_FIT_ADDR_UPDATE"
+  Value  = "$(FV_BB1_BACKUP_OFFSET) + 0"
+  Help  = "The offset of backup FV where the FIT address will be updated(0x40)"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "FIT_FV_BB_BACKUP_OFFSET"
+  Value  = "$(FV_BB1_BACKUP_OFFSET) + 0"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+TOKEN
+  Name  = "FIT_FIXED_UCODE"
+  Value  = "$(FV_MICROCODE_BINARY_BACKUP_BASE)"
+  Help  = "The fixed microcode for backup FIT."
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Token = "BOOT_GUARD_BUILD_TIME_BACKUP" "=" "1"
+End
+
+TOKEN
+  Name  = "FIT_DATA_FV_BACKUP_OFFSET"
+  Value  = "$(FV_DATA_BACKUP_OFFSET) + 0"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "USE_BAKEUP_FILE_INPUT"
+  Value  = "1"
+  Help  = "0: Search region of Build Time Backup in AmiRom.fd, 1: Search backup region in assigned Backup Rom image"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+PcdMapping
+  Name  = "PcdTopMemoryCacheSize"
+  GuidSpace  = "gSiPkgTokenSpaceGuid"
+  PcdType  = "PcdsFixedAtBuild"
+  DataType  = "Uint32"
+  Value  = "$(FV_BB1_SIZE)"
+  Offset  = 00h
+  Length  = 04h
+  TargetDSC = Yes
+  TargetFDF = Yes
+End
+
+TOKEN
+  Name  = "FT_FLASH_CODE_CACHE_BASE"
+  Value  = "$(FV_FSP_M_T_BASE) & 0xFFFF0000"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetFDF = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = "FT_FLASH_CODE_CACHE2_BASE"
+  Value  = "$(FV_FSP_M_T_BACKUP_BASE) & 0xFFFF0000"
+  TokenType = Integer
+  TargetMAK = Yes
+  TargetFDF = Yes
+  TargetH = Yes
+  Lock = Yes
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== AmiCpuModule Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+  Name  = "FlashUcAcm_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable Microcode and ACM update support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+End
+
+ELINK
+  Name  = "IsTopSwapRecovery,"
+  Parent  = "IsRecovery"
+  InvokeOrder = AfterParent
+  Disable = Yes
+End
+
+TOKEN
+  Name  = " "
+  TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== EnhancePeiVariable Configuration ======"
+    TokenType = Expression
+End
+
+FFS_FILE
+    Name  = "FvBbStdDefaultsFile"
+    FD_AREA  = "FV_BB1"
+    FILE_Stmt  = "AmiModulePkg/EnhancePeiVariable/GetVarFromStdDefault/FvBbStdDefaultsFile.txt"
+    Token  = "GET_FROM_STD_DEFAULT" "=" "1"
+End

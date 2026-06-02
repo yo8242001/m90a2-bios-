@@ -1,0 +1,103 @@
+ OemDxeSample
+
+ Timestamp is 69fc3075 (Thu May  7 14:25:57 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000160H .text                   CODE
+ 0001:00000160 000006d0H .text$mn                CODE
+ 0002:00000000 00000070H .data                   DATA
+ 0002:00000070 00000020H .rdata                  DATA
+ 0002:00000090 00000044H .bss                    DATA
+ 0002:000000d4 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000054H .pdata                  DATA
+ 0004:00000000 00000060H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       CpuPause                   00000000000002a0     BaseLib:CpuPause.obj
+ 0001:00000010       AsmReadTsc                 00000000000002b0     BaseLib:ReadTsc.obj
+ 0001:00000020       AsmWbinvd                  00000000000002c0     BaseLib:Wbinvd.obj
+ 0001:00000030       AsmCpuidEx                 00000000000002d0     BaseLib:CpuIdEx.obj
+ 0001:00000060       AsmCpuid                   0000000000000300     BaseLib:CpuId.obj
+ 0001:00000090       EnableInterrupts           0000000000000330     BaseLib:EnableInterrupts.obj
+ 0001:000000a0       DisableInterrupts          0000000000000340     BaseLib:DisableInterrupts.obj
+ 0001:000000b0       AsmReadEflags              0000000000000350     BaseLib:ReadEflags.obj
+ 0001:000000c0       InternalMemCopyMem         0000000000000360     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000100       InternalMemZeroMem         00000000000003a0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000120       AsmReadCr0                 00000000000003c0     BaseLib:ReadCr0.obj
+ 0001:00000130       AsmWriteCr0                00000000000003d0     BaseLib:WriteCr0.obj
+ 0001:00000140       AsmWriteCr4                00000000000003e0     BaseLib:WriteCr4.obj
+ 0001:00000150       AsmReadCr4                 00000000000003f0     BaseLib:ReadCr4.obj
+ 0001:00000160       _ModuleEntryPoint          0000000000000400 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000018c       ProcessLibraryConstructorList 000000000000042c f   OemDxeSample:AutoGen.obj
+ 0001:0000025c       ProcessModuleEntryPointList 00000000000004fc f   OemDxeSample:AutoGen.obj
+ 0001:00000390       DXE_FLASH_READ             0000000000000630 f   OemDxeSample:OemDxeSample.obj
+ 0001:00000444       DXE_FLASH_PROGRAM          00000000000006e4 f   OemDxeSample:OemDxeSample.obj
+ 0001:00000598       DXE_FLASH_ERASE            0000000000000838 f   OemDxeSample:OemDxeSample.obj
+ 0001:0000060c       GetHobList                 00000000000008ac f   DxeHobLib:HobLib.obj
+ 0001:00000678       GetFirstGuidHob            0000000000000918 f   DxeHobLib:HobLib.obj
+ 0001:000006d0       GetCpuTimer                0000000000000970 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:000006e0       CPULib_CpuID               0000000000000980 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00000720       memset                     00000000000009c0     AmiDxeLib:MemSet.obj
+ 0001:0000072e       MemSetAsm                  00000000000009ce f   AmiDxeLib:MemSet.obj
+ 0001:00000780       memcpy                     0000000000000a20 f   AmiDxeLib:MemCpy.obj
+ 0001:00000780       MemCpyAsm                  0000000000000a20 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gEfiHobListGuid            0000000000000ae0     OemDxeSample:AutoGen.obj
+ 0002:00000010       gFlashProtocolGuid         0000000000000af0     OemDxeSample:AutoGen.obj
+ 0002:00000020       gEfiSmmBase2ProtocolGuid   0000000000000b00     OemDxeSample:AutoGen.obj
+ 0002:00000030       gOemDxeFlashProtocol       0000000000000b10     OemDxeSample:OemDxeSample.obj
+ 0002:00000048       gOemDxeFlashProtocolGuid   0000000000000b28     OemDxeSample:OemDxeSample.obj
+ 0002:00000058       mFrequencyHobGuid          0000000000000b38     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000090       gFlashProtocol             0000000000000b70     OemDxeSample:OemDxeSample.obj
+ 0002:00000098       gST                        0000000000000b78     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000a0       gBS                        0000000000000b80     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000000a8       pBS                        0000000000000b88     AmiDxeLib:EfiLib.obj
+ 0002:000000b0       pRS                        0000000000000b90     AmiDxeLib:EfiLib.obj
+ 0002:000000b8       pST                        0000000000000b98     AmiDxeLib:EfiLib.obj
+ 0002:000000c0       mHobList                   0000000000000ba0     DxeHobLib:HobLib.obj
+
+ entry point at        0001:00000160
+
+ Static symbols
+
+ 0001:00000045       AsmCpuidEx.0               00000000000002e5     BaseLib:CpuIdEx.obj
+ 0001:0000004c       AsmCpuidEx.1               00000000000002ec     BaseLib:CpuIdEx.obj
+ 0001:00000053       AsmCpuidEx.2               00000000000002f3     BaseLib:CpuIdEx.obj
+ 0001:0000005c       AsmCpuidEx.3               00000000000002fc     BaseLib:CpuIdEx.obj
+ 0001:0000006f       AsmCpuid.0                 000000000000030f     BaseLib:CpuId.obj
+ 0001:00000074       AsmCpuid.1                 0000000000000314     BaseLib:CpuId.obj
+ 0001:0000007b       AsmCpuid.2                 000000000000031b     BaseLib:CpuId.obj
+ 0001:00000084       AsmCpuid.3                 0000000000000324     BaseLib:CpuId.obj
+ 0001:000000da       InternalMemCopyMem.0       000000000000037a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000ea       @CopyBackward              000000000000038a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000f3       @CopyBytes                 0000000000000393     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000006d0       $$000000                   0000000000000970     AmiDxeLib:GetCpuTimer.obj
+ 0001:000006e0       $$000000                   0000000000000980     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00000720       $$000000                   00000000000009c0     AmiDxeLib:MemSet.obj
+ 0001:00000780       $$000000                   0000000000000a20     AmiDxeLib:MemCpy.obj
+ 0002:000000c8       gAmiCspSmmBase2            0000000000000ba8     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:000000d0       gAmiCspInSmm               0000000000000bb0     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000000c60     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000000c6c     OemDxeSample:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000000c78     OemDxeSample:AutoGen.obj
+ 0003:00000024       $pdata$DXE_FLASH_READ      0000000000000c84     OemDxeSample:OemDxeSample.obj
+ 0003:00000030       $pdata$DXE_FLASH_PROGRAM   0000000000000c90     OemDxeSample:OemDxeSample.obj
+ 0003:0000003c       $pdata$DXE_FLASH_ERASE     0000000000000c9c     OemDxeSample:OemDxeSample.obj
+ 0003:00000048       $pdata$GetFirstGuidHob     0000000000000ca8     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000000cc0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$ProcessLibraryConstructorList 0000000000000cc0     OemDxeSample:AutoGen.obj
+ 0004:0000000c       $unwind$ProcessModuleEntryPointList 0000000000000ccc     OemDxeSample:AutoGen.obj
+ 0004:00000018       $unwind$DXE_FLASH_READ     0000000000000cd8     OemDxeSample:OemDxeSample.obj
+ 0004:00000030       $unwind$DXE_FLASH_PROGRAM  0000000000000cf0     OemDxeSample:OemDxeSample.obj
+ 0004:00000048       $unwind$DXE_FLASH_ERASE    0000000000000d08     OemDxeSample:OemDxeSample.obj
+ 0004:00000058       $unwind$GetFirstGuidHob    0000000000000d18     DxeHobLib:HobLib.obj

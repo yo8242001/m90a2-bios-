@@ -1,0 +1,712 @@
+ SecurityStubDxe
+
+ Timestamp is 69fc3043 (Thu May  7 14:25:07 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001e0H .text                   CODE
+ 0001:000001e0 00006e30H .text$mn                CODE
+ 0002:00000000 00000420H .data                   DATA
+ 0002:00000420 00001bd0H .rdata                  DATA
+ 0002:00001ff0 000001a8H .bss                    DATA
+ 0002:00002198 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000450H .pdata                  DATA
+ 0004:00000000 00000368H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       InternalMemCopyMem         00000000000002a0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemCompareMem      00000000000002e0     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:00000060       InternalMemZeroMem         0000000000000300     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000080       CpuPause                   0000000000000320     BaseLib:CpuPause.obj
+ 0001:00000090       AsmReadTsc                 0000000000000330     BaseLib:ReadTsc.obj
+ 0001:000000a0       AsmWbinvd                  0000000000000340     BaseLib:Wbinvd.obj
+ 0001:000000b0       EnableInterrupts           0000000000000350     BaseLib:EnableInterrupts.obj
+ 0001:000000c0       DisableInterrupts          0000000000000360     BaseLib:DisableInterrupts.obj
+ 0001:000000d0       AsmReadEflags              0000000000000370     BaseLib:ReadEflags.obj
+ 0001:000000e0       InternalMemSetMem          0000000000000380     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000100       InternalMemSetMem64        00000000000003a0     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:00000120       InternalMemSetMem32        00000000000003c0     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:00000140       AsmCpuidEx                 00000000000003e0     BaseLib:CpuIdEx.obj
+ 0001:00000170       AsmCpuid                   0000000000000410     BaseLib:CpuId.obj
+ 0001:000001a0       AsmReadCr0                 0000000000000440     BaseLib:ReadCr0.obj
+ 0001:000001b0       AsmWriteCr0                0000000000000450     BaseLib:WriteCr0.obj
+ 0001:000001c0       AsmWriteCr4                0000000000000460     BaseLib:WriteCr4.obj
+ 0001:000001d0       AsmReadCr4                 0000000000000470     BaseLib:ReadCr4.obj
+ 0001:000001e0       _ModuleEntryPoint          0000000000000480 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000208       ProcessLibraryConstructorList 00000000000004a8 f   SecurityStubDxe:AutoGen.obj
+ 0001:0000049c       ProcessLibraryDestructorList 000000000000073c f   SecurityStubDxe:AutoGen.obj
+ 0001:00000500       ProcessModuleEntryPointList 00000000000007a0 f   SecurityStubDxe:AutoGen.obj
+ 0001:000005cc       SecurityStubAuthenticateState 000000000000086c f   SecurityStubDxe:SecurityStub.obj
+ 0001:0000060c       Security2StubAuthenticate  00000000000008ac f   SecurityStubDxe:SecurityStub.obj
+ 0001:00000684       GetDefferedImageInfo       0000000000000924 f   SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0001:000007ac       EndOfDxe                   0000000000000a4c f   SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0001:000007b4       DxeSmmReadyToLock          0000000000000a54 f   SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0001:00000814       Defer3rdPartyImageLoad     0000000000000ab4 f   SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0001:0000093c       AllocatePool               0000000000000bdc f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000970       InternalAllocateZeroPool   0000000000000c10 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000009c0       InternalAllocateCopyPool   0000000000000c60 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000a20       InternalReallocatePool     0000000000000cc0 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000a98       GetDevicePathSize          0000000000000d38 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00000ae8       DuplicateDevicePath        0000000000000d88 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00000b14       AppendDevicePath           0000000000000db4 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00000bf0       ConvertDevicePathToText    0000000000000e90 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00000d28       IsDevicePathValid          0000000000000fc8 f   UefiDevicePathLib:DevicePathUtilities.obj
+ 0001:00000d84       UefiDevicePathLibCatPrint  0000000000001024 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00000e30       DevPathToTextPci           00000000000010d0 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00000e48       DevPathToTextPccard        00000000000010e8 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00000e5c       DevPathToTextMemMap        00000000000010fc f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00000e84       DevPathToTextVendor        0000000000001124 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000011b0       DevPathToTextController    0000000000001450 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000011c0       DevPathToTextBmc           0000000000001460 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000011d8       DevPathToTextAcpi          0000000000001478 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001288       DevPathToTextAcpiEx        0000000000001528 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000014fc       DevPathToTextAcpiAdr       000000000000179c f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:0000157c       DevPathToTextAtapi         000000000000181c f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000015e0       DevPathToTextScsi          0000000000001880 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000015f8       DevPathToTextFibre         0000000000001898 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:0000160c       DevPathToTextFibreEx       00000000000018ac f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000016a4       DevPathToTextSasEx         0000000000001944 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001814       DevPathToTextNVMe          0000000000001ab4 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001888       DevPathToTextUfs           0000000000001b28 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000018a0       DevPathToTextSd            0000000000001b40 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000018b4       DevPathToTextEmmc          0000000000001b54 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000018c8       DevPathToText1394          0000000000001b68 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000018d8       DevPathToTextUsb           0000000000001b78 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000018f0       DevPathToTextUsbWWID       0000000000001b90 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001990       DevPathToTextLogicalUnit   0000000000001c30 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000019a4       DevPathToTextUsbClass      0000000000001c44 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001b48       DevPathToTextSata          0000000000001de8 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001b70       DevPathToTextI2O           0000000000001e10 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001b80       DevPathToTextMacAddr       0000000000001e20 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001bfc       CatIPv6Address             0000000000001e9c f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001ce8       DevPathToTextIPv4          0000000000001f88 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001e68       DevPathToTextIPv6          0000000000002108 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001f6c       DevPathToTextInfiniBand    000000000000220c f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00001fa4       DevPathToTextUart          0000000000002244 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000020cc       DevPathToTextiSCSI         000000000000236c f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000021e4       DevPathToTextVlan          0000000000002484 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000021f8       DevPathToTextBluetooth     0000000000002498 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002240       DevPathToTextWiFi          00000000000024e0 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002288       DevPathToTextBluetoothLE   0000000000002528 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000022e0       DevPathToTextDns           0000000000002580 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000023b0       DevPathToTextUri           0000000000002650 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002430       DevPathToTextHardDrive     00000000000026d0 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000024b8       DevPathToTextCDROM         0000000000002758 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:000024f4       DevPathToTextFilePath      0000000000002794 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002504       DevPathToTextMediaProtocol 00000000000027a4 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002514       DevPathToTextFv            00000000000027b4 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002524       DevPathToTextFvFile        00000000000027c4 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002534       DevPathRelativeOffsetRange 00000000000027d4 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002548       DevPathToTextRamDisk       00000000000027e8 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002698       DevPathToTextBBS           0000000000002938 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:0000276c       DevPathToTextEndInstance   0000000000002a0c f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:00002778       DevPathToTextNodeGeneric   0000000000002a18 f   UefiDevicePathLib:DevicePathToText.obj
+ 0001:0000284c       EfiGetSystemConfigurationTable 0000000000002aec f   UefiLib:UefiLib.obj
+ 0001:000028ac       EfiCreateProtocolNotifyEvent 0000000000002b4c f   UefiLib:UefiLib.obj
+ 0001:00002910       GetHobList                 0000000000002bb0 f   DxeHobLib:HobLib.obj
+ 0001:00002940       GetFirstGuidHob            0000000000002be0 f   DxeHobLib:HobLib.obj
+ 0001:0000298c       ExecuteSecurityHandlers    0000000000002c2c f   DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0001:00002b08       RegisterSecurity2Handler   0000000000002da8 f   DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0001:00002bd4       ExecuteSecurity2Handlers   0000000000002e74 f   DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0001:00002c98       AmiGetNextRomArea          0000000000002f38 f   DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0001:00002cc8       InternalReportStatusCode   0000000000002f68 f   DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0001:00002d54       AmiImageTypeLibLocateInterface 0000000000002ff4 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00002de0       AmiImageTypeLibFvDevicePathHandler 0000000000003080 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00002e78       AmiImageTypeLibRelativeOffsetDevicePathHandler 0000000000003118 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00002eec       AmiImageTypeLibMemMapDevicePathHandler 000000000000318c f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00002f1c       AmiImageTypeLibFileDevicePathHandler 00000000000031bc f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00002f74       AmiImageTypeLibEmbeddedApplicationHandler 0000000000003214 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00002ffc       AmiImageTypeLibMacDevicePathHandler 000000000000329c f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00003004       LEMImageTypeLibFfsDevicePathHandler 00000000000032a4 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:0000304c       AmiGetImageType            00000000000032ec f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:000030d8       AmiImageTypeLibSmmReadyToLockCallBack 0000000000003378 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:0000310c       AmiImageTypeLibFindFvHandleByGuid 00000000000033ac f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:000031f0       AmiImageTypeLibIsSignedFv  0000000000003490 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00003470       AmiImageTypeLibFwVolumeCallBack 0000000000003710 f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:000034ec       AmiImageTypeLibConstructor 000000000000378c f   DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0001:00003558       AmiConnectPolicyHandler    00000000000037f8 f   DxeAmiConnectPolicyLib:DxeAmiConnectPolicyLib.obj
+ 0001:000035d8       DxeImageVerificationLibImageRead 0000000000003878 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:0000363c       HashPeImage                00000000000038dc f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00003a88       HashPeImageByType          0000000000003d28 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00003b54       CreateSignatureList        0000000000003df4 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00003c00       AddImageExeInfo            0000000000003ea0 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00003e74       RecordCertListToImageExecutionTable 0000000000004114 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00003f28       IsSignatureFoundInDatabase 00000000000041c8 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00004094       IsPkcsSignedDataVerifiedBySignatureList 0000000000004334 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:0000440c       DxeImageVerificationHandler 00000000000046ac f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00004c78       InitDigitalSignatureProtocolCallback 0000000000004f18 f   ImageVerificationLib:DxeImageVerificationLib.obj
+ 0001:00004d14       ImageRead                  0000000000004fb4 f   DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0001:00004d38       DxeTpmMeasureBootPEHandler 0000000000004fd8 f   DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0001:00004f08       UnicodeSPrint              00000000000051a8 f   BasePrintLib:PrintLib.obj
+ 0001:00004f38       BasePrintLibFillBuffer     00000000000051d8 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00004f6c       BasePrintLibSPrintMarker   000000000000520c f   BasePrintLib:PrintLibInternal.obj
+ 0001:00005c38       BasePrintLibSPrint         0000000000005ed8 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00005c5c       GetPcdProtocol             0000000000005efc f   DxePcdLib:DxePcdLib.obj
+ 0001:00005c98       StrCmp                     0000000000005f38 f   BaseLib:String.obj
+ 0001:00005cc4       StrnLenS                   0000000000005f64 f   BaseLib:SafeString.obj
+ 0001:00005cf0       AsciiStrnLenS              0000000000005f90 f   BaseLib:SafeString.obj
+ 0001:00005d14       GetFileBufferByFilePath    0000000000005fb4 f   DxeServicesLib:DxeServicesLib.obj
+ 0001:00006210       GetEfiConfigurationTable   00000000000064b0 f   AmiDxeLib:EfiLib.obj
+ 0001:00006270       Malloc                     0000000000006510 f   AmiDxeLib:EfiLib.obj
+ 0001:0000629c       DPLength                   000000000000653c f   AmiDxeLib:EfiLib.obj
+ 0001:000062f0       GetEfiVariable             0000000000006590 f   AmiDxeLib:EfiLib.obj
+ 0001:000063a4       MemCmp                     0000000000006644 f   AmiDxeLib:Memory.obj
+ 0001:0000641c       InternalReallocItemLst     00000000000066bc f   AmiItemListLib:AmiItemListLib.obj
+ 0001:0000649c       AmiTimeToSec               000000000000673c f   AmiSecureBootLib:AmiSecureBootLib.obj
+ 0001:0000662c       PeCoffLoaderGetPeHeader    00000000000068cc f   BasePeCoffLib:BasePeCoff.obj
+ 0001:00006b58       PeCoffLoaderGetImageInfo   0000000000006df8 f   BasePeCoffLib:BasePeCoff.obj
+ 0001:00006eb0       GetCpuTimer                0000000000007150 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:00006ec0       CPULib_CpuID               0000000000007160 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00006f00       memset                     00000000000071a0     AmiDxeLib:MemSet.obj
+ 0001:00006f0e       MemSetAsm                  00000000000071ae f   AmiDxeLib:MemSet.obj
+ 0001:00006f60       memcpy                     0000000000007200 f   AmiDxeLib:MemCpy.obj
+ 0001:00006f60       MemCpyAsm                  0000000000007200 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gEfiCertSha1Guid           00000000000072c0     SecurityStubDxe:AutoGen.obj
+ 0002:00000010       gEfiTcgPlatformProtocolGuid 00000000000072d0     SecurityStubDxe:AutoGen.obj
+ 0002:00000020       gEfiGlobalVariableGuid     00000000000072e0     SecurityStubDxe:AutoGen.obj
+ 0002:00000030       gEfiVirtualCdGuid          00000000000072f0     SecurityStubDxe:AutoGen.obj
+ 0002:00000040       gEfiStatusCodeRuntimeProtocolGuid 0000000000007300     SecurityStubDxe:AutoGen.obj
+ 0002:00000050       gEfiSecurityArchProtocolGuid 0000000000007310     SecurityStubDxe:AutoGen.obj
+ 0002:00000060       gRomHoleReplacementProtocolGuid 0000000000007320     SecurityStubDxe:AutoGen.obj
+ 0002:00000070       gEfiFirmwareVolumeBlockProtocolGuid 0000000000007330     SecurityStubDxe:AutoGen.obj
+ 0002:00000080       gEfiCertSha512Guid         0000000000007340     SecurityStubDxe:AutoGen.obj
+ 0002:00000090       gEfiEventReadyToBootGuid   0000000000007350     SecurityStubDxe:AutoGen.obj
+ 0002:000000a0       gEfiHashAlgorithmSha256Guid 0000000000007360     SecurityStubDxe:AutoGen.obj
+ 0002:000000b0       gEfiPersistentVirtualDiskGuid 0000000000007370     SecurityStubDxe:AutoGen.obj
+ 0002:000000c0       gEfiHashAlgorithmSha1Guid  0000000000007380     SecurityStubDxe:AutoGen.obj
+ 0002:000000d0       gEfiBlockIo2ProtocolGuid   0000000000007390     SecurityStubDxe:AutoGen.obj
+ 0002:000000e0       gEfiImageSecurityDatabaseGuid 00000000000073a0     SecurityStubDxe:AutoGen.obj
+ 0002:000000f0       gPcdProtocolGuid           00000000000073b0     SecurityStubDxe:AutoGen.obj
+ 0002:00000100       gEfiDxeSmmReadyToLockProtocolGuid 00000000000073c0     SecurityStubDxe:AutoGen.obj
+ 0002:00000110       gEfiCertSha256Guid         00000000000073d0     SecurityStubDxe:AutoGen.obj
+ 0002:00000120       gEfiVTUTF8Guid             00000000000073e0     SecurityStubDxe:AutoGen.obj
+ 0002:00000130       gEfiLoadFileProtocolGuid   00000000000073f0     SecurityStubDxe:AutoGen.obj
+ 0002:00000140       gEfiDeferredImageLoadProtocolGuid 0000000000007400     SecurityStubDxe:AutoGen.obj
+ 0002:00000150       gAmiRomLayoutGuid          0000000000007410     SecurityStubDxe:AutoGen.obj
+ 0002:00000160       gEfiCertPkcs7Guid          0000000000007420     SecurityStubDxe:AutoGen.obj
+ 0002:00000170       gEfiCertX509Sha384Guid     0000000000007430     SecurityStubDxe:AutoGen.obj
+ 0002:00000180       gAmiDigitalSignatureProtocolGuid 0000000000007440     SecurityStubDxe:AutoGen.obj
+ 0002:00000190       gEfiFileInfoGuid           0000000000007450     SecurityStubDxe:AutoGen.obj
+ 0002:000001a0       gEfiUartDevicePathGuid     0000000000007460     SecurityStubDxe:AutoGen.obj
+ 0002:000001b0       gEfiCertX509Sha256Guid     0000000000007470     SecurityStubDxe:AutoGen.obj
+ 0002:000001c0       gEfiVT100Guid              0000000000007480     SecurityStubDxe:AutoGen.obj
+ 0002:000001d0       gEfiDevicePathProtocolGuid 0000000000007490     SecurityStubDxe:AutoGen.obj
+ 0002:000001e0       gEfiPciIoProtocolGuid      00000000000074a0     SecurityStubDxe:AutoGen.obj
+ 0002:000001f0       gEfiFirmwareVolume2ProtocolGuid 00000000000074b0     SecurityStubDxe:AutoGen.obj
+ 0002:00000200       gEfiCertX509Sha512Guid     00000000000074c0     SecurityStubDxe:AutoGen.obj
+ 0002:00000210       gEfiCertSha384Guid         00000000000074d0     SecurityStubDxe:AutoGen.obj
+ 0002:00000220       gEfiCertX509Guid           00000000000074e0     SecurityStubDxe:AutoGen.obj
+ 0002:00000230       gAmiBdsConnectPolicyProtocolGuid 00000000000074f0     SecurityStubDxe:AutoGen.obj
+ 0002:00000240       gEfiSimpleFileSystemProtocolGuid 0000000000007500     SecurityStubDxe:AutoGen.obj
+ 0002:00000250       gEfiVT100PlusGuid          0000000000007510     SecurityStubDxe:AutoGen.obj
+ 0002:00000260       gEfiHobListGuid            0000000000007520     SecurityStubDxe:AutoGen.obj
+ 0002:00000270       gEfiHashAlgorithmSha384Guid 0000000000007530     SecurityStubDxe:AutoGen.obj
+ 0002:00000280       gEfiDebugPortProtocolGuid  0000000000007540     SecurityStubDxe:AutoGen.obj
+ 0002:00000290       gEfiTcgProtocolGuid        0000000000007550     SecurityStubDxe:AutoGen.obj
+ 0002:000002a0       gEfiSecurity2ArchProtocolGuid 0000000000007560     SecurityStubDxe:AutoGen.obj
+ 0002:000002b0       gEfiVirtualDiskGuid        0000000000007570     SecurityStubDxe:AutoGen.obj
+ 0002:000002c0       gEfiHashAlgorithmSha512Guid 0000000000007580     SecurityStubDxe:AutoGen.obj
+ 0002:000002d0       gEfiEndOfDxeEventGroupGuid 0000000000007590     SecurityStubDxe:AutoGen.obj
+ 0002:000002e0       gEfiBlockIoProtocolGuid    00000000000075a0     SecurityStubDxe:AutoGen.obj
+ 0002:000002f0       gEfiDxeServicesTableGuid   00000000000075b0     SecurityStubDxe:AutoGen.obj
+ 0002:00000300       gEfiSasDevicePathGuid      00000000000075c0     SecurityStubDxe:AutoGen.obj
+ 0002:00000310       gEfiPersistentVirtualCdGuid 00000000000075d0     SecurityStubDxe:AutoGen.obj
+ 0002:00000320       gEfiCallerIdGuid           00000000000075e0     SecurityStubDxe:AutoGen.obj
+ 0002:00000330       gEfiPcAnsiGuid             00000000000075f0     SecurityStubDxe:AutoGen.obj
+ 0002:00000340       gEfiLoadFile2ProtocolGuid  0000000000007600     SecurityStubDxe:AutoGen.obj
+ 0002:00000350       mSecurityStub              0000000000007610     SecurityStubDxe:SecurityStub.obj
+ 0002:00000358       mSecurity2Stub             0000000000007618     SecurityStubDxe:SecurityStub.obj
+ 0002:00000360       mDeferredImageLoad         0000000000007620     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0002:00000368       mFrequencyHobGuid          0000000000007628     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000380       DevicePathHandler          0000000000007640     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0002:00000410       gBootImageCertTblGuid      00000000000076d0     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00000420       mUefiDevicePathLibEndDevicePath 00000000000076e0     UefiDevicePathLib:DevicePathUtilities.obj
+ 0002:00000428       ??_C@_1BA@NGCDBIG@?$AAP?$AAr?$AAi?$AAm?$AAa?$AAr?$AAy?$AA?$AA@ 00000000000076e8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000438       ??_C@_1BE@BGLPHBHD@?$AAS?$AAe?$AAc?$AAo?$AAn?$AAd?$AAa?$AAr?$AAy?$AA?$AA@ 00000000000076f8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000450       ??_C@_1O@MHJLHGPK@?$AAM?$AAa?$AAs?$AAt?$AAe?$AAr?$AA?$AA@ 0000000000007710     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000460       ??_C@_1M@MJNGBMFK@?$AAS?$AAl?$AAa?$AAv?$AAe?$AA?$AA@ 0000000000007720     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000470       ??_C@_1BA@NAMMFHHL@?$AAX?$AAo?$AAn?$AAX?$AAo?$AAf?$AAf?$AA?$AA@ 0000000000007730     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000480       ??_C@_1BC@MAICEHGI@?$AAH?$AAa?$AAr?$AAd?$AAw?$AAa?$AAr?$AAe?$AA?$AA@ 0000000000007740     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000498       ??_C@_19BPNGBNAI@?$AAS?$AAA?$AAT?$AAA?$AA?$AA@ 0000000000007758     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000004a8       ??_C@_17FMMIKNDG@?$AAS?$AAA?$AAS?$AA?$AA@ 0000000000007768     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000004b0       ??_C@_1BC@KMFBFJEN@?$AAE?$AAx?$AAt?$AAe?$AAr?$AAn?$AAa?$AAl?$AA?$AA@ 0000000000007770     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000004c8       ??_C@_1BC@FBOHHDN@?$AAI?$AAn?$AAt?$AAe?$AAr?$AAn?$AAa?$AAl?$AA?$AA@ 0000000000007788     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000004e0       ??_C@_1BC@EEIMPKHO@?$AAE?$AAx?$AAp?$AAa?$AAn?$AAd?$AAe?$AAd?$AA?$AA@ 00000000000077a0     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000004f8       ??_C@_1O@MDCABJAO@?$AAD?$AAi?$AAr?$AAe?$AAc?$AAt?$AA?$AA@ 00000000000077b8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000508       ??_C@_17NINPJKOM@?$AAU?$AAD?$AAP?$AA?$AA@ 00000000000077c8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000510       ??_C@_17JHAKKMK@?$AAT?$AAC?$AAP?$AA?$AA@ 00000000000077d0     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000518       ??_C@_1O@ECDFCEKO@?$AAS?$AAt?$AAa?$AAt?$AAi?$AAc?$AA?$AA@ 00000000000077d8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000528       ??_C@_1O@HNAACJMJ@?$AAC?$AAR?$AAC?$AA3?$AA2?$AAC?$AA?$AA@ 00000000000077e8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000538       ??_C@_19KLMLHLJG@?$AAN?$AAo?$AAn?$AAe?$AA?$AA@ 00000000000077f8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000548       ??_C@_1BC@PDNIOEEC@?$AAC?$AAH?$AAA?$AAP?$AA_?$AAU?$AAN?$AAI?$AA?$AA@ 0000000000007808     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000560       ??_C@_17LNBJLOE@?$AAM?$AAB?$AAR?$AA?$AA@ 0000000000007820     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000568       ??_C@_17PBGEHLGA@?$AAG?$AAP?$AAT?$AA?$AA@ 0000000000007828     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000570       ??_C@_1O@CLMODHEM@?$AAF?$AAl?$AAo?$AAp?$AAp?$AAy?$AA?$AA@ 0000000000007830     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000580       ??_C@_15LJEABJDH@?$AAH?$AAD?$AA?$AA@ 0000000000007840     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000588       ??_C@_1M@NEPFDHKI@?$AAC?$AAD?$AAR?$AAO?$AAM?$AA?$AA@ 0000000000007848     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000598       ??_C@_1O@IJBLAFEH@?$AAP?$AAC?$AAM?$AAC?$AAI?$AAA?$AA?$AA@ 0000000000007858     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000005a8       ??_C@_17DMBMDHNL@?$AAU?$AAS?$AAB?$AA?$AA@ 0000000000007868     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000005b0       ??_C@_1BA@IFBJBPAK@?$AAN?$AAe?$AAt?$AAw?$AAo?$AAr?$AAk?$AA?$AA@ 0000000000007870     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000005c0       ??_C@_1BK@PDLLBLKH@?$AAH?$AAa?$AAr?$AAd?$AAw?$AAa?$AAr?$AAe?$AAP?$AAa?$AAt?$AAh?$AA?$AA@ 0000000000007880     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000005e0       ??_C@_1BC@EJFCJMMM@?$AAA?$AAc?$AAp?$AAi?$AAP?$AAa?$AAt?$AAh?$AA?$AA@ 00000000000078a0     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000005f8       ??_C@_17DACEHHP@?$AAM?$AAs?$AAg?$AA?$AA@ 00000000000078b8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000600       ??_C@_1BC@NAJEJDIH@?$AAU?$AAs?$AAb?$AAA?$AAu?$AAd?$AAi?$AAo?$AA?$AA@ 00000000000078c0     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000618       ??_C@_1BM@EBMHFGAN@?$AAU?$AAs?$AAb?$AAC?$AAD?$AAC?$AAC?$AAo?$AAn?$AAt?$AAr?$AAo?$AAl?$AA?$AA@ 00000000000078d8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000638       ??_C@_1O@MNHDOJBH@?$AAU?$AAs?$AAb?$AAH?$AAI?$AAD?$AA?$AA@ 00000000000078f8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000648       ??_C@_1BC@PPLGKLBF@?$AAU?$AAs?$AAb?$AAI?$AAm?$AAa?$AAg?$AAe?$AA?$AA@ 0000000000007908     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000660       ??_C@_1BG@PFAKNBDK@?$AAU?$AAs?$AAb?$AAP?$AAr?$AAi?$AAn?$AAt?$AAe?$AAr?$AA?$AA@ 0000000000007920     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000678       ??_C@_1BO@PDNPADEO@?$AAU?$AAs?$AAb?$AAM?$AAa?$AAs?$AAs?$AAS?$AAt?$AAo?$AAr?$AAa?$AAg?$AAe?$AA?$AA@ 0000000000007938     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000698       ??_C@_1O@DLJCNOCD@?$AAU?$AAs?$AAb?$AAH?$AAu?$AAb?$AA?$AA@ 0000000000007958     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000006a8       ??_C@_1BG@HNPFOCNE@?$AAU?$AAs?$AAb?$AAC?$AAD?$AAC?$AAD?$AAa?$AAt?$AAa?$AA?$AA@ 0000000000007968     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000006c0       ??_C@_1BK@COBNKHKO@?$AAU?$AAs?$AAb?$AAS?$AAm?$AAa?$AAr?$AAt?$AAC?$AAa?$AAr?$AAd?$AA?$AA@ 0000000000007980     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000006e0       ??_C@_1BC@OCEEDGOJ@?$AAU?$AAs?$AAb?$AAV?$AAi?$AAd?$AAe?$AAo?$AA?$AA@ 00000000000079a0     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:000006f8       ??_C@_1BM@LPAMJGAO@?$AAU?$AAs?$AAb?$AAD?$AAi?$AAa?$AAg?$AAn?$AAo?$AAs?$AAt?$AAi?$AAc?$AA?$AA@ 00000000000079b8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000718       ??_C@_1BI@FHBIGIDC@?$AAU?$AAs?$AAb?$AAW?$AAi?$AAr?$AAe?$AAl?$AAe?$AAs?$AAs?$AA?$AA@ 00000000000079d8     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000730       ??_C@_1BE@MHMKEMCG@?$AAM?$AAe?$AAd?$AAi?$AAa?$AAP?$AAa?$AAt?$AAh?$AA?$AA@ 00000000000079f0     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000748       ??_C@_1M@OFOICAAP@?$AAM?$AAe?$AAd?$AAi?$AAa?$AA?$AA@ 0000000000007a08     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000758       ??_C@_1BA@EPIJMJOF@?$AAB?$AAb?$AAs?$AAP?$AAa?$AAt?$AAh?$AA?$AA@ 0000000000007a18     UefiDevicePathLib:DevicePathFromText.obj
+ 0002:00000768       ??_C@_1BO@OAGLMPIF@?$AAP?$AAc?$AAi?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007a28     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000788       ??_C@_1BK@KCEBDNMK@?$AAP?$AAc?$AAC?$AAa?$AAr?$AAd?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007a48     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000007a8       ??_C@_1DO@IFCJNKPC@?$AAM?$AAe?$AAm?$AAo?$AAr?$AAy?$AAM?$AAa?$AAp?$AAp?$AAe?$AAd?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007a68     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000007e8       ??_C@_15FLNOEOHI@?$AAH?$AAw?$AA?$AA@ 0000000000007aa8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000007f0       ??_C@_1BI@PHHNEBMB@?$AAV?$AAe?$AAn?$AAP?$AAc?$AAA?$AAn?$AAs?$AAi?$AA?$CI?$AA?$CJ?$AA?$AA@ 0000000000007ab0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000808       ??_C@_1BG@IAIKNGNN@?$AAV?$AAe?$AAn?$AAV?$AAt?$AA1?$AA0?$AA0?$AA?$CI?$AA?$CJ?$AA?$AA@ 0000000000007ac8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000820       ??_C@_1BO@COEKAAEN@?$AAV?$AAe?$AAn?$AAV?$AAt?$AA1?$AA0?$AA0?$AAP?$AAl?$AAu?$AAs?$AA?$CI?$AA?$CJ?$AA?$AA@ 0000000000007ae0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000840       ??_C@_1BE@IDDFGEGE@?$AAV?$AAe?$AAn?$AAU?$AAt?$AAf?$AA8?$AA?$CI?$AA?$CJ?$AA?$AA@ 0000000000007b00     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000858       ??_C@_1CC@FKEHNDLA@?$AAU?$AAa?$AAr?$AAt?$AAF?$AAl?$AAo?$AAw?$AAC?$AAt?$AAr?$AAl?$AA?$CI?$AA?$CF?$AAs?$AA?$CJ?$AA?$AA@ 0000000000007b18     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000880       ??_C@_1CM@MBOKCKGI@?$AAS?$AAA?$AAS?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$AA@ 0000000000007b40     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000008b0       ??_C@_1CE@FDCOMKL@?$AAN?$AAo?$AAT?$AAo?$AAp?$AAo?$AAl?$AAo?$AAg?$AAy?$AA?0?$AA0?$AA?0?$AA0?$AA?0?$AA0?$AA?0?$AA?$AA@ 0000000000007b70     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000008d8       ??_C@_1BE@MLBJKAMN@?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAs?$AA?0?$AA?$AA@ 0000000000007b98     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000008ec       ??_C@_15KAKDEJHH@?$AA0?$AA?0?$AA?$AA@ 0000000000007bac     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000008f8       ??_C@_1M@MJJODJOA@?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$AA@ 0000000000007bb8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000908       ??_C@_1BI@EOONELPP@?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AA?0?$AA0?$AA?0?$AA0?$AA?0?$AA?$AA@ 0000000000007bc8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000920       ??_C@_1M@POEAMJNC@?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007be0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000930       ??_C@_1BI@IHPCIEPJ@?$AAD?$AAe?$AAb?$AAu?$AAg?$AAP?$AAo?$AAr?$AAt?$AA?$CI?$AA?$CJ?$AA?$AA@ 0000000000007bf0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000948       ??_C@_13HGPDMIBE@?$AA?$DP?$AA?$AA@ 0000000000007c08     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000950       ??_C@_1BC@EAAHJKNI@?$AAV?$AAe?$AAn?$AA?$CF?$AAs?$AA?$CI?$AA?$CF?$AAg?$AA?$AA@ 0000000000007c10     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000964       ??_C@_13DEFPDAGF@?$AA?0?$AA?$AA@ 0000000000007c24     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000968       ??_C@_19NHPFCCLF@?$AA?$CF?$AA0?$AA2?$AAx?$AA?$AA@ 0000000000007c28     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000974       ??_C@_13DIBMAFH@?$AA?$CJ?$AA?$AA@ 0000000000007c34     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000978       ??_C@_1BG@PDEHEHNB@?$AAC?$AAt?$AAr?$AAl?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007c38     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000990       ??_C@_1CA@OCDNKJMI@?$AAB?$AAM?$AAC?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007c50     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000009b0       ??_C@_1BM@LLBDFMIK@?$AAP?$AAc?$AAi?$AAR?$AAo?$AAo?$AAt?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007c70     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000009d0       ??_C@_1BO@IHBMGOPI@?$AAP?$AAc?$AAi?$AAe?$AAR?$AAo?$AAo?$AAt?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007c90     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000009f0       ??_C@_1BK@NGLNBACO@?$AAF?$AAl?$AAo?$AAp?$AAp?$AAy?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007cb0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000a10       ??_C@_1BO@OEKEOEOK@?$AAK?$AAe?$AAy?$AAb?$AAo?$AAa?$AAr?$AAd?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007cd0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000a30       ??_C@_1BK@PMIGPGKH@?$AAS?$AAe?$AAr?$AAi?$AAa?$AAl?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007cf0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000a50       ??_C@_1CG@CPMOJELH@?$AAP?$AAa?$AAr?$AAa?$AAl?$AAl?$AAe?$AAl?$AAP?$AAo?$AAr?$AAt?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007d10     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000a78       ??_C@_1CG@JCMCADBM@?$AAA?$AAc?$AAp?$AAi?$AA?$CI?$AAP?$AAN?$AAP?$AA?$CF?$AA0?$AA4?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007d38     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000aa0       ??_C@_1CE@CLIAMHCD@?$AAA?$AAc?$AAp?$AAi?$AA?$CI?$AA0?$AAx?$AA?$CF?$AA0?$AA8?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007d60     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000ac8       ??_C@_1BI@IBECIOLF@?$AAP?$AAc?$AAi?$AAR?$AAo?$AAo?$AAt?$AA?$CI?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000007d88     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000ae0       ??_C@_1BK@HOGBDMPI@?$AAP?$AAc?$AAi?$AAe?$AAR?$AAo?$AAo?$AAt?$AA?$CI?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000007da0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000b00       ??_C@_1BG@BGLICHDL@?$AA?$CF?$AAc?$AA?$CF?$AAc?$AA?$CF?$AAc?$AA?$CF?$AA0?$AA4?$AAX?$AA?$AA@ 0000000000007dc0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000b18       ??_C@_1CC@CMCFGMM@?$AAA?$AAc?$AAp?$AAi?$AAE?$AAx?$AAp?$AA?$CI?$AA?$CF?$AAs?$AA?0?$AA0?$AA?0?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000007dd8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000b40       ??_C@_1CE@CGEKHGFF@?$AAA?$AAc?$AAp?$AAi?$AAE?$AAx?$AAp?$AA?$CI?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000007e00     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000b68       ??_C@_1BG@EEDCOCH@?$AAA?$AAc?$AAp?$AAi?$AAE?$AAx?$AA?$CI?$AA?$CF?$AAa?$AA?0?$AA?$AA@ 0000000000007e28     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000b80       ??_C@_1BG@EKFNINLH@?$AAA?$AAc?$AAp?$AAi?$AAE?$AAx?$AA?$CI?$AA?$CF?$AAs?$AA?0?$AA?$AA@ 0000000000007e40     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000b98       ??_C@_17CAHIANN@?$AA?$CF?$AAa?$AA?0?$AA?$AA@ 0000000000007e58     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000ba0       ??_C@_17EMBJCDEN@?$AA?$CF?$AAs?$AA?0?$AA?$AA@ 0000000000007e60     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000ba8       ??_C@_17DFNJHAOP@?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000007e68     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000bb0       ??_C@_1DI@HGKBPPFE@?$AAA?$AAc?$AAp?$AAi?$AAE?$AAx?$AA?$CI?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAs?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$CF?$AAa?$AA?0?$AA?$CF?$AAa?$AA?0?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000007e70     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000be8       ??_C@_1BK@IMGBACLG@?$AAA?$AAc?$AAp?$AAi?$AAA?$AAd?$AAr?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$AA@ 0000000000007ea8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000c08       ??_C@_1M@HHLNLLAC@?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$AA@ 0000000000007ec8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000c18       ??_C@_1BE@HBALDGNG@?$AAA?$AAt?$AAa?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007ed8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000c30       ??_C@_1CA@EFDNFHKP@?$AAA?$AAt?$AAa?$AA?$CI?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAs?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007ef0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000c50       ??_C@_1CA@JGIMMJKB@?$AAS?$AAc?$AAs?$AAi?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007f10     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000c70       ??_C@_1CG@OFFLOOAD@?$AAF?$AAi?$AAb?$AAr?$AAe?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 0000000000007f30     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000c98       ??_C@_1BG@EHEKANON@?$AAF?$AAi?$AAb?$AAr?$AAe?$AAE?$AAx?$AA?$CI?$AA0?$AAx?$AA?$AA@ 0000000000007f58     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000cb0       ??_C@_17JOPFNIFB@?$AA?0?$AA0?$AAx?$AA?$AA@ 0000000000007f70     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000cb8       ??_C@_1BC@CKFHLIJB@?$AAS?$AAa?$AAs?$AAE?$AAx?$AA?$CI?$AA0?$AAx?$AA?$AA@ 0000000000007f78     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000cd0       ??_C@_1O@IEGBGPLN@?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$AA@ 0000000000007f90     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000ce0       ??_C@_1CC@FKOFEPIC@?$AAN?$AAo?$AAT?$AAo?$AAp?$AAo?$AAl?$AAo?$AAg?$AAy?$AA?0?$AA0?$AA?0?$AA0?$AA?0?$AA0?$AA?$AA@ 0000000000007fa0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000d04       ??_C@_13COJANIEC@?$AA0?$AA?$AA@ 0000000000007fc4     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000d08       ??_C@_19PCNJIDGC@?$AA0?$AAx?$AA?$CF?$AAx?$AA?$AA@ 0000000000007fc8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000d18       ??_C@_1BG@JCDPLMKI@?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AA?0?$AA0?$AA?0?$AA0?$AA?$AA@ 0000000000007fd8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000d30       ??_C@_1GG@KPIKGINP@?$AAN?$AAV?$AAM?$AAe?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$CF?$AA0?$AA2?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?9?$AA?$CF?$AA0@ 0000000000007ff0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000d98       ??_C@_1BO@HJLBIHHO@?$AAU?$AAF?$AAS?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008058     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000db8       ??_C@_1BC@JIFEONHJ@?$AAS?$AAD?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008078     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000dd0       ??_C@_1BG@BHOAMFEP@?$AAe?$AAM?$AAM?$AAC?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008090     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000de8       ??_C@_1BM@OFMOJDLM@?$AAI?$AA1?$AA3?$AA9?$AA4?$AA?$CI?$AA?$CF?$AA0?$AA1?$AA6?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 00000000000080a8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000e08       ??_C@_1BO@CIMDKCCI@?$AAU?$AAS?$AAB?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 00000000000080c8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000e28       ??_C@_1DK@IPDOPIPA@?$AAU?$AAs?$AAb?$AAW?$AAw?$AAi?$AAd?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$CC?$AA?$CF?$AAs?$AA?$CC?$AA?$CJ?$AA?$AA@ 00000000000080e8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000e68       ??_C@_1BG@NJNCNCKM@?$AAU?$AAn?$AAi?$AAt?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008128     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000e80       ??_C@_1CM@JDEAFCK@?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008140     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000eb0       ??_C@_1FA@DIDNHLOK@?$AAU?$AAs?$AAb?$AAD?$AAe?$AAv?$AAi?$AAc?$AAe?$AAF?$AAi?$AAr?$AAm?$AAw?$AAa?$AAr?$AAe?$AAU?$AAp?$AAd?$AAa?$AAt?$AAe?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF@ 0000000000008170     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000f00       ??_C@_1DM@JLMEALMP@?$AAU?$AAs?$AAb?$AAI?$AAr?$AAd?$AAa?$AAB?$AAr?$AAi?$AAd?$AAg?$AAe?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 00000000000081c0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000f40       ??_C@_1EM@PFIODAIB@?$AAU?$AAs?$AAb?$AAT?$AAe?$AAs?$AAt?$AAA?$AAn?$AAd?$AAM?$AAe?$AAa?$AAs?$AAu?$AAr?$AAe?$AAm?$AAe?$AAn?$AAt?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0@ 0000000000008200     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000f90       ??_C@_1EG@NMOJJABI@?$AAU?$AAs?$AAb?$AAC?$AAl?$AAa?$AAs?$AAs?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF@ 0000000000008250     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00000fd8       ??_C@_1CK@MHLLPHIN@?$AAS?$AAa?$AAt?$AAa?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008298     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001008       ??_C@_1BE@GPJMKBFH@?$AAI?$AA2?$AAO?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 00000000000082c8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001020       ??_C@_19HOEMCGPJ@?$AAM?$AAA?$AAC?$AA?$CI?$AA?$AA@ 00000000000082e0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001030       ??_C@_1O@LDLPJPIP@?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 00000000000082f0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001040       ??_C@_1BI@FCMLLAGN@?$AA?$CF?$AAd?$AA?4?$AA?$CF?$AAd?$AA?4?$AA?$CF?$AAd?$AA?4?$AA?$CF?$AAd?$AA?$AA@ 0000000000008300     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001060       ??_C@_1JA@HKGNNMMG@?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?3?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?3?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?3?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF@ 0000000000008320     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000010f0       ??_C@_1M@KGGIME@?$AAI?$AAP?$AAv?$AA4?$AA?$CI?$AA?$AA@ 00000000000083b0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001100       ??_C@_19DDJNJOGL@?$AAD?$AAH?$AAC?$AAP?$AA?$AA@ 00000000000083c0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001110       ??_C@_19JPNAHHAM@?$AA?0?$AA?$CF?$AAs?$AA?0?$AA?$AA@ 00000000000083d0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001120       ??_C@_1M@ENGOMJMP@?$AAI?$AAP?$AAv?$AA6?$AA?$CI?$AA?$AA@ 00000000000083e0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001130       ??_C@_1BC@CMHMGCCH@?$AA?0?$AAS?$AAt?$AAa?$AAt?$AAi?$AAc?$AA?0?$AA?$AA@ 00000000000083f0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001148       ??_C@_1DC@LOFPJEEL@?$AA?0?$AAS?$AAt?$AAa?$AAt?$AAe?$AAl?$AAe?$AAs?$AAs?$AAA?$AAu?$AAt?$AAo?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAu?$AAr?$AAe?$AA?0?$AA?$AA@ 0000000000008408     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001180       ??_C@_1DA@HMGEOIF@?$AA?0?$AAS?$AAt?$AAa?$AAt?$AAe?$AAf?$AAu?$AAl?$AAA?$AAu?$AAt?$AAo?$AAC?$AAo?$AAn?$AAf?$AAi?$AAg?$AAu?$AAr?$AAe?$AA?0?$AA?$AA@ 0000000000008440     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000011b0       ??_C@_1EM@IPHLFBGI@?$AAI?$AAn?$AAf?$AAi?$AAn?$AAi?$AAb?$AAa?$AAn?$AAd?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$CF?$AAg?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0@ 0000000000008470     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001200       ??_C@_1BM@EHGODEHA@?$AAU?$AAa?$AAr?$AAt?$AA?$CI?$AAD?$AAE?$AAF?$AAA?$AAU?$AAL?$AAT?$AA?0?$AA?$AA@ 00000000000084c0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001220       ??_C@_1BE@OEIOOGGH@?$AAU?$AAa?$AAr?$AAt?$AA?$CI?$AA?$CF?$AAl?$AAd?$AA?0?$AA?$AA@ 00000000000084e0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001238       ??_C@_1BC@DDKPDLCJ@?$AAD?$AAE?$AAF?$AAA?$AAU?$AAL?$AAT?$AA?0?$AA?$AA@ 00000000000084f8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001250       ??_C@_17FCMKBBGO@?$AA?$CF?$AAd?$AA?0?$AA?$AA@ 0000000000008510     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001258       ??_C@_17EPMPCBNG@?$AA?$CF?$AAc?$AA?0?$AA?$AA@ 0000000000008518     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001260       ??_C@_15HMOPGJC@?$AAD?$AA?$CJ?$AA?$AA@ 0000000000008520     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001268       ??_C@_15FMCBGKOA@?$AA1?$AA?$CJ?$AA?$AA@ 0000000000008528     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001270       ??_C@_19PODFHIEB@?$AA1?$AA?4?$AA5?$AA?$CJ?$AA?$AA@ 0000000000008530     UefiDevicePathLib:DevicePathToText.obj
+ 0002:0000127c       ??_C@_15NKLFBIEO@?$AA2?$AA?$CJ?$AA?$AA@ 000000000000853c     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001284       ??_C@_15HEHGDBEE@?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008544     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001290       ??_C@_1CC@OKJDLPLB@?$AAi?$AAS?$AAC?$AAS?$AAI?$AA?$CI?$AA?$CF?$AAa?$AA?0?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$AA@ 0000000000008550     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000012b8       ??_C@_1BA@FMEKDPAI@?$AAC?$AAH?$AAA?$AAP?$AA_?$AAB?$AAI?$AA?$AA@ 0000000000008578     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000012c8       ??_C@_1BC@EFEBCBGB@?$AAr?$AAe?$AAs?$AAe?$AAr?$AAv?$AAe?$AAd?$AA?$AA@ 0000000000008588     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000012e0       ??_C@_17HLMHNDHP@?$AA?$CF?$AAs?$AA?$CJ?$AA?$AA@ 00000000000085a0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000012e8       ??_C@_1BC@OPCHKNKH@?$AAV?$AAl?$AAa?$AAn?$AA?$CI?$AA?$CF?$AAd?$AA?$CJ?$AA?$AA@ 00000000000085a8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001300       ??_C@_1EI@EPMFLBAJ@?$AAB?$AAl?$AAu?$AAe?$AAt?$AAo?$AAo?$AAt?$AAh?$AA?$CI?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0@ 00000000000085c0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001348       ??_C@_1BE@DKODNJMI@?$AAW?$AAi?$AA?9?$AAF?$AAi?$AA?$CI?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000008608     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001360       ??_C@_1FK@LABBEHKJ@?$AAB?$AAl?$AAu?$AAe?$AAt?$AAo?$AAo?$AAt?$AAh?$AAL?$AAE?$AA?$CI?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx@ 0000000000008620     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000013c0       ??_C@_19KGHFHKGE@?$AAD?$AAn?$AAs?$AA?$CI?$AA?$AA@ 0000000000008680     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000013d0       ??_C@_1BA@OMDAJDPE@?$AAU?$AAr?$AAi?$AA?$CI?$AA?$CF?$AAa?$AA?$CJ?$AA?$AA@ 0000000000008690     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000013e0       ??_C@_1CC@GGNPKJFE@?$AAH?$AAD?$AA?$CI?$AA?$CF?$AAd?$AA?0?$AA?$CF?$AAs?$AA?0?$AA0?$AAx?$AA?$CF?$AA0?$AA8?$AAx?$AA?0?$AA?$AA@ 00000000000086a0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001408       ??_C@_1BK@NDBPAJDF@?$AAH?$AAD?$AA?$CI?$AA?$CF?$AAd?$AA?0?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAg?$AA?0?$AA?$AA@ 00000000000086c8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001428       ??_C@_1BI@BCKDFMFI@?$AAH?$AAD?$AA?$CI?$AA?$CF?$AAd?$AA?0?$AA?$CF?$AAd?$AA?0?$AA0?$AA?0?$AA?$AA@ 00000000000086e8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001440       ??_C@_1BK@MMBDHGIK@?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008700     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001460       ??_C@_1BI@EEHCFNDN@?$AAC?$AAD?$AAR?$AAO?$AAM?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008720     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001478       ??_C@_1DA@JMLBJEDN@?$AAC?$AAD?$AAR?$AAO?$AAM?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 0000000000008738     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000014a8       ??_C@_15GANGMFKL@?$AA?$CF?$AAs?$AA?$AA@ 0000000000008768     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000014b0       ??_C@_1BE@CJGJAKDA@?$AAM?$AAe?$AAd?$AAi?$AAa?$AA?$CI?$AA?$CF?$AAg?$AA?$CJ?$AA?$AA@ 0000000000008770     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000014c8       ??_C@_1O@HJJPOOCL@?$AAF?$AAv?$AA?$CI?$AA?$CF?$AAg?$AA?$CJ?$AA?$AA@ 0000000000008788     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000014d8       ??_C@_1BG@MHENELFF@?$AAF?$AAv?$AAF?$AAi?$AAl?$AAe?$AA?$CI?$AA?$CF?$AAg?$AA?$CJ?$AA?$AA@ 0000000000008798     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000014f0       ??_C@_1CI@FAOKAOM@?$AAO?$AAf?$AAf?$AAs?$AAe?$AAt?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?$CJ?$AA?$AA@ 00000000000087b0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001518       ??_C@_1DI@GJAGNPCG@?$AAV?$AAi?$AAr?$AAt?$AAu?$AAa?$AAl?$AAD?$AAi?$AAs?$AAk?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA?$CF?$AAd?$AA?$CJ?$AA?$AA@ 00000000000087d8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001550       ??_C@_1DE@FBEBFJJD@?$AAV?$AAi?$AAr?$AAt?$AAu?$AAa?$AAl?$AAC?$AAD?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA?$CF?$AAd?$AA?$CJ?$AA?$AA@ 0000000000008810     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001590       ??_C@_1EM@PFGFJDCD@?$AAP?$AAe?$AAr?$AAs?$AAi?$AAs?$AAt?$AAe?$AAn?$AAt?$AAV?$AAi?$AAr?$AAt?$AAu?$AAa?$AAl?$AAD?$AAi?$AAs?$AAk?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl@ 0000000000008850     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000015e0       ??_C@_1EI@IJLGIAIE@?$AAP?$AAe?$AAr?$AAs?$AAi?$AAs?$AAt?$AAe?$AAn?$AAt?$AAV?$AAi?$AAr?$AAt?$AAu?$AAa?$AAl?$AAC?$AAD?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0@ 00000000000088a0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001628       ??_C@_1DG@IFGHOPEL@?$AAR?$AAa?$AAm?$AAD?$AAi?$AAs?$AAk?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA0?$AAx?$AA?$CF?$AAl?$AAx?$AA?0?$AA?$CF?$AAd?$AA?0?$AA?$CF?$AAg?$AA?$CJ?$AA?$AA@ 00000000000088e8     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001660       ??_C@_1BE@EICHFCPK@?$AAB?$AAB?$AAS?$AA?$CI?$AA?$CF?$AAs?$AA?0?$AA?$CF?$AAa?$AA?$AA@ 0000000000008920     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001678       ??_C@_1BI@EAEHELAJ@?$AAB?$AAB?$AAS?$AA?$CI?$AA0?$AAx?$AA?$CF?$AAx?$AA?0?$AA?$CF?$AAa?$AA?$AA@ 0000000000008938     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001690       ??_C@_1BG@BNMBFAIA@?$AAP?$AAa?$AAt?$AAh?$AA?$CI?$AA?$CF?$AAd?$AA?0?$AA?$CF?$AAd?$AA?$AA@ 0000000000008950     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000016a8       ??_C@_1M@NAHACGNB@?$AA?$CF?$AAs?$AA?$CI?$AA?$CF?$AAd?$AA?$AA@ 0000000000008968     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000016b4       ??_C@_13CGOKJPIL@?$AA?1?$AA?$AA@ 0000000000008974     UefiDevicePathLib:DevicePathToText.obj
+ 0002:000016c0       mUefiDevicePathLibToTextTableGeneric 0000000000008980     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001720       mUefiDevicePathLibToTextTable 00000000000089e0     UefiDevicePathLib:DevicePathToText.obj
+ 0002:00001a40       ??_C@_17CFMLKIPF@?$AAd?$AAb?$AAx?$AA?$AA@ 0000000000008d00     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00001a48       ??_C@_17GPBNBHEN@?$AAd?$AAb?$AAt?$AA?$AA@ 0000000000008d08     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00001a50       ??_C@_1BE@JIICHFBF@?$AAA?$AAu?$AAd?$AAi?$AAt?$AAM?$AAo?$AAd?$AAe?$AA?$AA@ 0000000000008d10     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00001a64       ??_C@_15EMHHCMJI@?$AAd?$AAb?$AA?$AA@ 0000000000008d24     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00001a70       ??_C@_1BG@JEGAFCNI@?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AAB?$AAo?$AAo?$AAt?$AA?$AA@ 0000000000008d30     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00001a88       ??_C@_1CG@EBFJBJBC@?$AAL?$AAE?$AAM?$AAM?$AAa?$AAn?$AAu?$AAf?$AAa?$AAc?$AAt?$AAu?$AAr?$AAe?$AAM?$AAo?$AAd?$AAe?$AA?$AA@ 0000000000008d48     LnvSecureBootSecurityStubLib:LnvSecureBootSecurityStubLib.obj
+ 0002:00001ab0       ??_C@_07PBILKAFL@Success?$AA@ 0000000000008d70     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ab8       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 0000000000008d78     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ad0       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 0000000000008d90     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ae8       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 0000000000008da8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b00       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 0000000000008dc0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b20       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 0000000000008de0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b38       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 0000000000008df8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b48       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 0000000000008e08     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b60       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 0000000000008e20     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b70       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 0000000000008e30     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b80       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 0000000000008e40     BasePrintLib:PrintLibInternal.obj
+ 0002:00001b98       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 0000000000008e58     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ba8       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 0000000000008e68     BasePrintLib:PrintLibInternal.obj
+ 0002:00001bb8       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 0000000000008e78     BasePrintLib:PrintLibInternal.obj
+ 0002:00001bc8       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 0000000000008e88     BasePrintLib:PrintLibInternal.obj
+ 0002:00001be0       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 0000000000008ea0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001bf0       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 0000000000008eb0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c00       ??_C@_08KEGAJDNN@No?5Media?$AA@ 0000000000008ec0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c10       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 0000000000008ed0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c20       ??_C@_09CFCBFJND@Not?5Found?$AA@ 0000000000008ee0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c30       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 0000000000008ef0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c40       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 0000000000008f00     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c50       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 0000000000008f10     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c60       ??_C@_08PAFJCNGP@Time?5out?$AA@ 0000000000008f20     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c70       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 0000000000008f30     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c80       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 0000000000008f40     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c90       ??_C@_07LCKDCBKK@Aborted?$AA@ 0000000000008f50     BasePrintLib:PrintLibInternal.obj
+ 0002:00001c98       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 0000000000008f58     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ca8       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 0000000000008f68     BasePrintLib:PrintLibInternal.obj
+ 0002:00001cb8       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 0000000000008f78     BasePrintLib:PrintLibInternal.obj
+ 0002:00001cc8       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 0000000000008f88     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ce0       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 0000000000008fa0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001cf8       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 0000000000008fb8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d08       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 0000000000008fc8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d18       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 0000000000008fd8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d28       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 0000000000008fe8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d38       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 0000000000008ff8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d48       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 0000000000009008     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d60       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 0000000000009020     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d78       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 0000000000009038     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d88       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 0000000000009048     BasePrintLib:PrintLibInternal.obj
+ 0002:00001d98       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 0000000000009058     BasePrintLib:PrintLibInternal.obj
+ 0002:00001dd0       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 0000000000009090     BasePrintLib:PrintLibInternal.obj
+ 0002:00001de0       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 00000000000090a0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001dfc       ??_C@_04JIMNDDED@?$CF08X?$AA@ 00000000000090bc     BasePrintLib:PrintLibInternal.obj
+ 0002:00001e04       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 00000000000090c4     BasePrintLib:PrintLibInternal.obj
+ 0002:00001e08       ??_C@_01LIIJDEN@?$AN?$AA@  00000000000090c8     BasePrintLib:PrintLibInternal.obj
+ 0002:00001e10       mStatusString              00000000000090d0     BasePrintLib:PrintLibInternal.obj
+ 0002:00001f50       mHexStr                    0000000000009210     BasePrintLib:PrintLibInternal.obj
+ 0002:00001ff0       mSecurityArchProtocolHandle 00000000000092b0     SecurityStubDxe:SecurityStub.obj
+ 0002:00001ff8       mEndOfDxe                  00000000000092b8     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0002:00001ff9       mImageLoadedAfterEndOfDxe  00000000000092b9     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0002:00002000       mDeferred3rdPartyImage     00000000000092c0     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0002:00002010       gST                        00000000000092d0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00002018       gBS                        00000000000092d8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00002020       mHobList                   00000000000092e0     DxeHobLib:HobLib.obj
+ 0002:00002028       gDS                        00000000000092e8     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:00002030       mNumberOfSecurity2Handler  00000000000092f0     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002038       mSecurityTable             00000000000092f8     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002040       mNumberOfSecurityHandler   0000000000009300     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002048       mSecurity2Table            0000000000009308     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002050       mMaxNumberOfSecurity2Handler 0000000000009310     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002054       mCurrentAuthOperation2     0000000000009314     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002058       gAmiRomLayoutSize          0000000000009318     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:00002060       gAmiRomLayoutEnd           0000000000009320     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:00002068       gAmiRomAreaSize            0000000000009328     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:00002070       gAmiRomLayout              0000000000009330     DxeAmiRomLayoutLib:AmiRomLayoutLibCommon.obj
+ 0002:00002078       mReportStatusCodeLibStatusCodeProtocol 0000000000009338     DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0002:000020e0       TcgPlatform                00000000000093a0     DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0002:000020e8       mPcd                       00000000000093a8     DxePcdLib:DxePcdLib.obj
+ 0002:000020f0       pBS                        00000000000093b0     AmiDxeLib:EfiLib.obj
+ 0002:000020f8       pST                        00000000000093b8     AmiDxeLib:EfiLib.obj
+ 0002:00002100       pRS                        00000000000093c0     AmiDxeLib:EfiLib.obj
+ 0002:00002188       ReadyToBootEvent           0000000000009448     <common>
+ 0002:00002190       mNtHeader                  0000000000009450     <common>
+
+ entry point at        0001:000001e0
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       00000000000002ba     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              00000000000002ca     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 00000000000002d3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000155       AsmCpuidEx.0               00000000000003f5     BaseLib:CpuIdEx.obj
+ 0001:0000015c       AsmCpuidEx.1               00000000000003fc     BaseLib:CpuIdEx.obj
+ 0001:00000163       AsmCpuidEx.2               0000000000000403     BaseLib:CpuIdEx.obj
+ 0001:0000016c       AsmCpuidEx.3               000000000000040c     BaseLib:CpuIdEx.obj
+ 0001:0000017f       AsmCpuid.0                 000000000000041f     BaseLib:CpuId.obj
+ 0001:00000184       AsmCpuid.1                 0000000000000424     BaseLib:CpuId.obj
+ 0001:0000018b       AsmCpuid.2                 000000000000042b     BaseLib:CpuId.obj
+ 0001:00000194       AsmCpuid.3                 0000000000000434     BaseLib:CpuId.obj
+ 0001:00006eb0       $$000000                   0000000000007150     AmiDxeLib:GetCpuTimer.obj
+ 0001:00006ec0       $$000000                   0000000000007160     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00006f00       $$000000                   00000000000071a0     AmiDxeLib:MemSet.obj
+ 0001:00006f60       $$000000                   0000000000007200     AmiDxeLib:MemCpy.obj
+ 0002:00000400       AmiMediaDevicePathGuid     00000000000076c0     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0002:00001f60       CumulativeDays             0000000000009220     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0002:00002044       ?NumberOfMeasuringHandlers@?1??RegisterSecurity2Handler@@9@9 0000000000009304     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0002:00002080       SmmReadyToBootEvent        0000000000009340     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0002:00002088       FwVolumeRegistration       0000000000009348     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0002:00002090       FvHandles                  0000000000009350     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0002:000020a8       FwVolumeEvent              0000000000009368     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0002:000020b0       AmiConnectPolicyLibAmiBdsConnectPolicy 0000000000009370     DxeAmiConnectPolicyLib:DxeAmiConnectPolicyLib.obj
+ 0002:000020b8       mTrustSigDbOffs            0000000000009378     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:000020c0       mImageBase                 0000000000009380     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:000020c8       mAuditMode                 0000000000009388     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:000020cc       mTrustSigDbSize            000000000000938c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:000020d0       mSecureBootEnable          0000000000009390     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:000020d8       mDigitalSigProtocol        0000000000009398     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002110       mPeCoffHeaderOffset        00000000000093d0     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002114       mSecureBootSetup           00000000000093d4     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002120       mImageDigest               00000000000093e0     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002160       mImageSize                 0000000000009420     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002168       mImageDigestSize           0000000000009428     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002170       mCertType                  0000000000009430     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002180       mHashAlg                   0000000000009440     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0002:00002184       mTimeOfSigningLong         0000000000009444     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000009500     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000950c     SecurityStubDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessLibraryDestructorList 0000000000009518     SecurityStubDxe:AutoGen.obj
+ 0003:00000024       $pdata$ProcessModuleEntryPointList 0000000000009524     SecurityStubDxe:AutoGen.obj
+ 0003:00000030       $pdata$SecurityStubAuthenticateState 0000000000009530     SecurityStubDxe:SecurityStub.obj
+ 0003:0000003c       $pdata$Security2StubAuthenticate 000000000000953c     SecurityStubDxe:SecurityStub.obj
+ 0003:00000048       $pdata$GetDefferedImageInfo 0000000000009548     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0003:00000054       $pdata$DxeSmmReadyToLock   0000000000009554     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0003:00000060       $pdata$Defer3rdPartyImageLoad 0000000000009560     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0003:0000006c       $pdata$AllocatePool        000000000000956c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000078       $pdata$InternalAllocateZeroPool 0000000000009578     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000084       $pdata$InternalAllocateCopyPool 0000000000009584     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000090       $pdata$InternalReallocatePool 0000000000009590     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000009c       $pdata$GetDevicePathSize   000000000000959c     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:000000a8       $pdata$DuplicateDevicePath 00000000000095a8     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:000000b4       $pdata$AppendDevicePath    00000000000095b4     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:000000c0       $pdata$ConvertDevicePathToText 00000000000095c0     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0003:000000cc       $pdata$UefiDevicePathLibCatPrint 00000000000095cc     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000000d8       $pdata$DevPathToTextMemMap 00000000000095d8     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000000e4       $pdata$DevPathToTextVendor 00000000000095e4     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000000f0       $pdata$DevPathToTextAcpiEx 00000000000095f0     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000000fc       $pdata$DevPathToTextAcpiAdr 00000000000095fc     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000108       $pdata$DevPathToTextAtapi  0000000000009608     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000114       $pdata$DevPathToTextFibreEx 0000000000009614     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000120       $pdata$DevPathToTextSasEx  0000000000009620     UefiDevicePathLib:DevicePathToText.obj
+ 0003:0000012c       $pdata$DevPathToTextNVMe   000000000000962c     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000138       $pdata$DevPathToTextUsbWWID 0000000000009638     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000144       $pdata$DevPathToTextUsbClass 0000000000009644     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000150       $pdata$DevPathToTextSata   0000000000009650     UefiDevicePathLib:DevicePathToText.obj
+ 0003:0000015c       $pdata$DevPathToTextMacAddr 000000000000965c     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000168       $pdata$CatIPv6Address      0000000000009668     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000174       $pdata$DevPathToTextIPv4   0000000000009674     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000180       $pdata$DevPathToTextIPv6   0000000000009680     UefiDevicePathLib:DevicePathToText.obj
+ 0003:0000018c       $pdata$DevPathToTextInfiniBand 000000000000968c     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000198       $pdata$DevPathToTextUart   0000000000009698     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001a4       $pdata$DevPathToTextiSCSI  00000000000096a4     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001b0       $pdata$DevPathToTextBluetooth 00000000000096b0     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001bc       $pdata$DevPathToTextWiFi   00000000000096bc     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001c8       $pdata$DevPathToTextBluetoothLE 00000000000096c8     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001d4       $pdata$DevPathToTextDns    00000000000096d4     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001e0       $pdata$DevPathToTextUri    00000000000096e0     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001ec       $pdata$DevPathToTextHardDrive 00000000000096ec     UefiDevicePathLib:DevicePathToText.obj
+ 0003:000001f8       $pdata$DevPathToTextCDROM  00000000000096f8     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000204       $pdata$DevPathToTextRamDisk 0000000000009704     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000210       $pdata$DevPathToTextBBS    0000000000009710     UefiDevicePathLib:DevicePathToText.obj
+ 0003:0000021c       $pdata$DevPathToTextNodeGeneric 000000000000971c     UefiDevicePathLib:DevicePathToText.obj
+ 0003:00000228       $pdata$EfiGetSystemConfigurationTable 0000000000009728     UefiLib:UefiLib.obj
+ 0003:00000234       $pdata$EfiCreateProtocolNotifyEvent 0000000000009734     UefiLib:UefiLib.obj
+ 0003:00000240       $pdata$GetHobList          0000000000009740     DxeHobLib:HobLib.obj
+ 0003:0000024c       $pdata$GetFirstGuidHob     000000000000974c     DxeHobLib:HobLib.obj
+ 0003:00000258       $pdata$ExecuteSecurityHandlers 0000000000009758     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0003:00000264       $pdata$RegisterSecurity2Handler 0000000000009764     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0003:00000270       $pdata$ExecuteSecurity2Handlers 0000000000009770     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0003:0000027c       $pdata$InternalReportStatusCode 000000000000977c     DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0003:00000288       $pdata$AmiImageTypeLibLocateInterface 0000000000009788     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:00000294       $pdata$AmiImageTypeLibFvDevicePathHandler 0000000000009794     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002a0       $pdata$AmiImageTypeLibRelativeOffsetDevicePathHandler 00000000000097a0     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002ac       $pdata$AmiImageTypeLibMemMapDevicePathHandler 00000000000097ac     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002b8       $pdata$AmiImageTypeLibFileDevicePathHandler 00000000000097b8     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002c4       $pdata$AmiImageTypeLibEmbeddedApplicationHandler 00000000000097c4     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002d0       $pdata$LEMImageTypeLibFfsDevicePathHandler 00000000000097d0     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002dc       $pdata$AmiGetImageType     00000000000097dc     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002e8       $pdata$AmiImageTypeLibSmmReadyToLockCallBack 00000000000097e8     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:000002f4       $pdata$AmiImageTypeLibFindFvHandleByGuid 00000000000097f4     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:00000300       $pdata$AmiImageTypeLibIsSignedFv 0000000000009800     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:0000030c       $pdata$AmiImageTypeLibFwVolumeCallBack 000000000000980c     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:00000318       $pdata$AmiImageTypeLibConstructor 0000000000009818     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0003:00000324       $pdata$AmiConnectPolicyHandler 0000000000009824     DxeAmiConnectPolicyLib:DxeAmiConnectPolicyLib.obj
+ 0003:00000330       $pdata$DxeImageVerificationLibImageRead 0000000000009830     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:0000033c       $pdata$HashPeImage         000000000000983c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000348       $pdata$HashPeImageByType   0000000000009848     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000354       $pdata$CreateSignatureList 0000000000009854     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000360       $pdata$AddImageExeInfo     0000000000009860     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:0000036c       $pdata$RecordCertListToImageExecutionTable 000000000000986c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000378       $pdata$IsSignatureFoundInDatabase 0000000000009878     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000384       $pdata$IsPkcsSignedDataVerifiedBySignatureList 0000000000009884     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:00000390       $pdata$DxeImageVerificationHandler 0000000000009890     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:0000039c       $pdata$InitDigitalSignatureProtocolCallback 000000000000989c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0003:000003a8       $pdata$ImageRead           00000000000098a8     DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0003:000003b4       $pdata$DxeTpmMeasureBootPEHandler 00000000000098b4     DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0003:000003c0       $pdata$UnicodeSPrint       00000000000098c0     BasePrintLib:PrintLib.obj
+ 0003:000003cc       $pdata$BasePrintLibSPrintMarker 00000000000098cc     BasePrintLib:PrintLibInternal.obj
+ 0003:000003d8       $pdata$BasePrintLibSPrint  00000000000098d8     BasePrintLib:PrintLibInternal.obj
+ 0003:000003e4       $pdata$GetPcdProtocol      00000000000098e4     DxePcdLib:DxePcdLib.obj
+ 0003:000003f0       $pdata$GetFileBufferByFilePath 00000000000098f0     DxeServicesLib:DxeServicesLib.obj
+ 0003:000003fc       $pdata$GetEfiConfigurationTable 00000000000098fc     AmiDxeLib:EfiLib.obj
+ 0003:00000408       $pdata$Malloc              0000000000009908     AmiDxeLib:EfiLib.obj
+ 0003:00000414       $pdata$GetEfiVariable      0000000000009914     AmiDxeLib:EfiLib.obj
+ 0003:00000420       $pdata$InternalReallocItemLst 0000000000009920     AmiItemListLib:AmiItemListLib.obj
+ 0003:0000042c       $pdata$AmiTimeToSec        000000000000992c     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0003:00000438       $pdata$PeCoffLoaderGetPeHeader 0000000000009938     BasePeCoffLib:BasePeCoff.obj
+ 0003:00000444       $pdata$PeCoffLoaderGetImageInfo 0000000000009944     BasePeCoffLib:BasePeCoff.obj
+ 0004:00000000       $unwind$DuplicateDevicePath 0000000000009960     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000000       $unwind$GetFirstGuidHob    0000000000009960     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$InternalAllocateZeroPool 0000000000009960     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$AmiImageTypeLibSmmReadyToLockCallBack 0000000000009960     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000009960     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$InternalReallocItemLst 0000000000009960     AmiItemListLib:AmiItemListLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000009968     SecurityStubDxe:AutoGen.obj
+ 0004:0000001c       $unwind$Malloc             000000000000997c     AmiDxeLib:EfiLib.obj
+ 0004:0000001c       $unwind$GetPcdProtocol     000000000000997c     DxePcdLib:DxePcdLib.obj
+ 0004:0000001c       $unwind$ProcessLibraryDestructorList 000000000000997c     SecurityStubDxe:AutoGen.obj
+ 0004:0000001c       $unwind$ImageRead          000000000000997c     DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0004:0000001c       $unwind$DxeImageVerificationLibImageRead 000000000000997c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:0000001c       $unwind$AllocatePool       000000000000997c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000001c       $unwind$GetHobList         000000000000997c     DxeHobLib:HobLib.obj
+ 0004:00000024       $unwind$ProcessModuleEntryPointList 0000000000009984     SecurityStubDxe:AutoGen.obj
+ 0004:00000024       $unwind$UnicodeSPrint      0000000000009984     BasePrintLib:PrintLib.obj
+ 0004:0000002c       $unwind$DevPathToTextHardDrive 000000000000998c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:0000002c       $unwind$SecurityStubAuthenticateState 000000000000998c     SecurityStubDxe:SecurityStub.obj
+ 0004:00000038       $unwind$GetEfiVariable     0000000000009998     AmiDxeLib:EfiLib.obj
+ 0004:00000038       $unwind$DevPathToTextUsbWWID 0000000000009998     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000038       $unwind$DevPathToTextSasEx 0000000000009998     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000038       $unwind$Security2StubAuthenticate 0000000000009998     SecurityStubDxe:SecurityStub.obj
+ 0004:0000004c       $unwind$GetDefferedImageInfo 00000000000099ac     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0004:00000068       $unwind$InternalReportStatusCode 00000000000099c8     DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0004:00000068       $unwind$AmiImageTypeLibFwVolumeCallBack 00000000000099c8     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:00000068       $unwind$DxeSmmReadyToLock  00000000000099c8     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0004:00000070       $unwind$Defer3rdPartyImageLoad 00000000000099d0     SecurityStubDxe:Defer3rdPartyImageLoad.obj
+ 0004:00000070       $unwind$DevPathToTextiSCSI 00000000000099d0     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000070       $unwind$AppendDevicePath   00000000000099d0     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000088       $unwind$AmiImageTypeLibMemMapDevicePathHandler 00000000000099e8     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:00000088       $unwind$InternalAllocateCopyPool 00000000000099e8     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000088       $unwind$GetDevicePathSize  00000000000099e8     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000088       $unwind$AmiConnectPolicyHandler 00000000000099e8     DxeAmiConnectPolicyLib:DxeAmiConnectPolicyLib.obj
+ 0004:00000094       $unwind$DevPathToTextMacAddr 00000000000099f4     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000094       $unwind$DevPathToTextUri   00000000000099f4     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000094       $unwind$InternalReallocatePool 00000000000099f4     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000094       $unwind$DevPathToTextFibreEx 00000000000099f4     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000a8       $unwind$ConvertDevicePathToText 0000000000009a08     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:000000c0       $unwind$UefiDevicePathLibCatPrint 0000000000009a20     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000cc       $unwind$DevPathToTextMemMap 0000000000009a2c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000cc       $unwind$DevPathToTextAtapi 0000000000009a2c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000cc       $unwind$AmiImageTypeLibConstructor 0000000000009a2c     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000000cc       $unwind$DevPathToTextRamDisk 0000000000009a2c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000cc       $unwind$DevPathToTextCDROM 0000000000009a2c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000cc       $unwind$DevPathToTextSata  0000000000009a2c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000d4       $unwind$DevPathToTextVendor 0000000000009a34     UefiDevicePathLib:DevicePathToText.obj
+ 0004:000000ec       $unwind$DevPathToTextAcpiEx 0000000000009a4c     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000104       $unwind$DevPathToTextAcpiAdr 0000000000009a64     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000104       $unwind$DevPathToTextBBS   0000000000009a64     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000104       $unwind$DevPathToTextNodeGeneric 0000000000009a64     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000104       $unwind$DevPathToTextUart  0000000000009a64     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000104       $unwind$GetEfiConfigurationTable 0000000000009a64     AmiDxeLib:EfiLib.obj
+ 0004:00000104       $unwind$AmiGetImageType    0000000000009a64     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:00000104       $unwind$RegisterSecurity2Handler 0000000000009a64     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0004:00000104       $unwind$DevPathToTextIPv6  0000000000009a64     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000114       $unwind$DevPathToTextNVMe  0000000000009a74     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000124       $unwind$DevPathToTextUsbClass 0000000000009a84     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000130       $unwind$CatIPv6Address     0000000000009a90     UefiDevicePathLib:DevicePathToText.obj
+ 0004:0000014c       $unwind$DevPathToTextIPv4  0000000000009aac     UefiDevicePathLib:DevicePathToText.obj
+ 0004:0000015c       $unwind$DevPathToTextInfiniBand 0000000000009abc     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000164       $unwind$DevPathToTextBluetooth 0000000000009ac4     UefiDevicePathLib:DevicePathToText.obj
+ 0004:0000016c       $unwind$DevPathToTextWiFi  0000000000009acc     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000174       $unwind$DevPathToTextBluetoothLE 0000000000009ad4     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000180       $unwind$DevPathToTextDns   0000000000009ae0     UefiDevicePathLib:DevicePathToText.obj
+ 0004:00000180       $unwind$ExecuteSecurity2Handlers 0000000000009ae0     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0004:00000198       $unwind$EfiGetSystemConfigurationTable 0000000000009af8     UefiLib:UefiLib.obj
+ 0004:000001a0       $unwind$EfiCreateProtocolNotifyEvent 0000000000009b00     UefiLib:UefiLib.obj
+ 0004:000001a8       $unwind$ExecuteSecurityHandlers 0000000000009b08     DxeSecurityManagementLib:DxeSecurityManagementLib.obj
+ 0004:000001c0       $unwind$AmiImageTypeLibLocateInterface 0000000000009b20     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001d0       $unwind$AmiImageTypeLibEmbeddedApplicationHandler 0000000000009b30     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001d0       $unwind$AmiImageTypeLibFvDevicePathHandler 0000000000009b30     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001d0       $unwind$AmiImageTypeLibRelativeOffsetDevicePathHandler 0000000000009b30     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001d8       $unwind$AmiImageTypeLibFileDevicePathHandler 0000000000009b38     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001e0       $unwind$LEMImageTypeLibFfsDevicePathHandler 0000000000009b40     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001e8       $unwind$AmiImageTypeLibFindFvHandleByGuid 0000000000009b48     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:000001f4       $unwind$AmiImageTypeLibIsSignedFv 0000000000009b54     DxeAmiImageTypeLib:DxeAmiImageTypeLib.obj
+ 0004:00000204       $unwind$HashPeImage        0000000000009b64     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:0000021c       $unwind$HashPeImageByType  0000000000009b7c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:00000224       $unwind$CreateSignatureList 0000000000009b84     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:0000023c       $unwind$AddImageExeInfo    0000000000009b9c     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:00000254       $unwind$RecordCertListToImageExecutionTable 0000000000009bb4     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:0000026c       $unwind$IsSignatureFoundInDatabase 0000000000009bcc     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:00000280       $unwind$IsPkcsSignedDataVerifiedBySignatureList 0000000000009be0     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:00000294       $unwind$DxeImageVerificationHandler 0000000000009bf4     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:000002b4       $unwind$InitDigitalSignatureProtocolCallback 0000000000009c14     ImageVerificationLib:DxeImageVerificationLib.obj
+ 0004:000002bc       $unwind$DxeTpmMeasureBootPEHandler 0000000000009c1c     DxeTpmMeasureBootLib:DxeTpmMeasureBootLib.obj
+ 0004:000002d8       $unwind$BasePrintLibSPrintMarker 0000000000009c38     BasePrintLib:PrintLibInternal.obj
+ 0004:000002f4       $unwind$BasePrintLibSPrint 0000000000009c54     BasePrintLib:PrintLibInternal.obj
+ 0004:000002fc       $unwind$GetFileBufferByFilePath 0000000000009c5c     DxeServicesLib:DxeServicesLib.obj
+ 0004:0000031c       $unwind$AmiTimeToSec       0000000000009c7c     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0004:00000330       $unwind$PeCoffLoaderGetPeHeader 0000000000009c90     BasePeCoffLib:BasePeCoff.obj
+ 0004:00000348       $unwind$PeCoffLoaderGetImageInfo 0000000000009ca8     BasePeCoffLib:BasePeCoff.obj

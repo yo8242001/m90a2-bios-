@@ -1,0 +1,117 @@
+TOKEN
+    Name  = "OFBDWrapper_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OFBDWrapper support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Token = "OFBD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OFBD_FOR_ARM_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OFBD for ARM support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "OFBDWrapper_DIR"
+End
+
+#OFBD_FUNC_INCLUDE_FILES
+
+#AMI_OFBD_PACKAGES
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+#AMI_OFBD_LIBRARIES
+ELINK
+    Name  = "FlashLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMBSPLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMNvramLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OEMEMLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "SHA1Lib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent   
+End
+
+#AMI_OFBD_PROTOCOLS
+ELINK
+    Name  = "gSmramRomHoleK0ProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gEfiLEMPostFlagSmmProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gSmmLemRomLayoutProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gRomHoleReplacementSmmProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+#AMI_OFBD_GUIDS
+ELINK
+    Name  = "gLenovoGlobalVariableGuid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gExBootManagerGuid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLEMRomIdFFSGuid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+End
+
+#AMI_OFBD_DEPEX
+#ELINK
+#    Name  = "AND gSmmLemRomLayoutProtocolGuid"
+#    Parent  = "AMI_OFBD_DEPEX"
+#    InvokeOrder = AfterParent
+#End
+
+

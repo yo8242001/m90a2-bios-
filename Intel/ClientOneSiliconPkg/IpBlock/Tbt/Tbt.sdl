@@ -1,0 +1,172 @@
+TOKEN
+    Name  = "Tbt_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Tbt RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "Integrated_TBT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Integrated TBT support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Thunderbolt_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable Thunderbolt support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Thunderbolt_SUPPORT"
+    Value  = "0"
+    Help  = "Switch to enable Thunderbolt support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Integrated_TBT_SUPPORT" "=" "0"
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "MAX_ITBT_ROOT_PORT_NUMBER"
+    Value  = "4"
+    Help  = "The max ITBT port numbers."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Integrated Thunderbolt OEM Porting 1 - Setup Default Settings ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DEFAULT_ITBT_HOST_0_ENABLE"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_ITBT_HOST_1_ENABLE"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_ITBT_HOST_2_ENABLE"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_ITBT_HOST_3_ENABLE"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_ITBT_HOST_0_ENABLE" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_ITBT_HOST_1_ENABLE" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_ITBT_HOST_2_ENABLE" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_ITBT_HOST_3_ENABLE" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_THUNDERBOLT_ENABLE"
+    Value  = "1"
+    Help  = "0: Disable / 1: Enable."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEFAULT_INTEGRATED_THUNDERBOLT_SUPPORT" "=" "1"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "============== Integrated Thunderbolt SMM SETINNG =============="
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ITBT_SWSMI_VALUE"
+    Value  = "0xBD"
+    Help  = "Thunderbolt SWSMI value for Integrated Thunderbolt"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ITSW"
+    Value  = "$(ITBT_SWSMI_VALUE)"
+    Help  = "Thunderbolt SWSMI value for Integrated Thunderbolt"
+    TokenType = Integer
+    TargetASL = Yes
+    Lock = Yes
+End

@@ -1,0 +1,33 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DeviceGuardAuthVariableHookLib
+  FILE_GUID                      = 48B0520A-3205-48d0-9C54-8063AFB9D16A
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = DeviceGuardAuthVariableHookLib|DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  
+#
+
+[Sources]
+  DeviceGuardAuthVariableHookLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+#  AmiCpuModulePkg/AmiCpuModulePkg.dec
+  
+[LibraryClasses]
+  DebugLib
+
+[Ppis]
+ 
+[Guids]
+
+

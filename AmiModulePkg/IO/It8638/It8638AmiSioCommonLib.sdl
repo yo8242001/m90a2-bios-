@@ -1,0 +1,38 @@
+TOKEN
+    Name  = "IT8638AmiSioCommonLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IT8638AmiSioLib support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Token = "AmiSioCommonLib_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "../$(IT8638_DIR)/It8638AmiSioCommonLib.c"
+    Parent  = "AmiSioCommonLibList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "It8638EnterConfig"
+    Parent  = "ENTER_CONFIG_MODE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Help = "Function that enter SIO config mode."
+End
+
+ELINK
+    Name  = "It8638ExitConfig"
+    Parent  = "EXIT_CONFIG_MODE_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Help = "Function that exit SIO config mode."
+End
+
+ELINK
+    Name  = "It8638SelectLdn"
+    Parent  = "SELECT_LDN_FUNCTIONS"
+    InvokeOrder = AfterParent
+    Help = "Function that select logical device."
+End
+

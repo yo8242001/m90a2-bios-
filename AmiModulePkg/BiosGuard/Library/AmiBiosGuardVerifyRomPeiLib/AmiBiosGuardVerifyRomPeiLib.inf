@@ -1,0 +1,36 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiBiosGuardVerifyRomPeiLib
+  FILE_GUID                      = a8e2c2d0-c40a-4a4d-9ab5-359c0ffbfd19  
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiBiosGuardVerifyRomPeiLib|PEIM
+
+[Sources]
+  AmiBiosGuardVerifyRomPeiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCryptoPkg/AmiCryptoPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec  #AmiCertificate.h
+  
+[LibraryClasses]
+  BaseMemoryLib
+  HobLib
+  DebugLib
+  PeiCryptLib
+
+[Ppis]
+  gAmiDigitalSignaturePPIGuid
+  
+[Guids]
+  gEfiHashAlgorithmSha256Guid

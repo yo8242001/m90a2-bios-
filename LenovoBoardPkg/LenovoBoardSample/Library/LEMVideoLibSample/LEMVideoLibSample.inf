@@ -1,0 +1,30 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMVideoLibSample
+FILE_GUID                       = f696e507-97b9-4e43-aabc-2df04a959b4b
+MODULE_TYPE                     = DXE_DRIVER
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMVideoLib|DXE_DRIVER
+
+[Sources]
+  LEMVideoLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  
+[Protocols]
+  
+[Guids]

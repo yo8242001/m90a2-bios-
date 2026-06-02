@@ -1,0 +1,123 @@
+PCIDEVICE
+    Title  = "WMISwSmi"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"  
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'LenovoModulePkg\Universal\WMISwSmi\WMISwSmi.asl;After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+End
+
+TOKEN
+    Name  = "WMISwSmi_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WMISwSmi support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "RBM_SUPPORT_HDP"
+    Value  = "1"
+    Help  = "A switch to enable HddSecurity support in Remote BIOS Management"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RBM_SUPPORT_BATTERY_INFORMATION"
+    Value  = "0"
+    Help  = "Whether Support RBM Battery Information"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "WMISwSmiValue"
+    Value  = "0xE2"
+    Help  = "SW smi for setup under OS"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "WMILanguageSwSmiValue"
+    Value  = "0x534D01EF"
+    Help  = "SW smi for setup under OS"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP588117	[USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0105. >> --
+#ELINK
+#    Name = "$(WMISwSmiValue),$(WMILanguageSwSmiValue),"
+#    Parent = "OEM_SWSMI_VALUES_LIST"
+#    InvokeOrder = AfterParent
+#End
+#EIP588117	[USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0105. << --
+
+TOKEN
+    Name  = "LSMB"
+    Value  = "$(SW_SMI_IO_ADDRESS)"
+    Help  = "PLEASE CHANGE THIS VALUE AS PER PM_BASE_ADDRESS"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "WMI_APCI_MEMORY_SIZE"
+    Value  = "0x900"
+    Help  = "Size of WMI memory OperationRegion"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-0xffffffff"
+End
+
+TOKEN
+    Name  = "WMSZ"
+    Value  = "$(WMI_APCI_MEMORY_SIZE)"
+    Help  = "Size of WMI memory OperationRegion"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+INFComponent
+    Name  = "WMISwSmi"
+    File  = "WMISwSmi.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "WMISwSmiDXE"
+    File  = "WMISwSmiDXE.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+#EIP632787 [USI][Lenovo-AIO][M90a-2] M90a Gen 2 WMI issues >>+
+TOKEN
+    Name  = "SHOW_BOOTORDER_LIST_EXCLUDE_PART"
+    Value  = "1"
+    Help  = "To show the exclude part of Boot Order when list BIOS settings"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+#EIP632787 [USI][Lenovo-AIO][M90a-2] M90a Gen 2 WMI issues <<+

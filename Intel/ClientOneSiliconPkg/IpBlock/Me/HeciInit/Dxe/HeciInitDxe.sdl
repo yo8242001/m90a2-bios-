@@ -1,0 +1,31 @@
+TOKEN
+    Name  = "HeciInit_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable HeciInit support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "HeciInit"
+    File  = "HeciInit.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "HeciInitFsp"
+    File  = "HeciInitFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "HeciInitDxeFsp"
+    File  = "HeciInitDxeFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End

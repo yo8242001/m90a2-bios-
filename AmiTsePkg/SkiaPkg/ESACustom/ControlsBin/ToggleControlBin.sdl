@@ -1,0 +1,46 @@
+TOKEN
+	Name  = "ToggleControlBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling ToggleControl support in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "ToggleControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "TOGGLE_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(TOGGLE_CONTROL_DIR)/ToggleControlDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_TOGGLE_CONTROL, CreateCToggleControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "TOGGLE_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_TOGGLE_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_16"
+    TokenType = Expression
+    TargetH = Yes
+End

@@ -1,0 +1,460 @@
+TOKEN
+    Name = "FspWrapper_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspWrapper support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "FV_MICROCODE_SIZE"
+    Value  = "$(FV_DATA_SIZE) - $(INTEL_FIT_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "MICROCODE_SPLIT_BB_UPDATE" "=" "0"
+End
+
+TOKEN
+    Name  = "FLASH_CODE_CACHE_ADDRESS"
+    Value  = "$(FLASH_ADDRESS)"
+    Help  = "Code Cache Base Address."
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "FLASH_CODE_CACHE_SIZE"
+    Value  = "$(FLASH_SIZE)"
+    Help  = "Code Cache Size."
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Peims ======"
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "FspWrapperPeim"
+    File  = "FspWrapperPeim/FspWrapperPeim.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "FspWrapperPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.FspWrapperPeim"
+    Index  = '"AFTER" "FspsWrapperPeim"'
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== Dxe Drivers ======"
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "CheckFspErrorInfoHobDxe"
+    File  = "CheckFspErrorInfoHob/CheckFspErrorInfoHobDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== FSP Layout Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "FV_FSP_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE)"
+    Help  = "Offset of the FV_FSP"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_S_BASE"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_OFFSET)"
+    Help  = "Base Address of the FV_FSP_S"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_M_T_BASE"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_M_T_OFFSET)"
+    Help  = "Base Address of the FV_FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_M_T_OFFSET"
+    Value  = "$(FV_FSP_OFFSET) + $(FV_FSP_SIZE) - $(FV_FSP_M_T_SIZE)"
+    Help  = "Offset of the FV_FSP_M_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_M_BASE"
+    Value  = "$(FV_FSP_M_T_BASE)"
+    Help  = "Base Address of the FV_FSP_M"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_M_OFFSET"
+    Value  = "$(FV_FSP_M_T_OFFSET)"
+    Help  = "Offset of the FV_FSP_M"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_T_BASE"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_T_OFFSET)"
+    Help  = "Base Address of the FV_FSP_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FV_FSP_T_OFFSET"
+    Value  = "$(FV_FSP_OFFSET) + $(FV_FSP_SIZE) - $(FV_FSP_T_SIZE)"
+    Help  = "Offset of the FV_FSP_T"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspSBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FV_FSP_S_BASE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspSOffset"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FV_FSP_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspMBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FV_FSP_M_BASE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspMOffset"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FV_FSP_M_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspTBase"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FV_FSP_T_BASE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashFvFspTOffset"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FV_FSP_T_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFsptBaseAddress"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_T_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspmBaseAddress"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_M_OFFSET)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+PcdMapping
+    Name  = "PcdFspsBaseAddress"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS) + $(FV_FSP_OFFSET) + 0x70"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    TargetFDF = Yes
+End
+
+FD_AREA
+    Name  = "FV_FSP_S"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_OFFSET)"
+    Size  = "$(FV_FSP_SIZE) - $(FV_FSP_M_T_SIZE)"
+    Layout_Attribute  = "0x8110"  #//Add ROM_AREA_SIGNED and ROM_AREA_FV_DXE attribute
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+FD_AREA
+    Name  = "FV_FSP_S"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_OFFSET)"
+    Size  = "$(FV_FSP_SIZE) - $(FV_FSP_M_T_SIZE)"
+    Layout_Attribute  = "0x8100"  #//Add ROM_AREA_SIGNED attribute
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+FD_AREA
+    Name  = "FV_FSP_M"
+    TYPE  = "File"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_M_OFFSET)"
+    Size  = "$(FV_FSP_M_T_SIZE) - $(FV_FSP_T_SIZE)"
+    Layout_Attribute  = "0x100"  #//Add ROM_AREA_SIGNED attribute
+    Alignment  = "16"
+    Guid  = "52F1AFB6-78A6-448f-8274-F370549AC5D0"
+    File  = "Build/Fsp_Rebased_M.fd"
+End
+
+FD_AREA
+    Name  = "FV_FSP_T"
+    TYPE  = "File"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(FV_FSP_T_OFFSET)"
+    Size  = "$(FV_FSP_T_SIZE)"
+    Layout_Attribute  = "0x100"  #//Add ROM_AREA_SIGNED attribute
+    Alignment  = "16"
+    Guid  = "7BEBD21A-A1E5-4C4C-9CA1-A0C168BCBD9D"
+    File  = "Build/Fsp_Rebased_T.fd"
+End
+
+FFS_FILE
+    Name  = "FvFspS"
+    FD_AREA  = "FV_FSP_S"
+    FILE_Stmt  = "Intel/RocketLakeFspBinPkg/FvFspSFdfFileStatement.txt"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+ELINK
+    Name  = "-D FSP_WRAPPER_FLAG"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-D FSP_API_FLAG"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+#
+# Pcd Setting
+#
+
+PcdMapping
+    Name  = "PcdFspWrapperEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "$(FSP_WRAPPER_ENABLE)"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdCpuMicrocodePatchAddress"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(FV_MICROCODE_BINARY_BASE)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdCpuMicrocodePatchRegionSize"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint64"
+    Value  = "$(FV_MICROCODE_SIZE)"
+    Offset  = 00h
+    Length  = 08h
+    TargetDSC = Yes
+    Token = "INTEL_FIT_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFlashMicrocodeOffset"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashCodeCacheAddress"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_CODE_CACHE_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashCodeCacheSize"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_CODE_CACHE_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdVpdBaseAddress"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBiosAreaBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdBiosSize"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPeiPhaseStackTop"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "0xA0000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdPeiMinMemSize"
+    GuidSpace  = "gIntelFsp2WrapperTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(PEI_MIN_MEMORY_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End

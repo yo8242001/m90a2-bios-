@@ -1,0 +1,69 @@
+TOKEN
+    Name  = "Lenovo_Setup_SUPPORT"
+    Value  = "1"
+    Help  = "DO NOT MODIFY THIS TOKEN !!!"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetEQU = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "Setup_SUPPORT" "=" "1" 
+End
+
+PATH
+    Name  = "Lenovo_Setup_DIR"
+End
+
+ELINK
+    Name  = "$(Lenovo_Setup_DIR)/TYPEDEFAndVARSTORE.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Setup_DIR)/SetupDataDefinition.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Setup_DIR)/Common.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_MAIN_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_ADVANCED_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_CHIPSET_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_SECURITY_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_POWER_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_BOOT_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{ { 0x7B59104A, 0xC00D, 0x4158, 0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15 }, LEM_EXIT_MAIN, NULL},"
+    Parent  = "AMITSE_SUBPAGE_AS_ROOT_PAGE_LIST"
+    InvokeOrder = AfterParent
+End

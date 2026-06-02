@@ -1,0 +1,64 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#   This create for Ez FMP OEM Update Library
+##
+
+[Defines]
+    INF_VERSION             = 0x00010005
+    VERSION_STRING          = 1.0
+    BASE_NAME               = EzFmpOemFwUpdLib
+    MODULE_TYPE             = DXE_DRIVER
+    LIBRARY_CLASS           = EzFmpOemFwUpdLib | DXE_DRIVER
+    FILE_GUID               = 5BB96E13-EA5D-4545-ACF4-2EE139D46117
+    
+[Sources]
+    GenericFmpUpdPort/GncFmpUpdFwPort.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiTsePkg/AmiTsePkg.dec
+    
+[LibraryClasses]
+    UefiLib
+    BaseMemoryLib
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+    BaseLib
+    IoLib
+
+[Protocols]
+    gEfiTcgProtocolGuid
+    gEfiTrEEProtocolGuid
+    gEfiAdapterInformationProtocolGuid
+    gEfiFirmwareVolume2ProtocolGuid
+    gEfiSimpleFileSystemProtocolGuid
+    gAmiPostManagerProtocolGuid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

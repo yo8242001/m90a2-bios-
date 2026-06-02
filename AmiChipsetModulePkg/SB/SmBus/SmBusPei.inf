@@ -1,0 +1,50 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#   This driver installs EfiPeiSmbus2Ppi
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SmBusPei
+  FILE_GUID                      = 9EA28D33-0175-4788-BEA8-6950516030A5   								  
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SmBusPeiEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Sources]
+  SmBusPei.h
+  SmBusPei.c
+
+[Packages]
+  MdePkg/MdePkg.dec  
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  PeimEntryPoint
+  PeiServicesLib
+  DebugLib
+  PcdLib
+  
+[Ppis]
+  gEfiPeiSmbus2PpiGuid
+ 
+[FixedPcd]
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdSmbusArpSupport
+
+[Depex]
+  TRUE
+

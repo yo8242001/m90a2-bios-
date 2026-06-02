@@ -1,0 +1,118 @@
+TOKEN
+        Name  = "SmbiosElogSetupScreen_SUPPORT"
+        Value  = "1"
+        Help  = "Switch for Enabling SmbiosElogSetupScreen support in the project"
+        TokenType = Boolean
+        Master = Yes
+End
+
+TOKEN
+        Name  = "MAX_ERROR_MANAGER_NVRAM_VARIABLE_SIZE"
+        Value  = "0x1000"
+        Help  = "To avoid corruption of NVRAM memory and also to ensure other drivers should have enough free Nvram space to use, size of the variable is defined. Based on the NVRAM_SIZE, the variable size can be changed. Now it is set to 4KB."
+        TokenType = Integer
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "SMBIOSELOG_GET_SMBIOS_DEVICE_STRING"
+        Value  = "0"
+        Help  = "Enable/disable SMBIOS handle-to-device string conversion and displaying the information in the error description."
+        TokenType = Boolean
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "OEM_SMBIOS_ERROR_LOGGING"
+        Value  = "1"
+        Help  = "Main switch to enable OEM SmbiosElogSetupScreen support in Project"
+        TokenType = Boolean
+        TargetH = Yes
+End
+
+PATH
+        Name  = "SmbiosElogSetupScreen_DIR"
+        Path  = "AmiGpnvErrorLoggingPkg/Gpnv/SmbiosElogSetupScreen"
+        Help  = "Path to SmbiosElogSetupScreen Module in Project"
+End
+
+
+ELINK
+        Name  = "$(SmbiosElogSetupScreen_DIR)/SmbiosElogSetupScreenVfr.sd"
+        Parent  = "EVENT_LOG_SETUP_DEFINITIONS"
+        Priority  = 40
+        InvokeOrder = AfterParent
+        Help  = "ELink to include SmbiosElogSetupScreenVfr.sd to Event Logs Setup data definitions"
+End
+
+
+ELINK
+        Name  = "$(SmbiosElogSetupScreen_DIR)/SmbiosElogSetupScreenVfr.uni"
+        Parent  = "EVENT_LOG_SETUP_STRING_FILES"
+        InvokeOrder = AfterParent
+        Help  = "ELink to include SmbiosElogSetupScreenVfr.uni to Event Logs Setup String files"
+End
+
+ELINK
+        Name  = "$(SmbiosElogSetupScreen_DIR)/SmbiosElogLookupTable.h"
+        Parent  = "EVENT_LOG_SETUP_CALLBACK_FILES"
+        InvokeOrder = AfterParent
+        Help  = "ELink to include SmbiosElogLookupTable.h to Event Logs Setup Callback files"
+End
+
+ELINK
+        Name  = "OEM_SUBCLASS_LOOKUP_TABLE"
+        Help  = "Constructs the Lookup Table for OEM defined Class/SubClass strings. Each entry should contain the Subclass code value and string corresponding to it."
+        Token = "OEM_SMBIOS_ERROR_LOGGING" "=" "1"
+        InvokeOrder = ReplaceParent
+End
+
+ELINK
+        Name  = "OEM_ERROR_OPERATION_LOOKUP_TABLE"
+        Help  = "Constructs the Lookup table for OEM defined Error operations. Each entry should contain the Subclass code or'ed with error value and string corresponding to it."
+        Token = "OEM_SMBIOS_ERROR_LOGGING" "=" "1"
+        InvokeOrder = ReplaceParent
+End
+
+INFComponent
+        Name  = "SmbiosElogSetupScreen"
+        File  = "SmbiosElogSetupScreen.inf"
+        Package  = "AmiGpnvErrorLoggingPkg"
+        ModuleTypes  = "DXE_DRIVER"
+        Help  = "INF Component for SmbiosElogSetupScreen driver"
+End
+
+PcdMapping
+        Name = "PcdFixedDebugPrintErrorLevel"
+        GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+        PcdType = "PcdsFixedAtBuild"
+        Value = "0"
+        Override = "AmiGpnvErrorLoggingPkg.SmbiosElogSetupScreen"
+        Offset = 00h
+        Length =00h
+        Help = "Disables all debug messages based on GPNV_MODULE_DEBUG_MESSAGES token value"
+        TargetDsc = Yes
+        Token = "GPNV_MODULE_DEBUG_MESSAGES" "=" "0"
+        Token = "MDE_PKG_VERSION" ">=" "10"
+End
+
+ELINK
+        Name  = "GPNV_CSP_HOOK"
+        InvokeOrder = ReplaceParent
+        Help  = "ELink label for GPNV CSPLIB Hook"
+End
+
+#ELINK
+#       Name  = "#include <AmiCspLib.h>"
+#        Parent  = "GPNV_CSP_HOOK"
+#        InvokeOrder = ReplaceParent
+#        Help  = "OEM user to include AmiCspLib.h in SmbiosElogSetupScreenHook.h"
+#End
+
+OUTPUTREGISTER
+    Name  = "SmbiosElogSetupScreenHook"
+    Path  = "Build"
+    File  = "SmbiosElogSetupScreenHook.h"
+    Template  = "SmbiosElogSetupScreenHook.txt"
+    Help  = "Creates SmbiosElogSetupScreenHook.h based on template at build time."
+End

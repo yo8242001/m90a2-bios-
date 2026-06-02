@@ -1,0 +1,543 @@
+/**@file
+
+ @copyright
+  INTEL CONFIDENTIAL
+  Copyright 2011 - 2020 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+//----------------------------------------------------------------------------
+//
+// Name:  OverClockSetup.uni
+//
+// Description: Unicode strings for OverClocking are implemented
+//
+//----------------------------------------------------------------------------
+/=#
+#include "VFR.uni"
+
+#string STR_EMPTY_STRING                                        #language en-US ""
+#string STR_DEFAULT_STRING                                      #language en-US "Default"
+
+#string STR_PERFORMANCE_MENU_CONFIGURATION                      #language en-US "OverClocking Performance Menu"
+#string STR_PERFORMANCE_CONFIGURATION_HELP                      #language en-US "Performance Menu for Processor and Memory."
+
+#string STR_OVERCLOCKING_MENU_CONFIGURATION                     #language en-US "OverClocking Feature"
+#string STR_OVERCLOCKING_CONFIGURATION_HELP                     #language en-US "Performance Menu for Processor and Memory."
+
+#string STR_PER_CORE_HT_DISABLE                                 #language en-US "Per-core HT Disable"
+#string STR_PER_CORE_HT_DISABLE_HELP                            #language en-US "Defines the per-core HT disable mask where: 1 - Disable selected logical core HT, 0 - is ignored. Input is in HEX and each bit maps to a logical core. Ex. A value of '1F' would disable HT for cores 4,3,2,1 and 0. Default is 0, all cores have HT enabled. Range is 0 - 0x1FF. You can only disable up to MAX_CORE_COUNT - 1."
+
+#string STR_XTU_INTERFACE_ENABLE                                #language en-US "XTU Interface"
+#string STR_XTU_INTERFACE_ENABLE_HELP                           #language en-US "Enable/Disable XTU Interface. BIOS will only expose XTU interface when enabled."
+
+#string STR_UNLIMITED_ICC_MAX_ENABLE                            #language en-US "Unlimited ICCMAX"
+#string STR_UNLIMITED_ICC_MAX_ENABLE_HELP                       #language en-US "Enable/Disable Unlimited ICCMAX. Support VR Current Limit (ICCMAX) value set above 255.75A"
+
+#string STR_FIVR_FAULTS_ENABLE                                  #language en-US "FIVR Faults"
+#string STR_FIVR_FAULTS_ENABLE_HELP                             #language en-US "Enable/Disable Fivr Faults. Default is enabled. When FIVR faults are disabled, over-voltage and over-current protections are disabled. Extreme OC will require faults to be disabled, but presents reliability risks."
+
+#string STR_FIVR_EFFICIENCY_ENABLE                              #language en-US "FIVR Efficiency"
+#string STR_FIVR_EFFICIENCY_ENABLE_HELP                         #language en-US "Enable/Disable FIVR Effiency. Default is enabled. Efficiency management is good for power delivery, but may impede OC. Disabling FIVR efficiency will force FIVR to always run in max power delivery mode."
+
+#string STR_VMAX_STRESS                                         #language en-US "Vmax Stress"
+#string STR_VMAX_STRESS_HELP                                    #language en-US "Enable/Disable Vmax Stress feature. Enabled - CPU frequency may be clipped the effective max voltage on the silicon is too high. Disable - CPU frequency will not be clipped if the effective max voltage on the silicon is too high."
+
+#string STR_ISO_ENABLE                                         #language en-US "Intel Speed Optimizer (ISO)"
+#string STR_ISO_ENABLE_HELP                                    #language en-US "When enabled Intel Speed Optimizer (ISO) feature will automatically overclocks your processor and depends on Board thermal design. When ISO supported then XTU can change the Core Frequency along with PL1, PL2, and IccMax automatically."
+#string STR_ISO_SUPPORT                                        #language en-US "Supported"
+#string STR_ISO_UNSUPPORT                                      #language en-US "Unsupported"
+
+#string STR_WDT_ENABLE                                          #language en-US "WDT Enable"
+#string STR_WDT_ENABLE_HELP                                     #language en-US "Enable/Disable WatchDog Timer. Note: This option is ignored on debug BIOS."
+
+#string STR_PLL_TRIM_CONFIGURATION                              #language en-US "Voltage PLL Trim Controls"
+#string STR_PLL_TRIM_CONFIGURATION_HELP                         #language en-US "RKL Voltage PLL Trim Controls Menu"
+
+#string STR_CML_PLL_TRIM_CONFIGURATION                          #language en-US "Voltage PLL Trim Controls"
+// APTIOV_OVERRIDE_RC_START: For AMI setup
+#if 0
+#string STR_CML_PLL_TRIM_CONFIGURATION_HELP                     #language en-US "CML Voltage PLL Trim Controls Menu"
+#else
+#string STR_CML_PLL_TRIM_CONFIGURATION_HELP                     #language en-US "Voltage PLL Trim Controls Menu"
+#endif
+// APTIOV_OVERRIDE_RC_END:
+
+#string STR_PROCESSOR_CONFIGURATION                             #language en-US "Processor"
+#string STR_PROCESSOR_CONFIGURATION_HELP                        #language en-US "Processor Bus Ratio Override and Bus Speed Override."
+
+#string STR_TVB_CONFIGURATION                                   #language en-US "Thermal Velocity Boost (TVB)"
+
+#string STR_RING_CONFIGURATION                                  #language en-US "Ring"
+#string STR_RING_CONFIGURATION_HELP                             #language en-US "Ring Ratio and Voltage Settings"
+
+#string STR_FLEXENABLE_PROMPT                                   #language en-US "Non-Turbo Flex Support"
+#string STR_FLEXENABLE_PROMPT_HELP                              #language en-US "Enable/Disable Non-Turbo Flex Support."
+
+#string STR_PROCESSORBUS_RATIO_OVERRIDE_VALUE                   #language en-US "  Flex Ratio Override"
+#string STR_PROCESSORBUS_RATIO_OVERRIDE_VALUE_HELP              #language en-US "Processor Flex Ratio Override Parameters with range 0 to 31 and the Min and Max may vary between Processors."
+
+#string STR_FLEX_VID_ENABLE_PROMPT                              #language en-US "CPU VID Support"
+#string STR_FLEX_VID_ENABLE_PROMPT_HELP                         #language en-US "Enable/Disable Cpu Vid Support."
+
+#string STR_PROCESSOR_FLEXVID_OVERRIDE_VALUE                    #language en-US "  Flex VID Override"
+#string STR_PROCESSOR_FLEXVID_OVERRIDE_VALUE_HELP               #language en-US "VID Override Parameters. The value may vary from 8 to 48 which actual relates to volts 1.4000v  to 0.9000v. Each step equates to 0.0125v."
+
+#string STR_PROCESSOR_BUSSPEED_PROMPT                           #language en-US "Bus Speed Support"
+#string STR_PROCESSOR_BUSSPEED_PROMPT_HELP                      #language en-US "Enable/Disable CPU Speed Override Support."
+
+#string STR_PROCESSORBUS_SPEED_OVERRIDE_VALUE                   #language en-US "  Bus Speed Override (%)"
+#string STR_PROCESSORBUS_SPEED_OVERRIDE_VALUE_HELP              #language en-US "Processor Bus Speed Override Parameters. The value entered will be taken as Overclocking Percentage(%) of current Clock frequency. The value varies from 0% to 49%."
+
+#string STR_OVERCLOCK_EXPFREQ_PROMPT                            #language en-US "Expected CPU Freq"
+#string STR_OVERCLOCK_EXPFREQ_VAL                               #language en-US ""
+#string STR_OVERCLOCK_EXPFREQ_HELP                              #language en-US "Expected Processor frequency calculated using Bus ratio and Bus speed."
+
+#string STR_PERCODE_RATIO_OVERRIDE                              #language en-US "Per Core Ratio Override"
+#string STR_PERCODE_RATIO_OVERRIDE_HELP                         #language en-US "Enable / Disable Per Core Ratio Override. Enable - Set maximum OC ratio to specific core by OCMB 0x1D command; Disable - Set maximum OC ratio to all cores by OCMB command 0x11. Reminding: It's expeced we should manual change the "Turbo Ratio Limit(TRL) MSR 0x1AD / 0x1AE" settings based on here max core ratio changed"
+
+#string STR_CORE_RATIO_EXTENSION_MODE                           #language en-US "Core Ratio Extension Mode"
+#string STR_CORE_RATIO_EXTENSION_MODE_HELP                      #language en-US "Enable / Disable Core Ratio Above 85 Extension Mode. Enable - Max Overclocking Ratio Limit as specified by OCMB 0x1 command is 120; Disable - Max Overclocking Ratio Limit as specified by OCMB 0x1 command is 85."
+
+#string STR_CORE_MAX_OC_RATIO                                   #language en-US "Core Max OC Ratio"
+#string STR_CORE_MAX_OC_RATIO_HELP                              #language en-US "Sets the maximum OC Ratio for the CPU Core. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. Range non-turbo max - 120 (Previously max turbo is 83)."
+// APTIOV_OVERRIDE_RC_START: For AMI setup
+#if 0
+#string STR_CORE_MAX_EXT_OC_RATIO_HELP                          #language en-US "Sets the maximum OC Ratio for the CPU Core. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. Range non-turbo max - 85 (Previously max turbo is 83)."
+#else
+#string STR_CORE_MAX_EXT_OC_RATIO_HELP                          #language en-US "Sets the maximum OC Ratio for the CPU Core. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. (Previously max turbo is 83)."
+#endif
+// APTIOV_OVERRIDE_RC_END
+
+#string STR_PERCORE_RATIO_0                                     #language en-US "  Core 0 Max Ratio"
+#string STR_PERCORE_RATIO_0_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 0."
+#string STR_PERCORE_RATIO_1                                     #language en-US "  Core 1 Max Ratio"
+#string STR_PERCORE_RATIO_1_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 1."
+#string STR_PERCORE_RATIO_2                                     #language en-US "  Core 2 Max Ratio"
+#string STR_PERCORE_RATIO_2_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 2."
+#string STR_PERCORE_RATIO_3                                     #language en-US "  Core 3 Max Ratio"
+#string STR_PERCORE_RATIO_3_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 3."
+#string STR_PERCORE_RATIO_4                                     #language en-US "  Core 4 Max Ratio"
+#string STR_PERCORE_RATIO_4_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 4."
+#string STR_PERCORE_RATIO_5                                     #language en-US "  Core 5 Max Ratio"
+#string STR_PERCORE_RATIO_5_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 5."
+#string STR_PERCORE_RATIO_6                                     #language en-US "  Core 6 Max Ratio"
+#string STR_PERCORE_RATIO_6_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 6."
+#string STR_PERCORE_RATIO_7                                     #language en-US "  Core 7 Max Ratio"
+#string STR_PERCORE_RATIO_7_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 7."
+#string STR_PERCORE_RATIO_8                                     #language en-US "  Core 8 Max Ratio"
+#string STR_PERCORE_RATIO_8_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 8."
+#string STR_PERCORE_RATIO_9                                     #language en-US "  Core 9 Max Ratio"
+#string STR_PERCORE_RATIO_9_HELP                                #language en-US "Override current maximum OC Ratio for the CPU Core 9."
+
+#string STR_VF_POINT_OC_RATIO_NAME1                             #language en-US "  VF Point 1 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE1                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME2                             #language en-US "  VF Point 2 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE2                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME3                             #language en-US "  VF Point 3 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE3                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME4                             #language en-US "  VF Point 4 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE4                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME5                             #language en-US "  VF Point 5 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE5                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME6                             #language en-US "  VF Point 6 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE6                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME7                             #language en-US "  VF Point 7 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE7                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME8                             #language en-US "  VF Point 8 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE8                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME9                             #language en-US "  VF Point 9 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE9                            #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME10                            #language en-US "  VF Point 10 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE10                           #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME11                            #language en-US "  VF Point 11 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE11                           #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME12                            #language en-US "  VF Point 12 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE12                           #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME13                            #language en-US "  VF Point 13 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE13                           #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME14                            #language en-US "  VF Point 14 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE14                           #language en-US "N/A"
+#string STR_VF_POINT_OC_RATIO_NAME15                            #language en-US "  VF Point 15 Ratio"
+#string STR_VF_POINT_OC_RATIO_VALUE15                           #language en-US "N/A"
+
+#string STR_CORE_VOLTAGE_MODE                                   #language en-US "Core Voltage Mode"
+#string STR_CORE_VOLTAGE_MODE_HELP                              #language en-US "Selects between Adaptive and Override Voltage modes. In Override Mode the voltage selected will be applied over all operating frequencies. In Adaptive Mode the voltage is interpolated only in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11."
+
+#string STR_VF_POINT_OFFSET_MODE                                #language en-US "VF Offset Mode"
+#string STR_VF_POINT_OFFSET_MODE_HELP                           #language en-US "Selects between Legacy and Selection modes. Need Reset System after enabling OverClocking Feature to Initialize the default value. In Legacy Mode, setting a global offset for the entire VF curve. In Selection modes, setting a selected VF point."
+
+#string STR_VF_CONFIG_SCOPE                                     #language en-US "VF Configuration Scope"
+#string STR_VF_CONFIG_SCOPE_HELP                                #language en-US "Alows both all cores VF curve or per-core VF curve configuration."
+
+#string STR_CORE_VOLTAGE_OVERRIDE                               #language en-US "Core Voltage Override"
+#string STR_CORE_VOLTAGE_OVERRIDE_HELP                          #language en-US "Specifies the Override Voltage applied to the IA Core domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range 0-2000 mV."
+
+#string STR_CORE_VOLTAGE_OFFSET                                 #language en-US "Core Voltage Offset"
+#string STR_CORE_VOLTAGE_OFFSET_HELP                            #language en-US "Specifies the Offset Voltage applied to the Global IA Core domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_1                           #language en-US "Core 0 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_1_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 0 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_2                           #language en-US "Core 1 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_2_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 1 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_3                           #language en-US "Core 2 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_3_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 2 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_4                           #language en-US "Core 3 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_4_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 3 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_5                           #language en-US "Core 4 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_5_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 4 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_6                           #language en-US "Core 5 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_6_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 5 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_7                           #language en-US "Core 6 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_7_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 6 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_PER_CORE_VOLTAGE_OFFSET_8                           #language en-US "Core 7 Voltage Offset"
+#string STR_PER_CORE_VOLTAGE_OFFSET_8_HELP                      #language en-US "Specifies the Offset Voltage applied to the IA Core 7 domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_1                                   #language en-US "VF Point 1 Offset"
+#string STR_VF_POINT_OFFSET_1_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 1. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x1. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_2                                   #language en-US "VF Point 2 Offset"
+#string STR_VF_POINT_OFFSET_2_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 2. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x2. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_3                                   #language en-US "VF Point 3 Offset"
+#string STR_VF_POINT_OFFSET_3_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 3. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x3. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_4                                   #language en-US "VF Point 4 Offset"
+#string STR_VF_POINT_OFFSET_4_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 4. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x4. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_5                                   #language en-US "VF Point 5 Offset"
+#string STR_VF_POINT_OFFSET_5_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 5. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x5. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_6                                   #language en-US "VF Point 6 Offset"
+#string STR_VF_POINT_OFFSET_6_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 6. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x6. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_7                                   #language en-US "VF Point 7 Offset"
+#string STR_VF_POINT_OFFSET_7_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 7. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x7. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_8                                   #language en-US "VF Point 8 Offset"
+#string STR_VF_POINT_OFFSET_8_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 8. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x8. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_9                                   #language en-US "VF Point 9 Offset"
+#string STR_VF_POINT_OFFSET_9_HELP                              #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 9. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0x9. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_10                                  #language en-US "VF Point 10 Offset"
+#string STR_VF_POINT_OFFSET_10_HELP                             #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 10. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0xA. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_11                                  #language en-US "VF Point 11 Offset"
+#string STR_VF_POINT_OFFSET_11_HELP                             #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 11. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0xB. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_12                                  #language en-US "VF Point 12 Offset"
+#string STR_VF_POINT_OFFSET_12_HELP                             #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 12. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0xC. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_13                                  #language en-US "VF Point 13 Offset"
+#string STR_VF_POINT_OFFSET_13_HELP                             #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 13. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0xD. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_14                                  #language en-US "VF Point 14 Offset"
+#string STR_VF_POINT_OFFSET_14_HELP                             #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 14. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0xE. Range -500 to 500 mV"
+
+#string STR_VF_POINT_OFFSET_15                                  #language en-US "VF Point 15 Offset"
+#string STR_VF_POINT_OFFSET_15_HELP                             #language en-US "Specifies the Offset Voltage applied to the Selected VF Point 15. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11, Param1 0:Core 2:Ring, Param2 0xF. Range -500 to 500 mV"
+
+#string STR_RING_VF_POINT_OC_RATIO_VALUE1                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE2                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE3                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE4                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE5                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE6                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE7                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE8                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE9                       #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE10                      #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE11                      #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE12                      #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE13                      #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE14                      #language en-US "N/A"
+#string STR_RING_VF_POINT_OC_RATIO_VALUE15                      #language en-US "N/A"
+
+#string STR_RING_MAX_OC_RATIO                                   #language en-US "Ring Max OC Ratio"
+#string STR_RING_MAX_OC_RATIO_HELP                              #language en-US "Sets the maximum OC Ratio for the CPU Ring. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. Range non-turbo max - 85."
+
+#string STR_RING_VOLTAGE_MODE                                   #language en-US "Ring Voltage Mode"
+#string STR_RING_VOLTAGE_MODE_HELP                              #language en-US "Selects between Adaptive and Override Voltage modes. In Override Mode the voltage selected will be applied over all operating frequencies. In Adaptive Mode the voltage is interpolated only in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11."
+
+#string STR_RING_VOLTAGE_OVERRIDE                               #language en-US "Ring Voltage Override"
+#string STR_RING_VOLTAGE_OVERRIDE_HELP                          #language en-US "Specifies the Override Voltage applied to the Ring domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range 0-2000 mV."
+
+#string STR_RING_VOLTAGE_OFFSET                                 #language en-US "Ring Voltage Offset"
+#string STR_RING_VOLTAGE_OFFSET_HELP                            #language en-US "Specifies the Offset Voltage applied to the Ring domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -500 to 500 mV"
+
+#string STR_RING_EXTRA_TURBO_VOLTAGE                            #language en-US "Ring Extra Turbo Voltage"
+#string STR_RING_EXTRA_TURBO_VOLTAGE_HELP                       #language en-US "Specifies the extra turbo voltage applied while ring is operating in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. Range 0-2000 mV"
+
+#string STR_CORE_PLL_VOLTAGE_OFFSET                             #language en-US "Core PLL Voltage Offset"
+#string STR_GT_PLL_VOLTAGE_OFFSET                               #language en-US "GT PLL Voltage Offset"
+#string STR_RING_PLL_VOLTAGE_OFFSET                             #language en-US "Ring PLL Voltage Offset"
+#string STR_SA_PLL_VOLTAGE_OFFSET                               #language en-US "System Agent PLL Voltage Offset"
+#string STR_MC_PLL_VOLTAGE_OFFSET                               #language en-US "Memory Controller PLL Voltage Offset"
+#string STR_PLL_VOLTAGE_OFFSET_HELP                             #language en-US "PLL Voltage Offset, CML Range 0-63 and RKL Range 0-15. Units are in 17.5mV. Default is 0. This control can be used to increase the range of this domain frequency in extreme overclocking conditions."
+
+#string STR_CORE_EXTRA_TURBO_VOLTAGE                            #language en-US "Core Extra Turbo Voltage"
+#string STR_CORE_EXTRA_TURBO_VOLTAGE_HELP                       #language en-US "Specifies the extra turbo voltage applied while IA Core is operating in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. Range 0-2000 mV"
+
+#string STR_CORE_AVX2_RATIO_OFFSET                              #language en-US "AVX2 Ratio Offset"
+#string STR_CORE_AVX2_RATIO_OFFSET_HELP                         #language en-US "AVX2 Ratio Offset. Specifies number of bins to decrease AVX ratio vs. Core Ratio. AVX is a more stressful workload, it is helpful to lower the AVX ratio to ensure maximum possible ratio for SSE workloads. Uses Mailbox MSR 0x150, cmd 0x1B. Range 0 - 31. 0 = No offset."
+
+#string STR_CORE_AVX3_RATIO_OFFSET                              #language en-US "AVX512 Ratio Offset"
+#string STR_CORE_AVX3_RATIO_OFFSET_HELP                         #language en-US "AVX512 Ratio Offset. Specifies number of bins to decrease AVX ratio vs. Core Ratio. AVX is a more stressful workload, it is helpful to lower the AVX ratio to ensure maximum possible ratio for SSE workloads. Uses Mailbox MSR 0x150, cmd 0x1B. Range 0 - 31. 0 = No offset."
+
+#string STR_CORE_AVX2_GUARD_BAND_PROMPT                         #language en-US "AVX2 Voltage Guardband Scale Factor"
+#string STR_CORE_AVX2_GUARD_BAND_HELP                           #language en-US "AVX2 Voltage Guardband Scale Factor. Controls the voltage guardband applied to AVX workloads. Range 0 - 200 in 1/100 units, where 125 = 1.25 scale factor. Default = 0, no scale factor applied. A value of 100 applies the default voltage guardband scale factor of 1.0. A value > 100 will increase the votlage guardband, and < 100 will decrease the voltage guardband."
+
+#string STR_CORE_AVX512_GUARD_BAND_PROMPT                       #language en-US "AVX512 Voltage Guardband Scale Factor"
+#string STR_CORE_AVX512_GUARD_BAND_HELP                         #language en-US "AVX512 Voltage Guardband Scale Factor. Controls the voltage guardband applied to AVX workloads. Range 0 - 200 in 1/100 units, where 125 = 1.25 scale factor. Default = 0, no scale factor applied. A value of 100 applies the default voltage guardband scale factor of 1.0. A value > 100 will increase the votlage guardband, and < 100 will decrease the voltage guardband."
+
+#string STR_CORE_TJMAX_OFFSET                                   #language en-US "TjMax Offset"
+#string STR_CORE_TJMAX_OFFSET_HELP                              #language en-US "TjMax Offset. Specified value here is clipped by pCode (125 - TjMax Offset) to support TjMax in the range of 62 to 115 deg Celsius. Uses Mailbox MSR 0x37, command 0x01. Range 10 - 63. 0 = No offset."
+
+#string STR_TVB_RATIO_CLIPPING_PROMPT                           #language en-US "TVB Ratio Clipping"
+#string STR_TVB_RATIO_CLIPPING_HELP                             #language en-US "This service controls Core frequency reduction caused by high package temperatures for processors that implement the Intel Thermal Velocity Boost (TVB) feature. It is required to be disabled for supporting overclocking at frequencies higher than the default max turbo frequency. Default is disabled. Uses Overclocking Mailbox command 0x18/0x19."
+
+#string STR_TVB_VOLTAGE_OPTIMIZATION_PROMPT                     #language en-US "TVB Voltage Optimizations"
+#string STR_TVB_VOLTAGE_OPTIMIZATION_HELP                       #language en-US "This service controls thermal based voltage optimizations for processors that implement the Intel Thermal Velocity Boost (TVB) feature. Default is enabled. Uses Overclocking Mailbox command 0x18/0x19."
+
+#string STR_BCLK_ADAPTIVE_VOLTAGE_ENABLE                        #language en-US "BCLK Aware Adaptive Voltage"
+#string STR_BCLK_ADAPTIVE_VOLTAGE_ENABLE_HELP                   #language en-US "BCLK Aware Adaptive Voltage enable/disable. When enabled, pcode will be aware of the BCLK frequency when calculating the CPU V/F curves. This is ideal for BCLK OC to avoid high voltage overrides. Uses OC Mailbox command 0x15."
+
+#string STR_VOLTAGE_ADAPTIVE                                    #language en-US "Adaptive"
+#string STR_VOLTAGE_OVERRIDE                                    #language en-US "Override"
+
+#string STR_VOLTAGE_OFFSET_LEGACY                               #language en-US "Legacy"
+#string STR_VOLTAGE_OFFSET_SELECTION                            #language en-US "Selection"
+
+#string STR_VF_CONFIG_ALL_CORE                                  #language en-US "All-core"
+#string STR_VF_CONFIG_PER_CORE                                  #language en-US "Per-core"
+
+#string STR_POSITIVE_SIGN                                       #language en-US "+"
+#string STR_NEGATIVE_SIGN                                       #language en-US "-"
+
+#string STR_CORE_VOLTAGE_OFFSET_PREFIX                          #language en-US "  Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_1                            #language en-US "  VF Point 1 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_2                            #language en-US "  VF Point 2 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_3                            #language en-US "  VF Point 3 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_4                            #language en-US "  VF Point 4 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_5                            #language en-US "  VF Point 5 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_6                            #language en-US "  VF Point 6 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_7                            #language en-US "  VF Point 7 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_8                            #language en-US "  VF Point 8 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_9                            #language en-US "  VF Point 9 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_10                           #language en-US "  VF Point 10 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_11                           #language en-US "  VF Point 11 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_12                           #language en-US "  VF Point 12 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_13                           #language en-US "  VF Point 13 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_14                           #language en-US "  VF Point 14 Offset Prefix"
+#string STR_VF_POINT_OFFSET_PREFIX_15                           #language en-US "  VF Point 15 Offset Prefix
+#string STR_RING_VOLTAGE_OFFSET_PREFIX                          #language en-US "  Offset Prefix"
+#string STR_GT_VOLTAGE_OFFSET_PREFIX                            #language en-US "  Offset Prefix"
+#string STR_GTUS_VOLTAGE_OFFSET_PREFIX                          #language en-US "  Offset Prefix"
+#string STR_UNCORE_VOLTAGE_OFFSET_PREFIX                        #language en-US "  Offset Prefix"
+#string STR_VOLTAGE_OFFSET_PREFIX_HELP                          #language en-US "Sets the offset value as positive or negative."
+
+#string STR_VCC_CONFIGURATION                                   #language en-US "Platform Voltage Overrides"
+#string STR_VCC_CONFIGURATION_HELP                              #language en-US "Platform Voltages related Overclocking Menu"
+
+#string STR_VCC_CORE_OVERRIDE_ENABLE                            #language en-US "VccCore Override Enable"
+#string STR_VCC_CORE_OVERRIDE_ENABLE_HELP                       #language en-US "Overrides the VccCore voltage using SMBUS/PMBUS interface of VRM. Use the next option for exact voltage configuration"
+#string STR_VCC_CORE_OVERRIDE_VOLTS                             #language en-US "  VccCore"
+#string STR_VCC_CORE_OVERRIDE_VOLTS_HELP                        #language en-US "Range of VccCore voltage - Up to 2550 mV. Default is 1300 mV"
+
+#string STR_VCC_ST_OVERRIDE_ENABLE                              #language en-US "VccST Override Enable"
+#string STR_VCC_ST_OVERRIDE_ENABLE_HELP                         #language en-US "Overrides the VccST voltage using SMBUS/PMBUS interface of VRM. Use the next option for exact voltage configuration"
+#string STR_VCC_ST_OVERRIDE_VOLTS                               #language en-US "  VccST"
+#string STR_VCC_ST_OVERRIDE_VOLTS_HELP                          #language en-US "Range of VccST voltage - 250 mV to 1500 mV. Default is 1020 mV"
+
+#string STR_VCC_SA_OVERRIDE_ENABLE                              #language en-US "VccSA Override Enable"
+#string STR_VCC_SA_OVERRIDE_ENABLE_HELP                         #language en-US "Overrides the VccSA voltage using SMBUS/PMBUS interface of VRM. Use the next option for exact voltage configuration"
+#string STR_VCC_SA_OVERRIDE_VOLTS                               #language en-US "  VccSA"
+#string STR_VCC_SA_OVERRIDE_VOLTS_HELP                          #language en-US "Range of VccSA voltage - Up to 1500 mV. Default is 1050 mV"
+
+#string STR_VCC_SFR_OC_OVERRIDE_ENABLE                          #language en-US "VccSFR_OC Override Enable"
+#string STR_VCC_SFR_OC_OVERRIDE_ENABLE_HELP                     #language en-US "Overrides the VccSFR_OC voltage using SMBUS/PMBUS interface of VRM. Use the next option for exact voltage configuration"
+#string STR_VCC_SFR_OC_OVERRIDE_VOLTS                           #language en-US "  VccSFR_OC"
+#string STR_VCC_SFR_OC_OVERRIDE_VOLTS_HELP                      #language en-US "Range of VccSFR_OC voltage range - 1000mV to 2520mV. Default is 1250mV"
+
+#string STR_VCC_SFR_OVERRIDE_ENABLE                             #language en-US "VccSFR Override Enable"
+#string STR_VCC_SFR_OVERRIDE_ENABLE_HELP                        #language en-US "Overrides the VccSFR voltage using SMBUS/PMBUS interface of VRM. Use the next option for exact voltage configuration"
+#string STR_VCC_SFR_OVERRIDE_VOLTS                              #language en-US "  VccSFR"
+#string STR_VCC_SFR_OVERRIDE_VOLTS_HELP                         #language en-US "Range of VccSFR voltage - 690mV to 2050mV. Default is 1020mV"
+
+#string STR_VCC_IO_OVERRIDE_ENABLE                              #language en-US "VccIO Override Enable"
+#string STR_VCC_IO_OVERRIDE_ENABLE_HELP                         #language en-US "Overrides the VccIO voltage using SMBUS/PMBUS interface of VRM. Use the next option for exact voltage configuration"
+#string STR_VCC_IO_OVERRIDE_VOLTS                               #language en-US "  VccIO"
+#string STR_VCC_IO_OVERRIDE_VOLTS_HELP                          #language en-US "Range of VccIO voltage - 900 mV to 1520 mV. Default for CML CPU is 950 mV and for RKL CPU is 1050mV"
+
+#string STR_CORE_VR_DC_LL_OVERRIDE_ENABLE                       #language en-US "Core VR Loadline Override"
+#string STR_CORE_VR_DC_LL_OVERRIDE_ENABLE_HELP                  #language en-US "Overrides the Core VR DC Loadline. Use the next option for exact voltage configuration"
+#string STR_CORE_VR_DC_LOADLINE                                 #language en-US "  DC Loadline value"
+#string STR_CORE_VR_DC_LOADLINE_HELP                            #language en-US "DC Loadline value as 2100 then override matches to 0xC produces the same value as without override (2.1mOhm)."
+
+#string STR_VRLL_MINUS_100UOHM                                  #language en-US " -100 uOhm"
+#string STR_VRLL_0UOHM                                          #language en-US "    0 uOhm"
+#string STR_VRLL_100UOHM                                        #language en-US "  100 uOhm"
+#string STR_VRLL_700UOHM                                        #language en-US "  700 uOhm"
+#string STR_VRLL_900UOHM                                        #language en-US "  900 uOhm"
+#string STR_VRLL_1000UOHM                                       #language en-US " 1000 uOhm"
+#string STR_VRLL_1200UOHM                                       #language en-US " 1200 uOhm"
+#string STR_VRLL_1300UOHM                                       #language en-US " 1300 uOhm"
+#string STR_VRLL_1400UOHM                                       #language en-US " 1400 uOhm"
+#string STR_VRLL_1500UOHM                                       #language en-US " 1500 uOhm"
+#string STR_VRLL_1700UOHM                                       #language en-US " 1700 uOhm"
+#string STR_VRLL_1800UOHM                                       #language en-US " 1800 uOhm"
+#string STR_VRLL_2100UOHM                                       #language en-US " 2100 uOhm"
+
+#string STR_MEMORY_CONFIGURATION                                #language en-US "Memory"
+#string STR_MEMORY_CONFIGURATION_HELP                           #language en-US "Memory Overclocking Menu"
+
+#string STR_MEMORY_VOLTAGE_VALUE                                #language en-US "Memory Voltage"
+#string STR_MEMORY_VOLTAGE_VALUE_HELP                           #language en-US "Memory Voltage Override (Vddq). Default = no override"
+
+#string STR_VOLTAGE_600                                         #language en-US "0.60 Volts"
+#string STR_VOLTAGE_1100                                        #language en-US "1.10 Volts"
+#string STR_VOLTAGE_1150                                        #language en-US "1.15 Volts"
+#string STR_VOLTAGE_1200                                        #language en-US "1.20 Volts"
+#string STR_VOLTAGE_1250                                        #language en-US "1.25 Volts"
+#string STR_VOLTAGE_1300                                        #language en-US "1.30 Volts"
+#string STR_VOLTAGE_1350                                        #language en-US "1.35 Volts"
+#string STR_VOLTAGE_1400                                        #language en-US "1.40 Volts"
+#string STR_VOLTAGE_1450                                        #language en-US "1.45 Volts"
+#string STR_VOLTAGE_1500                                        #language en-US "1.50 Volts"
+#string STR_VOLTAGE_1550                                        #language en-US "1.55 Volts"
+#string STR_VOLTAGE_1600                                        #language en-US "1.60 Volts"
+#string STR_VOLTAGE_1650                                        #language en-US "1.65 Volts"
+
+#string STR_2                                                   #language en-US "2"
+#string STR_3                                                   #language en-US "3"
+#string STR_4                                                   #language en-US "4"
+#string STR_5                                                   #language en-US "5"
+#string STR_6                                                   #language en-US "6"
+#string STR_7                                                   #language en-US "7"
+#string STR_8                                                   #language en-US "8"
+#string STR_9                                                   #language en-US "9"
+#string STR_10                                                  #language en-US "10"
+#string STR_11                                                  #language en-US "11"
+#string STR_12                                                  #language en-US "12"
+#string STR_13                                                  #language en-US "13"
+#string STR_14                                                  #language en-US "14"
+#string STR_15                                                  #language en-US "15"
+#string STR_16                                                  #language en-US "16"
+#string STR_17                                                  #language en-US "17"
+#string STR_18                                                  #language en-US "18"
+#string STR_19                                                  #language en-US "19"
+#string STR_20                                                  #language en-US "20"
+#string STR_21                                                  #language en-US "21"
+#string STR_22                                                  #language en-US "22"
+#string STR_23                                                  #language en-US "23"
+#string STR_24                                                  #language en-US "24"
+#string STR_25                                                  #language en-US "25"
+#string STR_26                                                  #language en-US "26"
+#string STR_27                                                  #language en-US "27"
+#string STR_28                                                  #language en-US "28"
+#string STR_29                                                  #language en-US "29"
+#string STR_30                                                  #language en-US "30"
+#string STR_32                                                  #language en-US "32"
+#string STR_34                                                  #language en-US "34"
+#string STR_40                                                  #language en-US "40"
+#string STR_48                                                  #language en-US "48"
+#string STR_56                                                  #language en-US "56"
+#string STR_64                                                  #language en-US "64"
+#string STR_80                                                  #language en-US "80"
+#string STR_96                                                  #language en-US "96"
+#string STR_112                                                 #language en-US "112"
+#string STR_128                                                 #language en-US "128"
+
+#string STR_GT_CONFIGURATION                                    #language en-US "GT"
+#string STR_GT_CONFIGURATION_HELP                               #language en-US "GT Ratio Override and Delta voltage programming"
+
+#string STR_GT_OC_FREQUENCY_PROMPT                              #language en-US "GT OverClocking Frequency"
+#string STR_GTUS_OC_FREQUENCY_PROMPT                            #language en-US "GT OverClocking Frequency"
+#string STR_GT_OC_FREQUENCY_HELP                                #language en-US "Overclocked RP0 Frequency (MLC Clk) in multiples of 50 MHz"
+#string STR_GT_TITLE                                            #language en-US "GT Domain"
+#string STR_GT_UNSLICE_TITLE                                    #language en-US "GT Unslice Domain"
+
+#string STR_GT_VOLTAGE_MODE                                     #language en-US "  GT Voltage Mode"
+#string STR_GTUS_VOLTAGE_MODE                                   #language en-US "  GT Voltage Mode"
+#string STR_GT_VOLTAGE_MODE_HELP                                #language en-US "Selects between Adaptive and Override Voltage modes. In Override Mode the voltage selected will be applied over all operating frequencies. In Adaptive Mode the voltage is interpolated only in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11."
+
+#string STR_GT_VOLTAGE_OVERRIDE                                 #language en-US "  GT Voltage Override"
+#string STR_GTUS_VOLTAGE_OVERRIDE                               #language en-US "  GT Voltage Override"
+#string STR_GT_VOLTAGE_OVERRIDE_HELP                            #language en-US "Specifies the Override Voltage applied to the GT domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range 0-2000 mV"
+
+#string STR_GT_VOLTAGE_OFFSET                                   #language en-US "  GT Voltage Offset"
+#string STR_GTUS_VOLTAGE_OFFSET                                 #language en-US "  GTU Voltage Offset"
+#string STR_GT_VOLTAGE_OFFSET_HELP                              #language en-US "Specifies the Offset Voltage applied to the GT domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -1000 to 1000 mV"
+
+#string STR_GT_EXTRA_TURBO_VOLTAGE                              #language en-US "  GT Extra Turbo Voltage"
+#string STR_GTUS_EXTRA_TURBO_VOLTAGE                            #language en-US "  GT Extra Turbo Voltage"
+#string STR_GT_EXTRA_TURBO_VOLTAGE_HELP                         #language en-US "Specifies the extra turbo voltage applied while GT is operating in turbo mode. Unit is in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range 0-2000 mV"
+
+#string STR_RING_DOWN_BIN_PROMPT                                #language en-US "Ring Down Bin"
+#string STR_RING_DOWN_BIN_HELP                                  #language en-US "Enable/Disable Ring Downbin feature. Enabled - CPU will down bin the ring ratio, which means the requested max ring ratio will not be observed. Disable - CPU will not down bin the ring ratio and the requested ring ratio limit will be observed. Default for Overclocking is "Disabled" to allow for a predictable ring ratio. Uses OC mailbox command 0x19."
+
+#string STR_CLR_MAX_OC_RATIO                                    #language en-US "Ring Max OC Ratio Limit"
+#string STR_CLR_MAX_OC_RATIO_HELP                               #language en-US "This sets the maximum overclocking ratio for the RING Domain. This ratio limit is only valid when in the overclocking range of frequency. Set through the overclocking mailbox. Note: 1-HFM are invalid ratio settings."
+
+#string STR_MIN_RING_RATIO_LIMIT                                #language en-US "Min Ring Ratio Limit"
+#string STR_MIN_RING_RATIO_LIMIT_HELP                           #language en-US "This sets the minimum ring ratio limit. 0 - Auto/HW default. 1-LFM are invalid ratio settings."
+
+#string STR_MAX_RING_RATIO_LIMIT                                #language en-US "Max Ring Ratio Limit"
+#string STR_MAX_RING_RATIO_LIMIT_HELP                           #language en-US "This sets the maximum ring ratio limit. 0 - Auto/HW default. 1-LFM are invalid ratio settings."
+
+#string STR_UNCORE_CONFIGURATION                                #language en-US "Uncore"
+#string STR_UNCORE_CONFIGURATION_HELP                           #language en-US "Uncore Overclocking Menu"
+
+#string STR_UNCORE_VOLTAGE_OFFSET                               #language en-US "Uncore Voltage Offset"
+#string STR_UNCORE_VOLTAGE_OFFSET_HELP                          #language en-US "Specifies the Offset Voltage applied to the Uncore domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range -1000 to 1000 mV"
+
+#string STR_UNCORE_VOLTAGE_MODE                                 #language en-US "Uncore Voltage Mode"
+#string STR_UNCORE_VOLTAGE_MODE_HELP                            #language en-US "Selects between Adaptive and Override Voltage modes. In Override Mode the voltage selected will be applied over all operating frequencies. In Adaptive Mode the voltage is interpolated only in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11."
+
+#string STR_UNCORE_VOLTAGE_OVERRIDE                             #language en-US "Uncore Voltage Override"
+#string STR_UNCORE_VOLTAGE_OVERRIDE_HELP                        #language en-US "Specifies the Override Voltage applied to the SA Uncore domain. This voltage is specified in millivolts. Uses Mailbox MSR 0x150, cmd 0x11. Range 0-2000 mV."
+
+#string STR_UNCORE_EXTRA_TURBO_VOLTAGE                          #language en-US "Uncore Extra Turbo Voltage"
+#string STR_UNCORE_EXTRA_TURBO_VOLTAGE_HELP                     #language en-US "Specifies the extra turbo voltage applied while SA Uncore is operating in turbo mode. Uses Mailbox MSR 0x150, cmd 0x10, 0x11. Range 0-2000 mV"
+
+#string STR_PCODE_BCLK_FREQUENCY_NAME                           #language en-US "BCLK Frequency (pcode)"
+#string STR_PCODE_BCLK_FREQUENCY_VALUE                          #language en-US "100.00 MHz"
+
+#string STR_PVD_RATIO_THRESHOLD                                 #language en-US "PVD Ratio Threshold"
+#string STR_PVD_RATIO_THRESHOLD_HELP                            #language en-US "Select PVD Ratio Threshold Value from Range 1 to 40. 0 - Auto/Default"
+
+#string STR_PLL_MAX_BANDING_RATIO                               #language en-US "PLL Max Banding Ratio"
+#string STR_PLL_MAX_BANDING_RATIO_HELP                          #language en-US "Select PLL Max Banding Ratio Value minimum must be greater than P0 and maximum is 120, when banding ratio below P0 would causing ratio clipping. 0 - Auto (Fused Default)"

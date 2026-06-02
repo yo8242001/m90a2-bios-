@@ -1,0 +1,96 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_GOP_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel GOP support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_GOP_PATH"
+End
+
+FFS_FILE
+    Name  = "IntelSaGopRklFdfFileStatement.txt"
+    FD_AREA = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/IntelSaGopRklFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "IntelSaGopCmlFdfFileStatement.txt"
+    FD_AREA = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/IntelSaGopCmlFdfFileStatement.txt"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "OEM_PLATFROM_1_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/Vbt.bin"
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_PLATFROM_2_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/VbtCml.bin"
+    Help  = "This file guid is followed gIntelSiliconPkgTokenSpaceGuid.PcdCmlVbtFileGuid"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_VBT_BIN_FILE"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/Vbt.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_VBT_BIN_FILE_CML"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/VbtCml.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/IntelGopDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE_CML"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/IntelGopDriverCml.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "OEM_INTEL_GOP_EFI_DRIVER_FILE"
+    Value  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/IntelGopDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+ELINK
+    Name  = "-D AMI_MULTIPLE_VBT_SUPPORT_FLAG"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "MULTIPLE_VBIOS_AND_VBT_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "VbtFileStatements"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_GOP_PATH)/VbtFdfFileStatements.txt"
+End

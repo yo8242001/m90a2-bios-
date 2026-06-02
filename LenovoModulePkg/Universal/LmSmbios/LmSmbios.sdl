@@ -1,0 +1,100 @@
+TOKEN
+	Name  = "LmSmbios_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LmSmbios support in Project"
+End
+
+TOKEN
+	Name  = "---- Platform SMBIOS Information ----"
+	TokenType = Integer
+End
+
+TOKEN
+	Name  = "-- DMI Type 0 --"
+	TokenType = Integer
+End
+
+TOKEN
+	Name  = "Lenovo_MAJOR"
+	Value  = "00"
+	Help  = "Always 0 Prior to shipping the product./Always 1 after a products ships unless a major change occurs which then development can increment this number."
+	TokenType = Expression
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Range  = "00,01"
+End
+
+TOKEN
+    Name  = "Lenovo_MAJOR"
+    Value  = "01"
+    Help  = "Always 0 Prior to shipping the product./Always 1 after a products ships unless a major change occurs which then development can increment this number."
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SHIP_SUPPORT" "=" "1"
+    Range  = "00,01"
+End
+
+TOKEN
+	Name  = "Lenovo_Enclosure_type_Support"
+	Value  = "1"
+	Help  = "Lenovo Brand Type Support or not"
+	TokenType = Boolean
+	TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "Lenovo_Enclosure_type_Value"
+	Value  = "01h"
+	Help  = "Lenovo Enclosure Type Value 3bit value: 00h = Old Lenovo PC not supporting the new SMBIOS fields;01h = Desktop;02h = Portable;03h = Server;"
+	TokenType = Integer
+	TargetH	= Yes
+	TargetEQU = Yes
+End
+
+TOKEN
+	Name  = "Lenovo_Brand_Type_Support"
+	Value  = "1"
+	Help  = "Lenovo Brand Type Support or not"
+	TokenType = Boolean
+	TargetH	= Yes
+	TargetEQU = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_Brand_Type_Value"
+    Value  = "02h"
+    Help  = "Lenovo Brand Type Value 5bit value: 00h = Reserved;01h = Lenovo;02h = Think;03h = Lenovo Consumer Notebook;04h = ThinkServer;05h - 1Fh = reserved." 
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+	Name  = "Lenovo_Brand_Type_Value"
+	Value  = "01h"
+	Help  = "Lenovo Brand Type Value 5bit value: 00h = Reserved;01h = Lenovo;02h = Think;03h - 1Fh = reserved."
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetH	= Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+	Name  = "-- DMI Type 1 --"
+	TokenType = Integer
+End
+TOKEN
+	Name  = "OEM_UUID_SERIAL"
+	Value  = "{0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF}"
+	Help  = "Specifies the UUID."
+	TokenType = Expression
+	TargetEQU = Yes
+	TargetH = Yes
+End

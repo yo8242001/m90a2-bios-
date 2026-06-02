@@ -1,0 +1,41 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LemCspLib
+  FILE_GUID                      = B1DA0AEF-4F77-4070-A88E-BFFE1C60529A
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS					 = LemCspLib
+[Sources]
+  ..\LenovoPkg\Library\LEMCSPLib\LemCspLibFiles\LEMCspCommon.C
+  ../LenovoPkg\Library\LEMCSPLib\LemCspLibFiles\L_SkyLake.C
+
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg\AmiChipsetModulePkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  AmiShadowLib
+  AmiSbMiscLib
+  LEMBSPLib
+  
+  
+[Protocols]
+  gAmiPostManagerProtocolGuid
+  
+[Guids]
+  
+[Depex]
+  TRUE
+[BuildOptions]
+MSFT:*_*_*_CC_FLAGS = /D TSE_FOR_APTIO_4_50 /D BUILD_LEMCSP_DXE_LIB
+
+

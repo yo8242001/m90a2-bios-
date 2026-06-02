@@ -1,0 +1,184 @@
+TOKEN
+    Name  = "MemoryInitRkl_XCompatibility_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling MemoryInit RKL XCompatibility support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "CompatibilitySupportConsLib"
+    File  = "CompatibilitySupportConsLib/CompatibilitySupportConsLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "CompatibilitySupportConsLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportConsLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MemoryInitLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportConsLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportConsLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "CompatibilitySupportProdLib"
+    File  = "CompatibilitySupportProdLib/CompatibilitySupportProdLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "=============== For CmlComp =============="
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "CmlComp"
+    File  = "CmlComp/CmlComp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "CmlComp"
+    File  = "CmlComp/CmlComp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "CompatibilitySupportProdLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportProdLib"
+    Override = "ClientOneSiliconPkg.CmlComp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "CompatibilitySupportProdLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportProdLib"
+    Override = "ClientOneSiliconPkg.CmlComp"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MemoryInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemoryInitLibCml"
+    Override = "ClientOneSiliconPkg.CmlComp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MemoryInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemoryInitLibCml"
+    Override = "ClientOneSiliconPkg.CmlComp"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemPolicyLibFspCml"
+    Override = "ClientOneSiliconPkg.CmlComp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemPolicyLibCml"
+    Override = "ClientOneSiliconPkg.CmlComp"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "=============== For RklComp =============="
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "RklComp"
+    File  = "RklComp/RklComp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "RklComp"
+    File  = "RklComp/RklComp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "CompatibilitySupportProdLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportProdLib"
+    Override = "ClientOneSiliconPkg.RklComp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "CompatibilitySupportProdLib"
+    Instance  = "ClientOneSiliconPkg.CompatibilitySupportProdLib"
+    Override = "ClientOneSiliconPkg.RklComp"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MemoryInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemoryInitLib"
+    Override = "ClientOneSiliconPkg.RklComp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MemoryInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemoryInitLib"
+    Override = "ClientOneSiliconPkg.RklComp"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemPolicyLibFsp"
+    Override = "ClientOneSiliconPkg.RklComp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiMemPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiMemPolicyLib"
+    Override = "ClientOneSiliconPkg.RklComp"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End

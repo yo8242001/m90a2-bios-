@@ -1,0 +1,41 @@
+
+--------------------------------------------------------------------------------
+-------------------------------- history ---------------------------------------
+--------------------------------------------------------------------------------
+
+
+gLspoList(DLIST)---------------
+            |
+         |-----------------|
+         |Pcie Slot 1      | 
+         |                 |
+         |DeviceList(DLIST)|-- Pcie Nvme 1 ------------- Pcie Nvme 2 -------------
+         |                 | (DLINK LEM_PCIE_SLOT_NVME)
+         |-----------------|
+        (DLINK LSPO_PCIE_SLOT)
+            |
+         |-----------------|
+         |Pcie Slot 1      | 
+         |                 |
+         |DeviceList(DLIST)|-- Pcie Nvme 1 ------------- Pcie Nvme 2 -------------
+         |                 | (DLINK LEM_PCIE_SLOT_NVME)
+         |-----------------|
+        (DLINK LSPO_PCIE_SLOT)
+            |
+
+
+ThirdPartyNvme.inf : module to fill lem disk related protocol for third patry Nvme
+
+--------------------------------------------------------------------------------
+
+
+
+--------------------------------------------------------------------------------
+date: 2019/01/09
+comment:
+VOID
+AddLEMPcieSlotTitleDlink(
+    IN LEM_PCIE_SLOT_PRINTED_TABLE *PcieSlotPrintedTable
+)
+function not support LEM_PCIE_SLOT_PRINTED_TABLE table auto build till now
+

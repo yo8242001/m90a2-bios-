@@ -1,0 +1,38 @@
+TOKEN
+    Name  = "NVMEPASSTHRU_OVERRIDE_Support"
+    Value  = "0"
+    Help  = "Main switch to enable NvmePassThruOverride support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "NVMEPASSTHRU_OVERRIDE_DIR"
+End
+
+INFComponent
+    Name  = "NvmePassThruOverride"
+    File  = "NvmePassThruOverride.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NvmePassThruOverride"
+    Instance  = "LenovoModulePkg.NvmePassThruOverride"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.NvmePassThruOverride"
+    Override  = "LenovoModulePkg.LEMEfiNvmExpressPassThruProtocolHook"
+End
+ELINK
+    Name  = "NvmePassThruOverrideNotificationFunction,"
+    Parent  = "LEMEfiNvmExpressPassThruProtocolHookList"
+    Priority = 3
+    InvokeOrder = AfterParent
+End
+

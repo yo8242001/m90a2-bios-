@@ -1,0 +1,2161 @@
+
+#[CRB TOKEN OVERRIDE]
+TOKEN
+    Name  = "LENOVO_CRB_TOKENS_OVERRIDE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "SETUP_PRINT_EVAL_MSG"
+    Value  = "0"
+    Help  = "Enable/Disable Evaluation message in Post screen"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- ACPI Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "T_ACPI_OEM_ID"
+    Value  = "$(LENOVO_ACPI_OEM_ID)"
+    Help  = "ACPI OEM Id -\a string value to be filled into ACPI table headers"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "1-6 characters"
+    Token = "ACPIUpdate_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- GC Mode Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "GC_MODE4"
+    Value  = "{ 4, 128, 40, 1024, 768}"
+    Help  = "Parameters of the graphical console text mode 3.\This mode uses MAX_RES to signify that the maximum supported resolution should be used, and the maximum number of rows and columns that will fit in that resolution.\Format: {ModeNumber, TextColomns,TextRows, HorizontalPixels,VerticalPixels}"
+    TokenType = Expression
+    TargetH = Yes
+End
+TOKEN
+    Name  = "GC_MODE7"
+    Value  = "{ 7, 80, 24, 640, 480 }"
+    Help  = "Parameters of the graphica console text mode 3.\Format: {ModeNumber, TextColomns,TextRows, HorizontalPixels,VerticalPixels}"
+    TokenType = Expression
+    TargetH = Yes
+End
+TOKEN
+    Name  = "GC_MODE_LIST"
+    Value  = "$(GC_MODE0), $(GC_MODE1), $(GC_MODE2), $(GC_MODE3), $(GC_MODE4), $(GC_MODE7)"
+    Help  = "List of text modes supported by graphic console.\Format: {ModeNumber, TextColomns,TextRows, HorizontalPixels,VerticalPixels}"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_SUPPORT_KEY_MONITORING"
+    Value  = "0"
+    Help  = "Enable or Disable monitoring keys during Legacy mode"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- HddSecurity Start --"
+    TokenType = Integer
+End
+#TOKEN
+#    Name  = "FORCE_HDD_PASSWORD_PROMPT"
+#    Value  = "0"
+#    Help  = "Set to 1 to always prompt for HDD password (in AHCI mode)."
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+#End
+TOKEN
+    Name  = "MASTER_PASSWORD_ENABLE"
+    Value  = "1"
+    Help  = "Enables support for Master passwords."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "DISPLAY_MASTER_PASSWORD"
+    Value  = "1"
+    Help  = "Displays Master Password in the Setup Security Page"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "DISABLED_MASTER_PASSWORD_REVISION"
+    Value  = "0"
+    Help  = "Disabled Master password revision code to be set.\0000h/0FFFFh - Not supported "
+    TokenType = Expression
+    TargetH = Yes
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+End
+
+#not support yet
+TOKEN
+    Name  = "TcgStorageSecurity_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable TcgStorageSecurity support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SELECT_SAT3_OPAL_SECURITY_PROTOCOL"
+    Value  = "1"#SATA Devices force use SAT3 by this token and NVMe devices force use TCG Security protocol by file override
+    Help  = "If device supports both SAT3 and TCG Security protocol, Enable this token to use SAT and Disable to use TCG protocol[handled by TcgStorageSecurity driver]"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "NVME_DRIVER_VERSION" ">" "11"
+End
+
+TOKEN
+    Name  = "-- RTC Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "DEFAULT_YEAR"
+    Value  = "2019"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "DEFAULT_MONTH"
+    Value  = "1"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "DEFAULT_DAY"
+    Value  = "1"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- FastBoot Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "DEFAULT_FAST_BOOT"
+    Value  = "0"
+    Help  = "Default value of the Fast Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- Setup Start --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "SETUP_PASSWORD_LENGTH"
+    Value  = "128"
+    Help  = "Default maximum password length. DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SHOW_MAIN_FORMSET"
+    Value  = "0"
+    Help  = "The Advanced Formset usually contains setup questions associated with features available\ in the project. For example, most Super I/Os will place setup questions onto the advanced \formset for controlling the resources assigned to the onboard devices. Set this token to งางเ0งางแ \to prevent the display of the Advanced Page. Leave it as งางเ1งางแ to allow access to the \Advanced Page."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SHOW_ADVANCED_FORMSET"
+    Value  = "0"
+    Help  = "The Advanced Formset usually contains setup questions associated with features available\ in the project. For example, most Super I/Os will place setup questions onto the advanced \formset for controlling the resources assigned to the onboard devices. Set this token to งางเ0งางแ \to prevent the display of the Advanced Page. Leave it as งางเ1งางแ to allow access to the \Advanced Page."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SHOW_CHIPSET_FORMSET"
+    Value  = "0"
+    Help  = "The Chipset formset is where the chipset reference code will place the setup questions \associated with the chipset features. For example, south bridges with SATA controllers will \generally have a setup question that controls the mode in which the SATA controller would \operate. This setup question is generally displayed on the chipset formset. A value of งางเ0งางแ will \prevent the chipset formset from being accessible, while a value of งางเ1งางแ \will cause the formset to be displayed."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SHOW_SECURITY_FORMSET"
+    Value  = "0"
+    Help  = "The Security formset is where administrator and user password questions are available, as \well as some other setup questions related to security (when their associated eModules are \in the project). A value of งางเ0งางแ will prevent the security formset from being accessible, while a \value of งางเ1งางแ will cause the formset to be displayed."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SHOW_BOOT_FORMSET"
+    Value  = "0"
+    Help  = "The Boot formset is where the boot order is displayed. A value of งางเ0งางแ will prevent the boot formset from being accessible, while a \value of งางเ1งางแ will cause the formset to be displayed."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SHOW_EXIT_FORMSET"
+    Value  = "0"
+    Help  = "The Boot formset is where the boot order is displayed. A value of งางเ0งางแ will prevent the boot formset from being accessible, while a \value of งางเ1งางแ will cause the formset to be displayed."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_OPTION_FILTERING_POLICY"
+    Value  = "$(CSMSETUP_ENABLE_ALL_BOOT_OPTIONS)"
+    Help  = "Controls default value of Boot Option Filter setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "$(CSMSETUP_ENABLE_ALL_BOOT_OPTIONS) - Both UEFI and Legacy boot options enabled\$(CSMSETUP_LEGACY_ONLY_BOOT_OPTIONS) - Only Legacy boot options enabled\$(CSMSETUP_UEFI_ONLY_BOOT_OPTIONS) - Only UEFI boot options enabled"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_QUIET_BOOT"
+    Value  = "1"
+    Help  = "Default value of the Quiet Boot option"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_SECURE_BOOT_ENABLE"
+    Value  = "0"
+    Help  = "Default value of Secure Boot Enable Control.\0-Secure Boot control option will be locked Disabled unless platform in User mode with CSM disabled "
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "0"
+End
+TOKEN
+    Name  = "DEFAULT_SECURE_BOOT_ENABLE"
+    Value  = "1"
+    Help  = "Default value of Secure Boot Enable Control.\0-Secure Boot control option will be locked Disabled unless platform in User mode with CSM disabled "
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LEM_SETUP_DEFAULT_OS_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_SECURE_BOOT_MODE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_PROVISION_SECURE_VARS"
+    Value  = "1"
+    Help  = "Enroll Factory default Secure Variables at 1st power on after reFlash."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#TOKEN
+#    Name  = "HttpBootDxe_SUPPORT"
+#    Value  = "0"
+#    Help  = "Main switch to enable HttpBootDxe support in Project"
+#    TokenType = Boolean
+#End
+
+TOKEN
+    Name  = "-- Boot Sequence Start --"
+    TokenType = Integer
+End
+
+#if keep TSE default value 0, text string too long will show shorter like xxxyyyzzz...
+TOKEN
+    Name  = "TSE_MULTILINE_CONTROLS"
+    Value  = "1"
+    Help  = "Turns on multi line controls. Currently only subtitle and static text controls are supported"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "GROUP_BOOT_OPTIONS_BY_TAG"
+    Value  = "0"
+    Help  = "When this token is on, the boot options are grouped by tag.\When this token is off, the boot list is flat (a.k.a. flex boot)."
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "REMOVE_USB_STORAGE_FROM_BBS_IF_NO_MEDIA"
+    Value  = "1"
+    Help  = "This token control whether USB storage devices report to BBS depend on media present or not."
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "REMOVE_CHECK_FOR_USB_FLOPPY_DRIVE"
+    Value  = "1"
+    Help  = "This token control whether USB FLOPPY drives report to BBS depend on media present or not."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "REMOVE_USB_STORAGE_FROM_BBS_IF_NO_MEDIA" "!=" "0"
+End
+
+TOKEN
+    Name  = "-- NVRAM Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "RT_ACCESS_SUPPORT_IN_HPKTOOL"
+    Value  = "1"
+    Help  = "0 is default. 0=> Not to set RT flag for variables. 1=> enable to add RT attribute for variables, uefisetup.ini attributes persists"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "NVRAMWrapper_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AMISetupNVLock_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMISetupNVLock support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+End
+
+ELINK
+    Name  = "SbIsDefaultConfigMode,"
+    Parent  = "IsResetConfigMode"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+TOKEN
+    Name  = "-- RomHole Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "OA1_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable OA1 support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "OA2_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable OA2 support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "OA3_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable OA3 support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- Language Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+    Value  = "$(DEFAULT_LANGUAGE);$(FRENCH);$(LNV_CHINESE_SIMPLIFIED);$(LNV_RUSSIAN)"
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+End
+TOKEN
+    Name  = "DEFAULT_LANGUAGE"
+    Value  = "en-US"
+    Help  = "Name of the default system language in RFC4646 format.\"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+TOKEN
+    Name  = "FRENCH"
+    Value  = "fr-FR"
+    Help  = "Name of the default system language in RFC4646 format.\"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+TOKEN
+    Name  = "CHINESE_TRAD"
+    Value  = "zh-cht"
+    Help  = "Name of the default system language in RFC4646 format.\"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+TOKEN
+    Name  = "LNV_CHINESE_SIMPLIFIED"
+    Value  = "zh-chs"
+    Help  = "Name of the default system language in RFC4646 format.\"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+TOKEN
+    Name  = "LNV_RUSSIAN"
+    Value  = "ru-RU"
+    Help  = "Name of the default system language in RFC4646 format.\"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "-- SmiFlash Recovery Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "RECOVERY_PRESERVE_VARS_IN_SMM"
+    Value  = "1"
+    Help  = "1 - Preserved variables thru SMIFlash Func 0x20/0x24 if Capsule/Recovery mode of Secure Flash."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- Smbios Start --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "-- DMI Type 0 --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "BI_BIOS_START_ADDR"
+    Value  = "0F000h"
+    Help  = "Segment location of BIOS Starting Address, e.g.0E800h.\NOTE : The size of the runtime BIOS image can be computed by subtracting the Starting Address Segment from 10000h and multiplying the result by 16."
+    TokenType = Integer
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BI_BIOS_START_ADDR"
+    Value  = "0F000h"
+    Help  = "Segment location of BIOS Starting Address, e.g.0E800h.\NOTE : The size of the runtime BIOS image can be computed by subtracting the Starting Address Segment from 10000h and multiplying the result by 16."
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_SIZE"
+    Value  = "$(FLASH_SIZE)"
+    TokenType = Integer
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BIOS_SIZE"
+    Value  = "($(FLASH_SIZE) > 16) - 1"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_VENDOR"
+    Value  = "LENOVO"
+    Help  = "Specifies the BIOS Vendor's Name."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BIOS_VENDOR"
+    Value  = "LENOVO"
+    Help  = "Specifies the BIOS Vendor's Name."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- DMI Type 1 --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "SYSTEM_MANUFACTURER"
+    Value  = "LENOVO"
+    Help  = "Computrace expect SMBIOS type1, system manufacture field to be IBM or LENOVO"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYSTEM_MANUFACTURER"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Manufacturer Name."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYSTEM_PRODUCT_NAME"
+    Value  = "INVALID             "
+    Help  = "Specifies the System Product Name"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYSTEM_PRODUCT_NAME"
+    Value  = "INVALID             "
+    Help  = "Specifies the System Product Name"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYSTEM_VERSION"
+    Value  = "Lenovo Product"
+    Help  = "Specifies the System Product Version."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYSTEM_VERSION"
+    Value  = "Lenovo Product"
+    Help  = "Specifies the System Product Version."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYSTEM_FAMILY"
+    Value  = "$(SYSTEM_VERSION)"
+    Help  = "Offset 1Ah Family , Without special reasons, it will be same to Type 1 offset 06h (Version)."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYSTEM_FAMILY"
+    Value  = "$(SYSTEM_VERSION)"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYSTEM_SERIAL_NUMBER"
+    Value  = "INVALID             "
+    Help  = "Specifies the System Serial Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYSTEM_SERIAL_NUMBER"
+    Value  = "INVALID             "
+    Help  = "Specifies the System Serial Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SMBIOS_UUID"
+    Value  = "{0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh,0FFh}"
+    Help  = "List of TYPE 1 UUID"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SMBIOS_UUID"
+    Value  = "FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF"
+    Help  = "List of TYPE 1 UUID"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- DMI Type 2 --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "BASE_BOARD_MANUFACTURER"
+    Value  = "LENOVO"
+    Help  = "Specifies the Board Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_MANUFACTURER_1"
+    Value  = "LENOVO"
+    Help  = "Specifies the Board Manufacturer."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BASE_BOARD_SERIAL_NUMBER"
+    Value  = "                        "
+    Help  = "Specifies the Product Serial Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_SERIAL_NUMBER_1"
+    Value  = "                        "
+    Help  = "Specifies the Product Serial Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_SERIAL_NUMBER_2"
+    Value  = "                        "
+    Help  = "Specifies the Product Serial Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_SERIAL_NUMBER_3"
+    Value  = "                        "
+    Help  = "Specifies the Product Serial Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BASE_BOARD_VERSION"
+    Value  = "Not Defined                     "
+    Help  = "Specifies the Product Version."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "NUMBER_OF_BASEBOARDS" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_VERSION_1"
+    Value  = "Not Defined                     "
+    Help  = "Specifies the Product Version."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_VERSION_2"
+    Value  = "Not Defined                     "
+    Help  = "Specifies the Product Version."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BASE_BOARD_VERSION_3"
+    Value  = "Not Defined                     "
+    Help  = "Specifies the Product Version."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BB_ASSET_TAG"
+    Value  = "                         "
+    Help  = "Specifies the Asset Tag Number of the Base Board."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "NUMBER_OF_BASEBOARDS" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BB_ASSET_TAG_1"
+    Value  = "                         "
+    Help  = "Specifies the Asset Tag Number of the Base Board."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BB_ASSET_TAG_2"
+    Value  = "                         "
+    Help  = "Specifies the Asset Tag Number of the Base Board."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "BB_ASSET_TAG_3"
+    Value  = "                         "
+    Help  = "Specifies the Asset Tag Number of the Base Board."
+    TokenType = File
+    TargetH = Yes
+    Token = "BASE_BOARD_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- DMI Type 3 --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_1"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_1"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_2"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_2"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_3"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_3"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_4"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_4"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_5"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_MANUFACTURER_5"
+    Value  = "LENOVO"
+    Help  = "Specifies the System Chassis Manufacturer."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_1"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_1"
+    Value  = "03"
+    Help  = "Bits 6:0  -    Enumeration Value See Below.\01h - Other\02h - Unknown\03h - Desktop\04h - Low Profile Desktop\05h - Pizza Box\06h - Mini Tower\07h - Tower\08h - Portable\09h - Lap Top\0Ah - Notebook\0Bh - Hand Held\0Ch - Docking Station\0Dh - All in One\0Eh - Sub Notebook\0Fh - Space-saving\10h - Lunch Box\11h - Main Server Chassis\12h - Expansion Chassis\13h - Sub Chassis\14h - Bus Expansion Chassis\15h - Peripheral Chassis\16h - RAID Chassis\17h - Rack Mount Chassis\18h - Sealed-Case PC\19h - Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\    - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\    For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \    Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah - CompactPCI\1Bh - AdvancedTCA\1Ch - Blade\1Dh - Blade Enclosure\1Eh - Tablet\1Fh - Convertible\20h - Detachable"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_2"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_2"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_3"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_3"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    Range  = "01h - 19h"
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_4"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_4"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_5"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_TYPE_5"
+    Value  = "03"
+    Help  = "Bits 6:0  -     Enumeration Value See Below.\01h     -     Other\02h     -     Unknown\03h     -     Desktop\04h     -     Low Profile Desktop\05h     -     Pizza Box\06h     -     Mini Tower\07h     -     Tower\08h     -     Portable\09h     -     Lap Top\0Ah     -     Notebook\0Bh     -     Hand Held\0Ch     -     Docking Station\0Dh     -     All in One\0Eh     -     Sub Notebook\0Fh     -     Space-saving\10h     -     Lunch Box\11h     -     Main Server Chassis\12h     -     Expansion Chassis\13h     -     Sub Chassis\14h     -     Bus Expansion Chassis\15h     -     Peripheral Chassis\16h     -     RAID Chassis\17h     -     Rack Mount Chassis\18h     -     Sealed-Case PC\19h     -     Multi-System Chassis. When this value is specified by an SMBIOS implementation, the physical chassis associated with this structure supports multiple, independently reporting physical systems\                 - regardless of the chassis' current configuration. Systems in the same physical chassis are required to report the same value in this structure's Serial Number field.\                 For a Chassis that may also be configured as either a single system or multiple physical systems, the Multi-System Chassis value is reported even if the chassis is currently configured as a \                 Single System. This allows management applications to recognize the multi-system potential of the chassis.\1Ah     -     CompactPCI\1Bh     -     AdvancedTCA\1Ch     -     Blade\1Dh     -     Blade Enclosure\1Eh     -     Tablet\1Fh     -     Convertible\20h     -     Detachable"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "01h - 19h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_1"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_1"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_2"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_2"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_3"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_3"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_4"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_4"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_5"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_VERSION_5"
+    Value  = "None"
+    Help  = "Specifies the Chassis Version"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_OEM_1"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_1"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_2"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_2"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_3"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_3"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_4"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_4"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_5"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_OEM_5"
+    Value  = "0000000"
+    Help  = "Contains OEM or BIOS Vender Specific Information."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "DWORD"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_1"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_1"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_2"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_2"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_3"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_3"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_4"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_4"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_5"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_SERIAL_NUM_5"
+    Value  = "                        "
+    Help  = "Specifies the Chassis Serial number"
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM"
+    Value  = "                         "
+    Help  = "Specifies the Asset Tag Number. Defalut:blank(20h)"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_1"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_1"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_2"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_2"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_3"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_3"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_4"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_4"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_5"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYS_CHASSIS_ASSET_TAG_NUM_5"
+    Value  = "$(SYS_CHASSIS_ASSET_TAG_NUM)"
+    Help  = "Specifies the Asset Tag Number."
+    TokenType = File
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+
+TOKEN
+    Name  = "-- DMI Type 11 --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "NUMBER_OF_OEM_STRINGS"
+    Value  = "15"
+    Help  = "NUMBER OF OEM STRINGS\identifies the total number of OEM strings defined for this structure."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "0-256"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "NUMBER_OF_OEM_STRINGS"
+    Value  = "15"
+    Help  = "NUMBER OF OEM STRINGS\identifies the total number of OEM strings defined for this structure."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-10"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_1"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+    Help  = "Specifies the BIOS Version."
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_1"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_VERSION)$(Lenovo_SubVersion)"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SYSTEM_WAKEUP_TYPE"
+    Value  = "06h"
+    Help  = "Specifies the System Wake-up Type.\00h     -     Reserved\01h     -     Other\02h     -     Unknown\03h     -     APM Timer\04h     -     Modem Ring\05h     -     LAN Remote\06h     -     Power Switch\07h     -     PCI PME#\08h     -     AC Power Restored"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "01h - 08h"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "SYSTEM_WAKEUP_TYPE"
+    Value  = "06h"
+    Help  = "Specifies the System Wake-up Type.\00h     -     Reserved\01h     -     Other\02h     -     Unknown\03h     -     APM Timer\04h     -     Modem Ring\05h     -     LAN Remote\06h     -     Power Switch\07h     -     PCI PME#\08h     -     AC Power Restored"
+    TokenType = Integer
+    Range  = "01h - 08h"
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_4"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_4"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_5"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_5"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_6"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_6"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_7"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_7"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_8"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_8"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_9"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_9"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_10"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_10"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_11"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_11"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_12"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_12"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_13"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_13"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_14"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_14"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OEM_STRING_15"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = Expression
+    TargetEQU = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "OEM_STRING_15"
+    Value  = "INVALID"
+    Help  = "Specifies the OEM STRING"
+    TokenType = File
+    TargetH = Yes
+    Token = "OEM_STRING_INFO" "=" "1"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- DMI Type 24 --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "HARDWARE_SECURITY_INFO"
+    Value  = "1"
+    Help  = "ON  -> Hardware Security Information (Type 24) structure will be present\OFF -> Hardware Security Information (Type 24) structure will not be present"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "HARDWARE_SECURITY_INFO"
+    Value  = "1"
+    Help  = "ON  -> Hardware Security Information (Type 24) structure will be present\OFF -> Hardware Security Information (Type 24) structure will not be present"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "HARDWARE_SECURITY_SETTINGS"
+    Value  = "12h"
+    Help  = "Specifies the Password and reset status for the System.\Bits 7:6     Power-on Password Status\Bits 5:4     Keyboard Password Status\Bits 3:2     Administrator Password Status\Bits 1:0     Front Panel Reset Status\                 00b - Disabled\                 01b - Enabled\                 10b - Not Implemented\                 11b - Unknown"
+    TokenType = Integer
+    TargetEQU = Yes
+    Range  = "Bit Field"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "HARDWARE_SECURITY_SETTINGS"
+    Value  = "12h"
+    Help  = "Specifies the Password and reset status for the System.\Bits 7:6     Power-on Password Status\Bits 5:4     Keyboard Password Status\Bits 3:2     Administrator Password Status\Bits 1:0     Front Panel Reset Status\                 00b - Disabled\                 01b - Enabled\                 10b - Not Implemented\                 11b - Unknown"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "Bit Field"
+    Token = "LmSmbios_SUPPORT" "=" "1"
+    Token = "SMBIOS_STATIC_DATA_DT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- Recovery Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "Recovery_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Recovery support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+#Skip Ctrl+Home ;it cause hang 0x11 hang issue (APL; Bristol);
+ELINK
+    Name  = " "
+    Parent  = "IsCtrlHomePressed,"
+    Help  = "Ctr+Home detection,"
+    InvokeOrder = ReplaceParent
+End
+TOKEN
+    Name  = "REFLASH_UPDATE_MAIN_BLOCK"
+    Value  = "1"
+    Help  = "Enables/Disables update of the Main block flash area.\When REFLASH_INTERACTIVE is on and REFLASH_UPDATE_BOOT_BLOCK_CONTROL is on\this value can be overriden by the user using setup option."
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "REFLASH_UPDATE_BOOT_BLOCK"
+    Value  = "1"
+    Help  = "Enables/Disables update of the boot block flash area.\When REFLASH_INTERACTIVE is on and REFLASH_UPDATE_BOOT_BLOCK_CONTROL is on\this value can be overriden by the user using setup option."
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "REFLASH_UPDATE_NVRAM"
+    Value  = "1"
+    Help  = "Enables/Disables update of the NVRAM flash area.\When REFLASH_INTERACTIVE is on and REFLASH_UPDATE_NVRAM_CONTROL is on\this value can be overriden by the user using setup option."
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "REFLASH_INTERACTIVE"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "ATAPI_RECOVERY_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SerialRecovery_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+TOKEN
+    Name  = "FWCAPSULE_FILE_NAME"
+    Value  = "IMAGE$(Lenovo_BIOS_ID).rom"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SecureMod_SUPPORT" "=" "1"
+End
+TOKEN
+    Name  = "RECOVERY_ROM"
+    Value  = "IMAGE$(Lenovo_BIOS_ID).rom"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+#TOKEN
+#    Name  = "LEM_FULL_IMAGE_ROM_SIZE"
+#    Value  = "0x2000000"
+#    Help  = "Full Image size in bytes, NEED OEM+ODM Porting!!!"
+#    TokenType = Integer
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    TargetH = Yes
+#End
+#PcdMapping
+#    Name  = "PcdRecoveryImageSize"
+#    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+#    PcdType  = "PcdsFixedAtBuild"
+#    DataType  = "Uint32"
+#    Value  = "$(LEM_FULL_IMAGE_ROM_SIZE)"
+#    Offset  = 00h
+#    Length  = 04h
+#    TargetDSC = Yes
+#End
+
+TOKEN
+    Name  = "-- Beep Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "BEEP_ENABLE"
+    Value  = "1"
+    Help  = "This flag enables/disables all firmware beeps"
+    TokenType = Boolean
+End
+TOKEN
+    Name  = "USB_BEEP_ENABLE"
+    Value  = "0"
+    Help  = "Enables/disables sounds on USB devices connection or removal."
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "CONOUT_CHECKPOINTS_SUPPORT"
+    Value  = "0"
+    Help  = "Enables/Disables checkpoint display on the ConOut devices\(right bottom corner)"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "SetSecureBootSetupVarHook,"
+    Parent  = "SetVariableHook"
+    Help  = "Called before SetVariable"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+TOKEN
+    Name  = "ALWAYS_PUBLISH_HII_RESOURCES"
+    Value  = "1"
+    Help  = "This token controls loading of the Setup related HII resources \(setup screens and strings). If this token is ?? setup resources are \only published into HII database if the user enters setup. If \this token is ?? setup resources are always published into the HiiDatabase. Keep it off for speed \optimization.  Set it to on if Runtime resources processing support is required."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MINISETUP_MOUSE_SUPPORT"
+    Value  = "1"
+    Help  = "Mouse support."
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "MouseDriver_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- PLDM Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "PRESERVE_WITH_BCPALL_IN_ESRT"
+    Value  = "0"
+    Help  = "1 -> Create PLDM Tables for the entire Setup Configuration. \0 -> Create PLDM Tables only for the controls changed from default value"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "ENABLE_BIOS_CONFIG_PRESERVE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "-- TSE Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "TSE_GOP_NOTIFICATION_SUPPORT"
+    Value  = "0"
+    Help  = "0 is Default. 0=>Doesn't restore the screen during GOP update 1=>Saves and restores TSE screens in case of GOP notification / monitor Hot plug"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "TSE_PWD_ENCRYPT_USING_SHA512"
+    Value  = "0"
+    Help  = "0 is Default. 1 => To use SHA512 algorithm to encode the password."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "-- ESA Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "ESA_BUILD_AS_SEPARATE_DRIVER"
+    Value  = "0"
+    Help  = "Main switch to enable building ESA as seperate driver"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ESA_TSE_FULL_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to build ESA and TSE with full feature"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+End
+
+#TOKEN
+#    Name  = "MouseDriver_SUPPORT"
+#    Value  = "1"
+#    Help  = "Main switch to enable Mouse Driver support in Project"
+#    TokenType = Boolean
+#    TargetEQU = Yes
+#    TargetMAK = Yes
+#    Token = "ESA_BINARY_SUPPORT" "=" "1"
+#End
+
+TOKEN
+    Name  = "-- TCG Start --"
+    TokenType = Integer
+End
+TOKEN
+    Name  = "TPMCLEARONROLLBACK_SUPPORT"
+    Value  = "0"#override to 0 as Lenovo mail request on 2018-10-10 
+    Help  = "Main switch to enable TcgPlatformSetupPolicy support in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+    TargetEQU = Yes
+    TargetMAK = Yes
+End
+
+# need >= 0x1000000
+#TOKEN
+#    Name  = "TSEG_SIZE"
+#    Value  = "0x1000000"
+#    Help  = "Size of SMM TSEG area used (in bytes) \Default size 8MB."
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name  = "DEFAULT_CSM_LAUNCH_POLICY"
+    Value  = "1"
+    Help  = "Controls default value of CSM Launch Policy setup control"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - do not launch CSM, 1 - launch CSM"
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdDefaultCursorState"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+
+#LEM keep Crb default setting
+#rollback to older Crb may occur unexpected error. if needed, project can confirm status on Pure Crb then override the TOKEN
+#TOKEN
+#    Name  = "IGNORE_IMAGE_ROLLBACK"
+#    Value  = "0"
+#    Help  = "When enabled, FW Capsule Validate logic will skip image Revision test.\Warning: This setting violates Nist sp800-147 requirement"
+#    TokenType = Boolean
+#    TargetH = Yes
+#End
+
+#computrace
+#sr /perdiscpt will impact WHQL BitLocker PCR[7]
+TOKEN
+    Name = "MEASURE_EMBEDDED_BOOT_IMAGES"
+    Value = "0"
+    Help  = "Set to 1 for TCG2 to measure embedded boot images"
+    TokenType = BOOLEAN
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+
+## --------------- Keyboard Layout Start ----------------- ##
+# (BIOS Setup Layout\Security\) Keyboard Layout - English/French/German/Chinese
+
+TOKEN
+    Name  = "FLUSH_KEYS_AFTER_READ"
+    Value  = "0"
+    Help  = "Disable to flush the key buffer."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ENGLISH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SPANISH_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FRENCH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PORTUGUESE_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DUTCH_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GERMAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ITALIAN_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SWEDISH_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DANISH_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FINNISH_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NORWEGIAN_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RUSSIAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "JAPANESE_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "KOREAN_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CHINESE_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+## --------------- Keyboard Layout End ----------------- ##
+
+TOKEN
+    Name  = "SETUP_PASSWORD_NON_CASE_SENSITIVE"
+    Value  = "0"
+    Help  = "Allow to use of case sensitive password. Note:This token should be OFF with SETUP_STORE_KEYCODE_PASSWORD value 1 or 2."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SUPPRESS_PAUSE_MESSAGE"
+    Value  = "1"
+    Help  = "This token provides the ability to not display the Pause Message on the screen when Pause Key is pressed"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "PauseKey_SUPPORT" "=" "1"
+End
+
+#maybe project can modify the TOKEN if some NVMe detect fail on POST
+#TOKEN
+#    Name  = "NVME_COMMAND_TIMEOUT"
+#    Value  = "3"
+#    Help  = "NVMe timeout in seconds used for the execution of NVM Express Command Packet"
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+
+TOKEN
+    Name  = "MAX_MSGBOX_WIDTH"
+    Value  = "60"
+    Help  = "Set the value to change the message box dispaly width."
+    TokenType = Integer
+    TargetH = Yes
+End

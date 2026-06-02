@@ -1,0 +1,25 @@
+<component>
+    name      = "Wifi"
+    category  = eModule
+    LocalRoot = "AmiModulePkg\Wifi\"
+    RefName   = "AmiModulePkg.Wifi"
+[files]
+    "Wifi.sdl"
+    "Wifi.chm"
+    "Wifi.h"
+[INF]
+    "DxeWifiManager.inf"
+    "DxeWifiMiscLib.inf"
+    "DxeWifiCfgRwLib.inf"
+    "SmmWifiCfgRwLib.inf"
+    "SmmWifiToolDriver.inf"
+    "DxeWifiAutoCnctMiscLib.inf"
+[parts]
+    "AmiModulePkg.WifiSetup"
+[dependency]
+    AmiNetworkPkg >= "SS: AptioV;$/AptioV/Source/Interfaces/AmiNetworkPkg;AmiNetworkPkg_34"
+    AmiNetworkPkg.UefiNetworkStack >= "SS: AptioV;$/AptioV/Source/Modules/UefiNetworkStack;UefiNetworkStack_34"
+    AmiModulePkg >= "SS: AptioV;$/AptioV/Source/Interfaces/AmiModulePkg;AmiModulePkg_57"
+    MdePkg >= "SS: AptioV;$/AptioV/Source/Interfaces/MdePkg;MdePkg_25"
+    CryptoPkg >= "SS: AptioV;$/AptioV/Source/Interfaces/CryptoPkg;CryptoPkg_37"
+<endComponent>

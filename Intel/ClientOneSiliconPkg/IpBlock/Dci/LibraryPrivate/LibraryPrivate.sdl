@@ -1,0 +1,43 @@
+TOKEN
+    Name  = "Dci_LibraryPrivate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Dci Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "PeiDciInitLib"
+    File  = "PeiDciInitLib/PeiDciInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiDciInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiDciInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiDciPolicyLib"
+    File  = "PeiDciPolicyLib/PeiDciPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiDciPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiDciPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmDciPrivateLib"
+    File  = "PeiDxeSmmDciPrivateLib/PeiDxeSmmDciPrivateLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DciPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmDciPrivateLib"
+End

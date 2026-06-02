@@ -1,0 +1,22 @@
+[Defines]
+  INF_VERSION                    = 0x00010015
+  BASE_NAME                      = EcrotOemPortingLib
+  FILE_GUID                      = 5b8e2b7b-4022-4131-97fa-99b61602c264
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = EcrotOemPortingLib
+  
+[Sources]
+  EcrotOemPortingLib.c
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  LenovoPkg/LenovoPkg.dec
+    
+[LibraryClasses]
+  AmiCspLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  TimerLib

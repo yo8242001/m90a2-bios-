@@ -1,0 +1,65 @@
+TOKEN
+    Name  = "IntelSiliconPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for IntelSiliconPkg Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseConfigBlockLib"
+    File  = "BaseConfigBlockLib/BaseConfigBlockLib.inf"
+    Package  = "IntelSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "ConfigBlockLib"
+    Instance  = "IntelSiliconPkg.BaseConfigBlockLib"
+End
+
+INFComponent
+    Name  = "DxeSmbiosDataHobLib"
+    File  = "DxeSmbiosDataHobLib/DxeSmbiosDataHobLib.inf"
+    Package  = "IntelSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeSmbiosDataHobLib"
+    Instance  = "IntelSiliconPkg.DxeSmbiosDataHobLib"
+End
+
+INFComponent
+    Name  = "DxeSmmFirmwareBootMediaLib"
+    File  = "PeiDxeSmmBootMediaLib/DxeSmmFirmwareBootMediaLib.inf"
+    Package  = "IntelSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FirmwareBootMediaLib"
+    Instance  = "IntelSiliconPkg.DxeSmmFirmwareBootMediaLib"
+    ModuleTypes  = "DXE_DRIVER DXE_SMM_DRIVER DXE_RUNTIME_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiFirmwareBootMediaLib"
+    File  = "PeiDxeSmmBootMediaLib/PeiFirmwareBootMediaLib.inf"
+    Package  = "IntelSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FirmwareBootMediaLib"
+    Instance  = "IntelSiliconPkg.PeiFirmwareBootMediaLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiGetVtdPmrAlignmentLib"
+    File  = "PeiGetVtdPmrAlignmentLib/PeiGetVtdPmrAlignmentLib.inf"
+    Package  = "IntelSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiGetVtdPmrAlignmentLib"
+    Instance  = "IntelSiliconPkg.PeiGetVtdPmrAlignmentLib"
+End
+

@@ -1,0 +1,64 @@
+/**
+  DO NOT EDIT
+  FILE auto-generated
+  Module name:
+    AutoGen.h
+  Abstract:       Auto-generated AutoGen.h for building module or library.
+**/
+
+#ifndef _AUTOGENH_75862FE4_4FC6_4188_804B_29DC7733178B
+#define _AUTOGENH_75862FE4_4FC6_4188_804B_29DC7733178B
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <PiPei.h>
+
+extern GUID  gEfiCallerIdGuid;
+extern CHAR8 *gEfiCallerBaseName;
+
+#define EFI_CALLER_ID_GUID \
+  {0x75862FE4, 0x4FC6, 0x4188, {0x80, 0x4B, 0x29, 0xDC, 0x77, 0x33, 0x17, 0x8B}}
+
+// Guids
+extern EFI_GUID gEfiMdePkgTokenSpaceGuid;
+extern EFI_GUID gEfiHobMemoryAllocStackGuid;
+extern EFI_GUID gEfiHobMemoryAllocBspStoreGuid;
+extern EFI_GUID gEfiHobMemoryAllocModuleGuid;
+extern EFI_GUID gEfiFirmwareFileSystem2Guid;
+extern EFI_GUID gSiPkgTokenSpaceGuid;
+extern EFI_GUID gPcAtChipsetPkgTokenSpaceGuid;
+
+// PPIs
+extern EFI_GUID gEfiPeiStallPpiGuid;
+extern EFI_GUID gPcdPpiGuid;
+extern EFI_GUID gEfiPeiPcdPpiGuid;
+extern EFI_GUID gGetPcdInfoPpiGuid;
+extern EFI_GUID gEfiGetPcdInfoPpiGuid;
+extern EFI_GUID gEfiPeiFirmwareVolumeInfoPpiGuid;
+extern EFI_GUID gEfiPeiFirmwareVolumeInfo2PpiGuid;
+extern EFI_GUID gAmiDebugServicePpiGuid;
+
+// Definition of SkuId Array
+extern UINT64 _gPcd_SkuId_Array[];
+
+// Definition of PCDs used in libraries is in AutoGen.c
+
+
+EFI_STATUS
+EFIAPI
+StallServiceEntryPoint (
+  IN       EFI_PEI_FILE_HANDLE  FileHandle,
+  IN CONST EFI_PEI_SERVICES     **PeiServices
+  );
+
+
+
+
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif

@@ -1,0 +1,155 @@
+TOKEN
+    Name  = "CertificateStorage_Support"
+    Value  = "1"
+    Help  = "Main switch to enable CertificateStorage support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name = "LENOVO_INNOVATION_CERTIFICATE_STROAGE_VERSION"
+    Value = "1.01"
+    Help = "Version Number of Lenovo Innovation Subscription Certificate_Stroage module part."
+    TokenType = Expression
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+INFComponent
+    Name  = "CertificateStorageDxe"
+    File  = "CertificateStorageDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "CertificateStorageSmm"
+    File  = "CertificateStorageSmm.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes = "DXE_SMM_DRIVER"
+End
+
+#--------------------- Rom Layout -------------->>
+#This function requires 0x80000 bytes of rom space, so OEM need porting rom layout part.
+
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_FV_SIZE"
+    Value  = "0x80000"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+##EIP593260 [USI][Lenovo-AIO][M90a-2] "CertStrg.efi -e" test fail>>**
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_FV_OFFSET"
+    Value  = "0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_FV_OFFSET"
+    Value  = "$(OEM_DATA_REGION_OFFSET) + $(OEM_DATA_REGION_SIZE)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Lenovo_OemDataRegion_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_FV_ADDRESS"
+    Value  = "$(CERTIFICATE_STORAGE_FV_OFFSET) + (0xFFFFFFFF - $(FLASH_SIZE) + 1)"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+##EIP593260 [USI][Lenovo-AIO][M90a-2] "CertStrg.efi -e" test fail<<**
+
+FD_AREA
+    Name  = "CERTIFICATE_STORAGE_FV"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(CERTIFICATE_STORAGE_FV_OFFSET)"
+    Size  = "$(CERTIFICATE_STORAGE_FV_SIZE)"
+    Layout_Attribute  = "0xd00"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "EAB88E4A-11DF-4EA3-AF9F-FD971CBB55E2"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(CERTIFICATE_STORAGE_FV_OFFSET) + $(CERTIFICATE_STORAGE_FV_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "OEM_DATA_REGION_For_INTEL" "=" "1" 
+End
+#--------------------- Rom Layout --------------<<
+
+TOKEN
+    Name  = "MAX_CERTIFICATE_SIZE"
+    Value  = "3072"
+    Help  = "Maximum certificate size."
+    TokenType = Integer
+    TargetH = Yes    
+End
+
+TOKEN
+    Name  = "CERTIFICATE_STORAGE_WMI_SW_SMI_VALUE"
+    Value  = "0xD2"
+    Help  = "SW SMI Handler identifier for CertificateStorage WMI operation."
+    TokenType = Integer
+    TargetH = Yes    
+End
+
+PCIDEVICE
+    Title  = "CertStorageWMISwSmi"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"  
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'LenovoModulePkg\Universal\InnovationFeature\CertificateStorage\CertificateStorageWmi.asl;After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+End
+
+TOKEN
+    Name  = "LSMB"
+    Value  = "$(SW_SMI_IO_ADDRESS)"
+    Help  = "PLEASE CHANGE THIS VALUE AS PER PM_BASE_ADDRESS"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "CSSC"
+    Value  = "$(CERTIFICATE_STORAGE_WMI_SW_SMI_VALUE)"
+    Help  = "SW SMI context value for certificate storage operation in WMI ASL."
+    TokenType = Integer
+    TargetAsl = Yes  
+End
+
+TOKEN
+    Name  = "MCLN"
+    Value  = "$(MAX_CERTIFICATE_SIZE)"
+    Help  = "Maximum certificate length."
+    TokenType = Integer
+    TargetAsl = Yes  
+End
+
+TOKEN
+    Name  = "PWDL"
+    Value  = "$(SETUP_PASSWORD_LENGTH)"
+    Help  = "Maximum setup password length."
+    TokenType = Integer
+    TargetAsl = Yes  
+End

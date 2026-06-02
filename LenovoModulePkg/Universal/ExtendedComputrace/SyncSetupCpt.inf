@@ -1,0 +1,45 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+	INF_VERSION                = 0x00010005
+	VERSION_STRING             = 1.0
+	BASE_NAME                  = SyncSetupCpt
+	MODULE_TYPE                = DXE_DRIVER
+    FILE_GUID                  = e292ba71-812c-42b9-885d-3f0565b098c7
+    ENTRY_POINT                = SyncSetupCptEntryPoint
+    PI_SPECIFICATION_VERSION   = 0x0001000A
+    
+[Sources]
+  SyncSetupCpt.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  LEMPostFlagLib
+  LEMComputraceLib
+  LEMBoardIdsLib
+
+[Protocols]
+  gRomHoleReplacementProtocolGuid
+  gLEMComputraceDxeProtocolGuid
+
+[Guids]
+  gLemTseSetupSaveAndResetEventGuid
+  gAbtSetupGuid
+[Depex.common.DXE_DRIVER]
+  gEfiLEMPostFlagProtocolGuid
+	

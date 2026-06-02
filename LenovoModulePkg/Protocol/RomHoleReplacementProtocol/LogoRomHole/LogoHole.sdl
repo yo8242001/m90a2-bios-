@@ -1,0 +1,54 @@
+TOKEN
+	Name  = "LogoHole_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LogoHole support in Project"
+End
+
+PATH
+	Name  = "LOGO_ROMHOLE_DIR"
+End
+
+TOKEN
+	Name  = "LOGO_ROM_HOLE_SIZE"
+	Value  = "0x1FF8"
+	Help  = "size of logo rom hole"
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetH = Yes
+	Range  = "0x1FF8,0x2FF8"
+End
+
+INFComponent
+    Name  = "LogoHole"
+    File  = "LogoHole.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+    Skip_Packaging = Yes
+End
+
+FFS_FILE
+	Name  = "LogoHoleBinDesc"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\LogoRomHole\LogoHoleBinDesc.txt"
+	Token = "NESTED_FV_MAIN" "=" "0"
+End
+
+FFS_FILE
+	Name  = "LogoHoleBinDesc"
+	FD_AREA  = "FV_MAIN_WRAPPER"
+	FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\LogoRomHole\LogoHoleBinDesc.txt"
+	Token = "NESTED_FV_MAIN" "=" "1"
+End
+
+FFS_FILE
+	Name  = "LogoHoleBinDesc"
+	FD_AREA  = "FV_MAIN_WRAPPER"
+	Index  = '"BEFORE" "FvCsmCompressed"'
+	FILE_Stmt  = "LenovoModulePkg\Protocol\RomHoleReplacementProtocol\LogoRomHole\LogoHoleBinDesc.txt"
+	Token = "NESTED_FV_MAIN" "=" "1"
+	Token = "CRB_LAST_FFS_SUPPORT" "=" "1"
+End

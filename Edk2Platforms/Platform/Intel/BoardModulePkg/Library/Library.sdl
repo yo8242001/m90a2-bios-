@@ -1,0 +1,46 @@
+TOKEN
+    Name  = "BoardModulePkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable BoardModulePkg Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeBiosIdLib"
+    File  = "BiosIdLib/DxeBiosIdLib.inf"
+    Package  = "BoardModulePkg"
+End
+
+LibraryMapping
+    Class  = "BiosIdLib"
+    Instance  = "BoardModulePkg.DxeBiosIdLib"
+    ModuleTypes  = "DXE_DRIVER"    
+End
+
+INFComponent
+    Name  = "PeiBiosIdLib"
+    File  = "BiosIdLib/PeiBiosIdLib.inf"
+    Package  = "BoardModulePkg"
+End
+
+LibraryMapping
+    Class  = "BiosIdLib"
+    Instance  = "BoardModulePkg.PeiBiosIdLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiFirmwareBootMediaInfoLib"
+    File  = "PeiFirmwareBootMediaInfoLib/PeiFirmwareBootMediaInfoLib.inf"
+    Package  = "BoardModulePkg"
+End
+
+LibraryMapping
+    Class  = "FirmwareBootMediaInfoLib"
+    Instance  = "BoardModulePkg.PeiFirmwareBootMediaInfoLib"
+    ModuleTypes  = "PEIM"
+End
+

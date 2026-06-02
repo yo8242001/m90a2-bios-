@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "PchSmiDispatcher_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PchSmiDispatcher support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PcdMapping
+    Name  = "PcdEfiGcdAllocateType"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x01"
+    Offset  = 00h
+    Length  = 01h
+    Help  = "0x00 EfiGcdAllocateAnySearchBottomUp, 0x01 EfiGcdAllocateMaxAddressSearchBottomUp, 0x03 EfiGcdAllocateAnySearchTopDown, 0x04 EfiGcdAllocateMaxAddressSearchTopDown"
+    TargetDSC = Yes
+    Lock = Yes
+End
+
+INFComponent
+    Name  = "PchSmiDispatcher"
+    File  = "Smm/PchSmiDispatcher.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+FFS_FILE
+    Name  = "PchSmiDispatcher"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.PchSmiDispatcher"
+End

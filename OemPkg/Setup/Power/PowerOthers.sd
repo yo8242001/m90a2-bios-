@@ -1,0 +1,117 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Power\PowerOthers.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Power\PowerOthers.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: PowerOthers.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Power
+//**********************************************************************
+#ifdef POWER_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+        // Gray out below if not administrator
+        oneof varid     = SETUP_DATA.EnhancedPwrSaveMode, questionid = AUTO_ID(POWER_ENHANCED_SAVE_MODE_KEY),
+            prompt      = STRING_TOKEN(ENHANCED_POWER_SAVE_MODE),
+            help        = STRING_TOKEN(ENHANCED_POWER_SAVE_MODE_HELP),
+            option text = STRING_TOKEN(POWER_ENABLED),  value = VALUE_POWER_ENHANCED_SAVE_MODE_ON, flags = INTERACTIVE | RESET_REQUIRED;
+            option text = STRING_TOKEN(POWER_DISABLED), value = VALUE_POWER_ENHANCED_SAVE_MODE_OFF, flags =  INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+        endoneof;
+        // Gray out above if not administrator
+        endif ;
+        
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+        // Gray out below if not administrator
+        oneof varid     = SETUP_DATA.SmartPowerOn,
+            prompt      = STRING_TOKEN(SMART_POWER_ON),
+            help        = STRING_TOKEN(SMART_POWER_ON_HELP),
+            option text = STRING_TOKEN(POWER_ENABLED),  value = VALUE_POWER_SMART_ON, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+            option text = STRING_TOKEN(POWER_DISABLED), value = VALUE_POWER_SMART_OFF, flags =  RESET_REQUIRED;
+        endoneof;
+        // Gray out above if not administrator
+        endif ;     
+        SEPARATOR
+#endif
+
+#ifdef LEM_FORM_SET_ITEM_1
+        //
+        // Define controls to be added to the main page of the formset
+        //
+//        SEPARATOR
+#endif
+
+#endif // POWER_FORM_SET
+
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

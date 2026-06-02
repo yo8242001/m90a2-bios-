@@ -1,0 +1,79 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2017, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+    INF_VERSION                    =  0x00010005
+    BASE_NAME                      = EventLogsSetupPage
+    FILE_GUID                      = FFE0FCDC-809A-4d48-A060-6A8A6A269176
+    MODULE_TYPE                    = DXE_DRIVER
+    VERSION_STRING                 = 1.0
+    ENTRY_POINT                    = EventLogsSetupPageEntry
+#
+#  This flag specifies whether HII resource section is generated into PE image.
+#
+    UEFI_HII_RESOURCE_SECTION      = TRUE
+  
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+[Sources]
+  EventLogsSetupPage.c
+  EventLogsSetupPage.h
+  EventLogsSetupPage.vfr
+  EventLogsSetupPage.uni
+  $(EVENT_LOG_SETUP_DEFINITIONS)
+  $(EVENT_LOG_SETUP_STRING_FILES)
+  $(EVENT_LOG_SETUP_CALLBACK_FILES)
+  
+ [Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiGpnvErrorLoggingPkg/AmiGpnvErrorLoggingPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiHiiServicesLib
+  HiiLib
+  PcdLib
+  MemoryAllocationLib
+  $(EVENT_LOG_SETUP_LIBRARY_CLASSES)
+[Protocols]
+  gAmiEventLogsHiiHandleGuid
+  gAmiEventLogsDynamicGuid
+ 
+[Guids]
+  gAmiEventLogsFormsetGuid
+  
+[Depex]
+  gAmiEventLogsDynamicGuid
+  
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2017, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

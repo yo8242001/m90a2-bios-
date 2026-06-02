@@ -1,0 +1,36 @@
+TOKEN
+    Name  = "UEFI_DMBM_SETUPLOOP_HOOK_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable UefiDMBMSetupLoopHook Support"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+ELINK
+    Name  = "EDUEnterSetupPolicy,"
+    Parent = "LenovoPreSetupLoopHook"
+    InvokeOrder = AfterParent
+    Token = "UEFI_DMBM_EDU_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "UefiDMBMSetupLoopHook"
+    File  = "UefiDMBMSetupLoopHook.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "UefiDMBMSetupLoopHook"
+    Instance  = "LenovoModulePkg.UefiDMBMSetupLoopHook"
+End
+
+ELINK
+    Name  = "UefiDMBMSetupLoopHook"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+
+

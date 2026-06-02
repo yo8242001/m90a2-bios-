@@ -1,0 +1,33 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LenManufactureDxeLib
+MODULE_TYPE                     = BASE
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LenManufactureLib|DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_DRIVER UEFI_APPLICATION #EIP595132*
+
+[Sources]
+  ManufactureDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[Protocols]
+  gRomHoleReplacementProtocolGuid

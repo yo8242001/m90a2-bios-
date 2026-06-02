@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "Gna_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Gna LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiGnaInitLib"
+    File  = "PeiGnaInitLib/PeiGnaInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiGnaInitLibNull"
+    File  = "PeiGnaInitLibNull/PeiGnaInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "GnaInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiGnaInitLib"
+End
+
+INFComponent
+    Name  = "PeiGnaPolicyLib"
+    File  = "PeiGnaPolicyLib/PeiGnaPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiGnaPolicyLibNull"
+    File  = "PeiGnaPolicyLibNull/PeiGnaPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiGnaPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiGnaPolicyLib"
+    ModuleTypes  = "PEIM"
+End

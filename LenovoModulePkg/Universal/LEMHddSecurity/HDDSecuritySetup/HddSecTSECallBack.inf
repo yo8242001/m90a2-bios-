@@ -1,0 +1,61 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = HddSecTSECallBack
+MODULE_TYPE = DXE_DRIVER
+LIBRARY_CLASS = HddSecTSECallBack
+FILE_GUID = 1530bb8b-981c-4aa9-bc76-5d8bd7e8e01c
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+HddSecTSECallBack.c
+SetupStringID.c
+SetupStringID.h
+
+[LibraryClasses]
+AmiDxeLib
+
+[Protocols]
+gLEMHddPasswordStringProtocolGuid
+gEfiLEMSataPortOverrideProtocolGuid
+gLemPasswordStoreProtocolGuid
+gEfiLenovoPasswordEncodeProtocolGuid
+gLemHdpBackupToNvramProtocolGuid
+
+[Packages]
+IntelFrameworkPkg\IntelFrameworkPkg.dec
+AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+MdePkg\MdePkg.dec
+AmiTsePkg/AmiTsePkg.dec
+AmiTsePkg/AmiTsePrivatePkg.dec
+LenovoPkg\LenovoPkg.dec
+AmiModulePkg\AmiModulePkg.dec
+
+[Depex.common.DXE_DRIVER]
+gEfiVariableArchProtocolGuid  AND
+gEfiVariableWriteArchProtocolGuid
+
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50  
+  GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50  
+  *_*_*_BUILD_FLAGS=-s
+
+

@@ -1,0 +1,139 @@
+TOKEN
+	Name  = "DatePopupPageBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling DatePopupPageBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "DATE_POPUPPAGE_BIN_DIR"
+End
+
+MODULE
+    Help  = "Includes DatePopupPage.mak to Project"
+    File  = "DatePopupPageBin.mak"
+End
+
+ELINK
+	Name  = "DatePopupPage"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DatePopupPageEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FreeDatePopupPageTreeNodes,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_PAGE_CONTAINER, 0, NodeID_Date_PopupPage, DisplayID_Date_PopupPage},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Date_PopupPage, NodeID_Date_PopupPage_BG, DisplayID_Date_PopupPage_BG},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL, NodeID_Date_PopupPage, NodeID_Date_BG_Shadow, DisplayID_Date_BG_Shadow},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_CUSTOM_IMAGE_CONTROL, NodeID_Date_PopupPage, NodeID_Date_MsgBox, DisplayID_Date_MsgBox},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_DATE_POPUPPAGE_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_Date_PopupPage, NodeID_Date_PopupPage_Title, DisplayID_Date_Title},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_MonthPlusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_Month_Plus, DisplayID_Date_Month_Plus},"   #month puls
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_MonthValueBtnCallback, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_MonthVal, DisplayID_Date_MonthVal},"   #Month Value
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_MonthMinusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_Month_Minus, DisplayID_Date_Month_Minus},"   #month minus
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_DayPlusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_Day_Plus, DisplayID_Date_Day_Plus},"   #day puls
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_DayValueBtnCallback, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_DayVal, DisplayID_Date_DayVal},"   #Day Value
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_DayMinusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_Day_Minus, DisplayID_Date_Day_Minus},"   #day minus
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_YearPlusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_Year_Plus, DisplayID_Date_Year_Plus},"   #year puls
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_YearValueBtnCallback, 0, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_YearVal, DisplayID_Date_YearVal},"   #Year Value
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPage_YearMinusBtnCallback, 0, 0, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Date_PopupPage, NodeID_Date_Year_Minus, DisplayID_Date_Year_Minus},"   #year minus
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPageOkCallback, STR_DATETIME_POPUPPAGE_OK, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, NodeID_Date_PopupPage, NodeID_Date_PopupPage_Ok, DisplayID_Date_ButtonOk},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{DatePopupPageCancelCallback, STR_DATETIME_POPUPPAGE_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_BUTTON, NodeID_Date_PopupPage, NodeID_Date_PopupPage_Cancel, DisplayID_Date_ButtonCancel},"
+    Parent  = "DATE_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End

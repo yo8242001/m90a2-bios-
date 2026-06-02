@@ -1,0 +1,76 @@
+ #**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SwSmi534D3220
+  FILE_GUID                      = F6C5CE3D-2668-402a-952E-270786150DFB
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = BiosSwSmi534D3220EntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../LenovoModulePkg\Universal\ExtendedComputrace\PermanentlyRemoval/SyncComputraceRomholeFlag.c
+ ../LenovoModulePkg\Universal\MfgDoneSyncItem\BIOSLock/SyncMFGDone2PchBiosLock.c
+ ../LenovoModulePkg\Universal\MfgDoneSyncItem\MFGDoneSyncFprrEnable/MFGDoneSyncFprrEnable.c
+  ../LenovoModulePkg\Universal\SwSmi\BiosSwSmi/SwSmi534D3220/SwSmi534D3220.c
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  AmiBufferValidationLib
+  
+[Protocols]
+  gEfiOemSwSmiDispatchProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+ gLEMComputraceSmmProtocolGuid
+  
+[Guids]
+  gPchSetupVariableGuid
+  
+[Packages] 
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  RocketLakePlatSamplePkg\PlatformPkg.dec
+  
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid AND
+  gEfiOemSwSmiDispatchProtocolGuid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+ 
+

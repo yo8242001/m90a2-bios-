@@ -1,0 +1,135 @@
+TOKEN
+	Name  = "AFU_CAPSULE_ON_DISK_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AfuCapsuleOnDisk support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "AFU_CAPSULE_ON_DISK_DIR"
+End
+
+# modify to make PLDM(Preserve Bios Configure) works in ESRT (Windows Firmware Update)
+TOKEN
+    Name  = "PRESERVE_WITH_BCPALL_IN_ESRT"
+    Value  = "0"
+    Help  = "1 -> Create PLDM Tables for the entire Setup Configuration. \0 -> Create PLDM Tables only for the controls changed from default value"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AFU_CAPSULE_ON_DISK_LOCK_KBD"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "AFU_CAPSULE_ON_DISK_FILE_NAME"
+    Value  = "RECOVERY.CAP"
+    Help  = "DO NOT MODIFY !!!, AFU tool copy bios image to ESP and named RECOVERY.CAP"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#change afu /capsule:0 (from capsule boot flow) to os update boot flow
+#easy os update boot flow's debug
+TOKEN
+    Name  = "LNV_SCCM_BOOT_FLOW_CONDITION_OS_UPD_CAP"
+    Value  = "0"
+    Help  = "DO NOT MODIFY !!!, LNV test only"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "AfuCapsuleOnDiskPei"
+    File  = "AfuCapsuleOnDiskPei.inf"
+    ModuleTypes  = "PEIM"
+    Package  = "LenovoModulePkg"
+End
+#gEfiEndOfPeiSignalPpiGuid be installed at Pei end
+#after pei module dispatch
+#FFS_FILE
+#    Name  = "AfuCapsuleOnDiskPei"
+#    FD_AREA  = "FV_BB"
+#    INFComponent  = "LenovoModulePkg.AfuCapsuleOnDiskPei"
+#    Apriori_Index  = "0"
+#End
+
+INFComponent
+    Name  = "AfuCapsuleOnDiskDxe"
+    File  = "AfuCapsuleOnDiskDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "AfuCapsuleOnDiskPostFlag"
+    File  = "AfuCapsuleOnDiskPostFlag.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "AfuCapsuleOnDiskSmm"
+    File  = "AfuCapsuleOnDiskSmm.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#AMITSE ELINK
+INFComponent
+  Name  = "AfuCapsuleOnDiskTseLib"
+  File  = "AfuCapsuleOnDiskTseLib.inf"
+  ModuleTypes  = "DXE_DRIVER"
+  Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "AfuCapsuleOnDiskTseLib"
+    Instance  = "LenovoModulePkg.AfuCapsuleOnDiskTseLib"
+End
+
+ELINK
+    Name  = "AfuCapsuleOnDiskTseLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+  Name  = "AfuCapsuleOnDiskUpdateBootFlow,"
+  Parent  = "PostManagerHandShakeHook,"
+  InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+#Reflash ELINK
+INFComponent
+    Name  = "AfuCapsuleOnDiskReflashLib"
+    File  = "AfuCapsuleOnDiskReflashLib.inf"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "DeleteAfuCapsuleOnDiskEfiFile,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.AfuCapsuleOnDiskReflashLib"
+    Override  = "AmiModulePkg.Reflash"
+End

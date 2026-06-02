@@ -1,0 +1,93 @@
+TOKEN
+    Name  = "LENOVO_SMBIOS_PROTOCOL_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable LenovoSmbiosProtocol in Project"
+End
+
+PATH
+    Name  = "LENOVO_SMBIOS_PROTOCOL_DIR"
+End
+
+TOKEN
+    Name  = "SmbiosType1_ProductName_Maximum_Length"
+    Value  = "25"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SmbiosType1_Version_Maximum_Length"
+    Value  = "30"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SmbiosType1_SerialNumber_Maximum_Length"
+    Value  = "24"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SmbiosType1_Family_Maximum_Length"
+    Value  = "30"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SmbiosType2_Version_Maximum_Length"
+    Value  = "32"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SmbiosType2_SerialNumber_Maximum_Length"
+    Value  = "24"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SmbiosType2_AssetTag_Maximum_Length"
+    Value  = "25"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SmbiosType3_SerialNumber_Maximum_Length"
+    Value  = "24"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+TOKEN
+    Name  = "SmbiosType3_AssetTag_Maximum_Length"
+    Value  = "25"
+    Help  = "0: no limit of Maximum Length"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "LenovoSmbiosProtocol"
+    File  = "LenovoSmbiosProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "CutOffStrToLimitedLength"
+    File  = "CutOffStrToLimitedLength.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

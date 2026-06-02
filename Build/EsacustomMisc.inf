@@ -1,0 +1,35 @@
+[Defines]
+ INF_VERSION                    = 0x00010015
+ BASE_NAME                      = EsacustomMisc
+ MODULE_TYPE                    = BASE
+ VERSION_STRING                 = 1.0
+ LIBRARY_CLASS                  = EsacustomMisc
+
+[Sources]
+ ../AmiTsePkg/SkiaPkg/ESACustom/Miscellaneous/EsacustomMisc/EsacustomMisc.c
+ ../AmiTsePkg/SkiaPkg/ESACustom/Miscellaneous/EsacustomMisc/EsacustomMisc.h
+
+[Protocols]
+ gLenovoKeyboardLayoutProtocolGuid
+
+ 
+ [Guids]
+ gLenovoGlobalVariableGuid
+
+
+[Packages]
+ MdePkg/MdePkg.dec
+ MdeModulePkg/MdeModulePkg.dec
+ IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+ IntelFrameworkPkg/IntelFrameworkPkg.dec
+ AmiModulePkg/AmiModulePkg.dec
+ AmiTsePkg/SkiaPkg/SkiaPkg.dec
+ AmiTsePkg/AmiTsePkg.dec
+ AmiTsePkg/AmiTsePrivatePkg.dec
+ AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+ StdLib/StdLib.dec
+
+[LibraryClasses]
+ UefiLib
+ DebugLib
+ AmiDxeLib

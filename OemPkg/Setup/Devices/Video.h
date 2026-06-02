@@ -1,0 +1,63 @@
+
+#ifdef SETUP_DATA_DEFINITION
+// Use CRB Value, UINT8   VideoMode ;
+UINT8   PrimaryDisplayOem;
+// Use CRB Value, UINT8   VideoPreAllocMemSize ;
+// Use CRB Value, UINT8   VideoTotalGraphMemory ;
+UINT8   VideoMultiMonitor ; // Step2. Have ported function , wait for verifying
+#endif
+
+#ifndef __OEM_SETUP_DEVICES_VIDEO_H__
+#define __OEM_SETUP_DEVICES_VIDEO_H__
+
+#define VALUE_VIDEO_MODE_IGD    0
+#define VALUE_VIDEO_MODE_PEG    1
+#define VALUE_VIDEO_MODE_PCI    2
+#define VALUE_VIDEO_MODE_AUTO   3
+#if !defined(VFRCOMPILE) && !defined(SETUP_DATA_DEFINITION)
+typedef enum {
+    VideoModeIgd    = VALUE_VIDEO_MODE_IGD,
+    VideoModePeg    = VALUE_VIDEO_MODE_PEG,
+    VideoModePci    = VALUE_VIDEO_MODE_PCI,
+    VideoModeAuto   = VALUE_VIDEO_MODE_AUTO
+} VIDEO_MODE ;
+#endif
+
+#define VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_32MB      1
+#define VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_64MB      2
+#define VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_128MB     3
+#define VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_256MB     4
+#define VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_512MB     5
+#define VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_1024MB    6
+#if !defined(VFRCOMPILE) && !defined(SETUP_DATA_DEFINITION)
+typedef enum {
+    VideoPreAllocatedMemorySize32MB     = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_32MB,
+    VideoPreAllocatedMemorySize64MB     = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_64MB,
+    VideoPreAllocatedMemorySize128MB    = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_128MB,
+    VideoPreAllocatedMemorySize256MB    = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_256MB,
+    VideoPreAllocatedMemorySize512MB    = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_512MB,
+    VideoPreAllocatedMemorySize1024MB   = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_1024MB
+} VIDEO_PRE_ALLOCATED_MEM_SIZE ;
+#endif
+
+#define VALUE_VIDEO_TOTAL_GRAPHICS_MEMORY_128MB 1
+#define VALUE_VIDEO_TOTAL_GRAPHICS_MEMORY_256MB 2
+#define VALUE_VIDEO_TOTAL_GTAPHICS_MEMORY_MAX   3
+#if !defined(VFRCOMPILE) && !defined(SETUP_DATA_DEFINITION)
+typedef enum {
+    VideoTotalGraphicsMemory128MB   = VALUE_VIDEO_TOTAL_GRAPHICS_MEMORY_128MB,
+    VideoTotalGraphicsMemory256MB   = VALUE_VIDEO_TOTAL_GRAPHICS_MEMORY_256MB,
+    VideoTotalGraphicsMemoryMax     = VALUE_VIDEO_TOTAL_GTAPHICS_MEMORY_MAX
+} VIDEO_TOTAL_GRAPHICS_MEMORY ;
+#endif
+
+#define VALUE_VIDEO_MULTI_MONITOR_ON    1
+#define VALUE_VIDEO_MULTI_MONITOR_OFF   0
+#if !defined(VFRCOMPILE) && !defined(SETUP_DATA_DEFINITION)
+typedef enum {
+    VideoMultiMonitorOn     = VALUE_VIDEO_MULTI_MONITOR_ON,
+    VideoMultiMonitorOff    = VALUE_VIDEO_MULTI_MONITOR_OFF
+} VIDEO_MULTI_MONITOR ;
+#endif
+
+#endif

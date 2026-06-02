@@ -1,0 +1,96 @@
+//***********************************************************************
+//***********************************************************************
+//**                                                                   **
+//**        (C)Copyright 1985-2015, American Megatrends, Inc.          **
+//**                                                                   **
+//**                       All Rights Reserved.                        **
+//**                                                                   **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+//**                                                                   **
+//**                       Phone: (770)-246-8600                       **
+//**                                                                   **
+//***********************************************************************
+//***********************************************************************
+
+/** @file NvmeDynamicSetup.sd
+    Creates goto link to NVMe Configuration page under Advanced tab 
+    
+**/
+
+#ifdef SETUP_DATA_DEFINITION
+    UINT8   UefiBluetoothSupport;
+#endif
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+#ifdef CONTROL_DEFINITION
+#define BLUETOOTH_ONEOF_UEFIBLUETOOTHSUPPORT\
+    oneof varid  = SETUP_DATA.UefiBluetoothSupport,\
+        prompt = STRING_TOKEN(STR_UEFI_BLUETOOTH_SUPPORT),\
+        help = STRING_TOKEN(STR_UEFI_BLUETOOTH_SUPPORT_HELP),\
+        option text = STRING_TOKEN(STR_BLUETOOTH_ENABLED), value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_BLUETOOTH_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        default     = DEFAULT_UEFI_BLUETOOTH_SUPPORT_OPTION,\
+        default     = DEFAULT_UEFI_BLUETOOTH_SUPPORT_OPTION, defaultstore = AmiMfgDefault,\
+    endoneof;
+#define BLUETOOTH_GOTO_CONFIGURATION\
+    goto BLUETOOTH_FORM_ID, \
+    prompt  = STRING_TOKEN(STR_BLUETOOTH_CONFIGURATION),\
+    help    = STRING_TOKEN(STR_BLUETOOTH_CONFIGURATION_HELP);
+#endif
+
+#define BLUETOOTH_GOTO_MANAGEMENT\
+    goto formsetguid = HII_BLUETOOTH_CONFIG_FORM_SET_GUID,\
+    formid = BLUETOOTH_MANAGEMENT_FORM,\
+    question = 0,\
+    prompt = STRING_TOKEN(STR_BLUETOOTH_MANAGEMENT_FORM_TITLE),\
+    help = STRING_TOKEN(STR_BLUETOOTH_MANAGEMENT_FORM_TITLE);\
+#endif
+
+#ifdef FORM_SET_TYPEDEF
+#include "BluetoothConnectionManagerDxe\BluetoothConnectionManagerHii.h"
+#include "BluetoothConnectionManagerDxe\BluetoothConnectionManagerVfr.h"
+#endif 
+    
+#ifdef ADVANCED_FORM_SET
+    #ifdef FORM_SET_GOTO
+        BLUETOOTH_GOTO_CONFIGURATION
+    #endif
+    #ifdef FORM_SET_FORM
+        #ifndef BLUETOOTH_CONFIGURATION_FORM_SETUP
+            #define BLUETOOTH_CONFIGURATION_FORM_SETUP
+
+            // Define forms
+            form formid = AUTO_ID(BLUETOOTH_FORM_ID),
+            title = STRING_TOKEN(STR_BLUETOOTH_CONFIGURATION);
+            
+                BLUETOOTH_ONEOF_UEFIBLUETOOTHSUPPORT
+                
+                SEPARATOR
+
+                goto
+                formsetguid = HII_BLUETOOTH_CONFIG_FORM_SET_GUID,
+                formid = BLUETOOTH_MANAGEMENT_FORM,
+                question = 0,
+                prompt = STRING_TOKEN(STR_BLUETOOTH_MANAGEMENT_FORM_TITLE),
+                help = STRING_TOKEN(STR_BLUETOOTH_MANAGEMENT_FORM_TITLE);
+
+            endform;
+        #endif // BLUETOOTH_CONFIGURATION_FORM_SETUP
+    #endif // FORM_SET_FORM 
+#endif
+
+//***********************************************************************
+//***********************************************************************
+//**                                                                   **
+//**        (C)Copyright 1985-2015, American Megatrends, Inc.          **
+//**                                                                   **
+//**                       All Rights Reserved.                        **
+//**                                                                   **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+//**                                                                   **
+//**                       Phone: (770)-246-8600                       **
+//**                                                                   **
+//***********************************************************************
+//***********************************************************************

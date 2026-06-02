@@ -1,0 +1,184 @@
+TOKEN
+	Name  = "FrontpageBin_SUPPORT"
+	Value  = "0"
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling Frontpage_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "Frontpage"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "Non_Hii_View_Type_FP_Page,"
+	Parent  = "ESA_SKIP_PAGES_FOR_ANIMATION"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "Non_Hii_View_Type_FP_Page,"
+	Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+
+ELINK
+	Name  = "{NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0,NodeID_FP_Page, DisplayID_FP_Page},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,NodeID_FP_Page,NodeID_FP_Image, DisplayID_FP_Image},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{FPFontPageDragCallback,0, GUI_DATA_SRC_TYPE_OPTION_LIST,GUI_VIEW_ORDERED_LIST_CONTROL_CONTAINER,NodeID_FP_Page,NodeID_FP_MenuLayout, DisplayID_FP_MenuLayout},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{NULL,STR_COPYRIGHT,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_FP_Page,NodeID_FP_CopyRight,DisplayID_FP_CopyRight},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{NULL,STR_FRONTPAGE_START,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_FP_Page,NodeID_FP_Title,DisplayID_FP_Title},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	_SetupEntry, STR_SETUP_TEXT, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_FP_MenuLayout,NodeID_FP_SetupButton,DisplayID_FP_SetupButton},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+
+End
+
+ELINK
+	Name  = "{	_BootOS, STR_BOOT, GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_FP_MenuLayout,NodeID_FP_BootOSButton,DisplayID_FP_BootOSButton},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	_LaunchShell, STR_UEFI_SHELL, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_FP_MenuLayout,NodeID_FP_ShellButton,DisplayID_FP_ShellButton},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	_BootOptionsDisplay, STR_BOOT_OPTIONS, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_FP_MenuLayout,NodeID_FP_BootOptionsButton,DisplayID_FP_BootOptionsButton},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{	_BBSMenuDisplay, STR_BBS_MENU, GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_FP_MenuLayout,NodeID_FP_BBSMenuButton, DisplayID_FP_BBSMenuButton},"
+	Parent  = "FRONT_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "BBS_MENU_PAGE_NODE_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "{	NULL, 0,0, GUI_VIEW_PAGE_CONTAINER, 0,NodeID_BBS_Page,DisplayID_BBS_Page},"
+	Parent  = "BBS_MENU_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	NULL, 0,0, GUI_VIEW_IMAGE_CONTROL, NodeID_BBS_Page,NodeID_BBS_Image, DisplayID_BBS_Image},"
+	Parent  = "BBS_MENU_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{	FPBBSBackButtonCallback, 0,0, GUI_VIEW_BUTTON_CONTROL, NodeID_BBS_Page,NodeID_BBS_Back_Button, DisplayID_BBS_Back_Button},"
+	Parent  = "BBS_MENU_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{	NULL, STR_BBS_MENU,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_BBS_Page, NodeID_BBS_Title,DisplayID_BBS_Title},"
+	Parent  = "BBS_MENU_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{	NULL, 0,GUI_DATA_SRC_TYPE_OPTION_LIST, GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER, NodeID_BBS_Page,NodeID_BBS_Options_Group, DisplayID_BBS_Options_Group},"
+	Parent  = "BBS_MENU_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "BOOT_OPTIONS_PAGE_NODE_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "{	NULL, 0,0, GUI_VIEW_PAGE_CONTAINER, 0,NodeID_Boot_Page,DisplayID_Boot_Page},"
+	Parent  = "BOOT_OPTIONS_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	NULL, 0,0, GUI_VIEW_IMAGE_CONTROL, NodeID_Boot_Page,NodeID_Boot_Image, DisplayID_Boot_Image},"
+	Parent  = "BOOT_OPTIONS_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{	FPBootBackButtonCallback, 0,0, GUI_VIEW_BUTTON_CONTROL, NodeID_Boot_Page,NodeID_Boot_Back_Button, DisplayID_Boot_Back_Button},"
+	Parent  = "BOOT_OPTIONS_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+
+ELINK
+	Name  = "{	NULL, STR_BOOT_OPTIONS,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_Boot_Page,NodeID_Boot_Title, DisplayID_Boot_Title},"
+	Parent  = "BOOT_OPTIONS_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{FPBootOrderDragCallback, 0,GUI_DATA_SRC_TYPE_OPTION_LIST, GUI_VIEW_ORDERED_LIST_CONTROL_CONTAINER, NodeID_Boot_Page,NodeID_Boot_BootOrder_List, DisplayID_Boot_BootOrder_List},"
+	Parent  = "BOOT_OPTIONS_PAGE_NODE_LIST"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "Frontpage"
+	File  = "FrontpageBin.inf"
+	Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "Frontpage"
+	Instance  = "SkiaPkg.Frontpage"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End

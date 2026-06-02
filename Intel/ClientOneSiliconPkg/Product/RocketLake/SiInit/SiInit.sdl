@@ -1,0 +1,112 @@
+TOKEN
+    Name  = "Tgl_SI_INIT_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SiInit support in Tgl project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SiInitPreMem"
+    File  = "Pei/SiInitPreMem.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "SiInitPreMem"
+    File  = "Pei/SiInitPreMemCml.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.AmiMsftIntrinsicsLib"
+    Override  = "ClientOneSiliconPkg.SiInitPreMem"
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "SiInitPreMemFsp"
+    File  = "Pei/SiInitPreMemFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"           
+    Token = "PCD_RESILIENCY_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "SiInitPreMemFsp"
+    File  = "Pei/SiInitPreMemFspCml.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"           
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.AmiMsftIntrinsicsLib"
+    Override  = "ClientOneSiliconPkg.SiInitPreMemFsp"
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"           
+End
+
+INFComponent
+    Name  = "SiInitFsp"
+    File  = "Pei/SiInitFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"           
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "UefiCpuPkg.BaseCpuTimerLib"
+    Override  = "ClientOneSiliconPkg.SiInitFsp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"           
+End
+
+INFComponent
+    Name  = "SiInit"
+    File  = "Pei/SiInit.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"        
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "UefiCpuPkg.BaseCpuTimerLib"
+    Override  = "ClientOneSiliconPkg.SiInit"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"           
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.AmiMsftIntrinsicsLib"
+    Override  = "ClientOneSiliconPkg.SiInit"
+    Token = "OPTIMIZATION" "=" "0"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"        
+End
+
+INFComponent
+    Name  = "SiInitDxe"
+    File  = "Dxe/SiInitDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"     
+End
+
+FFS_FILE
+    Name  = "SiInitPreMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "ClientOneSiliconPkg.SiInitPreMem"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"    
+End

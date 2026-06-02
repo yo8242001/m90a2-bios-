@@ -1,0 +1,950 @@
+ NvramDxe
+
+ Timestamp is 69fc302d (Thu May  7 14:24:45 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001c0H .text                   CODE
+ 0001:000001c0 0000ccb0H .text$mn                CODE
+ 0002:00000000 000016b0H .data                   DATA
+ 0002:000016b0 00001570H .rdata                  DATA
+ 0002:00002c20 000008a8H .bss                    DATA
+ 0002:000034c8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000834H .pdata                  DATA
+ 0004:00000000 000006fcH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       InternalMemZeroMem         0000000000001000     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000020       InternalMemCopyMem         0000000000001020     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000060       InternalMemSetMem          0000000000001060     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000080       InternalMemSetMem64        0000000000001080     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000a0       InternalMemSetMem32        00000000000010a0     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000000c0       CpuPause                   00000000000010c0     BaseLib:CpuPause.obj
+ 0001:000000d0       AsmReadTsc                 00000000000010d0     BaseLib:ReadTsc.obj
+ 0001:000000e0       AsmWbinvd                  00000000000010e0     BaseLib:Wbinvd.obj
+ 0001:000000f0       EnableInterrupts           00000000000010f0     BaseLib:EnableInterrupts.obj
+ 0001:00000100       DisableInterrupts          0000000000001100     BaseLib:DisableInterrupts.obj
+ 0001:00000110       AsmReadEflags              0000000000001110     BaseLib:ReadEflags.obj
+ 0001:00000120       AsmCpuidEx                 0000000000001120     BaseLib:CpuIdEx.obj
+ 0001:00000150       AsmCpuid                   0000000000001150     BaseLib:CpuId.obj
+ 0001:00000180       AsmReadCr0                 0000000000001180     BaseLib:ReadCr0.obj
+ 0001:00000190       AsmWriteCr0                0000000000001190     BaseLib:WriteCr0.obj
+ 0001:000001a0       AsmWriteCr4                00000000000011a0     BaseLib:WriteCr4.obj
+ 0001:000001b0       AsmReadCr4                 00000000000011b0     BaseLib:ReadCr4.obj
+ 0001:000001c0       _ModuleEntryPoint          00000000000011c0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000001fc       ProcessLibraryConstructorList 00000000000011fc f   NvramDxe:AutoGen.obj
+ 0001:000005c8       ProcessLibraryDestructorList 00000000000015c8 f   NvramDxe:AutoGen.obj
+ 0001:00000694       DxeNvramDataCompatiblityChecker 0000000000001694 f   NvramDxe:NvramDxe.obj
+ 0001:000006e8       NvramAllocatePages         00000000000016e8 f   NvramDxe:NvramDxe.obj
+ 0001:00000740       ReenumerateVarStore        0000000000001740 f   NvramDxe:NvramDxe.obj
+ 0001:000007dc       DxeGetVariableSafe         00000000000017dc f   NvramDxe:NvramDxe.obj
+ 0001:00000858       DxeGetNextVariableNameSafe 0000000000001858 f   NvramDxe:NvramDxe.obj
+ 0001:000008b8       DxeSetVariableSafe         00000000000018b8 f   NvramDxe:NvramDxe.obj
+ 0001:00000930       QueryVariableInfoWrapper   0000000000001930 f   NvramDxe:NvramDxe.obj
+ 0001:00000a28       RequestToLockWrapper       0000000000001a28 f   NvramDxe:NvramDxe.obj
+ 0001:00000acc       GetNextHighMonotonicCount  0000000000001acc f   NvramDxe:NvramDxe.obj
+ 0001:00000b94       GetNextMonotonicCount      0000000000001b94 f   NvramDxe:NvramDxe.obj
+ 0001:00000bd0       VarExitBS                  0000000000001bd0 f   NvramDxe:NvramDxe.obj
+ 0001:00000c0c       VarVirtAddressChange       0000000000001c0c f   NvramDxe:NvramDxe.obj
+ 0001:00000dc8       SmmReadyToLockCallback     0000000000001dc8 f   NvramDxe:NvramDxe.obj
+ 0001:00000de8       NvRamInit                  0000000000001de8 f   NvramDxe:NvramDxe.obj
+ 0001:00001394       ActivateSmmWrapper         0000000000002394 f   NvramDxe:NvramSmmWrapper.obj
+ 0001:0000143c       Communicate                000000000000243c f   NvramDxe:NvramSmmWrapper.obj
+ 0001:000014e8       DxeGetVariableSmmWrapper   00000000000024e8 f   NvramDxe:NvramSmmWrapper.obj
+ 0001:00001634       DxeGetNextVariableNameSmmWrapper 0000000000002634 f   NvramDxe:NvramSmmWrapper.obj
+ 0001:0000175c       DxeSetVariableSmmWrapper   000000000000275c f   NvramDxe:NvramSmmWrapper.obj
+ 0001:0000185c       NvramSmmWrapperSwitchToBootTimeHandler 000000000000285c f   NvramDxe:NvramSmmWrapper.obj
+ 0001:0000188c       NvramSmiDxeEntry           000000000000288c f   NvramDxe:NvramSmmWrapper.obj
+ 0001:0000197c       GetVariableNameSize        000000000000297c f   NvramDxe:NvramDxeCommon.obj
+ 0001:000019b8       DummyUpdateRoutine         00000000000029b8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000019bc       MemBeginGarbageCollection  00000000000029bc f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001a68       DummyReinitialize          0000000000002a68 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001a68       DummyVirtualFixup          0000000000002a68 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001a68       DummyCheckStore            0000000000002a68 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001a68       DummyEndGarbageCollection  0000000000002a68 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001a6c       MemErase                   0000000000002a6c f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001a88       MemProgram                 0000000000002a88 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001aa0       NvProgram                  0000000000002aa0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001af0       NvBufferAllocate           0000000000002af0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001b48       NvBufferFree               0000000000002b48 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001b8c       NvErase                    0000000000002b8c f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001cb0       HybridEnableWrites         0000000000002cb0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001ce8       HybridDisableWrites        0000000000002ce8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001d00       HybridErase                0000000000002d00 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001dbc       HybridProgram              0000000000002dbc f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001e40       HybridInterfaceVirtualFixup 0000000000002e40 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001f38       ReadNvramStoreState        0000000000002f38 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00001fb0       HybridInterfaceCheckStore  0000000000002fb0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002094       HybridInterfaceReinitialize 0000000000003094 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000022b0       IndexGetListNvar           00000000000032b0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002314       IndexFindVariableEntry     0000000000003314 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000024b0       IndexAddVariable           00000000000034b0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002628       IndexUpdateVariable        0000000000003628 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000026f4       IndexDeleteVariableEntry   00000000000036f4 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002790       UpdateIndexAfterVariableDeletion 0000000000003790 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002850       IndexReset                 0000000000003850 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002930       FindVariableGetSetRecords  0000000000003930 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002b70       RecoverFromFlashUpdateFailure 0000000000003b70 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002bf0       GetVarAuthExtFlags         0000000000003bf0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00002c88       CreateVariableEx           0000000000003c88 f   NvramDxe:NvramDxeCommon.obj
+ 0001:0000314c       UpdateVariable             000000000000414c f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003460       CopyVariable               0000000000004460 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003608       VarInSdlList               0000000000004608 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000036b8       VarNotInStdVarList         00000000000046b8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003728       VarNotInEfiGlobalVarList   0000000000004728 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003844       DispatchFilterFunctionList 0000000000004844 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000038a4       IsDefaultVarStoreVariable  00000000000048a4 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003938       NvramResetFilter           0000000000004938 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000039b8       KeepVarsWithDefaults       00000000000049b8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003ab0       KeepVarsInPreservedList    0000000000004ab0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003ac4       KeepVarsInPersistentList   0000000000004ac4 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003ad8       UpdateHandlerGetVariable   0000000000004ad8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003b24       UpdateHandlerCopyVariable  0000000000004b24 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003b4c       DispatchStoreCopyHandlerList 0000000000004b4c f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003ba8       DispatchUpdateHandlerList  0000000000004ba8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003bbc       DispatchCleanupHandlerList 0000000000004bbc f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003bd0       CopyBootOptions            0000000000004bd0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003cc8       CopyVariables              0000000000004cc8 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003e38       CopyVarStoreToMemStore     0000000000004e38 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003eb4       GetFfsFileStateAddressAndValue 0000000000004eb4 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003f0c       CheckTheHeader             0000000000004f0c f   NvramDxe:NvramDxeCommon.obj
+ 0001:00003f7c       BeginGarbageCollection     0000000000004f7c f   NvramDxe:NvramDxeCommon.obj
+ 0001:0000416c       EndGarbageCollection       000000000000516c f   NvramDxe:NvramDxeCommon.obj
+ 0001:000042b0       UpdateVarstore             00000000000052b0 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00004368       NvResetConfiguration       0000000000005368 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00004608       IsStoreOk                  0000000000005608 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00004674       CheckStore                 0000000000005674 f   NvramDxe:NvramDxeCommon.obj
+ 0001:0000485c       DxeGetVariable             000000000000585c f   NvramDxe:NvramDxeCommon.obj
+ 0001:00004974       CheckOnSetVariable         0000000000005974 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00004b08       ValidateDefaultVarStoreVariable 0000000000005b08 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00004dac       DxeSetVariable             0000000000005dac f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005578       DxeGetVariableWrapper      0000000000006578 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005648       DxeGetNextVariableNameWrapper 0000000000006648 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005768       CheckLockedVarList         0000000000006768 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005820       DxeSetVariableWrapper      0000000000006820 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005934       InitTmpVolatileStore       0000000000006934 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000059ac       EnumerateStore             00000000000069ac f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005a88       UpdateNestedVarstores      0000000000006a88 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005b50       VarStoreDiscovery          0000000000006b50 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005cf4       QueryVariableInfo          0000000000006cf4 f   NvramDxe:NvramDxeCommon.obj
+ 0001:00005e00       InitNonVolatileVarStore    0000000000006e00 f   NvramDxe:NvramDxeCommon.obj
+ 0001:000060ac       NvramInitialize            00000000000070ac f   NvramDxe:NvramDxeCommon.obj
+ 0001:00006288       NvGetDataNvar              0000000000007288 f   NvramDxe:NvramRead.obj
+ 0001:000062e8       NvCalculateNvarChecksum    00000000000072e8 f   NvramDxe:NvramRead.obj
+ 0001:00006378       NvGetData                  0000000000007378 f   NvramDxe:NvramRead.obj
+ 0001:000063f8       NvIsVariable               00000000000073f8 f   NvramDxe:NvramRead.obj
+ 0001:00006498       NvGetNextNvar              0000000000007498 f   NvramDxe:NvramRead.obj
+ 0001:00006514       NvGetNextValid             0000000000007514 f   NvramDxe:NvramRead.obj
+ 0001:00006544       NvGetFirstValid            0000000000007544 f   NvramDxe:NvramRead.obj
+ 0001:00006594       NvarEqNvar                 0000000000007594 f   NvramDxe:NvramRead.obj
+ 0001:000066f8       NvVarEq                    00000000000076f8 f   NvramDxe:NvramRead.obj
+ 0001:0000680c       NvFindVariable             000000000000780c f   NvramDxe:NvramRead.obj
+ 0001:0000688c       NvGetAttributesFromNvar    000000000000788c f   NvramDxe:NvramRead.obj
+ 0001:0000690c       NvGetVariableFromNvar      000000000000790c f   NvramDxe:NvramRead.obj
+ 0001:000069c8       NvGetVariable              00000000000079c8 f   NvramDxe:NvramRead.obj
+ 0001:00006a60       NvGetValidNameFromNvar     0000000000007a60 f   NvramDxe:NvramRead.obj
+ 0001:00006c0c       NvGetNextVariableNvar      0000000000007c0c f   NvramDxe:NvramRead.obj
+ 0001:00006d10       NvGetNextVariableName      0000000000007d10 f   NvramDxe:NvramRead.obj
+ 0001:00006d94       NvResetInfoBuffer          0000000000007d94 f   NvramDxe:NvramRead.obj
+ 0001:00006e04       NvGetDefaultsInfo          0000000000007e04 f   NvramDxe:NvramRead.obj
+ 0001:00006e70       NvGetVariable2             0000000000007e70 f   NvramDxe:NvramRead.obj
+ 0001:00006f2c       NvGetNextVariableName2     0000000000007f2c f   NvramDxe:NvramRead.obj
+ 0001:000071a4       GetFvHeaderSize            00000000000081a4 f   NvramDxe:NvramRead.obj
+ 0001:00007200       GetNvramFfsFileState       0000000000008200 f   NvramDxe:NvramRead.obj
+ 0001:00007238       CheckNvramStoreState       0000000000008238 f   NvramDxe:NvramRead.obj
+ 0001:00007290       StrnCmp                    0000000000008290 f   BaseLib:String.obj
+ 0001:000072cc       StrnLenS                   00000000000082cc f   BaseLib:SafeString.obj
+ 0001:00007300       StrCpyS                    0000000000008300 f   BaseLib:SafeString.obj
+ 0001:000073a0       AsciiStrnLenS              00000000000083a0 f   BaseLib:SafeString.obj
+ 0001:000073c4       AmiDebugLibExitBsNotifyEvent 00000000000083c4 f   RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0001:000073d0       AmiDebugLibVirtualNotifyEvent 00000000000083d0 f   RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0001:000073f8       EfiGetSystemConfigurationTable 00000000000083f8 f   UefiLib:UefiLib.obj
+ 0001:00007458       GetHobList                 0000000000008458 f   DxeHobLib:HobLib.obj
+ 0001:00007488       GetFirstGuidHob            0000000000008488 f   DxeHobLib:HobLib.obj
+ 0001:000074d4       RuntimeLibExitBootServicesEvent 00000000000084d4 f   UefiRuntimeLib:RuntimeLib.obj
+ 0001:000074d8       RuntimeLibVirtualNotifyEvent 00000000000084d8 f   UefiRuntimeLib:RuntimeLib.obj
+ 0001:000074ec       InternalGetReportStatusCode 00000000000084ec f   RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0001:0000754c       ReportStatusCodeLibVirtualAddressChange 000000000000854c f   RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0001:00007574       ReportStatusCodeLibExitBootServices 0000000000008574 f   RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0001:0000758c       GetEfiConfigurationTable   000000000000858c f   AmiDxeLib:EfiLib.obj
+ 0001:000075e4       LibInitStatusCodePtr       00000000000085e4 f   AmiDxeLib:EfiLib.obj
+ 0001:0000766c       LibReportStatusCode        000000000000866c f   AmiDxeLib:EfiLib.obj
+ 0001:000076e4       TraceGetAmiDebugServicesProtocolInstance 00000000000086e4 f   AmiDxeLib:EfiLib.obj
+ 0001:000077c8       RegisterProtocolCallback   00000000000087c8 f   AmiDxeLib:EfiLib.obj
+ 0001:000078e0       MemCmp                     00000000000088e0 f   AmiDxeLib:Memory.obj
+ 0001:00007958       FindNextHobByGuid          0000000000008958 f   AmiDxeLib:Misc.obj
+ 0001:000079f4       ItoaHelper                 00000000000089f4 f   AmiDxeLib:StdLibC.obj
+ 0001:00007a68       StrtolEx                   0000000000008a68 f   AmiDxeLib:StdLibC.obj
+ 0001:00007b40       GetStatusCodeString        0000000000008b40 f   AmiDxeLib:StdLibC.obj
+ 0001:00007c08       Swprintf                   0000000000008c08 f   AmiDxeLib:StdLibC.obj
+ 0001:00007c30       Swprintf_s_va_list         0000000000008c30 f   AmiDxeLib:StdLibC.obj
+ 0001:000080a8       Swprintf_s                 00000000000090a8 f   AmiDxeLib:StdLibC.obj
+ 0001:000080c8       RuntimeCryptLibAddressChangeEvent 00000000000090c8 f   AmiCryptLibRun:CryptLibInitRun.obj
+ 0001:000080dc       BeginCriticalSection       00000000000090dc f   AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0001:000081fc       EndCriticalSection         00000000000091fc f   AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0001:000082b0       HeptLibExitBsSmmCallBack   00000000000092b0 f   AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0001:000082cc       HeptLibExitBsNotifyEvent   00000000000092cc f   AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0001:000082e8       HpetLibVirtualNotifyEvent  00000000000092e8 f   AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0001:000082fc       SetCachedVariableEvent     00000000000092fc f   SetCachedVariableLib:SetCachedVariable.obj
+ 0001:0000858c       AuthServiceInternalFindVariable 000000000000958c f   AuthVariable:AuthService.obj
+ 0001:0000863c       AuthServiceInternalUpdateVariable 000000000000963c f   AuthVariable:AuthService.obj
+ 0001:000086dc       InitAuthServiceCallback    00000000000096dc f   AuthVariable:AuthService.obj
+ 0001:000086fc       AuthVariableServiceInit    00000000000096fc f   AuthVariable:AuthService.obj
+ 0001:000089c4       UpdateSecureBootMode       00000000000099c4 f   AuthVariable:AuthService.obj
+ 0001:00008a0c       TransitionFromUserMode     0000000000009a0c f   AuthVariable:AuthService.obj
+ 0001:00008af0       SecureBootModeTransition   0000000000009af0 f   AuthVariable:AuthService.obj
+ 0001:00008c44       StrCmp16                   0000000000009c44 f   AuthVariable:AuthService.obj
+ 0001:00008ca4       IsPkVar                    0000000000009ca4 f   AuthVariable:AuthService.obj
+ 0001:00008cf4       IsKekVar                   0000000000009cf4 f   AuthVariable:AuthService.obj
+ 0001:00008d44       IsDbrVar                   0000000000009d44 f   AuthVariable:AuthService.obj
+ 0001:00008dec       InCustomSecureBootMode     0000000000009dec f   AuthVariable:AuthService.obj
+ 0001:00008e74       GetPkPresent               0000000000009e74 f   AuthVariable:AuthService.obj
+ 0001:00008ec0       GetmSecureBootSetup        0000000000009ec0 f   AuthVariable:AuthService.obj
+ 0001:00008f38       SetDeploymentModeVarHook   0000000000009f38 f   AuthVariable:AuthService.obj
+ 0001:0000912c       SetSecureBootVariablesHook 000000000000a12c f   AuthVariable:AuthService.obj
+ 0001:0000933c       SetAuthServicesNVVarHook   000000000000a33c f   AuthVariable:AuthService.obj
+ 0001:0000945c       IsAppendToSignatureDb      000000000000a45c f   AuthVariable:AuthService.obj
+ 0001:00009644       VerifyVariable             000000000000a644 f   AuthVariable:AuthService.obj
+ 0001:00009724       ProcessVarWithPk2          000000000000a724 f   AuthVariable:Auth2Variable.obj
+ 0001:00009870       ProcessVarWithKekDbr2      000000000000a870 f   AuthVariable:Auth2Variable.obj
+ 0001:000099e4       ConstructDataParameter     000000000000a9e4 f   AuthVariable:Auth2Variable.obj
+ 0001:00009b30       VerifyVariable2            000000000000ab30 f   AuthVariable:Auth2Variable.obj
+ 0001:00009f44       VerifyDataPayload          000000000000af44 f   AuthVariable:AuthVariable.obj
+ 0001:0000a028       VerifyVariable1            000000000000b028 f   AuthVariable:AuthVariable.obj
+ 0001:0000a1fc       DmiArrayVarCheck           000000000000b1fc f   DmiArrayVarProtect:DmiArrayVarProtect.obj
+ 0001:0000a27c       OemDataRegionSetChecksum   000000000000b27c f   OemFlashSample:OemFlashSample.obj
+ 0001:0000a3f0       OemDataRegionCreateHeader  000000000000b3f0 f   OemFlashSample:OemFlashSample.obj
+ 0001:0000a4e0       OemDataRegionDmiOaProgram  000000000000b4e0 f   OemFlashSample:OemFlashSample.obj
+ 0001:0000a6d0       OemDataRegionSetupDataProgram 000000000000b6d0 f   OemFlashSample:OemFlashSample.obj
+ 0001:0000a830       OemDataRegionSetVariable   000000000000b830 f   OemFlashSample:OemFlashSample.obj
+ 0001:0000aa34       LnvSecureBootNvramForceSecureBootDisable 000000000000ba34 f   LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0001:0000ac68       LnvPasswordUpdateHook      000000000000bc68 f   LnvPasswordUpdateHook:LnvPasswordUpdateHook.obj
+ 0001:0000adf4       LEMDrawQuietBootLogoSetVariable 000000000000bdf4 f   LEMDrawQuietBootLogoLib:LEMDrawQuietBootLogoLib.obj
+ 0001:0000afa8       SmmCheckDmiEditVar         000000000000bfa8 f   DmiEditBypass:DmiEditBypass.obj
+ 0001:0000b07c       DmiEditBypassSetVariableHook 000000000000c07c f   DmiEditBypass:DmiEditBypass.obj
+ 0001:0000b324       UpdateSetupChecksum        000000000000c324 f   SetupCheckSumHook:SetupCheckSumHook.obj
+ 0001:0000b3f0       VariableRuntimeReadOnly    000000000000c3f0 f   LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0001:0000b4a8       DeviceGuardPhysicalUserPresentDetect 000000000000c4a8 f   DeviceGuardAuthVariableHookLib:DeviceGuardAuthVariableHookLib.obj
+ 0001:0000b4c4       SyncCptVariableHook        000000000000c4c4 f   SyncCptVariable:SyncCptVariable.obj
+ 0001:0000b6b8       AllocatePool               000000000000c6b8 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:0000b6ec       InternalAllocateZeroPool   000000000000c6ec f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:0000b73c       UnicodeSPrint              000000000000c73c f   BasePrintLib:PrintLib.obj
+ 0001:0000b76c       BasePrintLibFillBuffer     000000000000c76c f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000b7a0       BasePrintLibSPrintMarker   000000000000c7a0 f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000c45c       BasePrintLibSPrint         000000000000d45c f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000c480       AmiSetSecureBootVariable   000000000000d480 f   AmiSecureBootLib:AmiSecureBootLib.obj
+ 0001:0000c530       AmiFillAuthenticatedHdr2   000000000000d530 f   AmiSecureBootLib:AmiSecureBootLib.obj
+ 0001:0000c5bc       AmiValidateSignatureList   000000000000d5bc f   AmiSecureBootLib:AmiSecureBootLib.obj
+ 0001:0000c6b4       AmiTimeToSec               000000000000d6b4 f   AmiSecureBootLib:AmiSecureBootLib.obj
+ 0001:0000ca30       sha256_process             000000000000da30 f   AmiCryptLibRun:sha256.obj
+ 0001:0000cb20       sha256_done                000000000000db20 f   AmiCryptLibRun:sha256.obj
+ 0001:0000cc1c       PhysicalUserPresent        000000000000dc1c f   AuthVariableLink:AuthVariableLink.obj
+ 0001:0000cc74       LenovoMailBoxSetSecureBootModePhysicalUserPresent 000000000000dc74 f   AuthVariableLink:AuthVariableLink.obj
+ 0001:0000ccbc       LenovoAfterFlashSetSecureBootModePhysicalUserPresent 000000000000dcbc f   AuthVariableLink:AuthVariableLink.obj
+ 0001:0000cd10       GetCpuTimer                000000000000dd10 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:0000cd20       CPULib_CpuID               000000000000dd20 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:0000cd60       memset                     000000000000dd60     AmiDxeLib:MemSet.obj
+ 0001:0000cd6e       MemSetAsm                  000000000000dd6e f   AmiDxeLib:MemSet.obj
+ 0001:0000cdc0       memcpy                     000000000000ddc0 f   AmiDxeLib:MemCpy.obj
+ 0001:0000cdc0       MemCpyAsm                  000000000000ddc0 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gEfiGlobalVariableGuid     000000000000e000     NvramDxe:AutoGen.obj
+ 0002:00000010       gAmiDebugServiceProtocolGuid 000000000000e010     NvramDxe:AutoGen.obj
+ 0002:00000020       gEfiSmmCommunicationProtocolGuid 000000000000e020     NvramDxe:AutoGen.obj
+ 0002:00000030       gEfiStatusCodeRuntimeProtocolGuid 000000000000e030     NvramDxe:AutoGen.obj
+ 0002:00000040       gRomHoleReplacementProtocolGuid 000000000000e040     NvramDxe:AutoGen.obj
+ 0002:00000050       gEfiLEMPostFlagSmmProtocolGuid 000000000000e050     NvramDxe:AutoGen.obj
+ 0002:00000060       gEfiHashAlgorithmSha256Guid 000000000000e060     NvramDxe:AutoGen.obj
+ 0002:00000070       gEfiHardwareErrorVariableGuid 000000000000e070     NvramDxe:AutoGen.obj
+ 0002:00000080       gEfiImageSecurityDatabaseGuid 000000000000e080     NvramDxe:AutoGen.obj
+ 0002:00000090       gEfiVariableWriteArchProtocolGuid 000000000000e090     NvramDxe:AutoGen.obj
+ 0002:000000a0       gEdkiiVariableLockProtocolGuid 000000000000e0a0     NvramDxe:AutoGen.obj
+ 0002:000000b0       gEfiDxeSmmReadyToLockProtocolGuid 000000000000e0b0     NvramDxe:AutoGen.obj
+ 0002:000000c0       gAmiDeploymentModeNvGuid   000000000000e0c0     NvramDxe:AutoGen.obj
+ 0002:000000d0       gEfiCertPkcs7Guid          000000000000e0d0     NvramDxe:AutoGen.obj
+ 0002:000000e0       gEdkiiSmmExitBootServicesProtocolGuid 000000000000e0e0     NvramDxe:AutoGen.obj
+ 0002:000000f0       gAmiSmmDebugServiceProtocolGuid 000000000000e0f0     NvramDxe:AutoGen.obj
+ 0002:00000100       gAmiLegacyBootProtocolGuid 000000000000e100     NvramDxe:AutoGen.obj
+ 0002:00000110       gAmiDigitalSignatureProtocolGuid 000000000000e110     NvramDxe:AutoGen.obj
+ 0002:00000120       gLenovoGlobalSmiFlashSaveVarGuid 000000000000e120     NvramDxe:AutoGen.obj
+ 0002:00000130       gEfiFirmwareVolume2ProtocolGuid 000000000000e130     NvramDxe:AutoGen.obj
+ 0002:00000140       gAmiNvramSmmCommunicationGuid 000000000000e140     NvramDxe:AutoGen.obj
+ 0002:00000150       gLenovoPasswordUpdateGuid  000000000000e150     NvramDxe:AutoGen.obj
+ 0002:00000160       gEfiCertTypeRsa2048Sha256Guid 000000000000e160     NvramDxe:AutoGen.obj
+ 0002:00000170       gRomHoleReplacementSmmProtocolGuid 000000000000e170     NvramDxe:AutoGen.obj
+ 0002:00000180       gEfiCertX509Guid           000000000000e180     NvramDxe:AutoGen.obj
+ 0002:00000190       gAmiVendorKeysNvGuid       000000000000e190     NvramDxe:AutoGen.obj
+ 0002:000001a0       gEfiHobListGuid            000000000000e1a0     NvramDxe:AutoGen.obj
+ 0002:000001b0       gAmiSmbiosNvramGuid        000000000000e1b0     NvramDxe:AutoGen.obj
+ 0002:000001c0       gEfiEventExitBootServicesGuid 000000000000e1c0     NvramDxe:AutoGen.obj
+ 0002:000001d0       gEfiMonotonicCounterArchProtocolGuid 000000000000e1d0     NvramDxe:AutoGen.obj
+ 0002:000001e0       gEfiSmmBase2ProtocolGuid   000000000000e1e0     NvramDxe:AutoGen.obj
+ 0002:000001f0       gEfiEventVirtualAddressChangeGuid 000000000000e1f0     NvramDxe:AutoGen.obj
+ 0002:00000200       gEfiDxeServicesTableGuid   000000000000e200     NvramDxe:AutoGen.obj
+ 0002:00000210       gAmiFlashProtocolGuid      000000000000e210     NvramDxe:AutoGen.obj
+ 0002:00000220       gEfiCertRsa2048Guid        000000000000e220     NvramDxe:AutoGen.obj
+ 0002:00000230       gAmiGlobalVariableGuid     000000000000e230     NvramDxe:AutoGen.obj
+ 0002:00000240       gEfiVariableArchProtocolGuid 000000000000e240     NvramDxe:AutoGen.obj
+ 0002:00000250       gLenovoGlobalVariableGuid  000000000000e250     NvramDxe:AutoGen.obj
+ 0002:00000260       gLTEBGuid                  000000000000e260     NvramDxe:NvramDxe.obj
+ 0002:00000270       gVariableLock              000000000000e270     NvramDxe:NvramDxe.obj
+ 0002:00000290       gStdSecurityDbVarList      000000000000e290     NvramDxe:NvramDxeCommon.obj
+ 0002:000002e0       NvramUpdateFilterFunctions 000000000000e2e0     NvramDxe:NvramDxeCommon.obj
+ 0002:00000300       NvramCleanupFilterFunctions 000000000000e300     NvramDxe:NvramDxeCommon.obj
+ 0002:00000320       gPreservedSdlVarLst        000000000000e320     NvramDxe:NvramDxeCommon.obj
+ 0002:00000370       gStdEfiVarListWildCard     000000000000e370     NvramDxe:NvramDxeCommon.obj
+ 0002:000003d0       MemInterface               000000000000e3d0     NvramDxe:NvramDxeCommon.obj
+ 0002:00000420       gPersistentSdlVarLst       000000000000e420     NvramDxe:NvramDxeCommon.obj
+ 0002:00000620       NvramCleanupHandlerFunctions 000000000000e620     NvramDxe:NvramDxeCommon.obj
+ 0002:00000630       NvramUpdateHandlerFunctions 000000000000e630     NvramDxe:NvramDxeCommon.obj
+ 0002:00000640       gStdEfiVarList             000000000000e640     NvramDxe:NvramDxeCommon.obj
+ 0002:00000880       mFrequencyHobGuid          000000000000e880     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000008b0       EfiWarningStatus           000000000000e8b0     AmiDxeLib:StdLibC.obj
+ 0002:00000920       PiWarningStatus            000000000000e920     AmiDxeLib:StdLibC.obj
+ 0002:00000970       PiErrorStatus              000000000000e970     AmiDxeLib:StdLibC.obj
+ 0002:000009c0       EfiUnknown                 000000000000e9c0     AmiDxeLib:StdLibC.obj
+ 0002:000009d0       AmiErrorStatus             000000000000e9d0     AmiDxeLib:StdLibC.obj
+ 0002:00000a10       EfiErrorStatus             000000000000ea10     AmiDxeLib:StdLibC.obj
+ 0002:00000d60       mHpetBaseAddr              000000000000ed60     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00000e10       mSecureBootState           000000000000ee10     AuthVariable:AuthService.obj
+ 0002:00000e48       AmiSmbiosNvramGuid         000000000000ee48     DmiArrayVarProtect:DmiArrayVarProtect.obj
+ 0002:00000e58       gSetupGuid                 000000000000ee58     OemFlashSample:OemFlashSample.obj
+ 0002:00000e68       gOemDxeFlashProtocolGuid   000000000000ee68     OemFlashSample:OemFlashSample.obj
+ 0002:00000e78       gOemSmmFlashProtocolGuid   000000000000ee78     OemFlashSample:OemFlashSample.obj
+ 0002:00000e90       OemDataSetupVarName        000000000000ee90     OemFlashSample:OemFlashSample.obj
+ 0002:000014b0       gLemVariableRuntimeReadOnlyList 000000000000f4b0     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0002:000015d0       SecureVariableFileName     000000000000f5d0     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0002:000016b0       ??_C@_1M@OAMLNNNM@?$AAS?$AAe?$AAt?$AAu?$AAp?$AA?$AA@ 000000000000f6b0     NvramDxe:NvramDxe.obj
+ 0002:000016c0       ??_C@_1CC@NDMOAINP@?$AAM?$AAo?$AAn?$AAo?$AAt?$AAo?$AAn?$AAi?$AAc?$AAC?$AAo?$AAu?$AAn?$AAt?$AAe?$AAr?$AA?$AA@ 000000000000f6c0     NvramDxe:NvramDxe.obj
+ 0002:000016f0       ??_C@_1CA@BOALBJHG@?$AAH?$AAw?$AAE?$AAr?$AAr?$AAR?$AAe?$AAc?$AAS?$AAu?$AAp?$AAp?$AAo?$AAr?$AAt?$AA?$AA@ 000000000000f6f0     NvramDxe:NvramDxe.obj
+ 0002:00001710       ??_C@_1BK@GEAJJJD@?$AAN?$AAv?$AAr?$AAa?$AAm?$AAM?$AAa?$AAi?$AAl?$AAB?$AAo?$AAx?$AA?$AA@ 000000000000f710     NvramDxe:NvramDxe.obj
+ 0002:00001730       ??_C@_1BK@FLNBLHGF@?$AAA?$AAm?$AAi?$AAP?$AAe?$AAi?$AAV?$AAa?$AAr?$AAS?$AAt?$AAr?$AA?$AA@ 000000000000f730     NvramDxe:NvramDxe.obj
+ 0002:0000174c       ??_C@_13BBDEGPLJ@?$AA?$CK?$AA?$AA@ 000000000000f74c     NvramDxe:NvramDxeCommon.obj
+ 0002:00001750       ??_C@_17PNKKLKMO@?$AAK?$AAE?$AAK?$AA?$AA@ 000000000000f750     NvramDxe:NvramDxeCommon.obj
+ 0002:00001758       ??_C@_15OKGIJJH@?$AAP?$AAK?$AA?$AA@ 000000000000f758     NvramDxe:NvramDxeCommon.obj
+ 0002:00001760       ??_C@_1M@NFPEGKHA@?$AAC?$AAo?$AAn?$AAI?$AAn?$AA?$AA@ 000000000000f760     NvramDxe:NvramDxeCommon.obj
+ 0002:00001770       ??_C@_1O@MJHLOIFA@?$AAC?$AAo?$AAn?$AAO?$AAu?$AAt?$AA?$AA@ 000000000000f770     NvramDxe:NvramDxeCommon.obj
+ 0002:00001780       ??_C@_1DM@KHNCPJJB@?$AAM?$AAe?$AAm?$AAo?$AAr?$AAy?$AAO?$AAv?$AAe?$AAr?$AAw?$AAr?$AAi?$AAt?$AAe?$AAR?$AAe?$AAq?$AAu?$AAe?$AAs?$AAt?$AAC?$AAo?$AAn?$AAt?$AAr?$AAo?$AAl?$AA?$AA@ 000000000000f780     NvramDxe:NvramDxeCommon.obj
+ 0002:000017c0       ??_C@_1CC@GDBFHLFD@?$AAT?$AAl?$AAs?$AAC?$AAa?$AAC?$AAe?$AAr?$AAt?$AAi?$AAf?$AAi?$AAc?$AAa?$AAt?$AAe?$AA?$AA@ 000000000000f7c0     NvramDxe:NvramDxeCommon.obj
+ 0002:000017f0       ??_C@_1CC@EIJJKOPM@?$AAD?$AAe?$AAp?$AAl?$AAo?$AAy?$AAm?$AAe?$AAn?$AAt?$AAM?$AAo?$AAd?$AAe?$AAN?$AAv?$AA?$AA@ 000000000000f7f0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001820       ??_C@_1BK@HNGBAIGL@?$AAV?$AAe?$AAn?$AAd?$AAo?$AAr?$AAK?$AAe?$AAy?$AAs?$AAN?$AAv?$AA?$AA@ 000000000000f820     NvramDxe:NvramDxeCommon.obj
+ 0002:00001840       ??_C@_1BC@LEFECHFE@?$AAA?$AAb?$AAt?$AAS?$AAt?$AAa?$AAt?$AAe?$AA?$AA@ 000000000000f840     NvramDxe:NvramDxeCommon.obj
+ 0002:00001858       ??_C@_1DC@CNBHHLBM@?$AAL?$AAn?$AAv?$AAA?$AAn?$AAy?$AAP?$AAa?$AAs?$AAs?$AAw?$AAo?$AAr?$AAd?$AAP?$AAr?$AAe?$AAs?$AAe?$AAn?$AAt?$AAV?$AAa?$AAr?$AA?$AA@ 000000000000f858     NvramDxe:NvramDxeCommon.obj
+ 0002:00001890       ??_C@_1DM@MELEGDBO@?$AAU?$AAp?$AAd?$AAa?$AAt?$AAe?$AAL?$AAo?$AAg?$AAo?$AAR?$AAo?$AAm?$AAH?$AAo?$AAl?$AAe?$AAS?$AAu?$AAc?$AAc?$AAe?$AAs?$AAs?$AAf?$AAu?$AAl?$AAl?$AAy?$AA?$AA@ 000000000000f890     NvramDxe:NvramDxeCommon.obj
+ 0002:000018d0       ??_C@_1CG@CODGBHBF@?$AAL?$AAe?$AAn?$AAo?$AAv?$AAo?$AAA?$AAs?$AAs?$AAe?$AAt?$AAI?$AAD?$AAB?$AAl?$AAo?$AAc?$AA6?$AA?$AA@ 000000000000f8d0     NvramDxe:NvramDxeCommon.obj
+ 0002:000018f8       ??_C@_1CG@CMGIGFIP@?$AAL?$AAe?$AAn?$AAo?$AAv?$AAo?$AAR?$AAe?$AAc?$AAo?$AAv?$AAe?$AAr?$AAy?$AAF?$AAl?$AAa?$AAg?$AA?$AA@ 000000000000f8f8     NvramDxe:NvramDxeCommon.obj
+ 0002:00001920       ??_C@_1CI@IAGIAGDP@?$AAF?$AAO?$AAR?$AAC?$AAE?$AAD?$AA_?$AAN?$AAE?$AAT?$AAW?$AAO?$AAR?$AAK?$AA_?$AAF?$AAL?$AAA?$AAG?$AA?$AA@ 000000000000f920     NvramDxe:NvramDxeCommon.obj
+ 0002:00001948       ??_C@_1CC@BHEPFBJI@?$AAA?$AAU?$AAT?$AAO?$AAP?$AAI?$AAL?$AAO?$AAT?$AA_?$AAM?$AAA?$AAR?$AAK?$AAE?$AAR?$AA?$AA@ 000000000000f948     NvramDxe:NvramDxeCommon.obj
+ 0002:00001970       ??_C@_1BE@PMKNNMNM@?$AAL?$AAa?$AAn?$AAg?$AAC?$AAo?$AAd?$AAe?$AAs?$AA?$AA@ 000000000000f970     NvramDxe:NvramDxeCommon.obj
+ 0002:00001988       ??_C@_19BALNHBBC@?$AAL?$AAa?$AAn?$AAg?$AA?$AA@ 000000000000f988     NvramDxe:NvramDxeCommon.obj
+ 0002:00001998       ??_C@_1BA@BKONPLFM@?$AAT?$AAi?$AAm?$AAe?$AAo?$AAu?$AAt?$AA?$AA@ 000000000000f998     NvramDxe:NvramDxeCommon.obj
+ 0002:000019a8       ??_C@_1CE@GLBFGNOF@?$AAP?$AAl?$AAa?$AAt?$AAf?$AAo?$AAr?$AAm?$AAL?$AAa?$AAn?$AAg?$AAC?$AAo?$AAd?$AAe?$AAs?$AA?$AA@ 000000000000f9a8     NvramDxe:NvramDxeCommon.obj
+ 0002:000019d0       ??_C@_1BK@GGGENMOA@?$AAP?$AAl?$AAa?$AAt?$AAf?$AAo?$AAr?$AAm?$AAL?$AAa?$AAn?$AAg?$AA?$AA@ 000000000000f9d0     NvramDxe:NvramDxeCommon.obj
+ 0002:000019f0       ??_C@_1O@JOJMCOJC@?$AAE?$AAr?$AAr?$AAO?$AAu?$AAt?$AA?$AA@ 000000000000f9f0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a00       ??_C@_1BC@OBFMLJLI@?$AAC?$AAo?$AAn?$AAI?$AAn?$AAD?$AAe?$AAv?$AA?$AA@ 000000000000fa00     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a18       ??_C@_1BE@INNAKDAF@?$AAC?$AAo?$AAn?$AAO?$AAu?$AAt?$AAD?$AAe?$AAv?$AA?$AA@ 000000000000fa18     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a30       ??_C@_1BE@JFPOEAHF@?$AAE?$AAr?$AAr?$AAO?$AAu?$AAt?$AAD?$AAe?$AAv?$AA?$AA@ 000000000000fa30     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a48       ??_C@_1BE@CHCFCNKI@?$AAB?$AAo?$AAo?$AAt?$AAO?$AAr?$AAd?$AAe?$AAr?$AA?$AA@ 000000000000fa48     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a60       ??_C@_1BC@HGEHGBBD@?$AAB?$AAo?$AAo?$AAt?$AAN?$AAe?$AAx?$AAt?$AA?$AA@ 000000000000fa60     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a78       ??_C@_1BI@LBNGELID@?$AAB?$AAo?$AAo?$AAt?$AAC?$AAu?$AAr?$AAr?$AAe?$AAn?$AAt?$AA?$AA@ 000000000000fa78     NvramDxe:NvramDxeCommon.obj
+ 0002:00001a90       ??_C@_1CE@BKEAGEIL@?$AAB?$AAo?$AAo?$AAt?$AAO?$AAp?$AAt?$AAi?$AAo?$AAn?$AAS?$AAu?$AAp?$AAp?$AAo?$AAr?$AAt?$AA?$AA@ 000000000000fa90     NvramDxe:NvramDxeCommon.obj
+ 0002:00001ab8       ??_C@_1BI@PDMCFEDG@?$AAD?$AAr?$AAi?$AAv?$AAe?$AAr?$AAO?$AAr?$AAd?$AAe?$AAr?$AA?$AA@ 000000000000fab8     NvramDxe:NvramDxeCommon.obj
+ 0002:00001ad0       ??_C@_1BK@CHMLNGLH@?$AAS?$AAy?$AAs?$AAP?$AAr?$AAe?$AAp?$AAO?$AAr?$AAd?$AAe?$AAr?$AA?$AA@ 000000000000fad0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001af0       ??_C@_1CO@MENFEBKM@?$AAO?$AAs?$AAI?$AAn?$AAd?$AAi?$AAc?$AAa?$AAt?$AAi?$AAo?$AAn?$AAs?$AAS?$AAu?$AAp?$AAp?$AAo?$AAr?$AAt?$AAe?$AAd?$AA?$AA@ 000000000000faf0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001b20       ??_C@_1BM@MDLAABPK@?$AAO?$AAs?$AAI?$AAn?$AAd?$AAi?$AAc?$AAa?$AAt?$AAi?$AAo?$AAn?$AAs?$AA?$AA@ 000000000000fb20     NvramDxe:NvramDxeCommon.obj
+ 0002:00001b40       ??_C@_1BE@DFEPFMAE@?$AAS?$AAe?$AAt?$AAu?$AAp?$AAM?$AAo?$AAd?$AAe?$AA?$AA@ 000000000000fb40     NvramDxe:NvramDxeCommon.obj
+ 0002:00001b60       ??_C@_1CC@BAFCPNPB@?$AAS?$AAi?$AAg?$AAn?$AAa?$AAt?$AAu?$AAr?$AAe?$AAS?$AAu?$AAp?$AAp?$AAo?$AAr?$AAt?$AA?$AA@ 000000000000fb60     NvramDxe:NvramDxeCommon.obj
+ 0002:00001b90       ??_C@_1BG@JEGAFCNI@?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AAB?$AAo?$AAo?$AAt?$AA?$AA@ 000000000000fb90     NvramDxe:NvramDxeCommon.obj
+ 0002:00001ba8       ??_C@_1BG@DACLAPBO@?$AAK?$AAE?$AAK?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@ 000000000000fba8     NvramDxe:NvramDxeCommon.obj
+ 0002:00001bc0       ??_C@_1BE@BGOOPGMO@?$AAP?$AAK?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@ 000000000000fbc0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001bd8       ??_C@_1BE@HHMEGGE@?$AAd?$AAb?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@ 000000000000fbd8     NvramDxe:NvramDxeCommon.obj
+ 0002:00001bf0       ??_C@_1BG@GPFEKEP@?$AAd?$AAb?$AAx?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@ 000000000000fbf0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001c08       ??_C@_1BG@BKAMDDEF@?$AAd?$AAb?$AAt?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@ 000000000000fc08     NvramDxe:NvramDxeCommon.obj
+ 0002:00001c20       ??_C@_1BG@OIEIGDIF@?$AAV?$AAe?$AAn?$AAd?$AAo?$AAr?$AAK?$AAe?$AAy?$AAs?$AA?$AA@ 000000000000fc20     NvramDxe:NvramDxeCommon.obj
+ 0002:00001c38       ??_C@_1BG@BEHAIPMA@?$AAd?$AAb?$AAr?$AAD?$AAe?$AAf?$AAa?$AAu?$AAl?$AAt?$AA?$AA@ 000000000000fc38     NvramDxe:NvramDxeCommon.obj
+ 0002:00001c50       ??_C@_1CA@MBBNLPAM@?$AAO?$AAs?$AAR?$AAe?$AAc?$AAo?$AAv?$AAe?$AAr?$AAy?$AAO?$AAr?$AAd?$AAe?$AAr?$AA?$AA@ 000000000000fc50     NvramDxe:NvramDxeCommon.obj
+ 0002:00001c70       ??_C@_1BE@JIICHFBF@?$AAA?$AAu?$AAd?$AAi?$AAt?$AAM?$AAo?$AAd?$AAe?$AA?$AA@ 000000000000fc70     NvramDxe:NvramDxeCommon.obj
+ 0002:00001c90       ??_C@_1BK@FEPBGKIC@?$AAD?$AAe?$AAp?$AAl?$AAo?$AAy?$AAe?$AAd?$AAM?$AAo?$AAd?$AAe?$AA?$AA@ 000000000000fc90     NvramDxe:NvramDxeCommon.obj
+ 0002:00001cb0       ??_C@_1BC@DEGCMEDF@?$AAB?$AAo?$AAo?$AAt?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$AA@ 000000000000fcb0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001cc8       ??_C@_1BG@MOHEKDIO@?$AAD?$AAr?$AAi?$AAv?$AAe?$AAr?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$AA@ 000000000000fcc8     NvramDxe:NvramDxeCommon.obj
+ 0002:00001ce0       ??_C@_1BA@IPANLHEB@?$AAK?$AAe?$AAy?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$AA@ 000000000000fce0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001cf0       ??_C@_1BI@MBBMOIDH@?$AAS?$AAy?$AAs?$AAP?$AAr?$AAe?$AAp?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$AA@ 000000000000fcf0     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d08       ??_C@_1CK@HCBNNKKL@?$AAP?$AAl?$AAa?$AAt?$AAf?$AAo?$AAr?$AAm?$AAR?$AAe?$AAc?$AAo?$AAv?$AAe?$AAr?$AAy?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$CK?$AA?$AA@ 000000000000fd08     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d34       ??_C@_15EMHHCMJI@?$AAd?$AAb?$AA?$AA@ 000000000000fd34     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d40       ??_C@_17CFMLKIPF@?$AAd?$AAb?$AAx?$AA?$AA@ 000000000000fd40     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d48       ??_C@_17GPBNBHEN@?$AAd?$AAb?$AAt?$AA?$AA@ 000000000000fd48     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d50       ??_C@_17EKHGEIJB@?$AAd?$AAb?$AAr?$AA?$AA@ 000000000000fd50     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d58       ??_C@_1BC@NAPILJKH@?$AAB?$AAo?$AAo?$AAt?$AA?$CF?$AA0?$AA4?$AAX?$AA?$AA@ 000000000000fd58     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d70       ??_C@_1BC@IONJEEFP@?$AAH?$AAw?$AAE?$AAr?$AAr?$AAR?$AAe?$AAc?$AA?$AA@ 000000000000fd70     NvramDxe:NvramDxeCommon.obj
+ 0002:00001d90       SetVariableHookList        000000000000fd90     NvramDxe:NvramDxeCommon.obj
+ 0002:00001e60       StdDefaults                000000000000fe60     NvramDxe:NvramRead.obj
+ 0002:00001e78       AmiNvramHobGuid            000000000000fe78     NvramDxe:NvramRead.obj
+ 0002:00001e90       MfgDefaults                000000000000fe90     NvramDxe:NvramRead.obj
+ 0002:00001ea8       AmiDefaultsVariableGuid    000000000000fea8     NvramDxe:NvramRead.obj
+ 0002:00001eb8       ??_C@_0M@LCCONGAO@EFI_SUCCESS?$AA@ 000000000000feb8     AmiDxeLib:StdLibC.obj
+ 0002:00001ec8       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 000000000000fec8     AmiDxeLib:StdLibC.obj
+ 0002:00001f00       ??_C@_1GC@MIJCAPDC@?$AA?$CF?$AA0?$AA8?$AAx?$AA?9?$AA?$CF?$AA0?$AA4?$AAx?$AA?9?$AA?$CF?$AA0?$AA4?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx@ 000000000000ff00     AmiDxeLib:StdLibC.obj
+ 0002:00001f68       ??_C@_1O@PMJNFNEJ@?$AA?$CF?$AAS?$AA?$CI?$AA?$CF?$AAX?$AA?$CJ?$AA?$AA@ 000000000000ff68     AmiDxeLib:StdLibC.obj
+ 0002:00001f78       ??_C@_15MAOEGKJF@?$AA?$CF?$AAS?$AA?$AA@ 000000000000ff78     AmiDxeLib:StdLibC.obj
+ 0002:00001f80       ??_C@_1BG@GKHADFFH@?$AAO?$AAs?$AAR?$AAe?$AAc?$AAo?$AAv?$AAe?$AAr?$AAy?$AA?$AA@ 000000000000ff80     AuthVariable:AuthService.obj
+ 0002:00001f98       ??_C@_1O@IJLMDKJG@?$AA?$CF?$AAs?$AA?$CF?$AA0?$AA4?$AAX?$AA?$AA@ 000000000000ff98     AuthVariable:AuthService.obj
+ 0002:00001fb0       ??_C@_1CA@LPOPLAJF@?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AAB?$AAo?$AAo?$AAt?$AAS?$AAe?$AAt?$AAu?$AAp?$AA?$AA@ 000000000000ffb0     AuthVariable:AuthService.obj
+ 0002:00001fd0       ??_C@_1CK@NJAPBDCC@?$AAL?$AAE?$AAM?$AAM?$AAo?$AAd?$AAi?$AAf?$AAy?$AAD?$AAb?$AAA?$AAc?$AAt?$AAi?$AAo?$AAn?$AAV?$AAa?$AAr?$AA?$AA@ 000000000000ffd0     AuthVariable:AuthService.obj
+ 0002:00002000       AuthVariablePhysicalUserOverrideList 0000000000010000     AuthVariable:AuthService.obj
+ 0002:00002088       ??_C@_1BC@FJNBCDFN@?$AAD?$AAm?$AAi?$AAA?$AAr?$AAr?$AAa?$AAy?$AA?$AA@ 0000000000010088     DmiArrayVarProtect:DmiArrayVarProtect.obj
+ 0002:000020a0       ??_C@_1CE@EJHBGPEE@?$AAA?$AAf?$AAu?$AAd?$AAo?$AAs?$AAC?$AAo?$AAm?$AAm?$AAa?$AAn?$AAd?$AAF?$AAl?$AAa?$AAg?$AA?$AA@ 00000000000100a0     OemFlashSample:OemFlashSample.obj
+ 0002:000020d0       ??_C@_1CK@KBNIJHLA@?$AAR?$AAo?$AAm?$AAH?$AAo?$AAl?$AAe?$AAR?$AAe?$AAp?$AAl?$AAa?$AAc?$AAe?$AAO?$AAA?$AA2?$AAV?$AAa?$AAr?$AA?$AA@ 00000000000100d0     OemFlashSample:OemFlashSample.obj
+ 0002:00002100       ??_C@_1CK@EOBKPMIO@?$AAR?$AAo?$AAm?$AAH?$AAo?$AAl?$AAe?$AAR?$AAe?$AAp?$AAl?$AAa?$AAc?$AAe?$AAO?$AAA?$AA3?$AAV?$AAa?$AAr?$AA?$AA@ 0000000000010100     OemFlashSample:OemFlashSample.obj
+ 0002:00002130       ??_C@_1O@HMIJPCCH@?$AAD?$AAm?$AAi?$AAV?$AAa?$AAr?$AA?$AA@ 0000000000010130     OemFlashSample:OemFlashSample.obj
+ 0002:00002140       OemDataOffset              0000000000010140     OemFlashSample:OemFlashSample.obj
+ 0002:00002210       OemDataSize                0000000000010210     OemFlashSample:OemFlashSample.obj
+ 0002:000022e0       ??_C@_07DNODLGKM@INVALID?$AA@ 00000000000102e0     LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0002:000022e8       ??_C@_08EKNJCINH@INVALID?5?$AA@ 00000000000102e8     LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0002:00002300       ??_C@_1CC@MBCPHBOP@?$AAD?$AAm?$AAi?$AAV?$AAa?$AAr?$AA0?$AA1?$AA0?$AA0?$AA0?$AA1?$AA0?$AA7?$AA0?$AA0?$AA?$AA@ 0000000000010300     LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0002:00002330       ??_C@_1CC@IDAKHGJC@?$AAD?$AAm?$AAi?$AAV?$AAa?$AAr?$AA0?$AA1?$AA0?$AA0?$AA0?$AA1?$AA0?$AA5?$AA0?$AA0?$AA?$AA@ 0000000000010330     LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0002:00002360       ??_C@_1BI@NBOLOPJA@?$AAA?$AAM?$AAI?$AAT?$AAS?$AAE?$AAS?$AAe?$AAt?$AAu?$AAp?$AA?$AA@ 0000000000010360     LnvPasswordUpdateHook:LnvPasswordUpdateHook.obj
+ 0002:00002380       ??_C@_1BO@MMGLFKDO@?$AAL?$AAn?$AAv?$AAO?$AAe?$AAm?$AAL?$AAo?$AAg?$AAo?$AAD?$AAa?$AAt?$AAa?$AA?$AA@ 0000000000010380     LEMDrawQuietBootLogoLib:LEMDrawQuietBootLogoLib.obj
+ 0002:000023a0       ??_C@_1BG@KHIILAAL@?$AAL?$AAn?$AAv?$AAS?$AAe?$AAc?$AAD?$AAa?$AAt?$AAa?$AA?$AA@ 00000000000103a0     LEMDrawQuietBootLogoLib:LEMDrawQuietBootLogoLib.obj
+ 0002:000023b8       ??_C@_1CC@NCCPJGKI@?$AAD?$AAm?$AAi?$AAV?$AAa?$AAr?$AA0?$AAb?$AAX?$AAX?$AAX?$AAX?$AA0?$AA8?$AA0?$AA0?$AA?$AA@ 00000000000103b8     DmiEditBypass:DmiEditBypass.obj
+ 0002:000023e0       ??_C@_1CC@BOIFJGDG@?$AAD?$AAm?$AAi?$AAV?$AAa?$AAr?$AA0?$AAb?$AAX?$AAX?$AAX?$AAX?$AA0?$AA9?$AA0?$AA0?$AA?$AA@ 00000000000103e0     DmiEditBypass:DmiEditBypass.obj
+ 0002:00002408       ??_C@_1CC@EHJMGDN@?$AAD?$AAm?$AAi?$AAV?$AAa?$AAr?$AA0?$AAB?$AAX?$AAX?$AAX?$AAX?$AA0?$AA9?$AA0?$AA0?$AA?$AA@ 0000000000010408     DmiEditBypass:DmiEditBypass.obj
+ 0002:00002430       gOemDmiEditBypassVarName   0000000000010430     DmiEditBypass:DmiEditBypass.obj
+ 0002:00002440       ??_C@_1BK@MMMMECHI@?$AAL?$AAa?$AAs?$AAt?$AAC?$AAh?$AAe?$AAc?$AAk?$AAS?$AAu?$AAm?$AA?$AA@ 0000000000010440     SetupCheckSumHook:SetupCheckSumHook.obj
+ 0002:00002460       ??_C@_1DG@MFCNICED@?$AAR?$AAo?$AAm?$AAH?$AAo?$AAl?$AAe?$AAR?$AAe?$AAp?$AAl?$AAa?$AAc?$AAe?$AAO?$AAA?$AA2?$AAB?$AAa?$AAc?$AAk?$AAu?$AAp?$AAV?$AAa?$AAr?$AA?$AA@ 0000000000010460     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0002:00002498       ??_C@_1CM@FONLFGIF@?$AAR?$AAo?$AAm?$AAH?$AAo?$AAl?$AAe?$AAR?$AAe?$AAp?$AAl?$AAa?$AAc?$AAe?$AAL?$AAo?$AAg?$AAo?$AAV?$AAa?$AAr?$AA?$AA@ 0000000000010498     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0002:000024c8       ??_C@_1BI@OCJMOEFC@?$AAR?$AAt?$AAc?$AAW?$AAa?$AAk?$AAe?$AAD?$AAa?$AAt?$AAa?$AA?$AA@ 00000000000104c8     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0002:000024e0       ??_C@_1CA@BCMJNMNL@?$AAN?$AAe?$AAt?$AAw?$AAo?$AAr?$AAk?$AAS?$AAt?$AAa?$AAc?$AAk?$AAV?$AAa?$AAr?$AA?$AA@ 00000000000104e0     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0002:00002500       ??_C@_1BG@LLAOJLM@?$AAU?$AAs?$AAb?$AAS?$AAu?$AAp?$AAp?$AAo?$AAr?$AAt?$AA?$AA@ 0000000000010500     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0002:00002520       ??_C@_1CG@JGKAEBEN@?$AAC?$AAo?$AAm?$AAp?$AAu?$AAt?$AAr?$AAa?$AAc?$AAe?$AAD?$AAa?$AAt?$AAa?$AAF?$AAl?$AAa?$AAg?$AA?$AA@ 0000000000010520     SyncCptVariable:SyncCptVariable.obj
+ 0002:00002550       ??_C@_1BI@JHMAHOHA@?$AAC?$AAp?$AAt?$AAG?$AAe?$AAt?$AAS?$AAt?$AAa?$AAt?$AAe?$AA?$AA@ 0000000000010550     SyncCptVariable:SyncCptVariable.obj
+ 0002:00002568       ??_C@_07PBILKAFL@Success?$AA@ 0000000000010568     BasePrintLib:PrintLibInternal.obj
+ 0002:00002570       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 0000000000010570     BasePrintLib:PrintLibInternal.obj
+ 0002:00002588       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 0000000000010588     BasePrintLib:PrintLibInternal.obj
+ 0002:000025a0       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 00000000000105a0     BasePrintLib:PrintLibInternal.obj
+ 0002:000025b8       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 00000000000105b8     BasePrintLib:PrintLibInternal.obj
+ 0002:000025d8       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 00000000000105d8     BasePrintLib:PrintLibInternal.obj
+ 0002:000025f0       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 00000000000105f0     BasePrintLib:PrintLibInternal.obj
+ 0002:00002600       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 0000000000010600     BasePrintLib:PrintLibInternal.obj
+ 0002:00002618       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 0000000000010618     BasePrintLib:PrintLibInternal.obj
+ 0002:00002628       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 0000000000010628     BasePrintLib:PrintLibInternal.obj
+ 0002:00002638       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 0000000000010638     BasePrintLib:PrintLibInternal.obj
+ 0002:00002650       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 0000000000010650     BasePrintLib:PrintLibInternal.obj
+ 0002:00002660       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 0000000000010660     BasePrintLib:PrintLibInternal.obj
+ 0002:00002670       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 0000000000010670     BasePrintLib:PrintLibInternal.obj
+ 0002:00002680       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 0000000000010680     BasePrintLib:PrintLibInternal.obj
+ 0002:00002698       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 0000000000010698     BasePrintLib:PrintLibInternal.obj
+ 0002:000026a8       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 00000000000106a8     BasePrintLib:PrintLibInternal.obj
+ 0002:000026b8       ??_C@_08KEGAJDNN@No?5Media?$AA@ 00000000000106b8     BasePrintLib:PrintLibInternal.obj
+ 0002:000026c8       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 00000000000106c8     BasePrintLib:PrintLibInternal.obj
+ 0002:000026d8       ??_C@_09CFCBFJND@Not?5Found?$AA@ 00000000000106d8     BasePrintLib:PrintLibInternal.obj
+ 0002:000026e8       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 00000000000106e8     BasePrintLib:PrintLibInternal.obj
+ 0002:000026f8       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 00000000000106f8     BasePrintLib:PrintLibInternal.obj
+ 0002:00002708       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 0000000000010708     BasePrintLib:PrintLibInternal.obj
+ 0002:00002718       ??_C@_08PAFJCNGP@Time?5out?$AA@ 0000000000010718     BasePrintLib:PrintLibInternal.obj
+ 0002:00002728       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 0000000000010728     BasePrintLib:PrintLibInternal.obj
+ 0002:00002738       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 0000000000010738     BasePrintLib:PrintLibInternal.obj
+ 0002:00002748       ??_C@_07LCKDCBKK@Aborted?$AA@ 0000000000010748     BasePrintLib:PrintLibInternal.obj
+ 0002:00002750       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 0000000000010750     BasePrintLib:PrintLibInternal.obj
+ 0002:00002760       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 0000000000010760     BasePrintLib:PrintLibInternal.obj
+ 0002:00002770       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 0000000000010770     BasePrintLib:PrintLibInternal.obj
+ 0002:00002780       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 0000000000010780     BasePrintLib:PrintLibInternal.obj
+ 0002:00002798       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 0000000000010798     BasePrintLib:PrintLibInternal.obj
+ 0002:000027b0       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 00000000000107b0     BasePrintLib:PrintLibInternal.obj
+ 0002:000027c0       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 00000000000107c0     BasePrintLib:PrintLibInternal.obj
+ 0002:000027d0       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 00000000000107d0     BasePrintLib:PrintLibInternal.obj
+ 0002:000027e0       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 00000000000107e0     BasePrintLib:PrintLibInternal.obj
+ 0002:000027f0       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 00000000000107f0     BasePrintLib:PrintLibInternal.obj
+ 0002:00002800       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 0000000000010800     BasePrintLib:PrintLibInternal.obj
+ 0002:00002818       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 0000000000010818     BasePrintLib:PrintLibInternal.obj
+ 0002:00002830       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 0000000000010830     BasePrintLib:PrintLibInternal.obj
+ 0002:00002840       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 0000000000010840     BasePrintLib:PrintLibInternal.obj
+ 0002:00002850       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 0000000000010850     BasePrintLib:PrintLibInternal.obj
+ 0002:00002860       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 0000000000010860     BasePrintLib:PrintLibInternal.obj
+ 0002:0000287c       ??_C@_04JIMNDDED@?$CF08X?$AA@ 000000000001087c     BasePrintLib:PrintLibInternal.obj
+ 0002:00002884       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 0000000000010884     BasePrintLib:PrintLibInternal.obj
+ 0002:00002888       ??_C@_01LIIJDEN@?$AN?$AA@  0000000000010888     BasePrintLib:PrintLibInternal.obj
+ 0002:00002890       mStatusString              0000000000010890     BasePrintLib:PrintLibInternal.obj
+ 0002:000029d0       mHexStr                    00000000000109d0     BasePrintLib:PrintLibInternal.obj
+ 0002:00002b50       ??_C@_1BK@INFDPLMG@?$AAS?$AAy?$AAs?$AAt?$AAe?$AAm?$AAA?$AAc?$AAc?$AAe?$AAs?$AAs?$AA?$AA@ 0000000000010b50     AuthVariableLink:AuthVariableLink.obj
+ 0002:00002b70       ??_C@_1DO@ICJGJMGA@?$AAL?$AAe?$AAn?$AAo?$AAv?$AAo?$AAM?$AAa?$AAi?$AAl?$AAB?$AAo?$AAx?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AAB?$AAo?$AAo?$AAt?$AAM?$AAo?$AAd?$AAe?$AAV?$AAa?$AAr?$AA?$AA@ 0000000000010b70     AuthVariableLink:AuthVariableLink.obj
+ 0002:00002bb0       ??_C@_1EK@POMGDGCO@?$AAL?$AAe?$AAn?$AAo?$AAv?$AAo?$AAA?$AAf?$AAt?$AAe?$AAr?$AAF?$AAl?$AAa?$AAs?$AAh?$AAS?$AAe?$AAt?$AAS?$AAe?$AAc?$AAu?$AAr?$AAe?$AAB?$AAo?$AAo?$AAt?$AAM?$AAo?$AAd@ 0000000000010bb0     AuthVariableLink:AuthVariableLink.obj
+ 0002:00002c20       GetVariableSmmActive       0000000000010c20     NvramDxe:NvramDxe.obj
+ 0002:00002c21       NoAuthWriteAccess          0000000000010c21     NvramDxe:NvramDxe.obj
+ 0002:00002c24       CounterLo                  0000000000010c24     NvramDxe:NvramDxe.obj
+ 0002:00002c28       NvramCs                    0000000000010c28     NvramDxe:NvramDxe.obj
+ 0002:00002c30       CounterHi                  0000000000010c30     NvramDxe:NvramDxe.obj
+ 0002:00002c34       NvramSmmIsActive           0000000000010c34     NvramDxe:NvramDxe.obj
+ 0002:00002c38       SmmCommProtocol            0000000000010c38     NvramDxe:NvramSmmWrapper.obj
+ 0002:00002c40       NvramSmmCommunicationBufferPhysicalAddress 0000000000010c40     NvramDxe:NvramSmmWrapper.obj
+ 0002:00002c48       NvramSmmCommunicationBuffer 0000000000010c48     NvramDxe:NvramSmmWrapper.obj
+ 0002:00002c50       MaxMessageLength           0000000000010c50     NvramDxe:NvramSmmWrapper.obj
+ 0002:00002c58       NvramSmmCommunicationBufferSize 0000000000010c58     NvramDxe:NvramSmmWrapper.obj
+ 0002:00002c60       CommunicationHeaderSize    0000000000010c60     NvramDxe:NvramSmmWrapper.obj
+ 0002:00002c68       SmmLocked                  0000000000010c68     NvramDxe:NvramDxeCommon.obj
+ 0002:00002c70       UpdataHandlerSourceStore   0000000000010c70     NvramDxe:NvramDxeCommon.obj
+ 0002:00002c78       GetNextVarNameHookList     0000000000010c78     NvramDxe:NvramDxeCommon.obj
+ 0002:00002c80       VarIndexPtr                0000000000010c80     NvramDxe:NvramDxeCommon.obj
+ 0002:00002c88       NvramDriverAllocationMask  0000000000010c88     NvramDxe:NvramDxeCommon.obj
+ 0002:00002c90       AfterSetVariableHookList   0000000000010c90     NvramDxe:NvramDxeCommon.obj
+ 0002:00002c98       gDescriptor                0000000000010c98     NvramDxe:NvramDxeCommon.obj
+ 0002:00002cd0       GetVariableHookList        0000000000010cd0     NvramDxe:NvramDxeCommon.obj
+ 0002:00002cd8       gNvramLockVarBuffer        0000000000010cd8     NvramDxe:NvramDxeCommon.obj
+ 0002:00002ce0       UpdateHandlerDestinationStore 0000000000010ce0     NvramDxe:NvramDxeCommon.obj
+ 0002:00002ce8       gST                        0000000000010ce8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00002cf0       gBS                        0000000000010cf0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00002cf8       gRT                        0000000000010cf8     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00002d28       mHobList                   0000000000010d28     DxeHobLib:HobLib.obj
+ 0002:00002d30       mHaveExitedBootServices    0000000000010d30     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0002:00002d38       mReportStatusCodeLibStatusCodeProtocol 0000000000010d38     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0002:00002d40       pBS                        0000000000010d40     AmiDxeLib:EfiLib.obj
+ 0002:00002d48       pRS                        0000000000010d48     AmiDxeLib:EfiLib.obj
+ 0002:00002d50       pST                        0000000000010d50     AmiDxeLib:EfiLib.obj
+ 0002:00002d88       pSmst                      0000000000010d88     AmiDxeLib:EfiLib.obj
+ 0002:00002da0       mVirtualAddressChangeEvent 0000000000010da0     AmiCryptLibRun:CryptLibInitRun.obj
+ 0002:00002de0       gDS                        0000000000010de0     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:00002df0       mDigitalSigProtocol        0000000000010df0     AuthVariable:AuthService.obj
+ 0002:00002e20       PublicKeyHashArray         0000000000010e20     <common>
+ 0002:00002e40       gEfiVariableWriteArchNotifyReg 0000000000010e40     <common>
+ 0002:00002e48       mOrigHpetGeneralConfigRegister 0000000000010e48     <common>
+ 0002:00002e50       mReportStatusCodeLibVirtualAddressChangeEvent 0000000000010e50     <common>
+ 0002:00002e58       mReportStatusCodeLibExitBootServicesEvent 0000000000010e58     <common>
+ 0002:00002e60       mEfiVirtualNotifyEvent     0000000000010e60     <common>
+ 0002:00002e68       mInternalRT                0000000000010e68     <common>
+ 0002:00002e70       mEfiExitBootServicesEvent  0000000000010e70     <common>
+ 0002:00002e80       VarIndex                   0000000000010e80     <common>
+ 0002:00003140       HybridInterface            0000000000011140     <common>
+ 0002:000031c0       VarStoreInfo               00000000000111c0     <common>
+ 0002:000034c0       UpdateInfo                 00000000000114c0     <common>
+ 0002:000034c4       NvramMemoryType            00000000000114c4     <common>
+
+ entry point at        0001:000001c0
+
+ Static symbols
+
+ 0001:0000003a       InternalMemCopyMem.0       000000000000103a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000004a       @CopyBackward              000000000000104a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000053       @CopyBytes                 0000000000001053     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000135       AsmCpuidEx.0               0000000000001135     BaseLib:CpuIdEx.obj
+ 0001:0000013c       AsmCpuidEx.1               000000000000113c     BaseLib:CpuIdEx.obj
+ 0001:00000143       AsmCpuidEx.2               0000000000001143     BaseLib:CpuIdEx.obj
+ 0001:0000014c       AsmCpuidEx.3               000000000000114c     BaseLib:CpuIdEx.obj
+ 0001:0000015f       AsmCpuid.0                 000000000000115f     BaseLib:CpuId.obj
+ 0001:00000164       AsmCpuid.1                 0000000000001164     BaseLib:CpuId.obj
+ 0001:0000016b       AsmCpuid.2                 000000000000116b     BaseLib:CpuId.obj
+ 0001:00000174       AsmCpuid.3                 0000000000001174     BaseLib:CpuId.obj
+ 0001:00007820       AmiLibExitBs               0000000000008820 f   AmiDxeLib:EfiLib.obj
+ 0001:0000785c       AmiLibGoVirtual            000000000000885c f   AmiDxeLib:EfiLib.obj
+ 0001:0000c844       sha256_compress            000000000000d844 f   AmiCryptLibRun:sha256.obj
+ 0001:0000cd10       $$000000                   000000000000dd10     AmiDxeLib:GetCpuTimer.obj
+ 0001:0000cd20       $$000000                   000000000000dd20     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:0000cd60       $$000000                   000000000000dd60     AmiDxeLib:MemSet.obj
+ 0001:0000cdc0       $$000000                   000000000000ddc0     AmiDxeLib:MemCpy.obj
+ 0002:00000278       ?SetupVariableGuid@?1??DxeNvramDataCompatiblityChecker@@9@9 000000000000e278     NvramDxe:NvramDxe.obj
+ 0002:000002f0       ?SetupDefaultsFfsGuid@?2??NvResetConfiguration@@9@9 000000000000e2f0     NvramDxe:NvramDxeCommon.obj
+ 0002:00000890       gLocalEfiStatusCodeRuntimeProtocolGuid 000000000000e890     AmiDxeLib:EfiLib.obj
+ 0002:000008a0       gLocalEfiSmmStatusCodeProtocolGuid 000000000000e8a0     AmiDxeLib:EfiLib.obj
+ 0002:00000d50       gEfiTime                   000000000000ed50     AmiCryptLibRun:TimeWrapper.obj
+ 0002:00000d68       gCriticalSection           000000000000ed68     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00000d70       gCacheVariableHobGuid      000000000000ed70     SetCachedVariableLib:SetCachedVariable.obj
+ 0002:00000d80       mSignatureSupport          000000000000ed80     AuthVariable:AuthService.obj
+ 0002:00000e28       mTransitionMode            000000000000ee28     AuthVariable:AuthService.obj
+ 0002:00000e2c       mSecureBootSetup           000000000000ee2c     AuthVariable:AuthService.obj
+ 0002:00000e38       gSecureSetupGuid           000000000000ee38     AuthVariable:AuthService.obj
+ 0002:000014a8       ?BootMode@?1??DmiEditBypassSetVariableHook@@9@9 000000000000f4a8     DmiEditBypass:DmiEditBypass.obj
+ 0002:00001610       ?mSignatureSupport@?1??AmiValidateSignatureList@@9@9 000000000000f610     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0002:000016a0       ?SystemAccessGuid@?1??PhysicalUserPresent@@9@9 000000000000f6a0     AuthVariableLink:AuthVariableLink.obj
+ 0002:00001d84       NvramSignature             000000000000fd84     NvramDxe:NvramDxeCommon.obj
+ 0002:00001df0       ?HybridInterfaceTemplate@?1??InitHybridInterface@@9@9 000000000000fdf0     NvramDxe:NvramDxeCommon.obj
+ 0002:00002030       ReservedReadOnlyVarNameList 0000000000010030     AuthVariable:AuthService.obj
+ 0002:000029e0       CumulativeDays             00000000000109e0     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0002:00002a50       K                          0000000000010a50     AmiCryptLibRun:sha256.obj
+ 0002:00002c69       Runtime                    0000000000010c69     NvramDxe:NvramDxeCommon.obj
+ 0002:00002d00       gRuntimeAmiDebugLibRT      0000000000010d00     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0002:00002d08       RuntimeAmiDebugLibExitBootServicesEvent 0000000000010d08     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0002:00002d10       RuntimeAmiDebugLibVirtualAddressChangeEvent 0000000000010d10     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0002:00002d18       gRuntimeAmiDebugLibBS      0000000000010d18     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0002:00002d20       AmiDebugServiceProtocol    0000000000010d20     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0002:00002d58       NumberOfExitBsCallbacks    0000000000010d58     AmiDxeLib:EfiLib.obj
+ 0002:00002d5c       IsInSmm                    0000000000010d5c     AmiDxeLib:EfiLib.obj
+ 0002:00002d60       StatusCodeSmmPtr           0000000000010d60     AmiDxeLib:EfiLib.obj
+ 0002:00002d68       NumberOfGoVirtualCallbacks 0000000000010d68     AmiDxeLib:EfiLib.obj
+ 0002:00002d6c       IsAtRuntime                0000000000010d6c     AmiDxeLib:EfiLib.obj
+ 0002:00002d70       AmiDebugServiceProtocolSmmPtr 0000000000010d70     AmiDxeLib:EfiLib.obj
+ 0002:00002d78       StatusCodePtr              0000000000010d78     AmiDxeLib:EfiLib.obj
+ 0002:00002d80       LibTempCopyOfpRs           0000000000010d80     AmiDxeLib:EfiLib.obj
+ 0002:00002d90       AmiDebugServiceProtocol    0000000000010d90     AmiDxeLib:EfiLib.obj
+ 0002:00002d98       gDstAddress                0000000000010d98     AmiCryptLibRun:CryptLibInitRun.obj
+ 0002:00002da8       gHeapSize                  0000000000010da8     AmiCryptLibRun:CryptLibInitRun.obj
+ 0002:00002db0       mRtHpetLibVirtualAddressChangeEvent 0000000000010db0     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002db8       mInRunTime                 0000000000010db8     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002dc0       mRtHpetLibExitBootServiceEvent 0000000000010dc0     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002dc8       mInSmm                     0000000000010dc8     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002dd0       gCriticalSectionPtr        0000000000010dd0     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002dd8       mSmmBase2                  0000000000010dd8     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002de8       ?bSigProtoVirtual@?1??AuthServiceVirtualFixup@@9@9 0000000000010de8     AuthVariable:AuthService.obj
+ 0002:00002df8       ?RomHoleReplacementProtocol@?1??DmiEditBypassSetVariableHook@@9@9 0000000000010df8     DmiEditBypass:DmiEditBypass.obj
+ 0002:00002e00       ?HadBeenCame@?1??SbLib_GetSmiState@@9@9 0000000000010e00     AmiSbMiscLib:AmiSbMiscLib.obj
+ 0002:00002e01       ?OriginalSmiState@?1??SbLib_GetSmiState@@9@9 0000000000010e01     AmiSbMiscLib:AmiSbMiscLib.obj
+ 0002:00002e08       mSmst                      0000000000010e08     AmiCriticalSectionCompatLib:SbCriticalSectionLib.obj
+ 0002:00002e10       mVendorKeyState            0000000000010e10     AuthVariable:AuthService.obj
+ 0002:00002e14       mSecureBootMode            0000000000010e14     AuthVariable:AuthService.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000012000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000001200c     NvramDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessLibraryDestructorList 0000000000012018     NvramDxe:AutoGen.obj
+ 0003:00000024       $pdata$DxeNvramDataCompatiblityChecker 0000000000012024     NvramDxe:NvramDxe.obj
+ 0003:00000030       $pdata$NvramAllocatePages  0000000000012030     NvramDxe:NvramDxe.obj
+ 0003:0000003c       $pdata$ReenumerateVarStore 000000000001203c     NvramDxe:NvramDxe.obj
+ 0003:00000048       $pdata$DxeGetVariableSafe  0000000000012048     NvramDxe:NvramDxe.obj
+ 0003:00000054       $pdata$DxeGetNextVariableNameSafe 0000000000012054     NvramDxe:NvramDxe.obj
+ 0003:00000060       $pdata$DxeSetVariableSafe  0000000000012060     NvramDxe:NvramDxe.obj
+ 0003:0000006c       $pdata$QueryVariableInfoWrapper 000000000001206c     NvramDxe:NvramDxe.obj
+ 0003:00000078       $pdata$RequestToLockWrapper 0000000000012078     NvramDxe:NvramDxe.obj
+ 0003:00000084       $pdata$GetNextHighMonotonicCount 0000000000012084     NvramDxe:NvramDxe.obj
+ 0003:00000090       $pdata$VarExitBS           0000000000012090     NvramDxe:NvramDxe.obj
+ 0003:0000009c       $pdata$VarVirtAddressChange 000000000001209c     NvramDxe:NvramDxe.obj
+ 0003:000000a8       $pdata$NvRamInit           00000000000120a8     NvramDxe:NvramDxe.obj
+ 0003:000000b4       $pdata$ActivateSmmWrapper  00000000000120b4     NvramDxe:NvramSmmWrapper.obj
+ 0003:000000c0       $pdata$Communicate         00000000000120c0     NvramDxe:NvramSmmWrapper.obj
+ 0003:000000cc       $pdata$DxeGetVariableSmmWrapper 00000000000120cc     NvramDxe:NvramSmmWrapper.obj
+ 0003:000000d8       $pdata$DxeGetNextVariableNameSmmWrapper 00000000000120d8     NvramDxe:NvramSmmWrapper.obj
+ 0003:000000e4       $pdata$DxeSetVariableSmmWrapper 00000000000120e4     NvramDxe:NvramSmmWrapper.obj
+ 0003:000000f0       $pdata$NvramSmmWrapperSwitchToBootTimeHandler 00000000000120f0     NvramDxe:NvramSmmWrapper.obj
+ 0003:000000fc       $pdata$NvramSmiDxeEntry    00000000000120fc     NvramDxe:NvramSmmWrapper.obj
+ 0003:00000108       $pdata$MemBeginGarbageCollection 0000000000012108     NvramDxe:NvramDxeCommon.obj
+ 0003:00000114       $pdata$MemErase            0000000000012114     NvramDxe:NvramDxeCommon.obj
+ 0003:00000120       $pdata$MemProgram          0000000000012120     NvramDxe:NvramDxeCommon.obj
+ 0003:0000012c       $pdata$NvProgram           000000000001212c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000138       $pdata$NvErase             0000000000012138     NvramDxe:NvramDxeCommon.obj
+ 0003:00000144       $pdata$HybridEnableWrites  0000000000012144     NvramDxe:NvramDxeCommon.obj
+ 0003:00000150       $pdata$HybridDisableWrites 0000000000012150     NvramDxe:NvramDxeCommon.obj
+ 0003:0000015c       $pdata$HybridErase         000000000001215c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000168       $pdata$HybridProgram       0000000000012168     NvramDxe:NvramDxeCommon.obj
+ 0003:00000174       $pdata$HybridInterfaceVirtualFixup 0000000000012174     NvramDxe:NvramDxeCommon.obj
+ 0003:00000180       $pdata$ReadNvramStoreState 0000000000012180     NvramDxe:NvramDxeCommon.obj
+ 0003:0000018c       $pdata$HybridInterfaceCheckStore 000000000001218c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000198       $pdata$HybridInterfaceReinitialize 0000000000012198     NvramDxe:NvramDxeCommon.obj
+ 0003:000001a4       $pdata$IndexFindVariableEntry 00000000000121a4     NvramDxe:NvramDxeCommon.obj
+ 0003:000001b0       $pdata$IndexAddVariable    00000000000121b0     NvramDxe:NvramDxeCommon.obj
+ 0003:000001bc       $pdata$IndexUpdateVariable 00000000000121bc     NvramDxe:NvramDxeCommon.obj
+ 0003:000001c8       $pdata$IndexDeleteVariableEntry 00000000000121c8     NvramDxe:NvramDxeCommon.obj
+ 0003:000001d4       $pdata$UpdateIndexAfterVariableDeletion 00000000000121d4     NvramDxe:NvramDxeCommon.obj
+ 0003:000001e0       $pdata$IndexReset          00000000000121e0     NvramDxe:NvramDxeCommon.obj
+ 0003:000001ec       $pdata$FindVariableGetSetRecords 00000000000121ec     NvramDxe:NvramDxeCommon.obj
+ 0003:000001f8       $pdata$RecoverFromFlashUpdateFailure 00000000000121f8     NvramDxe:NvramDxeCommon.obj
+ 0003:00000204       $pdata$GetVarAuthExtFlags  0000000000012204     NvramDxe:NvramDxeCommon.obj
+ 0003:00000210       $pdata$CreateVariableEx    0000000000012210     NvramDxe:NvramDxeCommon.obj
+ 0003:0000021c       $pdata$UpdateVariable      000000000001221c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000228       $pdata$CopyVariable        0000000000012228     NvramDxe:NvramDxeCommon.obj
+ 0003:00000234       $pdata$VarInSdlList        0000000000012234     NvramDxe:NvramDxeCommon.obj
+ 0003:00000240       $pdata$VarNotInStdVarList  0000000000012240     NvramDxe:NvramDxeCommon.obj
+ 0003:0000024c       $pdata$VarNotInEfiGlobalVarList 000000000001224c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000258       $pdata$DispatchFilterFunctionList 0000000000012258     NvramDxe:NvramDxeCommon.obj
+ 0003:00000264       $pdata$IsDefaultVarStoreVariable 0000000000012264     NvramDxe:NvramDxeCommon.obj
+ 0003:00000270       $pdata$NvramResetFilter    0000000000012270     NvramDxe:NvramDxeCommon.obj
+ 0003:0000027c       $pdata$KeepVarsWithDefaults 000000000001227c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000288       $pdata$UpdateHandlerGetVariable 0000000000012288     NvramDxe:NvramDxeCommon.obj
+ 0003:00000294       $pdata$DispatchStoreCopyHandlerList 0000000000012294     NvramDxe:NvramDxeCommon.obj
+ 0003:000002a0       $pdata$CopyBootOptions     00000000000122a0     NvramDxe:NvramDxeCommon.obj
+ 0003:000002ac       $pdata$CopyVariables       00000000000122ac     NvramDxe:NvramDxeCommon.obj
+ 0003:000002b8       $pdata$CopyVarStoreToMemStore 00000000000122b8     NvramDxe:NvramDxeCommon.obj
+ 0003:000002c4       $pdata$GetFfsFileStateAddressAndValue 00000000000122c4     NvramDxe:NvramDxeCommon.obj
+ 0003:000002d0       $pdata$CheckTheHeader      00000000000122d0     NvramDxe:NvramDxeCommon.obj
+ 0003:000002dc       $pdata$BeginGarbageCollection 00000000000122dc     NvramDxe:NvramDxeCommon.obj
+ 0003:000002e8       $pdata$EndGarbageCollection 00000000000122e8     NvramDxe:NvramDxeCommon.obj
+ 0003:000002f4       $pdata$UpdateVarstore      00000000000122f4     NvramDxe:NvramDxeCommon.obj
+ 0003:00000300       $pdata$NvResetConfiguration 0000000000012300     NvramDxe:NvramDxeCommon.obj
+ 0003:0000030c       $pdata$IsStoreOk           000000000001230c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000318       $pdata$CheckStore          0000000000012318     NvramDxe:NvramDxeCommon.obj
+ 0003:00000324       $pdata$DxeGetVariable      0000000000012324     NvramDxe:NvramDxeCommon.obj
+ 0003:00000330       $pdata$CheckOnSetVariable  0000000000012330     NvramDxe:NvramDxeCommon.obj
+ 0003:0000033c       $pdata$ValidateDefaultVarStoreVariable 000000000001233c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000348       $pdata$DxeSetVariable      0000000000012348     NvramDxe:NvramDxeCommon.obj
+ 0003:00000354       $pdata$DxeGetVariableWrapper 0000000000012354     NvramDxe:NvramDxeCommon.obj
+ 0003:00000360       $pdata$DxeGetNextVariableNameWrapper 0000000000012360     NvramDxe:NvramDxeCommon.obj
+ 0003:0000036c       $pdata$CheckLockedVarList  000000000001236c     NvramDxe:NvramDxeCommon.obj
+ 0003:00000378       $pdata$DxeSetVariableWrapper 0000000000012378     NvramDxe:NvramDxeCommon.obj
+ 0003:00000384       $pdata$InitTmpVolatileStore 0000000000012384     NvramDxe:NvramDxeCommon.obj
+ 0003:00000390       $pdata$EnumerateStore      0000000000012390     NvramDxe:NvramDxeCommon.obj
+ 0003:0000039c       $pdata$UpdateNestedVarstores 000000000001239c     NvramDxe:NvramDxeCommon.obj
+ 0003:000003a8       $pdata$VarStoreDiscovery   00000000000123a8     NvramDxe:NvramDxeCommon.obj
+ 0003:000003b4       $pdata$QueryVariableInfo   00000000000123b4     NvramDxe:NvramDxeCommon.obj
+ 0003:000003c0       $pdata$InitNonVolatileVarStore 00000000000123c0     NvramDxe:NvramDxeCommon.obj
+ 0003:000003cc       $pdata$NvramInitialize     00000000000123cc     NvramDxe:NvramDxeCommon.obj
+ 0003:000003d8       $pdata$NvGetDataNvar       00000000000123d8     NvramDxe:NvramRead.obj
+ 0003:000003e4       $pdata$NvGetData           00000000000123e4     NvramDxe:NvramRead.obj
+ 0003:000003f0       $pdata$NvIsVariable        00000000000123f0     NvramDxe:NvramRead.obj
+ 0003:000003fc       $pdata$NvGetNextNvar       00000000000123fc     NvramDxe:NvramRead.obj
+ 0003:00000408       $pdata$NvGetNextValid      0000000000012408     NvramDxe:NvramRead.obj
+ 0003:00000414       $pdata$NvGetFirstValid     0000000000012414     NvramDxe:NvramRead.obj
+ 0003:00000420       $pdata$NvarEqNvar          0000000000012420     NvramDxe:NvramRead.obj
+ 0003:0000042c       $pdata$NvVarEq             000000000001242c     NvramDxe:NvramRead.obj
+ 0003:00000438       $pdata$NvFindVariable      0000000000012438     NvramDxe:NvramRead.obj
+ 0003:00000444       $pdata$NvGetVariableFromNvar 0000000000012444     NvramDxe:NvramRead.obj
+ 0003:00000450       $pdata$NvGetVariable       0000000000012450     NvramDxe:NvramRead.obj
+ 0003:0000045c       $pdata$NvGetValidNameFromNvar 000000000001245c     NvramDxe:NvramRead.obj
+ 0003:00000468       $pdata$NvGetNextVariableNvar 0000000000012468     NvramDxe:NvramRead.obj
+ 0003:00000474       $pdata$NvGetNextVariableName 0000000000012474     NvramDxe:NvramRead.obj
+ 0003:00000480       $pdata$NvResetInfoBuffer   0000000000012480     NvramDxe:NvramRead.obj
+ 0003:0000048c       $pdata$NvGetDefaultsInfo   000000000001248c     NvramDxe:NvramRead.obj
+ 0003:00000498       $pdata$NvGetVariable2      0000000000012498     NvramDxe:NvramRead.obj
+ 0003:000004a4       $pdata$NvGetNextVariableName2 00000000000124a4     NvramDxe:NvramRead.obj
+ 0003:000004b0       $pdata$GetNvramFfsFileState 00000000000124b0     NvramDxe:NvramRead.obj
+ 0003:000004bc       $pdata$StrCpyS             00000000000124bc     BaseLib:SafeString.obj
+ 0003:000004c8       $pdata$AmiDebugLibVirtualNotifyEvent 00000000000124c8     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0003:000004d4       $pdata$EfiGetSystemConfigurationTable 00000000000124d4     UefiLib:UefiLib.obj
+ 0003:000004e0       $pdata$GetHobList          00000000000124e0     DxeHobLib:HobLib.obj
+ 0003:000004ec       $pdata$GetFirstGuidHob     00000000000124ec     DxeHobLib:HobLib.obj
+ 0003:000004f8       $pdata$InternalGetReportStatusCode 00000000000124f8     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0003:00000504       $pdata$ReportStatusCodeLibVirtualAddressChange 0000000000012504     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0003:00000510       $pdata$ReportStatusCodeLibExitBootServices 0000000000012510     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0003:0000051c       $pdata$GetEfiConfigurationTable 000000000001251c     AmiDxeLib:EfiLib.obj
+ 0003:00000528       $pdata$LibInitStatusCodePtr 0000000000012528     AmiDxeLib:EfiLib.obj
+ 0003:00000534       $pdata$LibReportStatusCode 0000000000012534     AmiDxeLib:EfiLib.obj
+ 0003:00000540       $pdata$TraceGetAmiDebugServicesProtocolInstance 0000000000012540     AmiDxeLib:EfiLib.obj
+ 0003:0000054c       $pdata$RegisterProtocolCallback 000000000001254c     AmiDxeLib:EfiLib.obj
+ 0003:00000558       $pdata$AmiLibExitBs        0000000000012558     AmiDxeLib:EfiLib.obj
+ 0003:00000564       $pdata$AmiLibGoVirtual     0000000000012564     AmiDxeLib:EfiLib.obj
+ 0003:00000570       $pdata$FindNextHobByGuid   0000000000012570     AmiDxeLib:Misc.obj
+ 0003:0000057c       $pdata$StrtolEx            000000000001257c     AmiDxeLib:StdLibC.obj
+ 0003:00000588       $pdata$Swprintf            0000000000012588     AmiDxeLib:StdLibC.obj
+ 0003:00000594       $pdata$Swprintf_s_va_list  0000000000012594     AmiDxeLib:StdLibC.obj
+ 0003:000005a0       $pdata$Swprintf_s          00000000000125a0     AmiDxeLib:StdLibC.obj
+ 0003:000005ac       $pdata$SetCachedVariableEvent 00000000000125ac     SetCachedVariableLib:SetCachedVariable.obj
+ 0003:000005b8       $pdata$AuthServiceInternalFindVariable 00000000000125b8     AuthVariable:AuthService.obj
+ 0003:000005c4       $pdata$AuthServiceInternalUpdateVariable 00000000000125c4     AuthVariable:AuthService.obj
+ 0003:000005d0       $pdata$AuthVariableServiceInit 00000000000125d0     AuthVariable:AuthService.obj
+ 0003:000005dc       $pdata$UpdateSecureBootMode 00000000000125dc     AuthVariable:AuthService.obj
+ 0003:000005e8       $pdata$TransitionFromUserMode 00000000000125e8     AuthVariable:AuthService.obj
+ 0003:000005f4       $pdata$SecureBootModeTransition 00000000000125f4     AuthVariable:AuthService.obj
+ 0003:00000600       $pdata$StrCmp16            0000000000012600     AuthVariable:AuthService.obj
+ 0003:0000060c       $pdata$IsPkVar             000000000001260c     AuthVariable:AuthService.obj
+ 0003:00000618       $pdata$IsKekVar            0000000000012618     AuthVariable:AuthService.obj
+ 0003:00000624       $pdata$IsDbrVar            0000000000012624     AuthVariable:AuthService.obj
+ 0003:00000630       $pdata$InCustomSecureBootMode 0000000000012630     AuthVariable:AuthService.obj
+ 0003:0000063c       $pdata$GetPkPresent        000000000001263c     AuthVariable:AuthService.obj
+ 0003:00000648       $pdata$GetmSecureBootSetup 0000000000012648     AuthVariable:AuthService.obj
+ 0003:00000654       $pdata$SetDeploymentModeVarHook 0000000000012654     AuthVariable:AuthService.obj
+ 0003:00000660       $pdata$SetSecureBootVariablesHook 0000000000012660     AuthVariable:AuthService.obj
+ 0003:0000066c       $pdata$SetAuthServicesNVVarHook 000000000001266c     AuthVariable:AuthService.obj
+ 0003:00000678       $pdata$IsAppendToSignatureDb 0000000000012678     AuthVariable:AuthService.obj
+ 0003:00000684       $pdata$VerifyVariable      0000000000012684     AuthVariable:AuthService.obj
+ 0003:00000690       $pdata$ProcessVarWithPk2   0000000000012690     AuthVariable:Auth2Variable.obj
+ 0003:0000069c       $pdata$ProcessVarWithKekDbr2 000000000001269c     AuthVariable:Auth2Variable.obj
+ 0003:000006a8       $pdata$ConstructDataParameter 00000000000126a8     AuthVariable:Auth2Variable.obj
+ 0003:000006b4       $pdata$VerifyVariable2     00000000000126b4     AuthVariable:Auth2Variable.obj
+ 0003:000006c0       $pdata$VerifyDataPayload   00000000000126c0     AuthVariable:AuthVariable.obj
+ 0003:000006cc       $pdata$VerifyVariable1     00000000000126cc     AuthVariable:AuthVariable.obj
+ 0003:000006d8       $pdata$DmiArrayVarCheck    00000000000126d8     DmiArrayVarProtect:DmiArrayVarProtect.obj
+ 0003:000006e4       $pdata$OemDataRegionSetChecksum 00000000000126e4     OemFlashSample:OemFlashSample.obj
+ 0003:000006f0       $pdata$OemDataRegionCreateHeader 00000000000126f0     OemFlashSample:OemFlashSample.obj
+ 0003:000006fc       $pdata$OemDataRegionDmiOaProgram 00000000000126fc     OemFlashSample:OemFlashSample.obj
+ 0003:00000708       $pdata$OemDataRegionSetupDataProgram 0000000000012708     OemFlashSample:OemFlashSample.obj
+ 0003:00000714       $pdata$OemDataRegionSetVariable 0000000000012714     OemFlashSample:OemFlashSample.obj
+ 0003:00000720       $pdata$LnvSecureBootNvramForceSecureBootDisable 0000000000012720     LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0003:0000072c       $pdata$LnvPasswordUpdateHook 000000000001272c     LnvPasswordUpdateHook:LnvPasswordUpdateHook.obj
+ 0003:00000738       $pdata$LEMDrawQuietBootLogoSetVariable 0000000000012738     LEMDrawQuietBootLogoLib:LEMDrawQuietBootLogoLib.obj
+ 0003:00000744       $pdata$SmmCheckDmiEditVar  0000000000012744     DmiEditBypass:DmiEditBypass.obj
+ 0003:00000750       $pdata$DmiEditBypassSetVariableHook 0000000000012750     DmiEditBypass:DmiEditBypass.obj
+ 0003:0000075c       $pdata$UpdateSetupChecksum 000000000001275c     SetupCheckSumHook:SetupCheckSumHook.obj
+ 0003:00000768       $pdata$VariableRuntimeReadOnly 0000000000012768     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0003:00000774       $pdata$SyncCptVariableHook 0000000000012774     SyncCptVariable:SyncCptVariable.obj
+ 0003:00000780       $pdata$AllocatePool        0000000000012780     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000078c       $pdata$InternalAllocateZeroPool 000000000001278c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000798       $pdata$UnicodeSPrint       0000000000012798     BasePrintLib:PrintLib.obj
+ 0003:000007a4       $pdata$BasePrintLibSPrintMarker 00000000000127a4     BasePrintLib:PrintLibInternal.obj
+ 0003:000007b0       $pdata$BasePrintLibSPrint  00000000000127b0     BasePrintLib:PrintLibInternal.obj
+ 0003:000007bc       $pdata$AmiSetSecureBootVariable 00000000000127bc     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0003:000007c8       $pdata$AmiFillAuthenticatedHdr2 00000000000127c8     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0003:000007d4       $pdata$AmiValidateSignatureList 00000000000127d4     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0003:000007e0       $pdata$AmiTimeToSec        00000000000127e0     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0003:000007ec       $pdata$sha256_compress     00000000000127ec     AmiCryptLibRun:sha256.obj
+ 0003:000007f8       $pdata$sha256_process      00000000000127f8     AmiCryptLibRun:sha256.obj
+ 0003:00000804       $pdata$sha256_done         0000000000012804     AmiCryptLibRun:sha256.obj
+ 0003:00000810       $pdata$PhysicalUserPresent 0000000000012810     AuthVariableLink:AuthVariableLink.obj
+ 0003:0000081c       $pdata$LenovoMailBoxSetSecureBootModePhysicalUserPresent 000000000001281c     AuthVariableLink:AuthVariableLink.obj
+ 0003:00000828       $pdata$LenovoAfterFlashSetSecureBootModePhysicalUserPresent 0000000000012828     AuthVariableLink:AuthVariableLink.obj
+ 0004:00000000       $unwind$NvGetDefaultsInfo  0000000000013000     NvramDxe:NvramRead.obj
+ 0004:00000000       $unwind$TraceGetAmiDebugServicesProtocolInstance 0000000000013000     AmiDxeLib:EfiLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000013000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$IsStoreOk          0000000000013000     NvramDxe:NvramDxeCommon.obj
+ 0004:00000000       $unwind$sha256_done        0000000000013000     AmiCryptLibRun:sha256.obj
+ 0004:00000000       $unwind$VarStoreDiscovery  0000000000013000     NvramDxe:NvramDxeCommon.obj
+ 0004:00000000       $unwind$RequestToLockWrapper 0000000000013000     NvramDxe:NvramDxe.obj
+ 0004:00000000       $unwind$CheckTheHeader     0000000000013000     NvramDxe:NvramDxeCommon.obj
+ 0004:00000000       $unwind$IsPkVar            0000000000013000     AuthVariable:AuthService.obj
+ 0004:00000000       $unwind$IsKekVar           0000000000013000     AuthVariable:AuthService.obj
+ 0004:00000000       $unwind$NvGetFirstValid    0000000000013000     NvramDxe:NvramRead.obj
+ 0004:00000000       $unwind$IndexAddVariable   0000000000013000     NvramDxe:NvramDxeCommon.obj
+ 0004:00000000       $unwind$GetEfiConfigurationTable 0000000000013000     AmiDxeLib:EfiLib.obj
+ 0004:00000000       $unwind$NvGetData          0000000000013000     NvramDxe:NvramRead.obj
+ 0004:00000000       $unwind$DmiArrayVarCheck   0000000000013000     DmiArrayVarProtect:DmiArrayVarProtect.obj
+ 0004:0000000c       $unwind$ProcessLibraryConstructorList 000000000001300c     NvramDxe:AutoGen.obj
+ 0004:0000001c       $unwind$ReportStatusCodeLibExitBootServices 000000000001301c     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0004:0000001c       $unwind$IndexDeleteVariableEntry 000000000001301c     NvramDxe:NvramDxeCommon.obj
+ 0004:0000001c       $unwind$ReportStatusCodeLibVirtualAddressChange 000000000001301c     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0004:0000001c       $unwind$MemProgram         000000000001301c     NvramDxe:NvramDxeCommon.obj
+ 0004:0000001c       $unwind$MemErase           000000000001301c     NvramDxe:NvramDxeCommon.obj
+ 0004:0000001c       $unwind$VarExitBS          000000000001301c     NvramDxe:NvramDxe.obj
+ 0004:0000001c       $unwind$ProcessLibraryDestructorList 000000000001301c     NvramDxe:AutoGen.obj
+ 0004:0000001c       $unwind$NvramSmmWrapperSwitchToBootTimeHandler 000000000001301c     NvramDxe:NvramSmmWrapper.obj
+ 0004:0000001c       $unwind$AmiLibGoVirtual    000000000001301c     AmiDxeLib:EfiLib.obj
+ 0004:0000001c       $unwind$ActivateSmmWrapper 000000000001301c     NvramDxe:NvramSmmWrapper.obj
+ 0004:0000001c       $unwind$AmiLibExitBs       000000000001301c     AmiDxeLib:EfiLib.obj
+ 0004:0000001c       $unwind$AllocatePool       000000000001301c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000001c       $unwind$GetNvramFfsFileState 000000000001301c     NvramDxe:NvramRead.obj
+ 0004:0000001c       $unwind$HybridDisableWrites 000000000001301c     NvramDxe:NvramDxeCommon.obj
+ 0004:0000001c       $unwind$LibInitStatusCodePtr 000000000001301c     AmiDxeLib:EfiLib.obj
+ 0004:0000001c       $unwind$GetHobList         000000000001301c     DxeHobLib:HobLib.obj
+ 0004:0000001c       $unwind$AmiDebugLibVirtualNotifyEvent 000000000001301c     RuntimeAmiDebugLib:RuntimeAmiDebugLib.obj
+ 0004:00000024       $unwind$GetmSecureBootSetup 0000000000013024     AuthVariable:AuthService.obj
+ 0004:00000024       $unwind$HybridEnableWrites 0000000000013024     NvramDxe:NvramDxeCommon.obj
+ 0004:00000024       $unwind$NvProgram          0000000000013024     NvramDxe:NvramDxeCommon.obj
+ 0004:00000024       $unwind$TransitionFromUserMode 0000000000013024     AuthVariable:AuthService.obj
+ 0004:00000024       $unwind$DxeNvramDataCompatiblityChecker 0000000000013024     NvramDxe:NvramDxe.obj
+ 0004:00000024       $unwind$SecureBootModeTransition 0000000000013024     AuthVariable:AuthService.obj
+ 0004:0000002c       $unwind$NvramSmiDxeEntry   000000000001302c     NvramDxe:NvramSmmWrapper.obj
+ 0004:0000002c       $unwind$InternalAllocateZeroPool 000000000001302c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000002c       $unwind$Communicate        000000000001302c     NvramDxe:NvramSmmWrapper.obj
+ 0004:0000002c       $unwind$StrCmp16           000000000001302c     AuthVariable:AuthService.obj
+ 0004:0000002c       $unwind$NvramAllocatePages 000000000001302c     NvramDxe:NvramDxe.obj
+ 0004:0000002c       $unwind$ReenumerateVarStore 000000000001302c     NvramDxe:NvramDxe.obj
+ 0004:0000002c       $unwind$NvGetNextValid     000000000001302c     NvramDxe:NvramRead.obj
+ 0004:0000002c       $unwind$IsDefaultVarStoreVariable 000000000001302c     NvramDxe:NvramDxeCommon.obj
+ 0004:0000002c       $unwind$StrCpyS            000000000001302c     BaseLib:SafeString.obj
+ 0004:0000002c       $unwind$GetFirstGuidHob    000000000001302c     DxeHobLib:HobLib.obj
+ 0004:0000002c       $unwind$GetFfsFileStateAddressAndValue 000000000001302c     NvramDxe:NvramDxeCommon.obj
+ 0004:0000002c       $unwind$NvIsVariable       000000000001302c     NvramDxe:NvramRead.obj
+ 0004:0000002c       $unwind$InternalGetReportStatusCode 000000000001302c     RuntimeDxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0004:00000034       $unwind$DxeGetVariableSafe 0000000000013034     NvramDxe:NvramDxe.obj
+ 0004:00000034       $unwind$CopyVarStoreToMemStore 0000000000013034     NvramDxe:NvramDxeCommon.obj
+ 0004:00000034       $unwind$MemBeginGarbageCollection 0000000000013034     NvramDxe:NvramDxeCommon.obj
+ 0004:00000034       $unwind$DxeSetVariableSafe 0000000000013034     NvramDxe:NvramDxe.obj
+ 0004:00000048       $unwind$NvGetDataNvar      0000000000013048     NvramDxe:NvramRead.obj
+ 0004:00000048       $unwind$InCustomSecureBootMode 0000000000013048     AuthVariable:AuthService.obj
+ 0004:00000048       $unwind$IndexReset         0000000000013048     NvramDxe:NvramDxeCommon.obj
+ 0004:00000048       $unwind$NvResetInfoBuffer  0000000000013048     NvramDxe:NvramRead.obj
+ 0004:00000048       $unwind$DxeGetNextVariableNameSafe 0000000000013048     NvramDxe:NvramDxe.obj
+ 0004:00000048       $unwind$InitTmpVolatileStore 0000000000013048     NvramDxe:NvramDxeCommon.obj
+ 0004:00000048       $unwind$NvramResetFilter   0000000000013048     NvramDxe:NvramDxeCommon.obj
+ 0004:00000048       $unwind$HybridInterfaceVirtualFixup 0000000000013048     NvramDxe:NvramDxeCommon.obj
+ 0004:00000048       $unwind$RecoverFromFlashUpdateFailure 0000000000013048     NvramDxe:NvramDxeCommon.obj
+ 0004:00000058       $unwind$QueryVariableInfoWrapper 0000000000013058     NvramDxe:NvramDxe.obj
+ 0004:00000058       $unwind$DxeGetVariableSmmWrapper 0000000000013058     NvramDxe:NvramSmmWrapper.obj
+ 0004:00000070       $unwind$GetNextHighMonotonicCount 0000000000013070     NvramDxe:NvramDxe.obj
+ 0004:0000007c       $unwind$VarVirtAddressChange 000000000001307c     NvramDxe:NvramDxe.obj
+ 0004:0000007c       $unwind$DxeSetVariableSmmWrapper 000000000001307c     NvramDxe:NvramSmmWrapper.obj
+ 0004:00000090       $unwind$NvRamInit          0000000000013090     NvramDxe:NvramDxe.obj
+ 0004:000000a8       $unwind$NvGetValidNameFromNvar 00000000000130a8     NvramDxe:NvramRead.obj
+ 0004:000000a8       $unwind$DxeGetNextVariableNameSmmWrapper 00000000000130a8     NvramDxe:NvramSmmWrapper.obj
+ 0004:000000a8       $unwind$VarNotInEfiGlobalVarList 00000000000130a8     NvramDxe:NvramDxeCommon.obj
+ 0004:000000a8       $unwind$CheckLockedVarList 00000000000130a8     NvramDxe:NvramDxeCommon.obj
+ 0004:000000c0       $unwind$DxeSetVariableWrapper 00000000000130c0     NvramDxe:NvramDxeCommon.obj
+ 0004:000000c0       $unwind$NvErase            00000000000130c0     NvramDxe:NvramDxeCommon.obj
+ 0004:000000dc       $unwind$VarInSdlList       00000000000130dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000000dc       $unwind$NvVarEq            00000000000130dc     NvramDxe:NvramRead.obj
+ 0004:000000dc       $unwind$HybridProgram      00000000000130dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000000dc       $unwind$NvarEqNvar         00000000000130dc     NvramDxe:NvramRead.obj
+ 0004:000000dc       $unwind$FindNextHobByGuid  00000000000130dc     AmiDxeLib:Misc.obj
+ 0004:000000dc       $unwind$sha256_process     00000000000130dc     AmiCryptLibRun:sha256.obj
+ 0004:000000dc       $unwind$EnumerateStore     00000000000130dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000000dc       $unwind$IndexUpdateVariable 00000000000130dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000000dc       $unwind$CheckOnSetVariable 00000000000130dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000000dc       $unwind$HybridErase        00000000000130dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000000f4       $unwind$ReadNvramStoreState 00000000000130f4     NvramDxe:NvramDxeCommon.obj
+ 0004:00000104       $unwind$KeepVarsWithDefaults 0000000000013104     NvramDxe:NvramDxeCommon.obj
+ 0004:00000104       $unwind$DispatchFilterFunctionList 0000000000013104     NvramDxe:NvramDxeCommon.obj
+ 0004:00000104       $unwind$VariableRuntimeReadOnly 0000000000013104     LEMVariableRuntimeReadOnly:LEMVariableRuntimeReadOnly.obj
+ 0004:00000104       $unwind$HybridInterfaceCheckStore 0000000000013104     NvramDxe:NvramDxeCommon.obj
+ 0004:00000104       $unwind$DispatchStoreCopyHandlerList 0000000000013104     NvramDxe:NvramDxeCommon.obj
+ 0004:00000118       $unwind$HybridInterfaceReinitialize 0000000000013118     NvramDxe:NvramDxeCommon.obj
+ 0004:00000130       $unwind$IndexFindVariableEntry 0000000000013130     NvramDxe:NvramDxeCommon.obj
+ 0004:00000148       $unwind$UpdateIndexAfterVariableDeletion 0000000000013148     NvramDxe:NvramDxeCommon.obj
+ 0004:0000015c       $unwind$FindVariableGetSetRecords 000000000001315c     NvramDxe:NvramDxeCommon.obj
+ 0004:00000174       $unwind$GetVarAuthExtFlags 0000000000013174     NvramDxe:NvramDxeCommon.obj
+ 0004:00000180       $unwind$CreateVariableEx   0000000000013180     NvramDxe:NvramDxeCommon.obj
+ 0004:00000198       $unwind$UpdateVariable     0000000000013198     NvramDxe:NvramDxeCommon.obj
+ 0004:000001b0       $unwind$CopyVariable       00000000000131b0     NvramDxe:NvramDxeCommon.obj
+ 0004:000001d0       $unwind$StrtolEx           00000000000131d0     AmiDxeLib:StdLibC.obj
+ 0004:000001d0       $unwind$VarNotInStdVarList 00000000000131d0     NvramDxe:NvramDxeCommon.obj
+ 0004:000001dc       $unwind$VerifyVariable     00000000000131dc     AuthVariable:AuthService.obj
+ 0004:000001dc       $unwind$UpdateHandlerGetVariable 00000000000131dc     NvramDxe:NvramDxeCommon.obj
+ 0004:000001e4       $unwind$CopyBootOptions    00000000000131e4     NvramDxe:NvramDxeCommon.obj
+ 0004:000001fc       $unwind$CopyVariables      00000000000131fc     NvramDxe:NvramDxeCommon.obj
+ 0004:00000218       $unwind$BeginGarbageCollection 0000000000013218     NvramDxe:NvramDxeCommon.obj
+ 0004:00000230       $unwind$EndGarbageCollection 0000000000013230     NvramDxe:NvramDxeCommon.obj
+ 0004:00000244       $unwind$UpdateVarstore     0000000000013244     NvramDxe:NvramDxeCommon.obj
+ 0004:00000254       $unwind$NvResetConfiguration 0000000000013254     NvramDxe:NvramDxeCommon.obj
+ 0004:00000270       $unwind$CheckStore         0000000000013270     NvramDxe:NvramDxeCommon.obj
+ 0004:00000284       $unwind$DxeGetVariable     0000000000013284     NvramDxe:NvramDxeCommon.obj
+ 0004:00000298       $unwind$ValidateDefaultVarStoreVariable 0000000000013298     NvramDxe:NvramDxeCommon.obj
+ 0004:000002b4       $unwind$DxeSetVariable     00000000000132b4     NvramDxe:NvramDxeCommon.obj
+ 0004:000002cc       $unwind$DxeGetVariableWrapper 00000000000132cc     NvramDxe:NvramDxeCommon.obj
+ 0004:000002e8       $unwind$SetDeploymentModeVarHook 00000000000132e8     AuthVariable:AuthService.obj
+ 0004:000002e8       $unwind$DxeGetNextVariableNameWrapper 00000000000132e8     NvramDxe:NvramDxeCommon.obj
+ 0004:00000304       $unwind$UpdateNestedVarstores 0000000000013304     NvramDxe:NvramDxeCommon.obj
+ 0004:00000318       $unwind$QueryVariableInfo  0000000000013318     NvramDxe:NvramDxeCommon.obj
+ 0004:00000330       $unwind$InitNonVolatileVarStore 0000000000013330     NvramDxe:NvramDxeCommon.obj
+ 0004:0000034c       $unwind$NvramInitialize    000000000001334c     NvramDxe:NvramDxeCommon.obj
+ 0004:00000360       $unwind$NvGetNextNvar      0000000000013360     NvramDxe:NvramRead.obj
+ 0004:0000036c       $unwind$NvFindVariable     000000000001336c     NvramDxe:NvramRead.obj
+ 0004:00000384       $unwind$NvGetVariableFromNvar 0000000000013384     NvramDxe:NvramRead.obj
+ 0004:00000398       $unwind$NvGetVariable      0000000000013398     NvramDxe:NvramRead.obj
+ 0004:000003ac       $unwind$NvGetNextVariableNvar 00000000000133ac     NvramDxe:NvramRead.obj
+ 0004:000003c0       $unwind$NvGetNextVariableName 00000000000133c0     NvramDxe:NvramRead.obj
+ 0004:000003d4       $unwind$NvGetVariable2     00000000000133d4     NvramDxe:NvramRead.obj
+ 0004:000003f0       $unwind$NvGetNextVariableName2 00000000000133f0     NvramDxe:NvramRead.obj
+ 0004:00000408       $unwind$EfiGetSystemConfigurationTable 0000000000013408     UefiLib:UefiLib.obj
+ 0004:00000410       $unwind$RegisterProtocolCallback 0000000000013410     AmiDxeLib:EfiLib.obj
+ 0004:00000410       $unwind$LibReportStatusCode 0000000000013410     AmiDxeLib:EfiLib.obj
+ 0004:0000041c       $unwind$Swprintf           000000000001341c     AmiDxeLib:StdLibC.obj
+ 0004:00000424       $unwind$Swprintf_s_va_list 0000000000013424     AmiDxeLib:StdLibC.obj
+ 0004:00000440       $unwind$Swprintf_s         0000000000013440     AmiDxeLib:StdLibC.obj
+ 0004:00000448       $unwind$SetCachedVariableEvent 0000000000013448     SetCachedVariableLib:SetCachedVariable.obj
+ 0004:00000460       $unwind$AuthServiceInternalFindVariable 0000000000013460     AuthVariable:AuthService.obj
+ 0004:0000046c       $unwind$AuthServiceInternalUpdateVariable 000000000001346c     AuthVariable:AuthService.obj
+ 0004:00000478       $unwind$AuthVariableServiceInit 0000000000013478     AuthVariable:AuthService.obj
+ 0004:0000048c       $unwind$UpdateSecureBootMode 000000000001348c     AuthVariable:AuthService.obj
+ 0004:00000494       $unwind$IsDbrVar           0000000000013494     AuthVariable:AuthService.obj
+ 0004:000004a0       $unwind$GetPkPresent       00000000000134a0     AuthVariable:AuthService.obj
+ 0004:000004a0       $unwind$SmmCheckDmiEditVar 00000000000134a0     DmiEditBypass:DmiEditBypass.obj
+ 0004:000004a8       $unwind$SetSecureBootVariablesHook 00000000000134a8     AuthVariable:AuthService.obj
+ 0004:000004c0       $unwind$SetAuthServicesNVVarHook 00000000000134c0     AuthVariable:AuthService.obj
+ 0004:000004d4       $unwind$IsAppendToSignatureDb 00000000000134d4     AuthVariable:AuthService.obj
+ 0004:000004ec       $unwind$ProcessVarWithPk2  00000000000134ec     AuthVariable:Auth2Variable.obj
+ 0004:00000500       $unwind$ProcessVarWithKekDbr2 0000000000013500     AuthVariable:Auth2Variable.obj
+ 0004:0000051c       $unwind$ConstructDataParameter 000000000001351c     AuthVariable:Auth2Variable.obj
+ 0004:00000534       $unwind$VerifyVariable2    0000000000013534     AuthVariable:Auth2Variable.obj
+ 0004:00000550       $unwind$VerifyDataPayload  0000000000013550     AuthVariable:AuthVariable.obj
+ 0004:00000564       $unwind$VerifyVariable1    0000000000013564     AuthVariable:AuthVariable.obj
+ 0004:0000057c       $unwind$OemDataRegionSetChecksum 000000000001357c     OemFlashSample:OemFlashSample.obj
+ 0004:00000588       $unwind$OemDataRegionCreateHeader 0000000000013588     OemFlashSample:OemFlashSample.obj
+ 0004:00000594       $unwind$OemDataRegionDmiOaProgram 0000000000013594     OemFlashSample:OemFlashSample.obj
+ 0004:000005b4       $unwind$OemDataRegionSetupDataProgram 00000000000135b4     OemFlashSample:OemFlashSample.obj
+ 0004:000005c4       $unwind$OemDataRegionSetVariable 00000000000135c4     OemFlashSample:OemFlashSample.obj
+ 0004:000005dc       $unwind$LnvSecureBootNvramForceSecureBootDisable 00000000000135dc     LnvSecureBootNvramLib:LnvSecureBootNvramLib.obj
+ 0004:000005f4       $unwind$LnvPasswordUpdateHook 00000000000135f4     LnvPasswordUpdateHook:LnvPasswordUpdateHook.obj
+ 0004:00000610       $unwind$LEMDrawQuietBootLogoSetVariable 0000000000013610     LEMDrawQuietBootLogoLib:LEMDrawQuietBootLogoLib.obj
+ 0004:00000624       $unwind$DmiEditBypassSetVariableHook 0000000000013624     DmiEditBypass:DmiEditBypass.obj
+ 0004:00000634       $unwind$UpdateSetupChecksum 0000000000013634     SetupCheckSumHook:SetupCheckSumHook.obj
+ 0004:00000648       $unwind$SyncCptVariableHook 0000000000013648     SyncCptVariable:SyncCptVariable.obj
+ 0004:0000065c       $unwind$UnicodeSPrint      000000000001365c     BasePrintLib:PrintLib.obj
+ 0004:00000664       $unwind$BasePrintLibSPrintMarker 0000000000013664     BasePrintLib:PrintLibInternal.obj
+ 0004:00000680       $unwind$BasePrintLibSPrint 0000000000013680     BasePrintLib:PrintLibInternal.obj
+ 0004:00000688       $unwind$AmiSetSecureBootVariable 0000000000013688     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0004:00000694       $unwind$AmiFillAuthenticatedHdr2 0000000000013694     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0004:000006a4       $unwind$AmiValidateSignatureList 00000000000136a4     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0004:000006c0       $unwind$AmiTimeToSec       00000000000136c0     AmiSecureBootLib:AmiSecureBootLib.obj
+ 0004:000006d4       $unwind$sha256_compress    00000000000136d4     AmiCryptLibRun:sha256.obj
+ 0004:000006f4       $unwind$LenovoMailBoxSetSecureBootModePhysicalUserPresent 00000000000136f4     AuthVariableLink:AuthVariableLink.obj
+ 0004:000006f4       $unwind$LenovoAfterFlashSetSecureBootModePhysicalUserPresent 00000000000136f4     AuthVariableLink:AuthVariableLink.obj
+ 0004:000006f4       $unwind$PhysicalUserPresent 00000000000136f4     AuthVariableLink:AuthVariableLink.obj

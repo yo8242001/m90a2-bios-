@@ -1,0 +1,214 @@
+TOKEN
+    Name  = "RklCpu_CpuPcieRp_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuPcieRp LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiCpuPcieDekelInitLib"
+    File  = "Gen4/PeiCpuPcieDekelInitLib/PeiCpuPcieDekelInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"  
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+LibraryMapping
+    Class  = "DekelInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieDekelInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+INFComponent
+    Name  = "PeiCpuPcieDekelInitLib"
+    File  = "Gen4/PeiCpuPcieDekelInitLib/PeiCpuPcieDekelInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+LibraryMapping
+    Class  = "DekelInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieDekelInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+INFComponent
+    Name  = "DxeSmmSaPcieLib"
+    File  = "LegacyGen3/DxeSmmSaPcieLib/DxeSmmSaPcieLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiPcieInitLib"
+    File  = "LegacyGen3/PeiPcieInitLib/PeiPcieInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"  
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+LibraryMapping
+    Class  = "PcieInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+INFComponent
+    Name  = "PeiPcieInitLib"
+    File  = "LegacyGen3/PeiPcieInitLib/PeiPcieInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+LibraryMapping
+    Class  = "PcieInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+INFComponent
+    Name  = "PeiSaDmiInitLib"
+    File  = "LegacyGen3/PeiSaDmiInitLib/PeiSaDmiInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"  
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+LibraryMapping
+    Class  = "SaDmiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaDmiInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+INFComponent
+    Name  = "PeiSaDmiInitLib"
+    File  = "LegacyGen3/PeiSaDmiInitLib/PeiSaDmiInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Pcd_SaDmi_Enable" "=" "1"  
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+LibraryMapping
+    Class  = "SaDmiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaDmiInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "Pcd_SaDmi_Enable" "=" "1"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+INFComponent
+    Name  = "PeiSaDmiInitLib"
+    File  = "LegacyGen3/PeiSaDmiInitLib/PeiSaDmiInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+LibraryMapping
+    Class  = "SaDmiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaDmiInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+INFComponent
+    Name  = "PeiSaPcieDmiLib"
+    File  = "LegacyGen3/PeiSaPcieDmiLib/PeiSaPcieDmiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"  
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+LibraryMapping
+    Class  = "SaPcieDmiLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPcieDmiLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+INFComponent
+    Name  = "PeiSaPcieDmiLib"
+    File  = "LegacyGen3/PeiSaPcieDmiLib/PeiSaPcieDmiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+LibraryMapping
+    Class  = "SaPcieDmiLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPcieDmiLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+INFComponent
+    Name  = "PeiSaPcieInitLib"
+    File  = "LegacyGen3/PeiSaPcieInitLib/PeiSaPcieInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"  
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+LibraryMapping
+    Class  = "SaPcieInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPcieInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"  
+End
+
+INFComponent
+    Name  = "PeiSaPcieInitLib"
+    File  = "LegacyGen3/PeiSaPcieInitLib/PeiSaPcieInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+LibraryMapping
+    Class  = "SaPcieInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPcieInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"  
+End
+
+INFComponent
+    Name  = "PeiSaPciePolicyLib"
+    File  = "LegacyGen3/PeiSaPciePolicyLib/PeiSaPciePolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"  
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+End
+
+LibraryMapping
+    Class  = "PeiSaPciePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPciePolicyLib"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0" 
+End
+

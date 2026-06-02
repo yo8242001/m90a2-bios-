@@ -1,0 +1,57 @@
+//***********************************************************************
+//*                                                                     *
+//*                  Copyright (c) 1985-2020, AMI.                      *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+	INF_VERSION            =  0x00010005
+	VERSION_STRING         =  1.0
+	BASE_NAME              = PeiDbgLib
+	FILE_GUID              = 64f3dbed-8cd5-49f2-80c1-caf9b5ac7ff8
+    MODULE_TYPE            = PEIM
+    LIBRARY_CLASS          = DbgLib|PEIM PEI_CORE
+
+
+[Binaries.common]
+  BIN | PeiDbgLib.lib|*|*|MYTOOLS
+  BIN | PeiDbgLib.lib|*|*|MSFT
+  BIN | PeiDbgVS2015Lib.lib|*|*|VS2015
+
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+UefiCpuPkg/UefiCpuPkg.dec
+AMIDebuggerPkg/AMIDebuggerPkg.dec
+
+
+[LibraryClasses]
+BaseLib
+BaseMemoryLib
+IoLib
+HobLib
+PcdLib
+LocalApicLib
+DebugLib
+DebugAgentLib
+
+[Ppis]
+gEfiVectorHandoffInfoPpiGuid
+
+
+[Pcd]
+## CONSUMES
+gEfiMdePkgTokenSpaceGuid.PcdFSBClock                                  
+## CONSUMES
+gEfiAMIDebugRxPkgTokenSpaceGuid.PcdExceptionsIgnoredByDebugger    
+
+//***********************************************************************
+//*                                                                     *
+//*                  Copyright (c) 1985-2020, AMI.                      *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************

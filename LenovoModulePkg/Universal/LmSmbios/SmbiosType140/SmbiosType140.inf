@@ -1,0 +1,32 @@
+[Defines]
+    INF_VERSION                    = 0x00010015
+    VERSION_STRING                 = 1.0
+    BASE_NAME                      = SmbiosType140
+    FILE_GUID                      = a5d75589-589e-49fb-8f93-f494280ea1bd
+    MODULE_TYPE                    = DXE_DRIVER
+    PI_SPECIFICATION_VERSION       = 0x0001000A
+    ENTRY_POINT                    = SmbiosType140_EntryPoint
+    
+    
+[Sources]
+  SmbiosType140.c
+  SmbiosType140.h
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  
+[Protocols]
+  gAmiSmbiosProtocolGuid            
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+
+[Depex.common.DXE_DRIVER]
+  gAmiSmbiosProtocolGuid

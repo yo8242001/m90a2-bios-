@@ -1,0 +1,32 @@
+TOKEN
+	Name  = "UpdateACPIResetType_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable UpdateACPIResetType support in Project"
+End
+
+PATH
+    Name  = "ACPIUPDATE_RESETTYPE_DIR"
+    Help  = "Path to ACPI Update module"
+End
+
+ELINK
+    Name  = "$(ACPIUPDATE_RESETTYPE_DIR)/UpdateACPIResetType.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UpdateResetType,"
+    Parent  = "BeforeLegacyBootLaunchHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UpdateResetType,"
+    Parent  = "BeforeEfiBootLaunchHook,"
+    InvokeOrder = AfterParent
+End

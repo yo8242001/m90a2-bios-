@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "IntelRoyalParkPkg_MdeModulePkg_Universal_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IntelRoyalParkPkg MdeModulePkg Universal support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "ResetSystemPei"
+    File  = "ResetSystemPei\ResetSystemPei.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "ClientOneSiliconPkg.BaseResetSystemLib" 
+    Override = "MdeModulePkg.ResetSystemPei"
+End
+
+FFS_FILE
+    Name  = "ResetSystemPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "MdeModulePkg.ResetSystemPei"
+    Index  = "1"
+End
+
+INFComponent
+    Name  = "ResetSystemRuntimeDxe"
+    File  = "ResetSystemRuntimeDxe\ResetSystemRuntimeDxe.inf"
+    Package  = "MdeModulePkg"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"         
+End

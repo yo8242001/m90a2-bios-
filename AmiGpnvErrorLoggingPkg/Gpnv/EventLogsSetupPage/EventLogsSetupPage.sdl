@@ -1,0 +1,124 @@
+TOKEN
+        Name  = EventLogsSetupPage_SUPPORT
+        Value  = 1
+        TokenType = Boolean
+        Master = Yes
+        Help  = "Main switch to enable EventLogsSetupPage support in Project"
+End
+
+PATH
+        Name  = "EventLogsSetupPage_DIR"
+        Path  = "AmiGpnvErrorLoggingPkg/Gpnv/EventLogsSetupPage"
+        Help  = "Path to EventLogsSetupPage Module in Project"
+End
+
+MODULE
+        Help  = "Includes EventLogsSetupPage.mak to Project"
+        File  = "EventLogsSetupPage.mak"
+End
+
+INFComponent
+        Name  = "EventLogsSetupPage"
+        File  = "EventLogsSetupPage.inf"
+        Package  = "AmiGpnvErrorLoggingPkg"
+        PreProcess = Yes
+        ModuleTypes  = "DXE_DRIVER"
+        Help  = "INF Component for EventLogsSetupPage driver"
+End
+
+ELINK
+        Name  = "EVENT_LOG_SETUP_DEFINITIONS"
+        InvokeOrder = ReplaceParent
+        Help  = "ELink to include Event Logs Setup data definitions"
+End
+
+ELINK
+        Name  = "EVENT_LOG_SETUP_CALLBACK_FILES"
+        InvokeOrder = ReplaceParent
+        Help  = "ELink to include Event Logs Setup Callback files"
+End
+
+ELINK
+        Name  = "EVENT_LOG_SETUP_STRING_FILES"
+        InvokeOrder = ReplaceParent
+        Help  = "ELink to include Event Logs Setup String files"
+End
+
+ELINK  
+    Name  = "EVENT_LOG_SETUP_LIBRARY_CLASSES"
+    InvokeOrder = ReplaceParent
+    Help  = "Parent Elink to link all Additional ServerMgmt Setup Library Classes."
+    Token = "AMI_MODULE_PKG_VERSION" ">=" "47"
+End
+
+ELINK
+        Name  = "$(ABS_BUILD_DIR)$(PATH_SLASH)$(PLATFORM_NAME)$(PATH_SLASH)$(TARGET)_$(TOOL_CHAIN_TAG)/X64/Build/EventLogsSetupPage/OUTPUT/AmiGpnvErrorLoggingPkg/Gpnv/EventLogsSetupPage"
+        Parent  = "IFR_DIR_LIST"
+        InvokeOrder = BeforeParent
+        Token = "X64_SUPPORT" "=" "1"
+        Help  = "ELink to include Event Logs Setup page files to IFR Directory List"
+End
+
+ELINK
+        Name  = "$(ABS_BUILD_DIR)$(PATH_SLASH)$(PLATFORM_NAME)$(PATH_SLASH)$(TARGET)_$(TOOL_CHAIN_TAG)/IA32/Build/EventLogsSetupPage/OUTPUT/AmiGpnvErrorLoggingPkg/Gpnv/EventLogsSetupPage"
+        Parent  = "IFR_DIR_LIST"
+        InvokeOrder = BeforeParent
+        Token = "X64_SUPPORT" "=" "0"
+        Help  = "ELink to include Event Logs Setup page files to IFR Directory List"
+End
+
+TOKEN
+        Name  = "CUSTOM_EVENT_TYPE_STRINGS"
+        Value  = "1"
+        Help  = "Main switch to enable OEM event types and string functions support in Project"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+ELINK
+        Name  = "EVENT_LOGS_CUSTOM_STRING_FUNCTIONS"
+        InvokeOrder = ReplaceParent
+        Token = "CUSTOM_EVENT_TYPE_STRINGS" "=" "1"
+        Help  = "ELink to include Event Logs custom string functions"
+End
+
+PcdMapping
+        Name = "PcdFixedDebugPrintErrorLevel"
+        GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+        PcdType = "PcdsFixedAtBuild"
+        Value = "0"
+        Override = "AmiGpnvErrorLoggingPkg.EventLogsSetupPage"
+        Offset = 00h
+        Length =00h
+        Help = "Disables all debug messages based on GPNV_MODULE_DEBUG_MESSAGES token value"
+        TargetDsc = Yes
+        Token = "GPNV_MODULE_DEBUG_MESSAGES" "=" "0"
+        Token = "MDE_PKG_VERSION" ">=" "10"
+End
+
+OUTPUTREGISTER
+    Name  = "EventLogsSetupPageHook"
+    Path  = "Build"
+    File  = "EventLogsSetupPageHook.h"
+    Template  = "EventLogsSetupPage.txt"
+    Help  = "Creates EventLogsSetupPageHook.h based on template at build time."
+End
+
+TOKEN
+    Name  = "GPNV_EVENTLOG_SETUP_LOWEST_AUTOID_NUMBER"
+    Value  = "10000"
+    Help  = "The lowest number used as an auto-id. This number has to be larger than the total number of Gpnv Event log setup controls.\The default value should work for most of the projects. \Increase this number if VFR compiler complains about question ID conflict.\"
+    TokenType = Integer
+    TargetMAK = Yes
+    Range  = "0-65535"
+End
+
+ELINK
+    Name  = "AmiHiiLib"
+    Parent  = "EVENT_LOG_SETUP_LIBRARY_CLASSES"
+    InvokeOrder = AfterParent
+    Help  = "Elink to include AmiHiiLib in Additional ServerMgmt Setup Library Classes."
+    Token = "AMI_MODULE_PKG_VERSION" ">=" "47"
+End
+

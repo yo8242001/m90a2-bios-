@@ -1,0 +1,566 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Main_SystemSummary.sd 2015/11/02 15:50:11  $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Main_SystemSummary.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Main_SystemSummary.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              MAIN
+//**********************************************************************
+#ifdef MAIN_FORM_SET
+
+#ifdef FORM_SET_FORM
+        form formid = AUTO_ID(SYSTEM_SUMMARY_FORM_ID),  //System Summary
+            title     = STRING_TOKEN(STR_SYSTEM_SUMMARY_FORM);
+
+//            SUBTITLE(STRING_TOKEN(STR_SYSTEM_SUMMARY_FORM))
+//            SEPARATOR
+
+//LEM_D20110627_UEFI2.1 >>
+#if EFI_SPECIFICATION_VERSION>0x20000
+//            INTERACTIVE_TEXT(STRING_TOKEN(STR_CPU_TYPE_HELP), STRING_TOKEN(STR_CPU_TYPE_STRING), STRING_TOKEN(STR_CPU_TYPE_VALUE),  AUTO_ID(SETUP_INTERACTIVE_KEY))
+            text 
+              help   = STRING_TOKEN(STR_CPU_TYPE_HELP),      //CPU Type
+              text   = STRING_TOKEN(STR_CPU_TYPE_STRING),
+              text   = STRING_TOKEN(STR_CPU_TYPE_VALUE);
+#else
+            text 
+              help   = STRING_TOKEN(STR_CPU_TYPE_HELP),      //CPU Type
+              text   = STRING_TOKEN(STR_CPU_TYPE_STRING),
+              text   = STRING_TOKEN(STR_CPU_TYPE_VALUE),
+              flags  = INTERACTIVE, key = 0;
+#endif      
+//LEM_D20110627_UEFI2.1 <<    
+
+            text 
+              help   = STRING_TOKEN(STR_CPU_SPEED_HELP),      //CPU Speed
+              text   = STRING_TOKEN(STR_CPU_SPEED_STRING),
+              text   = STRING_TOKEN(STR_CPU_SPEED_VALUE),
+              flags  = 0, key = 0;
+	      
+//EIP570466 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement- Main Page. >> 
+	suppressif TRUE;        
+            text 
+              help   = STRING_TOKEN(STR_CPU_FSB_SPEED_HELP),  //CPU Bus Speed
+              text   = STRING_TOKEN(STR_CPU_FSB_SPEED_STRING),
+              text   = STRING_TOKEN(STR_CPU_FSB_SPEED_VALUE),
+              flags  = 0, key = 0;
+        endif;
+//EIP570466 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement- Main Page. <<
+
+            text 
+              help   = STRING_TOKEN(STR_CPU_CORE_COUNT_HELP),  //CPU Core Count
+              text   = STRING_TOKEN(STR_CPU_CORE_COUNT_STRING),
+              text   = STRING_TOKEN(STR_CPU_CORE_COUNT_VALUE),
+              flags  = 0, key = 0;
+      
+            text
+              help   = STRING_TOKEN(STR_INSTALLED_MEMORY_HELP),     //Installed Memory
+              text   = STRING_TOKEN(STR_INSTALLED_MEMORY_STRING),
+              text   = STRING_TOKEN(STR_INSTALLED_MEMORY_VALUE),
+              flags  = 0,
+              key    = 0;
+        
+            text
+              help   = STRING_TOKEN(STR_MEMORY_BUS_SPEED_HELP),     //Memory Bus Speed
+              text   = STRING_TOKEN(STR_MEMORY_BUS_SPEED_STRING),
+              text   = STRING_TOKEN(STR_MEMORY_BUS_SPEED_VALUE),
+              flags  = 0,
+              key    = 0;
+        
+            text
+              help   = STRING_TOKEN(STR_ACTIVE_VIDEO_HELP),                     //Active Video
+              text   = STRING_TOKEN(STR_ACTIVE_VIDEO_STRING),
+              text   = STRING_TOKEN(STR_ACTIVE_VIDEO_VALUE),
+              flags  = 0,
+              key    = 0;
+
+            text
+              help   = STRING_TOKEN(STR_ONBOARD_AUDIO_HELP),                     //Onboard Audio
+              text   = STRING_TOKEN(STR_ONBOARD_AUDIO_STRING),
+              text   = STRING_TOKEN(STR_ONBOARD_AUDIO_VALUE),
+              flags  = 0,
+              key    = 0;
+
+            text
+              help   = STRING_TOKEN(STR_ONBOARD_ETHERNET_HELP),                     //Onboard Ethernet
+              text   = STRING_TOKEN(STR_ONBOARD_ETHERNET_STRING),
+              text   = STRING_TOKEN(STR_ONBOARD_ETHERNET_VALUE),
+              flags  = 0,
+              key    = 0;
+
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.CpuFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_CPU_FAN_1_HELP),                     //Cpu Fan 1
+              text   = STRING_TOKEN(STR_CPU_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_CPU_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.CpuFan2 == 0;
+            text
+              help   = STRING_TOKEN(STR_CPU_FAN_2_HELP),                     //Cpu Fan 2
+              text   = STRING_TOKEN(STR_CPU_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_CPU_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.SystemFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_SYSTEM_FAN_1_HELP),                     //System Fan 1
+              text   = STRING_TOKEN(STR_SYSTEM_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_SYSTEM_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.SystemFan2 == 0;
+            text
+              help   = STRING_TOKEN(STR_SYSTEM_FAN_2_HELP),                     //System Fan 2
+              text   = STRING_TOKEN(STR_SYSTEM_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_SYSTEM_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.AuxFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_AUX_FAN_1_HELP),                     //Aux Fan
+              text   = STRING_TOKEN(STR_AUX_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_AUX_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.AuxFan2 == 0;
+            text
+              help   = STRING_TOKEN(STR_AUX_FAN_2_HELP),                     //Aux2 Fan
+              text   = STRING_TOKEN(STR_AUX_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_AUX_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.FrontFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_FRONT_FAN_1_HELP),                     //Front Fan
+              text   = STRING_TOKEN(STR_FRONT_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_FRONT_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.FrontFan2 == 0;
+            text
+              help   = STRING_TOKEN(STR_FRONT_FAN_2_HELP),                     //Front Fan 2
+              text   = STRING_TOKEN(STR_FRONT_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_FRONT_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.RearFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_REAR_FAN_1_HELP),                     //Rear Fan 1
+              text   = STRING_TOKEN(STR_REAR_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_REAR_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.RearFan2 == 0;
+            text
+              help   = STRING_TOKEN(STR_REAR_FAN_2_HELP),                     //Rear Fan 2
+              text   = STRING_TOKEN(STR_REAR_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_REAR_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.OddFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_ODD_FAN_1_HELP),                     //Odd Fan 1
+              text   = STRING_TOKEN(STR_ODD_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_ODD_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.OddFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_ODD_FAN_2_HELP),                     //Odd Fan 2
+              text   = STRING_TOKEN(STR_ODD_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_ODD_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.DimmFan1 == 0;
+            text
+              help   = STRING_TOKEN(STR_DIMM_FAN_1_HELP),                     //Dimm Fan 1
+              text   = STRING_TOKEN(STR_DIMM_FAN_1_STRING),
+              text   = STRING_TOKEN(STR_DIMM_FAN_1_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+            
+            suppressif ideqval LEM_DEVICE_PRINTED_VAR.DimmFan2 == 0;
+            text
+              help   = STRING_TOKEN(STR_DIMM_FAN_2_HELP),                     //Dimm Fan 2
+              text   = STRING_TOKEN(STR_DIMM_FAN_2_STRING),
+              text   = STRING_TOKEN(STR_DIMM_FAN_2_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;
+
+            suppressif TRUE;	//EIP567541 Main Page Setup Layout ++
+            suppressif ideqval SETUP_FDC_CTRL.FdcCtrl == 0;
+            text
+              help   = STRING_TOKEN(STR_FLOPPY_DRIVER_A_HELP),                     //Floppy Drive A
+              text   = STRING_TOKEN(STR_FLOPPY_DRIVER_A_STRING),
+              text   = STRING_TOKEN(STR_FLOPPY_DRIVER_A_VALUE),
+              flags  = 0,
+              key    = 0;
+            endif;		//EIP567541 Main Page Setup Layout ++
+            endif;
+
+//-            text
+//-              help   = STRING_TOKEN(STR_PROMARY_IDE_MASTER_HELP),                     //Primary IDE Master
+//-              text   = STRING_TOKEN(STR_PROMARY_IDE_MASTER_STRING),
+//-              text   = STRING_TOKEN(STR_PROMARY_IDE_MASTER_VALUE),
+//-              flags  = 0,
+//-              key    = 0;
+
+//-            text
+//-              help   = STRING_TOKEN(STR_PROMARY_IDE_SLAVE_HELP),                     //Primary IDE Master
+//-              text   = STRING_TOKEN(STR_PROMARY_IDE_SLAVE_STRING),
+//-              text   = STRING_TOKEN(STR_PROMARY_IDE_SLAVE_VALUE),
+//-              flags  = 0,
+//-              key    = 0;
+
+//NVME
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1)
+            suppressif ideqval VMD_NVME_DEVICE_TOTAL_NUM_VAR.Present == 1;
+#endif
+            suppressif ideqval PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_0_STRING),
+                text   = STRING_TOKEN(STR_NVME_0_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_1_STRING),
+                text   = STRING_TOKEN(STR_NVME_1_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_2_STRING),
+                text   = STRING_TOKEN(STR_NVME_2_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_3_STRING),
+                text   = STRING_TOKEN(STR_NVME_3_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_4_STRING),
+                text   = STRING_TOKEN(STR_NVME_4_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_5_STRING),
+                text   = STRING_TOKEN(STR_NVME_5_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_6_STRING),
+                text   = STRING_TOKEN(STR_NVME_6_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_7_STRING),
+                text   = STRING_TOKEN(STR_NVME_7_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7 8;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_8_STRING),
+                text   = STRING_TOKEN(STR_NVME_8_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7 8 9;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_9_STRING),
+                text   = STRING_TOKEN(STR_NVME_9_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7 8 9 10;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_10_STRING),
+                text   = STRING_TOKEN(STR_NVME_10_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7 8 9 10 11;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_11_STRING),
+                text   = STRING_TOKEN(STR_NVME_11_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist PCIE_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7 8 9 10 11 12;
+            text 
+                help   = STRING_TOKEN(STR_NVME_HELP),
+                text   = STRING_TOKEN(STR_NVME_12_STRING),
+                text   = STRING_TOKEN(STR_NVME_12_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1)
+            endif;
+#endif
+            
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1)
+            suppressif ideqval VMD_NVME_DEVICE_TOTAL_NUM_VAR.Present == 0;
+            
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0;
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_1_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_1_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+              
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1;                          
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_2_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_2_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+                  
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2;                     
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_3_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_3_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+                  
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3;                           
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_4_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_4_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4;            
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_5_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_5_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+                  
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5;                           
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_6_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_6_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+                  
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6;                            
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_7_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_7_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+                  
+            suppressif ideqvallist VMD_NVME_DEVICE_TOTAL_NUM_VAR.Num == 0 1 2 3 4 5 6 7;                           
+            text 
+                help   = STRING_TOKEN(STR_VMDNVME_HELP),
+                text   = STRING_TOKEN(STR_VMDNVME_8_STRING),
+                text   = STRING_TOKEN(STR_VMDNVME_8_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            endif;
+#endif                
+            
+//SATA Driver
+            suppressif ideqval PORT_PRESENT_VAR.Present[0] == 0;
+    		text 
+    			help   = STRING_TOKEN(STR_SATA_PORT_0_HELP),           //SATA Driver 0
+    			text   = STRING_TOKEN(STR_SATA_PORT_0_STRING),
+    			text   = STRING_TOKEN(STR_SATA_PORT_0_VALUE),
+    			flags  = 0, key    = 0;
+            endif;
+        
+            suppressif ideqval PORT_PRESENT_VAR.Present[1] == 0;
+    		text 
+    			help   = STRING_TOKEN(STR_SATA_PORT_1_HELP),           //SATA Driver 1
+    			text   = STRING_TOKEN(STR_SATA_PORT_1_STRING),
+    			text   = STRING_TOKEN(STR_SATA_PORT_1_VALUE),
+    			flags  = 0, key    = 0;
+    	    endif;
+    	
+            suppressif ideqval PORT_PRESENT_VAR.Present[2] == 0;
+    		text 
+    			help   = STRING_TOKEN(STR_SATA_PORT_2_HELP),           //SATA Driver 2
+    			text   = STRING_TOKEN(STR_SATA_PORT_2_STRING),
+    			text   = STRING_TOKEN(STR_SATA_PORT_2_VALUE),
+    			flags  = 0, key    = 0;
+    	    endif;
+
+            suppressif ideqval PORT_PRESENT_VAR.Present[3] == 0;
+    		text 
+    			help   = STRING_TOKEN(STR_SATA_PORT_3_HELP),           //SATA Driver 3
+    			text   = STRING_TOKEN(STR_SATA_PORT_3_STRING),
+    			text   = STRING_TOKEN(STR_SATA_PORT_3_VALUE),
+    			flags  = 0, key    = 0;
+    	    endif;
+
+            suppressif ideqval PORT_PRESENT_VAR.Present[4] == 0;
+    		text 
+    			help   = STRING_TOKEN(STR_SATA_PORT_4_HELP),           //SATA Driver 4
+    			text   = STRING_TOKEN(STR_SATA_PORT_4_STRING),
+    			text   = STRING_TOKEN(STR_SATA_PORT_4_VALUE),
+    			flags  = 0, key    = 0;
+    	    endif;
+
+            suppressif ideqval PORT_PRESENT_VAR.Present[5] == 0;
+    		text 
+    			help   = STRING_TOKEN(STR_SATA_PORT_5_HELP),           //SATA Driver 5
+    			text   = STRING_TOKEN(STR_SATA_PORT_5_STRING),
+    			text   = STRING_TOKEN(STR_SATA_PORT_5_VALUE),
+    			flags  = 0, key    = 0;
+    	    endif;
+    	    
+            suppressif ideqval PORT_PRESENT_VAR.Present[6] == 0;
+            text 
+                help   = STRING_TOKEN(STR_SATA_PORT_6_HELP),           //SATA Driver 6
+                text   = STRING_TOKEN(STR_SATA_PORT_6_STRING),
+                text   = STRING_TOKEN(STR_SATA_PORT_6_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+            
+            suppressif ideqval PORT_PRESENT_VAR.Present[7] == 0;
+            text 
+                help   = STRING_TOKEN(STR_SATA_PORT_7_HELP),           //SATA Driver 7
+                text   = STRING_TOKEN(STR_SATA_PORT_7_STRING),
+                text   = STRING_TOKEN(STR_SATA_PORT_7_VALUE),
+                flags  = 0, key    = 0;
+            endif;
+    
+        endform;
+
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef MAIN_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

@@ -1,0 +1,56 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  SmmWifiToolDriver.inf
+##
+
+[Defines]
+    INF_VERSION                     = 0x00010005
+    BASE_NAME                       = SmmWifiToolDriver
+    FILE_GUID                       = DFF5AB67-23C6-406F-99D4-F51B22044113
+    MODULE_TYPE                     = DXE_SMM_DRIVER
+    VERSION_STRING                  = 1.0
+    PI_SPECIFICATION_VERSION        = 0x0001000A
+    ENTRY_POINT                     = SmmWifiToolDriverEntry
+
+[Sources]
+    SmmWifiToolDriver.c
+    SmmWifiToolDriver.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    PrintLib
+    WifiCfgRwLib
+    SmmServicesTableLib
+    UefiDriverEntryPoint
+    AmiBufferValidationLib
+    MemoryAllocationLib
+
+[Protocols]
+    gEfiSmmVariableProtocolGuid
+    gEfiSmmCpuProtocolGuid
+    gEfiSmmSwDispatch2ProtocolGuid
+
+[Depex]
+    gEfiSmmCpuProtocolGuid AND
+    gEfiSmmSwDispatch2ProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

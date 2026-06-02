@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "LenovoGamingBootDeviceListBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Enabling the LenovoGamingBootDeviceListBin Support"
+	TokenType = Boolean
+	Master = Yes
+	TOKEN = "OemExBootOrder_SUPPORT" "=" "1"
+    TOKEN = "ExBootSequence_SUPPORT" "=" "0"
+End
+
+ELINK
+	Name  = "LenovoGamingBootDeviceList"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FreeLenovoGamingBootDeviceList,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+

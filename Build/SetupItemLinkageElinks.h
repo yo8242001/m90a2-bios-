@@ -1,0 +1,6 @@
+
+#define DEVICE_GUARD_LINKAGE_TSE_LIST  CredentailGuard_Linkage_Tse_TCGItems, LEMDeviceGuardTseLinkage,
+#define CREDENTIAL_GUARD_LINKAGE_TSE_LIST  
+
+#define DEVICE_GUARD_LINKAGE_DXE_SMM_LIST  CredentailGuard_Linkage_Dxe_Smm_TCGItems, LEMDeviceGuardDxeSmmLinkage,
+#define CREDENTIAL_GUARD_LINKAGE_DXE_SMM_LIST  

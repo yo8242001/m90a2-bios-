@@ -1,0 +1,381 @@
+TOKEN
+    Name  = "LenovoSelfhealingEC_RoT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Lenovo Selfhealing EC_RoT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    #Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "LENOVO_INNOVATION_SELFHEALING_EC_ROT_VERSION"
+    Value  = "1.41"
+    Help  = "Version Number of Lenovo Innovation Selfhealing EC_RoT module part."
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "SELFHEALING_ECROT_DIR"
+End
+
+#-------- NV_RSV Config ----------------
+FD_AREA
+    Name  = "LNV_NV_RSV"
+    TYPE  = "RAW"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(NV_RSV_OFFSET)"
+    Size  = "$(NV_RSV_SIZE)"
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Help  = "Definition and reserve 64KB FV for Lenovo NV_RSV"
+End
+
+TOKEN
+    Name  = "NV_RSV_OFFSET"
+    Value  = "0x20000"
+    Help  = "This is the offset specified by Lenovo specification"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NV_RSV_SIZE"
+    Value  = "0x10000"
+    Help  = "This is the size specified by Lenovo specification"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NV_RSV_BASE"
+    Value  = "$(FLASH_BASE) + $(NV_RSV_OFFSET)"
+    Help  = "0xFFFFFFFF - $(FLASH_SIZE) + 1 + &(NV_RSV_OFFSET)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#-------- FV Region Adjust ----------------
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(NV_RSV_OFFSET) + $(NV_RSV_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+End
+
+TOKEN
+    Name  = "NVRAM_OFFSET"
+    Value  = "$(CERTIFICATE_STORAGE_FV_OFFSET) + $(CERTIFICATE_STORAGE_FV_SIZE)"
+    Help  = "Offset of NVRAM Area from the OEM Data Region of the rom image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 0 To: FLASH_SIZE - NVRAM_SIZE"
+    Token = "CertificateStorage_Support" "=" "1"
+    Token = "OEM_DATA_REGION_For_INTEL" "=" "1" 
+End
+
+ELINK
+    Name  = "1, LNV_NV_RSV, LNV_NV_RSV.bin, /NR, $(NV_RSV_OFFSET), $(NV_RSV_SIZE)"
+    Parent  = "BuildBiosGuardmapList"
+    InvokeOrder = AfterParent
+End
+
+# FV_BB1 Design
+#TOKEN
+#    Name  = "FD_AREA_FV_BB_AFTER_MEMORY_OFFSET"
+#    Value  = "$(FLASH_SIZE) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE)"
+#    Help  = "Offset of the FV_DATA"
+#    TokenType = Integer
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+#End
+#TOKEN
+#    Name  = "FV_MAIN_SIZE"
+#    Value  = "$(FLASH_SIZE) - $(NVRAM_OFFSET) - $(FV_BB1_SIZE) - $(FV_BB1_BACKUP_SIZE) - $(FV_BB_SIZE) - $(FV_FSP_SIZE) - $(FV_BB_AFTER_MEMORY_SIZE) - $(FV_DATA_SIZE) - $(FV_DATA_BACKUP_SIZE) - $(FV_NETWORK_SIZE) - $(FV_SMBIOS_SIZE) - $(OEM_NCB_SIZE) - $(NVRAM_SIZE)*2"
+#    Help  = "Size of the FV_MAIN area"
+#    TokenType = Integer
+#    TargetMAK = Yes
+#    TargetH = Yes
+#    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+#End
+#---------------- .MAK ------------------
+PATH
+    Name  = "BUILD_SELFHEALING_ECROT_TEMP"
+    Path  = "$(BUILD_DIR)$(PATH_SLASH)SelfhealingEcrot"
+End
+
+MODULE
+    Help  = "Includes BiosGuard.mak to Project"
+    File  = "SelfhealingEcRot.mak"
+End
+
+TOKEN
+    Name  = "ECROT_SPLIT"
+    Value  = "$(TOOLS_DIR)/Bin/Win32/Split.exe"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EC_ROT_OVERWRITE_LENOVO_ROM_SUPPORT"
+    Value  = "1"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+#----------------------- C Code -------------------
+TOKEN
+    Name  = "EcRotBackup_INF_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable EcRotBackup support in Project"
+    TokenType = Boolean
+End
+
+ELINK
+    Name  = "EcRotBakupBiosAfterReflashHook,"
+    Parent  = "OemAfterFlashUpdateList"
+    InvokeOrder = AfterParent
+End
+
+# EIP603145 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0324. >> +
+ELINK
+    Name  = "SaveRollBackupValueBeforeFlash,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+End
+# EIP603145 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0324. << +
+
+INFComponent
+    Name  = "EcRotBackup"
+    File  = "EcRotBackup.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "EcRotBackup_INF_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.EcRotBackup"
+    Override  = "AmiModulePkg.ReFlash"
+    Token = "EcRotBackup_INF_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xFFFFFFFF"
+    Override  = "AmiModulePkg.ReFlash"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "EcRotBackup_INF_SUPPORT" "=" "1"
+    Token = "DEBUG_CODE" "=" "1"
+End
+
+#------------------- EcRot RomLayout -----------------
+TOKEN
+    Name  = "ECROT_BIOS_SVN"
+    Value  = "0x01"
+    Help  = "The EC_RoT SVN, defined by Lenovo"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+#IBB Region config
+TOKEN
+    Name  = "IBB_REGION_LENGTH"
+    Value  = "0xFFFFFFFF - $(FV_BB_AFTER_MEMORY_BASE) + 1"		##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC *
+    Help  = "The size of the IBB area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IBB_REGION_OFFSET"
+    Value  = "$(FLASH_SIZE) - $(IBB_REGION_LENGTH)"
+    Help  = "The offset of the IBB area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IBB_REGION_BLOCKS"
+    Value  = "$(IBB_REGION_LENGTH) / $(FLASH_BLOCK_SIZE)"
+    Help  = "Number of blocks in the IBB area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TheFirstSig_OFFSET"
+    Value  = "0x1000"
+    Help  = "The IBB Signature offset based NV_RSV"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#WBIO Region config
+TOKEN
+    Name  = "WBIO_REGION_LENGTH"
+    Value  = "$(FLASH_SIZE) - $(FV_MAIN_OFFSET)"
+    Help  = "The size of the WBIO area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "WBIO_REGION_OFFSET"
+    Value  = "$(FV_MAIN_OFFSET)"
+    Help  = "The offset of the WBIO area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "WBIO_REGION_BLOCKS"
+    Value  = "$(WBIO_REGION_LENGTH) / $(FLASH_BLOCK_SIZE)"
+    Help  = "Number of blocks in the WBIO area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TheSecondSig_OFFSET"
+    Value  = "0x2000"
+    Help  = "The WBIOS Signature offset"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#------------------- Others -----------------
+TOKEN
+    Name  = "BOOTGUARD_FVMAIN_NOTIFY_GUID"
+    Value  = "gEndOfSiInitPpiGuid"
+    Help  = "For each project please set proper Notify event Guid for verification of FvMain."
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+
+##EIP598298 [USI][Lenovo-AIO][M90a-2] Update EC Rot Module 1.41_I >>++
+TOKEN
+	Name  = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_VERIFY_FAILED_FUNCTION"
+	Value  = "1"
+	Help  = "This token can select the behavior when FV_MAIN verify. It should input value 0-1. If set 0, the BootGuard will entry recovery mode. If set 1, BootGuard will hung at PEI phase and show post code."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+	Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+	Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+##EIP598298 [USI][Lenovo-AIO][M90a-2] Update EC Rot Module 1.41_I <<++
+
+TOKEN
+    Name  = "SELECT_EC_VENDOR"
+    Value  = "0x1283"
+    Help  = "Nuvoton: 0x0001; Ite: 0x1283"
+    TokenType = Integer
+    TargetH = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "EC_SUPPORT_ECROT"
+    Value  = "1"
+    Help  = "Does EC support EC_RoT function or not. 1: Support; 0: Not Support"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC >>++
+TOKEN
+    Name  = "ECROT_USED_WINDOWS"
+    Value  = "2"
+    Help  = "Main switch to ec windows1 sample code. If 2: Use Windows2 (Only support Nuvoton, more fast); 1: Use Windows1 (Support ITE/Nuvoton)."
+    TokenType = Integer
+    Range  = "0-2"
+    TargetH = Yes
+    Token = "SELECT_EC_VENDOR" "=" "0x0001"
+End
+
+TOKEN
+    Name  = "ECROT_USED_WINDOWS"
+    Value  = "1"
+    Help  = "Main switch to ec windows1 sample code. If 2: Use Windows2 (Only support Nuvoton, more fast); 1: Use Windows1 (Support ITE/Nuvoton)."
+    TokenType = Integer
+    Range  = "0-2"
+    TargetH = Yes
+    Token = "SELECT_EC_VENDOR" "=" "0x1283"
+End
+
+TOKEN
+    Name  = "EC_ROT_ME_RESILIENCY_SUPPROT"
+    Value  = "1"
+    Help  = "Main switch to enable EC RoT for MeResiliency. 1: Support; 0: Not Support"
+    TokenType = Boolean
+    TargetH = Yes
+End
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC <<++
+
+#------------------- PriKey & PubKey -----------------
+TOKEN
+    Name  = "EC_ROT_PRIKEY"
+    Value  = "$(FWpriv)"
+    Help  = "The Prikey location in the file"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EC_ROT_PUBKEY"
+    Value  = "$(FWpub)"
+    Help  = "The Pubkey location in the file"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC >>++
+TOKEN
+    Name = "LVIF_DEBUG"
+    Value = " "
+    TokenType = Expression
+    TargetH = Yes
+    Help = "For LENOVO innovation debug purpose, set it according to your purpose\n"
+End
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC <<++

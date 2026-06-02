@@ -1,0 +1,55 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+INF_VERSION         = 0x00010005
+VERSION_STRING      = 1.0
+BASE_NAME           = AmiTxtTcgPeim
+MODULE_TYPE         = PEIM
+FILE_GUID           = 9962883c-c025-4ebb-b699-4ea4d147c8a8
+ENTRY_POINT         = AmiTxtTcgPeimEntry
+
+[Sources]
+  AmiTxtTcgPeim.c
+  AmiTxtTcgPeim.h
+  Tpm12.h
+  Tpm20.h
+  AmiTxtTpmLib.h
+  AmiTxtTpmAuxLib.c
+  AmiTxtTpm12CommandLib.c
+  AmiTxtTpm20CommandLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiTcgPkg/AmiTcgPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  Build/ChipsetReference.dec
+
+[LibraryClasses]
+  HobLib
+  PeimEntryPoint
+  TimerLib
+  BaseCrbLibPei         # Consume TCG2 TPM 20 CRB Lib
+  BaseTisLib20          # Consume TCG2 TPM 12/20 TIS Lib
+  BaseLib
+  BaseMemoryLib
+  
+[Ppis]
+  gEfiPeiMasterBootModePpiGuid
+  gEfiPeiReadOnlyVariable2PpiGuid
+  gEfiPeiMemoryDiscoveredPpiGuid
+
+[Guids]
+  gMeSetupVariableGuid
+  gCpuSetupVariableGuid
+  gSkipTpmStartupGuid
+
+[Depex]
+  gEfiPeiReadOnlyVariable2PpiGuid

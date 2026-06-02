@@ -1,0 +1,66 @@
+TOKEN
+    Name  = "MinPlatform_PlatformInit_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for MinPlatform PlatformInit Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeMultiBoardInitSupportLib"
+    File  = "MultiBoardInitSupportLib/DxeMultiBoardInitSupportLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "MultiBoardInitSupportLib"
+    Instance  = "MinPlatformPkg.DxeMultiBoardInitSupportLib"
+    Arch = "X64"
+End
+
+LibraryMapping
+    Class  = "BoardInitLib"
+    Instance  = "MinPlatformPkg.DxeMultiBoardInitSupportLib"
+    Arch = "X64"
+End
+
+INFComponent
+    Name  = "PeiMultiBoardInitSupportLib"
+    File  = "MultiBoardInitSupportLib/PeiMultiBoardInitSupportLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "MultiBoardInitSupportLib"
+    Instance  = "MinPlatformPkg.PeiMultiBoardInitSupportLib"
+    Arch = "IA32"
+End
+
+LibraryMapping
+    Class  = "BoardInitLib"
+    Instance  = "MinPlatformPkg.PeiMultiBoardInitSupportLib"
+    Arch = "IA32"
+End
+
+INFComponent
+    Name  = "ReportCpuHobLib"
+    File  = "ReportCpuHobLib/ReportCpuHobLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "ReportCpuHobLib"
+    Instance  = "MinPlatformPkg.ReportCpuHobLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "SiliconPolicyInitLibNull"
+    File  = "SiliconPolicyInitLibNull/SiliconPolicyInitLibNull.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "SiliconPolicyInitLib"
+    Instance  = "MinPlatformPkg.SiliconPolicyInitLibNull"
+End

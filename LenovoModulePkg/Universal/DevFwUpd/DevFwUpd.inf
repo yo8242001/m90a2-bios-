@@ -1,0 +1,74 @@
+//*****************************************************************************
+//*****************************************************************************
+//**                                                                         **
+//**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd  **
+//**                                                                         **
+//**                           All Rights Reserved.                          **
+//**                                                                         **
+//**  Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+//**                         Jiangsu, China 215301                           **
+//**                                                                         **
+//**                         Phone (86)-512-57360204                         **
+//**                                                                         **
+//*****************************************************************************
+
+[Defines]
+  INF_VERSION                   = 0x00010005
+  BASE_NAME                     = DevFwUpd
+  FILE_GUID                     = D903BF23-E1DE-4DF0-8B96-73B6F2C2B797
+  MODULE_TYPE                   = DXE_DRIVER
+  VERSION_STRING                = 2.0
+  PI_SPECIFICATION_VERSION      = 0x0001000A
+  ENTRY_POINT                   = DevFwUpdEntry
+
+[Sources]
+  DevFlash.c
+  DevFlash.h
+  DevInfo.c
+  DevInfo.h
+  DevFwUpdProtocol.c
+  DevFwUpdProtocol.h
+  DevLaunchFmp.c
+  DevLaunchFmp.h
+  DevFwUpd.c
+  DevFmpCapAuth.c
+  DevFmpCapAuth.h
+  DevPlatformInfoLib.h
+  DevFmpPlatInfo.c
+  DevFmpPlatInfo.h
+  DevMapTypeId.c
+  DevMapTypeId.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiCryptoPkg/AmiCryptoPkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[Protocols]
+  gEsrtManagementProtocolGuid
+  gEfiFirmwareManagementProtocolGuid
+  gAmiReflashProtocolGuid
+  gAmiPostManagerProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gRomHoleReplacementProtocolGuid
+  gEfiDxeSmmReadyToLockProtocolGuid
+
+[LibraryClasses]
+  BaseMemoryLib
+  HobLib
+  UefiDriverEntryPoint
+  AmiCryptLib
+  DevPlatformInfoLib
+  FmpDevLockLib
+  LenManufactureLib
+  LnvProgressBarLib
+  LnvCapsuleUpdateLib
+  LnvDevFwUpdHookLib
+  AmiDxeLib 
+
+[Depex]
+  gEfiVariableArchProtocolGuid

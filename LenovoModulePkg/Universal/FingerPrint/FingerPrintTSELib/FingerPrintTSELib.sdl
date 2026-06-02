@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "FINGER_PRINT_TSE_LIB"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable FingerPrintTSELib support in Project"
+End
+#//LEM_D20150508_CZ_Fpimprove Start
+#ELINK
+#    Name  = "FingerPrintTSEEntry,"
+#    Parent  = "SetupUnlockPAPEntry,"
+#    help   =  "LEM_D20140123_IH_SetupCheckPassword"
+#    InvokeOrder = AfterParent
+#End
+#//LEM_D20150508_CZ_Fpimprove End
+INFComponent
+    Name  = "FingerPrintTSELib"
+    File  = "FingerPrintTSELib.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "FingerPrintTSELib"
+    Instance  = "LenovoModulePkg.FingerPrintTSELib"
+End
+
+ELINK
+    Name  = "FingerPrintTSELib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

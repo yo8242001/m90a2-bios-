@@ -1,0 +1,15 @@
+TOKEN
+    Name  = "AmtInit_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmtInit support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "AmtInitDxe"
+    File  = "Dxe/AmtInitDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  ="DXE_DRIVER"
+    Token = "iAMT_SUPPORT" "=" "1"
+End

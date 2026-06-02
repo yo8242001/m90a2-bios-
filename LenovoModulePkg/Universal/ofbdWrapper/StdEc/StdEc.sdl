@@ -1,0 +1,43 @@
+#Lenovo_eModule_Files_Override Start
+TOKEN
+    Name  = "STDECWrapper_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AMI Standard EC firmware support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Token = "EcSecureFlash_SUPPORT" "=" "1"
+End
+#Lenovo_eModule_Files_Override End
+
+TOKEN
+	Name  = "STDEC_SUPPORT"
+	Value  = "0"
+	Help  = "Switch for Enabling AMI Standard EC firmware support in the project"
+	TokenType = Boolean
+#Lenovo_eModule_Files_Override--    Master = Yes
+End
+
+PATH
+	Name  = "OFBD_STDEC_DIR"
+End
+
+ELINK
+	Name  = "$(OFBD_STDEC_DIR)/StdEc.h"
+	Parent  = "OFBD_FUNC_INCLUDE_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(OFBD_STDEC_DIR)/StdEc.c"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "StdECEntry,"
+	Parent  = "OFBD_INIT_FUNC_LIST"
+#Lenovo_eModule_Files_Override--	Token = "STDEC_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+

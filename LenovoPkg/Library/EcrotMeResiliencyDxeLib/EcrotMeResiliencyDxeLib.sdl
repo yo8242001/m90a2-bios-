@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "EcrotMeResiliencyDxeLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable EcrotMeResiliencyDxeLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC >>++
+TOKEN
+    Name  = "EC_ROT_ME_RESILIENCY_SUPPROT"
+    Value  = "1"
+    Help  = "Main switch to enable EC RoT for MeResiliency. 1: Support; 0: Not Support"
+    TokenType = Boolean
+    TargetH = Yes
+End
+##EIP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC <<++
+
+INFComponent
+    Name  = "EcrotMeResiliencyDxeLib"
+    File  = "EcrotMeResiliencyDxeLib.inf"
+    Package  = "LenovoPkg"
+    ModuleTypes = "DXE_DRIVER"
+    Token = "EcrotMeResiliencyDxeLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "EcrotMeResiliencyLib"
+    Instance = "LenovoPkg.EcrotMeResiliencyDxeLib"
+    ModuleTypes = "DXE_DRIVER"
+End

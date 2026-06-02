@@ -1,0 +1,72 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BiosGuardPolicyOverride
+  FILE_GUID                      = FAF79E9F-4D40-4F02-8AC9-4B5512708F7F
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = BiosGuardPolicyOverrideEntryPoint
+
+[Sources]
+  BiosGuardPolicyOverride.c
+  BiosGuardPolicyOverride.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiCryptoPkg/AmiCryptoPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeFspBinPkg/RocketLakeFspBinPkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+
+[LibraryClasses]
+  PeimEntryPoint
+  DebugLib
+  IoLib
+  HobLib
+  CpuLib
+  AmiPeiLib
+  MmPciLib
+  ConfigBlockLib
+  PciSegmentLib
+#
+# CryptoLib is required for SMRAM integrity check
+#
+  PeiCryptLib
+  
+[Ppis]
+  gEfiPeiReadOnlyVariable2PpiGuid
+  gSiPolicyPpiGuid
+  gSiPreMemPolicyPpiGuid
+  gSiPolicyReadyPpiGuid
+
+[Pcd]
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspsUpdDataAddress
+
+[FixedPcd]
+  gSiPkgTokenSpaceGuid.PcdFspWrapperEnable
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection
+  gSiPkgTokenSpaceGuid.PcdBiosGuardEnable
+  
+[Guids]
+  gBiosGuardHobGuid
+  gBiosGuardModuleGuid
+  gBiosGuardConfigGuid
+  gCpuSecurityPreMemConfigGuid
+  gSaConfigHobGuid
+  gFspHobGuid
+  gCpuSetupVariableGuid
+  
+[Depex]
+  gEfiPeiReadOnlyVariable2PpiGuid

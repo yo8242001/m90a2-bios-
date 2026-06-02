@@ -1,0 +1,218 @@
+TOKEN
+    Name  = "LenovoPKG_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Lenovo Package support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PATH
+    Name  = "Lenovo_PKG_DIR"
+End
+
+TOKEN
+    Name  = "MAX_HDP_UNI_STRING_LENGTH"
+    Value  = "128"
+    Help  = "used in HDD password input string. 64, 128 unicode string; DO NOT MODIFY !"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0x20-0xff"
+End
+
+TOKEN
+    Name  = "INCHIP_SATA_PORT_NUMBER"
+    Value  = "10"
+    Help  = "This token define the max number of in-chip sata port number.."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAX_PCIE_SOLT_NUMBER"
+    Value  = "8"#32
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "MAX pcie slot number support "
+End
+
+#590488 [USI][Lenovo-AIO][M90a-2] After First Boot Device set Network, First Network Device less Network2 BIOS item. >> *
+TOKEN
+    Name  = "MAX_NETWORK_NUMBER"
+    Value  = "2"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "MAX Network number support "
+    Range  = "1-7"
+End
+#590488 [USI][Lenovo-AIO][M90a-2] After First Boot Device set Network, First Network Device less Network2 BIOS item. << *
+TOKEN
+    Name  = "MAX_VMD_NUMBER"
+    Value  = "8"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "MAX VMD Boot Option support "
+End
+
+TOKEN
+    Name  = "SETUP_MAX_HDD_NUMBER"
+    Value  = "$(INCHIP_SATA_PORT_NUMBER)"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "MAX number HDD support in HDD Security Setup Page"
+End
+
+TOKEN
+    Name  = "MAX_SATAPORT_NUMBER"
+    Value  = "8"
+    Help  = "Support Max SATA port number, in Lenovo Fixed boot order."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "HDD_SETUP_PASSWORD_LENGTH"
+    Value  = "$(MAX_HDP_UNI_STRING_LENGTH)"
+    Help  = "The length of Hdd password for Lenovo"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "1--64"
+End
+
+#modify TOKEN as below
+#"LEM_PASSWORD_LENGTH" == 12
+#"SETUP_PASSWORD_LENGTH" == 64
+#"MAX_HDP_UNI_STRING_LENGTH" == 64
+#srefi v1.6.5 create pap function pass
+TOKEN
+    Name  = "LEM_PASSWORD_LENGTH"
+    Value  = "32"
+    Help  = "Lenovo password hash length, 12, 32; DO NOT MODIFY !!!"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "IDE_PASSWORD_LENGTH"
+    Value  = "$(LEM_PASSWORD_LENGTH)"
+    Help  = "Default maximum IDE password length."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_LOAD_DEFAULT_FLAG"
+    Value  = "0xED"
+    Help  = "OEM need to change it to no used CMOS offset;(0x72;0x73)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "0x80 - 0xFF"
+End
+
+### AMITSE ###
+ELINK
+    Name  = "gLenovoGlobalVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+# under runtime, password create/update can install the GUID
+ELINK
+    Name  = "gLenovoPasswordUpdateGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+### Setup ###
+ELINK
+    Name  = "LenovoPkg\LenovoPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+### OFBD ###
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+### SMP ###
+TOKEN
+   Name = "LEM_SMP_SUPPORT"
+   Value = "1"
+   Help = "1:Enable new lenovo password design, 0 or not present:older password design"
+   TokenType = Boolean
+   TargetH = Yes
+End
+
+### Debug Configuration ###
+TOKEN
+    Name = "LEM_DEBUG"
+    Value = " "
+    TokenType = Expression
+    TargetH = Yes
+    Help = "For LENOVO debug purpose, set it according to your purpose\n"
+End
+
+### Password Length ###
+TOKEN
+    Name = "LEM_PASSWORD_VISIBLE_LENGTH"
+    Value = "64"
+    TokenType = Integer
+    TargetH = Yes
+    Help = "Maximum password length user can see when input\n"
+End
+
+ELINK
+    Name = "HOTCLICK_LIST"
+    InvokeOrder = ReplaceParent
+    Disable = Yes
+End
+
+#// {7BA9679B-6EBB-4c77-A5AD-CA8210658CA0}
+#DEFINE_GUID(<<name>>, 
+#0x7ba9679b, 0x6ebb, 0x4c77, 0xa5, 0xad, 0xca, 0x82, 0x10, 0x65, 0x8c, 0xa0);
+TOKEN
+    Name  = "LEM_DEVICEPATH_SKIP_SECURE_BOOT_GUID"
+    Value  = "{0x7ba9679b, 0x6ebb, 0x4c77, 0xa5, 0xad, 0xca, 0x82, 0x10, 0x65, 0x8c, 0xa0}"
+    Help  = "This guid is used to append on image's device path to skip secure boot verify"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+# EIP503841: M2 Driver 1 and M2 Driver 2 on Different Bridge but the same DID VID
+TOKEN
+    Name  = "MATCH_PCIE_SLOT_PRINTED_TABLE_BY_BUSDEVFUN"
+    Value  = "0"
+    Help  = ""
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+# if can set HDP in Lenovo HDP page(F1 setup Security\Hard Disk Password), PLEASE use it
+# else use CRB HDP Setup page
+#   NOTE: after change TOKEN to 0, will report 'ERROR: Invalid Password' when set UHDP in Graphic CRB page, test pass on Text Mode 
+TOKEN
+   Name = "LEM_HDP_SET_UNLOCK_UI"
+   Value = "1"
+   Help = "1: LEM UI - default, 0: CRB UI; internal debug only , DO NOT MODIFY"
+   TokenType = Boolean
+   TargetH = Yes
+End
+

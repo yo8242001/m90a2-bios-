@@ -1,0 +1,124 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+// 
+// Associated MOF file
+// MOF file for Certificate storage WMI operations.
+// Use mofcomp.exe -B for compile.
+//
+
+#pragma AUTORECOVER
+#pragma namespace("\\root\\wmi")
+
+[abstract]
+class Lenovo_CertificateStorageElement
+{
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Set Certificate"),
+ GUID("{3f72d4e2-c041-4044-bac8-76234f3976e1}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_SetCertificate : Lenovo_CertificateStorageElement
+{
+    [key, read]
+     string InstanceName;
+    [read] boolean Active;
+    [Implemented, 
+     WmiMethodId(1), 
+     read, write,
+     Description("Set Certificate")]
+        void SetCertificate(  [in]  uint8    Guid[16], 
+                              [in]  uint32   Type, 
+                              [in]  uint32   DataSize, 
+                              [in]  uint8    Data[3072], 
+                              [in]  string   Parameter, 
+                              [out] string   return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Get Certificate"),
+ GUID("{dda1c81f-709f-4de5-b8d0-b6204a57e6a0}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_GetCertificate : Lenovo_CertificateStorageElement
+{
+    [key, read]
+     string InstanceName;
+    [read] boolean Active;
+    [Implemented, 
+     WmiMethodId(1),
+     read, write,
+     Description("Get Certificate")] 
+     void GetCertificate(  [in]  uint8     Guid[16], 
+                           [in]  string    Parameter, 
+                           [out] uint32    DataSize, 
+                           [out] uint8     Data[3072]);
+};
+
+[WMI,
+ Description("Certificate data set"),
+ GUID("{6cbe25cc-9c93-4cb1-84b9-5a7cf2affed1}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_CertificateDataSets : Lenovo_CertificateStorageElement
+{
+    [WmiDataId(1), read, write] uint8   Guid[16];
+    [WmiDataId(2), read, write] uint32  Type;
+    [WmiDataId(3), read, write] uint32  DataSize;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Enumerate certificates"),
+ GUID("{99a307a6-cd6d-4766-8e31-6b5fe50b2b5f}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_EnumerateCertificates : Lenovo_CertificateStorageElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), 
+     read, write,
+     Description("Enumerate certificates")] Lenovo_CertificateDataSets CertificateDataSets[4];
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Get number of slots"),
+ GUID("{2c0a1c58-3e79-4008-b953-56912276d218}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_GetNumberOfSlots : Lenovo_CertificateStorageElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), Description("Get number of slots")] uint32 NumberOfSlots;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Get maximum certificate length"),
+ GUID("{0b585318-f974-4230-bc2b-66afa06a2951}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_GetMaxCertificateLength : Lenovo_CertificateStorageElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), Description("Get maximum certificate length")] uint32 MaxCertificateLength;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Get number of available slots"),
+ GUID("{a66fadca-01c7-4043-ae9d-9242834fdab7}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_GetNumberOfAvailableSlots : Lenovo_CertificateStorageElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), Description("Get number of available slots")] uint32 NumberOfAvailableSlots;
+};

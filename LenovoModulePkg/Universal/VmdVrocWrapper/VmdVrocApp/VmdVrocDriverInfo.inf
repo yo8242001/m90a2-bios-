@@ -1,0 +1,27 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = VmdVrocDriverInfo
+  FILE_GUID                      = 9403EA8D-2B9A-4d55-A28F-47BC201D08C0
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = VmdVrocDriverInfo
+
+[Sources]
+  VmdVrocDriverInfo.c
+  VmdVrocDriverInfo.h
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  BaseLib
+  PrintLib
+
+[Protocols]
+
+[Depex]
+ TRUE

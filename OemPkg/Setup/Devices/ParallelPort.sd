@@ -1,0 +1,135 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\ParallelPort.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\ParallelPort.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: ParallelPort.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - Parallel Port
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(PARALLEL_PORT_SETUP_FORM_ID),
+            title     = STRING_TOKEN(PARALLEL_PORT_SETUP);
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+            oneof varid     = SETUP_DATA.ParallelPort,
+                    prompt      = STRING_TOKEN(PARALLEL_PORT_ADDRESS),
+                    help        = STRING_TOKEN(PARALLEL_PORT_ADDRESS_HELP),
+                    option text = STRING_TOKEN(PARALLEL_PORT_DISABLED), value = VALUE_PARALLEL_PORT_DISABLED, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(PARALLEL_PORT_378), value = VALUE_PARALLEL_PORT_378, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING ;
+                    option text = STRING_TOKEN(PARALLEL_PORT_278), value = VALUE_PARALLEL_PORT_278, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(PARALLEL_PORT_3BC), value = VALUE_PARALLEL_PORT_3BC, flags = RESET_REQUIRED;
+            endoneof;
+
+            suppressif ideqval SETUP_DATA.ParallelPort == VALUE_PARALLEL_PORT_DISABLED ;
+                oneof varid     = SETUP_DATA.ParallelPortMode,
+                        prompt      = STRING_TOKEN(PARALLEL_PORT_MODE),
+                        help        = STRING_TOKEN(PARALLEL_PORT_MODE_HELP),
+                        option text = STRING_TOKEN(PARALLEL_PORT_MODE_ECPEPP), value = VALUE_PARALLEL_MODE_ECPEPP, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(PARALLEL_PORT_MODE_ECP), value = VALUE_PARALLEL_MODE_ECP, flags = RESET_REQUIRED;
+                        option text = STRING_TOKEN(PARALLEL_PORT_MODE_EPP), value = VALUE_PARALLEL_MODE_EPP, flags = RESET_REQUIRED;			
+                endoneof;
+        
+                oneof varid     = SETUP_DATA.ParallelEppVer,
+                        prompt      = STRING_TOKEN(PARALLEL_EPP_VERSION),
+                        help        = STRING_TOKEN(PARALLEL_EPP_VERSION_HELP),
+                        option text = STRING_TOKEN(PARALLEL_PORT_MODE_EPP_1_9), value = VALUE_PARALLEL_EPP_VER_1_9, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(PARALLEL_PORT_MODE_EPP_1_7), value = VALUE_PARALLEL_EPP_VER_1_7, flags = RESET_REQUIRED;
+                endoneof;
+
+                oneof varid = SETUP_DATA.ParalleEcpDma,
+                        prompt      = STRING_TOKEN(PARALLEL_DMA_CHANNEL),
+                        help        = STRING_TOKEN(PARALLEL_DMA_CHANNEL_HELP),
+                        option text = STRING_TOKEN(PARALLEL_PORT_DMA_3), value = VALUE_DMACHANNEL_DMA3, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(PARALLEL_PORT_DMA_1), value = VALUE_DMACHANNEL_DMA1, flags = RESET_REQUIRED;
+                endoneof;
+        
+                oneof varid     = SETUP_DATA.ParallelIrq,
+                        prompt      = STRING_TOKEN(PARALLEL_PORT_IRQ),
+                        help        = STRING_TOKEN(PARALLEL_PORT_IRQ_HELP),
+                        option text = STRING_TOKEN(PARALLEL_PORT_IRQ_7), value = VALUE_PARALLEL_IRQ7, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING ;
+                        option text = STRING_TOKEN(PARALLEL_PORT_IRQ_5), value = VALUE_PARALLEL_IRQ5, flags = RESET_REQUIRED;
+                endoneof;  
+            endif ; // suppressif ideqval SETUP_DATA.ParallelPort == VALUE_PARALLEL_PORT_DISABLED ;
+
+            endif; //grayoutif              
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

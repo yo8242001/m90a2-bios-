@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "Psmi_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Psmi LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiPsmiInitLib"
+    File  = "PeiPsmiInitLib/PeiPsmiInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiPsmiInitLibNull"
+    File  = "PeiPsmiInitLibNull/PeiPsmiInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPsmiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPsmiInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "Pcd_Psmi_Enable" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiPsmiInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPsmiInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "Pcd_Psmi_Enable" "=" "0"
+End

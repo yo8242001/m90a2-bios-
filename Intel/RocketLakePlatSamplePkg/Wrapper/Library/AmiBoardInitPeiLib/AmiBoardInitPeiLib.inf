@@ -1,0 +1,61 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiBoardInitPeiLib
+  FILE_GUID                      = C527B122-42C4-4C08-8CBA-D244C1544EA5
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiBoardInitPeiLib|PEIM
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#
+#
+
+[Sources]
+  AmiBoardInitPeiLib.c
+  AmiBoardInitPeiLibInternal.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  IoLib
+  GpioLib
+  PeiServicesLib
+  PchInfoLib
+  AmiOemGpioLib
+  AmiBoardInfoLib
+  PcdLib
+  PciLib
+  DebugLib
+  BoardConfigLib
+
+[Guids]
+
+[Ppis]
+  gAmiPeiSbCustomPpiGuid
+  gAmiPeiEndOfMemDetectGuid
+
+[Pcd]
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTablePreMem
+  # GPIO Group Tier
+  gBoardModuleTokenSpaceGuid.PcdGpioGroupToGpeDw0                 ## CONSUMES
+  gBoardModuleTokenSpaceGuid.PcdGpioGroupToGpeDw1                 ## CONSUMES
+  gBoardModuleTokenSpaceGuid.PcdGpioGroupToGpeDw2                 ## CONSUMES

@@ -1,0 +1,41 @@
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemSetupValuePeiLib
+  FILE_GUID                      = 2C10E157-CE2F-4F37-B5A5-53CC167B687A
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiOemSetupValueHookPeiLib|PEIM
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+# 
+#
+
+[Sources]
+  OemSetupValuePeiLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  ClientCommonPkg/ClientCommonPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec 
+  ClientOneSiliconPkg/SiPkg.dec ##EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu +
+  BoardModulePkg/BoardModulePkg.dec ##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec ##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code
+  LenovoPkg/LenovoPkg.dec ##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code
+  
+[Guids]
+  gPchSetupVariableGuid  #EIP489827 [USI][Lenovo-AIO][M90a] M.2 Slot 2 work abnormally +
+  gCpuSetupVariableGuid  #EIP599568 [USI][Lenovo-AIO][M90a-2] CML_S CPU, C State Support will be limited to C7 or below.+
+  gSaSetupVariableGuid   #EIP700519 [USI][Lenovo-AIO][M90a-2] CML CPU(6+2) + speed 2933 Memory, memory speed issue. ++
+    
+[LibraryClasses]
+  DebugLib
+  MultiPlatSupportLib
+  CmosAccessLib ##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code
+  LenManufactureLib ##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code
+  CpuPlatformLib #EIP700519 [USI][Lenovo-AIO][M90a-2] CML CPU(6+2) + speed 2933 Memory, memory speed issue. ++

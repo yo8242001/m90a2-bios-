@@ -1,0 +1,71 @@
+
+- for Lenovo SCCM 
+
+- the module only cover /capsule:0 + restart
+  S3/Shutdown still use original AFU /capsule process !
+
+- Note:
+  1.> 
+  Name  = "OEM_ESRT_FIRMWARE_GUID"
+  MUST PORTING case by case firstly !
+
+  2.>
+  Please make sure project's Esrt Fw update function test pass
+    If it is Intel platform, and Bios Guard not needed,
+    please DO NOT override TOKEN "BiosGuard_SUPPORT" to "0"
+    you can set TOKEN "DEFAULT_BIOS_GUARD_STATE" to "0" instead
+    
+  3.>
+  Need use Custom-made Afu Tool, please use AFU5.09.02.1384.09.LV.B190111 or later
+  AFU /capsule:0 ,Custom-made Afu Tool will set variable L"AmiCapsuleUpdateOnEsp"
+  and copy the input bios image to ESP named RECOVERY.CAP
+
+
+
+- test case:
+- configuration: WIN10 OS
+-
+  shutdown:
+    /capsule
+    /capsule:0
+      -trip as s3, 1S auto wake-up, original capsule update mode
+
+  S3:
+    /capsule
+    /capsule:0
+      - original capsule update mode
+
+  S4:
+    /capsule
+    /capsule:0
+      -normal S4 
+
+  restart:
+    /capsule
+      -normal restart
+    /capsule:0
+      -Lenovo special request, capsule on disk
+  work flow:
+    restart -> ready to boot, check L"AmiCapsuleUpdateOnEsp" flag present ->
+    pRS->UpdateCapsule(RECOVERY.CAP) -> capsule update
+  work flow like ESRT
+
+  PLDM:
+    test pass
+
+
+--------------------------------------------------------------------------------
+-------------------------------- history ---------------------------------------
+--------------------------------------------------------------------------------
+
+2019-04-22
+add post flag LEMBootOnSccmPhyRestart
+
+2019-04-18
+lock kbd, provide TOKEN "AFU_CAPSULE_ON_DISK_LOCK_KBD" and set default value to "0"
+
+2019-01-28
+delete variable L"AmiCapsuleUpdateOnEsp" (create by customed AFU /capsule:0) when boot to setup & flash BIOS (capsule / recovery mode)
+
+
+

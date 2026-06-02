@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "OemPchPolicyUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable OemBoardIdLib support in Project"
+    TargetH = Yes
+    TokenType = Boolean
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "AmiOemPchPolicyUpdatePeiLib"
+    File  = "PchPolicyUpdatePeiLib.inf"
+    Package  = "OemPkg"
+End
+
+LibraryMapping
+    Class  = "AmiOemPchPolicyUpdatePeiLib"
+    Instance  = "OemPkg.AmiOemPchPolicyUpdatePeiLib"
+    ModuleTypes  = "PEIM"
+End
+
+#EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error. >>++
+LibraryMapping
+    Class  = "AmiOemUpdatePolicyLib"
+    Instance  = "OemPkg.OemPolicyUpdateDxeLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "OemPchPolicyUpdate_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "OemPolicyUpdateDxeLib"
+    File  = "OemPolicyUpdateDxeLib.inf"
+    Package  = "OemPkg"
+    Token = "OemPchPolicyUpdate_SUPPORT" "=" "1"
+End
+#EIP577348 [USI][Lenovo-AIO][M90a-2] smbios structures value has error. <<++

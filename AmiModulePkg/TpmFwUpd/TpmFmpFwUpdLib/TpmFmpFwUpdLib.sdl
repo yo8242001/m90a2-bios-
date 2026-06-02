@@ -1,0 +1,180 @@
+TOKEN
+    Name  = "TpmFmpFwUpdLib_Support"
+    Value = "1"
+    Help  = "Main switch to enable TpmFmpFwUpd Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH   = Yes
+    Master    = Yes
+End
+
+PATH
+    Name  = "TpmFmpFwUpdLib_DIR"
+End
+
+TOKEN
+    Name = "IFX_TPM_FW_UPD_POLICY_CODE"
+    Help = "TPM Fw Upd Policy command code for TPM FW Update Policy Command Code."
+    Value = "IFX_TPM_CC_FieldUpgradeStartVendor"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "NTC_TPM_FW_UPD_POLICY_CODE"
+    Help = "TPM Fw Upd Policy command code for TPM FW Update Policy Command Code. (TPM_CC_FieldUpgradeStart for later support)"
+    Value = "TPM_CC_HierarchyChangeAuth"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "ST_TPM_FW_UPD_POLICY_CODE"
+    Help = "TPM Fw Upd Policy command code for TPM FW Update Policy Command Code. (TPM_CC_FieldUpgradeStart for later support)"
+    Value = "TPM_CC_HierarchyChangeAuth"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "NTZ_TPM_FW_UPD_POLICY_CODE"
+    Help = "TPM Fw Upd Policy command code for TPM FW Update Policy Command Code."
+    Value = "TPM_CC_FieldUpgradeStart"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "TPM20_FWUPD_Policy_NVIdx"
+    Help = "TPM Firmware Update Policy binding for TPM NVRAM Index"
+    Value = "0x01802006"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "TPM20_FWUPD_Policy_NVSize"
+    Help = "TPM Firmware Update Policy Binding for TPM NVRAM Index Size"
+    Value = "0x10"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "TPM20_FWUPD_Policy_NVInnerSecret"
+    Help = "Platform Policy TPM NVRAM Default Password String\Caution: The password should not have white space"
+    Value = "NovemberRain"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_EZFMPOPT_DEFAULT_DRV_LOAD"
+    Value  = "0"
+    Help  = "Default value of load internal Vender FMP UEFI driver"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NO_DISP_DXS_GUID"
+    Value  = "{0xe0d923f2, 0x7b25, 0x4dee, 0xae, 0x60, 0xe8, 0x85, 0x6a, 0xaa, 0x57, 0xfb}"
+    Help  = "Use the un-reference dependence guid."
+    TokenType = Expression
+    TargetH = Yes
+    Range  = "GUID"
+End
+
+TOKEN
+    Name  = "EZ_FMP_RESETSYSTEM_ACCESS_IO"
+    Value  = "0"
+    Help  = "The Patch for After the FMP Access, ResetSystem access by HW direct IO"
+    TargetH   = Yes
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "TpmFmpFwUpdLib"
+    File  = "TpmFmpFwUpdateLib.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "TpmFmpFwUpdLib"
+    Instance  = "AmiModulePkg.TpmFmpFwUpdLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.TpmFmpFwUpdLib"
+    Override = "AmiModulePkg.EzFmpFwUpdate"
+End
+
+ELINK
+    Name  = "SetTpmFwUpdProc,"
+    Parent  = "EZFMPUPD_DEVTYPE_FUNCTIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = " En_EzTpmFwUpd = 1,"
+    Parent  = "EZ_FMP_ENUM_DEV_TYPE"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = " { En_EzTpmFwUpd, SetTpmFwUpdProc}, "
+    Parent  = "EZFMPUPD_DEVTYPE_FUNCTION_DISP_TBL"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = " option text = STRING_TOKEN(STR_EZFMPOPT_DEV_TPM), value = 1, flags = RESET_REQUIRED; "
+    Parent  = "EZFMPUPD_OEM_SETUP_SD_DEVICE_TYPES_LIST"
+    InvokeOrder = AfterParent
+    Help  = "Setup Item for OneOf TPM Device Type"
+End
+
+ELINK
+    Name  = "$(TpmFmpFwUpdLib_DIR)/EzTpmFmpFwUpdLib.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name = "TpmFmpFwUpdPart_HookPHAuth"
+    Help = "For Hook the TCG2 Platform Auth E-Link function"
+    Value = "0"
+    TokenType = Boolean
+End
+
+ELINK
+    Name  = "OemEzChgPHAuth,"
+    Parent  = "TPM2PHAUTHFUNCTIONS"
+    InvokeOrder = AfterParent
+    Priority = 10
+    Token = "TpmFmpFwUpdPart_HookPHAuth" "=" "1"
+End
+
+ELINK
+    Name  = "$(TpmFmpFwUpdLib_DIR)/Tpm20OemChgPHAuth.c"
+    Parent  = "TpmFunctionCallFiles"
+    InvokeOrder = AfterParent
+    Token = "TpmFmpFwUpdPart_HookPHAuth" "=" "1"
+End
+
+ELINK
+    Name  = "$(TpmFmpFwUpdLib_DIR)/OemEfiAdpInfo.c"
+    Parent  = "TpmFunctionCallFiles"
+    InvokeOrder = AfterParent
+    Token = "TpmFmpFwUpdPart_HookPHAuth" "=" "1"
+End

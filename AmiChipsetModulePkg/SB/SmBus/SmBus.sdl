@@ -1,0 +1,38 @@
+TOKEN
+    Name  = "SmBus_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SmBus support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "SmBus_DIR"
+End
+
+INFComponent
+    Name  = "SmBusPei"
+    File  = "SmBusPei.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPeiSmbusLib"
+    Path  = "Build"
+    File  = "AmiPeiSmbusLib.h"
+    Template  = "../../../Intel/ClientOneSiliconPkg/IpBlock/Smbus/LibraryPrivate/PeiSmbusLib/PeiSmbusLibInternal.h"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdSmbusArpSupport"
+    GuidSpace  = "gAmiChipsetModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x0"
+    TargetDSC = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End

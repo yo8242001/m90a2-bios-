@@ -1,0 +1,51 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  Compatibility instance of the AmiCriticalSectionLib library class
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSmmCriticalSectionCompatLib
+  FILE_GUID                      = c5653498-ec29-4f25-9f24-0f14be056b36
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCriticalSectionLib|SMM_CORE DXE_SMM_DRIVER
+  CONSTRUCTOR                    = RtSbHpetLibConstructor
+  DESTRUCTOR                     = RtSbHpetLibDestructor
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Sources]
+  SbCriticalSectionLib.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  IoLib
+  BaseLib
+  AmiSbMiscLib
+
+[Guids]
+  gEfiEventExitBootServicesGuid                 ## CONSUMES ## Event
+  gEfiEventVirtualAddressChangeGuid             ## CONSUMES ## Event
+  
+[Protocols]
+  gEfiSmmBase2ProtocolGuid
+  gEdkiiSmmExitBootServicesProtocolGuid

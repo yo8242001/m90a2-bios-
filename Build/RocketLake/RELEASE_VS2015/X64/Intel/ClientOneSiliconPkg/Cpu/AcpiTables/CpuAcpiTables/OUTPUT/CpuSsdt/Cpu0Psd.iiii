@@ -1,0 +1,130 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "CPU0PSD.aml",
+  "SSDT",
+  0x02,
+  "PmRef",
+  "Cpu0Psd",
+  0x3000
+  )
+{
+  External(\PF00, IntObj)
+  External(\TCNT, FieldUnitObj)
+  External(\_SB.CFGD, FieldUnitObj)
+  External(\_SB.PR00, DeviceObj)
+  External (HTRO)
+  External (CORE)
+  External (MDID)
+  External (SCNT)
+  External (BCNT)
+
+  Scope(\_SB.PR00)
+  {
+    
+    
+    
+    
+    Method(GPSD, 1)
+    {
+      Name(HPSD,Package() 
+      {
+        Package() { 5,    
+                    0,    
+                    0,    
+                    0xFE, 
+                    0x80  
+        }
+      })
+
+      Name(SPSD,Package() 
+      {
+        Package() { 5,    
+                    0,    
+                    0,    
+                    0xFC, 
+                    0x80  
+        }
+      })
+
+      If (LAnd(And(\_SB.CFGD, 0x02000000), And(\_SB.CFGD, 0x00400000)))
+      {
+        Store (Arg0, Index(DerefOf(Index(HPSD, 0)),2)) 
+        Store (1, Index(DerefOf(Index(HPSD, 0)),4)) 
+      } Else {
+        
+        
+        
+        
+        If (HTRO) {
+          If (And(ShiftRight(CORE, Arg0), 0x00000001)) {
+            
+            Store (SCNT, Index (DerefOf (Index (HPSD, 0)), 4))
+            Store (SCNT, Index (DerefOf (Index (SPSD, 0)), 4))
+            If (LAnd(MDID, 0x00000001)) {
+              Store (0xFF, Index (DerefOf (Index(HPSD, 0)), 2)) 
+            } Else {
+              If (LAnd(MDID, 0x00000002)) {
+                Store (0xFE, Index (DerefOf (Index(HPSD, 0)), 2)) 
+              }
+            }
+          } Else {
+            Store (BCNT, Index (DerefOf (Index (HPSD, 0)), 4))
+            Store (BCNT, Index (DerefOf (Index (SPSD, 0)), 4))
+          }
+        } Else {
+          Store (TCNT, Index (DerefOf (Index (HPSD, 0)), 4))
+          Store (TCNT, Index (DerefOf (Index (SPSD, 0)), 4))
+        }
+      }
+      If(And(PF00,0x0800))
+      {
+        Return(HPSD)
+      }
+      Return(SPSD)
+    }
+
+    Method(_PSD,0)
+    {
+      Return(GPSD(0))
+    }
+  }
+} 
+

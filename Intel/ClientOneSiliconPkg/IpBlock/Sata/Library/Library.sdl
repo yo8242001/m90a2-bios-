@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Sata_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Sata Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchSataLib"
+    File  = "PeiDxeSmmSataLib/PeiDxeSmmSataLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SataLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchSataLib"
+End

@@ -1,0 +1,38 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+	INF_VERSION  =  0x00010005
+	VERSION_STRING  =  1.0
+	BASE_NAME  = AbtCryptoLibBaseCryptLib
+	FILE_GUID                     = 627DB2AD-C6F6-4473-99EF-3EF9133E1A81
+    MODULE_TYPE                   = DXE_DRIVER
+    LIBRARY_CLASS                 =  AbtCryptoLibBaseCryptLib|DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Sources]
+  AbtCryptoLibBaseCryptLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+   LenovoModulePkg/Universal/ExtendedComputrace/AbsolutePkg/AbsolutePkg.dec
+  CryptoPkg/CryptoPkg.dec
+
+[LibraryClasses]
+  UefiLib
+  DebugLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  BaseCryptLib
+	
+[Depex]
+    TRUE

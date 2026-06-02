@@ -1,0 +1,36 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = AmiBiosGuardFMPUpdateLib
+  FILE_GUID                      = d8ff7597-5358-44cd-a6e4-b54f83142031
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiBiosGuardFMPUpdateLib|DXE_DRIVER
+
+[Sources]
+  AmiBiosGuardFMPUpdateLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec  #Romlayout.h
+
+[LibraryClasses]
+  BaseMemoryLib
+  DebugLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  HobLib
+  AmiBiosGuardMiscLib
+  BiosGuardNvsLib
+
+[Guids]
+  

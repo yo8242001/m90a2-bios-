@@ -1,0 +1,46 @@
+TOKEN
+    Name  = "SMRAM_ROMHOLE_K0_PROTOCOL_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SmramRomHoleK0Protocol support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SmramRomHoleK0Protocol"
+    File  = "SmramRomHoleK0Protocol.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#[Del]LEM_D20140905_IG_CombineOA2andOA3Backdoor Start
+#TOKEN
+#    Name  = "SetMarkerFlag_SW_SMI_VALUE"
+#    Value = "0x55"
+#    TokenType = Integer
+#    TargetH = Yes
+#End
+#[Del]LEM_D20140905_IG_CombineOA2andOA3Backdoor End
+
+TOKEN
+    Name  = "EncodeMarker_SW_SMI_VALUE"
+    Value = "0xE1" 
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "OA3Flag_SW_SMI_VALUE"
+	Value = "0xE0" 
+	TokenType = Integer
+	TargetH = Yes
+	TargetMAK = Yes
+End
+
+ELINK
+    Name  = "$(EncodeMarker_SW_SMI_VALUE),$(OA3Flag_SW_SMI_VALUE),"
+    Parent  = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End

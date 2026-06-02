@@ -1,0 +1,131 @@
+TOKEN
+	Name  = "LEMCollectBootFlowInfo_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling LEMCollectBootFlowInfo support in the project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "LEM_COLLECT_BOOT_FLOW_INFO_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMCollectBootFlowInfoElink.h"
+    Template  = "LEMCollectBootFlowInfoTempl.txt"
+End
+
+# if project have multiple OnBoard Network, then please modify the TOKEN
+TOKEN
+    Name  = "MaxOnBoardLanNumber"
+    Value  = "1"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "OEM Need to do Porting by Needs"
+End
+
+# the number of network which is default out of exclude boot option list. 
+TOKEN
+    Name  = "MaxIncludeNetworkNumber"
+    Value  = "1"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "OEM Need to do Porting by Needs"
+End
+
+# OnBoardLan : show start from Network 1
+# OffBoardLan: show start from Network 1 + "MaxOnBoardLanNumber"
+
+# "OnBoardLanDidVidList" have the higher priority than "OffBoardLanDidVidList"
+# means if DidVid in "OnBoardLanDidVidList", it will be OnBoardLan
+
+# if project add BUS non 0 Lan DidVid here, it will be OnBoardLan
+ELINK
+    Name  = "OnBoardLanDidVidList"
+    InvokeOrder = ReplaceParent
+End
+
+# if project add BUS 0 Lan DidVid here, it will be OffBoardLan
+ELINK
+    Name  = "OffBoardLanDidVidList"
+    InvokeOrder = ReplaceParent
+End
+#ELINK
+#    Name  = '0x15BB8086,'
+#    Parent  = "OnBoardLanDidVidList"
+#    Help  = "Just A Lenovo Sample"
+#    InvokeOrder = AfterParent
+#End
+
+# if project have Volume Management Device, then please modify the TOKEN
+TOKEN
+	Name  = "LEM_VMDRaid_SUPPORT"
+	Value  = "0"
+	Help  = "Switch for Enabling VMD Raid support in the project"
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "VOLUME_MANAGEMENT_DEVICE_DEV"
+    Value  = "0xE"
+    TokenType = Integer
+    TargetH = Yes
+    Help  = "VMD Controller Dev"
+    Token = "LEM_VMDRaid_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "VOLUME_MANAGEMENT_DEVICE_FUN"
+    Value  = "0x0"
+    TokenType = Integer
+    TargetH = Yes
+    Help  = "VMD Controller Fun"
+    Token = "LEM_VMDRaid_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "LEMCollectBootFlowInfoEntry,"
+	Parent  = "SaveBootOptions,"
+	InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "ActiveBootOptionList,"
+    Parent  = "SaveLegacyDevOrder,"
+    InvokeOrder = BeforeParent
+    Token = "ExBootSequence_SUPPORT" "=" "0"
+End
+
+INFComponent
+	Name  = "LEMCollectBootFlowInfo"
+	File  = "LEMCollectBootFlowInfo.inf"
+	ModuleTypes  = "UEFI_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMCollectBootFlowInfo"
+    Override  = "AmiModulePkg.Bds"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiCompatibilityPkg.HDDInfoLib"
+    Override  = "AmiModulePkg.Bds"
+    Token = "HDDInfoLib_SUPPORT" "=" "1"
+End
+#EIP595132 [USI][Lenovo-AIO][M90a2] HTTP Boot option will lost after flash bios with jy package.>>--
+#-###LEM override CRB token , change the BOOT OPTION policy from hide to delete
+#-TOKEN
+#-    Name  = "NON_FW_ORPHAN_BOOT_OPTIONS_POLICY"
+#-    Value  = "ORPHAN_BOOT_OPTIONS_POLICY_DELETE"
+#-    Help  = "Defines handling of the non-firmware (third party) boot options not associated with the device.\The supported policies are: \ORPHAN_BOOT_OPTIONS_POLICY_KEEP\ORPHAN_BOOT_OPTIONS_POLICY_DELETE\ORPHAN_BOOT_OPTIONS_POLICY_DISABLE\ORPHAN_BOOT_OPTIONS_POLICY_HIDE\"
+#-    TokenType = Expression
+#-    TargetH = Yes
+#-    Range  = "ORPHAN_BOOT_OPTIONS_POLICY_KEEP"
+#-End
+#-###LEM override CRB token , change the BOOT OPTION policy from hide to delete
+#EIP595132 [USI][Lenovo-AIO][M90a2] HTTP Boot option will lost after flash bios with jy package.<<--

@@ -1,0 +1,28 @@
+TOKEN
+    Name  = "EcrotOemPortingLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable EcrotOemPortingLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "ECROT_SAMPLE_CODE_SWITCH"
+    Value  = "1"
+    Help  = "Main switch to ec windows1 sample code. If 1: use sample code; 0: do not use sample code."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "EcrotOemPortingLib"
+    File  = "EcrotOemPortingLib.inf"
+    Package  = "LenovoPkg"
+    Token = "EcrotOemPortingLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class = "EcrotOemPortingLib"
+    Instance = "LenovoPkg.EcrotOemPortingLib"
+End

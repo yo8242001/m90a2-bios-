@@ -1,0 +1,40 @@
+TOKEN
+	Name  = "OemVerbTableLib_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemVerbTableLib support in Project //VDBG+"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "INSTALL_OEM_HDA_VERB_TABLE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_HDA_VERB_TABLE_PRESENT"
+    Value  = "0"
+    Help  = "0 = Remove all CRB verb tables.\1 = Build up CRB verb tables.\WARNING: Veb might building error if verb table is not exist."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "OemVerbTableLib"
+    File  = "OemVerbTableLib.inf"
+    Package  = "OemPkg"
+    Token = "OemVerbTableLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "AmiOemVerbTableLib"
+    Instance  = "OemPkg.OemVerbTableLib"
+    ModuleTypes  = "PEIM"
+    Token = "OemVerbTableLib_SUPPORT" "=" "1"
+End

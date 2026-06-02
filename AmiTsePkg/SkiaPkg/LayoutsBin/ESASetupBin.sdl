@@ -1,0 +1,211 @@
+TOKEN
+	Name  = "ESASetupBin_SUPPORT"
+	Value  = "1"
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling ESASetup_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "ESASetup"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LAYOUT_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0,NodeID_Page, DisplayID_Page},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_IMAGE_CONTROL, NodeID_Page,NodeID_Image, DisplayID_Image},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{_GuiBackButtonCallback, 0,0,GUI_VIEW_BUTTON_CONTROL, NodeID_Page,NodeID_BackButton, DisplayID_BackButton},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_SETUP_TEXT,GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page,NodeID_Title, DisplayID_Title},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER, NodeID_Page,NodeID_MenuLayout, DisplayID_MenuLayout},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER, NodeID_Page, NodeID_MainLayout, DisplayID_MainLayout},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL, STR_COPYRIGHT,GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page,NodeID_CopyRight, DisplayID_CopyRight},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_MOVING_CONTROL_CONTAINER, NodeID_Page,NodeID_NavigationLayout, DisplayID_NavigationLayout},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{_GuiPreviousValuesCallback, STR_APP_PREVIOUS_VALUES,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout, NodeID_PreviousValues,DisplayID_PreviousValues},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{_GuiOptimizedDefaultsCallback, STR_APP_OPTIMIZED_DEFAULS,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_OptimizedDefaults, DisplayID_OptimizedDefaults},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{_GuiBackButtonCallback, STR_APP_BACK,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_NavLayoutBackButton, DisplayID_NavLayout_BackButton},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{_GuiSoftkbdCallback, STR_APP_SOFT_KBD,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_SoftKBD, DisplayID_SoftKBD},"
+    Parent  = "LAYOUT_NODE_LIST"
+    Token = "SoftKbd_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{_GuiSaveandExitCallback, STR_APP_SAVE_EXIT,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_SaveandExit, DisplayID_SaveandExit},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{CONTROL_TYPE_TEXT, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_TextValue, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_LABEL, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_Normal, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_DATE, GUI_VIEW_DATE_CONTROL, GUICtrlDisplayID_DateControl, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_TIME, GUI_VIEW_TIME_CONTROL, GUICtrlDisplayID_TimeControl, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_CHECKBOX, GUI_VIEW_CHECK_CONTROL, GUICtrlDisplayID_CheckBox, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_NUMERIC,GUI_VIEW_EDITBOX_CONTROL, GUICtrlDisplayID_EditBox, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_POPUP_STRING, GUI_VIEW_EDITBOX_CONTROL, GUICtrlDisplayID_EditBox, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_POPUPSEL, GUI_VIEW_COMBO_CONTROL, GUICtrlDisplayID_ComboControl, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_SUBMENU, GUI_VIEW_BUTTON_CONTROL, GUICtrlDisplayID_Submenu, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_PASSWORD, GUI_VIEW_BUTTON_CONTROL, GUICtrlDisplayID_Submenu, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_ACTION, GUI_VIEW_BUTTON_CONTROL, GUICtrlDisplayID_Submenu, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{CONTROL_TYPE_RESET, GUI_VIEW_BUTTON_CONTROL, GUICtrlDisplayID_Submenu, 0},"
+    Parent  = "ESA_HII_CONTROL_MAP"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AdditionalSetupPageCleanup,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+
+
+TOKEN
+    Name  = "ESA_GET_UPDATED_CONTROL_DATA_SUPPORT"
+    Value  = "1"
+    Help  = "The support for accessing GetUpdatedControlData in ESA"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+	Name  = "ESASetup"
+	File  = "ESASetupBin.inf"
+	Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "ESASetup"
+	Instance  = "SkiaPkg.ESASetup"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End

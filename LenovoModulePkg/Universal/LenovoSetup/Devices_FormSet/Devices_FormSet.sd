@@ -1,0 +1,242 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Devices_FormSet.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Devices_FormSet.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Devices_FormSet.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Devices
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+		//
+		// Define controls to be added to the main page of the formset
+		//
+
+//    SEPARATOR
+#endif
+
+#ifdef LEM_FORM_SET_GOTO
+
+//LEM_CZ_D20170619_NECWLAN Start
+#if defined NECWlanInfo_SUPPORT && NECWlanInfo_SUPPORT == 1
+        suppressif ideqval LEM_POSTFLAG.LEMNECWlanPresent == 0;
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        goto NEC_WLAN_INFO_FORM_ID, 
+        prompt  = STRING_TOKEN(STR_WLAN),     //
+        help    = STRING_TOKEN(STR_WLAN_INFO_HELP);
+        endif;  //grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+        endif;  //grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+        endif;  //suppressif ideqval LEM_POSTFLAG.LEMNECWlanPresent == 0;
+#endif
+//LEM_CZ_D20170619_NECWLAN End
+
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu >>++
+#if defined OemPkg_Setup_SUPPORT && OemPkg_Setup_SUPPORT == 1
+//EIP575627 [USI][Lenovo-AIO][M90a-2] Serial Port Setup has wrong <<*
+        suppressif NOT ideqval SETUP_DATA.SeriaPortDetection[0] == 1 ; //EIP570233  [USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function++
+        goto DEVICES_SERIAL_PORT_FORM_ID, 
+              prompt  = STRING_TOKEN(SERIAL_PORT_SETUP),
+              help    = STRING_TOKEN(SERIAL_PORT_SETUP_HELP),
+              flags  = 0, key = AUTO_ID(DEVICES_SERIAL_PORT_FORM_KEY);
+        endif;              
+//EIP575627 [USI][Lenovo-AIO][M90a-2] Serial Port Setup has wrong <<*
+              
+        goto USB_SETUP_FORM_ID, 
+              prompt  = STRING_TOKEN(USB_SETUP),
+              help    = STRING_TOKEN(USB_SETUP_HELP),
+              flags  = 0, key = AUTO_ID(USB_SETUP_FORM_KEY);
+                  
+        goto SATA_DRIVE_SETUP_FORM_ID, 
+              prompt  = STRING_TOKEN(SATA_DRIVE_SETUP),
+              help    = STRING_TOKEN(SATA_DRIVE_SETUP_HELP),
+              flags  = 0, key = AUTO_ID(SATA_DRIVE_SETUP_FORM_KEY);
+              
+        goto VIDEO_SETUP_FORM_ID, 
+              prompt  = STRING_TOKEN(VIDEO_SETUP),
+              help    = STRING_TOKEN(VIDEO_SETUP_HELP),
+              flags  = 0, key = AUTO_ID(VIDEO_SETUP_FORM_KEY);
+     
+        goto AUDIO_SETUP_FORM_ID, 
+              prompt  = STRING_TOKEN(AUDIO_SETUP),
+              help    = STRING_TOKEN(AUDIO_SETUP_HELP),
+              flags  = 0, key = AUTO_ID(AUDIO_SETUP_FORM_KEY);
+              
+//#if defined LEM_NetworkSetup_Support && LEM_NetworkSetup_Support == 1	//EIP567545 Devices Page Setup Layout --
+        goto NETWORK_SETUP_FORM_ID, 
+             prompt  = STRING_TOKEN(NETWORK_SETUP),
+             help    = STRING_TOKEN(NETWORK_SETUP_HELP);
+//#endif								//EIP567545 Devices Page Setup Layout --
+              
+#endif
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu <<++
+
+#endif  //#ifdef LEM_FORM_SET_GOTO
+
+#ifdef LEM_FORM_SET_ITEM_1
+        //
+        // Define controls to be added to the main page of the formset
+        //
+	
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu >>++
+#if defined OemPkg_Setup_SUPPORT && OemPkg_Setup_SUPPORT == 1        
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+	//EIP567545 Devices Page Setup Layout >> ++
+//EIP578983 [USI][Lenovo-AIO][M90a-2] BIOS Item "Integrated Camera" set Disabled and test fail >>/*
+        suppressif ideqval SETUP_DATA.CameraDetect == 0; 
+            oneof varid     = SETUP_DATA.IntegratedCamera,
+                    questionid = AUTO_ID(CAMERA_DETECT_KEY),
+                    prompt      = STRING_TOKEN(INTEGRATED_CAMERA),
+                    help        = STRING_TOKEN(INTEGRATED_CAMERA_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof; 
+        endif;
+//EIP578983 [USI][Lenovo-AIO][M90a-2] BIOS Item "Integrated Camera" set Disabled and test fail <<*/
+	//EIP567545 Devices Page Setup Layout << ++
+	
+        suppressif ideqval SETUP_DATA.CardReaderDetect == 0;        //EIP569649 [USI][Lenovo-AIO][M90a-2] CardReader item displays by actual connecting.++
+            oneof varid     = SETUP_DATA.CardReader,
+                    questionid = AUTO_ID(CARDREADER_DETECT_KEY),    //EIP569649 [USI][Lenovo-AIO][M90a-2] CardReader item displays by actual connecting.++
+                    prompt      = STRING_TOKEN(USB_CARD_READER),
+                    help        = STRING_TOKEN(USB_CARD_READER_HELP),
+//EIP603246 [USI][Lenovo-AIO][M90a-2] 1AA BIOS Card reader disabled function fail, it still work at OS.	>>*	    
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//EIP603246 [USI][Lenovo-AIO][M90a-2] 1AA BIOS Card reader disabled function fail, it still work at OS.	<<*
+            endoneof;        
+        endif;                                                      //EIP569649 [USI][Lenovo-AIO][M90a-2] CardReader item displays by actual connecting.++
+    
+            oneof varid     = SETUP_DATA.BlueTooth,
+                    questionid = AUTO_ID(BLUETOOTH_DETECT_KEY), 
+                    prompt      = STRING_TOKEN(BLUE_TOOTH),
+                    help        = STRING_TOKEN(BLUE_TOOTH_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;  
+
+	//EIP567545 Devices Page Setup Layout >> ++
+        suppressif ideqval SETUP_DATA.TouchScreenDetect == 0;       //EIP579203 [USI][Lenovo-AIO][M90a-2] Auto "Touch Screen" test fail.++
+            oneof varid     = SETUP_DATA.TouchScreen,
+                    questionid = AUTO_ID(TOUCH_SCREEN_KEY), //EIP575421  [USI][Lenovo-AIO][M90a-2] The touch screen cannot be disabled from the BIOS ++
+                    prompt      = STRING_TOKEN(TOUCH_SCREEN),
+                    help        = STRING_TOKEN(TOUCH_SCREEN_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+            endoneof;
+        endif;                                                      //EIP579203 [USI][Lenovo-AIO][M90a-2] Auto "Touch Screen" test fail.++
+//EIP589340 [USI][Lenovo-AIO][M90a-2] BIOS Item "Express Card" need to be hidden >>--
+//-            oneof varid     = SETUP_DATA.ExpressCard,
+//-                    prompt      = STRING_TOKEN(EXPRESS_CARD),
+//-                    help        = STRING_TOKEN(EXPRESS_CARD_HELP),
+//-                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//-                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//-            endoneof;
+//-
+//-            oneof varid     = SETUP_DATA.FrontButtonsCtrl,
+//-                    prompt      = STRING_TOKEN(FRONT_BUTTONS_CONTROL),
+//-                    help        = STRING_TOKEN(FRONT_BUTTONS_CONTROL_HELP),
+//-                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//-                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//-            endoneof;
+//-            
+//-            oneof varid     = SETUP_DATA.SideButtonsCtrl,
+//-                    prompt      = STRING_TOKEN(SIDE_BUTTONS_CONTROL),
+//-                    help        = STRING_TOKEN(SIDE_BUTTONS_CONTROL_HELP),
+//-                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//-                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//-            endoneof;
+//EIP589340 [USI][Lenovo-AIO][M90a-2] BIOS Item "Express Card" need to be hidden <<--
+	//EIP567545 Devices Page Setup Layout << ++
+//EIP593233 [Lenovo][USI] M90a-2/M838z-2_GPP_E7 default setting ~CAM_FW_WR_EN for V0.3 MB >>++
+//        suppressif ideqval SETUP_DATA.CameraDetect == 0; 
+            oneof varid     = SETUP_DATA.CameraFwUpdateSupport,
+                    prompt      = STRING_TOKEN(CAMARA_FIRMWARE_UPDATE_SUPPORT),
+                    help        = STRING_TOKEN(CAMARA_FIRMWARE_UPDATE_SUPPORT_HELP),
+                    option text = STRING_TOKEN(USB_ENABLED), value = VALUE_USB_ENABLED, flags = INTERACTIVE | RESET_REQUIRED;
+                    option text = STRING_TOKEN(USB_DIABLED), value = VALUE_USB_DISABLED, flags = INTERACTIVE | RESET_REQUIRED | DEFAULT | MANUFACTURING;
+            endoneof; 
+//        endif;
+//EIP593233 [Lenovo][USI] M90a-2/M838z-2_GPP_E7 default setting ~CAM_FW_WR_EN for V0.3 MB <<++
+        endif;//grayoutif        
+#endif
+
+#endif
+//EIP562310 [USI][Lenovo-AIO][M90a-2] RKL CPU no PEG Port page in BIOS setup menu <<++
+
+#endif // CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

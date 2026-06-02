@@ -1,0 +1,23 @@
+TOKEN
+	Name  = "WarmResetFlagPost_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable WarmResetFlagPost support in Project"
+End
+
+INFComponent
+    Name  = "WarmResetFlagPei"
+    File  = "WarmResetFlagPei.inf"
+    ModuleTypes  = "PEIM"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "WarmResetFlagDxe"
+    File  = "WarmResetFlagDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

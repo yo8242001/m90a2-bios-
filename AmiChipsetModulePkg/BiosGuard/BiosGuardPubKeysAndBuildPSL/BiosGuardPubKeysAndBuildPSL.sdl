@@ -1,0 +1,374 @@
+TOKEN
+        Name = "BiosGuardPubKey_SUPPORT"
+        Value = "1"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        Master = Yes
+End
+
+TOKEN
+        Name  = "BIOSGUARD_PLATFORM_ID"
+        Value = "ROCKETLAKE"
+        TokenType = Expression
+        TargetMAK = Yes
+End
+
+TOKEN
+        Name = "FV_NvRamStartingAddress"
+        Help = "ROM address"
+        Value = "$(NVRAM_ADDRESS) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name = "FV_NvRamLength"
+        Help = "ROM address"
+        Value = "$(NVRAM_BLOCKS)*$(FLASH_BLOCK_SIZE)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name = "FV_NvRamBackupStartingAddress"
+        Help = "ROM address"
+        Value = "$(NVRAM_ADDRESS) - $(BIOS_GUARD_FLASH_START_ADDRESS) + $(FV_NvRamLength)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_OEM_NCB_StartingAddress"
+        Help  = "ROM address"
+        Value  = "$(OEM_NCB_ADDRESS) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_OEM_NCB_Length"
+        Help  = "ROM address"
+        Value  = "$(OEM_NCB_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_OAStartingAddress"
+        Help  = "ROM address"
+        Value  = "$(OEM_ACTIVATION_TABLE_ADDRESS) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+        Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_OA_Length"
+        Help  = "ROM address"
+        Value  = "$(OEM_ACTIVATION_TABLE_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+        Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_DataStartingAddress"
+        Help  = "ROM address"
+        Value  = "$(FV_DATA_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_DataLength"
+        Help  = "ROM address"
+        Value  = "$(FV_DATA_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_MainStartingAddress"
+        Help  = "ROM address"
+        Value  = "$(FV_MAIN_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_MainLength"
+        Help  = "ROM address"
+        Value  = "$(FV_MAIN_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_AfterBBStartingAddress"
+        Help  = "ROM address"
+        Value  = "$(FV_BB_AFTER_MEMORY_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes        
+End
+
+TOKEN
+        Name  = "FV_AfterBBLength"
+        Help  = "ROM address"
+        Value  = "$(FV_BB_AFTER_MEMORY_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "FV_FSP_S_StartingAddress"
+        Help  = "ROM address"
+        Value  = "$(FV_FSP_S_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes  
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_FSP_S_Length"
+        Help  = "ROM address"
+        Value  = "$(FV_FSP_SIZE) - $(FV_FSP_M_T_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_FSP_T_M_StartingAddress"
+        Help  = "ROM address"
+        Value  = "$(FV_FSP_M_T_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes        
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_FSP_T_M_Length"
+        Help  = "ROM address"
+        Value  = "$(FV_FSP_M_T_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_BBStartingAddress"
+        Help  = "ROM address"
+        Value  = "$(FV_BB_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS)"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes        
+End
+
+TOKEN
+        Name  = "FV_BBLength"
+        Help  = "ROM address"
+        Value  = "$(FV_BB_SIZE) + 0"
+        TokenType = Integer
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Lock = Yes
+End
+
+TOKEN
+        Name  = "BUILD_PSL_BATCH"
+        Value  = "call $(BUILD_BIOS_PATH)$(PATH_SLASH)Tools$(PATH_SLASH)BuildPSL.exe"
+        TokenType = Expression
+        TargetMAK = Yes
+        Token = "BiosGuard_PYTHON_TOOLS_SUPPORT" "=" "0"
+End
+
+TOKEN
+        Name  = "BUILD_PSL_BATCH"
+        Value  = "python $(BUILD_BIOS_PATH)$(PATH_SLASH)Tools$(PATH_SLASH)BuildPSL.py"
+        TokenType = Expression
+        TargetMAK = Yes
+        Token = "BiosGuard_PYTHON_TOOLS_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BUILD_PSL_BATCH2"
+        Value  = "call $(BUILD_BIOS_PATH)$(PATH_SLASH)Tools$(PATH_SLASH)BuildPSLBios.exe"
+        TokenType = Expression
+        TargetMAK = Yes
+        Token = "BiosGuard_PYTHON_TOOLS_SUPPORT" "=" "0"
+End
+
+TOKEN
+        Name  = "BUILD_PSL_BATCH2"
+        Value  = "python $(BUILD_BIOS_PATH)$(PATH_SLASH)Tools$(PATH_SLASH)BuildPSLBios.py"
+        TokenType = Expression
+        TargetMAK = Yes
+        Token = "BiosGuard_PYTHON_TOOLS_SUPPORT" "=" "1"
+End
+
+ELINK
+        Name  = '1, NVRAM, BIOS_FV_NVRAM.bin, /N, $(FV_NvRamStartingAddress), $(FV_NvRamLength)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '1, NVRAM_BACKUP, BIOS_FV_NVRAM_BACKUP.bin, /NB, $(FV_NvRamBackupStartingAddress), $(FV_NvRamLength)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '1, FV_OEM_NCB, BIOS_FV_OEM_NCB.bin, /NCB, $(FV_OEM_NCB_StartingAddress), $(FV_OEM_NCB_Length)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+        Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "0"
+End
+
+ELINK
+        Name  = '1, OA_TABLE, BIOS_FV_OA.bin, /OA, $(FV_OAStartingAddress), $(FV_OA_Length)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+        Token = "OEM_ACTIVATION_TABLE_LOCATION" "=" "1"
+End
+
+ELINK
+        Name  = '1, FV_DATA, BIOS_FV_DATA.bin, /DATA, $(FV_DataStartingAddress), $(FV_DataLength)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '1, FV_MAIN_WRAPPER, BIOS_FV_MAIN.bin, /P, $(FV_MainStartingAddress), $(FV_MainLength)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '1, FV_BB_AFTER_MEMORY_WRAPPER, BIOS_FV_AfterBB.bin, /AB, $(FV_AfterBBStartingAddress), $(FV_AfterBBLength)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '1, FV_FSP_S, BIOS_FV_FSPS.bin, /FSPS, $(FV_FSP_S_StartingAddress), $(FV_FSP_S_Length)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+        Name  = '1, FV_FSP_T, BIOS_FV_FSPT.bin, /FSPT'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+        Name  = '1, FV_FSP_M, BIOS_FV_FSPM.bin, /FSPM'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+        Name  = '1, FV_BB, BIOS_FV_BB.bin, /B, $(FV_BBStartingAddress), $(FV_BBLength)'
+        Parent  = "BuildBiosGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '0, DescriptorRegion, DescriptorRegion.bin, /DESC, 0, 0x1000'
+        Parent  = "BuildMEGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '2, EC Region, ECRegion.bin, /EC'
+        Parent  = "BuildMEGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '0, GBE Region, GBERegion.bin, /GBE'
+        Parent  = "BuildMEGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '0, CSE Region, CSERegion.bin, /ME'
+        Parent  = "BuildMEGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '0, FortParkGbERegion, FortParkGbERegion.bin, /FP10GBE'
+        Parent  = "BuildMEGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '0, Required Padding (Region 9), PaddingRegion.bin, /PAD'
+        Parent  = "BuildMEGuardmapList"
+        InvokeOrder = AfterParent
+End
+
+PATH
+        Name  = "BIOS_GUARD_PUB_PATH"
+End
+

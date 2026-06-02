@@ -1,0 +1,95 @@
+TOKEN
+    Name  = "HDD_SECURITY_SETUP_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable HddSecSetup support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+ELINK
+    Name  = "HddSecurityFormCallback,"
+    Parent  = "PasswordFormCallbackHook"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "HddSecTSECallBack"
+    File  = "HddSecTSECallBack.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "HddSecTSECallBack"
+    Instance  = "LenovoModulePkg.HddSecTSECallBack"
+End
+
+ELINK
+    Name  = "HddSecTSECallBack"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "MASTER_PASSWORD_ENABLE_IN_POST"
+    Value  = "1"
+    Help  = "OFF - (Default) Master Password is set by the user through Setup Interface \ ON - Master Password for all HDDs are set from the OEM_MASTER_PASSWORD_TAG which contains the string provided by the OEM.(Only Applicable when DISPLAY_MASTER_PASSWORD is Disabled)"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "HDD_SEC_DIR"
+End
+
+TOKEN
+    Name  = "CMOS_HDP_REGISTER"
+    Value  = "0x80"
+    Help  = "OEM need to change it to no used CMOS offset;(0x72;0x73)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "0x80 - 0xFF"
+End
+
+#ELINK
+#    Name  = "BackupHdptoHOBFromCMOS,"
+#    Parent  = "PeiCoreInitialize"
+#    Token = "PATCH_CMOS_STORE_HDP" "=" "1"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "InitHddSecSetupStrings,"
+#    Parent  = "SetupStringInit"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "$(HDD_SEC_DIR)\HddSecSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,HDD_SEC_CONFIGURATION,InitHddSecSetupStrings),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,HDD_ERASE_SEC_CONFIGURATION,InitHddEraseSecSetupVar),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "HdpEraseUnit_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(HDD_SEC_DIR)\HddSecSetupTokens.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+

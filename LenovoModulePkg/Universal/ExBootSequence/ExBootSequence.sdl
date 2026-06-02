@@ -1,0 +1,351 @@
+TOKEN
+    Name = "ExBootSequence_SUPPORT"
+    Value = "1"
+    Help = "Switch for Enabling ExBootSequence support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+#//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>++
+TOKEN
+    Name  = "DEPLOYMENT_BOOT_MODE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAINTENANCE_BOOT_MODE_SUPPORT"
+    Value  = "0"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Boolean
+    TargetH = Yes
+End
+#//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<++
+#override to 0
+TOKEN
+    Name  = "OemExBootOrder_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OemExBootOrder support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+# override CRB setting>>>
+TOKEN
+    Name  = "STYLE_OEM_INIT"
+    Value  = "1"
+    Help  = "Oem Style init"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "STYLE_OEM_HANDLE_KEY"
+    Value  = "1"
+    Help  = "Oem Style init"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FLEXBOOT"
+    Value  = "1"
+    Help  = "0 - Boot devices are grouped by the device type\1 - Flat list boot devices implementation."
+    TokenType = Integer
+    TargetH = Yes
+End
+# override CRB setting <<<
+
+PATH
+    Name = "EX_BOOT_SEQUENCE_DIR"
+End
+
+ELINK
+    Name  = "gExBootManagerGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExBootSequenceStr.uni"
+    Parent = "TSE_STRING_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExBootSequenceTokens.c"
+    Parent = "TSE_STRING_CONSUMERS_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExOrderedList.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExOrderedList.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExPopupBox.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExPopupBox.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExStyleOverriding.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+# EIP603145 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0324. >> +
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExOrderedListCommon.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExOrderedListCommon.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+# EIP603145 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0324. << +
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExBootSequenceCommon.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExBootSequenceCommon.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\MegerExBootItem.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\CreateExBootSequence.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\SaveExBootSequence.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\SetExBootOrder.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExPopupMenuDisplay.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExPopupMenuDisplay.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExPopupErrorDisplay.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\ExPopupErrorDisplay.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EX_BOOT_SEQUENCE_DIR)\UpdateSetupExItemStr.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(EX_BOOT_SEQUENCE_DIR)\SetupExItemStr.uni"
+    Parent = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UpdateSetupExBootItemString,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "MegerExBootItemHook,"
+    Parent = "PostManagerHandShakeHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "SetDefaultFirstBootDevice,"
+    Parent  = "MegerExBootItemHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "ResetBackupBootOrderHook," ##//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003**
+    Parent  = "MegerExBootItemHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "CreateExBootSequenceHook,"
+    Parent  = "MegerExBootItemHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "ExBootSequenceSaveChangesHook,"
+    Parent = "SavedConfigChanges,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "SetExBootOrderHook,"
+    Parent = "SavedConfigChanges,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "ExPopupMenuDisplayHook,"
+    Parent = "DrawBbsPopupMenu,"
+    InvokeOrder = ReplaceParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "SetExBootOrderHook,"
+    Parent  = "ExPopupMenuDisplayHook,"
+    InvokeOrder = AfterParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+##//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>++
+ELINK
+    Name = "ResetDeploymentMode,"
+    Parent = "ExPopupMenuDisplayHook,"
+    InvokeOrder = BeforeParent
+End
+##//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<++
+ELINK
+    Name  = "SetExBootOrderHook,"
+    Parent  = "ProcessProceedToBootHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PriorOptionBootProcess,"
+    Parent  = "ProcessProceedToBootHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ExBbsBoot,"
+    Parent  = "BbsBoot,"
+    InvokeOrder = ReplaceParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "ExBbsBoot,"
+    Parent  = "FastBootBbsBootHook,"
+    InvokeOrder = ReplaceParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name = "ExBootItemDispatcher"
+    File = "ExBootItemDispatcher.inf"
+    ModuleTypes = "DXE_DRIVER"
+    Package = "LenovoModulePkg"
+End
+
+
+INFComponent
+    Name  = "ExBootSequenceEsaPageLib"
+    File  = "ExBootSequenceEsaPage.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "BASE"
+End
+LibraryMapping
+    Class  = "ExBootSequenceEsaPageLib"
+    Instance  = "LenovoModulePkg.ExBootSequenceEsaPageLib"
+End
+ELINK
+    Name  = "ExBootSequenceEsaPageLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+INFComponent
+    Name  = "ExBootOptionFilter"
+    File  = "ExBootOptionFilter\ExBootOptionFilter.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "FiltrateUsbDevIfNOTBootable,"
+    Parent  = "BootOptionBootDeviceFilteringFunctions"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.ExBootOptionFilter"
+    Override  = "AmiModulePkg.Bds"
+End
+
+##//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003>>++
+OUTPUTREGISTER
+    Name  = "DEFAULT_EXCLUDE_DEVICE_ELINKS_H"
+    Path  = "Build"
+    File  = "DefaultExcludeDeviceElinks.h"
+    Template  = "DefaultExcludeDeviceElinks.txt"
+End
+
+ELINK
+    Name  = "DefaultExcludeDeviceList"
+    InvokeOrder = ReplaceParent
+End
+
+#ELINK
+#    Name  = "{EX_NETWORK_DEVICE, 0x1},"
+#    Parent  = "DefaultExcludeDeviceList"
+#    Help  = "Just A Lenovo Sample,{DeviceType, Index}"
+#    InvokeOrder = AfterParent
+#End
+##//EIP580004[USI][Lenovo-AIO][M90a-2] Add ExBootSequence_PatchV003<<++

@@ -1,0 +1,79 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  DEC_SPECIFICATION              = 0x00010005
+  PACKAGE_NAME                   = CrbPkg
+  PACKAGE_GUID                   = 5618D9DA-DFD4-403c-A0D1-827FB83AC4D5
+  PACKAGE_VERSION                = 0.1
+  
+################################################################################
+#
+# Include Section - list of Include Paths that are provided by this package.
+#                   Comments are used for Keywords and Module Types.
+#
+# Supported Module Types: 
+#  SEC PEIM DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER DXE_SAL_DRIVER UEFI_DRIVER
+#
+################################################################################
+[Includes]
+  Include
+  Include/Library
+  
+################################################################################
+#
+# Library Class Header section - list of Library Class header files that are
+#                                provided by this package.
+#
+################################################################################
+#[LibraryClasses]
+#  ##  @libraryclass  Provides a service to retrieve a pointer to the EFI Boot Services Table.
+#  #                  Only available to DXE and UEFI module types.
+#  #UefiBootServicesTableLib|Include/Library/UefiBootServicesTableLib.h
+#
+################################################################################
+#
+# Global Guid Definition section - list of Global Guid C Name Data Structures
+#                                  that are provided by this package.
+#
+################################################################################
+[Guids]
+  gCrbPkgTokenSpaceGuid      = {0x1341bb5d, 0xb76b, 0x4ce2, {0xbf, 0xa1, 0x40, 0x3c, 0x5c, 0x58, 0xd7, 0x72}}
+  gAmiBoardIdHobGuid = {0xfca74e70, 0xf94d, 0x4160, {0xad, 0xd9, 0xfb, 0x3a, 0xe5, 0x98, 0xbb, 0x33}}
+################################################################################
+#
+# Global Protocols Definition section - list of Global Protocols C Name Data
+#                                  Structures that are provided by this package.
+#
+################################################################################
+[Protocols]
+  gAmiEfiCrbInfoProtocolGuid  = { 0xe516acef, 0xfa3c, 0x4068, { 0x8c, 0xe4, 0x88, 0x8d, 0x62, 0xb0, 0xe4, 0x97 } }
+
+################################################################################
+#
+# Global Ppis Definition section - list of Global Ppis C Name Data Structures
+#                                  that are provided by this package.
+#
+################################################################################
+[Ppis]
+  gAmiPeiCrbInfoPpiGuid       = { 0x1b1924c3, 0x6321, 0x484f, { 0x83, 0xef, 0x88, 0x94, 0xb2, 0x1d, 0xe2, 0x58 } }
+
+################################################################################
+#
+# PCD Declarations section - list of all PCDs Declared by this Package
+#                            Only this package should be providing the
+#                            declaration, other packages should not.
+#
+################################################################################
+[PcdsDynamicEx]
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkPublishFlag|0x0|UINT8|0x1000001
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkBaseAddress|0x10000000|UINT32|0x1000002
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkSize|0x10000000|UINT32|0x1000003
+  gCrbPkgTokenSpaceGuid.PcdFvNetworkbePublishedFlag|0x0|UINT8|0x1000004
+  gCrbPkgTokenSpaceGuid.PcdFvAfterMemorybaseAddress|0x0|UINT32|0x1000005
+  gCrbPkgTokenSpaceGuid.PcdFvAfterMemorysize|0x0|UINT32|0x1000006

@@ -1,0 +1,157 @@
+TOKEN
+    Name  = "LEMSetupCallback_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    TargetH = Yes
+    Help  = "Main switch to enable LEMSetupCallback support in Project"
+End
+
+PATH
+    Name  = "LEMSetupCallback_DIR"
+End
+
+TOKEN
+    Name  = "Lem_SecureBoot_CallBack_Support"
+    Value  = "1"
+    TokenType = Boolean	
+    TargetH = Yes
+    Token = "SpecialItemsSupport_SUPPORT" "=" "1"
+    Help  = "Main switch to enable Lem SecureBoot Layout support in Project"
+End
+
+ELINK
+    Name  = "$(LEMSetupCallback_DIR)/Callback.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMSetupCallback_DIR)/OSOptimizedDefaults.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,OS_OPTIMIZE_DEFAULT_KEY,OSOptimizeDefaultCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMSetupCallback_DIR)/SecureBoot.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_SECURE_BOOT_SUPPORT_CHANGE_KEY,LemSecureBootCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_KEY_PROVISION_CHANGE_KEY,LemSecureBootCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_FORCE_SETUP_KEY,LemSecureBootCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_FORCE_DEFAULT_KEY,LemSecureBootCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+#LEM_D20180110_CZ_SecureBootLink Start
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_SECURE_BOOT_CHANGE_KEY,LemSecureBootLinkCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+#LEM_D20180110_CZ_SecureBootLink End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,LEM_CSM_SUPPORT_KEY,LEMCsmSupportLinkCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(LEMSetupCallback_DIR)/CSM.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+    Token = "CSM_SUPPORT" "=" "1"
+End
+
+#Strong password and minimum length change start
+ELINK
+    Name  = "$(LEMSetupCallback_DIR)/PasswordItemsChange.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_STRONG_PASSWORD_CHANGE_KEY,PasswordItemsChangeCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_MINIMUM_PSW_LENGTH_CHANGE_KEY,PasswordItemsChangeCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+#Strong password and minimum length change end
+
+ELINK
+    Name = "$(LEMSetupCallback_DIR)\LEMKeyboardLayoutCallback.c"
+    Parent = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "LemKeyboardCallbackInitializers"
+    Parent = "SetupInstallHiiPackagesHook"
+    InvokeOrder = AfterParent
+    Token = "KeyboardLayouts_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(LEMSetupCallback_DIR)/Cpt2PermanentlyCallback.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,CPT2_PERMANENTLY_DISABLED_KEY,Cpt2PermanentlyCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+    Token = "ExtendedComputrace_Support" "=" "1" #EIP604618+
+End
+
+#ELINK
+#    Name  = "$(Computrace_DIR)/LoadDefaultKeepComputrace.c"
+#    Parent  = "TSE_SOURCE_FILES"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "LoadDefaultKeepComputraceItem,"
+#    Parent  = "LoadedConfigDefaults,"
+#    InvokeOrder = AfterParent
+#End

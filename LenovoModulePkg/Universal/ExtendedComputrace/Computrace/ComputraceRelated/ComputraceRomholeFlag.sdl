@@ -1,0 +1,57 @@
+TOKEN
+	Name  = "ComputraceRomholeFlag_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable ComputraceRomholeFlag support in Project"
+End
+
+PATH
+    Name  = "Computrace_DIR"
+End
+
+ELINK
+    Name  = "$(Computrace_DIR)/CptPermanentlyWarning.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Computrace_DIR)/CptPermanentlyCallback.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,CPT_PERMANENTLY_DISABLED_KEY,CptPermanentlyCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Computrace_DIR)/LoadDefaultKeepComputrace.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LoadDefaultKeepComputraceItem,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = '{L\"CptMessageFlag\", {0xe102c8aa, 0xf10, 0x4a0e, 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7} , FALSE, NULL},'
+    Parent  = "SMIFlashSaveVarsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7"
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+
+ELINK
+    Name  = '{L"CptMessageFlag", {0xe102c8aa, 0xf10, 0x4a0e, 0x90, 0xa7, 0xa6, 0xf8, 0x16, 0x8, 0x9b, 0xb7}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End

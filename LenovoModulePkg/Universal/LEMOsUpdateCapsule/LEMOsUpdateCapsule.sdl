@@ -1,0 +1,45 @@
+TOKEN
+	Name  = "LEMOsUpdateCapsule_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMOsUpdateCapsule support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AMITSE_SUPPORT" "=" "1"
+#    Token = "ESA_BINARY_SUPPORT" "=" "0"
+End
+
+PATH
+    Name  = "LEMOsUpdateCapsule_DIR"
+End
+
+ELINK
+    Name  = "$(LEMOsUpdateCapsule_DIR)/CommonHelper.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMOsUpdateCapsule_DIR)/DeviceFirmwareUpdGuid.h"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEMOsUpdateCapsule_DIR)/bootflow.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "OsUpdateCapsuleWrapLEMOverride,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmiRecoveryImageHobGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent   
+End

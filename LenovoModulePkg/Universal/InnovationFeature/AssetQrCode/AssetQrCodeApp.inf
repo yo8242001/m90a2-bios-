@@ -1,0 +1,47 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file AssetQrCodeApp.inf
+#  Application for Displaying the Asset Information
+
+[Defines]
+  INF_VERSION         = 0x00010005
+  BASE_NAME           = AssetQrCodeApp
+  FILE_GUID           = 87C39403-136A-4186-AA16-4EC09BE3E48F
+  MODULE_TYPE         = UEFI_APPLICATION
+  VERSION_STRING      = 1.0
+  ENTRY_POINT         = AssetQrCodeApplicationEntry
+
+[Sources]
+  AssetQrCodeApp.c
+  AssetQrCodeHelper.c
+  AssetQrCode.h
+  LogoBinData.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  BaseLib
+  DebugLib
+  UefiLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  BmpSupportLib
+  PrintLib
+  QrCodeLib
+
+[Protocols]
+  gEfiLoadedImageProtocolGuid
+  gEfiSmbiosProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiHiiFontProtocolGuid

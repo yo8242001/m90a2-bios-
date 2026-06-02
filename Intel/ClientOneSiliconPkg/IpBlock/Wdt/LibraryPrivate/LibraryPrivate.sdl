@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "Wdt_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Wdt LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmWdtCommonLib"
+    File  = "PeiDxeSmmWdtCommonLib/PeiDxeSmmWdtCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "WdtCommonLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmWdtCommonLib"
+End
+
+INFComponent
+    Name  = "PeiWdtLib"
+    File  = "PeiWdtLib/PeiWdtLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiWdtLib"
+    Instance  = "ClientOneSiliconPkg.PeiWdtLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiWdtPolicyLib"
+    File  = "PeiWdtPolicyLib/PeiWdtPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiWdtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiWdtPolicyLib"
+    ModuleTypes  = "PEIM"
+End

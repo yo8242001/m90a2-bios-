@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "Tcc_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Tcc RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmTccLib"
+    File  = "Library/PeiDxeSmmTccLib/PeiDxeSmmTccLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TccLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmTccLib"   
+End
+

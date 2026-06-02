@@ -1,0 +1,52 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HidAbsolutePointer
+  FILE_GUID                      = 25ca4430-495d-42ef-8157-4d0ae2124862
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeAmiAbsolutePointer
+
+[Sources]
+  ComponentName.c
+  HidAbsolutePointer.c
+  HidAbsolutePointer.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiHidPkg/AmiHidPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  DebugLib
+  BaseHidParseReportLib
+  MemoryAllocationLib
+  BaseLib
+[Guids]
+
+
+[Protocols]
+  gAmiHidIoProtocolGuid
+  gAmiHidDeviceProtocolGuid
+  gEfiAbsolutePointerProtocolGuid
+
+[Depex]
+  TRUE
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

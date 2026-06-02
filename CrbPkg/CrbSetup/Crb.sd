@@ -1,0 +1,77 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+/** @file Crb.sd
+ *  Chipset Reference Board setup form
+ */
+ 
+#ifdef SETUP_DATA_DEFINITION
+//---------------------------------------------------------------------------
+// Put NVRAM data definitions here.
+// For example: UINT8 Data1;
+// These definitions will be converted by the build process
+// to a definitions of SETUP_DATA fields.
+//---------------------------------------------------------------------------
+    UINT8   CrbTest;
+#if (POST_TIME_TUNING_SUPPORT == 0)
+    UINT8   FastBoot;
+#endif 
+#endif
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+
+#define CRB_CHECKBOX_CRBTEST\
+  checkbox varid = SETUP_DATA.CrbTest,\
+    prompt  = STRING_TOKEN(STR_CRBTEST_PROMPT),\
+    help    = STRING_TOKEN(STR_CRBTEST_HELP),\
+    flags   = 0 | RESET_REQUIRED,\
+    key     = 0,\
+    default = 0,\
+    default = 0, defaultstore = AmiMfgDefault,\
+  endcheckbox;
+             
+#endif //#ifdef CONTROL_DEFINITION
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+    CRB_CHECKBOX_CRBTEST
+
+#endif //#ifdef CONTROLS_WITH_DEFAULTS
+
+//---------------------------------------------------------------------------
+//                ADVANCED - CRB Configuration Form
+//---------------------------------------------------------------------------
+#ifdef ADVANCED_FORM_SET
+
+    #ifdef FORM_SET_ITEM
+    // Define controls to be added to the main page of the formset
+    #endif
+
+    #ifdef FORM_SET_GOTO
+    // Define goto commands for the forms defined in this file
+//        goto CRB_FORM_ID, 
+//            prompt = STRING_TOKEN(STR_CRB_FORM),
+//            help = STRING_TOKEN(STR_CRB_FORM_HELP);
+    #endif
+
+    #ifdef FORM_SET_FORM
+    // Define forms
+        form formid = AUTO_ID(CRB_FORM_ID),
+        title = STRING_TOKEN(STR_CRB_FORM);
+
+            CRB_CHECKBOX_CRBTEST
+
+        endform;  // CRB_FORM_ID
+
+    #endif  // FORM_SET_FORM
+
+#endif  // ADVANCED_FORM_SET

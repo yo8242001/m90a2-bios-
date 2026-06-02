@@ -1,0 +1,64 @@
+TOKEN
+	Name  = "SetupCheckSum_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable SetupCheckSum support in Project"
+End
+
+PATH
+    Name  = "SETUP_CHECKSUM_DIR"
+End
+
+INFComponent
+    Name  = "SetupCheckSumPei"
+    File  = "SetupCheckSumPei.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+#ELINK
+#    Name  = "UpdateSetupChecksum,"
+#    Parent  = "SetVariableHook"
+#    InvokeOrder = AfterParent
+#    Token = "NVRAMWrapper_SUPPORT" "!=" "1"
+#End
+
+INFComponent
+    Name  = "SetupCheckSumHook"
+    File  = "SetupCheckSumHook.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SetupCheckSumHook"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SetupCheckSumHook"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+
+ELINK
+    Name  = "$(SETUP_CHECKSUM_DIR)\SetupChecksumCallBack.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+    Token = "ErrorLogSubFunction_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = "ReCalculateLastSetupChecksum,"
+    Parent  = "ProcessEnterSetup,"
+    InvokeOrder = AfterParent
+    Token = "ErrorLogSubFunction_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = "SetupChecksumCallBack,"
+    Parent  = "SavedConfigChangesHook,"
+    InvokeOrder = AfterParent
+    Token = "ErrorLogSubFunction_SUPPORT" "=" "1"
+End

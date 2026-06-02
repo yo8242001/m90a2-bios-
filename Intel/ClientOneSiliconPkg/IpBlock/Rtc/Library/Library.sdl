@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Rtc_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Rtc Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmRtcAccessLib"
+    File  = "PeiDxeSmmRtcAccessLib/PeiDxeSmmRtcAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "RtcAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmRtcAccessLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmTopSwapLib"
+    File  = "PeiDxeSmmTopSwapLib/PeiDxeSmmTopSwapLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TopSwapLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmTopSwapLib"
+End

@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "BINARIES_BOOTGUARD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Binaries BootGuard support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "BOOT_GUARD_ACM_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "BINARIES_BOOTGUARD_FILE_PATH"
+End
+
+MODULE
+    Help  = "Includes IntBinFile.mak to Project"
+    File  = "BootGuard.mak"
+End
+
+TOKEN
+    Name  = "BOOT_GUARD_ACM"
+    Value = "2"
+    Help  = "Must use the correct ACM binary for the matching CPUs, else platform will not behave as expected. You can check the Token AncACM to set value 0-3. For ES/Pre-Prod CPU set the token as 0-1, for QS/Prod CPU set the token as 2-3. Please be very careful when setting 3(The highest Level)."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "StartupAcm.bin"
+    Help  = "This ACM bin v1.14.16 is for ES CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "0"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "StartupAcmProd.bin"
+    Help  = "This ACM bin v1.14.16 is for QS CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "2"
+End
+
+TOKEN
+    Name  = "MODIFY_ACMSIZE_FILENAME"
+    Value = "StartupAcmPWProd.bin"
+    Help  = "This ACM bin v1.14.16 is for QS CPU."
+    TokenType = Expression
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "BOOT_GUARD_ACM" "=" "3"
+End

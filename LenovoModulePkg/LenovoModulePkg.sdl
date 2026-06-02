@@ -1,0 +1,342 @@
+TOKEN
+    Name  = "LenovoModulePKG_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Lenovo Module Package support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "LENOVO_MODULE_VERSION"
+    Value  = "20.03.08"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "Lenovo_Module_PKG_DIR"
+End
+
+MODULE
+    Path  = "$(Lenovo_Module_PKG_DIR)"
+    File  = "LenovoModulePkg.mak"
+End
+
+TOKEN
+    Name  = "ASM16"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\ML"
+    TokenType = Integer
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EXE2BIN"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\EXE2BIN"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ASMLINK"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\LINK16"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CL"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\cl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SETUPCC"
+    Value  = "$(Lenovo_Module_PKG_DIR)\Tools\SetupCC.exe"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+ELINK
+    Name  = "AmiModulePkg/AmiModulePkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmiTseSetupVarGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent   
+End
+
+TOKEN
+    Name  = "ESTIMATE_SIT_VERSION"
+    Value  = "00"
+    Help  = "2 decimal digits only. (01,02,03..99)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_ID"
+    Value  = "xxx"
+    Help  = "exactly 3 characters;Provided by Lenovo;Mxx for ThinkCentre;Oxx for IdeaCentre"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_BIOS_TYPE"
+    Value  = "KT"
+    Help  = "exactly 2 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "Lenovo_VERSION"
+    Value  = "00"#"0F"
+    Help  = "2 Hex Values. (01,02,03..0A,0B..0F,10,99)"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+#if "Lenovo_VERSION" "=" "0F", NEED modify "Lenovo_VERSION_DIGITAL" to "15"
+TOKEN
+    Name  = "Lenovo_VERSION_DIGITAL"
+    Value  = "00"#"15"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "01,02,03..99"
+End
+
+TOKEN
+    Name  = "Lenovo_SubVersion"
+    Value  = "A"
+    Help  = "exactly 1 characters"
+    TokenType = Expression
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_RECOVERY_ROM"
+    Value  = "IMAGE$(Lenovo_BIOS_ID).rom"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LENOVO_ROM"
+    Value  = "$(Lenovo_BIOS_ID)$(Lenovo_BIOS_TYPE)$(Lenovo_VERSION)$(Lenovo_SubVersion).ROM"
+    Help  = "File name of the BIOS rom image"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "valid file name"
+End
+
+TOKEN
+    Name  = "LNV_IPG_SUPPORT"
+    Value  = "0"
+    Help  = "This token will control Lenovo module for IPG or TPG."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "HDD_SERIAL_NUMBER_LENGTH"
+    Value  = "20"
+    Help  = "IdentifyData->Serial_Number_10 length is fixed to 20 bytes"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PW_ASSETID_LENGTH"
+    Value  = "$(LEM_PASSWORD_LENGTH)"
+    Help  = "Lenovo password length for AssetID"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "VALID_HASH_RESULT_LENGTH"
+    Value  = "32"
+    Help  = "The valid length of hash result of sha1 or sha256"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAX_SUPPORTED_NVME_NUMBER"
+    Value  = "8"
+    Help  = "The max supported number of NVMe card at present"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#-----------------------------------------------------------------------------
+# Lenovo boot sequence usb device default setting >>>
+TOKEN
+    Name  = "LEM_USBKEY_USBFLOPPY_GROUP_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable USBKEY, USBFLOPPY boot sequence support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+#dependency 1: USB Ethernet have no legacy boot option
+TOKEN
+    Name  = "LEM_USB_ETHERNET_SHOW_ON_NETWORK"
+    Value  = "0"
+    Help  = "Main switch to show Usb Ethernet on Network"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USBKEY_RANGE_SIZE"
+    Value  = "32000"
+    Help  = "USB key memory size define.\Exsample:\32000 is 32G.\64000 is 64G."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "USBFLOPPY_RANGE_SIZE"
+    Value  = "530"
+    Help  = "USB key memory size define.\Exsample:\32000 is 32G.\64000 is 64G."
+    TokenType = Integer
+    TargetH = Yes
+End
+# Lenovo boot sequence usb device default setting <<<
+#-----------------------------------------------------------------------------
+
+TOKEN
+    Name  = "CMOS_REST_TYPE_FLAG"
+    Value  = "0xEA"
+    Help  = "OEM need to change it to no used CMOS offset;(0x72;0x73)"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Range  = "0x80 - 0xFF"
+End
+
+ELINK
+    Name  = "{ 0xcb394d2c, 0x44a4, 0x43ef, 0x9d, 0xbe, 0xc4, 0x41, 0x4, 0xe5, 0xaf, 0xbd },"
+    Parent  = "SMIFlashSaveGuidsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7"
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+
+ELINK
+    Name  = "{ 0x193545dc, 0x3550, 0x4d14, 0xbd, 0xba, 0xb7, 0xd4, 0x26, 0xc6, 0xb0, 0x19 },"
+    Parent  = "SMIFlashSaveGuidsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7"
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+
+ELINK
+    Name  = '{L"*", {0xcb394d2c, 0x44a4, 0x43ef, 0x9d, 0xbe, 0xc4, 0x41, 0x4, 0xe5, 0xaf, 0xbd}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+
+#System Event Log Variable Guid
+ELINK
+    Name  = '{L"*", {0x193545dc, 0x3550, 0x4d14, 0xbd, 0xba, 0xb7, 0xd4, 0x26, 0xc6, 0xb0, 0x19}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+
+#LEM handle L"SecureBootSetup" Preserve & Restore in FlashKeepSpecialItems.c
+#HighLight: L"SecureBootSetup" sync "CSM Support" at POST
+ELINK
+    Name  = '{L"SecureBootSetup",{0x7B59104A, 0xC00D, 0x4158, {0x87, 0xFF, 0xF0, 0x4D, 0x63, 0x96, 0xA9, 0x15} } },'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+#Keep AbtState Variable
+ELINK
+    Name  = '{L"AbtState",{0xa0b1889e, 0x00eb, 0x445b, {0x8c, 0xa9, 0xe9, 0x1c, 0xe4, 0x3c, 0x90, 0x7d}} },'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+
+
+TOKEN
+    Name  = "LENOVO_ASSERT_EFI_ERROR"
+    Value  = "0"
+    Help  = "Lenovo ASSERT_EFI_ERROR Message"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CMOS_PARA_OFFSET"
+    Value  = "0xEE"
+    Help  = "OEM need to change it to no used CMOS offset;(0x70;0x71)"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0x80 - 0xFF"
+End
+
+TOKEN
+    Name  = "MAX_SEL_COUNT"
+    Value  = "100"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+#NOTE: if hang at SMM, try disable the token
+TOKEN
+    Name  = "LEM_SMI_BUFFER_VALIDATE"
+    Value  = "1"
+    Help  = "This token will control LEM SwSMI input buffer Validation, MUST Use sr tool 1.7.3 or newer, MUST Use killme Ver 1.1 or newer !"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "MAX_PAP_POP_RETRY_COUNT"
+    Value  = "3"
+    Help  = "The Max times when input a wrong PAP POP password"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+#Coffeelake 044 DisconnectController gEfiSimpleTextInProtocolGuid occur CPU exception
+#afu /capsule, hang at enter setup
+TOKEN
+    Name  = "LNV_DISCONNECT_CONSOLE_IN"
+    Value  = "1"
+    Help  = "BBR, HDP Erase"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End

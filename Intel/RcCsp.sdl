@@ -1,0 +1,395 @@
+TOKEN
+    Name  = "====== Core Setting ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "SILENT"
+    Value  = "0"
+    Help  = "Enables/disables silent build mode.\In silent build mode executed commands are not displayed, and certain auxiliary build process messages are suppressed or displayed in a condensed format.\In non-silent build mode executed command are displayed prior to execution, and all auxiliary messages are visible.\Silent build mode is typically faster because less information goes into a build log.\Non-silent mode is useful for debugging of the build issues."
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "OPTIMIZATION"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "X64_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+End
+
+ELINK
+    Name  = "-DASF_PEI"
+    Parent  = "MSFT:*_*_IA32_DLINK_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "====== ACPI Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "ACPI_APIC_TBL"
+    Value  = "0"
+    Help  = "Main switch to enable MADT table build in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ACPI_BASE_ADDRESS"
+    Value  = "0x1800"
+    Help  = "ACPI Base Address(ABASE), D31F2, Offset 40h"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdAcpiBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint16"
+    Value  = "$(ACPI_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 02h
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "====== Intel Trace Hub Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "TRACE_HUB_ENABLE_REG"
+    Value  = "0x83"
+    Help  = "Select CMOS offset for Trace Hub"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "CMOS_CONTROL_TRACEHUB_MESSAGE" "=" "1"
+End
+
+ELINK
+    Name  = "-D TRACE_HUB_DEBUGLIB_USAGE"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "CMOS_CONTROL_TRACEHUB_MESSAGE" "=" "1"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "1"     
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "CBNT_TCG_EVENT"
+    Value  = "1"
+    Help  = "Define TCG event for different CBnT platform. CNL:0, CML:1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Intel TDS Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name = "MEASURE_EMBEDDED_BOOT_IMAGES"
+    Value = "0"
+    Help  = "Set to 1 for TCG2 to measure embedded boot images"
+    TokenType = BOOLEAN
+    TargetMAK = Yes
+    TargetH   = Yes
+    Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name = "ENABLE_DEVICE_RESET_THRU_PSID"
+    Value = "1"
+    Help = "Using the PSID value reset the device to the Original Factory State"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== UEFI SPEC Configuration ======"
+    TokenType = Expression
+End
+
+#
+# Pcd Setting
+#
+PcdMapping
+    Name  = "PcdS3BootScriptTablePrivateDataPtr"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdS3BootScriptTablePrivateSmmDataPtr"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "0"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "FLASH_BLOCK_SIZE"
+    Value  = "0x1000"
+    Help  = "Size of the Flash Device Block"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TSEG_SIZE"
+    Value  = "0x1000000"
+    Help  = "Size of SMM TSEG area used (in bytes) \Default size 16MB."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PCIEX_BASE_ADDRESS"
+    Value  = "0xE0000000"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PCIEX_LENGTH"
+    Value  = "0x10000000"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "0x4000000, 0x8000000, 0x10000000"
+End
+
+TOKEN
+    Name  = "TCO_BASE_ADDRESS"
+    Value  = "0x400"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEBUG_COM_PORT_ADDR"
+    Value  = "0x3F8"
+    Help  = "COM Port address the debugger uses."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "PCD_RESILIENCY_ENABLE"
+    Value = "0"
+    Help  = "Main switch to enable RKL-S and CML-S in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetFDF = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PCD_CPUPCIE_ENABLE"
+    Value  = "1"
+    Help  = "Setting PcdCpuPcieEnable"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdTsegSize"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(TSEG_SIZE)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdTcoBaseAddress"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(TCO_BASE_ADDRESS)"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSerialRegisterBase"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(DEBUG_COM_PORT_ADDR)"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "SerialRecovery_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdSerialRegisterBase"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsPatchableInModule"
+    Value  = "$(DEBUG_COM_PORT_ADDR)"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Token = "SerialRecovery_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdSerialRegisterBase"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsPatchableInModule"
+    Value  = "$(DEBUG_COM_PORT_ADDR)"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+    Override = "AmiModulePkg.SerialRecovery"
+    Disable = Yes
+    Token = "SerialRecovery_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdShadowPeimOnS3Boot"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "TRUE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+    Token = "PeiRamBootSupport" "!=" "1"
+End
+
+PcdMapping
+    Name  = "PcdUseNewImageOnFlashUpdate"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdVmdEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "$(PCD_VMD_ENABLE)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdHybridStorageSupport"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+INFComponent
+    Name  = "CpuMpPei"
+    File  = "CpuMpPei/CpuMpPei.inf"
+    Package  = "UefiCpuPkg"
+    ModuleTypes  = "PEIM"
+    Path = "$(UEFI_CPU_PKG_DIR)"
+End
+
+INFComponent
+    Name  = "VmgExitLibNull"
+    File  = "Library/VmgExitLibNull/VmgExitLibNull.inf"
+    Package  = "UefiCpuPkg"
+    Path = "$(UEFI_CPU_PKG_DIR)"
+End
+
+LibraryMapping
+    Class  = "VmgExitLib"
+    Instance  = "UefiCpuPkg.VmgExitLibNull"
+End
+
+PcdMapping
+    Name  = "PcdSiliconInitVersionMajor"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x0B"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSiliconInitVersionMinor"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x01"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSiliconInitVersionRevision"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x30"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSiliconInitVersionBuild"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "0x30"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = "====== IntelRoyalParkPkg Setting ======"
+    TokenType = Expression
+End
+
+PcdMapping
+    Name  = "PcdTpm2CurrentIrqNum"
+    GuidSpace  = "gEfiSecurityPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT32"
+    Value  = "0x00000000"
+    Offset  = 00h
+    Length  = 04h
+    TargetDSC = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

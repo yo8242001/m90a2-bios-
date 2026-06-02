@@ -1,0 +1,58 @@
+TOKEN
+	Name  = "CustomDateControlBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling CustomDateControl support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomDateControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_Date_PopupPage,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_Date_PopupPage,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "CUSTOM_DATE_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_DATE_CONTROL_DIR)/CustomDateDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_DATE_CONTROL, CreateCCustomDateControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_DATE_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_DATE_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_4"
+    TokenType = Expression   
+    TargetH = Yes   
+End

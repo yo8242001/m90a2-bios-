@@ -1,0 +1,33 @@
+[Defines]
+    INF_VERSION = 0x00010005
+    BASE_NAME   = EcRegionAccessDxe
+    FILE_GUID   = 63AA9A76-D85F-4A38-B851-A09D4DC1FC1D
+    MODULE_TYPE = DXE_DRIVER
+    ENTRY_POINT = EcRegionAccessDxeEntry
+
+[Sources]
+    EcRegionAccessDxe.c
+    EcRegionAccessDxeInc.h
+    EcRegionAccessFunc.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    DebugLib
+    HobLib
+    MemoryAllocationLib
+    UefiBootServicesTableLib
+    UefiDriverEntryPoint
+    AmiCriticalSectionLib
+    AmiFlashLib
+
+[Protocols]
+
+[Guids]
+    gEfiFmpCapsuleGuid
+
+[Depex]
+    TRUE

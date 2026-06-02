@@ -1,0 +1,55 @@
+TOKEN
+    Name  = "Rst_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Rst LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiHybridStorageLib"
+    File  = "PeiHybridStorageLib/PeiHybridStorageLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHybridStorageLib"
+    Instance  = "ClientOneSiliconPkg.PeiHybridStorageLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiHybridStoragePolicyLib"
+    File  = "PeiHybridStoragePolicyLib/PeiHybridStoragePolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHybridStoragePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiHybridStoragePolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiRstPolicyLib"
+    File  = "PeiRstPolicyLib/PeiRstPolicyLibVer1.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiRstPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiRstPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiRstPrivateLib"
+    File  = "PeiRstPrivateLib/PeiRstPrivateLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiRstPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiRstPrivateLib"
+    ModuleTypes  = "PEIM"
+End

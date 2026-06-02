@@ -1,0 +1,47 @@
+TOKEN
+	Name  = "AMT_AutoProvision_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable AMT Auto-Provision support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "iAMT_SUPPORT" "=" "1"
+	Token = "L_Intel_Platform" "=" "1"
+End
+
+TOKEN
+	Name  = "MFG_PHYS_REQ_MESSAGEID"
+	Value  = "0x42"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "SetMFGPPFlag_SW_SMI_VALUE"
+	Value  = "0x534D3320"
+	TokenType = Integer
+	TargetH = Yes
+	TargetMAK = Yes
+End
+
+ELINK
+    Name = "$(SetMFGPPFlag_SW_SMI_VALUE),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "AMTAutoProvision"
+	File  = "AMTAutoProvision.inf"
+	ModuleTypes  = "DXE_DRIVER"
+	Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "SwSmi534D3320"
+    File  = "SwSmi534D3320.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End

@@ -1,0 +1,27 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_VMD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel Vmd support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "PCD_VMD_ENABLE" "=" "1"    
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_VMD_PATH"
+End
+
+TOKEN
+    Name  = "RstVmdDriver_FILE_PATH"
+    Value  = "$(BINARIES_UEFIDRIVER_VMD_PATH)/RstVmdDriver.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "RstVmdDriver File name and path"
+End
+
+FFS_FILE
+    Name  = "RstVmdDriver"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_VMD_PATH)/RstVmdDriverRuleOverride.txt"
+End

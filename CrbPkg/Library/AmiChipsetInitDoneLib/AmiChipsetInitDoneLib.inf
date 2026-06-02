@@ -1,0 +1,32 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+  INF_VERSION       = 0x00010015
+  VERSION_STRING    = 1.0
+  BASE_NAME         = AmiChipsetInitDoneLib
+  MODULE_TYPE       = BASE
+  FILE_GUID         = DC1FD7BA-5EAf-452D-AD03-FC28E8628DFB
+  LIBRARY_CLASS     = AmiChipsetInitDoneLib
+
+[Sources]
+  AmiChipsetInitDoneLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+[LibraryClasses]
+  
+[Protocols]
+
+[Guids]
+  
+[Depex]
+  gFspSiliconInitDonePpiGuid OR gEndOfSiInitPpiGuid

@@ -1,0 +1,37 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+[Defines]
+INF_VERSION     = 0x00010005
+BASE_NAME       = OdometerResetSmm
+MODULE_TYPE     = DXE_SMM_DRIVER
+FILE_GUID       = 46cf6120-9bde-49b1-9d59-d35e355bf850
+ENTRY_POINT     = InstallSmOdometerResetProtocol
+PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+OdometerResetSmm.c
+OdometerMetrics.h
+
+[LibraryClasses]
+AmiDxeLib
+UefiDriverEntryPoint
+DebugLib
+LenManufactureLib	##EIP592211 [USI][Lenovo-AIO][M90a-2] Check Odometer test fail ++
+
+[Packages]
+MdePkg/MdePkg.dec
+LenovoPkg/LenovoPkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+[Depex]
+gEfiSmmBase2ProtocolGuid
+AND
+gEfiOemSwSmiDispatchProtocolGuid
+

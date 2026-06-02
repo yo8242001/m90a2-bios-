@@ -1,0 +1,497 @@
+
+TOKEN
+    Name  = "-- Please Select the product type --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_TYPE"
+    Value  = "$(LNV_PRODUCT_COMMERCILA)"
+#    Value  = "$(LNV_PRODUCT_GAMING)"
+    Help  = "0 : Support commercial product 1: ONLY support consumer product 2 : ONLY support YangQi Tian Product 3: One bios support both consumer and YangQi Tian product 4: WorkStation product. 5: RUI(Remove UI) product 6: Gaming product."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_COMMERCILA"
+    Value  = "0"
+    Help  = "Value of commercial product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_CONSUMER"
+    Value  = "1"
+    Help  = "Value of consumer product type - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_YT"
+    Value  = "2"
+    Help  = "Value of YT(Yang and Qi Tian) product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_CONSUMER_YT"
+    Value  = "3"
+    Help  = "Value of both Consumer and YT(Yang and Qi Tian) product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_WS"
+    Value  = "4"
+    Help  = "Value of YT(Yang and Qi Tian) product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_CONSUMER_RUI"
+    Value  = "5"
+    Help  = "Value of RUI(Remove UI) product type. - DO NOT MODIFY. - Still under develop."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LNV_PRODUCT_GAMING"
+    Value  = "6"
+    Help  = "Value of Gaming product type. - DO NOT MODIFY."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+
+TOKEN
+    Name  = "-- LNV_PRODUCT_CONSUMER Start --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "AMT_AutoProvision_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMT Auto-Provision support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+    Token = "iAMT_SUPPORT" "=" "1"
+    Token = "L_Intel_Platform" "=" "1"
+End
+
+TOKEN
+    Name  = "ErrorLogSubFunction_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable GpnvErrorLogging support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "ErrorLogSubFunction_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ErrorLogSubFunction support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "SECURITY_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable HddSecurity support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "FINGER_PRINT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FingerPrint support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "TCG_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable TCG support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name = "UEFI_DMBM_EDU_SUPPORT"
+    Value = "0"
+    Help = "enable it if need support Lenovo EDU system."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "1"
+End
+
+TOKEN
+    Name  = "-- LNV_PRODUCT_CONSUMER_RUI Start --"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "AMT_AutoProvision_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMT Auto-Provision support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "ASSETID_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Lenovo AssetID Support"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "SECURITY_SUPPORT"
+#    Name  = "LEM_HDDSECURITY_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    TargetEQU = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "Computrace_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Computrace support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "DaylightSav_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling DaylightSav support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes    
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "DisableLTEB_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable DisableLTEB support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "DMBM_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable DMBM support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "ErrorLogSubFunction_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable GpnvErrorLogging support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "ErrorLogSubFunction_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ErrorLogSubFunction support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "ErrorMessage_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ErrorMessage support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "FINGER_PRINT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FingerPrint support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "HddPreDelay_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LEMBootMode_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable LEMBootMode support in Project; Don't modify this value!!!"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LemChassisIntrusio_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable ChassisIntrusion support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LEMCollectBootFlowInfo_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling UpdataAesKey support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LEMPapPop_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LEMSetupCallback_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LEMStatusCode_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "BEEP_ENABLE"
+    Value  = "0"
+    Help  = "This flag enables/disables all firmware beeps"
+    TokenType = Boolean
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "CONOUT_CHECKPOINTS_SUPPORT"
+    Value  = "0"
+    Help  = "Enables/Disables checkpoint display on the ConOut devices\(right bottom corner)"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LenovoEDU_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OEM ModulePart - Lenovo EDU Support support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "MainPage_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+  Name  = "NETWORK_OFFLINE_LOCKER_SUPPORT"
+  Value  = "0"
+  Help  = "Main switch to enable NetworkOffLineLocker support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  TargetH = Yes
+  Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+#TOKEN
+#    Name  = "OemBadging_SUPPORT"
+#    Value  = "0"
+#    Help  = "Switch for Enabling OemBadging support in the project"
+#    TokenType = Boolean
+#    TargetH = Yes
+#    Token = "LNV_PRODUCT_TYPE" "=" "5"
+#End
+TOKEN
+    Name  = "OemExBootOrder_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OemExBootOrder support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "INT15_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable INT15 support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "OFBDWrapper_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OFBDWrapper support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "UPDATE_ENTER_SETUP_POLICY"
+    Value  = "0"
+    Help  = "Main switch to enable UpdateEnterSetupPolicy Support"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "PostScreenInfo_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PostScreenInfo support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH   = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "SetupCheckSum_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "SetupLoadDefault_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "LNVTVTRNR_SUPPORT" 
+    Value  = "0"
+    Help  = "Main switch to enable LNVTVT support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "USBTimingEx_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling USBTimingEx support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes    
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "VirDevice_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OEM ModulePart - Lenovo Virtual Device Support support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "WakeUp_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WakeUp support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+TOKEN
+    Name  = "WARM_RESET_FALG_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable WarmResetFlag support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "5"
+End
+
+TOKEN
+    Name  = "-- LNV_PRODUCT_XXX Start --"
+    TokenType = Integer
+End
+

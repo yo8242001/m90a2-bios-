@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\IA32\Edk2Platforms\Platform\Intel\MinPlatformPkg\Library\PeiLib\PeiLib\Makefile

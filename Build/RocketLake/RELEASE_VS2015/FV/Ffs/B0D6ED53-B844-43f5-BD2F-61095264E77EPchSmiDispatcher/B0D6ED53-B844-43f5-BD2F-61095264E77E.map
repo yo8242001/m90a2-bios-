@@ -1,0 +1,490 @@
+ PchSmiDispatcher
+
+ Timestamp is 69fc308d (Thu May  7 14:26:21 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000334H .text                   CODE
+ 0001:00000334 0000591cH .text$mn                CODE
+ 0002:00000000 00000c20H .data                   DATA
+ 0002:00000c20 00000fa0H .rdata                  DATA
+ 0002:00001bc0 000002f8H .bss                    DATA
+ 0002:00001eb8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000498H .pdata                  DATA
+ 0004:00000000 000002bcH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       InternalMemCopyMem         0000000000001000     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         0000000000001040     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       InternalMemSetMem          0000000000001060     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000080       InternalMemSetMem64        0000000000001080     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000a0       InternalMemSetMem32        00000000000010a0     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000000c0       SetJump                    00000000000010c0     BaseLib:SetJump.obj
+ 0001:00000190       AsmReadTsc                 0000000000001190     BaseLib:ReadTsc.obj
+ 0001:000001a0       AsmWbinvd                  00000000000011a0     BaseLib:Wbinvd.obj
+ 0001:000001b0       InternalLongJump           00000000000011b0     BaseLib:LongJump.obj
+ 0001:00000260       CpuPause                   0000000000001260     BaseLib:CpuPause.obj
+ 0001:00000270       AsmCpuidEx                 0000000000001270     BaseLib:CpuIdEx.obj
+ 0001:000002a0       AsmCpuid                   00000000000012a0     BaseLib:CpuId.obj
+ 0001:000002d0       EnableInterrupts           00000000000012d0     BaseLib:EnableInterrupts.obj
+ 0001:000002e0       DisableInterrupts          00000000000012e0     BaseLib:DisableInterrupts.obj
+ 0001:000002f0       AsmReadEflags              00000000000012f0     BaseLib:ReadEflags.obj
+ 0001:00000300       AsmReadCr0                 0000000000001300     BaseLib:ReadCr0.obj
+ 0001:00000310       AsmWriteCr0                0000000000001310     BaseLib:WriteCr0.obj
+ 0001:00000320       AsmWriteCr4                0000000000001320     BaseLib:WriteCr4.obj
+ 0001:00000330       AsmReadCr4                 0000000000001330     BaseLib:ReadCr4.obj
+ 0001:00000334       _ModuleEntryPoint          0000000000001334 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000003ac       ProcessLibraryConstructorList 00000000000013ac f   PchSmiDispatcher:AutoGen.obj
+ 0001:00000508       SmmReadyToLockCallback     0000000000001508 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:00000514       InitializePchSmmDispatcher 0000000000001514 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:00000908       SmmCoreInsertRecord        0000000000001908 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:000009b8       PchAcpiSmiUnRegister       00000000000019b8 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000009b8       PchPiSmmCoreUnRegister     00000000000019b8 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:000009b8       PchPcieSmiUnRegister       00000000000019b8 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000009c0       PchPiSmmCoreRegister       00000000000019c0 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:00000ce0       PchSmmCoreUnRegister       0000000000001ce0 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:00000ea4       PchSmmCoreDispatcher       0000000000001ea4 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:000013bc       SxGetContext               00000000000023bc f   PchSmiDispatcher:PchSmmSx.obj
+ 0001:00001418       SxCmpContext               0000000000002418 f   PchSmiDispatcher:PchSmmSx.obj
+ 0001:00001420       PchSmmSxGoToSleep          0000000000002420 f   PchSmiDispatcher:PchSmmSx.obj
+ 0001:000015d4       PowerButtonGetContext      00000000000025d4 f   PchSmiDispatcher:PchSmmPowerButton.obj
+ 0001:000015e4       PowerButtonCmpContext      00000000000025e4 f   PchSmiDispatcher:PchSmmPowerButton.obj
+ 0001:000015e8       PchSmmClearSmi             00000000000025e8 f   PchSmiDispatcher:PchxSmmHelpers.obj
+ 0001:0000177c       ReadBitDesc                000000000000277c f   PchSmiDispatcher:PchxSmmHelpers.obj
+ 0001:000019f8       WriteBitDesc               00000000000029f8 f   PchSmiDispatcher:PchxSmmHelpers.obj
+ 0001:00001d6c       PchSmiRecordInsert         0000000000002d6c f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00001e18       PchTcoSmiClearSourceAndBlock 0000000000002e18 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00001e58       PchTcoSmiClearSource       0000000000002e58 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00001e88       PchTcoSmiMchRegister       0000000000002e88 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00001f04       PchTcoSmiTcoTimeoutRegister 0000000000002f04 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00001f84       PchTcoSmiOsTcoRegister     0000000000002f84 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002004       PchTcoSmiNmiRegister       0000000000003004 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002084       PchTcoSmiIntruderDetRegister 0000000000003084 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002104       PchTcoSpiWpClearSource     0000000000003104 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002148       PchTcoSmiSpiBiosWpRegister 0000000000003148 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000021c4       PchTcoSmiLpcBiosWpRegister 00000000000031c4 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002264       PchTcoSmiNewCenturyRegister 0000000000003264 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000022e4       PchTcoSmiUnRegister        00000000000032e4 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002358       PchPcieSmiHotPlugRegister  0000000000003358 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002454       PchPcieSmiLinkActiveRegister 0000000000003454 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002550       PchPcieSmiLinkEqRegister   0000000000003550 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:0000261c       PchAcpiSmiPmeRegister      000000000000361c f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002678       PchAcpiSmiPmeB0Register    0000000000003678 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000026d4       PchAcpiSmiRtcAlarmRegister 00000000000036d4 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002730       PchAcpiSmiTmrOverflowRegister 0000000000003730 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:0000278c       PchSmiSerialIrqRegister    000000000000378c f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000027e8       PchSmiMcSmiRegister        00000000000037e8 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002844       PchSmiSmbusRegister        0000000000003844 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000028a0       PchSmiSpiAsyncClearSource  00000000000038a0 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000028f4       PchSmiSpiAsyncRegister     00000000000038f4 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:000029b8       PchSmiUnRegister           00000000000039b8 f   PchSmiDispatcher:PchSmiDispatch.obj
+ 0001:00002a04       CompareSources             0000000000003a04 f   PchSmiDispatcher:PchSmmHelpers.obj
+ 0001:00002a7c       PchSmmEnableSource         0000000000003a7c f   PchSmiDispatcher:PchSmmHelpers.obj
+ 0001:00002ad8       PchSmmDisableSource        0000000000003ad8 f   PchSmiDispatcher:PchSmmHelpers.obj
+ 0001:00002b14       DevicePathToSupportedController 0000000000003b14 f   PchSmiDispatcher:PchSmmUsb.obj
+ 0001:00002b98       ContextToTimerInterval     0000000000003b98 f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002bd4       PeriodicTimerGetContext    0000000000003bd4 f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002c18       PeriodicTimerCmpContext    0000000000003c18 f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002c2c       PeriodicTimerGetCommBuffer 0000000000003c2c f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002c54       PchSmmPeriodicTimerProgramTimers 0000000000003c54 f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002ec4       PchSmmPeriodicTimerDispatchGetNextShorterInterval 0000000000003ec4 f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002f14       PchSmmPeriodicTimerClearSource 0000000000003f14 f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002f1c       PchSmmPeriodicTimerControlPause 0000000000003f1c f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:00002f6c       PchSmmPeriodicTimerControlResume 0000000000003f6c f   PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0001:0000334c       EspiSmiCallback            000000000000434c f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003500       BiosWrProtectRegister      0000000000004500 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003588       BiosWrReportRegister       0000000000004588 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000035d4       PcNonFatalErrRegister      00000000000045d4 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003620       PcFatalErrRegister         0000000000004620 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:0000366c       VwNonFatalErrRegister      000000000000466c f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000036b8       VwFatalErrRegister         00000000000046b8 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003704       FlashNonFatalErrRegister   0000000000004704 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003750       FlashFatalErrRegister      0000000000004750 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:0000379c       LnkType1ErrRegister        000000000000479c f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000037e8       EspiSlaveSmiRegister       00000000000047e8 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000038b0       EspiSmiUnRegister          00000000000048b0 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003a10       CheckSlaveChannelErrorAndReset 0000000000004a10 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003ad4       EspiDefaultFatalErrorHandler 0000000000004ad4 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003b9c       PchSwSmiRegister           0000000000004b9c f   PchSmiDispatcher:PchSmmSw.obj
+ 0001:00003ce0       PchSwSmiUnRegister         0000000000004ce0 f   PchSmiDispatcher:PchSmmSw.obj
+ 0001:00003d54       GetEAX                     0000000000004d54 f   PchSmiDispatcher:PchSmmSw.obj
+ 0001:00003e50       PchSwSmiDispatcher         0000000000004e50 f   PchSmiDispatcher:PchSmmSw.obj
+ 0001:00003f98       SetIoTrapLowDword          0000000000004f98 f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004104       SetIoTrapHighDword         0000000000005104 f   PchSmiDispatcher:IoTrap.obj
+ 0001:000041a8       IoTrapDispatcherHelper     00000000000051a8 f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004300       IoTrapDispatcher0          0000000000005300 f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004308       IoTrapDispatcher1          0000000000005308 f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004314       IoTrapDispatcher2          0000000000005314 f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004320       IoTrapDispatcher3          0000000000005320 f   PchSmiDispatcher:IoTrap.obj
+ 0001:0000432c       IoTrapRegisterHelper       000000000000532c f   PchSmiDispatcher:IoTrap.obj
+ 0001:000047d0       IoTrapUnRegisterHelper     00000000000057d0 f   PchSmiDispatcher:IoTrap.obj
+ 0001:000049b0       IoTrapRegister             00000000000059b0 f   PchSmiDispatcher:IoTrap.obj
+ 0001:000049e4       IoTrapExUnRegister         00000000000059e4 f   PchSmiDispatcher:IoTrap.obj
+ 0001:000049e4       IoTrapUnRegister           00000000000059e4 f   PchSmiDispatcher:IoTrap.obj
+ 0001:000049ec       IoTrapExRegister           00000000000059ec f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004a4c       IoTrapControlPause         0000000000005a4c f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004c64       IoTrapControlResume        0000000000005c64 f   PchSmiDispatcher:IoTrap.obj
+ 0001:00004e68       PchGpiSmiRegister          0000000000005e68 f   PchSmiDispatcher:PchSmmGpi.obj
+ 0001:00004f9c       PchGpiSmiUnRegister        0000000000005f9c f   PchSmiDispatcher:PchSmmGpi.obj
+ 0001:000050dc       GetPcieRpDevFun            00000000000060dc f   PchSmiDispatcher:PchSmiHelperClient.obj
+ 0001:00005134       GetCpuPcieRpDevFun         0000000000006134 f   PeiDxeSmmCpuPcieInfoFruLib:CpuPcieInfoFruLib.obj
+ 0001:000051c4       GetPchMaxPciePortNum       00000000000061c4 f   PeiDxeSmmPchInfoLibTgl:PchInfoLibTgl.obj
+ 0001:000051ec       PchSeries                  00000000000061ec f   PeiDxeSmmPchInfoLibTgl:PchInfoLib.obj
+ 0001:0000522c       PchPcieRpDevNumber         000000000000622c f   PeiDxeSmmPchPciBdfLib:PchPciBdfLib.obj
+ 0001:00005310       PchPcieRpFuncNumber        0000000000006310 f   PeiDxeSmmPchPciBdfLib:PchPciBdfLib.obj
+ 0001:0000536c       IsEspiSecondSlaveSupported 000000000000636c f   PeiDxeSmmEspiLib:EspiLib.obj
+ 0001:000054a0       PchEspiSlaveSetConfig      00000000000064a0 f   PeiDxeSmmEspiLib:EspiLib.obj
+ 0001:000054f0       PchEspiSlaveChannelReset   00000000000064f0 f   PeiDxeSmmEspiLib:EspiLib.obj
+ 0001:00005654       GpioGetPadAndSmiRegs       0000000000006654 f   PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLib.obj
+ 0001:00005788       GpioGetGroupInfoTable      0000000000006788 f   PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLibVer2.obj
+ 0001:0000583c       GpioGetPadPerGroup         000000000000683c f   PeiDxeSmmGpioLib:GpioNativeLib.obj
+ 0001:00005874       InternalAssertJumpBuffer   0000000000006874 f   BaseLib:SetJump.obj
+ 0001:00005878       BufferInSmram              0000000000006878 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000058bc       InternalAllocatePool       00000000000068bc f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000058ec       FreePool                   00000000000068ec f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00005928       EfiGetSystemConfigurationTable 0000000000006928 f   UefiLib:UefiLib.obj
+ 0001:00005988       GetHobList                 0000000000006988 f   DxeHobLib:HobLib.obj
+ 0001:000059b8       GetFirstGuidHob            00000000000069b8 f   DxeHobLib:HobLib.obj
+ 0001:00005a08       InternalAcpiDelay          0000000000006a08 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00005a68       S3BootScriptSaveMemWrite   0000000000006a68 f   SmmS3BootScriptLibS3SmmSaveStateProtocol:S3BootScriptLibS3SaveStateProtocol.obj
+ 0001:00005a98       InternalReportStatusCode   0000000000006a98 f   SmmReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0001:00005b24       GetPerformanceMeasurementProtocol 0000000000006b24 f   SmmPerformanceLib:SmmPerformanceLib.obj
+ 0001:00005b74       StartPerformanceMeasurementEx 0000000000006b74 f   SmmPerformanceLib:SmmPerformanceLib.obj
+ 0001:00005bcc       EndPerformanceMeasurementEx 0000000000006bcc f   SmmPerformanceLib:SmmPerformanceLib.obj
+ 0001:00005c24       GetCpuFamily               0000000000006c24 f   PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0002:00000000       gPchPcieSmiDispatchProtocolGuid 0000000000007000     PchSmiDispatcher:AutoGen.obj
+ 0002:00000010       gEfiPciRootBridgeIoProtocolGuid 0000000000007010     PchSmiDispatcher:AutoGen.obj
+ 0002:00000020       gEfiSmmUsbDispatch2ProtocolGuid 0000000000007020     PchSmiDispatcher:AutoGen.obj
+ 0002:00000030       gEfiSmmStatusCodeProtocolGuid 0000000000007030     PchSmiDispatcher:AutoGen.obj
+ 0002:00000040       gPchEspiSmiDispatchProtocolGuid 0000000000007040     PchSmiDispatcher:AutoGen.obj
+ 0002:00000050       gEfiSmmCpuProtocolGuid     0000000000007050     PchSmiDispatcher:AutoGen.obj
+ 0002:00000060       gPchSmmPeriodicTimerControlGuid 0000000000007060     PchSmiDispatcher:AutoGen.obj
+ 0002:00000070       gEfiSmmGpiDispatch2ProtocolGuid 0000000000007070     PchSmiDispatcher:AutoGen.obj
+ 0002:00000080       gEfiSmmIoTrapDispatch2ProtocolGuid 0000000000007080     PchSmiDispatcher:AutoGen.obj
+ 0002:00000090       gPchAcpiSmiDispatchProtocolGuid 0000000000007090     PchSmiDispatcher:AutoGen.obj
+ 0002:000000a0       gIoTrapExDispatchProtocolGuid 00000000000070a0     PchSmiDispatcher:AutoGen.obj
+ 0002:000000b0       gEfiS3SmmSaveStateProtocolGuid 00000000000070b0     PchSmiDispatcher:AutoGen.obj
+ 0002:000000c0       gEfiSmmPowerButtonDispatch2ProtocolGuid 00000000000070c0     PchSmiDispatcher:AutoGen.obj
+ 0002:000000d0       gPchNvsAreaProtocolGuid    00000000000070d0     PchSmiDispatcher:AutoGen.obj
+ 0002:000000e0       gPchSmmIoTrapControlGuid   00000000000070e0     PchSmiDispatcher:AutoGen.obj
+ 0002:000000f0       gEfiSmmReadyToLockProtocolGuid 00000000000070f0     PchSmiDispatcher:AutoGen.obj
+ 0002:00000100       gEfiHobListGuid            0000000000007100     PchSmiDispatcher:AutoGen.obj
+ 0002:00000110       gEfiSmmPeriodicTimerDispatch2ProtocolGuid 0000000000007110     PchSmiDispatcher:AutoGen.obj
+ 0002:00000120       gPchSmiDispatchProtocolGuid 0000000000007120     PchSmiDispatcher:AutoGen.obj
+ 0002:00000130       gEfiSmmBase2ProtocolGuid   0000000000007130     PchSmiDispatcher:AutoGen.obj
+ 0002:00000140       gEfiDxeServicesTableGuid   0000000000007140     PchSmiDispatcher:AutoGen.obj
+ 0002:00000150       gEdkiiSmmPerformanceMeasurementProtocolGuid 0000000000007150     PchSmiDispatcher:AutoGen.obj
+ 0002:00000160       gEfiSmmSxDispatch2ProtocolGuid 0000000000007160     PchSmiDispatcher:AutoGen.obj
+ 0002:00000170       gEfiCallerIdGuid           0000000000007170     PchSmiDispatcher:AutoGen.obj
+ 0002:00000180       gEfiSmmAccess2ProtocolGuid 0000000000007180     PchSmiDispatcher:AutoGen.obj
+ 0002:00000190       gEfiSmmSwDispatch2ProtocolGuid 0000000000007190     PchSmiDispatcher:AutoGen.obj
+ 0002:000001a0       gPchTcoSmiDispatchProtocolGuid 00000000000071a0     PchSmiDispatcher:AutoGen.obj
+ 0002:000001b0       mPrivateData               00000000000071b0     PchSmiDispatcher:PchSmmCore.obj
+ 0002:00000320       PchPcieSmiRpHotPlugTemplate 0000000000007320     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000388       mPchAcpiSmiDispatchProtocol 0000000000007388     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000003c0       mPchTcoSmiDispatchProtocol 00000000000073c0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000410       mPchPcieSmiDispatchProtocol 0000000000007410     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000440       PchPcieSmiRpLinkEqTemplate 0000000000007440     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000004b0       PchPcieSmiRpLinkActiveTemplate 00000000000074b0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000518       mPchSmiDispatchProtocol    0000000000007518     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000550       mUsbControllersMap         0000000000007550     PchSmiDispatcher:PchSmmUsb.obj
+ 0002:000005e0       mPchSmmPeriodicTimerControlProtocol 00000000000075e0     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0002:000005f0       mEspiSmiInstance           00000000000075f0     PchSmiDispatcher:PchSmmEspi.obj
+ 0002:00000790       mPchHGpioGroupInfo         0000000000007790     PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLibVer2.obj
+ 0002:000009d0       mPchLpGpioGroupInfo        00000000000079d0     PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLibVer2.obj
+ 0002:00000bf0       mPchPcieControllerInfo     0000000000007bf0     PeiDxeSmmPchPcieRpLib:PchPcieRpLibVer2.obj
+ 0002:00000c08       mFrequencyHobGuid          0000000000007c08     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000c20       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000007c20     PchSmiDispatcher:AutoGen.obj
+ 0002:00000c28       ??_C@_0M@JOMOHOBE@SmmFunction?$AA@ 0000000000007c28     PchSmiDispatcher:PchSmmCore.obj
+ 0002:00000c40       mContextFunctions          0000000000007c40     PchSmiDispatcher:PchSmmCore.obj
+ 0002:00000cd0       mSxSourceDesc              0000000000007cd0     PchSmiDispatcher:PchSmmSx.obj
+ 0002:00000d40       mPowerButtonSourceDesc     0000000000007d40     PchSmiDispatcher:PchSmmPowerButton.obj
+ 0002:00000db0       mSrcDescNewCentury         0000000000007db0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000e20       mSrcDescTcoTimeout         0000000000007e20     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000e90       mSrcDescPme                0000000000007e90     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000f00       mSrcDescSpiAsyncSmi        0000000000007f00     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000f70       mSrcDescMcSmi              0000000000007f70     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00000fe0       mSrcDescSpiBiosWp          0000000000007fe0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001050       mSrcDescSerialIrq          0000000000008050     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000010c0       mSrcDescSmbus              00000000000080c0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001130       mSrcDescRtcAlarm           0000000000008130     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000011a0       mSrcDescIoTrap             00000000000081a0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001340       mSrcDescMch                0000000000008340     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000013b0       mSrcDescLpcBiosWp          00000000000083b0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001420       mSrcDescIntruderDet        0000000000008420     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001490       mDescSrcTcoSts             0000000000008490     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001500       mSrcDescPmeB0              0000000000008500     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001570       mSrcDescOsTco              0000000000008570     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000015e0       mSrcDescTmrOverflow        00000000000085e0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:00001650       mSrcDescNmi                0000000000008650     PchSmiDispatcher:PchSmiDispatch.obj
+ 0002:000016c0       mUsb1Legacy                00000000000086c0     PchSmiDispatcher:PchSmmUsb.obj
+ 0002:00001730       mUsb3Legacy                0000000000008730     PchSmiDispatcher:PchSmmUsb.obj
+ 0002:000017a0       mTimerSourceDesc           00000000000087a0     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0002:00001870       mEspiDescriptor            0000000000008870     PchSmiDispatcher:PchSmmEspi.obj
+ 0002:000019b0       mSrcDescEspiBiosWp         00000000000089b0     PchSmiDispatcher:PchSmmEspi.obj
+ 0002:00001a20       mSrcDescEspiSlave          0000000000008a20     PchSmiDispatcher:PchSmmEspi.obj
+ 0002:00001a90       mSwSourceDesc              0000000000008a90     PchSmiDispatcher:PchSmmSw.obj
+ 0002:00001b20       mPchGpiSourceDescTemplate  0000000000008b20     PchSmiDispatcher:PchSmmGpi.obj
+ 0002:00001bc0       gST                        0000000000008bc0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00001bc8       gBS                        0000000000008bc8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00001bd0       gSmst                      0000000000008bd0     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:00001bd8       mHobList                   0000000000008bd8     DxeHobLib:HobLib.obj
+ 0002:00001be0       S3SaveState                0000000000008be0     SmmS3BootScriptLibS3SmmSaveStateProtocol:S3BootScriptLibS3SaveStateProtocol.obj
+ 0002:00001be8       mReportStatusCode          0000000000008be8     SmmReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0002:00001bf0       mStatusCodeProtocol        0000000000008bf0     SmmReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0002:00001bf8       mPerformanceMeasurement    0000000000008bf8     SmmPerformanceLib:SmmPerformanceLib.obj
+ 0002:00001c00       gDS                        0000000000008c00     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:00001d28       mPerformanceMeasurementEnabled 0000000000008d28     <common>
+ 0002:00001d30       mSmramRangeCount           0000000000008d30     <common>
+ 0002:00001d38       mSmramRanges               0000000000008d38     <common>
+ 0002:00001d40       mDriverImageHandle         0000000000008d40     <common>
+ 0002:00001d60       mIoTrapData                0000000000008d60     <common>
+ 0002:00001e40       mIoTrapRecord              0000000000008e40     <common>
+ 0002:00001e48       mIoTrapHandle              0000000000008e48     <common>
+ 0002:00001e50       mPchNvsArea                0000000000008e50     <common>
+ 0002:00001e58       mSmmCpuProtocol            0000000000008e58     <common>
+ 0002:00001e60       mPchPeriodicTimerCommBuffer 0000000000008e60     <common>
+ 0002:00001e80       mTimers                    0000000000008e80     <common>
+ 0002:00001eb0       mS3SusStart                0000000000008eb0     <common>
+ 0002:00001eb1       mReadyToLock               0000000000008eb1     <common>
+ 0002:00001eb2       mTcoBaseAddr               0000000000008eb2     <common>
+ 0002:00001eb4       mAcpiBaseAddr              0000000000008eb4     <common>
+
+ entry point at        0001:00000334
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000101a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000102a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000001033     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000103       CetDone                    0000000000001103     BaseLib:SetJump.obj
+ 0001:000001e0       CetDone                    00000000000011e0     BaseLib:LongJump.obj
+ 0001:00000285       AsmCpuidEx.0               0000000000001285     BaseLib:CpuIdEx.obj
+ 0001:0000028c       AsmCpuidEx.1               000000000000128c     BaseLib:CpuIdEx.obj
+ 0001:00000293       AsmCpuidEx.2               0000000000001293     BaseLib:CpuIdEx.obj
+ 0001:0000029c       AsmCpuidEx.3               000000000000129c     BaseLib:CpuIdEx.obj
+ 0001:000002af       AsmCpuid.0                 00000000000012af     BaseLib:CpuId.obj
+ 0001:000002b4       AsmCpuid.1                 00000000000012b4     BaseLib:CpuId.obj
+ 0001:000002bb       AsmCpuid.2                 00000000000012bb     BaseLib:CpuId.obj
+ 0001:000002c4       AsmCpuid.3                 00000000000012c4     BaseLib:CpuId.obj
+ 0001:00000df4       ClearPendingSmiStatus      0000000000001df4 f   PchSmiDispatcher:PchSmmCore.obj
+ 0001:00002fbc       EspiSmiEnableSource        0000000000003fbc f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000030f0       EspiSmiDisableSource       00000000000040f0 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000031d4       EspiSmiClearStatus         00000000000041d4 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00003284       InsertEspiRecord           0000000000004284 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:000034c4       RegisterSerialIrqIfNull    00000000000044c4 f   PchSmiDispatcher:PchSmmEspi.obj
+ 0001:00005394       EspiSlaveOperationHelper   0000000000006394 f   PeiDxeSmmEspiLib:EspiLib.obj
+ 0001:000057bc       GpioWriteReg               00000000000067bc f   PeiDxeSmmGpioLib:GpioLib.obj
+ 0002:00000560       mSmmPeriodicTimerIntervals 0000000000007560     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0002:00000780       ?PchSeries@?1??0@@9@9      0000000000007780     PeiDxeSmmPchInfoLibTgl:PchInfoLib.obj
+ 0002:00001b00       mLengthTable               0000000000008b00     PchSmiDispatcher:IoTrap.obj
+ 0002:00001c10       mJumpContext               0000000000008c10     PchSmiDispatcher:AutoGen.obj
+ 0002:00001d10       mDriverEntryPointStatus    0000000000008d10     PchSmiDispatcher:AutoGen.obj
+ 0002:00001d18       mSwSmiCallbackDataBase     0000000000008d18     PchSmiDispatcher:PchSmmSw.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000009000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000900c     PchSmiDispatcher:AutoGen.obj
+ 0003:00000018       $pdata$InitializePchSmmDispatcher 0000000000009018     PchSmiDispatcher:PchSmmCore.obj
+ 0003:00000024       $pdata$SmmCoreInsertRecord 0000000000009024     PchSmiDispatcher:PchSmmCore.obj
+ 0003:00000030       $pdata$PchPiSmmCoreRegister 0000000000009030     PchSmiDispatcher:PchSmmCore.obj
+ 0003:0000003c       $pdata$PchSmmCoreUnRegister 000000000000903c     PchSmiDispatcher:PchSmmCore.obj
+ 0003:00000048       $pdata$ClearPendingSmiStatus 0000000000009048     PchSmiDispatcher:PchSmmCore.obj
+ 0003:00000054       $pdata$PchSmmCoreDispatcher 0000000000009054     PchSmiDispatcher:PchSmmCore.obj
+ 0003:00000060       $pdata$PchSmmSxGoToSleep   0000000000009060     PchSmiDispatcher:PchSmmSx.obj
+ 0003:0000006c       $pdata$PchSmmClearSmi      000000000000906c     PchSmiDispatcher:PchxSmmHelpers.obj
+ 0003:00000078       $pdata$ReadBitDesc         0000000000009078     PchSmiDispatcher:PchxSmmHelpers.obj
+ 0003:00000084       $pdata$WriteBitDesc        0000000000009084     PchSmiDispatcher:PchxSmmHelpers.obj
+ 0003:00000090       $pdata$PchSmiRecordInsert  0000000000009090     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:0000009c       $pdata$PchTcoSmiClearSourceAndBlock 000000000000909c     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000a8       $pdata$PchTcoSmiClearSource 00000000000090a8     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000b4       $pdata$PchTcoSmiMchRegister 00000000000090b4     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000c0       $pdata$PchTcoSmiTcoTimeoutRegister 00000000000090c0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000cc       $pdata$PchTcoSmiOsTcoRegister 00000000000090cc     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000d8       $pdata$PchTcoSmiNmiRegister 00000000000090d8     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000e4       $pdata$PchTcoSmiIntruderDetRegister 00000000000090e4     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000f0       $pdata$PchTcoSmiSpiBiosWpRegister 00000000000090f0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:000000fc       $pdata$PchTcoSmiLpcBiosWpRegister 00000000000090fc     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000108       $pdata$PchTcoSmiNewCenturyRegister 0000000000009108     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000114       $pdata$PchPcieSmiHotPlugRegister 0000000000009114     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000120       $pdata$PchPcieSmiLinkActiveRegister 0000000000009120     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:0000012c       $pdata$PchPcieSmiLinkEqRegister 000000000000912c     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000138       $pdata$PchAcpiSmiPmeRegister 0000000000009138     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000144       $pdata$PchAcpiSmiPmeB0Register 0000000000009144     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000150       $pdata$PchAcpiSmiRtcAlarmRegister 0000000000009150     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:0000015c       $pdata$PchAcpiSmiTmrOverflowRegister 000000000000915c     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000168       $pdata$PchSmiSerialIrqRegister 0000000000009168     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000174       $pdata$PchSmiMcSmiRegister 0000000000009174     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000180       $pdata$PchSmiSmbusRegister 0000000000009180     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:0000018c       $pdata$PchSmiSpiAsyncRegister 000000000000918c     PchSmiDispatcher:PchSmiDispatch.obj
+ 0003:00000198       $pdata$PchSmmEnableSource  0000000000009198     PchSmiDispatcher:PchSmmHelpers.obj
+ 0003:000001a4       $pdata$PchSmmDisableSource 00000000000091a4     PchSmiDispatcher:PchSmmHelpers.obj
+ 0003:000001b0       $pdata$PeriodicTimerGetContext 00000000000091b0     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0003:000001bc       $pdata$PchSmmPeriodicTimerProgramTimers 00000000000091bc     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0003:000001c8       $pdata$PchSmmPeriodicTimerControlPause 00000000000091c8     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0003:000001d4       $pdata$PchSmmPeriodicTimerControlResume 00000000000091d4     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0003:000001e0       $pdata$EspiSmiEnableSource 00000000000091e0     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:000001ec       $pdata$EspiSmiDisableSource 00000000000091ec     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:000001f8       $pdata$InsertEspiRecord    00000000000091f8     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000204       $pdata$EspiSmiCallback     0000000000009204     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000210       $pdata$RegisterSerialIrqIfNull 0000000000009210     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:0000021c       $pdata$BiosWrProtectRegister 000000000000921c     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000228       $pdata$BiosWrReportRegister 0000000000009228     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000234       $pdata$PcNonFatalErrRegister 0000000000009234     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000240       $pdata$PcFatalErrRegister  0000000000009240     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:0000024c       $pdata$VwNonFatalErrRegister 000000000000924c     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000258       $pdata$VwFatalErrRegister  0000000000009258     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000264       $pdata$FlashNonFatalErrRegister 0000000000009264     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000270       $pdata$FlashFatalErrRegister 0000000000009270     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:0000027c       $pdata$LnkType1ErrRegister 000000000000927c     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000288       $pdata$EspiSlaveSmiRegister 0000000000009288     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:00000294       $pdata$EspiSmiUnRegister   0000000000009294     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:000002a0       $pdata$CheckSlaveChannelErrorAndReset 00000000000092a0     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:000002ac       $pdata$EspiDefaultFatalErrorHandler 00000000000092ac     PchSmiDispatcher:PchSmmEspi.obj
+ 0003:000002b8       $pdata$PchSwSmiRegister    00000000000092b8     PchSmiDispatcher:PchSmmSw.obj
+ 0003:000002c4       $pdata$PchSwSmiUnRegister  00000000000092c4     PchSmiDispatcher:PchSmmSw.obj
+ 0003:000002d0       $pdata$GetEAX              00000000000092d0     PchSmiDispatcher:PchSmmSw.obj
+ 0003:000002dc       $pdata$PchSwSmiDispatcher  00000000000092dc     PchSmiDispatcher:PchSmmSw.obj
+ 0003:000002e8       $pdata$SetIoTrapLowDword   00000000000092e8     PchSmiDispatcher:IoTrap.obj
+ 0003:000002f4       $pdata$SetIoTrapHighDword  00000000000092f4     PchSmiDispatcher:IoTrap.obj
+ 0003:00000300       $pdata$IoTrapDispatcherHelper 0000000000009300     PchSmiDispatcher:IoTrap.obj
+ 0003:0000030c       $pdata$IoTrapRegisterHelper 000000000000930c     PchSmiDispatcher:IoTrap.obj
+ 0003:00000318       $pdata$IoTrapUnRegisterHelper 0000000000009318     PchSmiDispatcher:IoTrap.obj
+ 0003:00000324       $pdata$IoTrapRegister      0000000000009324     PchSmiDispatcher:IoTrap.obj
+ 0003:00000330       $pdata$IoTrapExRegister    0000000000009330     PchSmiDispatcher:IoTrap.obj
+ 0003:0000033c       $pdata$IoTrapControlPause  000000000000933c     PchSmiDispatcher:IoTrap.obj
+ 0003:00000348       $pdata$IoTrapControlResume 0000000000009348     PchSmiDispatcher:IoTrap.obj
+ 0003:00000354       $pdata$PchGpiSmiRegister   0000000000009354     PchSmiDispatcher:PchSmmGpi.obj
+ 0003:00000360       $pdata$PchGpiSmiUnRegister 0000000000009360     PchSmiDispatcher:PchSmmGpi.obj
+ 0003:0000036c       $pdata$GetPcieRpDevFun     000000000000936c     PchSmiDispatcher:PchSmiHelperClient.obj
+ 0003:00000378       $pdata$GetCpuPcieRpDevFun  0000000000009378     PeiDxeSmmCpuPcieInfoFruLib:CpuPcieInfoFruLib.obj
+ 0003:00000384       $pdata$GetPchMaxPciePortNum 0000000000009384     PeiDxeSmmPchInfoLibTgl:PchInfoLibTgl.obj
+ 0003:00000390       $pdata$PchPcieRpDevNumber  0000000000009390     PeiDxeSmmPchPciBdfLib:PchPciBdfLib.obj
+ 0003:0000039c       $pdata$PchPcieRpFuncNumber 000000000000939c     PeiDxeSmmPchPciBdfLib:PchPciBdfLib.obj
+ 0003:000003a8       $pdata$IsEspiSecondSlaveSupported 00000000000093a8     PeiDxeSmmEspiLib:EspiLib.obj
+ 0003:000003b4       $pdata$EspiSlaveOperationHelper 00000000000093b4     PeiDxeSmmEspiLib:EspiLib.obj
+ 0003:000003c0       $pdata$PchEspiSlaveSetConfig 00000000000093c0     PeiDxeSmmEspiLib:EspiLib.obj
+ 0003:000003cc       $pdata$PchEspiSlaveChannelReset 00000000000093cc     PeiDxeSmmEspiLib:EspiLib.obj
+ 0003:000003d8       $pdata$GpioGetPadAndSmiRegs 00000000000093d8     PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLib.obj
+ 0003:000003e4       $pdata$GpioGetGroupInfoTable 00000000000093e4     PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLibVer2.obj
+ 0003:000003f0       $pdata$GpioWriteReg        00000000000093f0     PeiDxeSmmGpioLib:GpioLib.obj
+ 0003:000003fc       $pdata$GpioGetPadPerGroup  00000000000093fc     PeiDxeSmmGpioLib:GpioNativeLib.obj
+ 0003:00000408       $pdata$InternalAllocatePool 0000000000009408     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000414       $pdata$FreePool            0000000000009414     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000420       $pdata$EfiGetSystemConfigurationTable 0000000000009420     UefiLib:UefiLib.obj
+ 0003:0000042c       $pdata$GetHobList          000000000000942c     DxeHobLib:HobLib.obj
+ 0003:00000438       $pdata$GetFirstGuidHob     0000000000009438     DxeHobLib:HobLib.obj
+ 0003:00000444       $pdata$InternalAcpiDelay   0000000000009444     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:00000450       $pdata$S3BootScriptSaveMemWrite 0000000000009450     SmmS3BootScriptLibS3SmmSaveStateProtocol:S3BootScriptLibS3SaveStateProtocol.obj
+ 0003:0000045c       $pdata$InternalReportStatusCode 000000000000945c     SmmReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0003:00000468       $pdata$GetPerformanceMeasurementProtocol 0000000000009468     SmmPerformanceLib:SmmPerformanceLib.obj
+ 0003:00000474       $pdata$StartPerformanceMeasurementEx 0000000000009474     SmmPerformanceLib:SmmPerformanceLib.obj
+ 0003:00000480       $pdata$EndPerformanceMeasurementEx 0000000000009480     SmmPerformanceLib:SmmPerformanceLib.obj
+ 0003:0000048c       $pdata$GetCpuFamily        000000000000948c     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0004:00000000       $unwind$PchAcpiSmiTmrOverflowRegister 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$PchAcpiSmiPmeRegister 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$PchAcpiSmiRtcAlarmRegister 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$PchTcoSmiClearSourceAndBlock 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$PchAcpiSmiPmeB0Register 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$PchSmiMcSmiRegister 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$PchSwSmiUnRegister 000000000000a000     PchSmiDispatcher:PchSmmSw.obj
+ 0004:00000000       $unwind$EspiSlaveOperationHelper 000000000000a000     PeiDxeSmmEspiLib:EspiLib.obj
+ 0004:00000000       $unwind$PeriodicTimerGetContext 000000000000a000     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0004:00000000       $unwind$PchSmiSmbusRegister 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  000000000000a000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$PchSmiSerialIrqRegister 000000000000a000     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 000000000000a008     PchSmiDispatcher:AutoGen.obj
+ 0004:00000014       $unwind$InitializePchSmmDispatcher 000000000000a014     PchSmiDispatcher:PchSmmCore.obj
+ 0004:00000024       $unwind$SmmCoreInsertRecord 000000000000a024     PchSmiDispatcher:PchSmmCore.obj
+ 0004:00000030       $unwind$PchPiSmmCoreRegister 000000000000a030     PchSmiDispatcher:PchSmmCore.obj
+ 0004:0000004c       $unwind$PchSmmCoreUnRegister 000000000000a04c     PchSmiDispatcher:PchSmmCore.obj
+ 0004:00000064       $unwind$PchTcoSmiOsTcoRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PchTcoSmiNewCenturyRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PchTcoSmiTcoTimeoutRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PchTcoSmiSpiBiosWpRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PchTcoSmiLpcBiosWpRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PchSmmDisableSource 000000000000a064     PchSmiDispatcher:PchSmmHelpers.obj
+ 0004:00000064       $unwind$ClearPendingSmiStatus 000000000000a064     PchSmiDispatcher:PchSmmCore.obj
+ 0004:00000064       $unwind$PcNonFatalErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$BiosWrProtectRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$PchTcoSmiMchRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$BiosWrReportRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$PchTcoSmiNmiRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PchTcoSmiIntruderDetRegister 000000000000a064     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000064       $unwind$PcFatalErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$VwNonFatalErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$VwFatalErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$LnkType1ErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$FlashNonFatalErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000064       $unwind$FlashFatalErrRegister 000000000000a064     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000070       $unwind$PchSmmCoreDispatcher 000000000000a070     PchSmiDispatcher:PchSmmCore.obj
+ 0004:00000090       $unwind$PchSmmSxGoToSleep  000000000000a090     PchSmiDispatcher:PchSmmSx.obj
+ 0004:000000a4       $unwind$PchSmmClearSmi     000000000000a0a4     PchSmiDispatcher:PchxSmmHelpers.obj
+ 0004:000000bc       $unwind$InternalReportStatusCode 000000000000a0bc     SmmReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0004:000000bc       $unwind$ReadBitDesc        000000000000a0bc     PchSmiDispatcher:PchxSmmHelpers.obj
+ 0004:000000c4       $unwind$WriteBitDesc       000000000000a0c4     PchSmiDispatcher:PchxSmmHelpers.obj
+ 0004:000000d8       $unwind$PchSmiRecordInsert 000000000000a0d8     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:000000f0       $unwind$PchPcieRpFuncNumber 000000000000a0f0     PeiDxeSmmPchPciBdfLib:PchPciBdfLib.obj
+ 0004:000000f0       $unwind$GetPchMaxPciePortNum 000000000000a0f0     PeiDxeSmmPchInfoLibTgl:PchInfoLibTgl.obj
+ 0004:000000f0       $unwind$PchPcieRpDevNumber 000000000000a0f0     PeiDxeSmmPchPciBdfLib:PchPciBdfLib.obj
+ 0004:000000f0       $unwind$PchSmmPeriodicTimerControlResume 000000000000a0f0     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0004:000000f0       $unwind$PchSmmPeriodicTimerControlPause 000000000000a0f0     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0004:000000f0       $unwind$GetPerformanceMeasurementProtocol 000000000000a0f0     SmmPerformanceLib:SmmPerformanceLib.obj
+ 0004:000000f0       $unwind$PchTcoSmiClearSource 000000000000a0f0     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:000000f0       $unwind$IsEspiSecondSlaveSupported 000000000000a0f0     PeiDxeSmmEspiLib:EspiLib.obj
+ 0004:000000f0       $unwind$RegisterSerialIrqIfNull 000000000000a0f0     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:000000f0       $unwind$GetHobList         000000000000a0f0     DxeHobLib:HobLib.obj
+ 0004:000000f0       $unwind$GetFirstGuidHob    000000000000a0f0     DxeHobLib:HobLib.obj
+ 0004:000000f0       $unwind$GpioGetGroupInfoTable 000000000000a0f0     PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLibVer2.obj
+ 0004:000000f0       $unwind$EspiSmiDisableSource 000000000000a0f0     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:000000f0       $unwind$EspiSmiEnableSource 000000000000a0f0     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:000000f0       $unwind$InternalAllocatePool 000000000000a0f0     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:000000f0       $unwind$FreePool           000000000000a0f0     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:000000f0       $unwind$GpioGetPadPerGroup 000000000000a0f0     PeiDxeSmmGpioLib:GpioNativeLib.obj
+ 0004:000000f8       $unwind$PchPcieSmiLinkEqRegister 000000000000a0f8     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:000000f8       $unwind$PchPcieSmiLinkActiveRegister 000000000000a0f8     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:000000f8       $unwind$PchPcieSmiHotPlugRegister 000000000000a0f8     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000108       $unwind$PchSmiSpiAsyncRegister 000000000000a108     PchSmiDispatcher:PchSmiDispatch.obj
+ 0004:00000108       $unwind$EspiSlaveSmiRegister 000000000000a108     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000114       $unwind$GetPcieRpDevFun    000000000000a114     PchSmiDispatcher:PchSmiHelperClient.obj
+ 0004:00000114       $unwind$GetCpuPcieRpDevFun 000000000000a114     PeiDxeSmmCpuPcieInfoFruLib:CpuPcieInfoFruLib.obj
+ 0004:00000114       $unwind$PchSmmEnableSource 000000000000a114     PchSmiDispatcher:PchSmmHelpers.obj
+ 0004:00000114       $unwind$InsertEspiRecord   000000000000a114     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000114       $unwind$EspiDefaultFatalErrorHandler 000000000000a114     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000114       $unwind$InternalAcpiDelay  000000000000a114     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000114       $unwind$EspiSmiUnRegister  000000000000a114     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000124       $unwind$PchSmmPeriodicTimerProgramTimers 000000000000a124     PchSmiDispatcher:PchSmmPeriodicTimer.obj
+ 0004:00000134       $unwind$EspiSmiCallback    000000000000a134     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000150       $unwind$CheckSlaveChannelErrorAndReset 000000000000a150     PchSmiDispatcher:PchSmmEspi.obj
+ 0004:00000160       $unwind$PchSwSmiRegister   000000000000a160     PchSmiDispatcher:PchSmmSw.obj
+ 0004:00000174       $unwind$GetEAX             000000000000a174     PchSmiDispatcher:PchSmmSw.obj
+ 0004:00000184       $unwind$PchSwSmiDispatcher 000000000000a184     PchSmiDispatcher:PchSmmSw.obj
+ 0004:00000198       $unwind$SetIoTrapLowDword  000000000000a198     PchSmiDispatcher:IoTrap.obj
+ 0004:000001a4       $unwind$SetIoTrapHighDword 000000000000a1a4     PchSmiDispatcher:IoTrap.obj
+ 0004:000001ac       $unwind$IoTrapDispatcherHelper 000000000000a1ac     PchSmiDispatcher:IoTrap.obj
+ 0004:000001c4       $unwind$IoTrapRegisterHelper 000000000000a1c4     PchSmiDispatcher:IoTrap.obj
+ 0004:000001dc       $unwind$IoTrapUnRegisterHelper 000000000000a1dc     PchSmiDispatcher:IoTrap.obj
+ 0004:000001f4       $unwind$IoTrapRegister     000000000000a1f4     PchSmiDispatcher:IoTrap.obj
+ 0004:000001f4       $unwind$IoTrapExRegister   000000000000a1f4     PchSmiDispatcher:IoTrap.obj
+ 0004:000001fc       $unwind$IoTrapControlPause 000000000000a1fc     PchSmiDispatcher:IoTrap.obj
+ 0004:00000218       $unwind$IoTrapControlResume 000000000000a218     PchSmiDispatcher:IoTrap.obj
+ 0004:00000234       $unwind$PchGpiSmiRegister  000000000000a234     PchSmiDispatcher:PchSmmGpi.obj
+ 0004:00000250       $unwind$PchGpiSmiUnRegister 000000000000a250     PchSmiDispatcher:PchSmmGpi.obj
+ 0004:0000025c       $unwind$PchEspiSlaveSetConfig 000000000000a25c     PeiDxeSmmEspiLib:EspiLib.obj
+ 0004:0000026c       $unwind$PchEspiSlaveChannelReset 000000000000a26c     PeiDxeSmmEspiLib:EspiLib.obj
+ 0004:00000284       $unwind$GpioGetPadAndSmiRegs 000000000000a284     PeiDxeSmmGpioPrivateLibVer2:GpioPrivateLib.obj
+ 0004:0000029c       $unwind$GpioWriteReg       000000000000a29c     PeiDxeSmmGpioLib:GpioLib.obj
+ 0004:000002a4       $unwind$EfiGetSystemConfigurationTable 000000000000a2a4     UefiLib:UefiLib.obj
+ 0004:000002ac       $unwind$S3BootScriptSaveMemWrite 000000000000a2ac     SmmS3BootScriptLibS3SmmSaveStateProtocol:S3BootScriptLibS3SaveStateProtocol.obj
+ 0004:000002ac       $unwind$GetCpuFamily       000000000000a2ac     PeiDxeSmmCpuPlatformLib:CpuPlatformLibrary.obj
+ 0004:000002b4       $unwind$EndPerformanceMeasurementEx 000000000000a2b4     SmmPerformanceLib:SmmPerformanceLib.obj
+ 0004:000002b4       $unwind$StartPerformanceMeasurementEx 000000000000a2b4     SmmPerformanceLib:SmmPerformanceLib.obj

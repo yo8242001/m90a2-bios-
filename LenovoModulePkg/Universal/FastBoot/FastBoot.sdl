@@ -1,0 +1,116 @@
+
+
+
+##
+## if it is fast boot, entry FastBootFlowList in BDS_CONTROL_FLOW.FastBootHook
+##
+
+TOKEN
+    Name  = "LEMFAST_BOOT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMFAST_BOOT_SUPPORT in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "LEMFAST_BOOT_DIR"
+End
+
+INFComponent
+    Name  = "LEMFastBootLib"
+    File  = "LEMFastBootLib.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "LEMAmiFastbootFlowStart,"
+    Parent  = "FastbootCheckBootFlow,"
+    InvokeOrder = AfterParent
+End
+#EIP586045 [Lenovo][USI][M90A-2] Add Fast Boot function >>+
+ELINK
+    Name  = "LemFastBootCheckHddpwdSetFlag,"
+    Parent  = "LEMAmiFastbootFlowStart,"
+    InvokeOrder = AfterParent
+End
+#EIP586045 [Lenovo][USI][M90A-2] Add Fast Boot function <<+
+ELINK
+    Name  = "LEMFastbootBeforeTseHandshake,"
+    Parent  = "FastbootTseHandshake,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "LEMAmiFastBootFail,"
+    Parent  = "ReturnNormalMode"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMFastBootLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+
+#EIP540594 Stop Fastboot by LEM Hotkey-S
+ELINK
+    Name  = "UINT8 FastBootHotkeyAbort ;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "{LEM FastBootHotkeyAbort }"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FastbootCheckLEMHotKey,"
+    Parent  = "FastBootCheckModeChangeList"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "FAST_BOOT_OEM_KEY_LIST"
+    Value  = "{{CHAR_CARRIAGE_RETURN,SCAN_NULL,0x00},{CHAR_NULL,SCAN_F1, 0x01},{CHAR_NULL,SCAN_F2, 0x02},{CHAR_NULL,SCAN_F4, 0x04},{CHAR_NULL,SCAN_F10, 0x0A},{CHAR_NULL,SCAN_F11, 0x0B},{CHAR_NULL,SCAN_F12, 0x0C}}"    
+    Help  = "(Key->Key.UnicodeChar , Key->Key.ScanCode ,ACTIVE_FLAG),ACTIVE_FLAG please refer struct LEM_HOTKEY_ACTIVE_FLAG, (Enter 0, F1 as 1, F2 as 2, F4 as 4, F10 0x0A, F11 as 0xB, F12as 0xC)"
+    TokenType = Expression
+    TargetH = Yes
+End
+#EIP540594 Stop Fastboot by LEM Hotkey-E
+
+ELINK
+    Name  = "FastbootCheckDMBMBootKey,"
+    Parent  = "FastBootCheckModeChangeList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMFastbootCheckPOSTError,"
+    Parent  = "FastbootTseHandshake,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "LemFastBootCheckRestoreExBootSequence,"
+    Parent  = "FastbootTseHandshake,"
+    InvokeOrder = BeforeParent
+End
+
+#GDBG+>>
+ELINK
+    Name  = "OemCheckNotAfterG3,"
+    Parent  = "FastbootCheckBootFlow,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "UINT8 LEMAfterG3;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "{LEM Check After G3}"
+    InvokeOrder = AfterParent
+End
+#GDBG+<<

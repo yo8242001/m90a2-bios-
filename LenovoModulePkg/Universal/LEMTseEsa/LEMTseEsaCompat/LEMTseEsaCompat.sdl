@@ -1,0 +1,156 @@
+TOKEN
+    Name  = "LEM_TSEESA_COMPAT_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AMITSE_SUPPORT" "=" "1"
+    Help  = "LEM Tse Esa Compat"
+End
+
+PATH
+    Name  = "LEM_TSEESA_COMPAT_DIR"
+End
+
+TOKEN
+    Name  = "LEM_TSE_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/LenovoTSELib.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/LemPswPrompt.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/PopupPassword.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "LEMSystemPasswordEncode,"
+    Parent  = "PasswordEncode,"
+    InvokeOrder = ReplaceParent
+End
+TOKEN
+    Name  = "OVERRIDE_PopupPasswordAuthenticate"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the PopupPasswordAuthenticate function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/LemNewFPProtocol.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "LenovoFPPromptProtocol,"
+    Parent  = "DrawQuietBootLogoHook,"
+    Priority  = 0
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/LenovoFPPromptProtocol.h"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/commonoem.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "LEMMapControlKeys,"
+    Parent  = "MapControlKeys,"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/stylecommon.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+TOKEN
+    Name  = "STYLE_OEM_PAGE_BORDER"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "STYLE_OEM_INITIALIZE_FRAME"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "STYLE_OEM_BEFORE_FRAME"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "STYLE_OEM_FRAME_TOKEN"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "STYLE_OEM_NAV_TOKEN"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/CommonHelper.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+TOKEN
+    Name  = "OVERRIDE_SetMessageBoxProgressType"
+    Value  = "1"
+    Help  = "set to 1 if OEM wants to override the SetMessageBoxProgressType function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/minisetupext.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "Enable_AMITSESETUP_AMISilentBoot,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/CommonLib.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSEESA_COMPAT_DIR)/SysMgmtPsw.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

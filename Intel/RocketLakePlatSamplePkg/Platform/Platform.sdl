@@ -1,0 +1,72 @@
+TOKEN
+    Name  = "Platform_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "SetupDataCachePei"
+#    File  = "SetupDataCache/Pei/SetupDataCachePei.inf"
+#    Package  = "RocketLakePlatSamplePkg"
+#    ModuleTypes  = "PEIM"
+#End
+
+# The value of Apriori_Index have to bigger than the value of NvramPei.
+#FFS_FILE
+#    Name  = "SetupDataCachePei"
+#    FD_AREA  = "FV_BB"
+#    INFComponent  = "RocketLakePlatSamplePkg.SetupDataCachePei"
+#    Apriori_Index  = "3"
+#End
+
+INFComponent
+    Name  = "SaveMemoryConfig"
+    File  = "SaveMemoryConfig/Dxe/SaveMemoryConfig.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PlatformSetup"
+    File  = "PlatformSetup/Dxe/PlatformSetup.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SaveTraceHubConfig"
+    File  = "SaveTraceHubConfig/Dxe/SaveTraceHubConfig.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SmbiosPlatformInfo"
+    File  = "SmbiosPlatformInfo/SmbiosPlatformInfo.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+    Name  = "PcdCapsuleEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+FFS_FILE
+    Name  = "SmbiosPlatformInfo"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakePlatSamplePkg.SmbiosPlatformInfo"
+    Index  = '"BEFORE" "SmbiosMisc"'
+End
+
+INFComponent
+    Name  = "PciHotPlug"
+    File  = "PciHotPlug/PciHotPlug.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End

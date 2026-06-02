@@ -1,0 +1,49 @@
+TOKEN
+	Name  = "ShadowINT15_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable ShadowINT15 support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "SHADOW_INT15_DIR"
+End
+
+ELINK
+    Name  = "$(SHADOW_INT15_DIR)\ShadowINT15.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ShadowINT15Proc"
+	Parent  = "CsmOemInterrupts"
+	ProcID  = 015h
+	SrcFile  = "$(SHADOW_INT15_DIR)\ShadowINT15.csm16"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+	Name  = "Shadow_SW_SMI_VALUE"
+	Value  = "0xE7"
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+ELINK
+    Name = "$(Shadow_SW_SMI_VALUE),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "SWSMI_Shadow"
+    File  = "SWSMI_Shadow.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

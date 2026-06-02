@@ -1,0 +1,54 @@
+TOKEN
+    Name  = "PchInit_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PchInit support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "PchInitDxeIcl"
+#    File  = "Dxe/PchInitDxeIcl.inf"
+#    Package  = "ClientOneSiliconPkg"
+#    ModuleTypes  = "DXE_DRIVER"
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+#End
+
+INFComponent
+    Name  = "PchInitDxeTgl"
+    File  = "Dxe/PchInitDxeTgl.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+#INFComponent
+#    Name  = "PchInitDxeFspIcl"
+#    File  = "Dxe/PchInitDxeFspIcl.inf"
+#    Package  = "ClientOneSiliconPkg"
+#    ModuleTypes  = "PEIM"
+#    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+#End
+
+INFComponent
+    Name  = "PchInitDxeFsp"
+    File  = "Dxe/PchInitDxeFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PchInitDxeFspTgl"
+    File  = "Dxe/PchInitDxeFspTgl.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PchLateInitSmm"
+    File  = "Smm/PchInitSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

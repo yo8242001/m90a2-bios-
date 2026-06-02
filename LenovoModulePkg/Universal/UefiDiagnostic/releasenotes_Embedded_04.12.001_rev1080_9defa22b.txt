@@ -1,0 +1,1116 @@
+Format			    Description					                                    Current Version
+Bootable		    Full version		                 	        				04.12.001	
+Embedded	        Same as bootable version without Data Disposal Tool	            04.12.001
+Light	            ~300kb; 4 modules only (CPU, Storage, Memory, Motherboard)      04.12.001
+Shellview	      	command-line version; does not have Data Disposal Tool	        04.12.001
+
+TYPE of Note
+
+FIX: Bug solved.
+CHG: Changing of feature
+ADD: New feature
+UPD: Improvement of feature
+
+These changes were made in the current version:
+Build v04.12.001 Bootable 
+
+FIX: [UEFI-436] - FIX: Device do not recognize media inside and cannot open tray.
+FIX: [UEFI-1290] - FIX: The app shows Key Test screen when the status was NOT APPLICABLE
+FIX: [UEFI-1828] - FIX: Touch Test Grid does not work properly on selected machines
+FIX: [UEFI-1950] - FIX: The USB Key Test shows the message "Unexpected behavior"
+FIX: [UEFI-2613] - FIX: When the user cancels WiFi test, application does not show QR Code, the tests are duplicated and the incorrect title
+FIX: [UEFI-2697] - FIX: The application do not deallocated the address when app is closed
+FIX: [UEFI-2844] - FIX: Buttons of screen do not work when the system has more than 10 modules
+FIX: [UEFI-2845] - FIX: It is not possible access the storage module for execute the tests and the system information it is blank
+FIX: [UEFI-2920] - FIX: The elapsed time is not update during the motherboard test
+FIX: [UEFI-2972] - FIX: The app hangs when the -lm or -lmt command are run
+FIX: [UEFI-3017] - FIX: Progress Storage Data Disposal is started, but after one hour of execution progress is reset
+FIT: [UEFI-3055] - FIX: The memory tests name are wrong in Shell version
+FIX: [UEFI-3060] - FIX: Random_Seek and Read_Compare test are without message on Diagnostics Result Log
+FIX: [UEFI-3061] - FIX: Application shows storage module (Emmc) but system information is blank in FIT-1822
+FIX: [UEFI-3064] - FIX: Screen is displayed with messed up buttons graphics
+FIX: [UEFI-3082] - FIX: Application hangs in Embedded and Light version when there's no navigation
+FIX: [UEFI-3086] - FIX: When the user cancels the MOST test, all tests are canceled
+FIX: [UEFI-3125] - FIX: When the user executes an unsupported command, the application prints incorrect information
+
+UPD: [UEFI-2541] - UPD: Improvement - Improve the sequence keys to exit the test
+UPD: [UEFI-2843] - UPD: Rename the "Storage Read Test" to "Device Read Test" on log file
+UPD: [UEFI-2929] - UPD: Improvement - Remove first progress from Linear Seek Test and Write Test on Optical module
+UPD: [UEFI-3065] - Update fan whitelist
+UPD: [UEFI-3072] - Battery lifespan message improvement
+UPD: [UEFI-3163] - Update About screen
+
+Build v04.12.000 Embedded
+
+FIX: [UEFI-1202] - FIX: Optical hangs when executing all tests on shell and text version
+FIX: [UEFI-2150] - FIX: The Run all cancels on Optical
+FIX: [UEFI-2789] - FIX: Execution time to NVMe Read Test is much longer time compared with Device Read Test
+FIX: [UEFI-2870] - FIX: Storage Read test is Not Applicable and NVMe Read Test is failing on Storage Quick test
+FIX: [UEFI-2876] - FIX: NVMe Read Test is Warning timeout
+FIX: [UEFI-2976] - FIX: NVMe_Read_Test is not applicable
+FIX: [UEFI-2977] - FIX: The Optical module is not displayed in the Embedded version
+FIX: [UEFI-3008] - FIX: USB test disappears when selecting only USB keyboard
+FIX: [UEFI-3010] - FIX: Log Message for Linear Read Test and add LBA information for Bad Block Test
+FIX: [UEFI-3011] - FIX: The progress is showing incorrect information after the execution on Storage Extended test
+FIX: [LCT-544] - UEFI 04.07.003 - Optical - System will hang up when running 'Linear Seek Test'.[ECR513837] 
+FIX: [LCT-603] - UEFI 04.10.000 - CPU- CPU current speed greater than real CPU max speed [ECR532286]
+FIX: [LCT-617] - UEFI 4.11.000 - Battery - cannot enter intobBattery module on ThinkPad L490 
+FIX: [LCT-621] - UEFI 4.12.000 - SMART info - SMART info page cannot use page up/down to navigate
+FIT: [LCT-623] - UEFI 4.12.000 - Storage - UEFI diags cannot obtain the whole firmware version value for WD and Toshiba HDD
+
+CHG: [UEFI-2898] - NVMe Support (Graphic)
+
+ADD: [UEFI-2846] - Implement ATA_NVMe SMART Info on a non-official shelview version
+ADD: [LCT-556] - UEFI 04.08.000 rev210– Optical module work abnormally when setting RAID in the BIOS.[ECR]
+
+UPD: [UEFI-2796] - Code Review on NVMeDataDIsposal Tool (line 192)
+UPD: [UEFI-2798] - Log Message Improvement For Storage Device Tests
+UPD: [UEFI-2825] - Study MOST commands
+UPD: [UEFI-2826] - Study Linear Seek Test Commands
+UPD: [UEFI-2860] - Update Fan support white list based on Lite whitelist
+CHG: [UEFI-2971] - Add Union Memory on UI list (LCT-602)
+
+Build v04.11.000 Embedded (Rev 250)
+
+FIX: [UEFI-2237] - FIX: Optane Read Test is NOT APPLICABLE for Optane with size around 420GB
+Fix: [UEFI-2485] - Fix: System Information - The Eth Physical Address information is duplicate
+FIX: [UEFI-2486] - FIX: Improve the touch navigation when press buttons with same localization on the different screens
+FIX: [UEFI-2616] - FIX: Incorrect elapsed time when month change occurs during test
+FIX: [UEFI-2629] - FIX: Total estimated time is minor that Elapsed time
+FIX: [UEFI-2634] - FIX: LCT-582: UEFI 04.10.000 - Storage - Micron 512GB&1TB SSD fail. [ECR]
+FIX: [UEFI-2642] - FIX: The information is cut on the System Information screen
+FIX: [UEFI-2654] - FIX: Bad Block Test and Bad Block Recovery progress block status not shown on shellview
+FIX: [UEFI-2676] - FIX: Optane Read Test
+FIX: [UEFI-2707] - FIX: Is not possible run the Storage tests and information about Storage is not displayed in System Information
+FIX: [UEFI-2777] - FIX: When user enables AHCI in BIOS the Device Read Test disappears on one of NVMes
+FIX: [UEFI-2778] - FIX: The application starts incorrect test when the mouse is removed
+FIX: [UEFI-2779] - FIX: The application starts incorrect test when the keyboard is removed
+FIX: [UEFI-2780] - FIX: Status test is NOT APPLICABLE when RST is enabled
+FIX: [UEFI-2783] - FIX: Battery module hangs after BIOS update
+FIX: [UEFI-2790] - FIX: The labels of the CPU test overwrite the executed tests when run Hierarchical Tests
+FIX: [UEFI-2794] - FIX: Is not possible to run the Bad Block Recovery test
+
+CHG: [UEFI-2538] - CHG: Western Digital changes
+
+ADD: [UEFI-2555] - New Test Cascade Lake
+ADD: [UEFI-2556] - New Test Ice Lake
+ADD: [UEFI-2559] - Intel Vroc Support
+ADD: [UEFI-2656] - ADD: Add RFID device to keyboard blacklist (LCT-589)
+
+UPD: [UEFI-2487] - Estimated Time Accuracy Improvement
+UPD: [UEFI-2619] - UPD: Improvement - Improve the touch navigation when press buttons with same localization on the different screens
+UPD: [UEFI-2620] - UPD: Memory system information improvements for marketing
+UPD: [UEFI-2624] - UPD: ShellView: Add -ver command in the help info
+UPD: [UEFI-2630] - UPD: Estimated Time Accuracy Improvement
+UPD: [UEFI-2670] - UPD: Hide memory channel mode when unknown
+UPD: [UEFI-2673] - UPD: Improvement on Memory test feedback
+UPD: [UEFI-2677] - UPD: Change Optane Read Test to NVMe Read Test
+UPD: [UEFI-2708] - UPD: Add keyboard test timeout
+
+
+Build v04.10.000 Embedded (Rev 233)
+
+FIX: [UEFI-2449] - Fix: LCT-558
+FIX: [UEFI-2450] - Fix: LCT-567
+FIX: [UEFI-2454] - Fix: LCT-574
+FIX: [UEFI-2455] - Fix: LCT-541
+FIX: [UEFI-1201] - Fix: When the user cancels all tests the status is Waiting and the app does not create log.
+FIX: [UEFI-1596] - Fix: Touch - The application shows a red pixel on Grid Test
+FIX: [UEFI-2156] - Fix: Storage - The bad block test shows incorrect status
+FIX: [UEFI-2401] - Fix: Tab Navigation is Interrupted on Run All Screen During Execution
+FIX: [UEFI-2406] - Fix: Run All - Hangs when the user cancels the test
+FIX: [UEFI-2448] - Fix: Smart Information - The design of attributes screen fails when does not have scroll bar
+FIX: [UEFI-2458] - Fix: Fingerprint - When Fingerprint is canceled, the Fingerprint test screen is still shown
+FIX: [UEFI-2483] - Fix: Smart Information - Incorrect popup when the user remove and insert the pendrive and try to Export
+FIX: [UEFI-2606] - Fix: Mouse / Keyboard - Incorrect status when the user disconnects the mouse / keyboard while running the mouse / keyboard test
+FIX: [UEFI-2607] - Fix: Run All - Navigation by arrows do not works correctly
+FIX: [UEFI-2424] - Fix: LCT-541
+FIX: [UEFI-2540] - Fix: Mouse - The application hangs when mouse is connected and disconnected
+
+CHG: [UEFI-2447] - CHG: Hide system information when the information is not provided by the vendor
+
+ADD: [UEFI-2437] - Investigation of TG optane hardware compatibility (LCT-568)
+ADD: [UEFI-2412] - Wifi Diagnostics
+ADD: [UEFI-2413] - Fingerprint Diagnostics
+
+UPD: [UEFI-2299] - Update CPU diagnostic to match with TS messages
+UPD: [UEFI-2331] - Investigate why data disposal does not erase the entire disk in some machines
+UPD: [UEFI-2377] - Investigate: Run All Full - Scrambled screen during Run All Full test (memory full test)
+UPD: [UEFI-2408] - Improvement: The buttons of scroll bar on System Information screen are lightly different
+UPD: [UEFI-2409] - Improvement: Popup Screen Navigation
+UPD: [UEFI-2438] - Improvement: The buttons of scroll bar on Run All screen are lightly different
+UPD: [UEFI-2481] - UEFI 04.09.000 rev229 – Performance is not good when after accessing MB and PCI module in system information module.
+UPD: [UEFI-2482] - Improvement: Focus on the Home button after clicking Export SMART Information button
+UPD: [UEFI-2539] - Motherboard log improvements
+
+Build v04.09.000 Embedded (Rev 227)
+
+ADD: [UEFI-2163] - New: UEFI Diagnostics Mouse / Touch navigation
+ADD: [UEFI-2164] - New: SSD Data Disposal
+CHG: [UEFI-1302] - Update: Change Test Item Order in Home Screen
+CHG: [UEFI-2200] - Change labels on new Run All screen from Not Found to N/A
+UPD: [UEFI-2330] - Update: Include Intel SSDPED Optane model on whitelist 
+UPD: [UEFI-2301] - Improvement: Run All - In modules that don't have scroll, when navigating by tab, the focus stays on the exit button
+UPD: [UEFI-2302] - Improvement: Run All - In the module that has scroll, when navigates by tab, the focus works crosswise and not circular
+UPD: [UEFI-2379] - Improvement: Focus on the Home button after clicking Save Log button
+UPD: [UEFI-2391] - Disable Mouse/Touch navigation for Embedded and Light versions
+
+Build v04.08.003 Embedded (Rev 225)
+
+CHG: [UEFI-2248] - New: Remove Optical module (v04.08.003)
+
+Build v04.08.002 Embedded (Rev 223)
+
+CHG: 04.08.002 - SMART Status column removal
+CHG: [UEFI-2170] - Change: Remove Most Test from Optical
+
+Build v04.08.000 Embedded (Rev 210)
+
+FIX: [UEFI-1338] - Fix: Keyboard - The keyboard module recognize a mouse as keyboard device
+FIX: [UEFI-1810] - Fix: The display name is not showed correctly on device screen
+FIX: [UEFI-1811] - Fix: The machine shows 0% for hours when executing Data Disposal
+FIX: [UEFI-1949] - Fix: Run All - Update Name button to Home(ESC)
+FIX: [UEFI-2116] - Fix: Run All - The focus is wrong for attended tests
+FIX: [UEFI-2101] - Fix: Run All - The elapsed time displayed is the same in all modules
+FIX: [UEFI-2103] - Fix: Run all - test progress indicator are not displayed
+FIX: [UEFI-2104] - Fix: Run all - The run all hangs when executing modules with scrollbar
+FIX: [UEFI-2152] - Fix: Run All - The failed status are not synchronized with failed counter
+FIX: [UEFI-1951] - Fix: Smart Tool - The focus order with Tab key is wrong
+FIX: [UEFI-1953] - Fix: The USB Key Test shows "Not Applicable" when the user cancels a Run all
+FIX: [UEFI-2122] - Fix: Hierarchical - The hierarchical hangs on keyboard/display
+FIX: [UEFI-2157] - Fix: System Info hangs
+FIX: [UEFI-2097] - Fix: UEFI 04.06.000 - Storage item is missing with RST mode enabled.[ECR507911]
+FIX: [UEFI-2096] - Fix: The Data Disposal shows a wrong estimated time after 20%
+FIX: [UEFI-2153] - Fix: The Run all hangs with only restrict option selected
+FIX: [UEFI-2154] - Fix: Storage - Estimated time less than executed time
+
+CHG: [UEFI-1956] - Change: Remove display itens for Data Disposal Tool and Bad Block Recovery
+
+ADD: [UEFI-1298] - New: Redesign run all execution screen (phase 1)
+ADD: [UEFI-2034] - New: Redesign run all execution screen (phase 2)
+ADD: [UEFI-1662] - New: Compare Lenovo UEFI Diagnostics with PC-Doctor DOS tool
+ADD: [UEFI-1946] - New: Log file name format
+ADD: [UEFI-1970] - New: Create Notice screen
+
+UPD: [UEFI-2023] - Improvement of HDD Disposal Performance
+UPD: [UEFI-2051] - Estimated Time Improvement
+UPD: [UEFI-2052] - Validate Estimated time improvement
+UPD: [UEFI-2053] - Group total sum of Warning and Canceled in Run all screen
+UPD: [UEFI-2056] - Update Estimated time - Storage TS
+
+Build v04.07.003 Embedded (Rev 190)
+
+FIX - [UEFI-2026] - UEFI 04.06.000 Rev145 - Bad block test always stay in 99% if storage is HDD 10TB.[ECR504590] 
+
+Build v04.07.002 Embedded (Rev 186)
+
+UPD - [UEFI-1989] - Update: Remove status column from SMART Information Tool
+
+Build v04.07.000 Embedded (Rev 175)
+
+ADD - New tests for Storage (Linear Read test)
+ADD - New: Add Time Test Counter
+ADD - Data Disposal Tool for HDD (Bootable version only)
+ADD - SMART Information
+
+UPD - [UEFI-1511] - Update: Change Execution Screen to support and display remaining time
+UPD - [UEFI-1574] - Improvement: Create Fail message for Keyboard
+UPD - [UEFI-1659] - Improvement: Add Fail message on Video Card tests
+UPD - [UEFI-1675] - Improvement: Unify bootable and embedded versions' names as Lenovo Diagnostic UEFI
+UPD - [UEFI-1756] - Extend "ResultCode" with 2 more digits for Executed tests, and 2 more digits for Failed tests
+UPD - [UEFI-1793] - Update on Fan Whitelist and RPM range
+
+FIX - [UEFI-1627] - UEFI 4.04.001 - Optane - Optane read failed when Storage controller = RST with Optane
+FIX - [UEFI-1809] - UEFI 04.06.000 Rev151 - X1 ablet USB Keyboard cannot be tested on 4.06 but can be tested on 4.05.
+FIX - [UEFI-1829] - Fix: Run All - The Exit button does not work when is selected in "Run All Select Diagnostics Types" Screen
+FIX - [UEFI-1941] - Fix: The Data Disposal hangs on Save Log Screen
+FIX - [UEFI-1709] - Fix: RAID BBU struct initialization
+FIX - [UEFI-1718] - LCT-516 UEFI 04.06.000.151 - MOUSE - PS/2 mouse could not detect user's action on X1 tablet 3rd
+FIX - [UEFI-1719] - LCT-512 - UEFI 04.06.000 - KB - KB test cannot exit with ESC or F3
+FIX - [UEFI-1720] - LCT-513 - UEFI 04.06.000 - KB - Ctrl, Alt, Shift, CapsLk could not test as requirement.
+FIX - [UEFI-1722] - LCT-520 - UEFI 04.06.000 Rev151 - X1 ablet USB Keyboard cannot be tested on 4.06 but can be tested on 4.05..
+FIX - LCT-493 - UEFI 4.05.000.116 - help - no help could be found for command 'ldiagshell.efi '
+FIX - LCT-495 - UEFI 04.05.000 Rev116 - Keyboard - Result is warning when manufacture is not retrieved.
+
+Build v04.06.000 Embedded (Rev 151)
+
+ADD - [UEFI-1070] - QR code generation
+ADD - [UEFI-1179] - Eject ODD tray when finish tests
+ADD - [UEFI-1287] - Add MAC Address in "Machine" System Information
+ADD - [UEFI-1313] - FAN - Create a message to Status fail
+ADD - [UEFI-1378] - Touch Grid Test Screen
+ADD - [UEFI-1381] - Mouse Test Screen
+ADD - [UEFI-1489] - Add Virtual Keyboard disabling
+ADD - [UEFI-1499] - Create 04.06.000 Embedded version (less than 300K)
+
+UPD - [UEFI-1068] - Support for more Fan devices
+UPD - [UEFI-1180] - Add 2 new fields in Memory System Information
+
+FIX - [UEFI-853] - UEFI 03.12.003 Shell version- Video Card- Video card test will be failed on ThinkPad X140E/E145 everytime.
+FIX - [UEFI-1323] - Motherboard - The app shows the USB speed 0 in log file
+FIX - [UEFI-1329] - Memory - The MESSAGE TESTED_SIZE is wrong on Run All canceled
+FIX - [UEFI-1337] - Motherboard - The RTC Test fails and never cancels
+FIX - [UEFI-1338] - Keyboard - The keyboard module recognize a mouse as keyboard device
+FIX - [UEFI-1555] - Mouse\Keyboard - The test screen changes to other device when the connection failed
+FIX - [UEFI-1559] - Mouse - All devices are responding during Mouse Test
+FIX - [UEFI-1560] - Mouse - Scrolling is detected in only one system
+FIX - [UEFI-1561] - Run All - The applicaton hangs when the user does not select the option extended
+FIX - [UEFI-1564] - Mouse - The scroll is inverted
+FIX - [UEFI-1598] - Mouse - The application hangs when the user runs the Reset Test
+FIX - [UEFI-1622] - Touch device is identified as a Mouse device
+FIX - [UEFI-1623] - Touchpad does not work properly
+FIX - [UEFI-1494] - UEFI 4.05.000 - Keyboard - Psc key could not be highlight druing test
+
+Build v04.05.000 (Rev 116)
+
+ADD - [UEFI-450] - New: diagnostic log with "config.ini" information
+ADD - [UEFI-979] - Keyboard System Information
+ADD - [UEFI-1111] - Keyboard Diagnostic inside Run All and Hierarchical diagnostic
+ADD - [UEFI-1189] - Add Sound/Color notice for Shellview version
+ADD - [UEFI-1277] - ShellView - Add message for status "Not applicable" in Drive Self Test
+ADD - [UEFI-1190] - Create message for devices \ tool not found
+
+UPD - [UEFI-1253] - Update: Keep application binary size under 300KB
+
+FIX - [UEFI-413] - Fix: User Interface - The pagination does not work using keyboard
+FIX - [UEFI-500] - Fix: Storage - The Target Read Test fails when runs alone
+FIX - [UEFI-573] - Fix: Optical - Intermittent hangs on device load
+FIX - [UEFI-596] - Fix: Run All - The Memory tests fail and Block Move Test hangs
+FIX - [UEFI-598] - Fix: User Interface - Storage - The app shows a blank screen before shows the device selection screen
+FIX - [UEFI-600] - Fix: User Interface - ViewLogScreen - The screen is not being properly rendered
+FIX - [UEFI-682] - Fix: User Interface - The diag execution screen is drawing the default screen before loading current screen information
+FIX - [UEFI-738] - Fix: STORAGE - The SMART Short Self-Test and Drive Self-Test FAILS on the second execution
+FIX - [UEFI-919] - Fix: Result Log - The application shows two blank space on diagnostic name
+FIX - [UEFI-952] - UEFI 04.04.000 - Storage - The application gets NOT APPLICABLE on some Storage tests when executing Run All Quick
+FIX - [UEFI-1092] - Fix: UEFI 04.04.000 - View Log Screen - The application hangs when the user stresses the scroll
+FIX - [UEFI-1093] - Fix: Memory - The Memory Changes to Failed Status and Hangs on Extended Test
+FIX - [UEFI-1094] - Fix: Home - The app starts and goes to Memory Module without user interaction
+FIX - [UEFI-1273] - UEFI 4.04.001 - Hardware Diagnostic Events - Hardware Diagnostic Events should be hidden on P310/P320/P330 [ECR]
+
+
+Build v04.04.000
+
+ADD - System Information Export
+ADD - Add new button to generate file export
+ADD - Create Export System Information Mechanism
+ADD - Implement Resize Function
+
+FIX - some AMD systems crash and don't boot anymore after 'RunAll' feature of UEFI Ldiag
+FIX - Bad Block Recovery / Storage - The bad block test has timeout on Run all Execution
+FIX - OPTICAL - Write test should be hidden when connect to the DVD-ROM
+FIX - The app crashes when the left key is press on information test Pop-up
+FIX - STORAGE - NVMe tests are Not Applicable on ThinkStation P520.
+FIX - The system crashes on loading
+FIX - UEFI 04.04.000 - Storage - The application gets extremely slow after executing the target read test
+FIX - UEFI4.00.001.132 - Optane - Optane's name doesn't show correctlly in storage test list.
+FIX - Random Seek and Funnel Seek tests are failing when Optane is enable
+FIX - Target Read test fails on the first execution and results differently on the next ones
+FIX - UEFI 04.00.001 Rev 132 -CPU- CPU Quick test will be "CANCELED" on A815.[ECR]
+FIX - UEFI 04.00.001 - view log - Diags can’t save the log after test finish on whisklake platform.
+FIX - Application hangs when USB is removed during export
+FIX - Application Hangs When USB Is FULL or Protected When Exporting System Information
+FIX - UEFI 04.04.000 - Display Hierarchical - The log shows the title CPU Hierarchical for Display execution
+FIX - UEFI 04.04.000 - Storage - Execution screen hangs on storage test
+
+UPD - support UDK 2017
+UPD - Adjust screen size on application
+UPD - DISPLAY - Implement validation for EDID structures for detector and helper
+
+
+
+Build v04.03.000
+
+ADD - New: "Bad Block Recovery" tool + "Bad Block Check" test (Storage module)
+ADD - New: "Result Code" and "Final Result Code" for Bad Block Recovery tool
+ADD - New: Not Applicable messages for Motherboard diagnostic
+
+UPD - Make RBS tool as a Storage test (Scan for Errors Test)
+
+FIX - STORAGE: The SMART Short Self-Test progress displays "-50%"
+FIX - Optical: The app hangs with 2 optical devices
+FIX - UEFI 04.03.000 - The warning status should be Yellow
+FIX - PCIe: The Status Test always returns "Not applicable"
+FIX - UEFI 04.03.000 - The progress test is displaying in the wrong place on the execution screen
+FIX - Crashes when there is no bad block but tries to select it
+
+CHG - Replace text 'sector' by 'block'
+CHG - Rename field "Speed" to "Maximum Speed" and add the "Current Speed" field
+
+
+Build v04.02.000
+
+ADD - New: CPU Cache test (part 1)
+
+FIX - UEFI 04.01.000 Rev 35 - CPU -cpu test always failed on IdeaPad E4430A
+FIX - UEFI 04.02.000 - Motherboard - The PCI/PCIe Test always returns "Not applicable" in Basie system
+FIX - Update string allocation for Storage Test information message
+FIX - Pcie Status Test is NOT APPLICABL
+
+
+Build v04.01.000
+
+ADD - Develop NVMe SMART Temperature Test
+ADD - Implement Super IO screen
+ADD - Retrieve SMART Data
+ADD - Implement Hierarchical Setup
+
+FIX - UEFI 04.00.001 – BATTERY – The application doesn't skip the line after the display name
+FIX - Home Screen - Arrow Navigation is wrong after cancel exit popup
+FIX - UEFI 04.00.001 - Log file - In log file does not skip the line between the diagnostics
+FIX - [Deprecated] - The Super Io On System information is not adjusted on screen
+FIX - UEFI 04.00.001 - Optical - The optical module appears with blank screen
+FIX - UEFI 04.00.001 - Log screen - The warning messages are cut on log screen
+FIX - UEFI 04.01.000 - HIERARCHICAL - The Hierarchical sequence it is wrong on executions with two devices
+FIX - STORAGE 04.01.000 - The NVMe Tests do not cancel and the app hangs
+FIX - UEFI 04.01.000 - Hierarchical - The app does not show the same failed test during the retest
+FIX - UEFI 04.01.000 - View Log - The app hangs when the user press "ESC" after view log
+
+Build v04.00.001
+
+FIX - UEFI 04.00.00 – Optical – The selection screen hangs
+FIX - UEFI 04.00.000 - Exit - The app hangs on Exit Application
+FIX - UEFI 04.00.000 - CPU - CPU Stress Test is hanging
+FIX - UEFI 04.00.000 - Memory - The bit fade test executes with the double of time
+FIX - UEFI 04.00.000 - Footer - The arrows are not showing correctly
+FIX - Device name is being cut on selection screen
+FIX - UEFI 04.00.000 - Storage - The name of the storage device is cut on pop-up
+FIX - UEFI 04.00.000 - General - On selected on selection screen some keys are identified as "Tab"
+FIX - UEFI 04.00.000 - On run all after the error popup, all options are selected on selection screen
+FIX - UEFI 04.00.01 – GENERAL – The application hangs
+FIX - UEFI 04.00.01 – HOME – The focus doesn't return to "OK" button
+FIX - View Log - Memory - Incorrect character being displayed
+FIX - Run All - Diagnostic Result Log - Invalid labels at the end of the Diagnostic Result Log screen
+FIX - Run All - Diagnostics Type - Popup is missing
+FIX - Log Saving- Back Button - Correct "Exit" label to "Back" when using two pen drives
+FIX - Application does not save the log at the first time
+FIX - UEFI 4.01.000 Rev 127 - STORAGE - number of logical sectors are in conformity with real value in UEFI Diags
+FIX - UEFI 4.01.000 Rev 127 - STORAGE - SSD manufacture information cannot be displayed correctly in UDI
+FIX - Home Screen - Arrow Navigation is wrong after cancel exit popup
+FIX - Modules' suite options do not follow a pattern
+FIX - Optical Test is causing the Run all test to finish with CANCELED status
+
+UPD - Redesign Loading Screen
+UPD - Redesign Popup
+UPD - Redesign Home Screen
+UPD - Redesign Run Diagnostics
+UPD - Redesign System Information
+UPD - Redesign View Log
+UPD - Redesign Selection Screen
+UPD - Create WordWrap feature
+UPD - Create Navigation by Arrows
+UPD - Create Scroll Component
+
+Build v04.00.000
+
+ADD - Create Select Diags Screen
+ADD - Create Select Tests Screen
+ADD - Create Select Devices Screen
+ADD - Create ATAPassThruProtocolHelperLib
+ADD - Create SCSIPassThruProtocolHelperLib
+ADD - Create ATADetector
+ADD - Implement Diagnostics for ATA - FunnelSeek
+ADD - Implement Diagnostics for ATA - Smart Status / Random Seek
+ADD - SSD Detector
+ADD - Diag Manager for SSD
+ADD - Implement Smart Short Self-Test
+ADD - Implement Diagnostics for ATA - Target Read
+ADD - NVMe Detector
+ADD - NVMe Diagnostics
+ADD - Optane Devices
+ADD - Implement Diagnostics for ATA - Smart Drive Self Test
+ADD - Implement Diagnostics for ATA - Add log messages
+ADD - Optane Diagnostics
+ADD - Add UID in all migrated tests (Fan, Memory, Video Card)
+ADD - Implement Diagnostics for ATA - Fix execution for multiple devices
+ADD - Use test UID's as index to generate result code
+ADD - OUI Implementation
+ADD - Migrate Status Test
+ADD - Migrate Slot Test
+ADD - Migrate Link Test
+ADD - Migrate Advanced Error Test
+ADD - Migrate Battery Backup Unit Test - Only for shellview
+ADD - Migrate Enclosure Status Test - Only for shellview
+ADD - Create DiagExecutionScreenRaid
+ADD - Add "Supported Features" information
+ADD - Implement EdidProtocolHelperLib
+ADD - Create Exit Home Screen Popup
+ADD - Create DeviceSelectionScreen using SelectionScreenDesignAutoGen
+ADD - Create DiagSuiteSelectionScreen using SelectionScreenDesignAutoGen
+ADD - Create RunAllOptionsScreen using SelectionScreenDesignAutoGen
+ADD - Create TestSelectionScreen using SelectionScreenDesignAutoGen
+ADD - Create SelectionScreenRenderer
+ADD - Display Device
+ADD - Solid color test (All colors) + Display in DiagManager
+ADD - Focus vesa test
+ADD - Combination test
+ADD - Luminance vesa test
+ADD - Geometry vesa test
+ADD - Create choose modal
+ADD - Create few options modal
+ADD - Popup for Display's Tests
+ADD - Adapt DiagExecutionScreen for Display Diagnostics
+ADD - Refactor File Manager Library
+ADD - Create Main Screen
+ADD - Create Select Screens
+ADD - Create Execution Screen
+ADD - Create System Information Screen
+ADD - Create View Log Screen
+ADD - Create Save Log Screen
+ADD - Create Select Run All Screen
+ADD - Create Run All Execution Screen
+ADD - Implement Diag Logger Library
+ADD - Implement Diag Result Library
+ADD - Add result code to test execution
+ADD - Use callbacks to generate log in test execution scree
+ADD - Create multiple Setups for calling the DiagRunnerLib only once.
+ADD - Add final result code to test execution
+ADD - Hide all "Unknown" fields
+ADD - Add IsSupported validation for DiagRunnerLib
+ADD - Create pop up to confirmation messages
+ADD - Create Popup for success/error message on saving log
+
+FIX - UEFI 04.00.000 - Memory - The test log is not being displayed on the screen
+FIX - UEFI 04.00.000 - Memory - App displays corrupted characters on selection of extended tests and on execution log
+FIX - UEFI 04.00.000 - Memory - App executes test Block Move after cancel tests execution
+FIX - UEFI 04.00.000 - Some keyboard keys do actions not expected
+FIX - UEFI 04.00.000 - Memory - Canceled tests doesn't follow a pattern
+FIX - The Result Code contains special characters
+FIX - UEFI 04.00.000 - Memory - Unable to cancel tests execution
+FIX - UEFI 04.00.000 - Run All - The option to return to menu isn't display after finish Run All on extended mode
+FIX - UEFI 04.00.000 - Run All - Application doesn't display option to return to the main menu after executes or cancel memory quick test
+FIX - UEFI 04.00.000 - Run All - The tests are duplicated on Run All extended
+FIX - UEFI 04.00.000 - Run All - Application hangs when canceling execution on Run All option
+FIX - UEFI 04.00.000 - CPU - The 3DNow test hangs the application
+FIX - Video Card Log is out of patter
+FIX - The video card tests are not executed
+FIX - Uptade the RBS with warning messages
+FIX - All Modules - The system information header is out of pattern
+FIX - UEFI 04.00.000 - Storage - The UEFI hangs in execution on systems with two storages
+FIX - UEFI 04.00.000 - Storage - The application menu crashes
+FIX - UEFI 04.00.000 - The UEFI hangs in execution on systems with two CPUs
+FIX - UEFI 04.00.000 - The UEFI shows a null string on CPU selection devices screen
+FIX - 04.00.000 – STORAGE – The application shows the option Storage when the machine doesn’t have protocol
+FIX - UEFI 04.00.000 - Storage - The tests Random and Funnel Seek test are failing in text version
+FIX - UEFI 04.00.000 - STORAGE - Some tokens display Unknown on NVMe system
+FIX - UEFI 04.00.000 - Storage - The Target Read test is displaying the status "Not applicable" for Ivy Bridge chipset
+FIX - UEFI 04.00.000 – STORAGE – The application displays “Unknown” on System Information and Log
+FIX - UEFI 04.00.000 - Log Screen/File - The application version is invalid
+FIX - UEFI 04.00.000 - Storage - The app shows bad characters in log screen
+FIX - UEFI 04.00.000 - PCI - The Resource quantity is wrong on PCI Device Information
+FIX - UEFI 04.00.000 - PCI - The offboard_device is not correct
+FIX - UEFI 04.00.000 - STORAGE - The UDI field is wrong
+FIX - UEFI 04.00.000 - STORAGE - eMMC Log is out of pattern
+FIX - UEFI 04.00.000 - STORAGE - NVMe Log is out of pattern
+FIX - UEFI 04.00.000 - STORAGE - The Storage Read Test it is very slow
+FIX - UEFI 04.00.000 - The PCIe is displayed on menu and system info without protocol
+FIX - UEFI 04.00.000 - Memory - The app duplicates in memory execution and log screen
+FIX - UEFI 04.00.000 - Storage - The result code is wrong
+FIX - UEFI 04.00.000 - Menu - The app shows Super IO System Events on menu
+FIX - UEFI 04.00.000 - OPTICAL - The system prompts the user to change the media after the canceled tests
+FIX - UEFI 04.00.000 - STORAGE - Remove Ata test verification
+FIX - UEFI 04.00.000 - OPTICAL - The Write test token is wrong
+FIX - UEFI 04.00.000 - Home - Correct the resolution of Home Screen for Basie/D30/Barkley
+FIX - UEFI 04.00.000 - OPTICAL - The system does not run Optical tests
+FIX - UEFI 04.00.000 - Screen - The application is very slow to respond the commands
+FIX - UEFI 04.00.000 - Screen - The application shows a black screen when calling any modules or tools and it hangs to exit the application
+FIX - UEFI 04.00.000 - Storage - The application displays the tests as Failed instead of Cancelled
+FIX - UEFI 04.00.000 – STORAGE – “Short self test” and “Drive self test” fail randomly
+FIX - UEFI 04.00.000 - FAN - The CPU_FAN_SPEED token always show the value 0.
+FIX - UEFI 04.00.000 - Memory - The system restarts during the execution of some tests
+FIX - UEFI 04.00.000 - Storage - It's missing a error message in log
+FIX - UEFI 04.00.000 - Menu - The app shows VideoCard on menu and System Information
+FIX - UEFI 04.00.000 - Exit Popup - The app hangs on Exit Home Screen Popup confirmation
+FIX - UEFI 04.00.000 - System Information - The highlight does not select the correct information in menu when the number option is used.
+FIX - UEFI 04.00.000 - System Information - The system information shows all modules and after while refreshing the screen with supported modules.
+FIX - UEFI 04.00.000 – GENERAL – Bad characters in header
+FIX - UEFI 04.00.000 - System Information - Some labels are bigger than space available to show it up
+FIX - UEFI 04.00.000 – System Information – Storage information is out of pattern
+FIX - UEFI 04.00.000 - Storage log - The token Standard_revision is different from the system information
+FIX - UEFI 04.00.000 - MEMORY - On 32 bits systems the test results are FAILED
+FIX - UEFI 04.00.000 - Motherboard - The USB is not recognized when plugging on test screen
+FIX - UEFI 04.00.000 - BATTERY - The log is out of standard.
+FIX - UEFI 04.00.000 – STORAGE – The module Storage is not display after relaunch the system
+FIX - UEFI 04.00.000 – GENERAL – Clean the screen when exiting the application
+FIX - UEFI 04.00.000 – STORAGE – Is not possible to start the application
+FIX - UEFI 04.00.000 – Display – The display module is not shown on System information or Home with mini DVI DisplayPort.
+FIX - UEFI 04.00.000 - Home - The app hangs with the user using F12 to boot
+FIX - UEFI 04.00.000 – GENERAL– The application hangs when the user press Esc
+FIX - UEFI 04.00.000 – Display – The display hangs when pressing "Enter"
+FIX - UEFI 04.00.000 - Memory - During the execution of some tests the progress stopped
+FIX - UEFI 04.00.000 - Memory - During the execution of some tests the screen changes the graphic events
+FIX - UEFI 04.00.000 - Optical - The execution screen does not show the tests
+FIX - UEFI 04.00.000 - Memory - The memory view log does not show the 2nd memory
+FIX - UEFI 04.00.000 - BATTERY - The System hangs on Select Tests Screen
+FIX - UEFI 04.00.000 - Log - With two pen drives to save the log the app shows a smudged screen
+FIX - UEFI 04.00.000 - Log - The app shows a wrong message for protected pen drive
+FIX - UEFI 04.00.000 - MOTHERBOARD - The RTC test fails
+FIX - UEFI 04.00.000 – General – The focus must be Red color
+FIX - UEFI 04.00.000 – STORAGE– The application displays storages that not exists
+FIX - UEFI 04.00.000 - Log Screen - On systems 32 bits the test time is wrong
+FIX - UEFI 04.00.000 – GENERAL – The log screen are displayed quickly and back to the Home screen
+FIX - UEFI 04.00.000 - The app hangs during the execution on system D30
+FIX - UEFI 04.00.000 – OPTICAL– The application hangs when the Optical module is selected
+FIX - UEFI 04.00.000 - ALL MODULES - The tests does not run when the system is connected to energy
+FIX - UEFI 04.00.000 – OPTICAL – The application displays an error message on execution tests
+FIX - UEFI 04.00.000 - DISPLAY - The messages are wrong
+FIX - UEFI 04.00.000 - DISPLAY - Incorrect value to DISPLAY at "Select Algorithm" screen
+FIX - UEFI 04.00.000 – GENERAL – The app saves the log rather then back to Home screen
+FIX - UEFI 04.00.000 - Run all - The app hangs during the execution on run all
+FIX - UEFI 04.00.000 - Execution Screen - The app exits when press "esc" to back home
+FIX - UEFI 04.00.000 - Run all - The app hangs after the execution on run all
+FIX - UEFI 04.00.000 – STORAGE – The application does not display the storage name correctly
+FIX - UEFI 04.00.000 – RAID – After run the raid tests for sometimes, the app hangs.
+FIX - UEFI 04.00.000 - OPTICAL - The system does not display error message
+FIX - UEFI 04.00.000 - Storage - The funnel seek test does not cancel
+FIX - UEFI 04.00.000 - CPU - The app hangs during the execution of CPU Extended Test
+FIX - UEFI 03.10.001 rev89 - - UEFI Diags can’t boot when setting “Option ROM execution order--- Video = UEFI” in BIOS on special BIOS version[ECR]
+FIX - UEFI 3.11.000 rev102 - navigation - UEFI Diagnostics can not navigate each module with all mouse, touchpad, TrackPoint at a same time
+FIX - UEFI debug version - It took 15 mins to enter UEFI Diags after pressing F10. [ECR]
+FIX - UEFI 3.12.001 - UEFI Diags will stay black screen for 3 minutes after enter F10 diagnostics when "OS Optimized Defaults"=enabled
+FIX - UEFI 3.12.001.143 - System will hang up when pressing esc to exit after running RAID test on SAS card configuration.[ECR464734]
+FIX - UEFI 03.12.000 - The number of threads was not consistent with cores number in F10 Lenovo Diagnostics.[ECR467404]
+FIX - UEFI 3.12.002 rev149 - Storage temperature is Not Applicable.
+FIX - UEFI 03.12.002 - Shell View - Optical - Wrong message when the user executes read tests with blank media
+FIX - UEFI 04.00.000 - Motherboard - The RTC test fails in tablet Basie
+FIX - UEFI 04.00.00 – GENERAL – Bad characters to memory information.
+
+UPD - Update messages from Optical device tests execution
+UPD - Adapt memory callbacks
+UPD - Remove "Close Results Button" from View Log Screen
+UPD - Change "Back" Button to "Home"
+UPD - Remove graphic references from application
+UPD - Remove static initialization
+UPD - Evaluate OUI list
+UPD - Remove images from compilation
+UPD - Set appropriate name for application
+UPD - Adjust the names of shortcuts
+
+Build v03.12.003
+
+FIX - Missing Optane tests on Storage requirement
+FIX - Optane Health Test - Cancelled status on AHCI controller mode
+FIX - UEFI 3.12.002 rev149 - Storage - Optane Health Test result is always CANCELLED when storage controller mode is AHCI mode . [ECR]
+FIX - Update read tests available for Optical device
+
+Build v03.12.002
+
+FIX - UEFI 03.12.002 - The system shows "Unknown" on Device Information Pop-up
+FIX - UEFI 3.10.001 ver89 -[ECR424929]- [Jordan_SIT_Diag]:Optical drive can not be detected in Lenovo Diag when ODD connected to SATA Controller Port SATA8 or SATA9 if any HDD connected to LSI card.
+FIX - UEFI 3.12.001.143 - Run All - Storage test will not be excused by Run All test in UEFI 3.12.001.143
+FIX - UEFI 03.12.001 - UEFI Diags hangs up on black screen when pressing F10 several times.[ECR]
+FIX - UEFI 03.12.001: Optane memory - Some storage test failed in InROM diag test when Intel Optane is enabled.[ECR451148]
+FIX - Remove "Unknown" fields from System Information
+FIX - Remove "Unknown" fields from Device Information Pop-up
+FIX - Change device label from "Unknown" to "eMMC Device"
+
+Build v03.12.001
+
+FIX - The graphic version is showing wrong modules on 32 bit
+FIX - UEFI 3.10.001 ver89 -[ECR424929]- [Jordan_SIT_Diag]:Optical drive can not be detected in Lenovo Diag when ODD connected to SATA Controller Port SATA8 or SATA9 if any HDD connected to LSI card.
+FIX - Battery - The temperature warning message is on Failed tests
+FIX - Storage - the connected Sata on the LSI is being displayed on the Run All as Storage device
+FIX - Storage - Storage device icon information is wrong
+
+UPD - Update the order of the tests in the Result Code spreadsheet
+
+Build v03.12.000
+
+ADD - Make Windu and Walter 2 work with optane
+ADD - Create Optane Device in DeviceLib new structure
+ADD - Implement function to get device information that will be used on log
+ADD - Identify optane devices among other storage devices
+ADD - Apply sub type filter "Optane" in all references of other sub types
+ADD - Identify Optane device through NVMe Pass Thru
+ADD - Battery Diags
+ADD - Enable Battery Diagnostics on ShellView
+ADD - Integrate UDK2015 with Libc migration to Battery branch
+ADD - Integrate algorithm to Capacity Test
+ADD - Integrate algorithm to Temperature Test
+ADD - Integrate algorithm to Lifespan mode Test
+ADD - Validate Result Code for Battery diagnostic
+ADD - Integrate battery device
+ADD - Create Battery diagnostic structure
+ADD - Create Optane Device
+ADD - Create storage sub type "Optane"
+ADD - Create Device Read Test for Optane
+ADD - Add log messages into battery algorithms
+
+UPD - Change CHARGING_STATUS to CHARGING_STATE token
+UPD - Increment Final Resultcode version
+UPD - Remove Battery Diag from 32-bit version
+UPD - Update result code spreadsheet
+
+FIX - UEFI 03.12.000 - Battery - The Device Info duplicates on log
+FIX - ShellView 03.12.000 – All – When executing the command line "-lm", the application hangs
+FIX - ShellView 03.12.000 – All – When executing the command line "-lmt BA", the application hangs
+FIX - UEFI 03.12.000 - Battery - The command "Ldiagshell.efi - ldd BA" hangs the system
+FIX - UEFI Diags 02.09.08: MOST is NA for ODD PLDS DH-16AFSH on ThinkStation P910
+FIX - MFG issue: ThinkCentre M910z hangs up at a random ODD test of HLDS GUD0N
+FIX - UEFI 03.11.000 - Raid - The log is out of Pattern
+FIX - UEFI 3.2 - CPU - The system not displays the Result Code of the results of all test executions
+FIX - Optane and NVMe showing same information on list HD devices
+FIX - Update the CHARGING_STATUS description
+FIX - UEFI 03.12.00 - RBS - The application shows a wrong message in the execution with Optane
+
+Build v03.11.001
+---------------------
+
+UPD - Create LdiagShell.efi -ver command
+UPD - ShellView 03.11.001 – Log– The log version is 03.11.000 instead 03.11.001
+
+FIX - ECR422471: "Smart short self-test" hang up at code "25" with SATA SSD/HDD connect to SAS card.
+FIX - UEFI-CPU Extend test-System will hang when run CPU Extended test in Lenovo Diagnostics 3.x[ECR]
+FIX - UEFI-Storage test-UUT hang up at the "Progress of current test - 0%" if running Storge->Smart short self-test (Diag ver:03.08.000) with SATA HDD connected to LSI SAS Card.[ECR]
+FIX - UEFI-Can not enter UEFI Diagnostics when "OS Optimized Defaults"=enabled[ECR]
+FIX - UEFI 03.11.000 - Storage test hangs up when SAS/SATA HDD is connected to SAS card.
+FIX - UEFI 3.10.001 ver89 -[ECR414787]- [Jordan&Magic_SDV_BIOS]- can not enter F10 diagnostics when "OS Optimized Defaults"=enabled
+FIX - ShellView 03.11.000 – Log – There is a wrong token for cache - L3 for AMD system
+FIX - ShellView 03.11.000 – CPU – The Log file is out of pattern when there is two devices
+FIX - UEFI 03.11.000 - Memory Type show "Unknown" in System Information. [ECR443835]
+FIX - ShellView 03.11.000 – all – The Log file is out of pattern when there is two devices
+
+Build v03.11.000
+---------------------
+
+ADD - LSI Support
+ADD - Support to parameter MAKE_USB_UNATTENDED in shell view version
+
+FIX - UEFI 03.11.000 - Recover Bad Sector - Exec_t all all executes devices not supported
+FIX - UEFI 03.11.000 - Storage - Log shows <null string>: text (More than one HDD)
+FIX - UEFI 03.10.001 - RBS - When using any config.ini parameter set to 0, end sector is -1
+FIX - ShellView 03.11.000 – Motherboard - The MAKE_USB_UNATTENDED is not appearing on Log file
+FIX - ECR426934:PS/2 Mouse can't work in F10 Lenovo diagnostics interface.
+FIX - ECR423194: Total physical memory only shows 524GB in Lenovo Diagnostic when install 64GB*16 (1TB) memory in system.
+FIX - ECR422581: "Write test" of HL-DT-ST DVDRAM GUE0N failed with DVD+RW or DVD-R on Lenovo Diagnostics 3.8.000
+FIX - UEFI 03.07.00 Rev 35: <Write test> is failed for HL-DT-ST DVD-RAM GHC0N with CD-RW disc on ThinkStation P700
+FIX - UEFI 3.4.0 – System Information –When you hold the button UP clicked from PCI-e to System, the screen hangs.
+
+
+Build v03.10.001
+---------------------
+FIX - 'Random seek test' of Seagate ST2000LM007-1R8174 is FAIL in UEFI Diags 3.8.0
+
+Build v03.10.000
+---------------------
+ADD - Add support to USB 3.0 on Motherboard USB Test 
+ADD - Enable USB tests for Shellview
+ADD - NVME Support
+
+UPD - Change UDK from 2014.SP1 to 2015
+
+FIX - ShellView 03.10.00 – Motherboard - The config.ini with invalid MotherBoard parameters is Passing
+FIX - ShellView 03.10.00 – MOTHERBOARD – The application not cancels all the test when the user press “ESC” 
+FIX - UEFI 3.0 - UEFI does not work using touch screen (Tablet tool: Supported) 
+FIX - ECR417080 - UEFI 3.7.1 - "check bad sectors" takes too long for M.2 SSD with SATA 
+FIX - UEFI 3.8.0 Rev54 - Time on the top left is not synchronous with the Finished time 
+FIX - UEFI 3.8.0 Rev54 - F2 is not disabled on "Save log" screen 
+FIX - ECR415143: UEFI 3.7.1 - Mouse pointer movement is NOT smooth via touchpad 
+FIX - UEFI 03.09.00 – RBS – There is no focus when the user stop tests 
+FIX - UEFI_3.0_rev_e69508f: Size of eMMC SanDisk SEM64G is incorrect in ThinkPad 8 & 10 
+FIX - ShellView 03.09.00 – List- The ldt list is not in alphabetic order 
+FIX - UEFI 03.08.00 – Display - The drawing screen accepts any key on display. 
+FIX - UEFI 03.09.00 - All modules - The Up / Down Shortcut keys are not working during the execution. 
+FIX - UEFI 03.09.00 – Recover Bad Sector – In the "Status message:" field the app doesn't show any trace 
+FIX - UEFI 3.9.0 Rev68 - Both "Check bad sectors" and "Check and recover bad sectors" executed once user select "Check and recover bad sectors" via mouse 
+FIX - UEFI 3.10.0 Rev 69: Massive lag exists when user view each tab in "System information" via touch pad or mouse. 
+FIX - MFG issue: ThinkCentre M910z hangs up at a random ODD test of HLDS GUD0N 
+FIX - ECR423846/ECR423993: 'Random seek test' of Seagate ST2000LM007-1R8174 is FAIL in UEFI Diags 3.8.0 
+FIX - UEFI 03.10.00 - Navigation- UEFI does not work using touch screen (Tablet tool: Supported) 
+
+
+Build v03.09.000
+---------------------
+ADD - UEFI - CSMI (RAID/SAS)
+ADD - Add new menssage when SMART attibute drops to 10 - 2%
+
+UPD - Update wearout warning messages
+
+FIX - UEFI 3.8.0 Rev 61: Tool name of "Recover bad sectors" is not unified
+FIX - UEFI 03.08.00 – All diagnostics modules – There is not focus when the user enters in screen
+FIX - UEFI 03.08.00 – Save Log – Blank selection for pendrive without name
+FIX - UEFI 03.08.00 – ShellView / Log – It is being displayed special character in the log file
+FIX - UEFI 3.8.0 Rev54 - Incorrect instruction about ESC on Diagnostics Progress screen
+FIX - UEFI 3.8.0 Rev54 - Incorrect instruction about ESC on Save log screen
+FIX - UEFI 03.08.00 – View Log – There is not title of module in the screen
+FIX - UEFI 03.08.00 – Select Device screen – The app should display the module name
+FIX - UEFI 03.08.00 – All Modules – when pressing stop tests button, the red focus disappears
+FIX - UEFI 03.08.00 – Optical / ShellView – The application is displaying wrong status
+FIX - UEFI 03.07.000 Rev 35 - No selected item in <Recover Bad Sector> by default
+FIX - UEFI 03.07.000 Rev 35 - Grammar mistake exists in Optical write test
+FIX - UEFI 03.08.00 – Display – Pop-up out of pattern
+FIX - UEFI 03.08.00 – PCI-e / ShellView – The application is displaying the module name in form of token
+FIX - UEFI 03.08.00 – System Information – Field's Description out of pattern
+FIX - UEFI 03.07.001 - Extended CPU/Memory - The application would hang once all the test is complete.
+FIX - UEFI 03.07.003 Rev35: Graphics x64 can’t boot normally and hang at post code “AD” on project Y900 RE
+FIX - UEFI 03.07.00 Rev 35: Incorrect description of L3 cache in the saved log for ThinkPad 10 32bit
+FIX - UEFI 03.07.00 Rev 35: <Write test> is failed for HL-DT-ST DVD-RAM GHC0N with CD-RW disc on ThinkStation P700
+FIX - UEFI 03.07.000 Rev 35 - DISPLAYNAME in the saved log is empty
+FIX - UEFI 03.07.000 Rev 35 - No obvious divide for each CPU and Storage
+FIX - UEFI 03.06.00 – System Information – The application is not displaying correct information by touch
+FIX - UEFI - Motherboard - USB Test starting at 01%
+FIX - UEFI - Motherboard - USB Test asks for devices after have recognized them
+
+
+Build v03.08.000
+---------------------
+ADD - Create RBS log support for Shellview
+
+UPD - Enable SSD health on screen
+UPD - Enable warning status on application
+UPD - Update AtaRequestOp to return SSD health
+UPD - Remove Warning message on CPU log when in different speed
+UPD - Adjust Log messages for Memory and Video
+
+FIX - UEFI 03.08.000 – Memory / Save log – The application hangs after save log
+FIX - UEFI 03.08.000 – Memory - The message "TESTED_SIZE" does not appear on Memory Log.
+FIX - Shellview 03.08.000 – Memory – The application hangs on Fan Test.
+FIX - Shellview 03.08.000 – RBS– The application does not save the log correctly with more than one device
+FIX - Red flash screen during enter diagnostics
+FIX - Merlyn2 System take about 71s~104s to enter Lenovo Diagnostics GUI with M.2 SSD once 2.5” HDD is empty
+FIX - UEFI Diagnostics v3.07.00 issue_cannot boot up UEFI Diags after press F10
+FIX - ECR414879: "Left" typo error in main GUI of UEFI Diags 03.07.001
+FIX - USB 3.0 detected as USB 2.0 in Motherboard->USB test log
+
+
+Build v03.07.01
+----------------
+UPD - Reduce binary file to less than 4MB
+
+FIX - UEFI 03.07.001 - Display - The app hangs when the user clicks on View Log button
+
+
+Build v03.07.00
+----------------
+ADD - Show ini parameters on screen and log
+
+UPD - UEFI 3.6 – Home – The modules are not ordered in the correct sequence
+UPD - UEFI 3.5.0 – Selection Screen –When you select, deselect or select one by one, the behavior is not correct.
+
+FIX - ShellView 03.07.000 – RBS – The progress is wrong
+FIX - ShellView 03.07.000 - RBS - The parameters on Recover Bad Sector accept letters.
+FIX - UEFI 3.4.0 - Optical - After run media-less all optical test are canceled
+FIX - UEFI 3.x - View log - the report moves more than one page by pressing the arrow buttons
+FIX - UEFI - Video Card - It is being displayed FAILED in the results
+FIX - UEFI – FAN – Even with the Fan working, UEFI show a fail to FAN test
+FIX - UEFI 2.8.0: FAN keep working in high speed once user run this test
+FIX - UEFI - Video Card - The words "Testing graphic" does not appear during the Graphic mode test
+FIX - UEFI 3.0 can't launch on Miix300-8
+FIX - UEFI 2.9 - Videocard - It is being displayed a wrong resolution's number
+FIX - UEFI 3.5.0 – Log view – When you cancel the tests and click on the log view button, the screen hangs.
+FIX - ShellView 03.06.00 – Error message – The application does not displays error message when the Recover Bad Sector is not applicable.
+FIX - ShellView 03.06.00 – Check Recover Bad Sector- The Log file is not created on Check and Recover Bad Sector.
+FIX - UEFI 03.06.00 – Fan\Log – The name of the test Fan is wrong
+FIX - UEFI 03.07.000 – Display - The Mouse does not work as expected.
+
+
+Build v03.06.00
+----------------
+
+ADD - Fan Diagnostic migration to the new architecture
+ADD - Video Diagnostic migration to the new architecture
+ADD - UEFI - New Architecture - RAID Migration
+ADD - UEFI (MFG) - Config.INI support
+ADD - Review for memory leaks on the application
+
+CHG - UEFI 3.6.0 – Run All – The RAID tests do not show the “slot test” on the Run All
+
+FIX - Funnel Seek Test is causing a hang on Shellview application
+FIX - UEFI 3.6.0 – Shell View –When running "LdiagShell.efi -exec 1 1", The app hangs.
+FIX - UEFI ShellView 3.6.0 - Display - The resolution is changing during the tests
+FIX - SellView 03.06 - All modules - If use a negative number on test number of -exec the first test is executed
+FIX - ShellView 03.06.00 – Config.ini/Motherboard – The Motherboard test hangs when run with config.ini
+FIX - UEFI ShellView - Config.ini - The config ini parameters aren't being validated
+FIX - ShellView 03.06.00 – All – The application does not show the error message for full pendrive
+FIX - UEFI ShellVIew - Result Code - The result code do not appear when an specific test is run
+FIX - UEFI ShellView - Storage - Result Code - The result code is being shown with error at the log
+FIX - ShellView 03.06.00 – Log File- The Log file has Config.ini ‘s parameters header duplicated.
+FIX - UEFI 2.9 - FAN - Application hangs on fan execution
+FIX - UEFI 3.1.0 - Run All - The Display module name is wrong in Run All
+FIX - UEFI 02.09.05 Build 162: All parameters of EMMC in config.ini are not effective
+FIX - UEFI 3.1 - Run all - System restarts the machine when accessing the Run All option.
+FIX - UEFI 3.0 - Run All - The Media-less optical self test is displaying the pop-up with option "Unattended only"
+FIX - UEFI2.95: The UEFI would be hang/slow on home, but it is workable on other screen.
+FIX - UEFI - Videocard – The videocard behaviors are unstable in distinct boot configurations
+FIX - UEFI 3.6.0 – CPU –When you go to the Select Device screen, the select / deselect all option is not selected.
+FIX - UEFI 3.6.0 - FAN - The Final Result Code is being shown as CPU
+FIX - UEFI 3.6 - FAN - The Result code is not according with Requirement
+FIX - UEFI 3.6 – Videocard – The Shell View hangs when execute VideoCard
+FIX - UEFI 3.6.0 – Run All – The result code is incorret.
+FIX - UEFI 3.6.0 – Shell View - Motherboard – When you run the motherboard test, the USB test hangs in 1%.
+FIX - The Display Diag is not working on Shell View yet
+FIX - UEFI 3.6.0 – Shell View - CPU – When you run the CPU quick tests, the Progress bar is always in 0% while the status passed is being shown.
+FIX - UEFI 3.6.0 - RAID - The Raid tests are not cancel
+FIX - UEFI 3.6.0 – Shell View – When you execute the command line –lmt, the app hangs.
+FIX - UEFI 3.6 – ShellView – The application always display Config.ini's message
+FIX - UEFI 3.6.0 – Shell View – When you execute the command line –exec for CPU quick diagnostic, the words is being broken.
+FIX - UEFI 3.6.0 – Shell View – When you execute the command line –lmt + all, it is being shown CPU quick tests.
+FIX - UEFI 3.6 – ShellView/Memory – The application is executing the Memory test twice
+FIX - UEFI 3.6.0 – Shell View – When you execute the command line –ldd + all, it is being shown a device without information.
+FIX - UEFI 3.6 – ShellView – The application reports an empty list
+FIX - UEFI 3.6 – CPU – The application is displaying the order the selection screen wrong
+FIX - UEFI 3.5 – Run All / Motherboard – The USB test is not displayed with the unattended option
+FIX - CLONE - UEFI 3.6.0 - Memory / Display - The app hangs during the navigation of System information
+FIX - UEFI 3.6.0 – Shell view - Display – When executing the command "mode" and the display test, it shows a random information.
+FIX - UEFI 3.6.0 – Shell view - Display – When executing the display test and cancel it, a failed status is being shown.
+FIX - UEFI ShellView 3.6.0 - Storage - The application hangs during the first execution
+FIX - UEFI 3.X - Log - log of 3.x does not follow 2.x standard
+FIX - ShellView 03.06.00 – All – The application is too slow to execute any command on ShellView.
+FIX - ShellView 03.06.00 – PCI-e – The test name is not being displayed in form of token
+FIX - ShellView 03.06.00 – VideoCard – The application hangs in the end the execution
+FIX - ShellView 03.06.00 – All – The application is working in one test of display tests
+FIX - M700 / 900 - Seagate drives failure targeted read test.
+FIX - ShellView 03.06.00 – All – The application breaks the layout on Display tests on Shellview.
+FIX - ShellView 3.6 - When the test is cancelled, the log is saved only to the tests started
+FIX - UEFI ShellView - Config.ini - Motherboard - With USB_DEVICE_ID parameter the USB Test Progress still 0% and gets Passed when the USB controller isn't found
+FIX - UEFI ShellView - Config.ini - Motherboard - With USB_LINK_SPEED parameter the execution hangs in 0%
+FIX - ShellView 3.6 - Any - The application is not executing to Device index different of All
+FIX - UEFI Shellview - Config.ini - Storage - The Storage parameters from config.ini aren't displaying their outputs on screen or log
+FIX - UEFI ShellView - Config.ini - Global - It is possible to cancel even with the USER_INTERRUPT parameter after a standard execution
+FIX - ShellView 3.6 - Recover - It's not possible to execute the Recover bad sector
+FIX - UEFI - ShellView - Config.ini - The execution continues even when an error is found on config.ini
+FIX - UEFI ShellView 3.6 - Config.ini - The user set the Vendor_ID and Product_ID different of default and no message is shown
+FIX - ShellView 03.06.00 – All – The USB test is not working as expected
+FIX - UEFI - ShellView - Config.ini - MAKE_USB_UNATTENDED still being recognized
+FIX - ShellView 03.06.00 – Storage – The application is not displaying the devices of Storage
+FIX - ShellView 03.06.00 – Memory – The application displays the amount of slots as device
+FIX - UEFI ShellView 3.6.0 - The lmt command is not working to CP_Q
+FIX - UEFI ShellView - The app.efi -ldd HD isn't listing the storages devices
+FIX - UEFI ShellView - The app.efi -ldt list optical as an available device
+FIX - ShellView 03.06.00 - All - The Error Message for line command "-Exec"on Shellview is not working as expected.
+FIX - ShellView 03.06.00 – All – The Log file is not saved as expected
+FIX - ShellView 03.06.00 – [Optical] – It is not being displayed error when the TEST_DURATION_TIME is with a value out of the range
+FIX - ShellView 03.06.00 – Motherboard – The device name is not in the pattern
+FIX - ShellView 03.06.00 – Error message – The application not displays error message when the device does not exist
+FIX - ShellView 03.06.00 – Storage – The config.ini is not being recognized
+FIX - ShellView 03.06.00 – All – The Config.ini is not working as expected.
+FIX - ShellView 03.06.00 – All – The application shows just Fan and PCI-e modules on 32 architecture.
+FIX - ShellView 03.06.00 – Startup – The application is not being loaded
+FIX - UEFI 03.06.00 – Run all - The Log file does not show information of CPU and Memory modules.
+FIX - ShellView 03.06.00 – Log – The app is displaying a message of the Log saved for semantic error
+FIX - ShellView 03.06.00 – Error message – The application is displaying wrong message
+FIX - ShellView 03.06.00 – All – The application does not validate wrong parameters on the line command “-exec”.
+FIX - ShellView 03.06.00 – Cancel - The command Esc does not work as expected.
+FIX - ShellView 03.06.00 – Config.ini/Storage – The parameters are being displayed duplicated with two Sata
+FIX - ShellView 03.06.00 – Config.ini/Storage – nVME is considering Sata the parameter
+FIX - ShellView 03.06.00 – Motherboard - The USB test failed with correct Config.ini’s parameters.
+FIX - ShellView 03.06.00 – Storage – The application is displaying information about different device
+FIX - UEFI 03.06.00 – Run All / Log – The application is displaying STR_NO_DEVICE_DETECT in the log file
+
+
+Build v03.05.00
+----------------
+
+ADD: Move IRQ/DMA tests inside chipset tests
+ADD: Configuration on Debug Machine for UEFI
+
+UPD: Adjust diags to support new chipsets
+
+CHG: Update Final Result Code Component
+CHG: CPU - The CPU module is not appearing
+
+FIX: UEFI 3.5.0 - Motherboard - The Chipset test has status PASSED and on log is shown a message of Chipset is not supported
+FIX: Pop Up - The confirmation message to exit the app appears empty
+FIX: UEFI 3.0 - Run All - It is being allowed enter in the Run All only with the option selected "Restricted tests to unattended only"
+FIX: UEFI 3.4.0 - Storage - When user uncheck one storage, the "select/deselect all options" doesn't update
+FIX: UEFI 3.4.0 - MFG - During the Motherboard Test, if user press enter without insert USB key, the utility exit and result code is 0
+FIX: UEFI 02.09.05 Build 162: DMA is "Not Applicable" on Ella 2 x64
+FIX: Button layout "Stop Tests" breaks when trying to cancel a custom motherboard test
+FIX: UEFI2.95: IRQ test fail on Y900: i7-6700HQ CPU @2.6GHz
+FIX: UEFI 3.5.0 – Motherboard –When you execute the USB test with a pen drive connected, the screen hangs or the computer is restarted.
+FIX: Motherboard - The log of USB test always shows message of only a pen drive
+FIX: Motherboard - A message of pen drive info is being shown on Log when the USB test is executed without pen drive connected
+FIX: UEFI 3.5 – Any module – The app is displaying the layout broken on Result code
+FIX: UEFI 2.9.6 - Run All - The progress of diagnostics increases per module
+FIX: UEFI 3.4 - Motherboard - The cancel option has different behavior on two popups of USB test
+FIX: UEFI 3.1 - Some tests passed when the user cancels the test
+FIX: UEFI 3.5.0 – All modules – When you click on save log button, the tablet restarted.
+FIX: UEFI 3.5.0 – When you try to save a log, the screen hangs.
+FIX: UEFI 3.5 - The CR (Carriage return) is being shown on some popups
+FIX: UEFI 3.5 - Motherboard - The USB test is recognizing the Card Reader as Pendrive
+FIX: UEFI 3.5 – Display – The Diagnostic Message is incomplete
+FIX: UEFI - Home screen - The modules Storage and Optical are being displayed without SCSI protocol
+FIX: UEFI 3.5.0 - Memory / Display - The app hangs during the navigation of System information
+
+Build v03.04.00
+----------------
+ADD: UEFI - CSMI (ATA/SATA)
+ADD: UEFI - CSMI (SSD/eMMC/NVMe)
+ADD: UEFI - Enable CPU Module for Carrizo Systems
+ADD: UEFI - GUI Review (Scroll)
+
+UPD: Implement Device Read Test for SATA using RBS code
+UPD: UEFI - CPU - Activate CPU Module for Carrizo system
+UPD: Adjust panels on test screen for better appearance
+UPD: Update result code for ATA
+UPD: Insert the scroll bar inside it's data box
+UPD: Add icon to storage device selection
+UPD: Add icon to storage test selection
+UPD: Update dispatcher to execute the correct test for each device
+UPD: Add functionality to open the information popup by pressing f1
+UPD: Create device information popup
+UPD: Identify the selected item after pressing F1
+UPD: Define the interface for Device Popup
+UPD: Adjust shellview to support the dispatcher changes
+UPD: Storage popup integration
+UPD: Format the Final Result Code (add separator to the final result)
+UPD: Change NVME and eMMC storage device tests
+UPD: Update the PCIe test to check NVMe devices correctly
+
+CHG: Skip NVMe controller PCI Test
+CHG: Change backend to enable test selection by device
+CHG Change test selection screen to group by storage type
+
+FIX: UEFI - System Information - It is not showing the module "RAID" in System Information
+FIX: UEFI 3.4 – Storage – It is not being possible answer "OK" in the pop-up by toch
+FIX: UEFI 3.4.0 - Storage - The popup text is not according with requirement
+FIX: UEFI 3.4.0 - Storage - The popups of "no option selected" are not according with requirement
+FIX: UEFI 3.3.0 - Storage - When user selects sata and m2 ssd disks, isn't possible selects funnel and random seek tests
+FIX: UEFI 3.4.0 - Bootx64 file tripled in size from last version
+FIX: UEFI 3.4 – Memory Extended – The Module-20 test is being displayed as "21"
+FIX: UEFI 3.4 – Storage module – There is not Select/Deselect All Options in the device selection screen
+FIX: UEFI 3.4.0 - Storage - A Storage has not tests selected and It's appearing on Execution
+FIX: UEFI 3.4 – Storage – The "Select / Deselect Options" option is not updated
+FIX: UEFI 3.4.0 - Storage - Tests aren't running in the right order
+FIX: UEFI 3.4.0 - Storage - Problem to execute the click action on device info, test info and buttons OK and Run Tests
+FIX: UEFI 3.4 – CPU – CPU module is not being displayed
+FIX: UEFI 3.4 – Storage – The application is displaying the wrong description of button
+FIX: UEFI 3.4.0 - Storage - The device no has tests selected and appears on execution
+FIX: UEFI 3.4.0 - F1 works as ESC
+FIX: UEFI 3.4.0 - Storage - The popup info of "Device Read Test" is not according with the requirement
+FIX: UEFi 3.4.0 - Recover - It's not possible change the selection of devices
+FIX: UEFI 3.4.0 - Run All - The application hangs during the execution of Bit fade test
+FIX: UEFI 3.4.0 - Diags - The message "F1:Help for selection" is showed in all select tests screens
+FIX: UEFI 3.4.0 – CPU – CPU module is not being displayed for Carrizo chipset
+FIX: UEFI 3.4.0 - Storage - The popup info about "Drive Self-Test" isn't correct according to the requirement
+FIX: UEFI 3.4.0 - Run All - The application hangs during the execution of Bit fade test
+FIX: UEFI 3.0 - CPU - The SSE Test name is not according with the requirement on log
+FIX: UEFI 3.3.0 - View Log - When user has two devices for save log, the screen for choose the device has a scrollbar
+FIX: UEFI 3.3.0 - Storage - The drive self test is shown for selection in ssd disks
+FIX: UEFI 3.1 - Storage - The app only displays "Device read test" for Sata hard disks
+FIX: UEFI 3.0 - Run All - It is being allowed enter in the Run All only with the option selected "Restricted tests to unattended only"
+FIX: UEFI 3.0 - All modules - When saves the log, the app is returning to Home
+FIX: UEFI 3.2.2 - Storage - On final of module execution the UEFI hangs
+FIX: UEFI 3.1.1 - Storage – The Log screen is not showing the MESSAGE and ERROR correct when the test Failed
+FIX: UEFI 3.2 - Storage - In Payton machine is displayed only one NVME device
+FIX: UEFI 3.4.0 - Memory - The tests executed is not according with the tests selected
+FIX: UEFI 3.0 - Execution Screen - Standardize the line thickness of highlight
+FIX: UEFI 3.1 – Motherboard – The application is displaying a wrong warning for DMA test
+FIX: UEFI 3.0.2 - Wrong version on screen
+FIX: UEFI - Home screen - In footer the word "Left" is missing the letter "T"
+FIX: UEFI 3.2.0 - Storage – The application is displaying Result Code incorrect for tests in the NVME device
+FIX: UEFI 3.2.0 - System Information - Press tab two times and up or down, and application hangs
+FIX: UEFI 3.2 - PCI-e - The Status test is failing
+FIX: UEFI 3.0 - Run all - At first time that scroll bar is used it is displayed a blank page in results
+FIX: UEFI 3.0 - Home - Time is not displayed with seconds
+FIX: When a "Run All" test is canceled, the status of the some tests aren't saved in the log file
+FIX: UEFI 3.x - All screen - Version without the Revision at the Header
+FIX: UEFI- 3.4.0 Random Seek Failure on some SSDs
+FIX: UEFI 3.0 - Any Module - The scroll bar is out of pattern
+FIX: UEFI 3.4 – Motherboard – DMA test displays FAILED status and hangs the app
+FIX: UEFI 3.1 - Optical - All testes are displaying NOT APPLICABLE status
+FIX: UEFI 3.0 - View Log - The pop-up displayed is out of pattern of application
+FIX: UEFI 3.3.0 - CPU - Not is possible cancels the CPU Extended Test with mouse
+FIX: UEFI 3.0 - View Log - In systems that no have a optical drive is being displayed in "Log view" information about it.
+FIX: UEFI 3.2.0 - Optical - Status of media-less test isn't correct
+FIX: UEFI 3.0 - The buttons are not working with the mouse
+FIX: UEFI 3.x - Some popups need of improvement
+FIX: UEFI 3.4.0 - Run All - The system restart when the Run All execution finishes
+FIX: UEFI 3.0 - All modules - The progress bar of diagnostics is not following up the other progress bar of test
+FIX: UEFI - Optical test - Read and compare test have different behavior with audio cd
+FIX: UEFI 3.4 – Storage – Smart short self-test and Targeted read test displays FAILED status and hangs the app
+FIX: As you open the UEFI, a pink flash appears on the screen
+FIX: UEFI 3.2 – Storage – The application is not displaying the Storage module
+FIX: UEFI 3.4.0 - Memory - The Modulo-20 test is executing 2 times
+FIX: UEFI 3.0 - Run All - The Run All is not execute in order.
+FIX: UEFI 3.0 - Secure boot - The app executes normally with the secure boot option enabled and the unsigned version
+FIX: ECR343872: UEFI Diagnostics cannot display storage information for NVMe Device
+FIX: UEFI 3.0 - It's not possible back to home after of try to save log without pendrive
+FIX: UEFI 3.0 - Storage - The application is displaying "Unknown-Unknown" for NVME device
+FIX: UEFI 3.0 - CPU - The total time of tests is not according to started and finished time
+FIX: UEFI 3.0 - Log View - The scroll bar disappears when the log is saved
+FIX: UEFI 3.x: Black screen hang - Diags will not boot from USB Key
+FIX: UEFI 2.X - Videocard - tests crash on Shell after Fan Tests
+FIX: UEFI 3.2 - CPU - The name of the some fields are different in log screen and log file
+FIX: UEFI 3.4.0 - Memory - Some options are not selected when check the "Select All Options"
+FIX: UEFI 3.3.1 – Recover Bad Sector – The text of the "Status message" is being separated by a comma that exceeds the layout
+FIX: UEFI 3.0 - The progress bar is duplicating when the tests are canceled
+FIX: UEFI 3.0 - Memory - In the actual version the information of Diagnostic screen are incomplete
+FIX: UEFI 3.0 - Run All - It is being displayed a letter in the teste screen
+FIX: UEFI 3.2.0 - Diagnostics Progress - Border of view log is less than pattern
+FIX: UEFI 02.09.00 Build 83: All of ODD tests are NA for MATSHITA-DVD-RAM UJ8E2-W086 in ThinkPad T540p
+FIX: UEFI 3.0 - Interface - Thickness of the selection line is different in the view log
+FIX: UEFI 3.0 - View Log - It is being displayed the image wrong in the Device screen
+FIX: View Log - component name plus result code is exceeding its size in the log layout
+FIX: UEFI 3.2 - Memory - After press tab, the focus go to up and down two times in scroll, in small machines
+FIX: UEFI 3.4 – All modules –The layout is broken because the result code is wrong when CSM is off.
+FIX: UEFI 3.0 - Touch Screen - To use some buttons with touch is necessary select two times
+FIX: UEFI 3.2.0 - Elapsed Time different from "Finished at" - "Started at"
+
+Build v03.03.00
+----------------
+ADD: M.2 + mSATA
+ADD: Device Recognition
+
+UPD: Hide Funnel and Random Seek test for SATA non-Rotating medias
+UPD: Update Recover Bad Sectors
+
+FIX: UEFI 3.3.0 - Run All - Computer reset after finish the test, in machines with carrizo chipset.
+FIX: UEFI 3.3.0 - View Log - The application hangs or reset in view log
+FIX: UEFI 3.3 - Memory/Log - The app hangs when accessing the View Log.
+
+
+Build v03.02.01
+----------------
+FIX: UEFI 3.1 - Display (LCD) - System hangs when accessing the log view and option "Display".
+FIX: UEFI 3.2.0 - Storage - The result code isn't correct in device read test, this machine has NVME.
+FIX: UEFI - Number of PCIe Devices Is Incorrect
+FIX: UEFI 3.0 - UEFI does not work using touch screen (Tablet tool: No absolute pointer protocol for touchscreen)
+
+
+Build v03.02.00
+----------------
+ADD: Summary Result Code on UEFI v3 application
+ADD: New Recover Bad Sector Log screen
+ADD: NEC restriction
+
+FIX: UEFI 3.2.0 - Memory - After press tab, the focus go to up and down two times in scroll
+FIX: UEFI 3.1.0 - Recover - The Log screen is not showing the Date field
+FIX: UEFI 3.1.0 - Recover - The title of amount/total of bad sectors found is wrong on log
+FIX: UEFI 3.2 - Final result code - In log screen the "final result code" is displayed between the modules
+FIX: UEFI 3.2 - Final result code - In log file the "final result code" is displayed below of the label
+FIX: UEFI 3.1.0 - Recover - The Log screen is showing the duplicated date field
+FIX: UEFI 3.2.0 - Final Result Code - The layout of screen is broken and in execution the final result code has a incorrect text.
+FIX: UEFI 3.1.0 - Recover - The tool is executing the two test together
+FIX: UEFI 3.2.0 - Memory - After added the final result code, it's impossible access scroll with tab
+
+
+Build v03.01.00
+----------------
+ADD: New Chipsets Support
+ADD: Recover Bad Sectors
+
+FIX: Motherboard – Wrong warning for DMA test
+
+
+
+Build v03.00.01
+----------------
+FIX: CPU - The application hangs during the execution 
+
+
+
+Build v03.00.00
+----------------
+ADD: New UEFI Diagnostics with Touchscreen Support
+ADD: CPU diagnostic
+ADD:	PCIe diagnostic
+ADD: MEMORY diagnostic
+ADD: EMMC diagnostic
+ADD: NVME diagnostic
+ADD: Motherboard Diagnostic
+ADD: LCD diagnostics
+ADD: Optical diagnostics
+ADD: Storage diagnostic
+ADD: New layout implementation for UEFI
+
+

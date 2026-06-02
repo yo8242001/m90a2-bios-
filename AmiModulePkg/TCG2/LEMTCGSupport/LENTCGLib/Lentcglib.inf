@@ -1,0 +1,50 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+    INF_VERSION     = 0x00010005
+    VERSION_STRING  = 1.0
+    BASE_NAME       = Lentcglib
+    MODULE_TYPE     = DXE_DRIVER
+    LIBRARY_CLASS   = Lentcglib
+    FILE_GUID       = AFB6D944-F7CA-429a-A75A-E2979CF0A526  
+    
+[Sources]
+Lentcglib.c
+Lentcglib.h
+SwitchTPMHook.c
+../../CommonLibraries/TcgAslLib/TcgAslLib.c
+../../CommonLibraries/TcgAslLib/TcgAslLib.h
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  MemoryAllocationLib
+  UefiLib
+  BaseAmiTcmlib
+  PttHeciLib						##EIP570586 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Security ++
+  
+[Packages]
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec		##EIP570586 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Security ++
+  
+[Protocols]
+  gRomHoleReplacementProtocolGuid
+  gEfiAcpiSdtProtocolGuid
+
+[Guids]  
+  gLenovoGlobalVariableGuid
+  gEfiAcpiTableGuid

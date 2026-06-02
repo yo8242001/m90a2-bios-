@@ -1,0 +1,3 @@
+
+#define BEFORE_SETUP_LOAD_DEFAULT_LIST  OemBeforeSetupLoadDefaultList,
+#define AFTER_SETUP_LOAD_DEFAULT_LIST  OemAfterSetupLoadDefaultList,

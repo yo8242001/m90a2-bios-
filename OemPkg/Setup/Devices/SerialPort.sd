@@ -1,0 +1,120 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\SerialPort.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\SerialPort.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: SerialPort.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - Serial Port
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(DEVICES_SERIAL_PORT_FORM_ID),    
+            title     = STRING_TOKEN(SERIAL_PORT_SETUP);
+//-            SEPARATOR
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+//EIP575627 [USI][Lenovo-AIO][M90a-2] Serial Port Setup has wrong >>*
+            suppressif NOT ideqval SETUP_DATA.SeriaPortDetection[0] == 1 ; //EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function++
+                oneof varid     = SETUP_DATA.SerialPort[0], questionid = AUTO_ID(OEM_DEVICES_SERIAL_PORT1_KEY),
+                        prompt      = STRING_TOKEN(SERIAL_PORT1_ADDRESS),
+                        help        = STRING_TOKEN(SERIAL_PORT1_ADDRESS_HELP),
+                        option text = STRING_TOKEN(SERIAL_PORT_DISABLE), value = VALUE_SERIAL_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+                        option text = STRING_TOKEN(SERIAL_PORT_3F8), value = VALUE_SERIAL_3F8, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(SERIAL_PORT_2F8), value = VALUE_SERIAL_2F8, flags = INTERACTIVE | RESET_REQUIRED ;
+                        option text = STRING_TOKEN(SERIAL_PORT_3E8), value = VALUE_SERIAL_3E8, flags = INTERACTIVE | RESET_REQUIRED;
+                        option text = STRING_TOKEN(SERIAL_PORT_2E8), value = VALUE_SERIAL_2E8, flags = INTERACTIVE | RESET_REQUIRED;
+                endoneof;
+            endif;//EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function++
+
+            
+//-            oneof varid     = SETUP_DATA.SerialPort[1], questionid = AUTO_ID(OEM_DEVICES_SERIAL_PORT2_KEY),
+//-                    prompt      = STRING_TOKEN(SERIAL_PORT2_ADDRESS),
+//-                    help        = STRING_TOKEN(SERIAL_PORT2_ADDRESS_HELP),
+//-                    option text = STRING_TOKEN(SERIAL_PORT_DISABLE), value = VALUE_SERIAL_DISABLED, flags = INTERACTIVE | RESET_REQUIRED;
+//-                    option text = STRING_TOKEN(SERIAL_PORT_3F8), value = VALUE_SERIAL_3F8, flags = INTERACTIVE | RESET_REQUIRED ;
+//-                    option text = STRING_TOKEN(SERIAL_PORT_2F8), value = VALUE_SERIAL_2F8, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT| MANUFACTURING ;
+//-                    option text = STRING_TOKEN(SERIAL_PORT_3E8), value = VALUE_SERIAL_3E8, flags = INTERACTIVE | RESET_REQUIRED;
+//-                    option text = STRING_TOKEN(SERIAL_PORT_2E8), value = VALUE_SERIAL_2E8, flags = INTERACTIVE | RESET_REQUIRED;
+//-            endoneof;
+//EIP575627 [USI][Lenovo-AIO][M90a-2] Serial Port Setup has wrong <<*
+        endif; 
+        endform;
+            
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

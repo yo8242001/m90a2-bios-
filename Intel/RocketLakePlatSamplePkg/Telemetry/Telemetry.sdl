@@ -1,0 +1,81 @@
+TOKEN
+    Name = "TELEMETRY_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable Telemetry support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "PLATFORM_SAMPLE_TELEMETRY_DIR"
+End
+
+INFComponent
+    Name  = "BiosGuardFirmwareVersionPeim"
+    File  = "BiosGuardFirmwareVersionPeim/BiosGuardFirmwareVersionPeim.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "BiosGuardFirmwareVersionPeim"
+    File  = "BiosGuardFirmwareVersionPeim/BiosGuardFirmwareVersionPeimFsp.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "FspFirmwareVersionPeim"
+    File  = "FspFirmwareVersionPeim/FspFirmwareVersionPeim.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "GopFirmwareVersionDxe"
+    File  = "GopFirmwareVersionDxe/GopFirmwareVersionDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PlatformFirmwareVersionDxe"
+    File  = "PlatformFirmwareVersionDxe/PlatformFirmwareVersionDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SiFirmwareVersionDxe"
+    File  = "SiFirmwareVersionDxe/SiFirmwareVersionDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "UndiFirmwareVersionDxe"
+    File  = "UndiFirmwareVersionDxe/UndiFirmwareVersionDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+    Name  = "FspFirmwareVersionPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.FspFirmwareVersionPeim"
+    Index  = '"AFTER" "FspWrapperPeim"'
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "BiosGuardFirmwareVersionPeim"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "RocketLakePlatSamplePkg.BiosGuardFirmwareVersionPeim"
+    Index  = '"AFTER" "FspWrapperPeim"'
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End

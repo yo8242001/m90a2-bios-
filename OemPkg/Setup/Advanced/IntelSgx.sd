@@ -1,0 +1,130 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Advanced\IntelSgx.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Advanced\IntelSgx.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: IntelSgx.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+#ifdef SETUP_DATA_DEFINITION
+//---------------------------------------------------------------------------
+// Put NVRAM data definitions here.
+// These definitions will be converted by the build process
+// to a definitions of SETUP_DATA fields.
+//---------------------------------------------------------------------------
+//    UINT8   CurrentState;
+#endif
+//**********************************************************************
+//                              Advanced - Intel SGX
+//**********************************************************************
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(INTEL_SGX_FORM_ID),
+            title     = STRING_TOKEN(INTEL_SGX);
+//-            SEPARATOR
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+        oneof varid     = CPU_SETUP.EnableSgx,
+                prompt      = STRING_TOKEN(INTEL_SGX_CONTROL),
+                help        = STRING_TOKEN(INTEL_SGX_CONTROL_HELP),
+                option text = STRING_TOKEN(INTEL_SGX_ENABLED), value = VALUE_INTEL_SGX_ENABLED, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SGX_DISABLED), value = VALUE_INTEL_SGX_DISABLED, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(INTEL_SGX_CONTROL_SOFTWARE_CONTROLLED), value = VALUE_INTEL_SGX_SOFT_CONTROLLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+        endoneof;
+        endif;
+
+        suppressif NOT ideqval CPU_SETUP.EnableSgx == VALUE_INTEL_SGX_SOFT_CONTROLLED ;
+            grayoutif TRUE;\
+            oneof varid      = SETUP_DATA.CurrentState,\
+            prompt       = STRING_TOKEN(INTEL_SGX_CURRENT_STATE),\
+            help         = STRING_TOKEN(STR_EMPTY),\
+            option text  = STRING_TOKEN(INTEL_SGX_ENABLED), value = 1, flags = 0;\
+            option text  = STRING_TOKEN(INTEL_SGX_DISABLED),value = 0, flags = DEFAULT;\
+        endoneof; 
+        endif;//grayoutif TRUE  
+        endif ;
+             
+        suppressif NOT ideqval CPU_SETUP.EnableSgx == VALUE_INTEL_SGX_SOFT_CONTROLLED ;
+        suppressif  ideqval AMI_CALLBACK.Value == ADVANCED_OEM_CHG_SGX_OWNER_EPOCH_VALUE ;      
+        grayoutif   ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+            goto INTEL_SGX_FORM_ID,
+            prompt  = STRING_TOKEN(INTEL_SGX_CHANGE_OWNER_EPOCH),
+            help    = STRING_TOKEN(INTEL_SGX_CHANGE_OWNER_EPOCH_HELP);
+        endif;   
+        endif;
+        endif ; // suppressif NOT ideqval CPU_SETUP.EnableSgx == VALUE_INTEL_SGX_SOFT_CONTROLLED ;
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "PlatSamplePkg_Pct_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Platform PCT support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "PCD_PCT_PEIM_ENABLE"
+    Value  = "1"
+    Help  = "Main switch to enable PCT PEIM support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "PlatformConfigTool"
+    File  = "PlatformConfigTool.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"    
+    Token = "PCD_PCT_PEIM_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "PlatformConfigTool"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "RocketLakePlatSamplePkg.PlatformConfigTool"
+    Index  = "1"
+    Token = "PCD_PCT_PEIM_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

@@ -1,0 +1,38 @@
+
+TOKEN
+	Name  = "OemProtocol_SUPPORT"
+	Value  = "1"
+	Help = "This flag only control module part exist or not. don't use it control other module part."
+	TokenType = Boolean
+	Master = Yes	
+End
+
+PATH
+	Name  = "OemProtocol_DIR"
+End
+
+ELINK
+	Name  = "$(OemProtocol_DIR)\OemProtocol.h"
+	Parent  = "TSE_SOURCE_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(OemProtocol_DIR)\OemProtocol.h"
+	Parent  = "AMI_CSP_DXE_SOURCES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OemDataRegionBeforeFlash,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "Recovery_SUPPORT" "=" "1"   
+End
+
+#ELINK
+#    Name  = "gOemProtocolGuid"
+#    Parent  = "ADDITIONAL_AMITSE_Protocols"
+#    InvokeOrder = AfterParent
+#End
+

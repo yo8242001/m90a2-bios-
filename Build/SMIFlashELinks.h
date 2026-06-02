@@ -1,0 +1,9 @@
+#define SMIFLASH_IN_SMM_LIST 
+#define SMIFLASH_NOT_IN_SMM_LIST 
+#define SMIFLASH_END_UPDATE_LIST BiosGuardSmiFlashEndUpdate, AfterSecureFlashReStoreSetupFunction, HstiCheckAfterFlashUpdate, RestoreSetupPassword, StoreBIOSUpdatedFlag, RestoreIP4ConfigurationVar, EnablePowerButton, EnableUSBKBD, RestoreBcpAfuVariables, CrbSmiFlashEndUpdate, RestoreRomHoleReplacement, RestoreDmiEditVariables, ReStoreEDUVariables, RestoreSpecialItems, RestoreBootSequenceVar, RestoreFirmwareInfo,
+#define SMIFLASH_PRE_UPDATE_LIST BeforeSecureFlashStoreSetupFunction, PreserveSetupPassword, PreserveIP4ConfigurationVar, DisablePowerButton, DisableUSBKBD, CrbSmiFlashPreUpdate, PreserveRomHoleReplacement, PreserveDmiEditVariables, SaveEDUVaribles, PreserveSpecialItems, SaveBootSequenceVar, StoreFirmwareInfo,
+#define SMIFLASH_PRE_HANDLER_LIST 
+#define SMIFLASH_END_HANDLER_LIST ClearBootStateVariableAfterFlash, AppendFvDataToAFU_UpdateBlockTypeId, AppendFvBBAfterMemoryToAFU, AppendFvNetworkToAFU,
+#define SMIFLASH_SAVE_VARS_LIST 
+#define SMIFLASH_SAVE_GUIDS_LIST 
+

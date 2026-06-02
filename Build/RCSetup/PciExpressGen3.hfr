@@ -1,0 +1,747 @@
+/** @file
+
+@copyright
+  INTEL CONFIDENTIAL
+  Copyright 2019 Intel Corporation.
+
+  The source code contained or described herein and all documents related to the
+  source code ("Material") are owned by Intel Corporation or its suppliers or
+  licensors. Title to the Material remains with Intel Corporation or its suppliers
+  and licensors. The Material may contain trade secrets and proprietary and
+  confidential information of Intel Corporation and its suppliers and licensors,
+  and is protected by worldwide copyright and trade secret laws and treaty
+  provisions. No part of the Material may be used, copied, reproduced, modified,
+  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+  without Intel's prior express written permission.
+
+  No license under any patent, copyright, trade secret or other intellectual
+  property right is granted to or conferred upon you by disclosure or delivery
+  of the Materials, either expressly, by implication, inducement, estoppel or
+  otherwise. Any license under such intellectual property rights must be
+  express and approved by Intel in writing.
+
+  Unless otherwise agreed by Intel in writing, you may not remove or alter
+  this notice or any other notice embedded in Materials by Intel or
+  Intel's suppliers or licensors in any way.
+
+  This file contains a 'Sample Driver' and is licensed as such under the terms
+  of your license agreement with Intel or your vendor. This file may be modified
+  by the user, subject to the additional terms of the license agreement.
+
+@par Specification
+**/
+
+  // PCI Express Gen3 Configuration
+  form formid   = AUTO_ID(CPU_PCIE_GEN3_DEVICE_OPTIONS_FORM_ID),
+    title       = STRING_TOKEN(STR_PCIE_GEN3_OPTIONS_FORM_TITLE);
+
+    SUBTITLE(STRING_TOKEN(STR_PCIE_GEN3_OPTIONS_FORM_TITLE))
+    SEPARATOR
+
+  goto PEG_GEN3_FORM_ID,
+      prompt  = STRING_TOKEN(STR_PEG_ROOTPORT_PROMPT),
+      help    = STRING_TOKEN(STR_PEG_ROOTPORT_HELP);
+
+    goto PCIE_GEN3_RX_CTLE_CONTROL_FORM_ID,
+      prompt = STRING_TOKEN(STR_GEN3_RX_CTLE_CONTROL_PROMPT),
+      help   = STRING_TOKEN(STR_GEN3_RX_CTLE_CONTROL_HELP);
+
+      text
+        help   = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_HELP),
+        text   = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_PROMPT),
+        text   = STRING_TOKEN(STR_EMPTY_STRING),
+        flags  = 0,
+        key    = 0;
+
+      oneof varid   = SA_SETUP.Gen3DmiAspm,
+        prompt      = STRING_TOKEN(STR_DMI_ASPM_PROMPT),
+        help        = STRING_TOKEN(STR_DMI_ASPM_HELP),
+        option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DMI_ASPM_L0S_STRING), value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DMI_ASPM_L1_STRING), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DMI_ASPM_L0SL1_STRING), value = 3, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.Gen3SwEqAlwaysAttempt,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_FORCE_PRESET_SEARCH_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_FORCE_PRESET_SEARCH_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.Gen3SwEqNumberOfPresets,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_NUMBER_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_NUMBER_HELP),
+        option text = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_BEST), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_ALL), value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_AUTO_STRING),  value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.PegGen3AllowGpioReset,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_ALLOW_GPIO_RESET_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_ALLOW_GPIO_RESET_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.Gen3SwEqEnableVocTest,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_ENABLE_VOC_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_ENABLE_VOC_HELP),
+        option text = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_JITTER_ONLY_MODE), value = 0, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_JITTER_VOC_MODE),  value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_AUTO_STRING), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+      endoneof;
+
+      numeric varid = SA_SETUP.Gen3SwEqJitterDwellTime,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_DWELL_TIME_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_DWELL_TIME_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 65535,
+        step        = 1,
+        default     = 3000,
+      endnumeric;
+
+      numeric varid = SA_SETUP.Gen3SwEqJitterErrorTarget,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_ERROR_TARGET_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_PRESET_SEARCH_ERROR_TARGET_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 1,
+        maximum     = 65535,
+        step        = 1,
+        default     = 2,
+      endnumeric;
+
+      numeric varid = SA_SETUP.Gen3SwEqVocDwellTime,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_VOC_DWELL_TIME_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_VOC_DWELL_TIME_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 65535,
+        step        = 1,
+        default     = 10000,
+      endnumeric;
+
+      numeric varid = SA_SETUP.Gen3SwEqVocErrorTarget,
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_VOC_ERROR_TARGET_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GEN3_VOC_ERROR_TARGET_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 1,
+        maximum     = 65535,
+        step        = 1,
+        default     = 2,
+      endnumeric;
+
+      oneof varid   = SA_SETUP.PegGenerateBdatMarginTable,
+        prompt      = STRING_TOKEN(STR_PEG_GENERATE_BDAT_MARGIN_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_GENERATE_BDAT_MARGIN_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_PEG_BDAT_PORT_DATA_STRING),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+        grayoutif ideqval SI_SETUP.PcieImrEnable == OPTION_ENABLED;
+          oneof varid   = SA_SETUP.Gen3PegImrEnable,
+            prompt      = STRING_TOKEN (STR_PEG_IMR_PROMPT),
+            help        = STRING_TOKEN (STR_PEG_IMR_HELP),
+            option text = STRING_TOKEN (STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+            option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+          endoneof;
+        endif;
+
+        suppressif ideqval SA_SETUP.Gen3PegImrEnable == OPTION_DISABLED;
+          numeric varid  = SA_SETUP.Gen3PegImrSize,
+            prompt  = STRING_TOKEN (STR_PEG_IMR_SIZE_PROMPT),
+            help    = STRING_TOKEN (STR_PEG_IMR_SIZE_HELP),
+            flags   = RESET_REQUIRED,
+            minimum = 0,  // Minimum is 0 MB
+            maximum = 1024, // Maximum is 1024 MB
+            step    = 1,
+            default = 0,
+          endnumeric;
+
+          numeric varid = SA_SETUP.Gen3ImrRpSelection,
+            prompt      = STRING_TOKEN (STR_PEG_RP_IMR_INDEX),
+            help        = STRING_TOKEN (STR_PEG_RP_IMR_INDEX_HELP),
+            flags       = RESET_REQUIRED,
+            minimum     = 1,
+            maximum     = 4,
+            step        = 1,
+            default     = 1,
+          endnumeric;
+        endif;
+
+      oneof varid   = SA_SETUP.Gen3PegRxCemTestingMode,
+        prompt      = STRING_TOKEN(STR_PEG_RXCEM_LOOPBACK_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_RXCEM_LOOPBACK_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval SA_SETUP.Gen3PegRxCemTestingMode == 0;
+
+        numeric varid = SA_SETUP.Gen3PegRxCemLoopbackLane,
+          prompt      = STRING_TOKEN(STR_PEG_RXCEM_LOOPBACK_LANE_PROMPT),
+          help        = STRING_TOKEN(STR_PEG_RXCEM_LOOPBACK_LANE_HELP),
+          flags       = RESET_REQUIRED,
+          minimum     = 0,
+          maximum     = 15,
+          step        = 1,
+          default     = 0,
+        endnumeric;
+
+        oneof varid   = SA_SETUP.Gen3PegRxCemNonProtocolAwareness,
+          prompt      = STRING_TOKEN(STR_PEG_RXCEM_NONPROTOCOL_AWARENESS_PROMPT),
+          help        = STRING_TOKEN(STR_PEG_RXCEM_NONPROTOCOL_AWARENESS_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;
+        endoneof;
+
+      endif;
+
+      oneof varid   = SA_SETUP.Gen3PegDisableSpreadSpectrumClocking,
+        prompt      = STRING_TOKEN(STR_PEG_DISABLE_SPREAD_SPECTRUM_CLOCKING_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_DISABLE_SPREAD_SPECTRUM_CLOCKING_HELP),
+        option text = STRING_TOKEN(STR_ENABLED),  value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_DISABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+  endform;
+
+  form formid = AUTO_ID(PEG_GEN3_FORM_ID),
+    title     = STRING_TOKEN(STR_PEG_ROOTPORT_PROMPT);
+
+      SUBTITLE(STRING_TOKEN(STR_PEG_ROOTPORT_PROMPT))
+
+      SEPARATOR
+
+      text
+        help   = STRING_TOKEN(STR_PEG0_INFO_HELP),
+        text   = STRING_TOKEN(STR_PEG0_INFO_NAME),
+        text   = STRING_TOKEN(STR_PEG0_INFO_VALUE),
+        flags  = 0,
+        key    = 0;
+
+      oneof varid   = SA_SETUP.Gen3Peg0MaxLinkSpeed,
+        prompt      = STRING_TOKEN(STR_PEG0_GENX_SUPPORT_PROMPT),
+        help        = STRING_TOKEN(STR_PEG0_GENX_SUPPORT_HELP),
+        option text = STRING_TOKEN(STR_AUTO_STRING), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_GEN1),        value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_GEN2),        value = 2, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_GEN3),        value = 3, flags = RESET_REQUIRED;
+      endoneof;
+
+      suppressif ideqval SETUP_VOLATILE_DATA.PegPresent[OFFSET_0] == 0x0;
+        oneof varid   = SA_SETUP.Gen3Peg0MaxLinkWidth,
+          prompt      = STRING_TOKEN(STR_PEG0_FORCE_XN_PROMPT),
+          help        = STRING_TOKEN(STR_PEG_FORCE_XN_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),          value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X1_PROMPT),  value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X2_PROMPT),  value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X4_PROMPT),  value = 3, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X8_PROMPT),  value = 4, flags = RESET_REQUIRED;
+        endoneof;
+
+        oneof varid   = SA_SETUP.Peg0Gen3EqPh2Enable,
+          prompt      = STRING_TOKEN(STR_PEG0_GEN3_EQ_PHASE2_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE2_HELP),
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED_STRING),        value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg0Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg0Gen3EqPh3Method == 1
+          endif
+        endoneof;
+        oneof varid   = SA_SETUP.Peg0Gen3EqPh3Method,
+          prompt      = STRING_TOKEN(STR_PEG0_GEN3_EQ_PHASE3_METHOD_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE3_METHOD_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_HWEQ),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_SWEQ),    value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_STATIC),  value = 3, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 4, flags = RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg0Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg0Gen3EqPh3Method == 1
+          endif
+        endoneof;
+
+        suppressif ideqval SA_SETUP.PegAspm[0] == 0x0
+            OR ideqval SA_SETUP.PegAspm[0] == 2
+            OR ideqval SA_SETUP.PegAspm[0] == 4;
+              oneof varid   = SA_SETUP.Gen3PegAspmL0s[0],
+                prompt      = STRING_TOKEN(STR_PEG0_ASPM_L0S_PROMPT),
+                help        = STRING_TOKEN(STR_PEG0_ASPM_L0S_HELP),
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_RP_STRING),    value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_EP_STRING),    value = 2, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_BOTH_STRING),  value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+              endoneof;
+        endif;
+        oneof varid    = SA_SETUP.Gen3PegDeEmphasis[0],
+          prompt       = STRING_TOKEN(STR_PEG0_DE_EMPHASIS_PROMPT),
+          help         = STRING_TOKEN(STR_PEG0_DE_EMPHASIS_HELP),
+          option text  = STRING_TOKEN (STR_6DB_STRING),  value = 0, flags = RESET_REQUIRED;
+          option text  = STRING_TOKEN (STR_35DB_STRING), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+      endif;
+      //
+      // PEG0 Slot Capabilities
+      //
+      numeric varid = SA_SETUP.Gen3PegSlotPowerLimitValue[0],
+        prompt      = STRING_TOKEN(STR_PEG0_SLOT_POWER_LIMIT_VALUE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_VALUE_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 255,
+        step        = 1,
+        default     = 75,
+      endnumeric;
+      oneof varid   = SA_SETUP.Gen3PegSlotPowerLimitScale[0],
+        prompt      = STRING_TOKEN(STR_PEG0_SLOT_POWER_LIMIT_SCALE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_SCALE_HELP),
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_1_0X_STRING),   value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_1X_STRING),   value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_01X_STRING),  value = 2, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_001X_STRING), value = 3, flags = RESET_REQUIRED;
+      endoneof;
+      numeric varid = SA_SETUP.Gen3PegPhysicalSlotNumber[0],
+        prompt      = STRING_TOKEN(STR_PEG0_SLOT_NUMBER_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_NUMBER_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 8191,
+        step        = 1,
+        default     = 1,
+      endnumeric;
+
+      text
+        help   = STRING_TOKEN(STR_PEG1_INFO_HELP),
+        text   = STRING_TOKEN(STR_PEG1_INFO_NAME),
+        text   = STRING_TOKEN(STR_PEG1_INFO_VALUE),
+        flags  = 0,
+        key    = 0;
+
+      oneof varid   = SA_SETUP.Gen3Peg1MaxLinkSpeed,
+        prompt      = STRING_TOKEN(STR_PEG1_GENX_SUPPORT_PROMPT),
+        help        = STRING_TOKEN(STR_PEG1_GENX_SUPPORT_HELP),
+        option text = STRING_TOKEN (STR_AUTO_STRING), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_GEN1),        value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_GEN2),        value = 2, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN (STR_GEN3),        value = 3, flags = RESET_REQUIRED;
+      endoneof;
+      suppressif ideqval SETUP_VOLATILE_DATA.PegPresent[OFFSET_1] == 0x0;
+        oneof varid   = SA_SETUP.Gen3Peg1MaxLinkWidth,
+          prompt      = STRING_TOKEN(STR_PEG1_FORCE_XN_PROMPT),
+          help        = STRING_TOKEN(STR_PEG_FORCE_XN_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),            value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X1_PROMPT),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X2_PROMPT),    value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X4_PROMPT),    value = 3, flags = RESET_REQUIRED;
+          //option text = STRING_TOKEN(STR_PEG_FORCE_X8_PROMPT),  value = 4, flags = RESET_REQUIRED;
+        endoneof;
+
+        oneof varid   = SA_SETUP.Peg1Gen3EqPh2Enable,
+          prompt      = STRING_TOKEN(STR_PEG1_GEN3_EQ_PHASE2_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE2_HELP),
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED_STRING),        value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg1Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg1Gen3EqPh3Method == 1
+          endif
+        endoneof;
+        oneof varid   = SA_SETUP.Peg1Gen3EqPh3Method,
+          prompt      = STRING_TOKEN(STR_PEG1_GEN3_EQ_PHASE3_METHOD_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE3_METHOD_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_HWEQ),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_SWEQ),    value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_STATIC),  value = 3, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 4, flags = RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg1Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg1Gen3EqPh3Method == 1
+          endif
+        endoneof;
+
+        suppressif ideqval SA_SETUP.PegAspm[1] == 0x0
+            OR ideqval SA_SETUP.PegAspm[1] == 2
+            OR ideqval SA_SETUP.PegAspm[1] == 4;
+              oneof varid   = SA_SETUP.Gen3PegAspmL0s[1],
+                prompt      = STRING_TOKEN(STR_PEG1_ASPM_L0S_PROMPT),
+                help        = STRING_TOKEN(STR_PEG1_ASPM_L0S_HELP),
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_RP_STRING),    value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_EP_STRING),    value = 2, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_BOTH_STRING),  value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+              endoneof;
+        endif;
+        oneof varid    = SA_SETUP.Gen3PegDeEmphasis[1],
+          prompt       = STRING_TOKEN(STR_PEG1_DE_EMPHASIS_PROMPT),
+          help         = STRING_TOKEN(STR_PEG1_DE_EMPHASIS_HELP),
+          option text  = STRING_TOKEN (STR_6DB_STRING),  value = 0, flags = RESET_REQUIRED;
+          option text  = STRING_TOKEN (STR_35DB_STRING), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+      endif;
+      //
+      // PEG1 Slot Capabilities
+      //
+      numeric varid = SA_SETUP.Gen3PegSlotPowerLimitValue[1],
+        prompt      = STRING_TOKEN(STR_PEG1_SLOT_POWER_LIMIT_VALUE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_VALUE_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 255,
+        step        = 1,
+        default     = 75,
+      endnumeric;
+      oneof varid   = SA_SETUP.Gen3PegSlotPowerLimitScale[1],
+        prompt      = STRING_TOKEN(STR_PEG1_SLOT_POWER_LIMIT_SCALE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_SCALE_HELP),
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_1_0X_STRING),   value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_1X_STRING),   value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_01X_STRING),  value = 2, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_001X_STRING), value = 3, flags = RESET_REQUIRED;
+      endoneof;
+      numeric varid = SA_SETUP.Gen3PegPhysicalSlotNumber[1],
+        prompt      = STRING_TOKEN(STR_PEG1_SLOT_NUMBER_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_NUMBER_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 8191,
+        step        = 1,
+        default     = 2,
+      endnumeric;
+
+      suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
+        text
+          help   = STRING_TOKEN(STR_PEG2_INFO_HELP),
+          text   = STRING_TOKEN(STR_PEG2_INFO_NAME),
+          text   = STRING_TOKEN(STR_PEG2_INFO_VALUE),
+          flags  = 0,
+          key    = 0;
+
+        oneof varid   = SA_SETUP.Gen3Peg2MaxLinkSpeed,
+          prompt      = STRING_TOKEN(STR_PEG2_GENX_SUPPORT_PROMPT),
+          help        = STRING_TOKEN(STR_PEG2_GENX_SUPPORT_HELP),
+          option text = STRING_TOKEN (STR_AUTO_STRING), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_GEN1),        value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_GEN2),        value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_GEN3),        value = 3, flags = RESET_REQUIRED;
+        endoneof;
+      endif;
+      suppressif ideqval SETUP_VOLATILE_DATA.PegPresent[OFFSET_2] == 0x0;
+        oneof varid   = SA_SETUP.Gen3Peg2MaxLinkWidth,
+          prompt      = STRING_TOKEN(STR_PEG2_FORCE_XN_PROMPT),
+          help        = STRING_TOKEN(STR_PEG_FORCE_XN_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),            value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X1_PROMPT),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X2_PROMPT),    value = 2, flags = RESET_REQUIRED;
+          //option text = STRING_TOKEN(STR_PEG_FORCE_X4_PROMPT),  value = 3, flags = RESET_REQUIRED;
+          //option text = STRING_TOKEN(STR_PEG_FORCE_X8_PROMPT),  value = 4, flags = RESET_REQUIRED;
+        endoneof;
+
+        oneof varid   = SA_SETUP.Peg2Gen3EqPh2Enable,
+          prompt      = STRING_TOKEN(STR_PEG2_GEN3_EQ_PHASE2_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE2_HELP),
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED_STRING),        value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg2Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg2Gen3EqPh3Method == 1
+          endif
+        endoneof;
+        oneof varid   = SA_SETUP.Peg2Gen3EqPh3Method,
+          prompt      = STRING_TOKEN(STR_PEG2_GEN3_EQ_PHASE3_METHOD_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE3_METHOD_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_HWEQ),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_SWEQ),    value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_STATIC),  value = 3, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 4, flags = RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg2Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg2Gen3EqPh3Method == 1
+          endif
+        endoneof;
+
+        suppressif ideqval SA_SETUP.PegAspm[2] == 0x0
+            OR ideqval SA_SETUP.PegAspm[2] == 2
+            OR ideqval SA_SETUP.PegAspm[2] == 4;
+              oneof varid   = SA_SETUP.Gen3PegAspmL0s[2],
+                prompt      = STRING_TOKEN(STR_PEG2_ASPM_L0S_PROMPT),
+                help        = STRING_TOKEN(STR_PEG2_ASPM_L0S_HELP),
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_RP_STRING),    value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_EP_STRING),    value = 2, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_BOTH_STRING),  value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+              endoneof;
+        endif;
+        oneof varid    = SA_SETUP.Gen3PegDeEmphasis[2],
+          prompt       = STRING_TOKEN(STR_PEG2_DE_EMPHASIS_PROMPT),
+          help         = STRING_TOKEN(STR_PEG2_DE_EMPHASIS_HELP),
+          option text  = STRING_TOKEN (STR_6DB_STRING),  value = 0, flags = RESET_REQUIRED;
+          option text  = STRING_TOKEN (STR_35DB_STRING), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+      endif;
+      //
+      // PEG2 Slot Capabilities
+      //
+      numeric varid = SA_SETUP.Gen3PegSlotPowerLimitValue[2],
+        prompt      = STRING_TOKEN(STR_PEG2_SLOT_POWER_LIMIT_VALUE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_VALUE_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 255,
+        step        = 1,
+        default     = 75,
+      endnumeric;
+      oneof varid   = SA_SETUP.Gen3PegSlotPowerLimitScale[2],
+        prompt      = STRING_TOKEN(STR_PEG2_SLOT_POWER_LIMIT_SCALE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_SCALE_HELP),
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_1_0X_STRING),   value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_1X_STRING),   value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_01X_STRING),  value = 2, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_001X_STRING), value = 3, flags = RESET_REQUIRED;
+      endoneof;
+      numeric varid = SA_SETUP.Gen3PegPhysicalSlotNumber[2],
+        prompt      = STRING_TOKEN(STR_PEG2_SLOT_NUMBER_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_NUMBER_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 8191,
+        step        = 1,
+        default     = 3,
+      endnumeric;
+
+      suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == FlavorUpServer;
+        text
+          help   = STRING_TOKEN(STR_PEG3_INFO_HELP),
+          text   = STRING_TOKEN(STR_PEG3_INFO_NAME),
+          text   = STRING_TOKEN(STR_PEG3_INFO_VALUE),
+          flags  = 0,
+          key    = 0;
+
+        oneof varid   = SA_SETUP.Gen3Peg3MaxLinkSpeed,
+          prompt      = STRING_TOKEN(STR_PEG3_GENX_SUPPORT_PROMPT),
+          help        = STRING_TOKEN(STR_PEG3_GENX_SUPPORT_HELP),
+          option text = STRING_TOKEN (STR_AUTO_STRING), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_GEN1),        value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_GEN2),        value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN (STR_GEN3),        value = 3, flags = RESET_REQUIRED;
+        endoneof;
+      endif;
+      suppressif ideqval SETUP_VOLATILE_DATA.PegPresent[OFFSET_3] == 0x0;
+        oneof varid   = SA_SETUP.Gen3Peg3MaxLinkWidth,
+          prompt      = STRING_TOKEN(STR_PEG3_FORCE_XN_PROMPT),
+          help        = STRING_TOKEN(STR_PEG_FORCE_XN_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),            value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X1_PROMPT),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_PEG_FORCE_X2_PROMPT),    value = 2, flags = RESET_REQUIRED;
+          //option text = STRING_TOKEN(STR_PEG_FORCE_X4_PROMPT),  value = 3, flags = RESET_REQUIRED;
+          //option text = STRING_TOKEN(STR_PEG_FORCE_X8_PROMPT),  value = 4, flags = RESET_REQUIRED;
+        endoneof;
+
+        oneof varid   = SA_SETUP.Peg3Gen3EqPh2Enable,
+          prompt      = STRING_TOKEN(STR_PEG3_GEN3_EQ_PHASE2_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE2_HELP),
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 0, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_ENABLED_STRING),        value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg3Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg3Gen3EqPh3Method == 1
+          endif
+        endoneof;
+        oneof varid   = SA_SETUP.Peg3Gen3EqPh3Method,
+          prompt      = STRING_TOKEN(STR_PEG3_GEN3_EQ_PHASE3_METHOD_PROMPT),
+          help        = STRING_TOKEN(STR_GEN3_EQ_PHASE3_METHOD_HELP),
+          option text = STRING_TOKEN(STR_AUTO_STRING),           value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_HWEQ),    value = 1, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_SWEQ),    value = 2, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_EQ_PH3_METHOD_STATIC),  value = 3, flags = RESET_REQUIRED;
+          option text = STRING_TOKEN(STR_DISABLED_STRING),       value = 4, flags = RESET_REQUIRED;
+          inconsistentif
+            prompt    = STRING_TOKEN(STR_EQ_PH2_PH3_INCONSISTENT_PROMPT),
+            ideqval SA_SETUP.Peg3Gen3EqPh2Enable == 0 AND ideqval SA_SETUP.Peg3Gen3EqPh3Method == 1
+          endif
+        endoneof;
+
+        suppressif ideqval SA_SETUP.PegAspm[3] == 0x0
+            OR ideqval SA_SETUP.PegAspm[3] == 2
+            OR ideqval SA_SETUP.PegAspm[3] == 4;
+              oneof varid   = SA_SETUP.Gen3PegAspmL0s[3],
+                prompt      = STRING_TOKEN(STR_PEG3_ASPM_L0S_PROMPT),
+                help        = STRING_TOKEN(STR_PEG3_ASPM_L0S_HELP),
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_RP_STRING),    value = 1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_EP_STRING),    value = 2, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_PCIE_ASPM_L0S_BOTH_STRING),  value = 3, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+              endoneof;
+        endif;
+        oneof varid    = SA_SETUP.Gen3PegDeEmphasis[3],
+          prompt       = STRING_TOKEN(STR_PEG3_DE_EMPHASIS_PROMPT),
+          help         = STRING_TOKEN(STR_PEG3_DE_EMPHASIS_HELP),
+          option text  = STRING_TOKEN (STR_6DB_STRING),  value = 0, flags = RESET_REQUIRED;
+          option text  = STRING_TOKEN (STR_35DB_STRING), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        endoneof;
+
+      endif;
+      //
+      // PEG3 Slot Capabilities
+      //
+      numeric varid = SA_SETUP.Gen3PegSlotPowerLimitValue[3],
+        prompt      = STRING_TOKEN(STR_PEG3_SLOT_POWER_LIMIT_VALUE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_VALUE_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 255,
+        step        = 1,
+        default     = 75,
+      endnumeric;
+      oneof varid   = SA_SETUP.Gen3PegSlotPowerLimitScale[3],
+        prompt      = STRING_TOKEN(STR_PEG3_SLOT_POWER_LIMIT_SCALE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_POWER_LIMIT_SCALE_HELP),
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_1_0X_STRING),   value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_1X_STRING),   value = 1, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_01X_STRING),  value = 2, flags = RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_POWER_LIMIT_SCALE_0_001X_STRING), value = 3, flags = RESET_REQUIRED;
+      endoneof;
+      numeric varid = SA_SETUP.Gen3PegPhysicalSlotNumber[3],
+        prompt      = STRING_TOKEN(STR_PEG3_SLOT_NUMBER_PROMPT),
+        help        = STRING_TOKEN(STR_PEG_SLOT_NUMBER_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 8191,
+        step        = 1,
+        default     = 3,
+      endnumeric;
+
+      SEPARATOR
+    endform;
+
+  form formid = AUTO_ID(PCIE_GEN3_RX_CTLE_CONTROL_FORM_ID),
+    title       = STRING_TOKEN(STR_GEN3_RX_CTLE_CONTROL_PROMPT);
+
+      SUBTITLE(STRING_TOKEN(STR_GEN3_RX_CTLE_CONTROL_PROMPT))
+      SEPARATOR
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_0],
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_RX_CTLE_BUNDLE0_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE0_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_1],
+        prompt      = STRING_TOKEN(STR_PEG_GEN3_RX_CTLE_BUNDLE1_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE1_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_2],
+        prompt      = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE2_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE2_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_3],
+        prompt      = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE3_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE3_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_4],
+        prompt      = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE4_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE4_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_5],
+        prompt      = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE5_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE5_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_6],
+        prompt      = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE6_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE6_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      numeric varid = SA_SETUP.PegGen3RxCtlePeaking[OFFSET_7],
+        prompt      = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE7_PROMPT),
+        help        = STRING_TOKEN(STR_GEN3_RX_CTLE_BUNDLE7_HELP),
+        flags       = RESET_REQUIRED,
+        minimum     = 0,
+        maximum     = 15,
+        step        = 1,
+        default     = 0,
+      endnumeric;
+
+      oneof varid   = SA_SETUP.Peg0Gen3RxCtleOverride,
+        prompt      = STRING_TOKEN(STR_PEG0_GEN3_RX_CTLE_OVERRIDE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG0_GEN3_RX_CTLE_OVERRIDE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.Peg1Gen3RxCtleOverride,
+        prompt      = STRING_TOKEN(STR_PEG1_GEN3_RX_CTLE_OVERRIDE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG1_GEN3_RX_CTLE_OVERRIDE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.Peg2Gen3RxCtleOverride,
+        prompt      = STRING_TOKEN(STR_PEG2_GEN3_RX_CTLE_OVERRIDE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG2_GEN3_RX_CTLE_OVERRIDE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.Peg3Gen3RxCtleOverride,
+        prompt      = STRING_TOKEN(STR_PEG3_GEN3_RX_CTLE_OVERRIDE_PROMPT),
+        help        = STRING_TOKEN(STR_PEG3_GEN3_RX_CTLE_OVERRIDE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+
+      oneof varid   = SA_SETUP.DmiGen3RxCtleOverride,
+        prompt      = STRING_TOKEN(STR_DMI_GEN3_RX_CTLE_OVERRIDE_PROMPT),
+        help        = STRING_TOKEN(STR_DMI_GEN3_RX_CTLE_OVERRIDE_HELP),
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;
+      endoneof;
+    endform;
+
+
+

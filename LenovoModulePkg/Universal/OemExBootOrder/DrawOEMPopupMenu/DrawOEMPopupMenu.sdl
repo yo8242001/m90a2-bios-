@@ -1,0 +1,91 @@
+TOKEN
+	Name  = "DrawOEMPopupMenu_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable DrawOEMPopupMenu support in Project"
+End
+
+TOKEN
+    Name  = "POPUP_MENU_CAPSULE_UPDATE"
+    Value  = "0"
+    Help  = "Switch for Enabling Popup Menu Capsule Update in the project"
+    TokenType = Boolean
+    TargetH = Yes
+#    Token = "FWCAPSULE_FILE_FORMAT" "=" "1"
+End
+
+PATH
+    Name  = "DRAW_OEM_POPUP_MENU_DIR"
+End
+
+TOKEN
+    Name  = "LEM_POST_TEXT_RESOLUTION_X"
+    Value  = "100"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+
+TOKEN
+    Name  = "LEM_POST_TEXT_RESOLUTION_Y"
+    Value  = "31"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OEM_DEVICE_DEFAULT_COUNT"
+    Value  = "100"
+    Help  = "Popup default OEM device count."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "DrawOEMBootSequPopupMenu,"
+    Parent  = "DrawBbsPopupMenu,"
+    InvokeOrder = ReplaceParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "OemBbsBoot,"
+    Parent  = "BbsBoot,"
+    InvokeOrder = ReplaceParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "OemFastBootBbsBootHook,"
+    Parent  = "FastBootBbsBootHook,"
+    InvokeOrder = ReplaceParent
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiFileInfoGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent    
+End
+
+ELINK
+    Name  = "MemoryAllocationLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(DRAW_OEM_POPUP_MENU_DIR)/DrawOEMPopupMenu.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = 'L"\\IMAGEFW.rom",'
+    Parent  = "PopupMenuCapsuleUpdateDir"
+    InvokeOrder = AfterParent
+End

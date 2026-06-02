@@ -1,0 +1,43 @@
+TOKEN
+    Name  = "FirmwareRollbackProtectionDynamicUpdate_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PcdMapping
+    Name  = "AmiPcdFirmwareRollbackProtection"
+    GuidSpace  = "gAmiHstiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Boolean"
+    Value  = "TRUE"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+#    Token = "IGNORE_IMAGE_ROLLBACK" "=" "0"
+#    Token = "IGNORE_RUNTIME_UPDATE_IMAGE_REVISION_CHECK" "=" "0"
+    Token = "X64_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "AmiPcdFirmwareRollbackProtection"
+    GuidSpace  = "gAmiHstiPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Boolean"
+    Value  = "TRUE"
+    Arch  = "X64"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+#    Token = "IGNORE_IMAGE_ROLLBACK" "=" "0"
+#    Token = "IGNORE_RUNTIME_UPDATE_IMAGE_REVISION_CHECK" "=" "0"
+    Token = "X64_SUPPORT" "=" "1"   
+End
+
+INFComponent
+    Name  = "FirmwareRollbackProtectionDynamicUpdate"
+    File  = "FirmwareRollbackProtectionDynamicUpdate.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

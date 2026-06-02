@@ -1,0 +1,77 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+TOKEN
+    Name = "LEM_POST_FLAG_LIB_SUPPORT"
+End
+
+INFComponent
+    Name = "LEMPostFlagPeiLib"
+    File = "LEMPostFlagPeiLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "PEIM PEI_CORE SEC"
+    Help = "Provide the instance used during DXE phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMPostFlagLib"
+    Instance = "LenovoPkg.LEMPostFlagPeiLib"
+    ModuleTypes = "PEIM PEI_CORE SEC"
+End
+
+INFComponent
+    Name = "LEMPostFlagDxeLib"
+    File = "LEMPostFlagDxeLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+    Help = "Provide the instance used during DXE phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMPostFlagLib"
+    Instance = "LenovoPkg.LEMPostFlagDxeLib"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+INFComponent
+    Name = "LEMPostFlagSmmLib"
+    File = "LEMPostFlagSmmLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+    Help = "Provide the instance used during runtime phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMPostFlagLib"
+    Instance = "LenovoPkg.LEMPostFlagSmmLib"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+End
+
+ELINK
+    Name  = "LEMPostFlagLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMPostFlagLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMPostFlagLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End

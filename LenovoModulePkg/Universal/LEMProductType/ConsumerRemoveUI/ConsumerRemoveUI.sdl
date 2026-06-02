@@ -1,0 +1,43 @@
+TOKEN
+	Name  = "CONSUMER_RUI_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "LNV_PRODUCT_TYPE" "=" "5"
+	Help  = "Main switch to enable CONSUMER_RUI support in Project"
+End
+
+PATH
+    Name  = "CONSUMER_RUI_DIR"
+End
+
+ELINK
+    Name  = "gEfiGraphicsOutputProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+#Remove POST CheckForKey
+ELINK
+    Name  = "ConsumerRUICheckForKey,"
+    Parent  = "CheckForKey,"
+    InvokeOrder = ReplaceParent
+End
+
+#Remove POST DrawImage
+ELINK
+    Name  = "ConsumerRUIDrawQuietBootLogo,"
+    Parent  = "LEMDrawQuietBootLogo,"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(CONSUMER_RUI_DIR)/ConsumerRemoveUITse.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+
+

@@ -1,0 +1,69 @@
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = X64
+#
+#
+
+
+[Defines]
+    INF_VERSION                    = 0x00010017
+    BASE_NAME                      = FlashUcAcmSmm
+    FILE_GUID                      = 563FAFF1-EC71-4EB8-9E6E-60BF1447E285
+    MODULE_TYPE                    = DXE_SMM_DRIVER
+    VERSION_STRING                 = 1.0
+    PI_SPECIFICATION_VERSION       = 0x0001000A
+    ENTRY_POINT                    = FlashUcAcmSmmEntry
+
+
+[Sources]
+    FlashUcAcmSmm.c
+    FlashUcAcmSmm.h
+    FindUcCapsule.c
+
+[Packages]
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCpuModulePkg/AmiCpuModulePkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+    FmpDevicePkg/FmpDevicePkg.dec
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+    UefiDriverEntryPoint
+    UefiRuntimeServicesTableLib
+    UefiBootServicesTableLib
+    SmmServicesTableLib
+    BaseMemoryLib
+    BaseLib
+    DebugLib
+    AmiBufferValidationLib
+    AmiFlashLib
+    HobLib
+    BaseCryptLib
+    CpuCspLib
+    AmiCapsuleUpdateLib
+    AmiCspFlashLib
+    BootGuardLib
+    FmpAuthenticationLib
+    PcdLib
+
+[Guids]
+    gAmiFlashUcAcmSmmHandlerGuid
+    gEfiFmpCapsuleGuid
+
+[Protocols]
+    gAmiFlashUcAcmProtocolGuid  
+    gEdkiiVariableLockProtocolGuid
+    gEfiSmmVariableProtocolGuid
+
+[Pcd]
+    gFmpDevicePkgTokenSpaceGuid.PcdFmpDevicePkcs7CertBufferXdr
+
+[Depex]
+    gEfiSmmBase2ProtocolGuid AND
+    gEdkiiVariableLockProtocolGuid AND
+    gEfiVariableArchProtocolGuid AND
+    gEfiVariableWriteArchProtocolGuid

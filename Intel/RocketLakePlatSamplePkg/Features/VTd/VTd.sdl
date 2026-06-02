@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "PlatSamplePkg_VTd_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel VTd support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PlatformVTdInfoSamplePei"
+    File  = "PlatformVTdInfoSamplePei/PlatformVTdInfoSamplePei.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "PlatformVTdInfoSamplePei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "RocketLakePlatSamplePkg.PlatformVTdInfoSamplePei"
+    Index  = '"BEFORE" "PlatformInitPreMem"'
+End
+
+INFComponent
+    Name  = "PlatformVTdSampleDxe"
+    File  = "PlatformVTdSampleDxe/PlatformVTdSampleDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+    Name  = "PcdVTdPolicyPropertyMask"
+    GuidSpace  = "gIntelSiliconPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "UINT8"
+    Value  = "$(DEFAULT_CONTROL_IOMMU_OPTION)"
+    TargetDSC = Yes
+End

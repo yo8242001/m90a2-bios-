@@ -1,0 +1,37 @@
+TOKEN
+	Name  = "BIOS_GUARD_TOP_SWAP_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "FSP_WRAPPER_ENABLE" "=" "1"
+	Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "BIOS_GUARD_TOP_SWAP_PATH"
+End
+
+INFComponent
+        Name = "BiosGuardTopSwapHook"
+        File = "BiosGuardTopSwapHook.inf"
+        Package = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+        Class = "NULL"
+        Instance = "AmiChipsetModulePkg.BiosGuardTopSwapHook"
+        Override = "AmiModulePkg.Reflash"
+End
+
+TOKEN
+    Name  = "====== Common Setting ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "BiosGuardBeforeFlashUpdateBlocksToUpdate,"
+    Parent  = "BiosGuardRecoveryBeforeFlash,"
+    InvokeOrder = AfterParent
+End

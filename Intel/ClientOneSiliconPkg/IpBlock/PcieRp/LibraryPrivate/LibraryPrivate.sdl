@@ -1,0 +1,101 @@
+TOKEN
+    Name  = "PcieRp_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling PcieRp LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxePchPcieRpPolicyLib"
+    File  = "DxePchPcieRpPolicyLib/DxePchPcieRpPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxePchPcieRpPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxePchPcieRpPolicyLib"
+End
+
+INFComponent
+    Name  = "PcieClientRpLib"
+    File  = "PcieClientRpLib/PcieClientRpLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PcieRpLib"
+    Instance  = "ClientOneSiliconPkg.PcieClientRpLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPciExpressHelpersLib"
+    File  = "PciExpressHelpersLibrary/PeiDxeSmmPciExpressHelpersLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PciExpressHelpersLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPciExpressHelpersLib"
+End
+
+INFComponent
+    Name  = "PeiPchPcieClocksLib"
+    File  = "PeiPchPcieClocksLib/PeiPchPcieClocksLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPchPcieClocksLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchPcieClocksLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPciePreMemRpInitLib"
+    File  = "PeiPcieRpInitLib/PeiPciePreMemRpInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPciePreMemRpInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPciePreMemRpInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPcieRpInitLib"
+    File  = "PeiPcieRpInitLib/PeiPcieRpInitLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPcieRpInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieRpInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPcieRpPolicyLib"
+    File  = "PeiPcieRpPolicyLib/PeiPcieRpPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPcieRpPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieRpPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPcieSipInitLib"
+    File  = "PeiPcieSipInitLib/PeiPcieSipInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPcieSipInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieSipInitLib"
+    ModuleTypes  = "PEIM"
+End
+

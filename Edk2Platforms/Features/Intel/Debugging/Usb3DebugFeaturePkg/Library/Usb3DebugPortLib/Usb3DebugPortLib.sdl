@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "Usb3DebugPortLib_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Usb3DebugPortLib support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "USB3DebugPortLibNull"
+    File  = "Usb3DebugPortLibNull.inf"
+    Package  = "Usb3DebugFeaturePkg"
+    ModuleTypes  = "BASE"
+End
+
+LibraryMapping
+    Class  = "Usb3DebugPortLib"
+    Instance  = "Usb3DebugFeaturePkg.USB3DebugPortLibNull"
+End

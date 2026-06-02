@@ -1,0 +1,163 @@
+ CpuDxe
+
+ Timestamp is 69fc307d (Thu May  7 14:26:05 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 000001b4H .text                   CODE
+ 0001:000001b4 000014abH .text$mn                CODE
+ 0002:00000000 000000b0H .data                   DATA
+ 0002:000000b0 00000090H .rdata                  DATA
+ 0002:00000140 000000b8H .bss                    DATA
+ 0002:000001f8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000000f0H .pdata                  DATA
+ 0004:00000000 000000d8H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       AsmCpuidEx                 0000000000000280     BaseLib:CpuIdEx.obj
+ 0001:00000030       AsmReadTsc                 00000000000002b0     BaseLib:ReadTsc.obj
+ 0001:00000040       AsmCpuid                   00000000000002c0     BaseLib:CpuId.obj
+ 0001:00000070       InternalMemCopyMem         00000000000002f0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000b0       InternalMemSetMem          0000000000000330     BaseMemoryLibRepStr:SetMem.obj
+ 0001:000000d0       InternalMemSetMem64        0000000000000350     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000f0       InternalMemSetMem32        0000000000000370     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:00000110       CpuPause                   0000000000000390     BaseLib:CpuPause.obj
+ 0001:00000120       AsmWbinvd                  00000000000003a0     BaseLib:Wbinvd.obj
+ 0001:00000130       EnableInterrupts           00000000000003b0     BaseLib:EnableInterrupts.obj
+ 0001:00000140       DisableInterrupts          00000000000003c0     BaseLib:DisableInterrupts.obj
+ 0001:00000150       AsmReadEflags              00000000000003d0     BaseLib:ReadEflags.obj
+ 0001:00000160       InternalMemZeroMem         00000000000003e0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000180       AsmReadCr0                 0000000000000400     BaseLib:ReadCr0.obj
+ 0001:00000190       AsmWriteCr0                0000000000000410     BaseLib:WriteCr0.obj
+ 0001:000001a0       AsmWriteCr4                0000000000000420     BaseLib:WriteCr4.obj
+ 0001:000001b0       AsmReadCr4                 0000000000000430     BaseLib:ReadCr4.obj
+ 0001:000001b4       _ModuleEntryPoint          0000000000000434 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000001c8       ProcessLibraryConstructorList 0000000000000448 f   CpuDxe:AutoGen.obj
+ 0001:000002bc       ProcessModuleEntryPointList 000000000000053c f   CpuDxe:AutoGen.obj
+ 0001:0000037c       GetCpuInfo                 00000000000005fc f   CpuDxe:CpuDxe.obj
+ 0001:000003a4       FindPtrToPrivCpuInfoPkg    0000000000000624 f   CpuDxe:CpuDxe.obj
+ 0001:000003e8       GetNumPackages             0000000000000668 f   CpuDxe:CpuDxe.obj
+ 0001:0000040c       GetNumCoresThreads         000000000000068c f   CpuDxe:CpuDxe.obj
+ 0001:000004dc       GetNumThreads              000000000000075c f   CpuDxe:CpuDxe.obj
+ 0001:00000544       GetSbsp                    00000000000007c4 f   CpuDxe:CpuDxe.obj
+ 0001:0000056c       GetApicInfo                00000000000007ec f   CpuDxe:CpuDxe.obj
+ 0001:000005bc       GetAcpiInfo                000000000000083c f   CpuDxe:CpuDxe.obj
+ 0001:000005e8       GetPackageCacheDescr       0000000000000868 f   CpuDxe:CpuDxe.obj
+ 0001:00000624       GetCoreCacheDescr          00000000000008a4 f   CpuDxe:CpuDxe.obj
+ 0001:0000066c       GetPtrToPrivateAmiCpuInfo2Entry 00000000000008ec f   CpuDxe:CpuDxe.obj
+ 0001:000006c4       FillAcpiData               0000000000000944 f   CpuDxe:CpuDxe.obj
+ 0001:000007b0       AddLocalApicCoreEntries    0000000000000a30 f   CpuDxe:CpuDxe.obj
+ 0001:0000088c       CreateCacheData            0000000000000b0c f   CpuDxe:CpuDxe.obj
+ 0001:00000a64       CreatePrivateAmiCpuInfo2   0000000000000ce4 f   CpuDxe:CpuDxe.obj
+ 0001:00000c44       CreatePrivateAmiCpuInfo1   0000000000000ec4 f   CpuDxe:CpuDxe.obj
+ 0001:0000113c       AmiCpuMpServiceCallback    00000000000013bc f   CpuDxe:CpuDxe.obj
+ 0001:00001304       ProgramCpuFeatureOnAps     0000000000001584 f   CpuDxe:CpuDxe.obj
+ 0001:0000134c       ProgramFeatureNotifyEvent  00000000000015cc f   CpuDxe:CpuDxe.obj
+ 0001:00001450       EfiGetSystemConfigurationTable 00000000000016d0 f   UefiLib:UefiLib.obj
+ 0001:000014b0       GetHobList                 0000000000001730 f   DxeHobLib:HobLib.obj
+ 0001:000014e0       GetFirstGuidHob            0000000000001760 f   DxeHobLib:HobLib.obj
+ 0001:00001530       GetCpuSignature            00000000000017b0 f   CpuCspLib:CpuCspLib.obj
+ 0001:00001560       GetCacheSharedThreads      00000000000017e0 f   CpuCspLib:CpuCspLib.obj
+ 0001:000015f4       NumSupportedCpuCores       0000000000001874 f   CpuCspLib:CpuCspLib.obj
+ 0002:00000000       gEfiMpServiceProtocolGuid  00000000000018e0     CpuDxe:AutoGen.obj
+ 0002:00000010       gEfiHobListGuid            00000000000018f0     CpuDxe:AutoGen.obj
+ 0002:00000020       gEfiEndOfDxeEventGroupGuid 0000000000001900     CpuDxe:AutoGen.obj
+ 0002:00000030       gEfiSmmBase2ProtocolGuid   0000000000001910     CpuDxe:AutoGen.obj
+ 0002:00000040       gEfiDxeServicesTableGuid   0000000000001920     CpuDxe:AutoGen.obj
+ 0002:00000050       gAmiWrapperSetupVariableGuid 0000000000001930     CpuDxe:AutoGen.obj
+ 0002:00000060       gAmiCpuInfoProtocol        0000000000001940     CpuDxe:CpuDxe.obj
+ 0002:00000068       gAmiCpuInfoProtocolGuid    0000000000001948     CpuDxe:CpuDxe.obj
+ 0002:00000078       gAmiCpuinfoHobGuid         0000000000001958     CpuDxe:CpuDxe.obj
+ 0002:00000088       gAmiCpuInfo2ProtocolGuid   0000000000001968     CpuDxe:CpuDxe.obj
+ 0002:000000a0       mFrequencyHobGuid          0000000000001980     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000000b0       ??_C@_1CA@IOKGDDCM@?$AAA?$AAm?$AAi?$AAW?$AAr?$AAa?$AAp?$AAp?$AAe?$AAr?$AAS?$AAe?$AAt?$AAu?$AAp?$AA?$AA@ 0000000000001990     CpuDxe:CpuDxe.obj
+ 0002:000000d0       PrivateAmiCpuInfo2Init     00000000000019b0     CpuDxe:CpuDxe.obj
+ 0002:00000140       gCpuInfoHob                0000000000001a20     CpuDxe:CpuDxe.obj
+ 0002:00000160       gAmiMpEventRegistration    0000000000001a40     CpuDxe:CpuDxe.obj
+ 0002:00000168       gST                        0000000000001a48     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000170       gBS                        0000000000001a50     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000178       gImageHandle               0000000000001a58     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000180       gRT                        0000000000001a60     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00000188       mHobList                   0000000000001a68     DxeHobLib:HobLib.obj
+ 0002:000001a0       gDS                        0000000000001a80     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0002:000001c0       gAmiMpEvent                0000000000001aa0     <common>
+ 0002:000001c8       gEfiMpProcContext          0000000000001aa8     <common>
+ 0002:000001d0       gAmiCpuInfo                0000000000001ab0     <common>
+ 0002:000001d8       gNumOfCpus                 0000000000001ab8     <common>
+ 0002:000001e0       gNumOfCpuCores             0000000000001ac0     <common>
+ 0002:000001e8       gEfiMpServicesProtocol     0000000000001ac8     <common>
+ 0002:000001f0       gPrivateAmiCpuInfo2        0000000000001ad0     <common>
+
+ entry point at        0001:000001b4
+
+ Static symbols
+
+ 0001:00000015       AsmCpuidEx.0               0000000000000295     BaseLib:CpuIdEx.obj
+ 0001:0000001c       AsmCpuidEx.1               000000000000029c     BaseLib:CpuIdEx.obj
+ 0001:00000023       AsmCpuidEx.2               00000000000002a3     BaseLib:CpuIdEx.obj
+ 0001:0000002c       AsmCpuidEx.3               00000000000002ac     BaseLib:CpuIdEx.obj
+ 0001:0000004f       AsmCpuid.0                 00000000000002cf     BaseLib:CpuId.obj
+ 0001:00000054       AsmCpuid.1                 00000000000002d4     BaseLib:CpuId.obj
+ 0001:0000005b       AsmCpuid.2                 00000000000002db     BaseLib:CpuId.obj
+ 0001:00000064       AsmCpuid.3                 00000000000002e4     BaseLib:CpuId.obj
+ 0001:0000008a       InternalMemCopyMem.0       000000000000030a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000009a       @CopyBackward              000000000000031a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000a3       @CopyBytes                 0000000000000323     BaseMemoryLibRepStr:CopyMem.obj
+ 0002:00000098       ?ProcId@?1??FillAcpiData@@9@9 0000000000001978     CpuDxe:CpuDxe.obj
+ 0002:00000148       ?Entry@?1??AddLocalApicCoreEntries@@9@9 0000000000001a28     CpuDxe:CpuDxe.obj
+ 0002:00000150       gZeroCacheDesc             0000000000001a30     CpuDxe:CpuDxe.obj
+ 0002:00000190       gAmiCspSmmBase2            0000000000001a70     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000198       gAmiCspInSmm               0000000000001a78     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:000001a8       gPkgCacheDesc              0000000000001a88     CpuDxe:CpuDxe.obj
+ 0002:000001b0       gAcpiData                  0000000000001a90     CpuDxe:CpuDxe.obj
+ 0002:000001b8       gAcpiDataNumEntries        0000000000001a98     CpuDxe:CpuDxe.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000001b80     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000001b8c     CpuDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000001b98     CpuDxe:AutoGen.obj
+ 0003:00000024       $pdata$GetNumCoresThreads  0000000000001ba4     CpuDxe:CpuDxe.obj
+ 0003:00000030       $pdata$GetNumThreads       0000000000001bb0     CpuDxe:CpuDxe.obj
+ 0003:0000003c       $pdata$GetApicInfo         0000000000001bbc     CpuDxe:CpuDxe.obj
+ 0003:00000048       $pdata$GetPtrToPrivateAmiCpuInfo2Entry 0000000000001bc8     CpuDxe:CpuDxe.obj
+ 0003:00000054       $pdata$FillAcpiData        0000000000001bd4     CpuDxe:CpuDxe.obj
+ 0003:00000060       $pdata$AddLocalApicCoreEntries 0000000000001be0     CpuDxe:CpuDxe.obj
+ 0003:0000006c       $pdata$CreateCacheData     0000000000001bec     CpuDxe:CpuDxe.obj
+ 0003:00000078       $pdata$CreatePrivateAmiCpuInfo2 0000000000001bf8     CpuDxe:CpuDxe.obj
+ 0003:00000084       $pdata$CreatePrivateAmiCpuInfo1 0000000000001c04     CpuDxe:CpuDxe.obj
+ 0003:00000090       $pdata$AmiCpuMpServiceCallback 0000000000001c10     CpuDxe:CpuDxe.obj
+ 0003:0000009c       $pdata$ProgramFeatureNotifyEvent 0000000000001c1c     CpuDxe:CpuDxe.obj
+ 0003:000000a8       $pdata$EfiGetSystemConfigurationTable 0000000000001c28     UefiLib:UefiLib.obj
+ 0003:000000b4       $pdata$GetHobList          0000000000001c34     DxeHobLib:HobLib.obj
+ 0003:000000c0       $pdata$GetFirstGuidHob     0000000000001c40     DxeHobLib:HobLib.obj
+ 0003:000000cc       $pdata$GetCpuSignature     0000000000001c4c     CpuCspLib:CpuCspLib.obj
+ 0003:000000d8       $pdata$GetCacheSharedThreads 0000000000001c58     CpuCspLib:CpuCspLib.obj
+ 0003:000000e4       $pdata$NumSupportedCpuCores 0000000000001c64     CpuCspLib:CpuCspLib.obj
+ 0004:00000000       $unwind$GetHobList         0000000000001c80     DxeHobLib:HobLib.obj
+ 0004:00000000       $unwind$GetPtrToPrivateAmiCpuInfo2Entry 0000000000001c80     CpuDxe:CpuDxe.obj
+ 0004:00000000       $unwind$GetApicInfo        0000000000001c80     CpuDxe:CpuDxe.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000001c80     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$GetNumThreads      0000000000001c80     CpuDxe:CpuDxe.obj
+ 0004:00000000       $unwind$GetFirstGuidHob    0000000000001c80     DxeHobLib:HobLib.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000001c88     CpuDxe:AutoGen.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000001c94     CpuDxe:AutoGen.obj
+ 0004:0000001c       $unwind$GetNumCoresThreads 0000000000001c9c     CpuDxe:CpuDxe.obj
+ 0004:0000002c       $unwind$FillAcpiData       0000000000001cac     CpuDxe:CpuDxe.obj
+ 0004:00000044       $unwind$AddLocalApicCoreEntries 0000000000001cc4     CpuDxe:CpuDxe.obj
+ 0004:00000058       $unwind$CreateCacheData    0000000000001cd8     CpuDxe:CpuDxe.obj
+ 0004:00000070       $unwind$CreatePrivateAmiCpuInfo2 0000000000001cf0     CpuDxe:CpuDxe.obj
+ 0004:00000080       $unwind$CreatePrivateAmiCpuInfo1 0000000000001d00     CpuDxe:CpuDxe.obj
+ 0004:00000098       $unwind$AmiCpuMpServiceCallback 0000000000001d18     CpuDxe:CpuDxe.obj
+ 0004:000000ac       $unwind$ProgramFeatureNotifyEvent 0000000000001d2c     CpuDxe:CpuDxe.obj
+ 0004:000000b4       $unwind$EfiGetSystemConfigurationTable 0000000000001d34     UefiLib:UefiLib.obj
+ 0004:000000bc       $unwind$GetCpuSignature    0000000000001d3c     CpuCspLib:CpuCspLib.obj
+ 0004:000000c4       $unwind$GetCacheSharedThreads 0000000000001d44     CpuCspLib:CpuCspLib.obj
+ 0004:000000d0       $unwind$NumSupportedCpuCores 0000000000001d50     CpuCspLib:CpuCspLib.obj

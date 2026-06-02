@@ -1,0 +1,60 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+#MdePkg.dec#MdePkg.dec
+
+[Defines]
+  INF_VERSION               = 0x00010005
+  VERSION_STRING            = 1.0
+  BASE_NAME                 = LEMSAPAMLock
+  MODULE_TYPE               = DXE_DRIVER
+  FILE_GUID                 = 10811F41-037E-4ebe-9872-771D7646FFFA
+  ENTRY_POINT               = LEMSAPAMLockEntryPoint
+
+  
+[Sources]
+  LEMSAPAMLock.c
+
+[LibraryClasses]
+  AmiDxeLib
+  LEMBSPLib 
+  OEMEMLib
+  UefiDriverEntryPoint 
+  PciLib
+
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec 
+  AmiModulePkg/AmiModulePkg.dec
+
+[Protocols]
+  
+[Guids]
+  gLenovoDmVariableGuid
+  gLenovoSkipSAPAMLockGuid
+  gAmiLegacyBootProtocolGuid
+   
+[Depex.common.DXE_DRIVER]
+  TRUE
+
+
+	

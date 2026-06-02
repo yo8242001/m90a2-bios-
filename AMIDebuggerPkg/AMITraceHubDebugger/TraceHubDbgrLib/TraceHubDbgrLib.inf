@@ -1,0 +1,76 @@
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************
+
+## @file TraceHubDbgrLib.inf
+#  INF Component of AmiTraceHub Debugger Lib 
+##
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = TraceHubDbgrLib
+MODULE_TYPE = BASE
+LIBRARY_CLASS = TraceHubDbgrLib
+FILE_GUID = e3243d0b-5df1-49b4-8ba6-0158245aba4e
+
+
+[Sources.common]
+TraceHubDbgr.c
+TraceHubDbgr.h
+
+[Sources.ia32]
+TraceHubDbgrIA32.asm    | MSFT
+
+[Sources.x64]
+TraceHubDbgrX64.asm    | MSFT
+
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+BaseLib
+PcdLib
+HobLib
+BaseMemoryLib
+DebugLib
+DebugSupportLib
+
+[LibraryClasses.IA32]
+PeiServicesLib
+
+[Ppis]
+  gEfiPeiMemoryDiscoveredPpiGuid
+  
+[Guids]
+  gEfiEventLegacyBootGuid                       ## CONSUMES
+  
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress  ## CONSUMES
+
+#***********************************************************************
+#***********************************************************************
+#**                                                                   **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.          **
+#**                                                                   **
+#**                       All Rights Reserved.                        **
+#**                                                                   **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                   **
+#**                       Phone: (770)-246-8600                       **
+#**                                                                   **
+#***********************************************************************
+#***********************************************************************

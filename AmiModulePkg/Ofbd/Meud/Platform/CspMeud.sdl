@@ -1,0 +1,149 @@
+TOKEN
+    Name  = "CSP_MEUD_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable ME Firmware Update Chipset function in Project"
+End
+
+TOKEN
+    Name  = "ME_DEFINITIONS"
+    Value  = "{$(SPI_BASE), 0xB4, 0xB8, 0, 0x16, 0, 0x40, 0, 0x100}"
+    Help  = "ME Relating Registers Configuration (ME 11.0).\{SPI BAR, FDOC, FDOD, HECI Bus, HECI Device, HECI Function, HECI Host FW Status, ME/SeC Disable Bar, Disable Bit}"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NonBIOS_Validation"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "Validate non-BIOS Region's correctness before flashing."
+    Token = "SecSMIFlash_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(OFBD_MEUD_DIR)/Platform/CspMeud.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiCryptoPkg/AmiCryptoPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+    Token = "SecSMIFlash_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "PchInfoLib"
+    Parent  = "AMI_OFBD_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "MdePkg/MdePkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gAmiSmmDigitalSignatureProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiCertPkcs7Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiCertX509Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiCertSha256Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiHashAlgorithmSha256Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiHashAlgorithmSha384Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiHashAlgorithmSha512Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+ELINK
+    Name  = "gEfiCertRsa2048Guid"
+    Parent  = "AMI_OFBD_GUIDS"
+    InvokeOrder = AfterParent
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+MODULE
+    Help  = "Includes CspMeud.mak to Project"
+    File  = "CspMeud.mak"
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+TOKEN
+    Name  = "MEFWCAPSULE_CERT_FORMAT"
+    Value  = "$(FWCAPSULE_CERT_FORMAT)"
+    Help  = "1 - PKCS#7 Certificate. Require access to 3rd party sign tools(MS signtool.exe or openSSL)\0 - FwCapsule Hdr includes UEFI RSA2048_SHA256 Certificates"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_MEFW_SIGNED"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)TigerLake.bin"
+    Help  = "File of the BIOS + ME FW image to be signed."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "NonBIOS_Validation" "=" "1"
+End
+
+TOKEN
+    Name  = "BIOS_MEFW_SIGNED_FILE"
+    Value  = "$(BUILD_DIR)$(PATH_SLASH)AmiCrbMeRoms$(PATH_SLASH)NonBIOSValidate$(PATH_SLASH)BIOSMESIGN.BIN"
+    Help  = "File name of the signed BIOS + ME FW image."
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "NonBIOS_Validation" "=" "1"
+End

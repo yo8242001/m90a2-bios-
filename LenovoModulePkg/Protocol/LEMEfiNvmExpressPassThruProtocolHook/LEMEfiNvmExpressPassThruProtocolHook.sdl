@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "LEM_EFI_NVMEXPRESS_PASSTHRU_PROTOCOL_HOOK_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable EfiNvmExpressPassThruProtocolHook support in Project"
+End
+
+PATH
+    Name  = "LEM_EFI_NVMEXPRESS_PASSTHRU_PROTOCOL_HOOK_DIR"
+End
+
+OUTPUTREGISTER
+    Name  = "LEM_EFI_NVMEXPRESS_PASSTHRU_PROTOCOL_HOOK_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMEfiNvmExpressPassThruProtocolHook.h"
+    Template  = "LEMEfiNvmExpressPassThruProtocolHookTempl.txt"
+End
+
+ELINK
+	Name  = "LEMEfiNvmExpressPassThruProtocolHookList"
+	InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMEfiNvmExpressPassThruProtocolHook"
+    File  = "LEMEfiNvmExpressPassThruProtocolHook.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#gEfiNvmExpressPassThruProtocolGuid be installed at binding driver (BDS)
+#after and dxe module dispatch
+#FFS_FILE
+#    Name  = "LEMEfiNvmExpressPassThruProtocolHook"
+#    FD_AREA  = "FV_MAIN"
+#    INFComponent  = "LenovoModulePkg.LEMEfiNvmExpressPassThruProtocolHook"
+#    Apriori_Index  = "2"
+#End
+

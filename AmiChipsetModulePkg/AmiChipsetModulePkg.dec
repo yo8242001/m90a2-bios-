@@ -1,0 +1,140 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file
+#   This package files provides definitions for AMI Chipset specific interfaces and library classes.
+##
+ 
+ [Defines]
+ DEC_SPECIFICATION              = 0x00010005
+ PACKAGE_NAME                   = AmiChipsetModulePkg
+ PACKAGE_GUID                   = D528069B-F350-469a-8EE7-1DB000FA8DE3
+ PACKAGE_VERSION                = 0.1
+
+ #
+ # The following information is for reference only and not required by the build tools.
+ #
+ #  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+ #
+
+[Includes]
+  Include
+  Include/Ppi
+  Include/Protocol
+  Include/Library
+  Include/Guid
+  ../Build
+
+[LibraryClasses]
+
+
+[Guids]
+  gAmiChipsetModulePkgTokenSpaceGuid = {0xe938c9be,0xcfc2,0x4a9d,{0xa3,0xcd,0x96,0x53,0xd8,0x13,0x30,0x09}}
+  gAmiSmmRsTableGuid = {0x395c33fe,0x287f,0x413e,{0xa0,0x55,0x80,0x88,0xc0,0xe1,0xd4,0x3e}}
+
+  ## Include/Guid/NbChipsetGuid.h
+  gAmiChipsetVariableGuid = {0x40312829, 0x7891, 0x4abd, {0xb2, 0x00, 0x0c, 0x54, 0x1b, 0x06, 0x19, 0x39}}
+  gAmiNbPegInfoGuid = {0x7d971640, 0x6815, 0x408a, {0xac, 0x4f, 0xbc, 0xb7, 0xa3, 0xbd, 0x93, 0x36}}
+
+  ## Include/Guid/SbChipsetGuid.h
+  gAmiSbDxeInitDoneGuid = {0x7551C584, 0xD387, 0x44D8, {0xB8, 0x9F, 0x34, 0xA1, 0x8C, 0x70, 0xF9, 0xC8}}
+
+  ## Include/Guid/SbChipsetGuid.h
+  gIdeSataAcpiTableStorageGuid =   { 0x22046D50, 0xF390, 0x498c, { 0x92, 0xE5, 0x5B, 0xA4, 0xF8, 0xE7, 0xF8, 0xB6 } }
+
+  ## Include/Guid/AmiTbtHrStatus.h
+  gAmiTbtHrStatusGuid = {0xba1d893b, 0x803e, 0x4b26, {0xa3, 0xde, 0x58, 0x57, 0x3, 0xff, 0x7b, 0xd6}}
+
+  ## Include/Guid/AmiTbtHob.h
+  gAmiTbtHobGuid = {0xf85db11d, 0x69bd, 0x4019, {0x9d, 0x57, 0x72, 0x1c, 0x9f, 0x43, 0xb2, 0xc8}}
+
+  ##
+  ## This File Guid Create for AmiUpdateCspResources driver.
+  ##
+  ## IntelRoyalParkPkg/Edk2/MdeModulePkg/Bus/Pci/PciHostBridgeDxe/PciHostBridgeDxe.inf
+  gRcPciHostBridgeFileGuid = { 0x128FB770, 0x5E79, 0x4176, {0x9E, 0x51, 0x9B, 0xB2, 0x68, 0xA1, 0x7D, 0xD1}}
+  
+  ## Include/Guid/AmiCspGlobalNvs.h
+  gAmiCspGlobalNvsPtrGuid={0x1a8c8808,0xd6ad,0x46b3,{0x95,0xe4,0x82,0x46,0x1b,0x51,0x86,0x1}}
+
+  #
+  # GUID defined for Intel RaidDriverSmm.efi driver
+  #
+  gEfiRstTokenSpaceGuid = { 0x5851f882, 0xf6c3, 0x4663, { 0xab, 0xd8, 0x55, 0x36, 0xa4, 0x68, 0x9c, 0xf8 }}
+
+[Protocols]
+  ## Include/Protocol/AmiTbtPlatformPolicy.h
+  gAmiTbtPlatformPolicyProtocolGuid = {0x380D7A5E, 0x1BCA, 0x11E1, {0xA1, 0x10, 0xE8, 0xEB, 0x47, 0x24, 0x01, 0x9B}}
+
+  ## Include/Protocol/PeriodicSmiControl.h
+  gAmiPeriodicSmiControlProtocolGuid = {0x801e9def, 0xddbb, 0x4ca3, {0x96, 0x98, 0xc9, 0x15, 0x8e, 0xb8, 0x6a, 0xea}}
+
+  ## Include/Protocol/AmiI2cHcOperation.h
+  gAmiI2cHcOperationProtocolGuid = {0x61984eae, 0x5d17, 0x458b, {0x92, 0x92, 0x7c, 0x7d, 0xc, 0xbd, 0x9, 0x3}}
+
+  ## Fix run sudo Fwts uefirttime fail
+  gAmiCspFwtsRunTimeSvcProtocolGuid = {0x27CFAC87, 0x46CC, 0x11D4, {0x9A, 0x38, 0x00, 0x90, 0xAA, 0xBB, 0xCC, 0xDD}}
+
+  ## AMI SB Global NVS
+  gAmiSbNvsAreaProtocolGuid = {0x377e6d6b, 0x454e, 0x4e06, {0x87, 0x48, 0x7f, 0xd0, 0xf2, 0xb3, 0xe6, 0xd9}}
+    
+  ## ThirdPartyVideo
+  gAmiTpvNvsAreaProtocolGuid = {0x393da8e8,0xb295, 0x4561, {0xaf, 0x14, 0x5e, 0xcd, 0xfe, 0xc, 0x3f, 0x70}}
+  
+  ## Include/Protocol/AmiCspGlobalNvsAreaProtocol.h
+  gAmiCspGlobalNvsAreaProtocolGuid={0x81c6c521, 0x47d0, 0x47ba, {0x94, 0xdf, 0x4, 0x80, 0xd4, 0x9b, 0x27, 0x5d}}
+
+  ## Include/Protocol/AmiSpiHcOperation.h
+  gAmiSpiHcOperationProtocolGuid = {0x9e93d4ca, 0x8c91, 0x4c29, {0x88, 0xb6, 0x92, 0xee, 0xd2, 0x9b, 0x58, 0xc}}
+
+[Ppis]
+  ## Include/Ppi/NbCpuOnlyResetPpi.h
+  gAmiPeiNbCpuOnlyResetPpiGuid = {0x1f0f049e, 0x3a68, 0x4c97, {0x86, 0x5a, 0xbc, 0x5e, 0xed, 0x79, 0x20, 0xe7}}
+
+  ## Include/Ppi/MemoryErrorReportPpi.h
+  gAmiMemoryErrorReportPpiGuid = {0x85226559, 0x0def, 0x48d8, {0xa8, 0xc9, 0xb7, 0x46, 0xd6, 0xa4, 0xdf, 0x01}}
+
+  ## Include/Ppi/GpioConfigDonePpi.h
+  gAmiSbGpioConfigDonePpiGuid = {0x6a8bf33a, 0x3cfd, 0x4ba2, {0x81, 0xd3, 0xda, 0xd8, 0x83, 0x6c, 0xbb, 0xc8}}
+  
+  ## Include/Ppi/AmiUsbChipInitPpi.h
+  gAmiUsbChipInitPpiGuid = {0xdb75358d, 0xfef0, 0x4471, {0xa8, 0xd, 0x2e, 0xeb, 0x13, 0x8, 0x2d, 0x2d}}
+  
+  # AMI_READY_FOR_RST_RESOURCE_PPI_GUID 
+  gAmiReadyForRstResourcePpiGuid = { 0x5e2a6aa1, 0xae98, 0x435b, { 0xa7, 0x90, 0x61, 0x4a, 0x11, 0x33, 0xc0, 0x78 } }
+
+  # AMI_READY_FOR_RST_PEIM_EXECUTION_PPI_GUID 
+  gAmiReadyForRstPeimExecutionPpiGuid = { 0x10814D62, 0xB1B7, 0x4C22, { 0x89, 0x9D, 0x49, 0xC1, 0xA5, 0xC7, 0xc2, 0x68 } }
+
+  # AMI_READY_FOR_RECOVERY_DEVICE_EXECUTION_PPI_GUID
+  gAmiReadyForRecoveryDeviceExecutionPpiGuid = { 0xd59c1a58, 0x80c5, 0x453b, { 0xa1, 0x12, 0xe1, 0x66, 0x54, 0x15, 0xb8, 0x99 } }
+
+[PcdsFixedAtBuild]
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdSbPwrLossDataMask|0x0|UINT16|0x20000016
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdSmbusArpSupport|FALSE|BOOLEAN|0x30000007
+
+[PcdsDynamic]
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdSbWakeType|0x0|UINT8|0x20000014
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdSbPwrLossData|0x0|UINT16|0x20000015
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiBiosGuard|0x0|UINT8|0x20000017
+  gAmiChipsetModulePkgTokenSpaceGuid.AmiPcdCspNvsNtpb|0x1|UINT8|0x20000018
+
+[PcdsFixedAtBuild, PcdsPatchableInModule, PcdsDynamic, PcdsDynamicEx]
+  ## This is the GUID of the FFS which contains the VBIOS
+  # The default GUID can be updated by patching or runtime if platform support multiple VBIOS configurations.
+  # @Prompt GUID of the FFS which contains the VBIOS
+  # {0x76646656, 0x48F0, 0x4814, 0xB9, 0x88, 0x6B, 0x74, 0xB3, 0xD8, 0x14, 0xA6};
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdIntelGraphicsVBiosFileGuid|{0x56, 0x66, 0x64, 0x76, 0xF0, 0x48, 0x14, 0x48, 0xB9, 0x88, 0x6B, 0x74, 0xB3, 0xD8, 0x14, 0xA6}|VOID*|0x30000000
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOemUsbPerPortDisableSupport|FALSE|BOOLEAN|0x30000001
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOemUsbPerPortDisableS4Support|FALSE|BOOLEAN|0x30000008
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOrgSaDebugHook|0|UINT32|0x30000004
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiOrgSaMrcReturnFromSmc|0|UINT32|0x30000005
+
+  # Be sure to patch the gEfiRstTokenSpaceGuid.PcdRstPciExpressBaseAddress token's value to the same value
+  # that is assigned to gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+  gEfiRstTokenSpaceGuid.PcdRstPciExpressBaseAddress|0x00000000E0000000|UINT64|0x30000006
+

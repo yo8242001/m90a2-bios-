@@ -1,0 +1,81 @@
+TOKEN
+    Name  = "AmiChipsetErrorLogPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AmiChipsetErrorLogPkg support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "PeiChipsetLog_SUPPORT"
+    Value  = "1"
+    Help  = "Active LogDataPeiLib() for error data collection in PEI."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "DxeChipsetLog_SUPPORT"
+    Value  = "1"
+    Help  = "Active LogDataDxeLib() for error data collection in DXE."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SmmChipsetLog_SUPPORT"
+    Value  = "1"
+    Help  = "Active LogDataSmmLib() for error data collection in SMM."
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PEI_ERROR_LOG_COUNT"
+    Value  = "10"
+    Help  = "Limit the error log report on PEI service"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+INFComponent
+    Name  = "ChipsetLogDataPeiLib"
+    File  = "LogData/ChipsetLogDataLib/ChipsetLogDataPeiLib.inf"
+    Package  = "AmiChipsetErrorLogPkg"
+End
+
+INFComponent
+    Name  = "ChipsetLogDataDxeLib"
+    File  = "LogData/ChipsetLogDataLib/ChipsetLogDataDxeLib.inf"
+    Package  = "AmiChipsetErrorLogPkg"
+End
+
+INFComponent
+    Name  = "LogDataDxe"
+    File  = "LogData/ChipsetLogDataDriver/LogDataDxe.inf"
+    Package  = "AmiChipsetErrorLogPkg"
+    ModuleTypes = "DXE_RUNTIME_DRIVER"
+End
+
+INFComponent
+    Name  = "LogDataSmm"
+    File  = "LogData/ChipsetLogDataDriver/LogDataSmm.inf"
+    Package  = "AmiChipsetErrorLogPkg"
+    ModuleTypes = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+	Class  = "ChipsetLogDataPeiLib"
+	Instance  = "AmiChipsetErrorLogPkg.ChipsetLogDataPeiLib"
+End
+
+LibraryMapping
+	Class  = "ChipsetLogDataDxeLib"
+	Instance  = "AmiChipsetErrorLogPkg.ChipsetLogDataDxeLib"
+End

@@ -1,0 +1,75 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+
+[Defines]
+  INF_VERSION     = 0x00010005
+  VERSION_STRING  = 1.0
+  BASE_NAME       = LEMCollectBootFlowInfo
+  MODULE_TYPE     = DXE_DRIVER
+  LIBRARY_CLASS   = NULL
+  FILE_GUID       = D602D4E9-1F13-4e0f-8B6C-2B2FD32977D6
+
+[Sources]
+  LEMCollectBootFlowInfo.h
+  LEMCollectBootFlowInfo.c
+  CollectOptionInfo.c
+  CollectDriverNameInfo.c
+  CollectPostInfo.c
+  NetworkTypeMerge.c
+  SetRelatedVariables.c
+  BootOptionDispatchProtocol.c
+  VMD.c
+  VmdVrocVolumeInfo.h
+  EfiNVMePassThru.c
+
+[LibraryClasses]
+  AmiDxeLib
+  OEMEMLib
+  DevicePathLib
+  UefiDriverEntryPoint
+  PrintLib
+
+[Protocols]
+  gCollectBootInfoProtocolGuid
+  gEfiLEMDiskRelatedProtocolGuid
+  gEfiPciRootBridgeIoProtocolGuid
+  gEfiLEMSataPortOverrideProtocolGuid
+  gEfiLEMSataPortOverride2ProtocolGuid
+  gLEMBootOptionDispatchProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+
+[Guids]
+  gLenovoGlobalVariableGuid
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  MdePkg/MdePkg.dec
+
+[Depex.common.DXE_DRIVER]
+  TRUE
+
+

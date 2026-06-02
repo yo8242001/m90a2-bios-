@@ -1,0 +1,32 @@
+TOKEN
+  Name  = "PlatformBiosGuardBinary_SUPPORT"
+  Value  = "1"
+  Help  = "Main switch to enable Platform BiosGuardBinary support in Project"
+  TokenType = Boolean
+  TargetMAK = Yes
+  Master = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_SL2BIN"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)$(PATH_SLASH)BIOSGuardSL2BIN_PV_2.0.4926.exe"
+  TokenType = File
+  TargetMAK = Yes
+End
+
+TOKEN
+  Name  = "PLATFORM_BIOS_GUARD_PB"
+  Value  = "$(PLATFORM_BIOSGUARD_BIN_PATH)$(PATH_SLASH)BIOSGuardPB_PV_2.0.4926.exe"
+  TokenType = File
+  TargetMAK = Yes
+End
+
+PATH
+  Name  = "PLATFORM_BIOSGUARD_BIN_PATH"
+End
+
+MODULE
+  File  = "PlatformBiosGuardBinary.mak"
+End
+
+

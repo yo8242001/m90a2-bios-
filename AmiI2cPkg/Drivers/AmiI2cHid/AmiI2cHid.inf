@@ -1,0 +1,80 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiI2cHid
+  FILE_GUID                      = b835921b-fd04-412e-9748-9889881b75b2
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeI2cHid
+
+[Sources]
+  I2cKeyboard.c
+  I2cSimplePointer.c
+  I2cAbsolutePointer.c
+  AmiI2cHid.c
+  I2cCommon.c
+  AmiI2cHid.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiHidPkg/AmiHidPkg.dec
+  AmiI2cPkg/AmiI2cPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  DebugLib
+  PcdLib
+  DxeI2cPolicyLib
+  BaseMemoryLib
+  BaseHidParseReportLib
+
+[Guids]
+  gAmiI2cDev1Guid
+  gAmiI2cDev2Guid
+  gAmiI2cDev3Guid
+
+[FeaturePcd]
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1Support
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2Support
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3Support
+
+[Protocols]
+  gEfiI2cIoProtocolGuid
+  gAmiHidIoProtocolGuid
+  gAmiI2cDevicePolicyProtocolGuid
+
+[Pcd]
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1ControllerIndex
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1BusConfiguration
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1SlaveAddress
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev1HidAddress
+
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2ControllerIndex
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2BusConfiguration
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2SlaveAddress
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev2HidAddress
+
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3ControllerIndex
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3BusConfiguration
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3SlaveAddress
+  gAmiI2cPkgTokenSpaceGuid.AmiPcdI2cDev3HidAddress
+
+[Depex]
+  gAmiI2cDevicePolicyProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

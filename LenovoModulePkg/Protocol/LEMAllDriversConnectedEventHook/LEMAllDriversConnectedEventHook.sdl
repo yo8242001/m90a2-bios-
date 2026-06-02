@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "LEM_ALLDRIVERS_CONNECTED_HOOK_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMAllDriversConnectedEventHook support in Project"
+End
+
+PATH
+    Name  = "LEM_ALL_DRIVERS_CONNECTED_EVENT_PATH"
+    Help  = "Path to LEM hdd security end protocol hook"
+End
+
+MODULE
+	Help  = "Includes LEMAllDriversConnectedEventHook.mak to Project"
+	File  = "LEMAllDriversConnectedEventHook.mak"
+End
+
+ELINK
+	Name  = "LEMAllDriversConnectedEventHookList"
+	InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMAllDriversConnectedEventHook"
+    File  = "LEMAllDriversConnectedEventHook.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#gBdsAllDriversConnectedProtocolGuid be installed at BDS
+#after dxe module dispatch
+#FFS_FILE
+#    Name  = "LEMAllDriversConnectedEventHook"
+#    FD_AREA  = "FV_MAIN"
+#    INFComponent  = "LenovoModulePkg.LEMAllDriversConnectedEventHook"
+#    Apriori_Index  = "2"
+#End
+
+

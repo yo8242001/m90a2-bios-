@@ -1,0 +1,39 @@
+TOKEN
+	Name  = "NVMeErase_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable NVMeErase support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    	Name  = "NVME_ERASE_DIR"
+End
+
+ELINK
+    	Name  = "$(NVME_ERASE_DIR)/NVMeErase.c"
+    	Parent  = "TSE_SOURCE_FILES"
+    	InvokeOrder = AfterParent
+End
+
+ELINK
+    	Name  = "$(NVME_ERASE_DIR)/NVMeEraseSetupTokens.c"
+    	Parent  = "SetupCallbackFiles"
+    	InvokeOrder = AfterParent
+End
+
+ELINK
+    	Name  = "NVMeEraseFormCallBack,"
+    	Parent  = "PasswordFormCallbackHook"
+    	InvokeOrder = AfterParent
+End
+
+#TOKEN
+#    	Name  = "ENTER_TO_SETUP_VALUE"
+#    	Value  = "0x55"
+#    	TokenType = Integer
+#    	TargetH = Yes
+#End

@@ -1,0 +1,80 @@
+TOKEN
+    Name  = "BluetoothPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for BpCommonPkg Bluetooth support in the project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "UEFI_BlUETOOTH_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "DEFAULT_UEFI_BLUETOOTH_SUPPORT_OPTION"
+    Value  = "0"
+    Help  = "Default value of the UEFI Bluetooth Support option."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "BluetoothBusDxe"
+    File  = "BluetoothBusDxe/BluetoothBusDxe.inf"
+    Package  = "BluetoothPkg"
+    ModuleTypes  = "UEFI_DRIVER" 
+End
+
+INFComponent
+    Name  = "BluetoothConnectionManagerDxe"
+    File  = "BluetoothConnectionManagerDxe/BluetoothConnectionManagerDxe.inf"
+    Package  = "BluetoothPkg"
+    ModuleTypes  = "UEFI_DRIVER" 
+End
+
+INFComponent
+    Name  = "BluetoothHidDxe"
+    File  = "BluetoothHidDxe/BluetoothHidDxe.inf"
+    Package  = "BluetoothPkg"
+    ModuleTypes  = "UEFI_DRIVER" 
+End
+
+INFComponent
+    Name  = "HidKbDxe"
+    File  = "HidKbDxe/HidKbDxe.inf"
+    Package  = "BluetoothPkg"
+    ModuleTypes  = "UEFI_DRIVER" 
+End
+
+INFComponent
+    Name  = "HidMouseDxe"
+    File  = "HidMouseDxe/HidMouseDxe.inf"
+    Package  = "BluetoothPkg"
+    ModuleTypes  = "UEFI_DRIVER" 
+End
+
+INFComponent
+    Name  = "UsbBtHciDxe"
+    File  = "UsbBtHciDxe/UsbBtHciDxe.inf"
+    Package  = "BluetoothPkg"
+    ModuleTypes  = "UEFI_DRIVER" 
+End
+
+PATH
+    Name = "BluetoothPkg_DIR"
+End
+
+ELINK
+    Name = "$(BluetoothPkg_DIR)/BluetoothSetup.sd"
+    Parent = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(BluetoothPkg_DIR)/BluetoothSetup.uni"
+    Parent = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BluetoothPkg_DIR)/BluetoothConnectionManagerDxe/BluetoothConnectionManager.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End

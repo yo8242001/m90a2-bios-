@@ -1,0 +1,162 @@
+TOKEN
+	Name  = "ESA_CONSOLE_DISPLAY"
+	Value  = "0"
+	Help  = "Main switch to enable EsaConsoleDisplay in ESA"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH   = Yes
+	Master = Yes
+End
+
+TOKEN
+    Name  = "FrontpageBin_SUPPORT"
+    Value  = "0"
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Switch for Enabling Frontpage_SUPPORT support in the project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "Frontpage_SUPPORT"
+    Value  = "0"
+    TargetMAK = Yes
+    TargetH = Yes
+    Help  = "Front Page is not supported for ESA terminal"
+    TokenType = Boolean
+End
+
+PATH
+    Name  = "ESA_CONSOLE_DIR"
+End
+
+ELINK
+    Name  = "EsaConsoleDisplay"
+    Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "ESA_SOURCES_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "EsaConsoleDisplayC"
+    Parent  = "ADDITIONAL_Esa_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "EsaConsoleDisplayC"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "EsaConsoleDisplay"
+	File  = "EsaConsoleDisplay.inf"
+	Package  = "SkiaPkg"
+	ModuleTypes  = "UEFI_DRIVER"
+	Token = "ESA_SOURCES_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "EsaConsoleDisplayC"
+    File  = "EsaConsoleDisplayC.inf"
+    Package  = "SkiaPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+LibraryMapping
+	Class  = "EsaConsoleDisplay"
+	Instance  = "SkiaPkg.EsaConsoleDisplay"
+	ModuleTypes  = "UEFI_APPLICATION UEFI_DRIVER DXE_DRIVER"
+	Token = "ESA_SOURCES_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "EsaConsoleDisplayC"
+    Instance  = "SkiaPkg.EsaConsoleDisplayC"
+    ModuleTypes  = "UEFI_APPLICATION UEFI_DRIVER DXE_DRIVER"
+End
+
+ELINK
+    Name  = "{ LAUNCH_FILE_PATH, TerminalUIHandleLaunchFileSystem },"
+    Parent  = "{ LAUNCH_FILE_PATH, HandleLaunchFileSystem },"
+    Token = "SETUP_SUPPORT_ADD_BOOT_OPTION" "=" "1"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{ LAUNCH_FILE_PATH_DRIVER, TerminalUIHandleLaunchFileSystemDriver },"
+    Parent  = "{ LAUNCH_FILE_PATH_DRIVER, HandleLaunchFileSystemDriver },"
+    Token = "SETUP_SUPPORT_ADD_DRIVER_OPTION" "=" "1"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(ESA_CONSOLE_DIR)/ConsoleDisplay.h"
+    Parent  = "AMITSE_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "TSE_USE_FILE_BROWSER_PROTOCOL"
+    Value  = "1"
+    Help  = "  1=> Will call File Browser library functions."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+#this is needed if we have TSE_USE_FILE_BROWSER_PROTOCOL and SETUP_SUPPORT_ADD_BOOT_OPTION
+# if we don't link file browser library, we can avoid this
+#if this is used, some generic changes needed for CLANG
+Token
+    Name = "TSE_CLANG_SUPPORT"
+    Value = "1"
+    Help = "0 => Use HiiGetString() from TSE; 1=> CLang build is incompatible with TSE's HiiGetString. TseHiiGetString will be used instead. TSESources needed to change this token"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+# have to override the max cols/rows - or it will be reset by TSE code 
+TOKEN
+    Name  = "STYLE_MAX_ROWS"
+    Value  = "(UINT16)(24)"
+    Help  = "Maximum rows in standard mode"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "STYLE_MAX_COLS"
+    Value  = "(UINT16)(80)"
+    Help  = "Maximum columns in Standard mode"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "ESA_TSE_FULL_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "TSE_PRN_SCRN_EVENT_SUPPORT"
+    Value  = "0"
+    Help  = "Turn on to generate Print screen event if TSE_PRN_SCRN_KEY_SCAN key pressed."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_STORE_KEYCODE_PASSWORD"
+    Value  = "0"
+    Help  = "Unicode values only"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "TSE_USE_AMI_EFI_KEYCODE_PROTOCOL"
+    Value  = "1"
+    Help  = "AMIKeyCode Protocol support. TSE Sources need to be present to disable this token"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End

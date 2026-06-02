@@ -1,0 +1,121 @@
+
+	TITLE	nec_apm12.ASM -- OEM INTERRUPT NB IMPLEMENTATION
+;//******************************************************************************
+;//******************************************************************************
+;//**                                                                          **
+;//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+;//**                                                                          **
+;//**                           All Rights Reserved.                           **
+;//**                                                                          **
+;//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+;//**                                                                          **
+;//**                         Phone (86)-512-57360204                          **
+;//**                                                                          **
+;//******************************************************************************
+;//******************************************************************************
+;//******************************************************************************
+;//**                                                                          **
+;//**                 	(C)Copyright 1984-2009  Lenovo Group                   **
+;//**                                                                          **
+;//**                         All Rights Reserved                              **
+;//**                                                                          **
+;//**        No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;//**                                                                          **
+;//**                         Phone: 86-10-58868888                            **
+;//**                                                                          **
+;//******************************************************************************
+;//******************************************************************************
+
+;//******************************************************************************
+;// $Header:\Universal\OEMINT15\OemOKRInt15\OemOKRInt15_AMD.csm16   08/22/07 4:00p Chali Gu $
+;//
+;// $Revision: 1 $
+;//
+;// $Date: 08/22/07 4:00p $
+;//******************************************************************************
+;// Revision History
+;// ----------------
+;// $Log:\Universal\OEMINT15\OemOKRInt15\OemOKRInt15_AMD.csm16 $
+;//
+;// 1. 08/22/07 4:00p Chali Gu
+;// 
+;//******************************************************************************
+;//<AMI_FHDR_START>
+;//
+;// Name: OemOKRInt15_AMD.csm16
+;//
+;// Description: 
+;//		
+;//
+;//<AMI_FHDR_END>
+;//******************************************************************************
+include token.equ
+
+CSMOEM_CSEG SEGMENT PARA PUBLIC 'CODE' USE16
+	ASSUME cs:CSMOEM_CSEG, ds:CSMOEM_CSEG
+
+.386p
+
+OldIntHandler	LABEL DWORD
+	IntSegSav	dw	0
+	IntOfsSav	dw	0
+
+
+OemOKRInt15Proc PROC NEAR PUBLIC
+
+	cmp	ax, 05307h					;;check boot order function
+	je	OKRSubfunction
+
+    jmp	DWORD PTR cs:[OldIntHandler]
+
+OemOKRInt15Proc endp
+
+OKRSubfunction::
+    cmp bx, 1h
+    jnz OKRSubfunctionExit
+    cmp cx, 3h
+    jnz OKRSubfunctionExit
+
+;power down system
+	;Check if Sleep SMI is enabled we will disable it.
+    mov al,04h  ;sleep SMI bit. (PMU 0x4)
+    mov dx,0CD6h
+    out dx,al
+    mov dx,0CD7h
+    in  al,dx
+    and al, 07fh;
+    out dx, al        
+
+	;Clear All PM  Status
+    mov dx, MKF_PM_BASE_ADDRESS
+    in  ax, dx
+    out dx, ax
+    
+	;Go to S5
+    mov dx, MKF_PM_BASE_ADDRESS + 4
+    in  ax, dx
+    or  ah, 031h        ;S5
+    out dx, ax
+    jmp $ ; halt here
+
+OKRSubfunctionExit:
+	clc
+	retf	2
+
+CSMOEM_CSEG ENDS
+
+END
+
+;******************************************************************************
+;******************************************************************************
+;**                                                                          **
+;**  (C)Copyright 2001-2007, American Megatrends Software(KunShan) Co.,Ltd.  **
+;**                                                                          **
+;**                           All Rights Reserved.                           **
+;**                                                                          **
+;**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+;**                                                                          **
+;**                         Phone (86)-512-57360204                          **
+;**                                                                          **
+;******************************************************************************
+;******************************************************************************

@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiNetworkPkg\UefiNetworkStack\Ipv4\PreserveIP4ConfigVariable\PreserveIP4ConfigVariable\Makefile

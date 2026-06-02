@@ -1,0 +1,1 @@
+..\Tools\keygen.exe ..\BiosGuardKeys\BiosGuardPrivate.key ..\BiosGuardKeys\BiosGuardPublic.key

@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "MinPlatformPkg_Services_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MinPlatformPkg Services support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "SB_STALL_PPI_SUPPORT"
+    Value  = "0"
+    Help  = "Enable this token if Stall PPI is from south bridge.\ If not disable this and provide reset functionality from other PEIM."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "StallServicePei"
+    File  = "StallServicePei/StallServicePei.inf"
+    Package  = "MinPlatformPkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "StallServicePei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "MinPlatformPkg.StallServicePei"
+    Index  = "1"
+End
+

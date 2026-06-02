@@ -1,0 +1,1274 @@
+### @file
+# Component information file for the Platform Init Advanced Pre-Memory PEI module.
+#
+#@copyright
+#  INTEL CONFIDENTIAL
+#  Copyright 2014 - 2020 Intel Corporation.
+#
+#  The source code contained or described herein and all documents related to the
+#  source code ("Material") are owned by Intel Corporation or its suppliers or
+#  licensors. Title to the Material remains with Intel Corporation or its suppliers
+#  and licensors. The Material may contain trade secrets and proprietary and
+#  confidential information of Intel Corporation and its suppliers and licensors,
+#  and is protected by worldwide copyright and trade secret laws and treaty
+#  provisions. No part of the Material may be used, copied, reproduced, modified,
+#  published, uploaded, posted, transmitted, distributed, or disclosed in any way
+#  without Intel's prior express written permission.
+#
+#  No license under any patent, copyright, trade secret or other intellectual
+#  property right is granted to or conferred upon you by disclosure or delivery
+#  of the Materials, either expressly, by implication, inducement, estoppel or
+#  otherwise. Any license under such intellectual property rights must be
+#  express and approved by Intel in writing.
+#
+#  Unless otherwise agreed by Intel in writing, you may not remove or alter
+#  this notice or any other notice embedded in Materials by Intel or
+#  Intel's suppliers or licensors in any way.
+#
+#  This file contains a 'Sample Driver' and is licensed as such under the terms
+#  of your license agreement with Intel or your vendor. This file may be modified
+#  by the user, subject to the additional terms of the license agreement.
+#
+# @par Specification Reference:
+#
+# @par Glossary:
+###
+
+# DO NOT EDIT
+# FILE auto-generated
+
+[Defines]
+  INF_VERSION                = 0x00010017
+  BASE_NAME                  = PlatformInitAdvancedPreMem
+  FILE_GUID                  = 56BBC314-B442-4D5A-BA5C-D842DAFDBB24
+  MODULE_TYPE                = PEIM
+  VERSION_STRING             = 1.0
+  ENTRY_POINT                = PlatformInitAdvancedPreMemEntryPoint
+
+[Packages.IA32]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  UefiCpuPkg/UefiCpuPkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+  BoardModulePkg/BoardModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  SecurityPkg/SecurityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  IntelSiliconPkg/IntelSiliconPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  Build/ChipsetReference.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiCpuModulePkg/AmiCpuModulePkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+  AmiTcgPkg/AmiTcgPkg.dec
+
+[Binaries.IA32]
+  PE32|PlatformInitAdvancedPreMem.efi
+  PEI_DEPEX|PlatformInitAdvancedPreMem.depex
+
+[PatchPcd.IA32]
+
+[Protocols.IA32]
+
+[Ppis.IA32]
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## SOMETIMES_CONSUMES ## NOTIFY
+  gEfiPeiReadOnlyVariable2PpiGuid
+
+  ## CONSUMES
+  ## NOTIFY
+  gEfiPeiMemoryDiscoveredPpiGuid
+
+  ## CONSUMES
+  ## NOTIFY
+  gSiPreMemPolicyReadyPpiGuid
+
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  gPchSpiPpiGuid
+
+  ## NOTIFY
+  gEfiPeiResetPpiGuid
+
+  ## NOTIFY
+  ## PRODUCES
+  gEfiPeiMasterBootModePpiGuid
+
+  ## NOTIFY
+  gEfiPeiVirtualBlockIoPpiGuid
+
+  ## CONSUMES
+  gEfiPeiDeviceRecoveryModulePpiGuid
+
+  ## CONSUMES
+  gEfiPeiRecoveryModulePpiGuid
+
+  ## CONSUMES
+  gEfiPeiBootInRecoveryModePpiGuid
+
+  ## CONSUMES
+  gEfiPeiVirtualBlockIo2PpiGuid
+
+  ## CONSUMES
+  ## SOMETIMES_CONSUMES
+  gSiPreMemDefaultPolicyInitPpiGuid
+
+  gPeiFvCnvDispatchFlagPpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## NOTIFY
+  gWdtPpiGuid
+
+  ## CONSUMES
+  gMeBeforeDidSentPpiGuid
+
+  # AMI_OVERRIDE_START >>> Install PPI after Gpio Config done
+  gAmiSbGpioConfigDonePpiGuid
+
+  gPatchConfigurationDataPreMemPpiGuid
+
+  ## SOMETIMES_CONSUMES
+  gEdkiiPeiShadowMicrocodePpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gSiPolicyPpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ##CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gSiPreMemPolicyPpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gHeciPpiGuid
+
+  ## PRODUCES
+  gMbpSensitivePpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gEfiEndOfPeiSignalPpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gEfiPeiMpServicesPpiGuid
+
+  ## PRODUCES
+  gPeiTxtMemoryUnlockedPpiGuid
+
+  ## PRODUCES
+  gPeiTxtReadyToRunMemoryInitPpiGuid
+
+  ## CONSUMES
+  gPeiTpmInitializedPpiGuid
+
+  ## CONSUMES
+  gPeiTpmInitializationDonePpiGuid
+
+  ## CONSUMES
+  gEfiSecPlatformInformationPpiGuid
+
+  gCompatibleMemoryInitPpiGuid
+
+  ## CONSUMES
+  gSiPolicyReadyPpiGuid
+
+  ## SOMETIMES_PRODUCES
+  gEfiPeiFirmwareVolumeInfoPpiGuid
+
+  ## SOMETIMES_PRODUCES
+  gEfiPeiFirmwareVolumeInfo2PpiGuid
+
+  ## CONSUMES
+  gHeciControlPpiGuid
+
+  ## CONSUMES
+  gEdkiiPlatformSpecificResetHandlerPpiGuid
+
+  ## SOMETIMES_CONSUMES
+  gPcdPpiGuid
+
+  ## CONSUMES
+  gEfiPeiPcdPpiGuid
+
+  ## SOMETIMES_CONSUMES
+  gGetPcdInfoPpiGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiGetPcdInfoPpiGuid
+
+  ## CONSUMES
+  gAmiDebugServicePpiGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gPeiDTbtPolicyPpiGuid
+
+  ## PRODUCES
+  gFspmArchConfigPpiGuid
+
+  ## PRODUCES
+  gReadyForGopConfigPpiGuid
+
+  gAmiPeiSbCustomPpiGuid
+
+  gAmiPeiNbCustomPpiGuid
+
+  ## CONSUMES
+  gSiDefaultPolicyInitPpiGuid
+
+  gEfiPeiStallPpiGuid
+
+  gAmiPeiEndOfMemDetectGuid
+
+  gAmiPeiBeforeMrcGuid
+
+  gAmiPeiAfterMrcGuid
+
+
+[Guids.IA32]
+  ## CONSUMES
+  ## CONSUMES
+  #EIP599568 [USI][Lenovo-AIO][M90a-2] CML_S CPU, C State Support will be limited to C7 or below.+
+  ## CONSUMES ## Variable
+  gCpuSetupVariableGuid
+
+  ## PRODUCES ## HOB
+  gFastBootFunctionEnabledHobGuid
+
+  ## PRODUCES ## HOB
+  gDebugConfigHobGuid
+
+  ## PRODUCES ## HOB
+  gTcoWdtHobGuid
+
+  ## PRODUCES ## HOB
+  gFastBootExceptionInfoHobGuid
+
+  ## CONSUMES
+  ## CONSUMES ## Variable
+  gDebugConfigVariableGuid
+
+  ## CONSUMES
+  #EIP489827 [USI][Lenovo-AIO][M90a] M.2 Slot 2 work abnormally +
+  ## CONSUMES ## Variable
+  gPchSetupVariableGuid
+
+  ## CONSUMES
+  # AMI_OVERRIDE  gBootStateGuid                                ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES ## Variable
+  gSetupVariableGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  #EIP700519 [USI][Lenovo-AIO][M90a-2] CML CPU(6+2) + speed 2933 Memory, memory speed issue. ++
+  ## CONSUMES ## Variable
+  gSaSetupVariableGuid
+
+  ## CONSUMES
+  ## CONSUMES ## Variable
+  gEfiGlobalVariableGuid
+
+  ## CONSUMES
+  gSysFwUpdateProgressGuid
+
+  ## CONSUMES
+  gFvTsnMacAddressGuid
+
+  ## CONSUMES
+  gMeDisabledEventHobGuid
+
+  gBoardModuleTokenSpaceGuid
+
+  gSiPkgTokenSpaceGuid
+
+  gEfiMdeModulePkgTokenSpaceGuid
+
+  gUefiCpuPkgTokenSpaceGuid
+
+  gEdkiiS3SmmInitDoneGuid
+
+  gEdkiiMicrocodePatchHobGuid
+
+  ## CONSUMES
+  ##CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gOverclockingPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gCpuPowerMgmtVrConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  gCpuTestConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gCpuPowerMgmtPsysConfigGuid
+
+  ## PRODUCES ## HOB
+  ## CONSUMES ## HOB
+  gEdkiiFpdtExtendedFirmwarePerformanceGuid
+
+  gMeBiosPayloadHobGuid
+
+  ## CONSUMES
+  gMeFwHobGuid
+
+  gMePreMemPolicyHobGuid
+
+  gMePolicyHobGuid
+
+  gAmtPolicyHobGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gMePeiPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gMePeiConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gAmtPeiConfigGuid
+
+  gMeFirmwareVersionHobGuid
+
+  gMeSavedPmconHobGuid
+
+  gTxtInfoHobGuid
+
+  ## CONSUMES
+  ## PRODUCES
+  gCpuSgxConfigGuid
+
+  ##CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  gCpuSecurityPreMemConfigGuid
+
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gCpuTxtPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  gCpuConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gCpuPowerMgmtBasicConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  gCpuConfigLibPreMemConfigGuid
+
+  gCpuInitDataHobGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gCpuPowerMgmtCustomConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  ## CONSUMES
+  gCpuPowerMgmtTestConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gTcssHobGuid
+
+  gSaConfigHobGuid
+
+  gPchGlobalResetGuid
+
+  gTxtPrivateBaseHobGuid
+
+  gEfiEventReadyToBootGuid
+
+  gTxtAcmInfoTableGuid
+
+  ##CONSUMES
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gBiosGuardConfigGuid
+
+  ##CONSUMES
+  gIntelSmbiosDataHobGuid
+
+  gHtBistHobGuid
+
+  gSmramCpuDataHeaderGuid
+
+  gPeiAcpiCpuDataGuid
+
+  ## PRODUCES
+  gEdkiiCpuFeaturesSetDoneGuid
+
+  gGpioCheckConflictHobGuid
+
+  gGpioLibUnlockHobGuid
+
+  ## SOMETIMES_CONSUMES   ## UNDEFINED
+  gEfiStatusCodeSpecificDataGuid
+
+  ## SOMETIMES_CONSUMES   ## UNDEFINED
+  gEfiStatusCodeDataTypeDebugGuid
+
+  gSiMemoryInfoDataGuid
+
+  ## CONSUMES
+  gPcieRpPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSiPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gPciePreMemConfigGuid
+
+  gHybridStorageConfigGuid
+
+  gHybridStorageHobGuid
+
+  ## CONSUMES
+  gCpuPcieHobGuid
+
+  ## CONSUMES
+  gPchPcieConfigGuid
+
+  ## CONSUMES
+  ## PRODUCES
+  gVtdConfigGuid
+
+  gPciImrHobGuid
+
+  ## CONSUMES
+  gPmConfigGuid
+
+  ## CONSUMES
+  gFivrConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gSiConfigGuid
+
+  ## CONSUMES
+  gP2sbConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gPchGeneralConfigGuid
+
+  ## CONSUMES
+  gInterruptConfigGuid
+
+  ## CONSUMES
+  gIoApicConfigGuid
+
+  gTraceHubDataHobGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gIshPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSpiConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gCpuDmiPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gHostBridgePeiPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gHostBridgePeiConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSerialIoConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gHybridGraphicsConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSaPciePeiPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gSaPciePeiConfigGuid
+
+  ## PRODUCES
+  ## CONSUMES
+  gCpuPcieRpPrememConfigGuid
+
+  ## PRODUCES
+  gCpuPcieRpConfigGuid
+
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gTcssPeiConfigGuid
+
+  ## CONSUMES
+  ## PRODUCES
+  ## CONSUMES
+  gTcssPeiPreMemConfigGuid
+
+  ## CONSUMES
+  gGnaConfigGuid
+
+  ## CONSUMES
+  gPsfConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gThcConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gPchTraceHubPreMemConfigGuid
+
+  ## CONSUMES
+  gCpuTraceHubPreMemConfigGuid
+
+  ## CONSUMES
+  gWatchDogPreMemConfigGuid
+
+  ## CONSUMES
+  gUsbConfigGuid
+
+  ## CONSUMES
+  gUsb2PhyConfigGuid
+
+  ## CONSUMES
+  gUsb3HsioConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSmbusPreMemConfigGuid
+
+  ## CONSUMES
+  gSdCardConfigGuid
+
+  ## CONSUMES
+  gEmmcConfigGuid
+
+  ## CONSUMES
+  gUfsConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSataConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gPchDmiConfigGuid
+
+  ## CONSUMES
+  gIshConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gIehConfigGuid
+
+  ## CONSUMES
+  gHdAudioConfigGuid
+
+  ## CONSUMES
+  gHdAudioPreMemConfigGuid
+
+  ## CONSUMES
+  gGbeConfigGuid
+
+  ## CONSUMES
+  gEspiConfigGuid
+
+  ## CONSUMES
+  gDciPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gCnviConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gThermalConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gRtcConfigGuid
+
+  ## PRODUCES
+  ## CONSUMES
+  gPeiITbtConfigGuid
+
+  ## CONSUMES
+  gGraphicsPeiPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gGraphicsPeiConfigGuid
+
+  ## PRODUCES
+  ## CONSUMES
+  gSaMiscPeiPreMemConfigGuid
+
+  ## PRODUCES
+  gSaMiscPeiConfigGuid
+
+  ## PRODUCES
+  gCpuPciePeiPreMemConfigGuid
+
+  ## PRODUCES
+  gPramPreMemConfigGuid
+
+  ## PRODUCES
+  gMemoryConfigGuid
+
+  ## PRODUCES
+  gMemoryConfigNoCrcGuid
+
+  ## PRODUCES
+  gTwoLmPreMemConfigGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gRstConfigGuid
+
+  ## CONSUMES
+  gFlashProtectionConfigGuid
+
+  ## CONSUMES
+  gLockDownConfigGuid
+
+  ## CONSUMES
+  gSerialIrqConfigGuid
+
+  ## CONSUMES
+  gHsioConfigGuid
+
+  ## COMSUMES
+  ## CONSUMES
+  gPchGeneralPreMemConfigGuid
+
+  ## CONSUMES
+  gLpcPreMemConfigGuid
+
+  ## CONSUMES
+  gHsioPciePreMemConfigGuid
+
+  ## CONSUMES
+  gHsioSataPreMemConfigGuid
+
+  ## CONSUMES
+  gAdrConfigGuid
+
+  gSiScheduleResetHobGuid
+
+  gTwoLmInfoHobGuid
+
+  ## SOMETIMES_PRODUCES ## GUID # FV File System Guid.
+  gEfiFirmwareFileSystem2Guid
+
+  gMeEopDoneHobGuid
+
+  gMeDidSentHobGuid
+
+  ## SOMETIMES_PRODUCES ## HOB # MemoryAllocation StackHob
+  gEfiHobMemoryAllocStackGuid
+
+  ## SOMETIMES_PRODUCES ## HOB # MemoryAllocation BspStoreHob
+  gEfiHobMemoryAllocBspStoreGuid
+
+  ## SOMETIMES_PRODUCES ## HOB # MemoryAllocation ModuleHob
+  gEfiHobMemoryAllocModuleGuid
+
+  gAmiGlobalVariableGuid
+
+  ## PRODUCES CONSUMES
+  gFirmwareBootMediaHobGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gPlatformInitFvLocationGuid
+
+  gBootStateAfterCapsuleGuid
+
+  gLenovoGlobalVariableGuid
+
+  gDTbtInfoHobGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gSiSetupVariableGuid
+
+  ## CONSUMES
+  gMeBiosExtensionSetupGuid
+
+  ## CONSUMES
+  gAmtForcePushPetPolicyGuid
+
+  ## CONSUMES
+  gMemoryConfigVariableGuid
+
+  ## CONSUMES
+  gS3MemoryVariableGuid
+
+  ## CONSUMES
+  gEfiCapsuleVendorGuid
+
+  ## CONSUMES
+  gBiosGuardModuleGuid
+
+  ## CONSUMES
+  gBiosGuardModuleGuidRKLS
+
+  ## CONSUMES
+  ## CONSUMES
+  gBiosGuardHobGuid
+
+  ## CONSUMES
+  gEfiMemoryTypeInformationGuid
+
+  # AMI_OVERRIDE_START >>> AMI don't support SecurityPkg.
+  #  gEfiTpmDeviceInstanceTpm12Guid                ## CONSUMES
+  #  gEfiTpmDeviceInstanceTpm20DtpmGuid            ## CONSUMES
+  # AMI_OVERRIDE_END <<< AMI don't support SecurityPkg.
+  ## CONSUMES
+  gEfiMemoryOverwriteControlDataGuid
+
+  ## CONSUMES
+  gTianoLogoGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gTxtApStartupPeiFileGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gTxtBiosAcmPeiFileGuid
+
+  ## CONSUMES
+  gMeSetupVariableGuid
+
+  ## CONSUMES
+  gVmdPeiConfigGuid
+
+  ## CONSUMES
+  gEfiFmpCapsuleGuid
+
+  ## SOMETIMES_PRODUCES
+  gSkipBiosLockForSysFwUpdateGuid
+
+  ## CONSUMES
+  gVmdInfoHobGuid
+
+  ## CONSUMES
+  gScsEmmcSoftwareTuningVariableGuid
+
+  ## CONSUMES
+  gFmpDevicePlatformMonolithicGuid
+
+  ## CONSUMES
+  gFmpDevicePlatformBiosGuid
+
+  ## CONSUMES
+  gFmpDevicePlatformMeGuid
+
+  ## CONSUMES
+  gFmpDevicePlatformBtGAcmGuid
+
+  ## CONSUMES
+  gFmpDevicePlatformuCodeGuid
+
+  gSaDataHobGuid
+
+  ## CONSUMES
+  gTelemetryPeiConfigGuid
+
+  ## CONSUMES
+  gTsnConfigGuid
+
+  ## CONSUMES
+  gFusaConfigGuid
+
+  ## CONSUMES
+  gTraceHubConfigVariableGuid
+
+  ## CONSUMES
+  gStartupAcmPeiFileGuid
+
+  # AMI_OVERRIDE_START >>> AMI don't support SecurityPkg. Update the value of SgxSinitDataFromTpm in the CpuRcPolicyPei.c.
+  #  gEfiTpmDeviceInstanceTpm20DtpmGuid            ## CONSUMES
+  #  gEfiTpmDeviceInstanceTpm12Guid                ## CONSUMES
+  # AMI_OVERRIDE_END <<< AMI don't support SecurityPkg. Update the value of SgxSinitDataFromTpm in the CpuRcPolicyPei.c.
+  ## CONSUMES
+  gElixirSpringsPatchGuid
+
+  ## PRODUCES  ## UNDEFINED # specifies LZMA custom decompress algorithm.
+  gLzmaCustomDecompressGuid
+
+  ## CONSUMES
+  gWdtPersistentDataGuid
+
+  ## SOMETIMES_CONSUMES ## HOB
+  ## SOMETIMES_PRODUCES ## HOB
+  ## SOMETIMES_CONSUMES ## GUID
+  gBiosIdGuid
+
+  gAmiChipsetVariableGuid
+
+  gAmiCpuInternalInfoHobGuid
+
+  gPchConfigHobGuid
+
+  gFspHobGuid
+
+
+[PcdEx.IA32]
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOnEarlyPreMem
+
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOnEarlyPreMemSize
+
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOffEarlyPreMem
+
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTableWwanOffEarlyPreMemSize
+
+  #
+  # EC FailSafe Cpu Temp and Fan Speed Setting
+  #
+  gBoardModuleTokenSpaceGuid.PcdEcFailSafeActionCpuTemp
+
+  gBoardModuleTokenSpaceGuid.PcdEcFailSafeActionFanPwm
+
+  ## CONSUMES
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuMaxLogicalProcessorNumber
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuMicrocodePatchAddress
+
+  ## CONSUMES
+  ## CONSUMES
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuMicrocodePatchRegionSize
+
+  ## CONSUMES
+  ## Produces
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuApLoopMode
+
+  ## SOMETIMES_CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuApTargetCstate
+
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdSevEsIsEnabled
+
+  ## CONSUMES
+  gEfiMdeModulePkgTokenSpaceGuid.PcdGhcbBase
+
+  ## CONSUMES
+  ## CONSUMES
+  ## SOMETIMES_CONSUMES
+  gSiPkgTokenSpaceGuid.PcdSiPciExpressBaseAddress
+
+  ## PRODUCES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuFeaturesSetting
+
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuProcTraceMemSize
+
+  ## CONSUMES
+  gUefiCpuPkgTokenSpaceGuid.PcdCpuProcTraceOutputScheme
+
+  ## CONSUMES
+  gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength
+
+  gBoardModuleTokenSpaceGuid.PcdDisableVpdGpioTable
+
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTable
+
+  gBoardModuleTokenSpaceGuid.PcdBoardGpioTablePreMem
+
+
+[LibraryClasses.IA32]
+## @LIB_INSTANCES
+#  Intel/ClientOneSiliconPkg/Library/BasePostCodeToScratchPadLibNull/BasePostCodeToScratchPadLibNull.inf
+#  Intel/ClientOneSiliconPkg/Library/TraceHubDebugLibNull/TraceHubDebugLibNull.inf
+#  UefiCpuPkg/Library/VmgExitLibNull/VmgExitLibNull.inf
+#  UefiCpuPkg/Library/BaseXApicX2ApicLib/BaseXApicX2ApicLib.inf
+#  UefiCpuPkg/Library/MpInitLib/PeiMpInitLib.inf
+#  UefiCpuPkg/Library/BaseUefiCpuLib/BaseUefiCpuLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/Overclocking/LibraryPrivate/BaseOcFruLib/BaseOcFruLib.inf
+#  MdeModulePkg/Library/PeiPerformanceLib/PeiPerformanceLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/LibraryPrivate/PeiMeInitLib/PeiMeInitLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiDxeMeChipsetLib/PeiDxeMeChipsetLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiDxeSoftwareGuardLib/PeiDxeSoftwareGuardLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiCpuPowerOnConfigLib/PeiCpuPowerOnConfigLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Overclocking/LibraryPrivate/PeiOcInitLib/PeiOcInitLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Overclocking/LibraryPrivate/PeiOcLib/PeiOcLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiCpuPowerMgmtLib/PeiCpuPowerMgmtLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiTxtLib/PeiTxtLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/BiosGuard/LibraryPrivate/PeiBiosGuardLib/PeiBiosGuardLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiCpuInitLib/PeiCpuInitLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiDxeMeShowBufferLib/PeiDxeMeShowBufferLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/LibraryPrivate/PeiDxeHeciInitLib/PeiDxeHeciInitLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/Library/BaseGpioCheckConflictLib/BaseGpioCheckConflictLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/LibraryPrivate/PeiGpioHelpersLib/PeiGpioHelpersLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/LibraryPrivate/PeiDxeSmmPchSbiAccessLib/PeiDxeSmmPchSbiAccessLib.inf
+#  MdePkg/Library/BasePciCf8Lib/BasePciCf8Lib.inf
+#  MdeModulePkg/Library/OemHookStatusCodeLibNull/OemHookStatusCodeLibNull.inf
+#  AmiChipsetModulePkg/Library/AmiSbMiscLib/Pei/AmiSbMiscWrapperLib.inf
+#  MdeModulePkg/Library/PeiReportStatusCodeLib/PeiReportStatusCodeLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Wdt/LibraryPrivate/PeiDxeSmmWdtCommonLib/PeiDxeSmmWdtCommonLib.inf
+#  OemPkg/Library/OemBoardIdLib/OemBoardIdLib.inf
+#  OemPkg/Library/OemSioLib/OemSioLib.inf
+#  CrbPkg/Library/CrbLib/CrbLib.inf
+#  AmiChipsetModulePkg/Library/AmiSbMiscLib/AmiSbMiscLib.inf
+#  AmiChipsetModulePkg/Library/AmiHpetApicLib/AmiHpetApicLib.inf
+#  AmiChipsetModulePkg/Library/AmiSmbiosLib/AmiSmbiosLib.inf
+#  AmiChipsetModulePkg/Library/AmiSmmLib/AmiSmmLib.inf
+#  AmiChipsetModulePkg/Library/AmiGpioLib/AmiGpioLib.inf
+#  AmiChipsetModulePkg/Library/SbCspIoDecodeLib/SbCspIoDecodeLib.inf
+#  AmiChipsetModulePkg/Library/AmiShadowLib/AmiShadowLib.inf
+#  AmiChipsetModulePkg/Library/AmiNbMiscLib/AmiNbMiscLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/LibraryPrivate/PeiCpuInitFruLib/PeiCpuInitFruLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeTxtLib/PeiDxeTxtLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/MemoryInit/Rkl/XCompatibility/CompatibilitySupportConsLib/CompatibilitySupportConsLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Graphics/Library/PeiDxeSmmGraphicsInfoLib/GraphicsInfoLibVer1.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/Library/PeiDxeSmmGraphicsInfoFruLib/GraphicsInfoFruLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiDxeMeTypeLib/PeiDxeMeTypeLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/LibraryPrivate/PeiPchPcieClocksLib/PeiPchPcieClocksLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/LibraryPrivate/PeiPcieSipInitLib/PeiPcieSipInitLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/Library/PeiPcieRpLib/PeiPcieRpLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/LibraryPrivate/PcieClientRpLib/PcieClientRpLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Rst/LibraryPrivate/PeiHybridStorageLib/PeiHybridStorageLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/LibraryPrivate/PciExpressHelpersLibrary/PeiDxeSmmPciExpressHelpersLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/LibraryPrivate/PeiPcieRpInitLib/PeiPcieRpInitLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Fia/LibraryPrivate/PeiPchFiaLib/PeiPchFiaLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Espi/Library/PeiDxeSmmEspiLib/PeiDxeSmmEspiLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Pmc/LibraryPrivate/PeiPmcPrivateLib/PeiPmcPrivateLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/LibraryPrivate/PeiP2sbPrivateLib/PeiP2sbPrivateLibVer1.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/TraceHub/LibraryPrivate/BaseTraceHubInfoFruLib/BaseTraceHubInfoFruLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Itss/LibraryPrivate/PeiItssLib/PeiItssLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/BaseMeFwStsLib/BaseMeFwStsLib.inf
+#  UefiCpuPkg/Library/MtrrLib/MtrrLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TraceHub/LibraryPrivate/PeiCpuTraceHubLib/PeiCpuTraceHubLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Ish/Library/IshInfoLib/IshInfoLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Ish/LibraryPrivate/PeiIshLib/PeiIshLibVer2.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/VoltageRegulator/LibraryPrivate/PeiVrFruLib/PeiVrFruLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/VoltageRegulator/Library/PeiVrDomainLib/PeiVrDomainLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/LibraryPrivate/PeiGpioNameBufferLib/PeiGpioNameBufferLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/LibraryPrivate/PeiDxeSmmGpioPrivateLib/PeiDxeSmmGpioPrivateLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Vtd/Library/PeiDxeSmmVtdInfoLib/PeiDxeSmmVtdInfoLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/SerialIo/Uart/Library/SerialIoUartDebugPropertyPcdLib/SerialIoUartDebugPropertyPcdLib.inf
+#  Intel/ClientOneSiliconPkg/SystemAgent/Library/PeiDxeSmmSaPlatformLib/PeiDxeSmmSaPlatformLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuDmi/Library/CpuDmiInfoLib/CpuDmiInfoLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BaseSiConfigBlockLib/BaseSiConfigBlockLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Spi/LibraryPrivate/PeiSpiPolicyLib/PeiSpiPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Tcss/LibraryPrivate/PeiDpInPolicyLibNull/PeiDpInPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuDmi/LibraryPrivate/PeiCpuDmiPolicyLib/PeiCpuDmiPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/HostBridge/LibraryPrivate/PeiHostBridgePolicyLib/PeiHostBridgePolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Rst/LibraryPrivate/PeiHybridStoragePolicyLib/PeiHybridStoragePolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TwoLm/LibraryPrivate/TwoLmPreMemPolicyLibNull/TwoLmPreMemPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/SerialIo/LibraryPrivate/PeiSerialIoPolicyLib/PeiSerialIoPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/HybridGraphics/LibraryPrivate/PeiHybridGraphicsPolicyLib/PeiHybridGraphicsPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Telemetry/LibraryPrivate/PeiTelemetryPolicyLibNull/PeiTelemetryPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/CpuPcieRp/LibraryPrivate/LegacyGen3/PeiSaPciePolicyLib/PeiSaPciePolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuPcieRp/LibraryPrivate/PeiCpuPciePolicyLib/PeiCpuPciePolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Tsn/LibraryPrivate/PeiTsnPolicyLibNull/PeiTsnPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Vmd/LibraryPrivate/PeiVmdPolicyLibNull/PeiVmdPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Tcss/LibraryPrivate/PeiTcssPolicyLibNull/PeiTcssPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gna/LibraryPrivate/PeiGnaPolicyLib/PeiGnaPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Fusa/LibraryPrivate/PeiFusaPolicyLibNull/PeiFusaPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Psf/LibraryPrivate/PeiPsfPolicyLib/PeiPsfPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/LibraryPrivate/PeiPcieRpPolicyLib/PeiPcieRpPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Vtd/LibraryPrivate/PeiVtdPolicyLib/PeiVtdPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Thc/LibraryPrivate/PeiThcPolicyLib/PeiThcPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/VoltageRegulator/LibraryPrivate/PeiVrPolicyLib/PeiVrPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Overclocking/LibraryPrivate/PeiOcPolicyLib/PeiOcPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TraceHub/LibraryPrivate/PeiPchTraceHubPolicyLib/PeiPchTraceHubPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TraceHub/LibraryPrivate/PeiCpuTraceHubPolicyLib/PeiCpuTraceHubPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Wdt/LibraryPrivate/PeiWdtPolicyLib/PeiWdtPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Usb/LibraryPrivate/PeiUsbPolicyLib/PeiUsbPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Smbus/LibraryPrivate/PeiSmbusPolicyLib/PeiSmbusPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Scs/LibraryPrivate/PeiScsPolicyLib/PeiScsPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Sata/LibraryPrivate/PeiSataPolicyLib/PeiSataPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Pmc/LibraryPrivate/PeiPmcPolicyLib/PeiPmcPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PchDmi/LibraryPrivate/PeiPchDmiPolicyLib/PeiPchDmiPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/LibraryPrivate/PeiP2sbPolicyLib/PeiP2sbPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Itss/LibraryPrivate/PeiItssPolicyLib/PeiItssPolicyLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Ish/LibraryPrivate/PeiIshPolicyLib/PeiIshPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Ieh/LibraryPrivate/PeiIehPolicyLib/PeiIehPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Hda/LibraryPrivate/PeiHdaPolicyLib/PeiHdaPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gbe/LibraryPrivate/PeiGbePolicyLib/PeiGbePolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Espi/LibraryPrivate/PeiEspiPolicyLib/PeiEspiPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Dci/LibraryPrivate/PeiDciPolicyLib/PeiDciPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Cnvi/LibraryPrivate/PeiCnviPolicyLib/PeiCnviPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Thermal/LibraryPrivate/PeiThermalPolicyLib/PeiThermalPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Rtc/LibraryPrivate/PeiRtcPolicyLib/PeiRtcPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Ipu/LibraryPrivate/PeiIpuPolicyPrivateLibNull/PeiIpuPolicyPrivateLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TraceHub/LibraryPrivate/PeiTraceHubLib/PeiTraceHubLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Tbt/Library/PeiITbtPolicyLibNull/PeiITbtPolicyLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiMePolicyLib/PeiMePolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Amt/Library/PeiAmtPolicyLib/PeiAmtPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Graphics/LibraryPrivate/PeiGraphicsPolicyLibGen12/PeiGraphicsPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/SystemAgent/Library/PeiSaPolicyLib/PeiSaPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/PeiPchPolicyLib/PeiPchPolicyLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiCpuPolicyLib/PeiCpuPolicyLib.inf
+#  AmiChipsetModulePkg/Library/AmiCspFlashLib/SbCspFlashPeiLib.inf
+#  Intel/ClientOneSiliconPkg/Library/PeiSiPolicyLib/PeiSiPolicyLib.inf
+#  Build/AmiCspLibPei.inf
+#  AmiChipsetModulePkg/Library/AmiCspPcieLib/AmiCspPcieBaseLib.inf
+#  AmiChipsetPkg/Library/AmiChipsetIoLib/AmiChipsetIoLib.inf
+#  AmiChipsetModulePkg/Library/AmiCmosLib/AmiCmosLib.inf
+#  MdePkg/Library/BaseDebugPrintErrorLevelLib/BaseDebugPrintErrorLevelLib.inf
+#  IntelRoyalParkPkg/Edk2/MdeModulePkg/Library/PeiResetSystemLib/PeiResetSystemLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/LibraryPrivate/BaseSiScheduleResetLib/BaseSiScheduleResetLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeSmmBootGuardLib/PeiDxeSmmBootGuardLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePciExpressMultiSegLib/BasePciExpressMultiSegLib.inf
+#  MdePkg/Library/BasePciLibPciExpress/BasePciLibPciExpress.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TwoLm/Library/PeiDxeSmmTwoLmLib/PeiDxeSmmTwoLmLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/Library/BasePcieHelperLib/BasePcieHelperLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/Library/PeiDxeSmmCpuSbiAccessLib/PeiDxeSmmCpuSbiAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/Library/PeiDxeSmmCpuRegbarAccessLib/PeiDxeSmmCpuRegbarAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuPcieRp/Library/PeiDxeSmmCpuPcieRpLib/PeiDxeSmmCpuPcieRpLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuPcieRp/Library/PeiDxeSmmCpuPcieInitCommonLib/PeiDxeSmmCpuPcieInitCommonLib.inf
+#  Edk2Platforms/Silicon/Intel/IntelSiliconPkg/Library/BaseConfigBlockLib/BaseConfigBlockLib.inf
+#  Intel/ClientOneSiliconPkg/Wrapper/Library/BasePrintLibAmiOverride/BasePrintLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/CpuPcieRp/Library/PeiDxeSmmCpuPcieInfoFruLib/PeiDxeSmmCpuPcieInfoFruLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/Library/PeiDxeSmmPchPcieRpLib/PeiDxeSmmPchPcieRpLibVer2.inf
+#  Intel/ClientOneSiliconPkg/Fru/TglPch/LibraryPrivate/PeiDxeSmmPmcSocLib/PeiDxeSmmPmcSocLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/BasePchPciBdfLib/BasePchPciBdfLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Dci/LibraryPrivate/PeiDxeSmmDciPrivateLib/PeiDxeSmmDciPrivateLibVer2.inf
+#  Intel/ClientOneSiliconPkg/Fru/TglPch/Library/SataSocLib/SataSocLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PchDmi/LibraryPrivate/PeiDxeSmmPchDmiLib/PeiDxeSmmPchDmiLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Psf/LibraryPrivate/PsfLib/PeiDxeSmmPsfLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/Library/PeiDxeSmmPchPcrLib/PeiDxeSmmPchPcrLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/PeiDxeSmmPchInfoLib/PeiDxeSmmPchInfoLibTgl.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Pmc/LibraryPrivate/PeiDxeSmmPmcPrivateLib/PeiDxeSmmPmcPrivateLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiDxeSmmCpuCommonLib/PeiDxeSmmCpuCommonLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/LibraryPrivate/BaseMsrFruLib/BaseMsrFruLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/LibraryPrivate/BaseCpuInfoFruLib/BaseCpuInfoFruLib.inf
+#  Intel/ClientOneSiliconPkg/Library/PeiDxeSmmMmPciLib/PeiDxeSmmMmPciLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePreSiliconEnvDetectLib/BasePreSiliconEnvDetectLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeSmmCpuMailboxLib/PeiDxeSmmCpuMailboxLib.inf
+#  MdePkg/Library/BaseSynchronizationLib/BaseSynchronizationLib.inf
+#  MdePkg/Library/BaseCpuLib/BaseCpuLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeSmmCpuPlatformLib/PeiDxeSmmCpuPlatformLib.inf
+#  MdePkg/Library/PeiMemoryAllocationLib/PeiMemoryAllocationLib.inf
+#  MdePkg/Library/PeiServicesTablePointerLibIdt/PeiServicesTablePointerLibIdt.inf
+#  MdePkg/Library/BaseLib/BaseLib.inf
+#  MdePkg/Library/PeiServicesLib/PeiServicesLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/Library/PeiDxeSmmGpioLib/PeiDxeSmmGpioLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Spi/Library/PeiDxeSmmSpiAccessLib/PeiDxeSmmSpiAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiMeLib/PeiMeLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/PeiDxeSmmPchCycleDecodingLib/PeiDxeSmmPchCycleDecodingLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Pmc/Library/PeiDxeSmmPmcLib/PeiDxeSmmPmcLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePostCodeLibPort80TraceHub/BasePostCodeLibPort80TraceHub.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePciSegmentMultiSegLibPci/BasePciSegmentMultiSegLibPci.inf
+#  MdePkg/Library/PeiPcdLib/PeiPcdLib.inf
+#  MdePkg/Library/BaseIoLibIntrinsic/BaseIoLibIntrinsic.inf
+#  MdePkg/Library/PeiHobLib/PeiHobLib.inf
+#  AmiModulePkg/Library/PeiAmiDebugLib/PeiAmiDebugLib.inf
+#  MdePkg/Library/BaseMemoryLibRepStr/BaseMemoryLibRepStr.inf
+#  IntelRoyalParkPkg/Edk2/PcAtChipsetPkg/Library/AcpiTimerLib/BaseAcpiTimerLib.inf
+#  MdePkg/Library/BaseRngLib/BaseRngLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Smbus/LibraryPrivate/BaseSmbusLib/BaseSmbusLib.inf
+#  AmiCompatibilityPkg/Library/AmiPeiLib.inf
+#  AmiModulePkg/IO/It8638/It8638InitDataLib.inf
+#  AmiModulePkg/Library/AmiSioPeiLib/AmiSioPeiLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/BaseEcLibNull/BaseEcLibNull.inf
+#  MdePkg/Library/BaseSafeIntLib/BaseSafeIntLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/SubRegion/PeiSubRegionLib/PeiSubRegionLibNull.inf
+#  Edk2Platforms/Silicon/Intel/IntelSiliconPkg/Library/PeiDxeSmmBootMediaLib/PeiFirmwareBootMediaLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Spi/LibraryPrivate/BaseSpiCommonLib/BaseSpiCommonLib.inf
+#  AmiModulePkg/IO/It8638/It8638PlatformHookSerialPortLib.inf
+#  Intel/RocketLakeBoardPkg/Library/SiliconInitLib/SiliconInitLib.inf
+#  Intel/RocketLakeBoardPkg/Library/PeiDxeBoardIdsLib/PeiDxeBoardIdsLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/BaseEcMiscLibNull/BaseEcMiscLibNull.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiCmosAccessLib/AmiCmosAccessLib.inf
+#  CryptoPkg/Library/BaseCryptLib/CrtWrapperLib.inf
+#  AmiModulePkg/Library/AmiMsftIntrinsicsLib/AmiMsftIntrinsicsLib.inf
+#  CryptoPkg/Library/OpensslLib/openssl/OpensslLibPei.inf
+#  AmiChipsetModulePkg/Library/SbLinkLib/SbLinkLib.inf
+#  Intel/ClientOneSiliconPkg/Library/PeiProcessorTraceMemoryAllocationLib/PeiProcessorTraceMemoryAllocationLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/PeiGetFvInfoLib/PeiGetFvInfoLib.inf
+#  MdeModulePkg/Library/BaseBmpSupportLib/BaseBmpSupportLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/Tsn/PeiTsnFvLib/PeiTsnFvLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Spi/Library/PeiSpiLib/PeiSpiLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Rst/Library/PeiDxeSmmRstCrLib/PeiDxeSmmRstCrLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TraceHub/Library/PeiDxeSmmCpuTraceHubInfoLib/PeiDxeSmmCpuTraceHubInfoLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Cnvi/Library/PeiDxeSmmCnviLib/PeiDxeSmmCnviLib.inf
+#  Intel/RocketLakeBoardPkg/Library/PeiBoardConfigLib/PeiBoardConfigLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/BaseSerialPortParameterLibPcd/BaseSerialPortParameterLibPcd.inf
+#  CryptoPkg/Library/BaseCryptLib/PeiCryptLib.inf
+#  Build/SbGetSetupData.inf
+#  LenovoPkg/Library/ManufactureLib/ManufacturePeiLib.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiBoardInfoLib/AmiBoardInfoLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/Tbt/Library/PeiDTbtPolicyLib/PeiDTbtPolicyLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/Cmos/Library/PlatformNvRamHookLibCmos/PlatformNvRamHookLibCmos.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gbe/LibraryPrivate/PeiDxeSmmGbeMdiLib/PeiDxeSmmGbeMdiLib.inf
+#  MdePkg/Library/PeiExtractGuidedSectionLib/PeiExtractGuidedSectionLib.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiOemMemDownLibSample/AmiOemMemDownLibSample.inf
+#  OemPkg/Library/OemVerbTableLib/OemVerbTableLib.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiMultiPlatSupportLib/AmiPeiMultiPlatSupportLib.inf
+#  MdePkg/Library/PeimEntryPoint/PeimEntryPoint.inf
+#  Intel/RocketLakePlatSamplePkg/Library/PeiPolicyDebugLib/PeiPolicyDebugLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/PeiPolicyUpdateLib/PeiPolicyUpdateLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/PeiPolicyBoardConfigLib/PeiPolicyBoardConfigLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gbe/Library/PeiDxeSmmGbeLib/PeiDxeSmmGbeLib.inf
+#  MdePkg/Library/BaseUefiDecompressLib/BaseUefiDecompressLib.inf
+#  MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaCustomDecompressLib.inf
+#  Intel/ClientOneSiliconPkg/Wrapper/Library/AmiOemUpdatePeiPolicyLib/AmiOemUpdatePeiPolicyLib.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiOemSsidLibSample/AmiOemSsidLibSample.inf
+#  AmiChipsetModulePkg/Library/NbSystemMemoryConfigLib/NbSystemMemoryConfigLib.inf
+#  AmiChipsetModulePkg/Library/SbPolicyUpdate/SbPolicyUpdate.inf
+#  AmiChipsetModulePkg/Library/SbHdaVerbTableLib/SbHdaVerbTableLib.inf
+#  AmiCpuModulePkg/Library/CpuCspLib/CpuCspPeiLib.inf
+#  AmiModulePkg/EnhancePeiVariable/CachedVariableLib/CachedVariableLib.inf
+#  OemPkg/Library/OemSetupValuePeiLib/OemSetupValuePeiLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/PeiWdtAppLib/PeiWdtAppLib.inf
+#  Edk2Platforms/Platform/Intel/BoardModulePkg/Library/BiosIdLib/PeiBiosIdLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/PeiPolicyInitLib/PeiPolicyInitLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/BaseEcTcssLibNull/BaseEcTcssLibNull.inf
+#  AmiChipsetModulePkg/Library/MultipleVBiosVbtLib/MultipleVBiosVbtLib.inf
+#  Intel/ClientOneSiliconPkg/Wrapper/Library/AmiUpdatePeiPolicyLib/AmiUpdatePeiPolicyLib.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiSetupValueHookPeiLib/AmiSetupValueHookPeiLib.inf
+
+[Depex.IA32]
+#  (gEfiPeiReadOnlyVariable2PpiGuid) AND (TRUE) AND (gEfiPeiReset2PpiGuid) AND (gEfiPeiPcdPpiGuid) AND (gEfiPeiReadOnlyVariable2PpiGuid)
+
+
+
+# AMI_OVERRIDE_END <<< Support multiple VBIOS and VBT.
+# AMI_OVERRIDE_END <<< Install PPI after Gpio Config done
+# FvCallback.c  #@todo: FvCallBack.c needs to align with MinPlatform FV layout.
+# AMI_OVERRIDE_END <<< Install PPI after Gpio Config done
+
+[BuildOptions.IA32]
+## @AsBuilt
+##   MSFT:RELEASE_VS2015_IA32_CC_FLAGS = /nologo /c /WX /GS- /Gs32768 /Gy /D UNICODE /GL /FIAutoGen.h /EHs-c- /GR- /GF -D PI_SPECIFICATION_VERSION=0x1003C -D EFI_SPECIFICATION_VERSION=0x20046 /O1ib2  /W3 /wd4091 /wd4311 /wd4312 /wd4819 -DMDEPKG_NDEBUG  /Gw /arch:IA32 /wd4189 -D OEM_HDA_VERB_TABLE_INSTALL -D OEM_SSID_POLICY_UPDATE_FLAG -D COLD_RESET_WITH_POWER_CYCLE $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D EFI_S3_RESUME -D AMT_SUPPORT -D AMI_CRB_I2C_IO_EXPANDER_SUPPORT_FLAG -D OC_SUPPORT -D AMI_DEBUG_INTERFACE_PARAMETER=0x82 -D ENHANCE_PEI_VARIABLE_FLAG -D AMI_MULTIPLE_VBT_SUPPORT_FLAG -D SG_SUPPORT -D AMI_KEYCODE_SUPPORT -DOPENSSL_NO_TLS1_1 -DOPENSSL_NO_TLS1 -DOPENSSL_NO_TLS1_METHOD -DOPENSSL_NO_TLS1_1_METHOD -DOPENSSL_NO_CHACHA -DOPENSSL_NO_POLY1305 -D__STDC_NO_ATOMICS__
+##   MSFT:RELEASE_VS2015_IA32_MAKE_FLAGS = /nologo
+##   MSFT:RELEASE_VS2015_IA32_ASLDLINK_FLAGS = /nologo /NODEFAULTLIB /ENTRY:ReferenceAcpiTable /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER
+##   MSFT:RELEASE_VS2015_IA32_VFRPP_FLAGS = /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h -D PI_SPECIFICATION_VERSION=0x1003C -D EFI_SPECIFICATION_VERSION=0x20046 /O1ib2  /W3 /wd4091 /wd4311 /wd4312 /wd4819 -DMDEPKG_NDEBUG  $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D ACPI_DEBUG_FLAG
+##   MSFT:RELEASE_VS2015_IA32_NASM_FLAGS = -Ox -f win32
+##   MSFT:RELEASE_VS2015_IA32_OPTROM_FLAGS = -e
+##   MSFT:RELEASE_VS2015_IA32_VFR_FLAGS = -n
+##   MSFT:RELEASE_VS2015_IA32_ASM_FLAGS = /nologo /c /WX /W3 /Cx /Zd /coff $(DSC_SIPKG_FEATURE_BUILD_OPTIONS)
+##   MSFT:RELEASE_VS2015_IA32_CBINDLINK_FLAGS = /nologo /NODEFAULTLIB /NOENTRY /DLL /ALIGN:16 /IGNORE:4108
+##   MSFT:RELEASE_VS2015_IA32_NASMB_FLAGS = -f bin
+##   MSFT:RELEASE_VS2015_IA32_ASL_FLAGS = 
+##   MSFT:RELEASE_VS2015_IA32_PP_FLAGS = /nologo /E /TC /FIAutoGen.h $(DSC_SIPKG_FEATURE_BUILD_OPTIONS)
+##   MSFT:RELEASE_VS2015_IA32_GENFW_FLAGS = 
+##   MSFT:RELEASE_VS2015_IA32_CBINCC_FLAGS = /nologo /c /TC /Os /FIAutoGen.h
+##   MSFT:RELEASE_VS2015_IA32_ASMLINK_FLAGS = option quiet format dos com
+##   MSFT:RELEASE_VS2015_IA32_ASLCC_FLAGS = /nologo /c /TC /FIAutoGen.h /Dmain=ReferenceAcpiTable $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D EFI_S3_RESUME
+##   MSFT:RELEASE_VS2015_IA32_OBJCOPY_FLAGS = objcopy not needed for
+##   MSFT:RELEASE_VS2015_IA32_SLINK_FLAGS = /LIB /nologo /LTCG
+##   MSFT:RELEASE_VS2015_IA32_APP_FLAGS = /nologo /E /TC $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) $(EXTERNAL_CC_FLAGS)
+##   MSFT:RELEASE_VS2015_IA32_ASLPP_FLAGS = /nologo /E /TC /FIAutoGen.h /FIc:\m90a2_2fa\Intel\ClientOneSiliconPkg\Include\Register\PchPcieRpRegs.h /FIc:\m90a2_2fa\Build\TokenAsl.h /FIc:\m90a2_2fa\Intel\RocketLakeBoardPkg\Include\PlatformBoardId.h /FIc:\m90a2_2fa\MdePkg\Include\Base.h /D SIO_PTS=\_SB.PC00.LPCB.SIO1.SIOS /D SIO_WAK=\_SB.PC00.LPCB.SIO1.SIOW $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D EFI_S3_RESUME
+##   MSFT:RELEASE_VS2015_IA32_SYMRENAME_FLAGS = Symbol renaming not needed for
+##   MSFT:RELEASE_VS2015_IA32_BUILD_FLAGS = - s
+##   MSFT:RELEASE_VS2015_IA32_DLINK_FLAGS = /MACHINE:I386 /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /MAP /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /LTCG /DLL /ENTRY:$(IMAGE_ENTRY_POINT) /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER /MERGE:.rdata=.data /IGNORE:4254 /PDB:$(DEBUG_DIR)/$(BASE_NAME).pdb -DASF_PEI

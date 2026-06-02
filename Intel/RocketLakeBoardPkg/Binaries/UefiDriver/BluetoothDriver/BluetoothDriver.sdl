@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_BLUETOOTHDRIVER_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Bluetooth support in BIOS in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "UEFI_BlUETOOTH_SUPPORT" "=" "1"    
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_BLUETOOTHDRIVER_PATH"
+End
+
+TOKEN
+    Name  = "BLUETOOTHDRIVER_FILE_PATH"
+    Value  = "$(BINARIES_UEFIDRIVER_BLUETOOTHDRIVER_PATH)/BtVendorConfigDxe/BtVendorConfigDxe.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Bluetooth driver File name and path"
+End
+
+FFS_FILE
+    Name  = "BtVendorConfigDxeFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_BLUETOOTHDRIVER_PATH)/BtVendorConfigDxeFdfFileStatement.txt"
+End
+
+#FFS_FILE
+#    Name  = "BtFirmwareFdfFileStatement"
+#    FD_AREA  = "FV_MAIN"
+#    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_BLUETOOTHDRIVER_PATH)/BtFirmwareFdfFileStatement.txt"
+#End

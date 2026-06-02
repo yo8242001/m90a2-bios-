@@ -1,0 +1,62 @@
+TOKEN
+    Name  = "LENOVO_GAMING_FUNCTION_PROTOCOL_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable LenovoGamingFunctionProtocol in Project"
+End
+
+PATH
+    Name  = "LENOVO_GAMING_FUNCTION_PROTOCOL_DIR"
+End
+
+ELINK
+    Name  = "$(LENOVO_GAMING_FUNCTION_PROTOCOL_DIR)/LenovoGamingUI.uni"
+    Parent  = "TSE_STRING_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LENOVO_GAMING_FUNCTION_PROTOCOL_DIR)/FakeTokens.c"
+    Parent  = "TSE_STRING_CONSUMERS_LIST"
+    InvokeOrder = AfterParent
+End
+
+# TSE entry point, Depex TRUE
+ELINK
+    Name  = "LenovoGamingFunctionProtocolEntry,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+# PostManagerHandShakeHookHook : BDS HandShake to TSE
+# all protocol installed done
+ELINK
+    Name  = "LenovoGamingInitStrings,"
+    Parent  = "PostManagerHandShakeHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LenovoGamingFunctionProtocolLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LenovoGamingFunctionProtocol"
+    File  = "LenovoGamingFunctionProtocol.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "LenovoGamingFunctionProtocolLib"
+    Instance  = "LenovoModulePkg.LenovoGamingFunctionProtocol"
+End
+
+ELINK
+    Name  = "gLenovoGamingFunctionProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,40 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DxeI2cBdsLib
+  FILE_GUID                      = c1978265-3750-4aff-b73b-2eb976625802
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = NULL|DXE_DRIVER
+
+[Sources]
+  DxeI2cBdsLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiI2cPkg/AmiI2cPkg.dec
+
+[Guids]
+  gAmiI2cHostDevicePathGuid
+
+[Protocols]
+  gAmiI2cHcOperationProtocolGuid
+
+[LibraryClasses]
+  BaseMemoryLib
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

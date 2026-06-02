@@ -1,0 +1,67 @@
+TOKEN
+    Name  = "TraceHubDbgAgentLib_Support"
+    Value  = "1"
+    Help  = "Main switch to enable AmiTraceHub Debugger Agent Lib support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "AmiTraceHubDebugAgentLib_DIR"
+    Path  = "AMIDebuggerPkg\AMITraceHubDebugger\TraceHubDbgAgentLib"
+End
+
+INFComponent
+    Name  = "PeiAmiTraceHubDebugAgentLib"
+    File  = "PeiAmiTraceHubDebugAgentLib.inf"
+    Package  = "AmiDebuggerPkg"
+    Arch  = "common Ia32 X64"
+    Path  = "AmiTraceHubDebugAgentLib_DIR"
+End
+
+INFComponent
+    Name  = "DxeAmiTraceHubDebugAgentLib"
+    File  = "DxeAmiTraceHubDebugAgentLib.inf"
+    Package  = "AmiDebuggerPkg"
+    Arch  = "common Ia32 X64"
+    Path  = "AmiTraceHubDebugAgentLib_DIR"
+End
+
+INFComponent
+    Name  = "SmmAmiTraceHubDebugAgentLib"
+    File  = "SmmAmiTraceHubDebugAgentLib.inf"
+    Package  = "AmiDebuggerPkg"
+    Arch  = "common Ia32 X64"
+    Path  = "AmiTraceHubDebugAgentLib_DIR"
+End
+
+INFComponent
+    Name  = "CommonTraceHubDbgAgentLib"
+    File  = "CommonTraceHubDbgAgent.inf"
+    Package  = "AmiDebuggerPkg"
+    Arch  = "common Ia32 X64"
+    Path  = "AmiTraceHubDebugAgentLib_DIR"
+End
+
+LibraryMapping
+    Class  = "DebugAgentLib"
+    Instance  = "AmiDebuggerPkg.PeiAmiTraceHubDebugAgentLib"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "DebugAgentLib"
+    Instance  = "AmiDebuggerPkg.DxeAmiTraceHubDebugAgentLib"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_APPLICATION"
+End
+
+LibraryMapping
+    Class  = "DebugAgentLib"
+    Instance  = "AmiDebuggerPkg.SmmAmiTraceHubDebugAgentLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "CommonTraceHubDbgAgentLib"
+    Instance  = "AmiDebuggerPkg.CommonTraceHubDbgAgentLib"
+End

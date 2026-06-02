@@ -1,0 +1,2 @@
+#define PLATFORM_DRIVER_OVERRIDE_FUNCTIONS NbRaidGetDriver SbRaidGetDriver
+

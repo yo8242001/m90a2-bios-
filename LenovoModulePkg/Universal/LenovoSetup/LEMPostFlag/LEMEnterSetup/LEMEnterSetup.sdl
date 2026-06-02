@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "UPDATE_ENTER_SETUP_POLICY"
+    Value  = "1"
+    Help  = "Main switch to enable UpdateEnterSetupPolicy Support"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+ELINK
+    Name  = "UpdateEnterSetupPolicy,"
+    Parent  = "PostManagerHandShakeHookHook,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "UpdateEnterSetupPolicy"
+    File  = "UpdateEnterSetupPolicy.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "UpdateEnterSetupPolicy"
+    Instance  = "LenovoModulePkg.UpdateEnterSetupPolicy"
+End
+
+ELINK
+    Name  = "UpdateEnterSetupPolicy"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

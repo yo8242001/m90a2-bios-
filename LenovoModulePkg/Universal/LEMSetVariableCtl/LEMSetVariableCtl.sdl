@@ -1,0 +1,115 @@
+TOKEN
+    Name  = "LEMSetVariableCtl_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable LEMSetVariableCtl support in Project"
+    Token = "NVRAMWrapper_SUPPORT" "!=" "1"
+End
+
+PATH
+    Name  = "LEM_SET_VARIABLE_CTL"
+End
+
+ELINK
+    Name  = "LenovoVariableControl_GetVariable,"
+    Parent  = "GetVariableHook"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "LenovoVariableControl_SetVariable,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = BeforeParent
+End
+
+INFComponent
+    Name  = "LEMSetVariableCtlHook"
+    File  = "LEMSetVariableCtlHook.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMSetVariableCtlHook"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMSetVariableCtlHook"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+
+ELINK
+    Name  = "LEMSmiFlashRemoveInRunTimeVar,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = BeforeParent
+    Help  = "Before SmiFlash, Remove InRunTime Variable; NEED RUN AT FIRST!!!"
+End
+
+ELINK
+    Name  = "LEMSmiFlashSetInRunTimeVar,"
+    Parent  = "SMIFlashEndUpdateList"
+    Priority  = -255
+    InvokeOrder = AfterParent
+    Help  = "After SmiFlash, Add InRunTime Variable; NEED RUN AT LAST!!!"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMSetVariableCtlHook"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+INFComponent
+    Name  = "LEMSetVariablePreInit"
+    File  = "LEMSetVariablePreInit.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+FFS_FILE
+    Name  = "LEMSetVariablePreInit"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "LenovoModulePkg.LEMSetVariablePreInit"
+#   Apriori_Index  = "0" //LEM_SK_D20150414_ImproveForPurley
+    Apriori_Index  = "2"
+    Help  = "Please make sure the function be dispatched at the beginning."
+End
+
+INFComponent
+    Name  = "LEMSetVariableCtl"
+    File  = "LEMSetVariableCtl.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "LEMSetVariableCtlSmm"
+    File  = "LEMSetVariableCtlSmm.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "LenovoPkg/LenovoPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiIsInLenovoSmiProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent   
+End
+
+#ELINK
+#    Name  = "AND gEfiIsInLenovoSmiProtocolGuid"
+#    Parent  = "AMI_OFBD_DEPEX"
+#    InvokeOrder = AfterParent   
+#End
+
+

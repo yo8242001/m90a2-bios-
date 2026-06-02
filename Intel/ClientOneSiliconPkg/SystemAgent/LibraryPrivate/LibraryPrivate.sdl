@@ -1,0 +1,51 @@
+TOKEN
+    Name  = "SA_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SA LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeSmbiosMemoryLib"
+    File  = "DxeSmbiosMemoryLib/DxeSmbiosMemoryLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmbiosMemoryLib"
+    Instance  = "ClientOneSiliconPkg.DxeSmbiosMemoryLib"
+End
+
+INFComponent
+    Name  = "DxeSmbiosMemoryLibNull"
+    File  = "DxeSmbiosMemoryLibNull/DxeSmbiosMemoryLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiSaInitLib"
+    File  = "PeiSaInitLib/PeiSaInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "SaInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaInitLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiSaInitLibFsp"
+    File  = "PeiSaInitLib/PeiSaInitLibFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "SaInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaInitLibFsp"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"    
+End
+

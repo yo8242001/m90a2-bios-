@@ -1,0 +1,45 @@
+TOKEN
+	Name  = "OemOKRInt15_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable nec_oem_int15 remote lockout support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "OemOKRInt15_DIR"
+End
+
+ELINK
+    Name  = "$(OemOKRInt15_DIR)\OemOKRInt15_INTEL.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+    Token = "L_Intel_Platform" "=" "1"
+End
+
+ELINK
+    Name  = "$(OemOKRInt15_DIR)\OemOKRInt15_AMD.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+    Token = "L_AMD_Platform" "=" "1"
+End
+
+ELINK
+	Name  = "OemOKRInt15Proc"
+	Parent  = "CsmOemInterrupts"
+	ProcID  = 015h
+	SrcFile  = "$(OemOKRInt15_DIR)\OemOKRInt15_INTEL.csm16"
+	InvokeOrder = AfterParent
+	Token = "L_Intel_Platform" "=" "1"
+End
+
+ELINK
+	Name  = "OemOKRInt15Proc"
+	Parent  = "CsmOemInterrupts"
+	ProcID  = 015h
+	SrcFile  = "$(OemOKRInt15_DIR)\OemOKRInt15_AMD.csm16"
+	InvokeOrder = AfterParent
+	Token = "L_AMD_Platform" "=" "1"
+End
+

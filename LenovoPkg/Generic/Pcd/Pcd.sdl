@@ -1,0 +1,94 @@
+
+
+# #define SVP   BIT0
+# #define POP   BIT1
+# #Reserved BIT2  FOR  SMP
+# #define using POP at the third time to enter MEBX   BIT 3
+# project should set the Pcd ONLY WHEN POST 'CTRL' + 'P' pressed to enter Intel Mebx
+# PLEASE NOT FORCE set the Pcd, or normal boot will popup PAP Promote
+PcdMapping
+    Name  = "LnvRequirePswAtReadyToBootEnterMebx"
+    GuidSpace  = "gLenovoPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Uint16"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 02h
+    TargetDSC = Yes
+End
+#EIP612571 [Lenovo][USI][M90a-2] Add "Issue Related to BIOS Password At Boot Device List" patch  >>+
+ELINK
+    Name  = "gLenovoPkgTokenSpaceGuid.LnvRequirePswAtReadyToBootEnterMebx"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
+    InvokeOrder = AfterParent
+End
+#EIP612571 [Lenovo][USI][M90a-2] Add "Issue Related to BIOS Password At Boot Device List" patch  <<+
+
+# according to Lenovo request, only commercial support Keyboard Layout feature
+# need project update the Pcd to value "1" at DXE Phase (before BDS phase ConIn Started)
+PcdMapping
+    Name  = "LnvKeyboardLayoutSupported"
+    GuidSpace  = "gLenovoPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Uint8"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+#EIP579007 & EIP579011  [USI][Lenovo-AIO][M90a-2] Set SVP or SMP, input Ctrl+P and can't show BIOS password message box. & Set SVP & POP, input Ctrl+P and input POP into Mebx menu. >>
+ELINK
+    Name  = "gLenovoPkgTokenSpaceGuid.LnvRequirePswAtReadyToBootEnterMebx"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLenovoPkgTokenSpaceGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent    
+End
+#EIP579007 & EIP579011  [USI][Lenovo-AIO][M90a-2] Set SVP or SMP, input Ctrl+P and can't show BIOS password message box. & Set SVP & POP, input Ctrl+P and input POP into Mebx menu. <<
+
+# #Check if it is in the post display interface 
+# #if in display page (IsLnvPostDisplayInterface == 1)
+# #MEBX hot keys should't be accepted
+PcdMapping
+    Name  = "IsLnvPostDisplayInterface"
+    GuidSpace  = "gLenovoPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Uint8"
+    Value  = "0"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+ELINK
+    Name  = "gLenovoPkgTokenSpaceGuid.IsLnvPostDisplayInterface"
+    Parent  = "ADDITIONAL_AMITSE_PCDs"
+    InvokeOrder = AfterParent
+End
+##EIP573983[Lenovo][USI-DT][M90a-2] AMT SOL Redirection, no output on the putty terminal>>++
+# #for Intel SOL(serial over LAN) interface forced into TSE mode
+PcdMapping
+    Name  = "PcdForceTseMode"
+    GuidSpace  = "gLenovoPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+ELINK
+    Name  = "gLenovoPkgTokenSpaceGuid.PcdForceTseMode"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+ELINK
+ Name  = "gLenovoPkgTokenSpaceGuid.PcdForceTseMode"
+ Parent  = "ADDITIONAL_AMITSE_PCDs"
+ InvokeOrder = AfterParent
+End
+##EIP573983[Lenovo][USI-DT][M90a-2] AMT SOL Redirection, no output on the putty terminal<<++

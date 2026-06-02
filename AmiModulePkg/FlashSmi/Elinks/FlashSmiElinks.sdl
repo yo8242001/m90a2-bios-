@@ -1,0 +1,44 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+TOKEN
+    Name  = "FlashSmiLinksSupport"
+    Value  = "0"
+    Help  = "Main switch to enable Flash SMI support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "CORE_BUILD_NUMBER" ">" "10"
+End
+
+INFComponent
+    Name  = "FlashSmiElinks"
+    File  = "FlashSmiElinks.inf"
+    Package  = "AmiModulePkg"
+End
+
+ELINK
+    Name  = "FlashSmiPrologueHook,"
+    Parent  = "OemBeforeFlashUpdateList"
+    Priority  = -100
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FlashSmiEpilogueHook,"
+    Parent  = "OemAfterFlashUpdateList"
+    Priority  = 100
+    InvokeOrder = BeforeParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.FlashSmiElinks"
+    Override  = "AmiModulePkg.Reflash"
+End

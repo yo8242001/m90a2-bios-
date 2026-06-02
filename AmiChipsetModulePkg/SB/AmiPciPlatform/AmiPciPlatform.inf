@@ -1,0 +1,49 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file AmiPciPlatform.inf
+#  Module that produces EFI_PCI_PLATFORM_PROTOCOL.
+##
+
+[Defines]
+  INF_VERSION                   = 0x00010005
+  BASE_NAME                     = AmiPciPlatform
+  FILE_GUID                     = c2d52ac9-7c0e-47f3-8738-865b3f3bcf99
+  MODULE_TYPE                   = DXE_DRIVER
+  VERSION_STRING                = 1.0
+  ENTRY_POINT                   = PciPlatformDriverEntry
+
+[Sources]
+  AmiPciPlatform.h
+  AmiPciPlatform.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec  
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  BaseLib
+  DebugLib
+  UefiBootServicesTableLib
+  PciAccessCspLib
+
+[Protocols]
+  gEfiPciPlatformProtocolGuid                      #PRODUCE
+  gEfiPciHostBridgeResourceAllocationProtocolGuid  #CONSUME
+  gEfiAcpiTableProtocolGuid                        #CONSUME
+
+[Guids]
+
+[Pcd]
+
+[Depex]
+  TRUE
+  

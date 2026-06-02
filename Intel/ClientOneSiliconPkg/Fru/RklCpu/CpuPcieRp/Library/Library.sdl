@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "CpuPcieRp_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuPcieRp Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuPcieInfoFruLib"
+    File  = "PeiDxeSmmCpuPcieInfoFruLib/PeiDxeSmmCpuPcieInfoFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuPcieInfoFruLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuPcieInfoFruLib"
+End

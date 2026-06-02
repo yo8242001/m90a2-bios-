@@ -1,0 +1,80 @@
+#//*************************************************************************
+#//*************************************************************************
+#//**                                                                     **
+#//**        (C)Copyright 1985-2015, American Megatrends, Inc.            **
+#//**                                                                     **
+#//**                       All Rights Reserved.                          **
+#//**                                                                     **
+#//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#//**                                                                     **
+#//**                       Phone: (770)-246-8600                         **
+#//**                                                                     **
+#//*************************************************************************
+#//*************************************************************************
+## @file
+#  Standard C library: StdLib implementations.
+#
+#  Copyright (c) 2010 - 2011, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php.
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LibStdLibMin
+  FILE_GUID                      = f8a312f8-bccc-479f-b49b-ce129568b06a
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = LibStdLib
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF
+#
+
+[Sources]
+ ../StdLib/LibC/StdLib/Bsearch.c
+ ../StdLib/LibC/StdLib/EnvironsMin.c
+ ../StdLib/LibC/StdLib/Malloc.c
+ ../StdLib/LibC/StdLib/NumericInt.c
+ ../StdLib/LibC/StdLib/Qsort.c
+ ../StdLib/LibC/StdLib/Rand.c
+ ../StdLib/LibC/StdLib/strtoimax.c
+ ../StdLib/LibC/StdLib/strtoumax.c
+ ../StdLib/LibC/StdLib/Xabs.c
+ ../StdLib/LibC/StdLib/Xdiv.c
+ ../StdLib/LibC/StdLib/setprogname.c
+
+[Packages]
+  StdLib/StdLib.dec
+  StdLibPrivateInternalFiles/DoNotUse.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  DebugLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  LibC
+  LibCType
+  LibSignal
+
+################################################################
+#
+# The Build Options, below, are only used when building the C library.
+# DO NOT use them when building your application!
+# Nasty things could happen if you do.
+#
+# /Oi- is required for Microsoft VC++ to allow "intrinsic" functions to be
+# defined in this library.
+#
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS     = /Oi- /DMINI_LIB_SUPPORT=1 # AMI PORTING
+  GCC:*_*_*_CC_FLAGS      = -DMINI_LIB_SUPPORT=1 # AMI PORTING

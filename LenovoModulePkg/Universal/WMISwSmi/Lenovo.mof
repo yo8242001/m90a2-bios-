@@ -1,0 +1,215 @@
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009 Lenovo Group		           **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**										    **
+//*************************************************************************
+//*************************************************************************
+// ------------------------------------------------------------------------
+// Associated MOF file
+//   Use mofcomp.exe -B for compile.
+//
+
+#pragma AUTORECOVER
+#pragma namespace("\\root\\wmi")
+
+[abstract]
+class Lenovo_BIOSElement
+{
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Bios Setting"),
+ GUID("{51F5230E-9677-46cd-A1CF-C0B23EE34DB7}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_BiosSetting : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), Description("BIOS setting")] string CurrentSetting;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Battery Information"),
+ GUID("{C3A03776-51AC-49AA-AD0F-F2F7D62C3F3C}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_BatteryInformation : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), Description("Battery Information")] string CurrentSetting;
+};
+
+//Query
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Custom Password Mode"),
+ GUID("{7430019A-DCE9-4548-BAB0-9FDE0935CAFF}"),
+ Locale("MS\\0x409")
+]
+class Lenovo_PlatformSetting : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiDataId(1), Description("Query Platform Setting")] string PlatformSetting;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Set Bios Setting"),
+ GUID("7FF47003-3B6C-4e5e-A227-E979824A85D1"),
+ Locale("MS\\0x409")
+]
+class Lenovo_SetPlatformSetting : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [Implemented, WmiMethodId(1), Description("Set Platform Setting")]
+        void SetPlatformSetting([in] string parameter, [out] string return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Set Bios Setting"),
+ GUID("98479A64-33F5-4e33-A707-8E251EBBC3A1"),
+ Locale("MS\\0x409")
+]
+class Lenovo_SetBiosSetting : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [Implemented, WmiMethodId(1), Description("Set BIOS setting")]
+        void SetBiosSetting([in] string parameter, [out] string return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Save Bios Setting"),
+ GUID("6A4B54EF-A5ED-4d33-9455-B0D9B48DF4B3"),
+ Locale("MS\\0x409")
+]
+class Lenovo_SaveBiosSettings : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [Implemented, WmiMethodId(1), Description("Save BIOS setting")]
+        void SaveBiosSettings([in] string parameter, [out] string return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Discard Changed Setting"),
+ GUID("74F1EBB6-927A-4c7d-95DF-698E21E80EB5"),
+ Locale("MS\\0x409")
+]
+class Lenovo_DiscardBiosSettings : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [Implemented, WmiMethodId(1), Description("Discard changed setting")]
+        void DiscardBiosSettings([in] string parameter, [out] string return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Load Default Setting"),
+ GUID("7EEF04FF-4328-447c-B5BB-D449925D538D"),
+ Locale("MS\\0x409")
+]
+class Lenovo_LoadDefaultSettings : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [Implemented, WmiMethodId(1), Description("Discard setting change")]
+        void LoadDefaultSettings([in] string parameter, [out] string return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Return BIOS Password Settings"),
+ GUID("8ADB159E-1E32-455c-BC93-308A7ED98246"),
+ Locale("MS\\0x409")
+]
+class Lenovo_BiosPasswordSettings : Lenovo_BiosElement
+{
+    [key, read]           string  InstanceName;
+    [read]                boolean Active;
+    [WmiDataId(1), read]  uint32  PasswordMode;
+    [WmiDataId(2), read]  uint32  PasswordState;
+    [WmiDataId(3), read]  uint32  MinLength;
+    [WmiDataId(4), read]  uint32  MaxLength;
+    [WmiDataId(5), read]  uint32  SupportedEncodings;
+    [WmiDataId(6), read]  uint32  SupportedKeyboard;
+    [WmiDataId(7), read]  uint32  HardDiskUserPasswordState;
+    [WmiDataId(8), read]  uint32  HardDiskMasterPasswordState;
+    [WmiDataId(9), read]  uint32  NvmeUserPasswordState;
+    [WmiDataId(10), read]  uint32  NvmeMasterPasswordState;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Set BIOS Password"),
+ GUID("2651D9FD-911C-4b69-B94E-D0DED5963BD7"),
+ Locale("MS\\0x409")
+]
+class Lenovo_SetBiosPassword : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiMethodId(1), implemented]
+        void SetBiosPassword([in] string Parameter, [out] string Return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Description("Wmi Opcode Interface"),
+ GUID("DFDDEF2C-57D4-48ce-B196-0FB787D90836"),
+ Locale("MS\\0x409")
+]
+class Lenovo_WmiOpcodeInterface : Lenovo_BiosElement
+{
+    [key, read] string InstanceName;
+    [read] boolean Active;
+    [WmiMethodId(1), implemented]
+        void WmiOpcodeInterface([in] string Parameter, [out] string Return);
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Locale("MS\\0x409"),
+ Description("Lenovo Preload Language"),
+ guid("{7BAE44F8-3853-4d2b-B98B-F840D7AC26B6}")]			// FIXME : guid should be replaced by correct one
+
+class Lenovo_PreloadLanguage : Lenovo_BiosElement
+{
+[key, read] string InstanceName;
+[read] Boolean Active;
+[WmiDataId(1), Description("Return LanguageBitFlag")] uint64 CurrentSetting;
+};
+
+[WMI, Dynamic: ToInstance, Provider("WMIProv"), WmiExpense(1),
+ Locale("MS\\0x409"),
+ Description("Lenovo Preload Language"),
+ guid("{8BAE44F8-3853-4d2b-B98B-F840D7AC26B6}")]			// FIXME : guid should be replaced by correct one
+
+class Lenovo_SetPreloadLanguage : Lenovo_BiosElement
+{
+[key, read] string InstanceName;
+[read] Boolean Active;
+
+[WmiMethodId(1), Implemented, read, write, Description("Set LanguageBitFlag")]
+void Lenovo_SetPreloadLanguage([in]uint64 value);
+};
+
+
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009 Lenovo Group		           **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**										    **
+//*************************************************************************
+//*************************************************************************

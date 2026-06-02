@@ -1,0 +1,25 @@
+TOKEN
+	Name  = "AmiRomIntegrityCheckLib_Support"
+	Value  = "1"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Lock = Yes
+	Master = Yes
+	Token = "FLASH_INTERFACE_TYPE" "=" "7"
+End
+
+PATH
+	Name  = "AMI_ROM_INTEGRITY_CHECK_LIB_DIR"
+End
+
+INFComponent
+    Name  = "AmiRomIntegrityCheckLib"
+    File  = "AmiRomIntegrityCheckLib.inf"
+    PreProcess = Yes
+    Package  = "AmiAfuProtocol"
+End
+
+LibraryMapping
+    Class  = "AmiRomIntegrityCheckLib"
+    Instance  = "AmiAfuProtocol.AmiRomIntegrityCheckLib"
+End

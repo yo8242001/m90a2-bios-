@@ -1,0 +1,369 @@
+TOKEN
+    Name      = "WIFI_SETUP_SUPPORT"
+    Value     = "1"
+    Help      = "Main switch to enable WifiSetup support in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+    TargetMAK = Yes
+    Master    = Yes
+End
+
+PATH
+    Name = "WIFI_SETUP_DIR"
+End
+
+ELINK
+    Name        = "$(WIFI_SETUP_DIR)/WifiSetup.sd"
+    Parent      = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "$(WIFI_SETUP_DIR)/WifiSetup.uni"
+    Parent      = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "$(WIFI_SETUP_DIR)/WifiSetup.c"
+    Parent      = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "$(WIFI_SETUP_DIR)/WifiSetup.h"
+    Parent      = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "$(WIFI_MODULE_DIR)/Wifi.h"
+    Parent      = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "InitWifiStrings,"
+    Parent      = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "AmiPkg/AmiPkg.dec"
+    Parent      = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+PcdMapping
+    Name      = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType   = "PcdsFixedAtBuild"
+    Value     = "0"
+    Override  = "AmiModulePkg.DxeWifiSetupImplLib"
+    Offset    = 00h
+    Length    = 00h
+    Help      = "Disables all debug messages based on WIFI_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token     = "WIFI_DEBUG_MESSAGES" "=" "0"
+End
+
+# Scan callback >>>>>>
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_SCAN_KEY,WifiScanCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+# Scan callback <<<<<<
+
+# Connect callback >>>>>>
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_1_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_2_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_3_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_4_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_5_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_6_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_7_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_8_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_9_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_10_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_11_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_12_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_13_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_14_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_15_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_16_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_17_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_18_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_19_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_VALID_NODE_20_KEY,WifiConnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+# Connect callback <<<<<<
+
+# Disconnect callback >>>>>>
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_CONNECT_STATE_KEY,WifiDisconnectCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+# Disconnect callback <<<<<<
+
+# EAP Configuration callback >>>>>>
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_SELECT_CA_CERT_FILE,WifiEapSelectFileCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_SELECT_CLIENT_CERT_FILE,WifiEapSelectFileCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_EAP_PRIVATE_KEY,WifiEapSelectFileCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_EAP_IDENTITY,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_EAP_PASSWORD,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_EAP_PRIVATE_KEY_PASSWORD,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+# EAP Configuration callback <<<<<<
+
+# Add Network Configuration callback >>>>>>
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_NETWORK_CONFIG_KEY,WifiAddNetworkConfigCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_NETWORK_KEY,WifiAddNetworkCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_PASSWORD,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_EAP_IDENTITY,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_EAP_PASSWORD,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_EAP_PRIVATE_KEY_PASSWORD,WifiStringCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_COMMIT_AND_SAVE,WifiAddNetworkSaveConfigCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_SELECT_CA_CERT_FILE,WifiEapSelectFileCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_SELECT_CLIENT_CERT_FILE,WifiEapSelectFileCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_ADD_EAP_PRIVATE_KEY,WifiEapSelectFileCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+# Add Network Configuration callback <<<<<<
+
+# Manage Network Configuration callback >>>>>>
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_MANAGE_NETWORK_KEY,WifiManageNetworkCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,STR_WIFI_AP_OPTION_DELETION_KEY,WifiManageOptionDeletionCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_AP_OPTION0_KEY,WifiManageOptionCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_AP_OPTION1_KEY,WifiManageOptionCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_AP_OPTION2_KEY,WifiManageOptionCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_AP_OPTION3_KEY,WifiManageOptionCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_AP_OPTION4_KEY,WifiManageOptionCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,WIFI_AP_OPTION_COMMIT_AND_SAVE,WifiManageOptionSaveCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+# Manage Network Configuration callback <<<<<<
+
+INFComponent
+    Name     = "DxeWifiSetupImplLib"
+    File     = "DxeWifiSetupImplLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class    = "NULL"
+    Instance = "AmiModulePkg.DxeWifiSetupImplLib"
+    Override = "AmiModulePkg.Setup"
+End

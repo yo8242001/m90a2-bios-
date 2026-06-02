@@ -1,0 +1,115 @@
+TOKEN
+    Name  = "AMITSE_SOFTKBD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SoftKeyboard support in AMITSE"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "AMITSE_SOFT_KBD_DIR"
+End
+
+ELINK
+    Name  = "TSESoftKbdSetupBbsIconInit,"
+    Parent  = "AfterInitPostScreenHook,"
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(AMITSE_SOFT_KBD_DIR)/TseSoftKbd.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "TSESoftKbdSetupBbsIconInit,"
+    Parent = "DrawQuietBootLogoHook,"
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "SoftKbdFontInitHook,"
+    Parent  = "ProcessConInAvailabilityHook,"
+    Priority  = 0
+    InvokeOrder = AfterParent
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"  
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEMouseInitHook"
+    Value  = "1"
+    Help  = "set to 1 if oem/Modules wants to override the TSEMouseInitHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEMouseStopHook"
+    Value  = "1"
+    Help  = "set to 1 if oem/Modules wants to override the TSEMouseStopHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEMouseRefreshHook"
+    Value  = "1"
+    Help  = "set to 1 if oem/Modules wants to override the TSEMouseRefreshHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEMouseStartHook"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEMouseStartHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEMouseIgnoreMouseActionHook"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEMouseIgnoreMouseActionHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+
+TOKEN
+    Name  = "OVERRIDE_TSEStringReadLoopEntryHook"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEStringReadLoopEntryHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEStringReadLoopExitHook"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the TSEStringReadLoopExitHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OVERRIDE_TSEMouseDestoryHook"
+    Value  = "1"
+    Help  = "set to 1 if oem/Modules wants to override the TSEMouseDestoryHook function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "MINISETUP_MOUSE_SUPPORT" "=" "1"
+End

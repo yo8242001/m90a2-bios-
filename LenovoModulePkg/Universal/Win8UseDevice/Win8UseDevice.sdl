@@ -1,0 +1,67 @@
+TOKEN
+	Name  = "Win8UseDevice_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable Win8UseDevice support in Project"
+End
+
+PATH
+    Name  = "WIN8_USE_DEVICE_DIR"
+End
+
+TOKEN
+    Name  = "WIN8_Use_Generic_USB_Support"
+    Value  = "1"
+    Help  = "Enables or disables win8 Generic USB support"
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "On\Off"
+End
+
+TOKEN
+    Name  = "WIN8_Use_Generic_CDDVD_Support"
+    Value  = "1"
+    Help  = "Enables or disables win8 Generic CDDVD support"
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "On\Off"
+End
+
+ELINK
+    Name  = "CreateWin8GenericUsbDev,"
+    Parent  = "PreProcessBootOptions,"
+    InvokeOrder = AfterParent
+    Token = "WIN8_Use_Generic_USB_Support" "=" "1"
+End
+
+ELINK
+    Name  = "CreateWin8CdDvdDev,"
+    Parent  = "PreProcessBootOptions,"
+    InvokeOrder = AfterParent
+    Token = "WIN8_Use_Generic_CDDVD_Support" "=" "1"
+End
+
+INFComponent
+    Name  = "Win8UseDeviceLib"
+    File  = "Win8UseDeviceLib.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.Win8UseDeviceLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+ELINK
+    Name  = "$(WIN8_USE_DEVICE_DIR)/Win8UseDeviceTse.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+
+

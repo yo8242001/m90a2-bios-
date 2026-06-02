@@ -1,0 +1,74 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2014, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AutoMeudLib
+  COMPONENT_TYPE                 = LIBRARY
+  FILE_GUID                      = CFF3CB5E-B3F5-4663-AB80-DBFCC9AE002D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AutoMeudLib|DXE_DRIVER
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  AutoMeudLib.c
+
+[Packages] 
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec		##EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+
+[LibraryClasses]
+  AmiDxeLib
+  HobLib
+#IP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC >>++
+#LVIF_Files_Override_EC_RoT_Start
+  DebugLib  
+  $(ADDITIONAL_AUTOMEUDLIB_LIBRARY)     ##EIP588870 [Lenovo][USI][M90a-2] EC Rot - ME Backup after ME capsule update +
+#LVIF_Files_Override_EC_RoT_End
+#IP587583 [Lenovo][USI][M90a-2] EC Rot - BIOS issue recovery command to EC <<++
+  
+[Guids]
+  gEfiFirmwareFileSystem2Guid
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>++  
+#LVIF_Files_Override_EC_RoT_Start
+  gAmiGlobalVariableGuid 
+#LVIF_Files_Override_EC_RoT_End
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<++
+
+[Protocols]
+  gEfiDecompressProtocolGuid
+
+[Depex]
+  TRUE
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2014, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "FWUpdate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Binaries FWUpdate support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "FWUPDATE_FILE_PATH"
+End
+
+MODULE
+    Help  = "Includes FWUpdate to Project"
+    File  = "FWUpdate.mak"
+End
+
+ELINK
+    Name = "FwUpdateEfiLib.lib"
+    Parent = "FWUPDATELIB_INF_BINARIES"
+    InvokeOrder = AfterParent
+End

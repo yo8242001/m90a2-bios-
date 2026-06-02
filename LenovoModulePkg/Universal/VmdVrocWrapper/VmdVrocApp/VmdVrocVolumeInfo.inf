@@ -1,0 +1,27 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = VmdVrocVolumeInfo
+  FILE_GUID                      = C3484A56-8A56-43d2-92A8-23819E142B89
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = VmdVrocVolumeInfo
+
+[Sources]
+  VmdVrocVolumeInfo.c
+  VmdVrocVolumeInfo.h
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  BaseLib
+  PrintLib
+
+[Protocols]
+
+[Depex]
+ TRUE

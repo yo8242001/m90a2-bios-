@@ -1,0 +1,34 @@
+<component>
+    name = "BiosConfigPreserveBin"
+    category = eModule
+    Rank = 40
+    LocalRoot = "PldmPkg\BiosConfigPreserve\"
+    RefName = "BiosConfigPreserveBin"
+[files]
+"BiosConfigPreserveBin.sdl"	
+"BiosConfigPreserveBin.chm"	
+"BiosConfigPreserveBin.dec"	
+[parts]
+"AfuCommunicationBin"
+"AfuBcpPreserveVarBin"
+"PldmImportBin"
+"BiosConfigPreserve.Include"
+"PldmLibraryBin.PldmLibrary"
+"EsrtConfigPreserve"
+"ConfigPreserveInterface"
+"AmiPldmInterfaceBin"
+"BCPFlashData"
+[dependency]
+Ofbd >= "SS: AptioV;$/AptioV/Source/Modules/Ofbd;OFBD_11"
+AmiCryptoPkg >= "SS: AptioV;$/AptioV/Source/Interfaces/AmiCryptoPkg;AmiCryptoPkg_028"
+AmiModulePkg.SmiVariable >= "SS: AptioV;$/AptioV/Source/Modules/SmiVariable;SmiVariable_02"
+SmiFlash >= "SS: AptioV;$/AptioV/Source/Modules/SmiFlash;SmiFlash_22"
+PldmLibraryPkg >= "SS: AptioV;$/AptioV/Source/Interfaces/PldmPkg;PldmLibraryPkg_07"
+[dependency.optional]
+SecureFlashMod >= "SS: AptioV;$/AptioV/Source/Modules/SecureFlash;SecureFlash_15"
+OFBD_SECURE_FLASH >= "SS: AptioV;$/AptioV/Source/Modules/OfbdSecureFlash;5.005_OfbdSecureFlash_004"
+AmiIpmiPkg.Ipmi >= "SS: AptioV;$/AptioV/Source/Modules/Ipmi;Ipmi_18"
+AmiIpmiPkg >= "SS: AptioV;$/AptioV/Source/Interfaces/AmiIpmiPkg;AmiIpmiPkg_16"
+AmiIpmi2Pkg.Ipmi2 >= "SS: AptioV;$/AptioV/Source/Modules/Ipmi2;Ipmi2_04"
+AmiIpmi2Pkg >= "SS: AptioV;$/AptioV/Source/Interfaces/AmiIpmi2Pkg;AmiIpmi2Pkg_04"
+<endComponent>

@@ -1,0 +1,30 @@
+TOKEN
+    Name  = "INTEL_RST_WRAPPER_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IntelRstWrapper support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "SUPPORT_RAID_BY_PORT"
+    Value  = "1"
+    Help  = "RAID HD BY PORT SHOW IN F12"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+PATH
+    Name  = "INTEL_RST_WRAPPER_DIR"
+End
+
+INFComponent
+    Name  = "IntelRSTWrapper"
+    File  = "IntelRSTWrapper.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

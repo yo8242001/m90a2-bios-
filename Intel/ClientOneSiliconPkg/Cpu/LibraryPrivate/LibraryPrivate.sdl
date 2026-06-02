@@ -1,0 +1,93 @@
+TOKEN
+    Name  = "Cpu_Library_Private_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Cpu Library_Private support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiCpuInitLib"
+    File  = "PeiCpuInitLib/PeiCpuInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuInitLib"
+End
+
+INFComponent
+    Name  = "PeiCpuPowerMgmtLib"
+    File  = "PeiCpuPowerMgmtLib/PeiCpuPowerMgmtLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuPowerMgmtLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPowerMgmtLib"
+End
+
+INFComponent
+    Name  = "PeiSmbiosCpuLib"
+    File  = "PeiSmbiosCpuLib/PeiSmbiosCpuLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmbiosCpuLib"
+    Instance  = "ClientOneSiliconPkg.PeiSmbiosCpuLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiTxtLib"
+    File  = "PeiTxtLib/PeiTxtLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiTxtLib"
+    Instance  = "ClientOneSiliconPkg.PeiTxtLib"
+End
+
+INFComponent
+    Name  = "PeiCpuPowerOnConfigLib"
+    File  = "PeiCpuPowerOnConfigLib/PeiCpuPowerOnConfigLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "CPU_POWER_ON_CONFIG_ENABLE_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiCpuPowerOnConfigLibDisable"
+    File  = "PeiCpuPowerOnConfigLibDisable/PeiCpuPowerOnConfigLibDisable.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "CPU_POWER_ON_CONFIG_ENABLE_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "CpuPowerOnConfigLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPowerOnConfigLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuCommonLib"
+    File  = "PeiDxeSmmCpuCommonLib/PeiDxeSmmCpuCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuCommonLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuCommonLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSoftwareGuardLib"
+    File  = "PeiDxeSoftwareGuardLib/PeiDxeSoftwareGuardLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SoftwareGuardLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSoftwareGuardLib"
+End

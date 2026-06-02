@@ -1,0 +1,46 @@
+TOKEN
+    Name  = "REBUILD_FSP_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable rebuild FSP binary support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+PATH
+    Name  = "REBUILD_FSP_DIR"
+End
+
+MODULE
+    Help  = "Includes ReBuild makefile to Project"
+    File  = "ReBuild.mak"
+End
+
+TOKEN
+    Name  = "AMI_FSP_BIN_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to build FSP source."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOURCE_LEVEL_DEBUGGER_AMI_FSP_BIN_SUPPORT"
+    Value  = "0"
+    Help  = "Switch to support Source Level debugging through Intel Trace Hub for FSP"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "AMI_FSP_BIN_BUILD_TEMP_DIR"
+    Value  = "AmiFspBinaryBuildTemp"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetH = Yes
+End

@@ -1,0 +1,3683 @@
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define MAIN_FORM_SET
+#define ADVANCED_FORM_SET
+#define CHIPSET_FORM_SET
+#define SECURITY_FORM_SET
+#define BOOT_FORM_SET
+#define EXIT_FORM_SET
+#define FORM_SET_FORM
+#define FORM_SET_ITEM
+
+#ifdef ADVANCED_FORM_SET
+    
+#ifdef FORM_SET_GOTO
+  
+  
+     
+     
+#endif 
+
+#ifdef FORM_SET_FORM
+  
+   
+   
+
+    
+       
+       
+       
+         
+    
+       
+       
+       
+       
+
+    #ifndef CONNECTIVITY_ONEOF_CNVIMODE 
+      #define CONNECTIVITY_ONEOF_CNVIMODE \
+      oneof varid   = PCH_SETUP.CnviMode,\
+      prompt      = STRING_TOKEN(STR_CNVI_MODE),\
+      help        = STRING_TOKEN(STR_CNVI_MODE_HELP),\
+      option text = STRING_TOKEN(STR_CNVI_DISABLE), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_CNVI_AUTO), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+     
+       
+        #ifndef CONNECTIVITY_ONEOF_CNVIBTCORE 
+      #define CONNECTIVITY_ONEOF_CNVIBTCORE \
+      oneof varid   = PCH_SETUP.CnviBtCore,\
+          prompt      = STRING_TOKEN(STR_CNVI_BT_CORE),\
+          help        = STRING_TOKEN(STR_CNVI_BT_CORE_HELP),\
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+         
+          #ifndef CONNECTIVITY_ONEOF_CNVIBTAUDIOOFFLOAD 
+      #define CONNECTIVITY_ONEOF_CNVIBTAUDIOOFFLOAD \
+      oneof varid   = PCH_SETUP.CnviBtAudioOffload,\
+\
+            questionid  = AUTO_ID(KEY_CNV_BT_AUDIO_OFFLOAD),\
+            prompt      = STRING_TOKEN(STR_CNVI_BT_AUDIO_OFFLOAD),\
+            help        = STRING_TOKEN(STR_CNVI_BT_AUDIO_OFFLOAD_HELP),\
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED | INTERACTIVE;\
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE;\
+          endoneof;
+      #endif
+
+        
+      
+    
+
+    
+     
+      #ifndef CONNECTIVITY_ONEOF_COEXISTENCEMANAGER 
+      #define CONNECTIVITY_ONEOF_COEXISTENCEMANAGER \
+      oneof varid   = SETUP_DATA.CoExistenceManager,\
+        prompt      = STRING_TOKEN(STR_COEX_MANAGER_PROMPT),\
+        help        = STRING_TOKEN(STR_COEX_MANAGER_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+
+    
+      #ifndef CONNECTIVITY_ONEOF_PREBOOTBLEENABLE 
+      #define CONNECTIVITY_ONEOF_PREBOOTBLEENABLE \
+      oneof varid   = SETUP_DATA.PrebootBleEnable,\
+        prompt      = STRING_TOKEN(STR_PREBOOT_BLE_PROMPT),\
+        help        = STRING_TOKEN(STR_PREBOOT_BLE_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+     
+      #ifndef CONNECTIVITY_NUMERIC_BLERECONNECTIONDELAY 
+      #define CONNECTIVITY_NUMERIC_BLERECONNECTIONDELAY \
+      numeric varid = SETUP_DATA.BleReconnectionDelay,\
+        prompt   = STRING_TOKEN(STR_BLE_RECONNECTION_DELAY),\
+        help     = STRING_TOKEN(STR_BLE_RECONNECTION_DELAY_HELP),\
+        flags    = RESET_REQUIRED,\
+        minimum = 0,\
+        maximum = 1000,\
+        step    = 1,\
+        default = 100,\
+      endnumeric;
+      #endif
+
+    
+    
+
+    
+    #ifndef CONNECTIVITY_ONEOF_DISCRETEBTMODULE 
+      #define CONNECTIVITY_ONEOF_DISCRETEBTMODULE \
+      oneof varid  = SETUP_DATA.DiscreteBtModule,\
+      prompt   = STRING_TOKEN(STR_BT_MODULE),\
+      help     = STRING_TOKEN(STR_BT_MODULE_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_BT_THUNDER_PEAK_USB), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        suppressif ideqval PCH_SETUP.PchSerialIoUart[0] == 0;\
+          option text = STRING_TOKEN(STR_BT_THUNDER_PEAK_UART), value = 2, flags = RESET_REQUIRED;\
+        endif;\
+    endoneof;
+      #endif
+
+     
+      #ifndef CONNECTIVITY_ONEOF_DISCRETEBTMODULEIRQMODE 
+      #define CONNECTIVITY_ONEOF_DISCRETEBTMODULEIRQMODE \
+      oneof varid  = SETUP_DATA.DiscreteBtModuleIrqMode,\
+        prompt   = STRING_TOKEN(STR_BT_IRQ_MODE),\
+        help     = STRING_TOKEN(STR_BT_IRQ_MODE_HELP),\
+        option text = STRING_TOKEN(STR_GPIO_INT), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_APIC_INT), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+    
+
+    
+    #ifndef CONNECTIVITY_ONEOF_WIFIENABLE 
+      #define CONNECTIVITY_ONEOF_WIFIENABLE \
+      oneof varid  = SETUP_DATA.WifiEnable,\
+      prompt   = STRING_TOKEN(STR_WIFI_ENABLE_PROMPT),\
+      help     = STRING_TOKEN(STR_WIFI_ENABLE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+
+     
+      #ifndef CONNECTIVITY_ONEOF_ANTENNADIVERSITY 
+      #define CONNECTIVITY_ONEOF_ANTENNADIVERSITY \
+      oneof varid  = SETUP_DATA.AntennaDiversity,\
+        prompt   = STRING_TOKEN(STR_ANTENNA_DIVERSITY_PROMPT),\
+        help     = STRING_TOKEN(STR_ANTENNA_DIVERSITY_HELP),\
+        option text = STRING_TOKEN(STR_ANTENNA1), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ANTENNA2), value = 1, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_DIVERSITY), value = 2, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_DIVERSITY_ANTENNA1), value = 3, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_DIVERSITY_ANTENNA2), value = 4, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIDOMAINTYPE1 
+      #define CONNECTIVITY_NUMERIC_WIFIDOMAINTYPE1 \
+      numeric varid = SETUP_DATA.WifiDomainType1,\
+        prompt   = STRING_TOKEN(STR_WIFI_DOMAIN_TYPE1_PROMPT),\
+        help     = STRING_TOKEN(STR_PSM_DOMAIN_TYPE_HELP),\
+        minimum = 0,\
+        maximum = 0x14,\
+        step    = 1,\
+        default = 0x7,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIPOWERLIMIT1 
+      #define CONNECTIVITY_NUMERIC_WIFIPOWERLIMIT1 \
+      numeric varid = SETUP_DATA.WifiPowerLimit1,\
+        prompt   = STRING_TOKEN(STR_WIFI_POWER_LIMIT1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_POWER_LIMIT_HELP),\
+        flags    = RESET_REQUIRED | INTERACTIVE,\
+        key      = AUTO_ID(KEY_WIFI_POWER_LIMIT),\
+\
+        minimum  = 1,\
+        maximum  = 0xFFFF,\
+        step     = 1,\
+        default  = 0xFFFF,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFITIMEWINDOW1 
+      #define CONNECTIVITY_NUMERIC_WIFITIMEWINDOW1 \
+      numeric varid = SETUP_DATA.WifiTimeWindow1,\
+        prompt   = STRING_TOKEN(STR_WIFI_TIME_WINDOW1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_TIME_WINDOW_HELP),\
+        minimum = 1,\
+        maximum = 100000,\
+        step    = 1,\
+        default = 30000,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_TRXDELAY0 
+      #define CONNECTIVITY_NUMERIC_TRXDELAY0 \
+      numeric varid = SETUP_DATA.TRxDelay0,\
+        prompt   = STRING_TOKEN(STR_TR_DELAY0_PROMPT),\
+        help     = STRING_TOKEN(STR_TR_DELAY0_HELP),\
+        minimum = 1,\
+        maximum = 100,\
+        step    = 1,\
+        default = 50,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_TRXCABLELENGTH0 
+      #define CONNECTIVITY_NUMERIC_TRXCABLELENGTH0 \
+      numeric varid = SETUP_DATA.TRxCableLength0,\
+        prompt  = STRING_TOKEN(STR_TR_CABLE_LENGTH0_PROMPT),\
+        help    = STRING_TOKEN(STR_TR_CABLE_LENGTH0_HELP),\
+        minimum = 1,\
+        maximum = 100,\
+        step    = 1,\
+        default = 50,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_TRXDELAY1 
+      #define CONNECTIVITY_NUMERIC_TRXDELAY1 \
+      numeric varid = SETUP_DATA.TRxDelay1,\
+        prompt   = STRING_TOKEN(STR_TR_DELAY1_PROMPT),\
+        help     = STRING_TOKEN(STR_TR_DELAY1_HELP),\
+        minimum = 1,\
+        maximum = 100,\
+        step    = 1,\
+        default = 50,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_TRXCABLELENGTH1 
+      #define CONNECTIVITY_NUMERIC_TRXCABLELENGTH1 \
+      numeric varid = SETUP_DATA.TRxCableLength1,\
+        prompt  = STRING_TOKEN(STR_TR_CABLE_LENGTH1_PROMPT),\
+        help    = STRING_TOKEN(STR_TR_CABLE_LENGTH1_HELP),\
+        minimum = 1,\
+        maximum = 100,\
+        step    = 1,\
+        default = 50,\
+      endnumeric;
+      #endif
+
+
+      
+       
+       
+       
+       
+      #ifndef CONNECTIVITY_NUMERIC_WRDDDOMAINTYPE1 
+      #define CONNECTIVITY_NUMERIC_WRDDDOMAINTYPE1 \
+      numeric varid = SETUP_DATA.WrddDomainType1,\
+        prompt   = STRING_TOKEN(STR_DOMAIN_TYPE1_PROMPT),\
+        help     = STRING_TOKEN(STR_DOMAIN_TYPE_HELP),\
+        minimum = 0,\
+        maximum = 100,\
+        step    = 1,\
+        default = 0x07,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WRDDCOUNTRYINDENTIFIER1 
+      #define CONNECTIVITY_NUMERIC_WRDDCOUNTRYINDENTIFIER1 \
+      numeric varid = SETUP_DATA.WrddCountryIndentifier1,\
+        prompt   = STRING_TOKEN(STR_COUNTRY_IDENTIFIER1_PROMPT),\
+        help     = STRING_TOKEN(STR_COUNTRY_IDENTIFIER_HELP),\
+        minimum = 1,\
+        maximum = 0xFFFF,\
+        step    = 1,\
+        default = 0x4150,  \
+      endnumeric;
+      #endif
+
+      
+       
+       
+       
+       
+
+      #ifndef CONNECTIVITY_ONEOF_WRDSWIFISARENABLE 
+      #define CONNECTIVITY_ONEOF_WRDSWIFISARENABLE \
+      oneof varid  = SETUP_DATA.WrdsWiFiSarEnable,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_HELP),\
+        default  = 0, defaultstore = MyStandardDefault,\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+       
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT1 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT1 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit1,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX1_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT2 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT2 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit2,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX2_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT3 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT3 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit3,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX3_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT4 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT4 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit4,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX4_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT5 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT5 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit5,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX5_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT6 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT6 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit6,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX6_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT7 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT7 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit7,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX7_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT8 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT8 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit8,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX8_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT9 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT9 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit9,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX9_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT10 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT10 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit10,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX10_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT11 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT11 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit11,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX11_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT12 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT12 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit12,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX12_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT13 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT13 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit13,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX13_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT14 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT14 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit14,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX14_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT15 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT15 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit15,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX15_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT16 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT16 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit16,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX16_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT17 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT17 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit17,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX17_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT18 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT18 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit18,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX18_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT19 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT19 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit19,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX19_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT20 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT20 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit20,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX20_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT21 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT21 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit21,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX21_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT22 
+      #define CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT22 \
+      numeric varid = SETUP_DATA.WrdsWiFiSarTxPowerSet1Limit22,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET1_TX22_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+       
+      
+       
+       
+       
+       
+      #ifndef CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARENABLE 
+      #define CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARENABLE \
+      oneof varid  = SETUP_DATA.EwrdWiFiDynamicSarEnable,\
+        prompt   = STRING_TOKEN(STR_WIFI_DYNAMIC_SAR_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_DYNAMIC_SAR_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARRANGESETS 
+      #define CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARRANGESETS \
+      oneof varid  = SETUP_DATA.EwrdWiFiDynamicSarRangeSets,\
+          prompt   = STRING_TOKEN(STR_WIFI_EXTENDED_SAR_RANGE_SETS_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_EXTENDED_SAR_RANGE_SETS_HELP),\
+          option text = STRING_TOKEN(STR_NO_ADDITIONAL_SETS), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_2),   value = 1, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_3),   value = 2, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_4),   value = 3, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT1 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT1 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit1,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX1_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT2 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT2 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit2,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX2_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT3 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT3 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit3,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX3_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT4 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT4 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit4,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX4_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT5 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT5 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit5,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX5_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT6 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT6 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit6,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX6_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT7 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT7 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit7,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX7_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT8 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT8 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit8,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX8_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT9 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT9 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit9,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX9_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT10 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT10 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit10,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX10_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT11 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT11 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit11,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX11_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT12 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT12 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit12,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX12_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT13 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT13 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit13,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX13_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT14 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT14 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit14,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX14_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT15 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT15 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit15,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX15_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT16 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT16 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit16,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX16_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT17 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT17 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit17,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX17_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT18 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT18 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit18,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX18_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT19 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT19 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit19,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX19_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT20 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT20 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit20,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX20_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT21 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT21 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit21,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX21_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT22 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT22 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet2Limit22,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET2_TX22_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT1 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT1 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit1,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX1_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT2 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT2 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit2,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX2_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT3 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT3 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit3,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX3_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT4 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT4 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit4,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX4_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT5 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT5 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit5,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX5_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT6 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT6 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit6,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX6_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT7 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT7 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit7,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX7_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT8 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT8 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit8,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX8_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT9 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT9 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit9,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX9_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT10 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT10 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit10,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX10_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT11 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT11 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit11,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX11_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT12 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT12 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit12,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX12_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT13 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT13 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit13,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX13_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT14 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT14 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit14,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX14_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT15 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT15 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit15,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX15_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT16 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT16 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit16,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX16_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT17 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT17 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit17,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX17_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT18 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT18 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit18,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX18_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT19 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT19 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit19,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX19_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT20 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT20 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit20,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX20_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT21 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT21 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit21,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX21_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT22 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT22 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet3Limit22,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET3_TX22_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT1 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT1 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit1,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX1_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT2 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT2 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit2,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX2_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT3 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT3 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit3,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX3_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT4 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT4 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit4,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX4_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT5 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT5 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit5,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX5_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT6 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT6 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit6,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX6_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT7 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT7 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit7,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX7_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT8 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT8 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit8,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX8_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT9 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT9 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit9,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX9_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT10 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT10 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit10,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX10_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT11 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT11 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit11,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX11_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT12 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT12 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit12,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX12_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT13 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT13 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit13,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX13_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT14 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT14 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit14,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX14_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT15 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT15 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit15,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX15_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT16 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT16 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit16,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX16_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT17 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT17 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit17,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX17_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT18 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT18 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit18,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX18_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT19 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT19 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit19,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX19_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT20 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT20 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit20,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX20_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT21 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT21 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit21,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX21_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT22 
+      #define CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT22 \
+      numeric varid = SETUP_DATA.EwrdWiFiSarTxPowerSet4Limit22,\
+          prompt   = STRING_TOKEN(STR_WIFI_SAR_SET4_TX22_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+     
+      
+        #ifndef CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNAACURRENTSET 
+      #define CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNAACURRENTSET \
+      oneof varid  = SETUP_DATA.WiFiDynamicSarAntennaACurrentSet,\
+          prompt   = STRING_TOKEN(STR_WIFI_EXTENDED_SAR_ANTENNA_A_CURRENT_SET_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_EXTENDED_SAR_CURRENT_SET_PROMPT_HELP),\
+          option text = STRING_TOKEN(STR_DEFAULT_OTP_TABLE), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_1),   value = 1, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_2),   value = 2, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_3),   value = 3, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_4),   value = 4, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+
+      
+        #ifndef CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNABCURRENTSET 
+      #define CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNABCURRENTSET \
+      oneof varid  = SETUP_DATA.WiFiDynamicSarAntennaBCurrentSet,\
+          prompt   = STRING_TOKEN(STR_WIFI_EXTENDED_SAR_ANTENNA_B_CURRENT_SET_PROMPT),\
+          help     = STRING_TOKEN(STR_WIFI_EXTENDED_SAR_CURRENT_SET_PROMPT_HELP),\
+          option text = STRING_TOKEN(STR_DEFAULT_OTP_TABLE), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_1),   value = 1, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_2),   value = 2, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_3),   value = 3, flags = RESET_REQUIRED;\
+          option text = STRING_TOKEN(STR_ADDITIONAL_SET_4),   value = 4, flags = RESET_REQUIRED;\
+        endoneof;
+      #endif
+
+      
+      
+       
+       
+       
+       
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerMax1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_MAX_GROUP1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerChainA1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_CHAIN_A_GROUP1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerChainB1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_CHAIN_B_GROUP1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerMax2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_MAX_GROUP1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerChainA2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_CHAIN_A_GROUP1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerChainB2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_CHAIN_B_GROUP1_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerMax3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_MAX_GROUP1_PROMPT_00),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerChainA3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_CHAIN_A_GROUP1_PROMPT_00),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup1PowerChainB3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_CHAIN_B_GROUP1_PROMPT_00),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerMax1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_MAX_GROUP2_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerChainA1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_CHAIN_A_GROUP2_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerChainB1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_CHAIN_B_GROUP2_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerMax2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_MAX_GROUP2_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerChainA2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_CHAIN_A_GROUP2_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerChainB2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_CHAIN_B_GROUP2_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerMax3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_MAX_GROUP1_PROMPT_01),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerChainA3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_CHAIN_A_GROUP1_PROMPT_01),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup2PowerChainB3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_CHAIN_B_GROUP1_PROMPT_01),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerMax1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_MAX_GROUP3_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerChainA1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_CHAIN_A_GROUP3_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB1 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB1 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerChainB1,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_2400MHZ_CHAIN_B_GROUP3_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerMax2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_MAX_GROUP3_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerChainA2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_CHAIN_A_GROUP3_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB2 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB2 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerChainB2,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_5200MHZ_CHAIN_B_GROUP3_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerMax3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_MAX_GROUP1_PROMPT_02),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0xFF,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerChainA3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_CHAIN_A_GROUP1_PROMPT_02),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB3 
+      #define CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB3 \
+      numeric varid = SETUP_DATA.WgdsWiFiSarDeltaGroup3PowerChainB3,\
+        prompt   = STRING_TOKEN(STR_WIFI_SAR_DELTA_6000_TO_7000MHZ_CHAIN_B_GROUP1_PROMPT_02),\
+        help     = STRING_TOKEN(STR_WIFI_SAR_TX_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_ONEOF_CNVEXTCLOCK 
+      #define CONNECTIVITY_ONEOF_CNVEXTCLOCK \
+      oneof varid  = SETUP_DATA.CnvExtClock,\
+        prompt   = STRING_TOKEN(STR_CNV_EXTCLOCK_PROMPT),\
+        help     = STRING_TOKEN(STR_CNV_EXTCLOCK_HELP),\
+        option text = STRING_TOKEN(STR_NOTVALID), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_VALID),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      
+         
+         
+         
+         
+      #ifndef CONNECTIVITY_ONEOF_WIFIANTGAINENALE 
+      #define CONNECTIVITY_ONEOF_WIFIANTGAINENALE \
+      oneof varid  = SETUP_DATA.WifiAntGainEnale,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain2400ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_2400_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x18,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain5150ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5150_5350_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain5350ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5350_5470_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain5470ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5470_5725_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain5725ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5725_5945_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain5945ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5945_6165_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain6165ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6165_6405_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain6405ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6405_6525_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain6525ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6525_6705_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain6705ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6705_6865_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINA 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINA \
+      numeric varid = SETUP_DATA.WifiAntGain6865ChainA,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6865_7105_CHAIN_A_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain2400ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_2400_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x18,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain5150ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5150_5350_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain5350ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5350_5470_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain5470ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5470_5725_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain5725ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5725_5945_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain5945ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_5945_6165_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain6165ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6165_6405_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain6405ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6405_6525_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain6525ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6525_6705_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain6705ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6705_6865_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINB 
+      #define CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINB \
+      numeric varid = SETUP_DATA.WifiAntGain6865ChainB,\
+        prompt   = STRING_TOKEN(STR_WIFI_ANTGAIN_6865_7105_CHAIN_B_PROMPT),\
+        help     = STRING_TOKEN(STR_WIFI_ANTGAIN_DELTA_HELP),\
+        minimum = 0,\
+        maximum = 0xFF,\
+        step    = 1,\
+        default = 0x28,\
+      endnumeric;
+      #endif
+
+
+    
+      #ifndef CONNECTIVITY_ONEOF_BLUETOOTHSAR 
+      #define CONNECTIVITY_ONEOF_BLUETOOTHSAR \
+      oneof varid  = SETUP_DATA.BluetoothSar,\
+        prompt   = STRING_TOKEN(STR_BT_SAR_PROMPT),\
+        help     = STRING_TOKEN(STR_BT_SAR_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef CONNECTIVITY_NUMERIC_BLUETOOTHSARBR 
+      #define CONNECTIVITY_NUMERIC_BLUETOOTHSARBR \
+      numeric varid = SETUP_DATA.BluetoothSarBr,\
+          prompt   = STRING_TOKEN(STR_BT_SAR_BR_MODULATION_PROMPT),\
+          help     = STRING_TOKEN(STR_BT_SAR_BR_MODULATION_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR2 
+      #define CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR2 \
+      numeric varid = SETUP_DATA.BluetoothSarEdr2,\
+          prompt   = STRING_TOKEN(STR_BT_SAR_EDR2_MODULATION_PROMPT),\
+          help     = STRING_TOKEN(STR_BT_SAR_EDR2_MODULATION_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR3 
+      #define CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR3 \
+      numeric varid = SETUP_DATA.BluetoothSarEdr3,\
+          prompt   = STRING_TOKEN(STR_BT_SAR_EDR3_MODULATION_PROMPT),\
+          help     = STRING_TOKEN(STR_BT_SAR_EDR3_MODULATION_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_BLUETOOTHSARLE 
+      #define CONNECTIVITY_NUMERIC_BLUETOOTHSARLE \
+      numeric varid = SETUP_DATA.BluetoothSarLe,\
+          prompt   = STRING_TOKEN(STR_BT_SAR_LE_MODULATION_PROMPT),\
+          help     = STRING_TOKEN(STR_BT_SAR_LE_MODULATION_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+
+        #ifndef CONNECTIVITY_NUMERIC_BLUETOOTHSARLE2MHZ 
+      #define CONNECTIVITY_NUMERIC_BLUETOOTHSARLE2MHZ \
+      numeric varid = SETUP_DATA.BluetoothSarLe2Mhz,\
+          prompt   = STRING_TOKEN(STR_BT_SAR_LE_2MHZ_MODULATION_PROMPT),\
+          help     = STRING_TOKEN(STR_BT_SAR_LE_2MHZ_MODULATION_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_BLUETOOTHSARLELR 
+      #define CONNECTIVITY_NUMERIC_BLUETOOTHSARLELR \
+      numeric varid = SETUP_DATA.BluetoothSarLeLr,\
+          prompt   = STRING_TOKEN(STR_BT_SAR_LE_LR_MODULATION_PROMPT),\
+          help     = STRING_TOKEN(STR_BT_SAR_LE_LR_MODULATION_HELP),\
+          minimum = 0,\
+          maximum = 0xFF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+      
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIACTIVECHANNELSRD 
+      #define CONNECTIVITY_NUMERIC_WIFIACTIVECHANNELSRD \
+      numeric varid  = SETUP_DATA.WifiActiveChannelSrd,\
+        prompt   = STRING_TOKEN(STR_ACTIVE_CHANNEL_SRD_PROMPT),\
+        help     = STRING_TOKEN(STR_ACTIVE_CHANNEL_SRD_HELP),\
+        minimum = 0,\
+        maximum = 2,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+      #ifndef CONNECTIVITY_NUMERIC_WIFIINDONESIA5GHZSUPPORT 
+      #define CONNECTIVITY_NUMERIC_WIFIINDONESIA5GHZSUPPORT \
+      numeric varid  = SETUP_DATA.WifiIndonesia5GhzSupport,\
+        prompt   = STRING_TOKEN(STR_INDO_5GHZ_BAND_SUPPORT_PROMPT),\
+        help     = STRING_TOKEN(STR_INDO_5GHZ_BAND_SUPPORT_HELP),\
+        minimum = 0,\
+        maximum = 2,\
+        step    = 1,\
+        default = 0,\
+      endnumeric;
+      #endif
+
+
+      #ifndef CONNECTIVITY_ONEOF_WIFIULTRAHIGHBANDSUPPORT 
+      #define CONNECTIVITY_ONEOF_WIFIULTRAHIGHBANDSUPPORT \
+      oneof varid  = SETUP_DATA.WifiUltraHighBandSupport,\
+        prompt   = STRING_TOKEN(STR_ULTRA_HIGH_BAND_SUPPORT_PROMPT),\
+        help     = STRING_TOKEN(STR_ULTRA_HIGH_BAND_SUPPORT_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+      
+       
+       
+       
+       
+      #ifndef CONNECTIVITY_ONEOF_WIFITASSELECTION 
+      #define CONNECTIVITY_ONEOF_WIFITASSELECTION \
+      oneof varid  = SETUP_DATA.WifiTASSelection,\
+        prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_SELECTION),\
+        help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_SELECTION_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+
+       
+        #ifndef CONNECTIVITY_NUMERIC_WIFITASLISTENTRIES 
+      #define CONNECTIVITY_NUMERIC_WIFITASLISTENTRIES \
+      numeric varid  = SETUP_DATA.WifiTASListEntries,\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_LIST_ENTRIES),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_LIST_ENTRIES_HELP),\
+          minimum = 0,\
+          maximum = 0xF,\
+          step    = 1,\
+          default = 0,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_0_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_0_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[0],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_00),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_1_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_1_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[1],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_01),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_2_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_2_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[2],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_02),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_3_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_3_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[3],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_03),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_4_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_4_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[4],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_04),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_5_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_5_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[5],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_05),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_6_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_6_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[6],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_06),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_7_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_7_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[7],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_07),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_8_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_8_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[8],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_08),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_9_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_9_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[9],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_09),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_10_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_10_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[10],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_10),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_11_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_11_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[11],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_11),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_12_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_12_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[12],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_12),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_13_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_13_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[13],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_13),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_14_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_14_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[14],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_14),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+        #ifndef CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_15_ 
+      #define CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_15_ \
+      numeric varid  = SETUP_DATA.WTASBlockedList[15],\
+          prompt   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_15),\
+          help     = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS_BLACK_LIST_ENTRY_HELP),\
+          minimum = 0x00,\
+          maximum = 0xFFFF,\
+          step    = 1,\
+          default = 0x00,\
+        endnumeric;
+      #endif
+
+       
+     
+
+    
+
+    
+       
+       
+  
+  
+     
+     
+
+    #ifndef CONNECTIVITY_ONEOF_WWANENABLE 
+      #define CONNECTIVITY_ONEOF_WWANENABLE \
+      oneof varid   = SETUP_DATA.WwanEnable,\
+      prompt      = STRING_TOKEN(STR_M2_WWAN_DEVICE_PROMPT),\
+      help        = STRING_TOKEN(STR_M2_WWAN_DEVICE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+     
+      #ifndef CONNECTIVITY_ONEOF_WWANRESETWORKAROUND 
+      #define CONNECTIVITY_ONEOF_WWANRESETWORKAROUND \
+      oneof varid   = SETUP_DATA.WwanResetWorkaround,\
+        prompt      = STRING_TOKEN(STR_WWAN_RESET_WORKAROUND_PROMPT),\
+        help        = STRING_TOKEN(STR_WWAN_RESET_WORKAROUND_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+
+  
+#endif 
+#endif 
+#undef FORM_SET_ITEM
+#undef FORM_SET_FORM
+#undef EXIT_FORM_SET
+#undef BOOT_FORM_SET
+#undef SECURITY_FORM_SET
+#undef CHIPSET_FORM_SET
+#undef ADVANCED_FORM_SET
+#undef MAIN_FORM_SET
+
+#endif
+
+#ifdef ADVANCED_FORM_SET
+    
+#ifdef FORM_SET_GOTO
+  
+  goto CONNECTIVITY_OPTIONS_FORM_ID,
+    prompt  = STRING_TOKEN(STR_CONNECTIVITY_CONFIGURATION),
+    help    = STRING_TOKEN(STR_CONNECTIVITY_HELP);
+#endif 
+
+#ifdef FORM_SET_FORM
+  
+  form formid = AUTO_ID(CONNECTIVITY_OPTIONS_FORM_ID),
+  title       = STRING_TOKEN(STR_CONNECTIVITY_CONFIGURATION);
+
+    text
+      help   = STRING_TOKEN(STR_CNVI_HELP),
+      text   = STRING_TOKEN(STR_CNVI_STATE),
+      text   = STRING_TOKEN(STR_CNVI_CURRENT_STATE),
+      flags  = 0, key = 0;
+    text
+      help   = STRING_TOKEN(STR_CNVI_CONFIG),
+      text   = STRING_TOKEN(STR_CNVI_CONFIG),
+      flags  = 0,
+      key    = 0;
+
+          CONNECTIVITY_ONEOF_CNVIMODE
+
+    suppressif ideqval PCH_SETUP.CnviMode == 0;
+      grayoutif match (stringref (STRING_TOKEN (STR_CNVI_IS_NOT_PRESENT_PATTERN)), stringref (STRING_TOKEN (STR_CNVI_CURRENT_STATE)));
+              CONNECTIVITY_ONEOF_CNVIBTCORE
+
+        grayoutif  ideqval PCH_SETUP.CnviBtCore == 0;
+                CONNECTIVITY_ONEOF_CNVIBTAUDIOOFFLOAD
+
+        endif;
+      endif;
+    endif;
+
+    SEPARATOR
+    grayoutif ideqval SETUP_DATA.WwanEnable == 0;
+            CONNECTIVITY_ONEOF_COEXISTENCEMANAGER
+
+    endif; 
+
+    SEPARATOR
+            CONNECTIVITY_ONEOF_PREBOOTBLEENABLE
+
+
+    suppressif ideqval SETUP_DATA.PrebootBleEnable == 0;
+            CONNECTIVITY_NUMERIC_BLERECONNECTIONDELAY
+
+    endif;
+    SEPARATOR
+
+    
+          CONNECTIVITY_ONEOF_DISCRETEBTMODULE
+
+    suppressif ideqval SETUP_DATA.DiscreteBtModule == 0;
+            CONNECTIVITY_ONEOF_DISCRETEBTMODULEIRQMODE
+
+    endif;
+
+    SEPARATOR
+          CONNECTIVITY_ONEOF_WIFIENABLE
+
+
+    suppressif ideqval SETUP_DATA.WifiEnable == 0;
+            CONNECTIVITY_ONEOF_ANTENNADIVERSITY
+
+            CONNECTIVITY_NUMERIC_WIFIDOMAINTYPE1
+
+
+            CONNECTIVITY_NUMERIC_WIFIPOWERLIMIT1
+
+            CONNECTIVITY_NUMERIC_WIFITIMEWINDOW1
+
+
+            CONNECTIVITY_NUMERIC_TRXDELAY0
+
+            CONNECTIVITY_NUMERIC_TRXCABLELENGTH0
+
+
+            CONNECTIVITY_NUMERIC_TRXDELAY1
+
+            CONNECTIVITY_NUMERIC_TRXCABLELENGTH1
+
+
+      text
+      help   = STRING_TOKEN(STR_WRDD_PACKAGE1),
+      text   = STRING_TOKEN(STR_WRDD_PACKAGE1),
+      flags  = 0,
+      key    = 0;
+            CONNECTIVITY_NUMERIC_WRDDDOMAINTYPE1
+
+
+            CONNECTIVITY_NUMERIC_WRDDCOUNTRYINDENTIFIER1
+
+      text
+      help   = STRING_TOKEN(STR_WRDS_PACKAGE),
+      text   = STRING_TOKEN(STR_WRDS_PACKAGE),
+      flags  = 0,
+      key    = 0;
+
+            CONNECTIVITY_ONEOF_WRDSWIFISARENABLE
+
+      suppressif ideqval SETUP_DATA.WrdsWiFiSarEnable == 0;
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT1
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT2
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT3
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT4
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT5
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT6
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT7
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT8
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT9
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT10
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT11
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT12
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT13
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT14
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT15
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT16
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT17
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT18
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT19
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT20
+
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT21
+
+              CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT22
+
+
+      endif; 
+      text
+      help   = STRING_TOKEN(STR_EWRD_PACKAGE),
+      text   = STRING_TOKEN(STR_EWRD_PACKAGE),
+      flags  = 0,
+      key    = 0;
+            CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARENABLE
+
+
+      suppressif ideqval SETUP_DATA.EwrdWiFiDynamicSarEnable == 0;
+              CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARRANGESETS
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT1
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT2
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT3
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT4
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT5
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT6
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT7
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT8
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT9
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT10
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT11
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT12
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT13
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT14
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT15
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT16
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT17
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT18
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT19
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT20
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT21
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT22
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT1
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT2
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT3
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT4
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT5
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT6
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT7
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT8
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT9
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT10
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT11
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT12
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT13
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT14
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT15
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT16
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT17
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT18
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT19
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT20
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT21
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT22
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT1
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT2
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT3
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT4
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT5
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT6
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT7
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT8
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT9
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT10
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT11
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT12
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT13
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT14
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT15
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT16
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT17
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT18
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT19
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT20
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT21
+
+
+              CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT22
+
+     endif;
+      suppressif TRUE;
+              CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNAACURRENTSET
+
+      endif;
+
+      suppressif TRUE;
+              CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNABCURRENTSET
+
+      endif;
+      text
+      help   = STRING_TOKEN(STR_WGDS_PACKAGE),
+      text   = STRING_TOKEN(STR_WGDS_PACKAGE),
+      flags  = 0,
+      key    = 0;
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX1
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA1
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB1
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX2
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA2
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB2
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX3
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA3
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB3
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX1
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA1
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB1
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX2
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA2
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB2
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX3
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA3
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB3
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX1
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA1
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB1
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX2
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA2
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB2
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX3
+
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA3
+
+            CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB3
+
+
+            CONNECTIVITY_ONEOF_CNVEXTCLOCK
+
+
+      text
+        help   = STRING_TOKEN(STR_PPAG_PACKAGE),
+        text   = STRING_TOKEN(STR_PPAG_PACKAGE),
+        flags  = 0,
+        key    = 0;
+            CONNECTIVITY_ONEOF_WIFIANTGAINENALE
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINA
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINA
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINA
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINA
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINA
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINA
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINA
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINA
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINA
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINA
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINA
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINB
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINB
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINB
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINB
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINB
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINB
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINB
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINB
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINB
+
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINB
+
+            CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINB
+
+
+    SEPARATOR
+            CONNECTIVITY_ONEOF_BLUETOOTHSAR
+
+
+      suppressif ideqval SETUP_DATA.BluetoothSar == 0;
+              CONNECTIVITY_NUMERIC_BLUETOOTHSARBR
+
+              CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR2
+
+
+              CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR3
+
+              CONNECTIVITY_NUMERIC_BLUETOOTHSARLE
+
+
+              CONNECTIVITY_NUMERIC_BLUETOOTHSARLE2MHZ
+
+              CONNECTIVITY_NUMERIC_BLUETOOTHSARLELR
+
+      endif;
+
+            CONNECTIVITY_NUMERIC_WIFIACTIVECHANNELSRD
+
+            CONNECTIVITY_NUMERIC_WIFIINDONESIA5GHZSUPPORT
+
+
+            CONNECTIVITY_ONEOF_WIFIULTRAHIGHBANDSUPPORT
+
+      text
+      help   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS),
+      text   = STRING_TOKEN(STR_WIFI_TIME_AVG_SAS),
+      flags  = 0,
+      key    = 0;
+            CONNECTIVITY_ONEOF_WIFITASSELECTION
+
+
+      suppressif ideqval SETUP_DATA.WifiTASSelection == 0;
+              CONNECTIVITY_NUMERIC_WIFITASLISTENTRIES
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_0_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_1_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_2_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_3_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_4_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_5_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_6_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_7_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_8_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_9_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_10_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_11_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_12_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_13_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_14_
+
+              CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_15_
+
+      endif; 
+    endif; 
+
+    SEPARATOR
+
+    goto WWAN_OPTIONS_FORM_ID,
+      prompt = STRING_TOKEN(STR_WWAN_CONFIGURATION),
+      help   = STRING_TOKEN(STR_WWAN_HELP);
+  endform;
+  
+    form formid = AUTO_ID(WWAN_OPTIONS_FORM_ID),
+    title       = STRING_TOKEN(STR_WWAN_CONFIGURATION);
+
+          CONNECTIVITY_ONEOF_WWANENABLE
+
+    grayoutif ideqval SETUP_DATA.WwanEnable == 0;
+            CONNECTIVITY_ONEOF_WWANRESETWORKAROUND
+
+    endif; 
+
+  endform;
+#endif 
+#endif 
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef ADVANCED_FORM_SET
+    
+#ifdef FORM_SET_GOTO
+  
+   
+       
+         
+#endif 
+
+#ifdef FORM_SET_FORM
+  
+     
+          
+
+    
+          
+          
+          
+            
+    
+          
+          
+         
+           
+
+    CONNECTIVITY_ONEOF_CNVIMODE
+
+        
+             
+        CONNECTIVITY_ONEOF_CNVIBTCORE
+
+             
+          CONNECTIVITY_ONEOF_CNVIBTAUDIOOFFLOAD
+
+        
+      
+    
+
+    
+        
+      CONNECTIVITY_ONEOF_COEXISTENCEMANAGER
+
+     
+
+    
+      CONNECTIVITY_ONEOF_PREBOOTBLEENABLE
+
+
+        
+      CONNECTIVITY_NUMERIC_BLERECONNECTIONDELAY
+
+    
+    
+
+    
+    CONNECTIVITY_ONEOF_DISCRETEBTMODULE
+
+        
+      CONNECTIVITY_ONEOF_DISCRETEBTMODULEIRQMODE
+
+    
+
+    
+    CONNECTIVITY_ONEOF_WIFIENABLE
+
+
+        
+      CONNECTIVITY_ONEOF_ANTENNADIVERSITY
+
+      CONNECTIVITY_NUMERIC_WIFIDOMAINTYPE1
+
+
+      CONNECTIVITY_NUMERIC_WIFIPOWERLIMIT1
+
+      CONNECTIVITY_NUMERIC_WIFITIMEWINDOW1
+
+
+      CONNECTIVITY_NUMERIC_TRXDELAY0
+
+      CONNECTIVITY_NUMERIC_TRXCABLELENGTH0
+
+
+      CONNECTIVITY_NUMERIC_TRXDELAY1
+
+      CONNECTIVITY_NUMERIC_TRXCABLELENGTH1
+
+
+      
+          
+          
+         
+           
+      CONNECTIVITY_NUMERIC_WRDDDOMAINTYPE1
+
+
+      CONNECTIVITY_NUMERIC_WRDDCOUNTRYINDENTIFIER1
+
+      
+          
+          
+         
+           
+
+      CONNECTIVITY_ONEOF_WRDSWIFISARENABLE
+
+          
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT1
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT2
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT3
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT4
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT5
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT6
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT7
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT8
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT9
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT10
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT11
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT12
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT13
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT14
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT15
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT16
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT17
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT18
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT19
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT20
+
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT21
+
+        CONNECTIVITY_NUMERIC_WRDSWIFISARTXPOWERSET1LIMIT22
+
+
+       
+      
+          
+          
+         
+           
+      CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARENABLE
+
+
+          
+        CONNECTIVITY_ONEOF_EWRDWIFIDYNAMICSARRANGESETS
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT1
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT2
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT3
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT4
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT5
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT6
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT7
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT8
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT9
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT10
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT11
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT12
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT13
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT14
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT15
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT16
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT17
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT18
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT19
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT20
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT21
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET2LIMIT22
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT1
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT2
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT3
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT4
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT5
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT6
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT7
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT8
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT9
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT10
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT11
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT12
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT13
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT14
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT15
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT16
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT17
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT18
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT19
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT20
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT21
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET3LIMIT22
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT1
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT2
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT3
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT4
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT5
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT6
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT7
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT8
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT9
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT10
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT11
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT12
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT13
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT14
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT15
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT16
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT17
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT18
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT19
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT20
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT21
+
+
+        CONNECTIVITY_NUMERIC_EWRDWIFISARTXPOWERSET4LIMIT22
+
+     
+       
+        CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNAACURRENTSET
+
+      
+
+       
+        CONNECTIVITY_ONEOF_WIFIDYNAMICSARANTENNABCURRENTSET
+
+      
+      
+          
+          
+         
+           
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX1
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA1
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB1
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX2
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA2
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB2
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERMAX3
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINA3
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP1POWERCHAINB3
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX1
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA1
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB1
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX2
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA2
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB2
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERMAX3
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINA3
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP2POWERCHAINB3
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX1
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA1
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB1
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX2
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA2
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB2
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERMAX3
+
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINA3
+
+      CONNECTIVITY_NUMERIC_WGDSWIFISARDELTAGROUP3POWERCHAINB3
+
+
+      CONNECTIVITY_ONEOF_CNVEXTCLOCK
+
+
+      
+            
+            
+           
+             
+      CONNECTIVITY_ONEOF_WIFIANTGAINENALE
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINA
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINA
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINA
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINA
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINA
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINA
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINA
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINA
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINA
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINA
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINA
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN2400CHAINB
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5150CHAINB
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5350CHAINB
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5470CHAINB
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5725CHAINB
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN5945CHAINB
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6165CHAINB
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6405CHAINB
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6525CHAINB
+
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6705CHAINB
+
+      CONNECTIVITY_NUMERIC_WIFIANTGAIN6865CHAINB
+
+
+    
+      CONNECTIVITY_ONEOF_BLUETOOTHSAR
+
+
+          
+        CONNECTIVITY_NUMERIC_BLUETOOTHSARBR
+
+        CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR2
+
+
+        CONNECTIVITY_NUMERIC_BLUETOOTHSAREDR3
+
+        CONNECTIVITY_NUMERIC_BLUETOOTHSARLE
+
+
+        CONNECTIVITY_NUMERIC_BLUETOOTHSARLE2MHZ
+
+        CONNECTIVITY_NUMERIC_BLUETOOTHSARLELR
+
+      
+
+      CONNECTIVITY_NUMERIC_WIFIACTIVECHANNELSRD
+
+      CONNECTIVITY_NUMERIC_WIFIINDONESIA5GHZSUPPORT
+
+
+      CONNECTIVITY_ONEOF_WIFIULTRAHIGHBANDSUPPORT
+
+      
+          
+          
+         
+           
+      CONNECTIVITY_ONEOF_WIFITASSELECTION
+
+
+          
+        CONNECTIVITY_NUMERIC_WIFITASLISTENTRIES
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_0_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_1_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_2_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_3_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_4_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_5_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_6_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_7_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_8_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_9_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_10_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_11_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_12_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_13_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_14_
+
+        CONNECTIVITY_NUMERIC_WTASBLOCKEDLIST_15_
+
+       
+     
+
+    
+
+     
+        
+          
+  
+  
+       
+            
+
+    CONNECTIVITY_ONEOF_WWANENABLE
+
+        
+      CONNECTIVITY_ONEOF_WWANRESETWORKAROUND
+
+     
+
+  
+#endif 
+#endif 
+
+#endif

@@ -1,0 +1,2 @@
+#define PEI_PRE_MEM_CPU_POLICY_INIT_LIST AmiPeiPreMemCpuPolicyInit,
+

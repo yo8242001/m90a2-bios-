@@ -1,0 +1,50 @@
+TOKEN
+        Name  = "CredentailGuardLinkageTCG_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable CredentailGuardLinkageTCG support in Project"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        Master = Yes
+        TOKEN = "SetupItemLinkage_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "CREDENTAIL_GUARD_LINKAGE_TCG_DIR"
+End
+
+TOKEN
+    Name  = "-- Setup Item Linkage Protocol --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "$(CREDENTAIL_GUARD_LINKAGE_TCG_DIR)/CredentailGuard_Linkage_TCG_Tse.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "CredentailGuard_Linkage_Tse_TCGItems,"
+    Parent  = "DeviceGuard_Linkage_Tse_List"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "CredentailGuardLinkageTCGDxeSmmLib"
+    File  = "CredentailGuardLinkageTCGDxeSmmLib.inf"
+    Package  = "AmiModulePkg"
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.CredentailGuardLinkageTCGDxeSmmLib"
+    Override  = "LenovoModulePkg.SetupItemLinkageDxe"
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.CredentailGuardLinkageTCGDxeSmmLib"
+    Override  = "LenovoModulePkg.SetupItemLinkageSmm"
+End
+ELINK
+    Name  = "CredentailGuard_Linkage_Dxe_Smm_TCGItems,"
+    Parent  = "DeviceGuard_Linkage_Dxe_Smm_List"
+    InvokeOrder = AfterParent
+End

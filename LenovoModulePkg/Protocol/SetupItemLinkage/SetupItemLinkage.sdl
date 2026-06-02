@@ -1,0 +1,129 @@
+TOKEN
+    Name  = "SetupItemLinkage_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SetupItemLinkage support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Lock = Yes
+End
+
+PATH
+    Name  = "SETUP_ITEM_LINKAGE_DIR"
+End
+
+MODULE
+    Path  = "$(SETUP_ITEM_LINKAGE_DIR)"
+    File  = "SetupItemLinkage.mak"
+End
+
+OUTPUTREGISTER
+    Name  = "SETUP_ITEM_LINKAGE_ELINKS_H"
+    Path  = "Build"
+    File  = "SetupItemLinkageElinks.h"
+    Template  = "SetupItemLinkageElinkTempl.txt"
+End
+
+ELINK
+    Name  = "SETUP_ITEM_LINKAGE_INCLUDE_FILES"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "$(SETUP_ITEM_LINKAGE_DIR)/SetupItemLinkage.h"
+    Parent  = "SETUP_ITEM_LINKAGE_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+#Sample
+#ELINK
+#    Name  = "AmiNetworkPkg\Include\Guid\NetworkStackSetup.h"
+#    Parent  = "SETUP_ITEM_LINKAGE_INCLUDE_FILES"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "DeviceGuard_Linkage_Tse_List"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "CredentialGuard_Linkage_Tse_List"
+    InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name  = "-- SMM HOOK --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "DeviceGuard_Linkage_Dxe_Smm_List"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "CredentialGuard_Linkage_Dxe_Smm_List"
+    InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name  = "-- TSE F9 --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "BeforeTSELoadSetupDefaults,"
+    Parent  = "LoadSetupDefaults,"
+    InvokeOrder = BeforeParent
+End
+ELINK
+    Name  = "LoadDefaultKeepLEMSpecialItems,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "-- TSE --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "InstallSetupItemLinkageProtocol,"
+    Parent  = "PostManagerHandShakeHookHook,"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "SetupItemLinkageTseLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+INFComponent
+    Name  = "SetupItemLinkageTseHook"
+    File  = "SetupItemLinkageTseHook.inf"
+    Package  = "LenovoModulePkg"
+End
+LibraryMapping
+    Class  = "SetupItemLinkageTseLib"
+    Instance  = "LenovoModulePkg.SetupItemLinkageTseHook"
+End
+
+TOKEN
+    Name  = "-- CollectPOSTFlag --"
+    TokenType = Integer
+End
+
+INFComponent
+    Name  = "SetupItemLinkageDxe"
+    File  = "SetupItemLinkageDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SetupItemLinkageSmm"
+    File  = "SetupItemLinkageSmm.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "gSetupItemLinkageTseProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End

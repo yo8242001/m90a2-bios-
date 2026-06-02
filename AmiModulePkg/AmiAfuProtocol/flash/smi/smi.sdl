@@ -1,0 +1,28 @@
+TOKEN
+	Name  = "FLASH_INTERFACE_BY_SMI"
+	Value  = "1"
+	Help  = "Main switch to enable Flash by SMI support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Lock = Yes
+	Master = Yes
+	Range  = "0-1"
+	Token = "FLASH_INTERFACE_TYPE" "=" "2"
+End
+
+
+PATH
+    Name  = "FLASH_SMI_DIR"
+End
+
+INFComponent
+    Name  = "FlashInterface"
+    File  = "smi.inf"
+    Package  = "AmiAfuProtocol"
+End
+
+LibraryMapping
+    Class  = "FlashInterface"
+    Instance  = "AmiAfuProtocol.FlashInterface"
+End

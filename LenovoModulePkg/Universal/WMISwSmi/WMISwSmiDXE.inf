@@ -1,0 +1,46 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION               = 0x00010005
+  VERSION_STRING            = 1.0
+  BASE_NAME                 = WMISwSmiDXE
+  MODULE_TYPE               = DXE_DRIVER
+  FILE_GUID                 = 1FBA8CFA-8194-49c4-BD8E-9F162A957BA1
+  ENTRY_POINT               = WMISwSmiDXEEntryPoint
+  PI_SPECIFICATION_VERSION  = 0x0001000A
+  
+[Sources]
+  WMISwSmiDXE.c
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  
+[Protocols]
+
+[Guids]
+  gLenovoGlobalVariableGuid
+
+[Packages]
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg\IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  MdePkg\MdePkg.dec
+  AmiCryptoPkg\AmiCryptoPkg.dec
+  LenovoPkg\LenovoPkg.dec
+  AmiModulePkg\AmiModulePkg.dec
+
+[Depex.common.DXE_DRIVER]
+  gEfiAcpiSupportGuid

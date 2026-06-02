@@ -1,0 +1,47 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BiosGuardRecovery
+  FILE_GUID                      = 95C894B4-DAEC-46e1-8600-3C4C7FC985D6
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = BiosGuardRecoveryEntry
+
+[Sources]
+  BiosGuardRecovery.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec #AmiHobs.h
+  $(ADDITIONAL_BiosGuard_Packages)
+
+[LibraryClasses]
+  PeimEntryPoint
+  DebugLib
+  IoLib
+  HobLib      
+  AmiBiosGuardMiscLib
+  MmPciLib
+  AmiBiosGuardVerifyRomPeiLib
+ 
+[Ppis]  
+  gEfiPeiDeviceRecoveryModulePpiGuid
+
+[Pcd]
+  gAmiModulePkgTokenSpaceGuid.PcdRecoveryImageSize
+
+[Guids]
+
+[Depex]
+  $(BIOSGUARD_INITDONE_GUID)
+  gEfiPeiBootInRecoveryModePpiGuid AND
+  gEfiPeiRecoveryModulePpiGuid

@@ -1,0 +1,23 @@
+
+TOKEN
+    Name = "LnvDevicePathLib"
+    Help = "Mandatory modulepart, provide functions that process device path for LENOVO."
+End
+
+INFComponent
+    Name = "LnvDevicePathLibBase"
+    File = "DevicePathLib.inf"
+    Package = "LenovoPkg"
+End
+
+LibraryMapping
+    Class = "LnvDevicePathLib"
+    Instance = "LenovoPkg.LnvDevicePathLibBase"
+    ModuleTypes = "DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+ELINK
+    Name = "LnvDevicePathLib"
+    Parent = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

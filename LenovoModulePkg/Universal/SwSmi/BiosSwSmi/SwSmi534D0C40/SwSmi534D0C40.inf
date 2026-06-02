@@ -1,0 +1,55 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SwSmi534D0C40
+  FILE_GUID                      = 9f6d574f-ca37-41db-8e4b-78106a338813
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = BiosSwSmi534D0C40EntryPoint	
+  
+[Sources]
+  ../BiosSwSmiCommon.c
+  ../BiosSwSmiCommon.h
+  SwSmi534D0C40.c
+  SwSmi534D0C40.h
+  BIOSCompatibilityFlag.c
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  FlashLib
+  OEMEMLib
+  AmiBufferValidationLib
+  
+[Protocols]
+  gEfiSmmBase2ProtocolGuid
+  gEfiOemSwSmiDispatchProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+  
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid       AND
+  gEfiOemSwSmiDispatchProtocolGuid        

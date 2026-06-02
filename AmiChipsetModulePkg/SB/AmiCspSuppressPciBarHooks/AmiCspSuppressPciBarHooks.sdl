@@ -1,0 +1,43 @@
+TOKEN
+    Name = "AMI_CSP_SUPPRESS_PCI_BAR_HOOKS"
+    Value = "1"
+    Help  = "Main switch to enable AmiCspSuppressPciBarHooks in project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "AmiCspSuppressPciBarHooks_DIR"
+    Path = "AmiChipsetModulePkg/SB/AmiCspSuppressPciBarHooks"
+End
+
+INFComponent
+    Name  = "AmiCspSuppressPciBarHooks"
+    File  = "AmiCspSuppressPciBarHooks.inf"
+    Package  = "AmiChipsetModulePkg"
+    Path = "AmiCspSuppressPciBarHooks_DIR"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiChipsetModulePkg.AmiCspSuppressPciBarHooks"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "AmiModulePkg.PciDxeInit"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiCspPciBadDevicesTable"
+    Path  = "Build"
+    File  = "AmiCspPciBadDevicesTable.h"
+    Template  = "AmiCspSuppressPciDevicesTable.h"
+    Help  = "Create Additional Pci Devices can override this table, this file is auto-gen to the Build folder."
+End
+
+ELINK
+    Name  = "ANY_PCI_DEV_CALLBACK(0xFFFF, 0xFFFF, CspPciBadDeviceOverride),"
+    Help  = "ANY_PCI_DEV_CALLBACK(VendorId, DeviceId, Callback), if VendorId and DeviceId set 0xFFFF, it means all devices will execute."
+    Parent  = "AMI_ANY_DEV_HOOK_PCI_DEVICE_QUERY_PHASE"
+    Type  = "InitList"
+    InvokeOrder = AfterParent
+End

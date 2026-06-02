@@ -1,0 +1,80 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name:	BiosGuardOfbdHook.sdl
+#
+# Description: SDL file for BiosGuardOfbdHook
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+     Name = "BIOS_GUARD_OFBD_HOOK_SUPPORT"
+     Value = "1"
+     TokenType = Boolean
+     TargetMAK = Yes
+     Master = Yes
+     Help = "Main switch to enable BIOS_GUARD_OFBD_HOOK_SUPPORT support in Project"
+End
+
+PATH
+    Name  = "BIOS_GUARD_OFBD_DIR"
+End
+
+ELINK
+    Name  = "$(BIOS_GUARD_OFBD_DIR)/BiosGuardOfbdHook.h"
+    Parent  = "OFBD_FUNC_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BIOS_GUARD_OFBD_DIR)/BiosGuardOfbdHook.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiSmmVariableProtocolGuid"
+    Parent  = "AMI_OFBD_PROTOCOLS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BGUEntry,"
+    Parent  = "OFBD_INIT_FUNC_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BGUInSmm,"
+    Parent  = "OFBD_IN_SMM_FUNC_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiCryptoPkg/AmiCryptoPkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+    Token = "SecSMIFlash_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "AmiModulePkg/AmiModulePkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "MdeModulePkg/MdeModulePkg.dec"
+    Parent  = "AMI_OFBD_PACKAGES"
+    InvokeOrder = AfterParent
+End

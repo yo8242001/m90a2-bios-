@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "GamingWMI_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable GamingWMI support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PCIDEVICE
+    Title  = "GamingWMI"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"  
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'LenovoModulePkg\Universal\LenovoGameZone\GamingWMI\GamingWMI.asl;After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+End

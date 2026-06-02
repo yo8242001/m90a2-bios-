@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "RocketLakeFspBinPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for RocketLakeFspBinPkg Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FspPcdListLibNull"
+    File  = "FspPcdListLib/FspPcdListLibNull.inf"
+    Package  = "RocketLakeFspBinPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakeFspBinPkg.FspPcdListLibNull"
+    ModuleTypes  = "PEIM"
+    Override  = "IntelFsp2WrapperPkg.FspmWrapperPeim"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"    
+End

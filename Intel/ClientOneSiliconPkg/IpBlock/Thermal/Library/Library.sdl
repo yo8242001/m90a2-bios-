@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Thermal_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Thermal Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmThermalAccessLib"
+    File  = "PeiDxeSmmThermalAccessLib/PeiDxeSmmThermalAccessLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "ThermalAccessLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmThermalAccessLib"
+End

@@ -1,0 +1,54 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#{3B6A1473-13E0-4795-BA9F-22891277D74D}  
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HdpEraseUnitAppDxe
+  FILE_GUID                      = 3a6A1473-13E0-4795-BA9F-22891277D74D
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = HdpEraseUnitAppDxeEntryPoint
+
+[Sources]
+  HdpEraseUnitAppDxe.h
+  HdpEraseUnitAppDxe.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  
+[Protocols]
+  gEfiLEMSataPortOverrideProtocolGuid
+  gEfiLegacyBiosProtocolGuid
+  gEfiLEMDiskRelatedProtocolGuid
+  
+[Guids]
+
+  
+[Depex.common.DXE_DRIVER]
+  gEfiLEMSataPortOverrideProtocolGuid AND
+  gEfiLEMDiskRelatedProtocolGuid
+

@@ -1,0 +1,29 @@
+TOKEN
+    Name = "FspDebugInit_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspDebugInit support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "DEBUG_MODE" "=" "1"    
+End
+
+INFComponent
+    Name  = "FspDebugServicePei"
+    File  = "Pei/FspDebugServicePei.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibSerialPort"
+    Override  = "ClientOneSiliconPkg.FspDebugServicePei"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "ClientOneSiliconPkg.SerialPortLib"
+    Override  = "ClientOneSiliconPkg.FspDebugServicePei"
+End

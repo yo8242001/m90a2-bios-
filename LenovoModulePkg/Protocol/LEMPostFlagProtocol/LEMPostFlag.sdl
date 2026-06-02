@@ -1,0 +1,63 @@
+TOKEN
+	Name  = "LEMPostFlag_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMPostFlag support in Project"
+End
+
+TOKEN
+    Name  = "POST_FLAG_DEBUGMODE"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+PATH
+    Name  = "LEM_POSTFLAG_DIR"
+End
+
+TOKEN
+	Name  = "POST_FLAG_DEFAULT_VALUE"
+	Value  = "0xFF"
+	TokenType = Integer
+	TargetH = Yes
+	Help  = "DO NOT MODIFY THIS TOKEN !!!"
+End
+
+INFComponent
+    Name  = "LEMPostFlagProtocol"
+    File  = "LEMPostFlagProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+	Name  = "LEMPostFlagSMMProtocol"
+	File  = "LEMPostFlagSMMProtocol.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+FFS_FILE
+	Name  = "LEMPostFlagProtocol"
+	FD_AREA  = "FV_MAIN"
+	INFComponent  = "LenovoModulePkg.LEMPostFlagProtocol"
+#   Apriori_Index  = "0" //LEM_SK_D20150414_ImproveForPurley
+	Apriori_Index  = "2"
+End
+
+ELINK
+    Name  = "gEfiLEMPostFlagProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "gEfiLEMPostFlagProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,36 @@
+TOKEN
+	Name  = "OemSample_SUPPORT"
+	Value  = "1"
+	Help = "This flag only control module part exist or not.don't use it control other moudepart."
+	TokenType = Boolean
+	Master = Yes	
+End
+
+PATH
+	Name  = "OemSample_DIR"
+End
+
+#INFComponent
+#	Name  = "OemPeiSample"
+#	File  = "OemPeiSample.inf"
+#	Package  = "AmiModulePkg"
+#	Arch  = "IA32 X64"
+#	ModuleTypes  = "PEIM"
+#End
+
+INFComponent
+	Name  = "OemDxeSample"
+	File  = "OemDxeSample.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+	Name  = "OemSmmSample"
+	File  = "OemSmmSample.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+
+

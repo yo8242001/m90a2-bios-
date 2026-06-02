@@ -1,0 +1,17 @@
+TOKEN
+	Name  = "BeforeProcessActionBin_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable BeforeProcessAction support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "BeforeProcessAction"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+	Token = "OVERRIDE_BeforeProcessControlActionNavigation" "=" "1"
+End

@@ -1,0 +1,53 @@
+TOKEN
+	Name  = "LEMDrawQuietBootLogo_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMDrawQuietBootLogo support in Project"
+End
+
+ELINK
+    Name  = "$(OEM_BADGING_DIR)/LEMDrawQuietBootLogo.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMDrawQuietBootLogo,"
+    Parent  = "DrawQuietBootLogo,"
+    InvokeOrder = ReplaceParent
+End
+#LEM_Customized_PostLogo_MOD >>
+ELINK
+    Name  = "LEMOemLogoCallBack,"
+    Parent  = "SavedConfigChangesHook,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMDrawQuietBootLogoLib"
+    File  = "LEMDrawQuietBootLogoLib.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMDrawQuietBootLogoLib"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMDrawQuietBootLogoLib"
+    Override  = "AmiModulePkg.NvramSmm"
+End
+
+ELINK
+    Name  = "LEMDrawQuietBootLogoSetVariable,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = BeforeParent
+End
+#LEM_Customized_PostLogo_MOD <<
+

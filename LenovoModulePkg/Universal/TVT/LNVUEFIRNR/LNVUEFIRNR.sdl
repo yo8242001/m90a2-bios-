@@ -1,0 +1,39 @@
+TOKEN
+	Name  = "LNVUEFIRNR_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LNVUEFIRNR support in Project"
+End
+
+PATH
+    Name  = "TVT_UEFI_RNR_DIR"
+    Help  = "Path to TVT UEFI RNR module"
+End
+
+ELINK
+    Name  = "$(TVT_UEFI_RNR_DIR)/LNVUEFIRNR.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiUsbIoProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLEMBeforeBootLaunchBootOptionEventGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "SearchAndBootLenovoBtEfi,"
+    Parent = "MinisetupDriverEntryHook,"
+    InvokeOrder = AfterParent
+End
+

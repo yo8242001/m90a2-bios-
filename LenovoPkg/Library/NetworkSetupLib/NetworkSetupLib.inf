@@ -1,0 +1,30 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LenBaseNetworkSetupLib
+MODULE_TYPE                     = BASE
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = NetworkSetupLib|DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION
+
+[Sources]
+  NetworkSetupCallback.c
+  NetworkSetupInit.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec

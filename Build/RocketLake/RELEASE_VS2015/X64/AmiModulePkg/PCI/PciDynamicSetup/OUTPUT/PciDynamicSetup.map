@@ -1,0 +1,439 @@
+ PciDynamicSetup
+
+ Timestamp is 69fc3060 (Thu May  7 14:25:36 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000180H .text                   CODE
+ 0001:00000180 00006f80H .text$mn                CODE
+ 0002:00000000 000006d0H .data                   DATA
+ 0002:000006d0 00000810H .rdata                  DATA
+ 0002:00000ee0 000001d8H .bss                    DATA
+ 0002:000010b8 000000b8H .rdata$zzzdbg           DATA
+ 0003:00000000 00000360H .pdata                  DATA
+ 0004:00000000 000003a8H .xdata                  DATA
+ 0005:00000000 00000060H .rsrc$01                DATA
+ 0005:00000060 00004a58H .rsrc$02                DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       CpuPause                   00000000000002c0     BaseLib:CpuPause.obj
+ 0001:00000010       AsmReadTsc                 00000000000002d0     BaseLib:ReadTsc.obj
+ 0001:00000020       AsmWbinvd                  00000000000002e0     BaseLib:Wbinvd.obj
+ 0001:00000030       EnableInterrupts           00000000000002f0     BaseLib:EnableInterrupts.obj
+ 0001:00000040       DisableInterrupts          0000000000000300     BaseLib:DisableInterrupts.obj
+ 0001:00000050       AsmReadEflags              0000000000000310     BaseLib:ReadEflags.obj
+ 0001:00000060       InternalMemCopyMem         0000000000000320     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000a0       InternalMemZeroMem         0000000000000360     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:000000c0       InternalMemCompareMem      0000000000000380     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:000000e0       AsmCpuidEx                 00000000000003a0     BaseLib:CpuIdEx.obj
+ 0001:00000110       AsmCpuid                   00000000000003d0     BaseLib:CpuId.obj
+ 0001:00000140       AsmReadCr0                 0000000000000400     BaseLib:ReadCr0.obj
+ 0001:00000150       AsmWriteCr0                0000000000000410     BaseLib:WriteCr0.obj
+ 0001:00000160       AsmWriteCr4                0000000000000420     BaseLib:WriteCr4.obj
+ 0001:00000170       AsmReadCr4                 0000000000000430     BaseLib:ReadCr4.obj
+ 0001:00000180       _ModuleEntryPoint          0000000000000440 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000001ac       ProcessLibraryConstructorList 000000000000046c f   PciDynamicSetup:AutoGen.obj
+ 0001:000002d4       UpdateGotoStrings          0000000000000594 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00000560       PciSetupCreatePciLatencyOptions 0000000000000820 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:000005c4       PciSetupCreatePcie1MaxRrOptions 0000000000000884 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00000624       PciSetupCreatePaddingOptions 00000000000008e4 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:0000075c       UpdateDeviceInfoString     0000000000000a1c f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00000958       UpdateHpForm               0000000000000c18 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00000cc8       UpdatePcie2Form            0000000000000f88 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:0000150c       UpdatePcie1Form            00000000000017cc f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00001d5c       UpdatePciDevForm           000000000000201c f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00002404       InitPciIfrData             00000000000026c4 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:0000264c       PciBrowserCallback         000000000000290c f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00002674       InitPciIfr                 0000000000002934 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00002700       SortData                   00000000000029c0 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:000028c8       PciSetupEntryPoint         0000000000002b88 f   PciDynamicSetup:PciDynamicSetup.obj
+ 0001:00002ab0       GetEfiGlobalVariable2      0000000000002d70 f   UefiLib:UefiLib.obj
+ 0001:00002b6c       GetBestLanguage            0000000000002e2c f   UefiLib:UefiLib.obj
+ 0001:00002ca0       GetHobList                 0000000000002f60 f   DxeHobLib:HobLib.obj
+ 0001:00002d0c       GetFirstGuidHob            0000000000002fcc f   DxeHobLib:HobLib.obj
+ 0001:00002d5c       Malloc                     000000000000301c f   AmiDxeLib:EfiLib.obj
+ 0001:00002d88       MallocZ                    0000000000003048 f   AmiDxeLib:EfiLib.obj
+ 0001:00002dc8       DPLength                   0000000000003088 f   AmiDxeLib:EfiLib.obj
+ 0001:00002e1c       DPAddNode                  00000000000030dc f   AmiDxeLib:EfiLib.obj
+ 0001:00002ef4       DPCopy                     00000000000031b4 f   AmiDxeLib:EfiLib.obj
+ 0001:00002f3c       GetEfiVariable             00000000000031fc f   AmiDxeLib:EfiLib.obj
+ 0001:00002ffc       StringToChar16             00000000000032bc f   AmiDxeLib:HiiUtilities.obj
+ 0001:000031a8       StringToBlock              0000000000003468 f   AmiDxeLib:HiiUtilities.obj
+ 0001:00003390       InternalHiiConstructConfigHdr 0000000000003650 f   AmiDxeLib:HiiUtilities.obj
+ 0001:00003600       InternalFrameConfigHdrAndReturnResponse 00000000000038c0 f   AmiDxeLib:HiiUtilities.obj
+ 0001:00003848       InternalExtractConfigProcessNullRequest 0000000000003b08 f   AmiDxeLib:HiiUtilities.obj
+ 0001:000041ec       SetCallback                00000000000044ac f   AmiDxeLib:HiiUtilities.obj
+ 0001:0000439c       LoadResources              000000000000465c f   AmiDxeLib:HiiUtilities.obj
+ 0001:00004574       reallocItemLst             0000000000004834 f   AmiDxeLib:AcpiRes.obj
+ 0001:0000461c       InsertItemLst              00000000000048dc f   AmiDxeLib:AcpiRes.obj
+ 0001:0000469c       AppendItemLst              000000000000495c f   AmiDxeLib:AcpiRes.obj
+ 0001:000046e0       ItoaHelper                 00000000000049a0 f   AmiDxeLib:StdLibC.obj
+ 0001:00004754       StrtolEx                   0000000000004a14 f   AmiDxeLib:StdLibC.obj
+ 0001:0000482c       GetStatusCodeString        0000000000004aec f   AmiDxeLib:StdLibC.obj
+ 0001:000048f4       Swprintf                   0000000000004bb4 f   AmiDxeLib:StdLibC.obj
+ 0001:0000491c       Swprintf_s_va_list         0000000000004bdc f   AmiDxeLib:StdLibC.obj
+ 0001:00004d94       Swprintf_s                 0000000000005054 f   AmiDxeLib:StdLibC.obj
+ 0001:00004db4       MemCmp                     0000000000005074 f   AmiDxeLib:Memory.obj
+ 0001:00004e2c       AmiSdlInitBoardInfo        00000000000050ec f   AmiSdlLib:AmiSdlLib.obj
+ 0001:00004e74       AmiSdlFindIndexRecord      0000000000005134 f   AmiSdlLib:AmiSdlLib.obj
+ 0001:00004ed0       HiiSetString               0000000000005190 f   UefiHiiLib:HiiString.obj
+ 0001:00004ff0       HiiGetString               00000000000052b0 f   UefiHiiLib:HiiString.obj
+ 0001:000051cc       HiiAllocateOpCodeHandle    000000000000548c f   UefiHiiLib:HiiLib.obj
+ 0001:00005220       HiiFreeOpCodeHandle        00000000000054e0 f   UefiHiiLib:HiiLib.obj
+ 0001:00005250       InternalHiiGrowOpCodeHandle 0000000000005510 f   UefiHiiLib:HiiLib.obj
+ 0001:000052ac       InternalHiiCreateOpCodeExtended 000000000000556c f   UefiHiiLib:HiiLib.obj
+ 0001:00005318       HiiCreateRawOpCodes        00000000000055d8 f   UefiHiiLib:HiiLib.obj
+ 0001:00005354       HiiCreateEndOpCode         0000000000005614 f   UefiHiiLib:HiiLib.obj
+ 0001:0000537c       HiiCreateOneOfOptionOpCode 000000000000563c f   UefiHiiLib:HiiLib.obj
+ 0001:0000541c       HiiCreateGuidOpCode        00000000000056dc f   UefiHiiLib:HiiLib.obj
+ 0001:00005478       HiiCreateSubTitleOpCode    0000000000005738 f   UefiHiiLib:HiiLib.obj
+ 0001:000054d4       HiiCreateGotoOpCode        0000000000005794 f   UefiHiiLib:HiiLib.obj
+ 0001:00005558       HiiCreateCheckBoxOpCode    0000000000005818 f   UefiHiiLib:HiiLib.obj
+ 0001:000055f4       HiiCreateOneOfOpCode       00000000000058b4 f   UefiHiiLib:HiiLib.obj
+ 0001:000056cc       InternalHiiUpdateFormPackageData 000000000000598c f   UefiHiiLib:HiiLib.obj
+ 0001:00005990       HiiUpdateForm              0000000000005c50 f   UefiHiiLib:HiiLib.obj
+ 0001:00005bd0       HiiGetSupportedLanguages   0000000000005e90 f   UefiHiiLib:HiiLanguage.obj
+ 0001:00005c5c       AmiHiiCreateSuppresGrayIdVal 0000000000005f1c f   AmiHiiUpdateLib:AmiHiiUpdateLib.obj
+ 0001:00005cc4       AmiHiiTerminateScope       0000000000005f84 f   AmiHiiUpdateLib:AmiHiiUpdateLib.obj
+ 0001:00005cfc       UnicodeSPrint              0000000000005fbc f   BasePrintLib:PrintLib.obj
+ 0001:00005d2c       BasePrintLibFillBuffer     0000000000005fec f   BasePrintLib:PrintLibInternal.obj
+ 0001:00005d60       BasePrintLibConvertValueToStringS 0000000000006020 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00005ef0       BasePrintLibSPrintMarker   00000000000061b0 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00006bac       BasePrintLibSPrint         0000000000006e6c f   BasePrintLib:PrintLibInternal.obj
+ 0001:00006bd0       InternalAllocatePool       0000000000006e90 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00006c00       AllocateZeroPool           0000000000006ec0 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00006c2c       InternalReallocatePool     0000000000006eec f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00006cbc       AsciiStrnCmp               0000000000006f7c f   BaseLib:String.obj
+ 0001:00006cf0       StrnLenS                   0000000000006fb0 f   BaseLib:SafeString.obj
+ 0001:00006d24       StrCpyS                    0000000000006fe4 f   BaseLib:SafeString.obj
+ 0001:00006dc4       StrCatS                    0000000000007084 f   BaseLib:SafeString.obj
+ 0001:00006e94       AsciiStrnLenS              0000000000007154 f   BaseLib:SafeString.obj
+ 0001:00006ec0       IsDevicePathValid          0000000000007180 f   UefiDevicePathLib:DevicePathUtilities.obj
+ 0001:00006f1c       DevicePathFromHandle       00000000000071dc f   UefiDevicePathLib:DevicePathUtilities.obj
+ 0001:00006f50       GetDevicePathSize          0000000000007210 f   UefiDevicePathLib:UefiDevicePathLib.obj
+ 0001:00006fa0       GetCpuTimer                0000000000007260 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:00006fb0       CPULib_CpuID               0000000000007270 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00006ff0       memset                     00000000000072b0     AmiDxeLib:MemSet.obj
+ 0001:00006ffe       MemSetAsm                  00000000000072be f   AmiDxeLib:MemSet.obj
+ 0001:00007050       MemCpyAsm                  0000000000007310 f   AmiDxeLib:MemCpy.obj
+ 0001:00007050       memcpy                     0000000000007310 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gEfiGlobalVariableGuid     00000000000073c0     PciDynamicSetup:AutoGen.obj
+ 0002:00000010       gEfiDevicePathProtocolGuid 00000000000073d0     PciDynamicSetup:AutoGen.obj
+ 0002:00000020       gEfiPciIoProtocolGuid      00000000000073e0     PciDynamicSetup:AutoGen.obj
+ 0002:00000030       gAmiBoardInfo2ProtocolGuid 00000000000073f0     PciDynamicSetup:AutoGen.obj
+ 0002:00000040       gEfiHiiConfigRoutingProtocolGuid 0000000000007400     PciDynamicSetup:AutoGen.obj
+ 0002:00000050       gEfiHiiImageProtocolGuid   0000000000007410     PciDynamicSetup:AutoGen.obj
+ 0002:00000060       gEfiHiiDatabaseProtocolGuid 0000000000007420     PciDynamicSetup:AutoGen.obj
+ 0002:00000070       gEfiHiiStringProtocolGuid  0000000000007430     PciDynamicSetup:AutoGen.obj
+ 0002:00000080       gEfiHobListGuid            0000000000007440     PciDynamicSetup:AutoGen.obj
+ 0002:00000090       gEfiHiiFontProtocolGuid    0000000000007450     PciDynamicSetup:AutoGen.obj
+ 0002:000000a0       gEfiIfrTianoGuid           0000000000007460     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000110       SetupCallBack              00000000000074d0     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000130       PciFormsetGuid             00000000000074f0     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000140       CallBack                   0000000000007500     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000158       mFrequencyHobGuid          0000000000007518     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000170       guidDevicePath             0000000000007530     AmiDxeLib:EfiLib.obj
+ 0002:00000230       EfiWarningStatus           00000000000075f0     AmiDxeLib:StdLibC.obj
+ 0002:000002a0       PiWarningStatus            0000000000007660     AmiDxeLib:StdLibC.obj
+ 0002:000002f0       PiErrorStatus              00000000000076b0     AmiDxeLib:StdLibC.obj
+ 0002:00000340       EfiUnknown                 0000000000007700     AmiDxeLib:StdLibC.obj
+ 0002:00000350       AmiErrorStatus             0000000000007710     AmiDxeLib:StdLibC.obj
+ 0002:00000390       EfiErrorStatus             0000000000007750     AmiDxeLib:StdLibC.obj
+ 0002:000006d0       ??_C@_1BI@HIMFNMHD@?$AA?$CF?$AAs?$AA?5?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$AA@ 0000000000007a90     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:000006e8       ??_C@_1DG@JNIIOGEI@?$AA?$CF?$AAs?$AA?5?$AA?$CD?$AA?$CF?$AA2?$AAd?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$FL?$AAF?$AAR?$AAO?$AAM?$AA?5?$AAB?$AAR?$AAG?$AA?5?$AA?$CI?$AA?$CF?$AAs?$AA?$CJ?$AA?$FN?$AA?$AA@ 0000000000007aa8     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000720       ??_C@_1EI@PNLMNCOD@?$AA?$CF?$AAs?$AA?5?$AA?$CD?$AA?$CF?$AA2?$AAd?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$FL?$AAF?$AAR?$AAO?$AAM?$AA?5?$AAB?$AAR?$AAG?$AA?5?$AA?$CI?$AAB?$AA?$CF?$AAX?$AA?$HM?$AAD?$AA?$CF?$AAX?$AA?$HM?$AAF?$AA?$CF@ 0000000000007ae0     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000768       ??_C@_1CA@FIPGOEFK@?$AA?$CF?$AAs?$AA?5?$AA?$CD?$AA?$CF?$AA2?$AAd?$AA?5?$AA?$CF?$AAs?$AA?5?$AA?$FL?$AA?$CF?$AAs?$AA?$FN?$AA?$AA@ 0000000000007b28     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000788       ??_C@_13NAACAHKO@?$AAX?$AA?$AA@ 0000000000007b48     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:0000078c       ??_C@_13HOIJIPNN@?$AA?5?$AA?$AA@ 0000000000007b4c     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000790       ??_C@_1CC@KAGMHGKB@?$AA?$CF?$AAs?$AA?$CF?$AA0?$AA2?$AAX?$AA?4?$AA?$CF?$AA0?$AA2?$AAd?$AA?4?$AA?$CF?$AA0?$AA2?$AAd?$AA?$AA@ 0000000000007b50     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000800       ??_C@_1M@DPLGJLCD@?$AAG?$AAU?$AAI?$AAD?$AA?$DN?$AA?$AA@ 0000000000007bc0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000810       ??_C@_1M@MDEMFNHP@?$AAN?$AAA?$AAM?$AAE?$AA?$DN?$AA?$AA@ 0000000000007bd0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000820       ??_C@_1M@PJAPFKED@?$AAP?$AAA?$AAT?$AAH?$AA?$DN?$AA?$AA@ 0000000000007be0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000830       ??_C@_1BA@HDPFBAGC@?$AAO?$AAF?$AAF?$AAS?$AAE?$AAT?$AA?$DN?$AA?$AA@ 0000000000007bf0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000840       ??_C@_1BK@GGGENMOA@?$AAP?$AAl?$AAa?$AAt?$AAf?$AAo?$AAr?$AAm?$AAL?$AAa?$AAn?$AAg?$AA?$AA@ 0000000000007c00     AmiDxeLib:HiiUtilities.obj
+ 0002:00000860       ??_C@_1O@FMIENBLJ@?$AA?$CG?$AAN?$AAA?$AAM?$AAE?$AA?$DN?$AA?$AA@ 0000000000007c20     AmiDxeLib:HiiUtilities.obj
+ 0002:00000870       ??_C@_1O@GGMHNGIF@?$AA?$CG?$AAP?$AAA?$AAT?$AAH?$AA?$DN?$AA?$AA@ 0000000000007c30     AmiDxeLib:HiiUtilities.obj
+ 0002:00000880       ??_C@_1DC@EPJEBJEB@?$AA?$CF?$AAs?$AA?$CG?$AAO?$AAF?$AAF?$AAS?$AAE?$AAT?$AA?$DN?$AA0?$AA?$CG?$AAW?$AAI?$AAD?$AAT?$AAH?$AA?$DN?$AA?$CF?$AA0?$AA1?$AA6?$AAL?$AAX?$AA?$AA@ 0000000000007c40     AmiDxeLib:HiiUtilities.obj
+ 0002:000008b4       ??_C@_13FLOCNAAB@?$AA?$CG?$AA?$AA@ 0000000000007c74     AmiDxeLib:HiiUtilities.obj
+ 0002:000008c0       ??_C@_1CC@KHCIBBEI@?$AA?$CG?$AAO?$AAF?$AAF?$AAS?$AAE?$AAT?$AA?$DN?$AA0?$AA?$CG?$AAW?$AAI?$AAD?$AAT?$AAH?$AA?$DN?$AA?$AA@ 0000000000007c80     AmiDxeLib:HiiUtilities.obj
+ 0002:000008e8       ??_C@_1CG@KPEBDNIC@?$AA?$CG?$AAO?$AAF?$AAF?$AAS?$AAE?$AAT?$AA?$DN?$AA0?$AA?$CG?$AAW?$AAI?$AAD?$AAT?$AAH?$AA?$DN?$AA?$CF?$AAx?$AA?$AA@ 0000000000007ca8     AmiDxeLib:HiiUtilities.obj
+ 0002:00000910       OffsetPattern              0000000000007cd0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000920       NamePattern                0000000000007ce0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000930       GuidPattern                0000000000007cf0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000940       PathPattern                0000000000007d00     AmiDxeLib:HiiUtilities.obj
+ 0002:00000950       ??_C@_0M@LCCONGAO@EFI_SUCCESS?$AA@ 0000000000007d10     AmiDxeLib:StdLibC.obj
+ 0002:00000960       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 0000000000007d20     AmiDxeLib:StdLibC.obj
+ 0002:000009a0       ??_C@_1GC@MIJCAPDC@?$AA?$CF?$AA0?$AA8?$AAx?$AA?9?$AA?$CF?$AA0?$AA4?$AAx?$AA?9?$AA?$CF?$AA0?$AA4?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx?$AA?9?$AA?$CF?$AA0?$AA2?$AAx?$AA?$CF?$AA0?$AA2?$AAx@ 0000000000007d60     AmiDxeLib:StdLibC.obj
+ 0002:00000a08       ??_C@_1O@PMJNFNEJ@?$AA?$CF?$AAS?$AA?$CI?$AA?$CF?$AAX?$AA?$CJ?$AA?$AA@ 0000000000007dc8     AmiDxeLib:StdLibC.obj
+ 0002:00000a18       ??_C@_15MAOEGKJF@?$AA?$CF?$AAS?$AA?$AA@ 0000000000007dd8     AmiDxeLib:StdLibC.obj
+ 0002:00000a20       ??_C@_06PLDEFKP@x?9UEFI?$AA@ 0000000000007de0     UefiHiiLib:HiiString.obj
+ 0002:00000a27       ??_C@_00CNPNBAHC@?$AA@     0000000000007de7     UefiHiiLib:HiiString.obj
+ 0002:00000a28       mHiiDefaultTypeToWidth     0000000000007de8     UefiHiiLib:HiiLib.obj
+ 0002:00000a30       ??_C@_07PBILKAFL@Success?$AA@ 0000000000007df0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a38       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 0000000000007df8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a50       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 0000000000007e10     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a68       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 0000000000007e28     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a80       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 0000000000007e40     BasePrintLib:PrintLibInternal.obj
+ 0002:00000aa0       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 0000000000007e60     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ab8       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 0000000000007e78     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ac8       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 0000000000007e88     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ae0       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 0000000000007ea0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000af0       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 0000000000007eb0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b00       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 0000000000007ec0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b18       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 0000000000007ed8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b28       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 0000000000007ee8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b38       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 0000000000007ef8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b48       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 0000000000007f08     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b60       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 0000000000007f20     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b70       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 0000000000007f30     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b80       ??_C@_08KEGAJDNN@No?5Media?$AA@ 0000000000007f40     BasePrintLib:PrintLibInternal.obj
+ 0002:00000b90       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 0000000000007f50     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ba0       ??_C@_09CFCBFJND@Not?5Found?$AA@ 0000000000007f60     BasePrintLib:PrintLibInternal.obj
+ 0002:00000bb0       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 0000000000007f70     BasePrintLib:PrintLibInternal.obj
+ 0002:00000bc0       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 0000000000007f80     BasePrintLib:PrintLibInternal.obj
+ 0002:00000bd0       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 0000000000007f90     BasePrintLib:PrintLibInternal.obj
+ 0002:00000be0       ??_C@_08PAFJCNGP@Time?5out?$AA@ 0000000000007fa0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000bf0       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 0000000000007fb0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c00       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 0000000000007fc0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c10       ??_C@_07LCKDCBKK@Aborted?$AA@ 0000000000007fd0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c18       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 0000000000007fd8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c28       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 0000000000007fe8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c38       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 0000000000007ff8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c48       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 0000000000008008     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c60       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 0000000000008020     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c78       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 0000000000008038     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c88       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 0000000000008048     BasePrintLib:PrintLibInternal.obj
+ 0002:00000c98       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 0000000000008058     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ca8       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 0000000000008068     BasePrintLib:PrintLibInternal.obj
+ 0002:00000cb8       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 0000000000008078     BasePrintLib:PrintLibInternal.obj
+ 0002:00000cc8       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 0000000000008088     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ce0       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 00000000000080a0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000cf8       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 00000000000080b8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d08       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 00000000000080c8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d18       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 00000000000080d8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d28       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 00000000000080e8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d44       ??_C@_04JIMNDDED@?$CF08X?$AA@ 0000000000008104     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d4c       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 000000000000810c     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d50       ??_C@_01LIIJDEN@?$AN?$AA@  0000000000008110     BasePrintLib:PrintLibInternal.obj
+ 0002:00000d60       mStatusString              0000000000008120     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ea0       mHexStr                    0000000000008260     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ee0       gPciDevForm                00000000000082a0     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000fc8       gIntegratedPcie            0000000000008388     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000fd0       gPciHiiHandle              0000000000008390     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000fd8       gCurrentPciDevData         0000000000008398     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000fe0       gST                        00000000000083a0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000fe8       gBS                        00000000000083a8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000ff0       gRT                        00000000000083b0     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00000ff8       mHobList                   00000000000083b8     DxeHobLib:HobLib.obj
+ 0002:00001000       pBS                        00000000000083c0     AmiDxeLib:EfiLib.obj
+ 0002:00001008       pRS                        00000000000083c8     AmiDxeLib:EfiLib.obj
+ 0002:00001010       pST                        00000000000083d0     AmiDxeLib:EfiLib.obj
+ 0002:00001028       gHiiString                 00000000000083e8     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00001030       gHiiFont                   00000000000083f0     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00001038       gHiiConfigRouting          00000000000083f8     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00001040       gHiiImage                  0000000000008400     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00001048       gHiiDatabase               0000000000008408     UefiHiiServicesLib:UefiHiiServicesLib.obj
+ 0002:00001050       gSdlPciData                0000000000008410     AmiSdlLib:AmiSdlLib.obj
+ 0002:00001058       gAmiBoardInfo2Protocol     0000000000008418     AmiSdlLib:AmiSdlLib.obj
+ 0002:00001070       gPrivateCallbackList       0000000000008430     <common>
+ 0002:00001080       gPciIfrInfo                0000000000008440     <common>
+
+ entry point at        0001:00000180
+
+ Static symbols
+
+ 0001:0000007a       InternalMemCopyMem.0       000000000000033a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000008a       @CopyBackward              000000000000034a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000093       @CopyBytes                 0000000000000353     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000f5       AsmCpuidEx.0               00000000000003b5     BaseLib:CpuIdEx.obj
+ 0001:000000fc       AsmCpuidEx.1               00000000000003bc     BaseLib:CpuIdEx.obj
+ 0001:00000103       AsmCpuidEx.2               00000000000003c3     BaseLib:CpuIdEx.obj
+ 0001:0000010c       AsmCpuidEx.3               00000000000003cc     BaseLib:CpuIdEx.obj
+ 0001:0000011f       AsmCpuid.0                 00000000000003df     BaseLib:CpuId.obj
+ 0001:00000124       AsmCpuid.1                 00000000000003e4     BaseLib:CpuId.obj
+ 0001:0000012b       AsmCpuid.2                 00000000000003eb     BaseLib:CpuId.obj
+ 0001:00000134       AsmCpuid.3                 00000000000003f4     BaseLib:CpuId.obj
+ 0001:00003228       FindDeviceHandle           00000000000034e8 f   AmiDxeLib:HiiUtilities.obj
+ 0001:00003c04       HiiAccessExtractConfig     0000000000003ec4 f   AmiDxeLib:HiiUtilities.obj
+ 0001:00003f84       HiiAccessRouteConfig       0000000000004244 f   AmiDxeLib:HiiUtilities.obj
+ 0001:000041e0       HiiAccessFormCallback      00000000000044a0 f   AmiDxeLib:HiiUtilities.obj
+ 0001:00006fa0       $$000000                   0000000000007260     AmiDxeLib:GetCpuTimer.obj
+ 0001:00006fb0       $$000000                   0000000000007270     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00006ff0       $$000000                   00000000000072b0     AmiDxeLib:MemSet.obj
+ 0001:00007050       $$000000                   0000000000007310     AmiDxeLib:MemCpy.obj
+ 0002:000000b0       ?SetupEnterGuid@?6??PciSetupEntryPoint@@9@9 0000000000007470     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:000000c0       ?busstr@?1??PciSetupCreatePaddingOptions@@9@9 0000000000007480     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:000000d8       ?iostr@?1??PciSetupCreatePaddingOptions@@9@9 0000000000007498     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:000000e8       ?memstr@?1??PciSetupCreatePaddingOptions@@9@9 00000000000074a8     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00000168       EndOfDevicePathNode        0000000000007528     AmiDxeLib:EfiLib.obj
+ 0002:00000180       gLocalEfiHiiDatabaseProtocolGuid 0000000000007540     AmiDxeLib:HiiUtilities.obj
+ 0002:00000190       ?DefaultConfigAccess@?1??SetCallback@@9@9 0000000000007550     AmiDxeLib:HiiUtilities.obj
+ 0002:000001a8       ?FormSetDevicePathNode@?1??SetCallback@@9@9 0000000000007568     AmiDxeLib:HiiUtilities.obj
+ 0002:000001c0       gLocalEfiHiiConfigRoutingProtocolGuid 0000000000007580     AmiDxeLib:HiiUtilities.obj
+ 0002:000001d0       gLocalEfiHiiConfigAccessProtocolGuid 0000000000007590     AmiDxeLib:HiiUtilities.obj
+ 0002:000001e0       ?gLocalEfiLoadedImageProtocolGuid@?1??LoadResources@@9@9 00000000000075a0     AmiDxeLib:HiiUtilities.obj
+ 0002:000001f0       ?DefaultCallbackInfo@?1??SetCallback@@9@9 00000000000075b0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000210       gLocalEfiDevicePathProtocolGuid 00000000000075d0     AmiDxeLib:HiiUtilities.obj
+ 0002:00000220       gLocalEfiHiiPackageListProtocolGuid 00000000000075e0     AmiDxeLib:HiiUtilities.obj
+ 0002:000007b8       ?Mrrstr@?1??PciSetupCreatePcie1MaxRrOptions@@9@9 0000000000007b78     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:000007c8       ?pciclasslist@?1??GetClassStrId@@9@9 0000000000007b88     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:000007f0       ?pcilatstr@?1??PciSetupCreatePciLatencyOptions@@9@9 0000000000007bb0     PciDynamicSetup:PciDynamicSetup.obj
+ 0002:00001018       ?DlistInitDone@?1??LoadResources@@9@9 00000000000083d8     AmiDxeLib:HiiUtilities.obj
+ 0002:00001020       gHiiDatabase               00000000000083e0     AmiDxeLib:HiiUtilities.obj
+ 0002:00001060       ?SetupEnterEvent@?6??PciSetupEntryPoint@@9@9 0000000000008420     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000008540     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000854c     PciDynamicSetup:AutoGen.obj
+ 0003:00000018       $pdata$UpdateGotoStrings   0000000000008558     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000024       $pdata$PciSetupCreatePciLatencyOptions 0000000000008564     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000030       $pdata$PciSetupCreatePcie1MaxRrOptions 0000000000008570     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:0000003c       $pdata$PciSetupCreatePaddingOptions 000000000000857c     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000048       $pdata$UpdateDeviceInfoString 0000000000008588     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000054       $pdata$UpdateHpForm        0000000000008594     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000060       $pdata$UpdatePcie2Form     00000000000085a0     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:0000006c       $pdata$UpdatePcie1Form     00000000000085ac     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000078       $pdata$UpdatePciDevForm    00000000000085b8     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000084       $pdata$InitPciIfrData      00000000000085c4     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:00000090       $pdata$InitPciIfr          00000000000085d0     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:0000009c       $pdata$SortData            00000000000085dc     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:000000a8       $pdata$PciSetupEntryPoint  00000000000085e8     PciDynamicSetup:PciDynamicSetup.obj
+ 0003:000000b4       $pdata$GetEfiGlobalVariable2 00000000000085f4     UefiLib:UefiLib.obj
+ 0003:000000c0       $pdata$GetBestLanguage     0000000000008600     UefiLib:UefiLib.obj
+ 0003:000000cc       $pdata$GetFirstGuidHob     000000000000860c     DxeHobLib:HobLib.obj
+ 0003:000000d8       $pdata$Malloc              0000000000008618     AmiDxeLib:EfiLib.obj
+ 0003:000000e4       $pdata$MallocZ             0000000000008624     AmiDxeLib:EfiLib.obj
+ 0003:000000f0       $pdata$DPAddNode           0000000000008630     AmiDxeLib:EfiLib.obj
+ 0003:000000fc       $pdata$DPCopy              000000000000863c     AmiDxeLib:EfiLib.obj
+ 0003:00000108       $pdata$GetEfiVariable      0000000000008648     AmiDxeLib:EfiLib.obj
+ 0003:00000114       $pdata$StringToChar16      0000000000008654     AmiDxeLib:HiiUtilities.obj
+ 0003:00000120       $pdata$StringToBlock       0000000000008660     AmiDxeLib:HiiUtilities.obj
+ 0003:0000012c       $pdata$FindDeviceHandle    000000000000866c     AmiDxeLib:HiiUtilities.obj
+ 0003:00000138       $pdata$InternalHiiConstructConfigHdr 0000000000008678     AmiDxeLib:HiiUtilities.obj
+ 0003:00000144       $pdata$InternalFrameConfigHdrAndReturnResponse 0000000000008684     AmiDxeLib:HiiUtilities.obj
+ 0003:00000150       $pdata$InternalExtractConfigProcessNullRequest 0000000000008690     AmiDxeLib:HiiUtilities.obj
+ 0003:0000015c       $pdata$HiiAccessExtractConfig 000000000000869c     AmiDxeLib:HiiUtilities.obj
+ 0003:00000168       $pdata$HiiAccessRouteConfig 00000000000086a8     AmiDxeLib:HiiUtilities.obj
+ 0003:00000174       $pdata$SetCallback         00000000000086b4     AmiDxeLib:HiiUtilities.obj
+ 0003:00000180       $pdata$LoadResources       00000000000086c0     AmiDxeLib:HiiUtilities.obj
+ 0003:0000018c       $pdata$reallocItemLst      00000000000086cc     AmiDxeLib:AcpiRes.obj
+ 0003:00000198       $pdata$InsertItemLst       00000000000086d8     AmiDxeLib:AcpiRes.obj
+ 0003:000001a4       $pdata$AppendItemLst       00000000000086e4     AmiDxeLib:AcpiRes.obj
+ 0003:000001b0       $pdata$StrtolEx            00000000000086f0     AmiDxeLib:StdLibC.obj
+ 0003:000001bc       $pdata$Swprintf            00000000000086fc     AmiDxeLib:StdLibC.obj
+ 0003:000001c8       $pdata$Swprintf_s_va_list  0000000000008708     AmiDxeLib:StdLibC.obj
+ 0003:000001d4       $pdata$Swprintf_s          0000000000008714     AmiDxeLib:StdLibC.obj
+ 0003:000001e0       $pdata$AmiSdlInitBoardInfo 0000000000008720     AmiSdlLib:AmiSdlLib.obj
+ 0003:000001ec       $pdata$AmiSdlFindIndexRecord 000000000000872c     AmiSdlLib:AmiSdlLib.obj
+ 0003:000001f8       $pdata$HiiSetString        0000000000008738     UefiHiiLib:HiiString.obj
+ 0003:00000204       $pdata$HiiGetString        0000000000008744     UefiHiiLib:HiiString.obj
+ 0003:00000210       $pdata$HiiAllocateOpCodeHandle 0000000000008750     UefiHiiLib:HiiLib.obj
+ 0003:0000021c       $pdata$HiiFreeOpCodeHandle 000000000000875c     UefiHiiLib:HiiLib.obj
+ 0003:00000228       $pdata$InternalHiiGrowOpCodeHandle 0000000000008768     UefiHiiLib:HiiLib.obj
+ 0003:00000234       $pdata$InternalHiiCreateOpCodeExtended 0000000000008774     UefiHiiLib:HiiLib.obj
+ 0003:00000240       $pdata$HiiCreateRawOpCodes 0000000000008780     UefiHiiLib:HiiLib.obj
+ 0003:0000024c       $pdata$HiiCreateEndOpCode  000000000000878c     UefiHiiLib:HiiLib.obj
+ 0003:00000258       $pdata$HiiCreateOneOfOptionOpCode 0000000000008798     UefiHiiLib:HiiLib.obj
+ 0003:00000264       $pdata$HiiCreateGuidOpCode 00000000000087a4     UefiHiiLib:HiiLib.obj
+ 0003:00000270       $pdata$HiiCreateSubTitleOpCode 00000000000087b0     UefiHiiLib:HiiLib.obj
+ 0003:0000027c       $pdata$HiiCreateGotoOpCode 00000000000087bc     UefiHiiLib:HiiLib.obj
+ 0003:00000288       $pdata$HiiCreateCheckBoxOpCode 00000000000087c8     UefiHiiLib:HiiLib.obj
+ 0003:00000294       $pdata$HiiCreateOneOfOpCode 00000000000087d4     UefiHiiLib:HiiLib.obj
+ 0003:000002a0       $pdata$InternalHiiUpdateFormPackageData 00000000000087e0     UefiHiiLib:HiiLib.obj
+ 0003:000002ac       $pdata$HiiUpdateForm       00000000000087ec     UefiHiiLib:HiiLib.obj
+ 0003:000002b8       $pdata$HiiGetSupportedLanguages 00000000000087f8     UefiHiiLib:HiiLanguage.obj
+ 0003:000002c4       $pdata$AmiHiiCreateSuppresGrayIdVal 0000000000008804     AmiHiiUpdateLib:AmiHiiUpdateLib.obj
+ 0003:000002d0       $pdata$AmiHiiTerminateScope 0000000000008810     AmiHiiUpdateLib:AmiHiiUpdateLib.obj
+ 0003:000002dc       $pdata$UnicodeSPrint       000000000000881c     BasePrintLib:PrintLib.obj
+ 0003:000002e8       $pdata$BasePrintLibConvertValueToStringS 0000000000008828     BasePrintLib:PrintLibInternal.obj
+ 0003:000002f4       $pdata$BasePrintLibSPrintMarker 0000000000008834     BasePrintLib:PrintLibInternal.obj
+ 0003:00000300       $pdata$BasePrintLibSPrint  0000000000008840     BasePrintLib:PrintLibInternal.obj
+ 0003:0000030c       $pdata$InternalAllocatePool 000000000000884c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000318       $pdata$AllocateZeroPool    0000000000008858     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000324       $pdata$InternalReallocatePool 0000000000008864     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000330       $pdata$StrCpyS             0000000000008870     BaseLib:SafeString.obj
+ 0003:0000033c       $pdata$StrCatS             000000000000887c     BaseLib:SafeString.obj
+ 0003:00000348       $pdata$DevicePathFromHandle 0000000000008888     UefiDevicePathLib:DevicePathUtilities.obj
+ 0003:00000354       $pdata$GetDevicePathSize   0000000000008894     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000000       $unwind$GetDevicePathSize  00000000000088a0     UefiDevicePathLib:UefiDevicePathLib.obj
+ 0004:00000000       $unwind$AppendItemLst      00000000000088a0     AmiDxeLib:AcpiRes.obj
+ 0004:00000000       $unwind$MallocZ            00000000000088a0     AmiDxeLib:EfiLib.obj
+ 0004:00000000       $unwind$InternalHiiGrowOpCodeHandle 00000000000088a0     UefiHiiLib:HiiLib.obj
+ 0004:00000000       $unwind$ProcessLibraryConstructorList 00000000000088a0     PciDynamicSetup:AutoGen.obj
+ 0004:00000000       $unwind$HiiCreateRawOpCodes 00000000000088a0     UefiHiiLib:HiiLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  00000000000088a0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$AmiSdlFindIndexRecord 00000000000088a0     AmiSdlLib:AmiSdlLib.obj
+ 0004:0000000c       $unwind$UpdateGotoStrings  00000000000088ac     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000028       $unwind$PciSetupCreatePciLatencyOptions 00000000000088c8     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000038       $unwind$PciSetupCreatePcie1MaxRrOptions 00000000000088d8     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000044       $unwind$PciSetupCreatePaddingOptions 00000000000088e4     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:0000005c       $unwind$UpdateDeviceInfoString 00000000000088fc     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000078       $unwind$UpdateHpForm       0000000000008918     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000084       $unwind$UpdatePcie2Form    0000000000008924     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:0000009c       $unwind$UpdatePcie1Form    000000000000893c     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:000000b8       $unwind$UpdatePciDevForm   0000000000008958     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:000000d4       $unwind$InitPciIfrData     0000000000008974     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:000000e8       $unwind$InitPciIfr         0000000000008988     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:000000f0       $unwind$SortData           0000000000008990     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000108       $unwind$PciSetupEntryPoint 00000000000089a8     PciDynamicSetup:PciDynamicSetup.obj
+ 0004:00000124       $unwind$GetEfiGlobalVariable2 00000000000089c4     UefiLib:UefiLib.obj
+ 0004:00000130       $unwind$GetBestLanguage    00000000000089d0     UefiLib:UefiLib.obj
+ 0004:00000140       $unwind$AmiHiiTerminateScope 00000000000089e0     AmiHiiUpdateLib:AmiHiiUpdateLib.obj
+ 0004:00000140       $unwind$DevicePathFromHandle 00000000000089e0     UefiDevicePathLib:DevicePathUtilities.obj
+ 0004:00000140       $unwind$StrCpyS            00000000000089e0     BaseLib:SafeString.obj
+ 0004:00000140       $unwind$AmiSdlInitBoardInfo 00000000000089e0     AmiSdlLib:AmiSdlLib.obj
+ 0004:00000140       $unwind$GetFirstGuidHob    00000000000089e0     DxeHobLib:HobLib.obj
+ 0004:00000140       $unwind$Malloc             00000000000089e0     AmiDxeLib:EfiLib.obj
+ 0004:00000140       $unwind$InternalAllocatePool 00000000000089e0     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000148       $unwind$DPAddNode          00000000000089e8     AmiDxeLib:EfiLib.obj
+ 0004:00000160       $unwind$InsertItemLst      0000000000008a00     AmiDxeLib:AcpiRes.obj
+ 0004:00000160       $unwind$StrCatS            0000000000008a00     BaseLib:SafeString.obj
+ 0004:00000160       $unwind$DPCopy             0000000000008a00     AmiDxeLib:EfiLib.obj
+ 0004:00000160       $unwind$InternalHiiCreateOpCodeExtended 0000000000008a00     UefiHiiLib:HiiLib.obj
+ 0004:00000160       $unwind$reallocItemLst     0000000000008a00     AmiDxeLib:AcpiRes.obj
+ 0004:00000170       $unwind$GetEfiVariable     0000000000008a10     AmiDxeLib:EfiLib.obj
+ 0004:00000188       $unwind$StringToBlock      0000000000008a28     AmiDxeLib:HiiUtilities.obj
+ 0004:00000188       $unwind$StringToChar16     0000000000008a28     AmiDxeLib:HiiUtilities.obj
+ 0004:00000190       $unwind$FindDeviceHandle   0000000000008a30     AmiDxeLib:HiiUtilities.obj
+ 0004:000001a4       $unwind$InternalHiiConstructConfigHdr 0000000000008a44     AmiDxeLib:HiiUtilities.obj
+ 0004:000001c0       $unwind$InternalFrameConfigHdrAndReturnResponse 0000000000008a60     AmiDxeLib:HiiUtilities.obj
+ 0004:000001d8       $unwind$InternalExtractConfigProcessNullRequest 0000000000008a78     AmiDxeLib:HiiUtilities.obj
+ 0004:000001f0       $unwind$HiiAccessExtractConfig 0000000000008a90     AmiDxeLib:HiiUtilities.obj
+ 0004:00000210       $unwind$HiiAccessRouteConfig 0000000000008ab0     AmiDxeLib:HiiUtilities.obj
+ 0004:00000228       $unwind$SetCallback        0000000000008ac8     AmiDxeLib:HiiUtilities.obj
+ 0004:00000240       $unwind$LoadResources      0000000000008ae0     AmiDxeLib:HiiUtilities.obj
+ 0004:00000250       $unwind$StrtolEx           0000000000008af0     AmiDxeLib:StdLibC.obj
+ 0004:0000025c       $unwind$Swprintf           0000000000008afc     AmiDxeLib:StdLibC.obj
+ 0004:00000264       $unwind$Swprintf_s_va_list 0000000000008b04     AmiDxeLib:StdLibC.obj
+ 0004:00000280       $unwind$Swprintf_s         0000000000008b20     AmiDxeLib:StdLibC.obj
+ 0004:00000288       $unwind$HiiSetString       0000000000008b28     UefiHiiLib:HiiString.obj
+ 0004:000002a0       $unwind$HiiGetString       0000000000008b40     UefiHiiLib:HiiString.obj
+ 0004:000002b4       $unwind$HiiFreeOpCodeHandle 0000000000008b54     UefiHiiLib:HiiLib.obj
+ 0004:000002b4       $unwind$HiiAllocateOpCodeHandle 0000000000008b54     UefiHiiLib:HiiLib.obj
+ 0004:000002b4       $unwind$AllocateZeroPool   0000000000008b54     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:000002bc       $unwind$HiiCreateEndOpCode 0000000000008b5c     UefiHiiLib:HiiLib.obj
+ 0004:000002bc       $unwind$AmiHiiCreateSuppresGrayIdVal 0000000000008b5c     AmiHiiUpdateLib:AmiHiiUpdateLib.obj
+ 0004:000002c4       $unwind$HiiCreateOneOfOptionOpCode 0000000000008b64     UefiHiiLib:HiiLib.obj
+ 0004:000002d8       $unwind$HiiCreateGuidOpCode 0000000000008b78     UefiHiiLib:HiiLib.obj
+ 0004:000002e0       $unwind$HiiCreateSubTitleOpCode 0000000000008b80     UefiHiiLib:HiiLib.obj
+ 0004:000002ec       $unwind$HiiCreateCheckBoxOpCode 0000000000008b8c     UefiHiiLib:HiiLib.obj
+ 0004:000002ec       $unwind$HiiCreateGotoOpCode 0000000000008b8c     UefiHiiLib:HiiLib.obj
+ 0004:00000300       $unwind$HiiCreateOneOfOpCode 0000000000008ba0     UefiHiiLib:HiiLib.obj
+ 0004:00000314       $unwind$InternalHiiUpdateFormPackageData 0000000000008bb4     UefiHiiLib:HiiLib.obj
+ 0004:0000032c       $unwind$HiiUpdateForm      0000000000008bcc     UefiHiiLib:HiiLib.obj
+ 0004:00000344       $unwind$HiiGetSupportedLanguages 0000000000008be4     UefiHiiLib:HiiLanguage.obj
+ 0004:00000350       $unwind$UnicodeSPrint      0000000000008bf0     BasePrintLib:PrintLib.obj
+ 0004:00000358       $unwind$BasePrintLibConvertValueToStringS 0000000000008bf8     BasePrintLib:PrintLibInternal.obj
+ 0004:00000370       $unwind$BasePrintLibSPrintMarker 0000000000008c10     BasePrintLib:PrintLibInternal.obj
+ 0004:0000038c       $unwind$BasePrintLibSPrint 0000000000008c2c     BasePrintLib:PrintLibInternal.obj
+ 0004:00000394       $unwind$InternalReallocatePool 0000000000008c34     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0005:00000060       $R000000                   0000000000008cc0     PciDynamicSetuphii.lib

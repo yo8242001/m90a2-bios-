@@ -1,0 +1,145 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#<AMI_FHDR_START>
+#
+# Name: BootGuardPei.sdl
+#
+# Description: SDL file for BootGuardPei
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+     Name  = "BOOT_GUARD_PEI_SUPPORT"
+     Value  = "1"
+     Help  = "Main switch to enable BOOT_GUARD_PEI_SUPPORT in Project"
+     TokenType = Boolean
+     TargetMAK = Yes
+     TargetH = Yes
+     Master = Yes
+     Token = "INTEL_BOOT_GUARD_CHAIN_OF_TRUST_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+     Name  = "BootGuradPEI_INF"
+     Path  = "Build"
+     File  = "BootGuardPei.inf"
+     Template  = "BootGuardPeiInf.txt"
+End
+
+#EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>++
+OUTPUTREGISTER
+     Name  = "BootGuradPEI_INF"
+     Path  = "Build"
+     File  = "BootGuardPei.inf"
+     Template  = "BootGuardPeiInf_ecrot.txt"
+     Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+#EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<++
+
+INFComponent
+     Name = "BootGuardPei"
+     File  = "../../../Build/BootGuardPei.inf"
+     Package = "AmiChipsetModulePkg"
+     Arch = "IA32"
+     ModuleTypes = "PEIM"
+     Token = "INTEL_BOOT_GUARD_SECURITY_FUNCTION_SUPPORT" "=" "1"
+End
+
+OUTPUTREGISTER
+     Name  = "BootGuardPeiBeforeFvPublish_INF"
+     Path  = "Build"
+     File  = "BootGuardPeiBeforeFvPublish.inf"
+     Template  = "BootGuardPeiBeforeFvPublishInf.txt"
+End
+
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. >>++
+OUTPUTREGISTER
+     Name  = "BootGuardPeiBeforeFvPublish_INF"
+     Path  = "Build"
+     File  = "BootGuardPeiBeforeFvPublish.inf"
+     Template  = "BootGuardPeiBeforeFvPublishInf_ecrot.txt"
+     Token = "LenovoSelfhealingEC_RoT_SUPPORT" "=" "1"
+End
+##EIP578088 [Lenovo][USI][M90a-2] Support NIST BIOS Self-healing. <<++
+
+INFComponent
+     Name = "BootGuardPeiBeforeFvPublish"
+     File  = "../../../Build/BootGuardPeiBeforeFvPublish.inf"
+     Package = "AmiChipsetModulePkg"
+     Arch = "IA32"
+     ModuleTypes = "PEIM"
+End
+
+TOKEN
+        Name  = "BTG_BF_FV_PUBLISH_ELINK"
+        Value = "1"
+        Help  = "Main switch to enable verify FvBB After Memory before publish"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+LibraryMapping
+     Class  = "NULL"
+     Instance  = "AmiChipsetModulePkg.BootGuardPeiBeforeFvPublish"
+     Override  = "AmiModulePkg.RomLayoutPei"
+     Token = "BTG_BF_FV_PUBLISH_ELINK" "=" "1"
+End
+
+ELINK
+     Name  = "BtGFtFvBeforePublishing"
+     Parent  = "PeiProcessFvBeforePublishing"
+     InvokeOrder = ReplaceParent
+     Token = "BTG_BF_FV_PUBLISH_ELINK" "=" "1"
+End
+
+PATH
+        Name  = "BOOT_GUARD_PEI_DIR"
+End
+
+TOKEN
+        Name  = "BOOTGUARD_FVAREA_NOTIFY_GUID"
+        Value = "gAmiPeiEndOfMemDetectGuid"
+        Help  = "For each project please set proper Notify event Guid for verification of FvArea."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+PcdMapping
+    Name = "PcdDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType = "PcdsFixedAtBuild"
+    Value = "0x80200040"
+    Override = "AmiChipsetModulePkg.BootGuardPei"
+    Offset = 00h
+    Length = 00h
+    Help = "The value is a bit mask that is used to enable/disable certain types of debug messages.\Bit values are defined by the DEBUG_XXX macros in DebugLib.h"
+    TargetDSC = Yes
+End
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

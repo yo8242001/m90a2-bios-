@@ -1,0 +1,202 @@
+TOKEN
+    Name  = "EzFmpFwUpdate_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable EzFmpFwUpdate support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH   = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "EzFmpFwUpdate_DIR"
+End
+
+MODULE
+    Help  = "Includes EzFmpFwUpdate.mak to Project"
+    File  = "EzFmpFwUpdate.mak"
+End
+
+TOKEN 
+    Name  = "SET_FILE_FILTER"
+    Value  = "0"
+    Help  = "Just Only Display all the *.efi file in the same folder."
+    TokenType = Boolean
+    TargetH = Yes
+    Range  = "0 - 1"
+End
+
+TOKEN 
+    Name  = "SUFFIX_BIN_FILTER"
+    Value  = 'L".bin"'
+    Help  = "Set the suffix filter of FMP binary select, if you don't filter the item, jsut set this TOKEN disable"
+    TargetH     = Yes
+    TokenType   = Expression
+#    Disable = Yes
+End 
+
+TOKEN 
+    Name  = "SUFFIX_FMP_FILTER"
+    Value  = 'L".efi"'
+    Help  = "Set the suffix filter of FMP Uefi driver select, if you don't filter the item, jsut set this TOKEN disable"
+    TargetH     = Yes
+    TokenType   = Expression
+#    Disable = Yes
+End 
+
+ELINK
+    Name  = "EZ_FMP_ENUM_DEV_TYPE"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "EZFMPUPD_DEVTYPE_FUNCTION_DISP_TBL"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "EZFMPUPD_DEVTYPE_FUNCTIONS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "EZFMPUPD_OEM_FUNCTIONS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "EZFMPUPD_OEM_SETUP_SD_DEVICE_TYPES_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name  = "DEFAULT_EZFMPOPT_DEV_SELECT_TYPE"
+    Value  = "0"
+    Help  = "Default value of EzFmpOption Device select type, Those define by EZFMPUPD_OEM_SETUP_SD_DEVICE_TYPES_LIST (ex: 0: None, 1:TPM, 2:Oem/Others)"
+    TokenType = Integer
+    TargetH = Yes
+End 
+
+ELINK
+    Name  = " En_EzFmpFwUpdOthers = 2,"
+    Parent  = "EZ_FMP_ENUM_DEV_TYPE"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = " option text = STRING_TOKEN(STR_EZFMPOPT_DEV_OTHER),  value = 2, flags = RESET_REQUIRED; "
+    Parent  = "EZFMPUPD_OEM_SETUP_SD_DEVICE_TYPES_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = " { En_EzFmpFwUpdOthers, SetGenericFmpUpdProc}, "
+    Parent  = "EZFMPUPD_DEVTYPE_FUNCTION_DISP_TBL"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "EzOemDevFmpUpdFiles"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SetGenericFmpUpdProc,"
+    Parent  = "EZFMPUPD_DEVTYPE_FUNCTIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "SetOemFmpFwUpdProc,"
+    Parent  = "EZFMPUPD_OEM_FUNCTIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EzFmpFwUpdate_DIR)/GenericFmpUpdPort/GncFmpUpdFw.h"
+    Parent  = "EzOemDevFmpUpdFiles"
+    InvokeOrder = AfterParent
+    Help = "This is for E-Link function sample, Disable for show the  Sample"
+    Disable = Yes
+End
+
+ELINK
+    Name  = "$(EzFmpFwUpdate_DIR)/GenericFmpUpdPort/GncFmpUpdFwPort.c"
+    Parent  = "EzOemDevFmpUpdFiles"
+    InvokeOrder = AfterParent
+    Help = "This is for E-Link function sample, Disable for show the  Sample"
+    Disable = Yes
+End
+
+ELINK
+    Name  = "DecideEnterSetup,"
+    Parent  = "ProcessEnterSetupHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,EZ_FMP_BIN_CALLBACK_KEY,EzSetupFmpCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(SETUP_FORM_SET_CLASS,0,EZ_FMP_DRV_CALLBACK_KEY,EzSetupFmpCallBack),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "EzFmpFwUpdate"
+    File  = "../../../Build/EzFmpFwUpdate.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "EzFmpOemFwUpdLib"
+    File  = "OemFmpUpdPortLib.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "EzFmpOemFwUpdLib"
+    Instance  = "AmiModulePkg.EzFmpOemFwUpdLib"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.EzFmpOemFwUpdLib"
+    Override = "AmiModulePkg.EzFmpFwUpdate"
+End
+
+ELINK
+    Name  = "$(EzFmpFwUpdate_DIR)/EzFmpFwUpdate.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(BUILD_DIR)/EzFmpUpdSdDummyFile.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EzFmpFwUpdate_DIR)/EzFmpFwUpdate.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EzFmpFwUpdate_DIR)/EzFmpFwUpdateSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(EzFmpFwUpdate_DIR)/EzFmpFwUpdateTseHook.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

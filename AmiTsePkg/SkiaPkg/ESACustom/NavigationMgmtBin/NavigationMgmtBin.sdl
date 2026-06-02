@@ -1,0 +1,133 @@
+TOKEN
+	Name  = "NavigationMgmtBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Navigation Management module in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	TOKEN = "ESA_CUSTOM_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "NavigationMgmt_DIR"
+End
+
+TOKEN
+	Name  = "OVERRIDE_BeforeProcessControlActionNavigation"
+	Value  = "0"
+	Help  = "Navigation hook. Allows to override the default processing of control actions."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionNextUp"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionNextUp for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionNextDown"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionNextDown for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionNextLeft"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionNextLeft for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionNextRight"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionNextRight for specific controls."
+	TokenType = Boolean	
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionNextSelection"
+	Value  = "0"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionNextSelection (Tab) for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionPrevSelection"
+	Value  = "0"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionPrevSelection (Shift+Tab) for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionHome"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionHome for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionEnd"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionNextEnd for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionPageUp"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionPageUp for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessControlActionPageDown"
+	Value  = "1"
+	Help  = "Navigation hook. Allows to override the default processing of ControlActionPageDown for specific controls."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessOn_Focus"
+	Value  = "1"
+	Help  = "On Focus hook. Is called when control gets focus."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_ProcessOn_Blur"
+	Value  = "1"
+	Help  = "On Blur hook. Is called when control loses focus."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OVERRIDE_SetInitialFocus"
+	Value  = "1"
+	Help  = "Setting initial focus hook. Is called when new page is entered"
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+ELINK
+	Name  = "NavigationMgmt"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End

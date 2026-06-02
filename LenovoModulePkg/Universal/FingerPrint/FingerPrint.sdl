@@ -1,0 +1,123 @@
+TOKEN
+    Name  = "FINGER_PRINT_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable FingerPrint support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "EFI_UPEK_DEV_VENDOR_ID"
+    Value  = "0x483"
+    Help  = "Vendor id for the USB security device. The default value\is for Authentec."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EFI_UPEK_DEV_DEVICE_ID"
+    Value  = "0x2016"
+    Help  = "Device ID of the USB security device. The default value is for Authentec \EntrePad 3500 finger print sensor."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EFI_UPEK_DEV_VENDOR_ID2"
+    Value  = "0x138a"
+    Help  = "Vendor id for the USB security device. The default value\is for Authentec."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EFI_UPEK_DEV_DEVICE_ID2"
+    Value  = "0x0015"
+    Help  = "Device ID of the USB security device. The default value is for Authentec \EntrePad 3500 finger print sensor."
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "UPEK_FPSwSmiValue1"
+    Value  = "0x534d8420"
+    Help  = "Sw SMI value of Lenovo Security FPrint"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes    
+    Range  = "0-0xffffffff"
+End
+
+TOKEN
+    Name  = "UPEK_FPSwSmiValue2"
+    Value  = "0x534d8920"
+    Help  = "Sw SMI value of Lenovo Security FPrint"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes    
+    Range  = "0-0xffffffff"
+End
+
+TOKEN
+    Name  = "UPEK_FPSwSmiValue3"
+    Value  = "0x534d1020"
+    Help  = "Sw SMI value of Lenovo Security FPrint"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Range  = "0-0xffffffff"
+End
+
+TOKEN
+	Name  = "UPEK_FPSwSmiValue4"
+	Value  = "0x534d8A20"
+	Help  = "Sw SMI value of Lenovo Security FPrint"
+	TokenType = Integer
+	TargetH = Yes
+	TargetMAK = Yes
+	Range  = "0-0xffffffff"
+End
+
+ELINK
+    Name  = "$(UPEK_FPSwSmiValue1), $(UPEK_FPSwSmiValue2), $(UPEK_FPSwSmiValue3), $(UPEK_FPSwSmiValue4),"
+    Parent  = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "LNV_FP_DIR"
+End
+
+INFComponent
+    Name  = "UpekFingerPrintDevice"
+    File  = "UpekFPDevice.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "VfsFingerPrintDevice"
+    File  = "VfsFPDevice.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "FingerPrintSwSmi"
+    File  = "FingerPrintSwSmi\FingerPrintSwSmi.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "FingerPrintBindingDriver"
+    File  = "FingerPrintBindingDriver.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

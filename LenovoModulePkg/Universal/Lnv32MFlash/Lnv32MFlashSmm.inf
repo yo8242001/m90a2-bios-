@@ -1,0 +1,44 @@
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = Lnv32MFlashSmm
+FILE_GUID                       = 332855B8-616E-4A50-AC7E-75A21B7FC4A1
+MODULE_TYPE                     = DXE_SMM_DRIVER
+VERSION_STRING                  = 1.0
+PI_SPECIFICATION_VERSION        = 0x0001000A
+ENTRY_POINT                     = Lnv32MFlashSmmEntry
+
+
+[Sources]
+Lnv32MFlashSmm.c
+Lnv32MFlashSmm.h
+
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+#[EIP533132] Lenovo security risk review for AMDFlashx64, need block AMDFlash support after ship support++>>>
+    LenovoPkg/LenovoPkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+#[EIP533132] Lenovo security risk review for AMDFlashx64, need block AMDFlash support after ship support++<<<
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    DebugLib
+    MemoryAllocationLib
+    SmmServicesTableLib
+    UefiDriverEntryPoint
+    AmiBufferValidationLib
+    AmiFlashLib
+    ExtSpiFlashLib
+    LenManufactureLib    #[EIP533132] Lenovo security risk review for AMDFlashx64, need block AMDFlash support after ship support++
+[Protocols]
+    gEfiSmmCpuProtocolGuid
+    gEfiSmmSwDispatch2ProtocolGuid
+    #gRomHoleReplacementProtocolGuid     #[EIP533132] Lenovo security risk review for AMDFlashx64, need block AMDFlash support after ship support++
+    gRomHoleReplacementSmmProtocolGuid   #[EIP542141] amdflash hang after add LEM patch c31ad96++
+    
+[Depex]
+gEfiSmmCpuProtocolGuid AND
+gEfiSmmSwDispatch2ProtocolGuid
+
+

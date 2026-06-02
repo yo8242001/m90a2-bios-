@@ -1,0 +1,47 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+    INF_VERSION         = 0x00010005
+    VERSION_STRING      = 1.0
+    BASE_NAME           = EcUpdateLibForNct668x
+    MODULE_TYPE         = DXE_DRIVER
+    FILE_GUID           = 9A7E4174-DCC7-4c59-B866-1130569403F2
+    LIBRARY_CLASS       = EcUpdateLib|DXE_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER
+
+[Sources]
+    EcUpdateLibForNct668x.h
+    EcUpdateLibForNct668x.c
+    UpdateWorker.c
+    SIO.c
+    ISP.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    LenovoPkg/LenovoPkg.dec
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  
+[LibraryClasses]
+    IoLib
+    BaseMemoryLib
+    UefiBootServicesTableLib
+    DebugLib
+    AmiCspLib
+    TimerLib
+
+[Protocols]
+
+[Pcd]

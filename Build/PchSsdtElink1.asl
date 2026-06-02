@@ -1,0 +1,8 @@
+include("../TpvNvs.asl")
+include("PchPowerResource3.asl")
+include("NvdGPU3Pch.asl")
+include("NviGPU3Pch.asl")
+include("NvGC6v3Pch.asl")
+include("NvGPSv3Pch.asl")
+include("NvWmiPch.asl")
+include("NVPCFPch.asl")

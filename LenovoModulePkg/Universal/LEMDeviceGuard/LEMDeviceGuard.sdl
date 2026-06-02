@@ -1,0 +1,94 @@
+TOKEN
+    Name  = "LEMDeviceGuard_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling LEMDeviceGuard feature"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LEM_DEVICE_GUARD_DIR"
+End
+
+OUTPUTREGISTER
+    Name  = "LEM_DEVICE_GUARD_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMDeviceGuardElinks.h"
+    Template  = "LEMDeviceGuardElinkTempl.txt"
+End
+
+#Spec: Lenovo Desktop Device Guard Implementation Guide
+#NOTE2: Device Guard should be disabled and hidden when Virtualization Extensions and IOMMU feature are not supported. 
+ELINK
+    Name  = "LEMDeviceGuardSupportedList"
+    InvokeOrder = ReplaceParent
+End
+
+TOKEN
+    Name  = "-- TSE --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "$(LEM_DEVICE_GUARD_DIR)/LEMDeviceGuardCallbackMessage.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "-- Setup --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "$(LEM_DEVICE_GUARD_DIR)/LEMDeviceGuardCallback.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_DEVICE_GUARD_KEY,LEMDeviceGuardCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "ITEM_CALLBACK(SECURITY_FORM_SET_CLASS,0,LEM_CREDENTIAL_GUARD_KEY,LEMCredentialGuardCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "-- Bds --"
+    TokenType = Integer
+End
+INFComponent
+    Name  = "LEMDeviceGuardBootOptionFilter"
+    File  = "LEMDeviceGuardBootOptionFilter.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+ELINK
+    Name  = "LemDeviceGuardProcessBootOptions,"
+    Parent  = "PostProcessBootOptions,"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "LemDeviceGuardBootOptionFilter,"
+    Parent  = "BootOptionBootDeviceFilteringFunctions"
+    InvokeOrder = AfterParent
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMDeviceGuardBootOptionFilter"
+    Override  = "AmiModulePkg.Bds"
+End
+
+TOKEN
+    Name  = "-- Dxe --"
+    TokenType = Integer
+End
+INFComponent
+    Name  = "LEMDeviceGuardInit"
+    File  = "LEMDeviceGuardInit.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

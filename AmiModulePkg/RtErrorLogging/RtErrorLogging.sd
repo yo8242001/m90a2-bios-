@@ -1,0 +1,177 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+// /** @file HddSMART.sd
+//    HddSmart related setup definitions
+// **/
+
+#ifdef SETUP_DATA_DEFINITION
+// Put NVRAM data definitions here.
+// For example:	UINT8 Data1;
+// These definitions will be converted by the build process
+// to a definitions of SETUP_DATA fields.
+    UINT8 RtSystemEnable;
+    UINT8 RtEccEnable;
+    UINT8 RtPciErrorEnable;
+    UINT8 RtCorrectedEnable;
+    UINT8 RtUnCorrectedEnable;
+    UINT8 RtFatalErrorEnable;
+    UINT8 RtPerrEnable;
+    UINT8 RtSerrEnable;
+    
+#endif 
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+
+#define RT_ONEOF_RUNTIME_ERROR_SYSTEM\
+	oneof varid  = SETUP_DATA.RtSystemEnable,\
+		prompt = STRING_TOKEN(STR_RUNTIME_ERROR_LOGGING_SYSTEM_PROMPT),\
+		help = STRING_TOKEN(STR_RUNTIME_ERROR_LOGGING_SYSTEM_HELP),\
+		option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;\
+		default value = 1, \
+	endoneof;
+
+#define RT_ONEOF_ECCENABLE\
+	oneof varid  = SETUP_DATA.RtEccEnable,\
+		prompt = STRING_TOKEN(STR_ECC_ERROR_PROMPT),\
+		help = STRING_TOKEN(STR_ECC_ERROR_HELP),\
+		option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;\
+		default value = 1, \
+	endoneof;
+	
+#define RT_ONEOF_PCIENABLE\
+	oneof varid  = SETUP_DATA.RtPciErrorEnable,\
+		prompt = STRING_TOKEN(STR_PCI_ERROR_PROMPT),\
+		help = STRING_TOKEN(STR_PCI_ERROR_HELP),\
+		option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;\
+		default value = 1, \
+	endoneof;	
+	
+#define RT_ONEOF_CORRECTED_ERROR\
+	oneof varid  = SETUP_DATA.RtCorrectedEnable,\
+		prompt = STRING_TOKEN(STR_PCI_CORRECTED_ERROR_PROMPT),\
+		help = STRING_TOKEN(STR_PCI_CORRECTED_ERROR_HELP),\
+		option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;\
+		default value = 1, \
+	endoneof;
+
+#define RT_ONEOF_UNCORRECTED_ERROR\
+	oneof varid  = SETUP_DATA.RtUnCorrectedEnable,\
+		prompt = STRING_TOKEN(STR_PCI_NON_CORRECTED_ERROR_PROMPT),\
+		help = STRING_TOKEN(STR_PCI_NON_CORRECTED_ERROR_HELP),\
+		option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;\
+		default value = 1, \
+	endoneof;
+	
+#define RT_ONEOF_FATAL_ERROR\
+	oneof varid  = SETUP_DATA.RtFatalErrorEnable,\
+		prompt = STRING_TOKEN(STR_PCI_FATAL_ERROR_PROMPT),\
+		help = STRING_TOKEN(STR_PCI_FATAL_ERROR_HELP),\
+		option text = STRING_TOKEN(STR_ENABLED_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_DISABLED_STRING), value = 0, flags = RESET_REQUIRED;\
+		default value = 1, \
+	endoneof;			
+
+#define RT_ONEOF_PERRENABLE\
+	oneof varid  = SETUP_DATA.RtPerrEnable,\
+		prompt = STRING_TOKEN(STR_PERR_PROMPT),\
+		help = STRING_TOKEN(STR_PERR_HELP),\
+		option text = STRING_TOKEN(STR_YES_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_NO_STRING),   value = 0, flags = RESET_REQUIRED;\
+		default value = DEFAULT_PERR_VALUE, \
+	endoneof;
+
+#define RT_ONEOF_SERRENABLE\
+	oneof varid  = SETUP_DATA.RtSerrEnable,\
+		prompt = STRING_TOKEN(STR_SERR_PROMPT),\
+		help = STRING_TOKEN(STR_SERR_HELP),\
+		option text = STRING_TOKEN(STR_YES_STRING),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+		option text = STRING_TOKEN(STR_NO_STRING),   value = 0, flags = RESET_REQUIRED;\
+		default value = DEFAULT_SERR_VALUE, \
+	endoneof;
+#endif //#ifdef CONTROL_DEFINITION
+
+
+
+#ifdef CONTROLS_WITH_DEFAULTS
+    RT_ONEOF_RUNTIME_ERROR_SYSTEM
+    RT_ONEOF_ECCENABLE
+    RT_ONEOF_PCIENABLE
+    RT_ONEOF_CORRECTED_ERROR
+    RT_ONEOF_UNCORRECTED_ERROR
+    RT_ONEOF_FATAL_ERROR
+    RT_ONEOF_PERRENABLE
+    RT_ONEOF_SERRENABLE
+#endif //#ifdef CONTROLS_WITH_DEFAULTS
+
+
+
+#ifdef ADVANCED_FORM_SET //CHIPSET_FORM_SET
+
+    #ifdef FORM_SET_TYPEDEF
+    // Add any additional type definitions here
+    #endif
+
+    #ifdef FORM_SET_VARSTORE
+    // Define custom varstore's here
+    #endif
+
+    #ifdef FORM_SET_ITEM
+    // Define controls to be added to the main page of the formset
+    #endif
+
+    #ifdef FORM_SET_GOTO
+        // Define goto commands for the forms defined in this file
+        goto RT_ERROR_LOGGING_FORM_ID, 
+            prompt = STRING_TOKEN(STR_RTERRORLOGGING_FORM),
+            help = STRING_TOKEN(STR_RTERRORLOGGING_FORM_HELP);
+    #endif
+
+    #ifdef FORM_SET_FORM
+
+        #ifndef RT_ERROR_LOGGING_FORM_MAIN
+        #define RT_ERROR_LOGGING_FORM_MAIN
+
+            // Define forms
+            form formid = AUTO_ID(RT_ERROR_LOGGING_FORM_ID),
+            title = STRING_TOKEN(STR_RTERRORLOGGING_FORM);
+
+            SUBTITLE(STRING_TOKEN(STR_RTERRORLOGGING_FORM))
+            SEPARATOR
+            
+            RT_ONEOF_RUNTIME_ERROR_SYSTEM
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+              suppressif ideqval SETUP_DATA.RtSystemEnable == 0;
+                RT_ONEOF_ECCENABLE
+                RT_ONEOF_PCIENABLE
+            
+                suppressif ideqval SETUP_DATA.RtPciErrorEnable == 0;
+                  RT_ONEOF_CORRECTED_ERROR
+                  RT_ONEOF_UNCORRECTED_ERROR
+                  RT_ONEOF_FATAL_ERROR
+                  RT_ONEOF_PERRENABLE
+                  RT_ONEOF_SERRENABLE
+                endif; // SETUP_DATA.RtPciErrorEnable == 0;
+
+              endif; // SETUP_DATA.RtSystemEnable == 0;
+            endif;  
+
+            endform;    // RT_ERROR_LOGGING_FORM_ID
+        #endif    // SMART_FORM_MAIN
+    #endif    // FORM_SET_FORM
+#endif    // ADVANCED_FORM_SET

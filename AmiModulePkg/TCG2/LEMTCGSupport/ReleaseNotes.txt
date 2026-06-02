@@ -1,0 +1,138 @@
+
+
+Label:
+
+LEM_TCG_MOD_Start
+LEM_TCG_MOD_End
+
+
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.02
+* TCG2 Module Version           : TCG2_LEM20.03.02
+* Source Control Label          : TCG2_19  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+--------------------------------------------------------------------------------
+[013]If mfgdone bit:5 has not been set, PPI should be accepted automatically without post prompt.
+--------------------------------------------------------------------------------
+[012]When show confirmations of PPI during POST, we should shield other hot key functions.
+--------------------------------------------------------------------------------
+Please add TPMPPIPatch for comment 12&13
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.02
+* TCG2 Module Version           : TCG2_LEM20.03.02
+* Source Control Label          : TCG2_18  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.02
+* TCG2 Module Version           : TCG2_LEM20.03.02
+* Source Control Label          : TCG2_17  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.01
+* TCG2 Module Version           : TCG2_LEM20.03.01
+* Source Control Label          : TCG2_17  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.01
+* TCG2 Module Version           : TCG2_LEM20.03.01
+* Source Control Label          : TCG2_16  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+--------------------------------------------------------------------------------
+[011]Add SyncPHRandomization module to TCG2_LEM
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.01
+* TCG2 Module Version           : TCG2_LEM20.03.01
+* Source Control Label          : TCG2_15  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+--------------------------------------------------------------------------------
+[010]Fix the issue that TPM2.0 can't disable 
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.01
+* TCG2 Module Version           : TCG2_LEM20.03.01
+* Source Control Label          : TCG2_14  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.2
+################################################################################
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.00
+* TCG2 Module Version           : TCG2_LEM20.03.00
+* Source Control Label          : TCG2_13  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.1
+################################################################################
+--------------------------------------------------------------------------------
+[009]Fix the issue that TPM.msc can't detect TPM1.2 chip with TCG2_12_LEM20.03.00 
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.03.00
+* TCG2 Module Version           : TCG2_LEM20.03.00
+* Source Control Label          : TCG2_12  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.1
+################################################################################
+--------------------------------------------------------------------------------
+[008]remove TcgCoreFvOverride module as LEM won't use romhole
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.02.07
+* TCG2 Module Version           : TCG2_LEM20.02.07
+* Source Control Label          : TCG2_11  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.1
+################################################################################
+--------------------------------------------------------------------------------
+[007]optimize coding of setvariable L"Setup" in LEMPhyPresenceSet.c 
+
+--------------------------------------------------------------------------------
+[006]If TCM onboard,we need update "TPMF" = 1. 
+Otherwise TCM can't be detected in OS
+
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.02.06
+* TCG2 Module Version           : TCG2_LEM20.02.06_v161017
+* Source Control Label              : TCG2_11  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.1
+################################################################################
+--------------------------------------------------------------------------------
+[005]Remove "0302: TPM POST Selftest error" error message
+
+--------------------------------------------------------------------------------
+[004]Optimize coding
+
+--------------------------------------------------------------------------------
+[003]Fix the issue that AMD fTPM PSP detect error.
+If Disable "Security Chip" item in setup,
+the "TCG Feature Setup" page will show null.
+
+--------------------------------------------------------------------------------
+[002]Fix the issue that TCG2_10_LEM2.02.06 will hang 0x78 if dTPM1.2 is onboard 
+
+--------------------------------------------------------------------------------
+[001]New SMI design for TCG2_LEM20.02.06 module:
+Sub-4: Change Item "Security Chip"
+Description: Change the value of setup item "Security Chip".
+Input:
+AH         =      00h
+BL         =      04h
+ECX        =      0 : Set the value to "Disabled"
+                  1 : Set the value to "Inactive" for TPM 1.2
+                  2 : Set the value to "Active" for TPM 1.2
+                  4 : Set the value to "Disabled" for firmware TPM
+                  6 : Set the value to "Enabled" for firmware TPM
+                  7 : Set the value to "Disabled" for discrete TPM 2.0
+                  8 : Set the value to "Enabled" for discrete TPM 2.0 
+
+--------------------------------------------------------------------------------
+################################################################################
+* Lenovo Module Version         : Lenovo DT eModule(AptioV)-20.02.06
+* TCG2 Module Version           : TCG2_LEM20.02.06_v161017
+* Source Control Label              : TCG2_10  
+* Lenovo TPM Spec Version       : Lenovo Desktop TPM Specification 2.1
+################################################################################
+

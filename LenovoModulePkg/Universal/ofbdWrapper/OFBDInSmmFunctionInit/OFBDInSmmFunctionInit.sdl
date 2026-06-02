@@ -1,0 +1,21 @@
+PATH
+    Name  = "OFBDInSmmInit_DIR"
+End
+
+ELINK
+    Name  = "$(OFBDInSmmInit_DIR)/OFBDInSmmFunctionInit.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OFBDInSmmInit_DIR)/OFBDInSmmFunctionInit.h"
+    Parent  = "OFBD_FUNC_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InSmmFunctionInit,"
+    Parent  = "OFBD_IN_SMM_FUNC_LIST"
+    InvokeOrder = AfterParent
+End

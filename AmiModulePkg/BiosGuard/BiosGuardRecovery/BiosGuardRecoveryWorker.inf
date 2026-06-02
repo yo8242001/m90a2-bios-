@@ -1,0 +1,44 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BiosGuardRecoveryWorker
+  FILE_GUID                      = BA05B97C-8EBF-48b7-858D-4B0AFBF0D7DA
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = BiosGuardRecoveryWorker|DXE_SMM_DRIVER
+  CONSTRUCTOR                    = BiosGuardWorkerLibConstructor
+
+[Sources]
+  BiosGuardRecoveryWorker.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec #AmiHobs.h
+  AmiModulePkg/AmiModulePkg.dec  
+
+[LibraryClasses]
+  BaseLib
+  IoLib
+  PciLib
+  HobLib
+  DebugLib
+  MmPciLib
+  DxeServicesTableLib
+  AmiBiosGuardMiscLib
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  
+[Guids]
+  gEfiHobListGuid
+
+[Protocols]
+  

@@ -1,0 +1,30 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = CachedVariableLib
+    FILE_GUID       = 2432665F-E02E-4EB6-B24C-4560ED456B81
+    MODULE_TYPE     = PEIM
+    VERSION_STRING  = 1.0
+    LIBRARY_CLASS   = CachedVariableLib | PEIM
+
+[Sources]
+    CachedVariableLib.c
+    CachedVariableLibInc.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+[LibraryClasses]
+    BaseLib
+    BaseMemoryLib
+    DebugLib
+    HobLib

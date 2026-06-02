@@ -1,0 +1,42 @@
+TOKEN
+	Name  = "LEM_HDDSECURITYENDPROTOCOL_HOOK"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEM_HDDSECURITYENDPROTOCOL_HOOK support in Project"
+End
+
+PATH
+    Name  = "LEM_HDDSECURITYENDPROTOCOL_HOOK_DIR"
+    Help  = "Path to LEM hdd security end protocol hook"
+End
+
+MODULE
+	Help  = "Includes LEMAllDriversConnectedEventHook.mak to Project"
+	File  = "LEMHddSecurityEndProtocolHook.mak"
+End
+
+ELINK
+	Name  = "LEMHddSecurityEndProtocolHooKList"
+	InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMHddSecurityEndProtocolHook"
+    File  = "LEMHddSecurityEndProtocolHook.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#gAmiHddSecurityEndProtocolGuid be installed at binding driver (BDS)
+#after dxe module dispatch
+#FFS_FILE
+#    Name  = "LEMHddSecurityEndProtocolHook"
+#    FD_AREA  = "FV_MAIN"
+#    INFComponent  = "LenovoModulePkg.LEMHddSecurityEndProtocolHook"
+#    Apriori_Index  = "2"
+#End
+
+

@@ -1,0 +1,41 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+        
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UpdateTCMFlag
+  FILE_GUID                      = FD252115-77AF-4d9d-A259-81DD98780E18
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A       
+  ENTRY_POINT                    = UpdateFlageEntry     
+  
+[Sources]
+  UpdateTCMFlag.C
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  Lentcglib
+  BaseAmiTcmlib
+  
+[Guids]
+
+[Depex.common.DXE_DRIVER]
+  gEfiAcpiSupportGuid

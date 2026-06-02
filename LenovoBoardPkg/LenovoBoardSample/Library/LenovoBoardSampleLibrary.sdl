@@ -1,0 +1,181 @@
+TOKEN
+    Name  = "LenovoBoardSampleLibrary_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "LEMAudioLibSample"
+    File  = "LEMAudioLibSample/LEMAudioLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMAudioLib"
+    Instance  = "LenovoPkg.LEMAudioLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMFanLibSample"
+    File  = "LEMFanLibSample/LEMFanLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMFanLib"
+    Instance  = "LenovoPkg.LEMFanLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "LEMFanLib"
+    Parent  = "LEMDeviceInfoProtocol_LIBRARIES"
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMUsbLibSample"
+    File  = "LEMUsbLibSample/LEMUsbLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMUsbLib"
+    Instance  = "LenovoPkg.LEMUsbLibSample"
+    ModuleTypes  = "DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMEthernetLibSample"
+    File  = "LEMEthernetLibSample/LEMEthernetLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMEthernetLib"
+    Instance  = "LenovoPkg.LEMEthernetLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMVideoLibSample"
+    File  = "LEMVideoLibSample/LEMVideoLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMVideoLib"
+    Instance  = "LenovoPkg.LEMVideoLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "LEMVideoLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMTCGLibSample"
+    File  = "LEMTCGLibSample/LEMTCGLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMTCGLib"
+    Instance  = "LenovoPkg.LEMTCGLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "LEMTCGLib"
+    Parent  = "ERROR_MESSAGE_LIBRARIES"
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMCpuLibSample"
+    File  = "LEMCpuLibSample/LEMCpuLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMCpuLib"
+    Instance  = "LenovoPkg.LEMCpuLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMMemoryLibSample"
+    File  = "LEMMemoryLibSample/LEMMemoryLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMMemoryLib"
+    Instance  = "LenovoPkg.LEMMemoryLibSample"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMChassisIntrusionLibSample"
+    File  = "LEMChassisIntrusionLibSample/LEMChassisIntrusionLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMChassisIntrusionLib"
+    Instance  = "LenovoPkg.LEMChassisIntrusionLibSample"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMChassisIntrusionPeiLibSample"
+    File  = "LEMChassisIntrusionLibSample/LEMChassisIntrusionPeiLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMChassisIntrusionLib"
+    Instance  = "LenovoPkg.LEMChassisIntrusionPeiLibSample"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+ELINK
+    Name  = "LEMChassisIntrusionLib"
+    Parent  = "ERROR_MESSAGE_LIBRARIES"
+    Token = "LEM_OEM_PORTING_STYLE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMWakeupLibSample"
+    File  = "LEMWakeupLibSample/LEMWakeupLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMWakeupLib"
+    Instance  = "LenovoPkg.LEMWakeupLibSample"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "LEMCMOSLibSample"
+    File  = "LEMCMOSLibSample/LEMCMOSLibSample.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "LEMCMOSLib"
+    Instance  = "LenovoPkg.LEMCMOSLibSample"
+    ModuleTypes  = "PEIM"
+End
+

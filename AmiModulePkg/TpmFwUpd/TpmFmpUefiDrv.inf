@@ -1,0 +1,81 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#   TPM FMP UEFI driver
+##
+
+[Defines]
+    INF_VERSION             = 0x00010005
+    VERSION_STRING          = 1.0
+    BASE_NAME               = TpmFmpUefiDrv
+    MODULE_TYPE             = DXE_DRIVER
+    FILE_GUID               = 366DF820-5D6D-4884-9611-E3E595090D9E
+    ENTRY_POINT             = TpmFmpUefiDrvEntryPoint
+    DPX_SOURCE              = NoDispDepex.dxs
+
+
+#// {366DF820-5D6D-4884-9611-E3E595090D9E}
+#static const GUID <<name>> = 
+#{ 0x366df820, 0x5d6d, 0x4884, { 0x96, 0x11, 0xe3, 0xe5, 0x95, 0x9, 0xd, 0x9e } };
+
+    
+[Sources]
+  TpmFmpDrv/TpmFmpUefiDrv.c
+  TpmFmpDrv/TpmFmpUefiDrvFunc.c
+  TpmFmpDrv/FmpAuthenticationLib.c
+  TpmFmpDrv/FmpPayloadHeaderLib.c
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+    
+[LibraryClasses]
+    UefiLib
+    UefiDriverEntryPoint
+    BaseMemoryLib
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+#    AmiCryptLib
+    TpmFmpFwUpdLib         
+    BaseLib
+    PrintLib
+#    IoLib
+
+[Protocols]
+    gEfiFirmwareManagementProtocolGuid
+    gEfiTrEEProtocolGuid
+    gEfiTcgProtocolGuid
+    gAmiDigitalSignatureProtocolGuid
+
+[Guids]
+    gEfiCertTypeRsa2048Sha256Guid
+    gEfiCertRsa2048Guid
+    gEfiHashAlgorithmSha256Guid
+
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

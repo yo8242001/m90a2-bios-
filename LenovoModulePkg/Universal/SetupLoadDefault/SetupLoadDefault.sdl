@@ -1,0 +1,123 @@
+TOKEN
+    Name  = "SetupLoadDefault_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable SetupLoadDefault support in Project"
+End
+
+PATH
+    Name  = "SETUP_LOAD_DEFAULT_DIR"
+End
+
+MODULE
+    Help  = "Includes SetupLoadDefault.mak into project"
+    Path  = "$(SETUP_LOAD_DEFAULT_DIR)"
+    File  = "SetupLoadDefault.mak"
+End
+
+OUTPUTREGISTER
+    Name  = "SETUP_LOAD_DEFAULT_ELINKS_H"
+    Path  = "Build"
+    File  = "SetupLoadDefaultElinks.h"
+    Template  = "SetupLoadDefaultElinkTempl.txt"
+End
+
+ELINK
+    Name  = "SETUP_LOAD_DEFAULT_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SETUP_LOAD_DEFAULT_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SETUP_LOAD_DEFAULT_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SETUP_LOAD_DEFAULT_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SETUP_LOAD_DEFAULT_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(NVRAM_DIR)/NVRAM.h"
+    Parent  = "SETUP_LOAD_DEFAULT_SOURCES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(NVRAM_DIR)/NvramRead.c"
+    Parent  = "SETUP_LOAD_DEFAULT_SOURCES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BeforeSetupLoadDefaultList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AfterSetupLoadDefaultList"
+    InvokeOrder = ReplaceParent
+End
+
+# ECMOS CMOS_LOAD_DEFAULT_FLAG be set in \LenovoBoardPkg\MiscFunction\CheckRecovery.C
+#INFComponent
+#    Name  = "SetupLoadDefaultPei"
+#    File  = "SetupLoadDefaultPei.inf"
+#    ModuleTypes  = "PEIM"
+#    Package  = "LenovoModulePkg"
+#End
+
+INFComponent
+    Name  = "SetupLoadDefaultDxe"
+    File  = "SetupLoadDefaultDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "SetupLoadDefault"
+    File  = "../../../Build/SetupLoadDefault.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+TOKEN
+    Name  = "-- Recovery LIBRARY Start --"
+    TokenType = Integer
+End
+INFComponent
+    Name  = "SetupLoadDefaultClearFlag"
+    File  = "SetupLoadDefaultClearFlag.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+    Name  = "SetupLoadDefaultClearFlag,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SetupLoadDefaultClearFlag"
+    Override  = "AmiModulePkg.ReFlash"
+End
+TOKEN
+    Name  = "-- Recovery LIBRARY End --"
+    TokenType = Integer
+End

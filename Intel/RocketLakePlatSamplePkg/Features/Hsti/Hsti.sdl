@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "PlatSamplePkg_HSTI_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform HSTI support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "HstiIhvDxe"
+    File  = "HstiIhvDxe/HstiIhvDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "HstiIhvSmm"
+    File  = "HstiIhvSmm/HstiIhvSmm.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

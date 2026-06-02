@@ -1,0 +1,294 @@
+TOKEN
+	Name  = "TPV_ACPITABLE_DSC_SUPPORT"
+	Value  = "0"
+	Help  = "Add an OEM SSDT for discrete VGA card. When Primarydisplay = Auto or PEG, the system can report OEM SSDT talbes for AMD or nVidia dGPU VGA card."
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "TPV_DSC_SSDT_NVIDIA_SUPPORT"
+	Value  = "0"
+	Help  = " This token is for NVIDIA dGPU only platform. It assume your platform has NVIDIA dGPU on PEG0 of your platform as primary display card."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TPV_DSC_SSDT_ATI_SUPPORT"
+	Value  = "0"
+	Help  = " This token is for ATI detachable graphics feature. It will always Install this ACPI table.And Set primary disaply to IGD."
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TPV_DSC_NV_SSDT_GUID"
+	Value  = "{0x5B232086, 0x350A, 0x42c7, 0xA7, 0x0E, 0x34, 0x97, 0xB5, 0x76, 0x5D, 0x85}"
+	Help  = "SGTpv OEM Acpi Package"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TPV_DSC_NV_SSDT1_GUID"
+	Value  = "{0x2110CC02, 0xD0AC, 0x418b, 0x9E, 0x48, 0x5B, 0x2C, 0x41, 0x35, 0x60, 0x4F}"
+	Help  = "SGTpv OEM Acpi Package"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "TPV_DSC_ATI_SSDT_GUID"
+	Value  = "{0x1e28dc28, 0xd461, 0x4c36, 0x93, 0xf0, 0x69, 0xf2, 0xfb, 0xe0, 0x21, 0xbc}"
+	Help  = "SGTpv OEM Acpi Package"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "DGPU_LCD_BCL_METHOD"
+	Value  = "Return(Package(){80, 50, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100})"
+	Help  = "OEM can return an integer directly or call any method/variable to get/return _BCL value of DGPU LCD device."
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "TPV_DSC_ATI_SCOPE"
+    Value  = "\_SB.PC00.GFX0"
+    TokenType = Expression
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "TPV_DSC_ATIF_SUPPORT_FUN"
+    Value  = "0x100003"
+    TokenType = Expression
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+	Name  = "TPV_DSC_ATI_EXT_GPU_BUS"
+	Value  = "0x0001"
+	Help  = "Please remember to fix the bus when use ATI Detachable graphics(Not throuth thunderbolt) feature."
+	TokenType = Expression
+	TargetH = Yes
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "NV_L_EVENT_FBEN_PIN"
+	Value  = "_L29"
+	Help  = "Need to adjust the L-event number for FBEN pin"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "SWSMI_JT_IO_TRAP_EN"
+	Value  = "0xB6"
+	Help  = "Value to be written into SMI command register \to write AcpiNvs->AudioCodec to CMOS"
+	TokenType = Integer
+	TargetH = Yes
+	Range  = "0-0xff"
+End
+
+TOKEN
+	Name  = "SWSMI_JT_IO_TRAP_DIS"
+	Value  = "0xB7"
+	Help  = "Value to be written into SMI command register \to write CMOS:AudioCodec to AcpiNvs->AudioCodec"
+	TokenType = Integer
+	TargetH = Yes
+	Range  = "0-0xff"
+End
+
+TOKEN
+	Name  = "NV_DELAY_AFTER_PAUSE_JT_IO_TRAP"
+	Value  = "0"
+	Help  = "The value(Micro seconds) of delay time after pause JT IO trap"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+ELINK
+	Name  = "-D DSC_GNVS_UPDATE_SUPPORT"
+	Parent  = "*_*_*_CC_FLAGS"
+	Type  = "BuildOptions"
+	Token = "TPV_ACPITABLE_DSC_SUPPORT" "=" "1"
+	Token = "TPV_DSC_SSDT_NVIDIA_SUPPORT" "=" "1"
+	InvokeOrder = AfterParent
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NVSSDT_INF_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvSsdt.inf"
+	Template  = "DscNvSsdtSample.inf"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NVSSDT1_INF_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvSsdt1.inf"
+	Template  = "DscNvSsdtSample1.inf"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NVSSDT_ASL_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvSsdt.asl"
+	Template  = "DscNvSsdtSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NVSSDT1_ASL_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvSsdt1.asl"
+	Template  = "DscNvSsdtSample1.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_POWER_RESOURCE_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscPowerResource.asl"
+	Template  = "DscPowerResourceSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_POWER_RESOURCE1_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscPowerResource1.asl"
+	Template  = "DscPowerResourceSample1.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_DGPU_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvdGPU.asl"
+	Template  = "DscNvdGPUSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_DGPU1_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvdGPU1.asl"
+	Template  = "DscNvdGPUSample1.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_IGPU_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNviGPU.asl"
+	Template  = "DscNviGPUSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_VENTURA_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvVenturae.asl"
+	Template  = "DscNvVenturaSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_GPS_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvGPS.asl"
+	Template  = "DscNvGPSSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_GPS1_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscNvGPS1.asl"
+	Template  = "DscNvGPSv3Sample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_KERNEL_PANIC_ELINK_PATH"
+	Path  = "Build"
+	File  = "DscNvSmmKernelPanic.asl"
+	Template  = "DscNvSmmKernelPanicSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_NV_KERNEL_PANIC1_ELINK_PATH"
+	Path  = "Build"
+	File  = "DscNvSmmKernelPanic1.asl"
+	Template  = "DscNvSmmKernelPanicSample1.asl"
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_DSC_NV_NVPCF_ELINK_PATH"
+    Path  = "Build"
+    File  = "DscNvPCF.asl"
+    Template  = "DscNvPCFSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_ATISSDT_INF_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscAtiSsdt.inf"
+	Template  = "DscAtiSsdtSample.inf"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_ATISSDT_ASL_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscAtiSsdt.asl"
+	Template  = "DscAtiSsdtSample.asl"
+End
+
+OUTPUTREGISTER
+	Name  = "TPV_DSC_ATI_ATIF_F21_ELINK_PATH"
+	Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+	Path  = "Build"
+	File  = "DscAtiAtifF21.asl"
+	Template  = "DscAtiAtifF21Sample.asl"
+End
+
+OUTPUTREGISTER
+    Name  = "TPV_DSC_NVS_PATH"
+    Help  = "Oem can clone this OUTPUTREGISTER and replace the Template to their ASL code for meeting their H/w design."
+    Path  = "Build"
+    File  = "DscTpvNvs.asl"
+    Template  = "../TpvNvs.asl"
+End
+
+INFComponent
+	Name  = "DscNvSsdt"
+	File  = "../../../../Build/DscNvSsdt.inf"
+	Package  = "AmiChipsetModulePkg"
+	ModuleTypes  = "USER_DEFINED"
+End
+
+INFComponent
+    Name  = "DscNvSsdt1"
+    File  = "../../../../Build/DscNvSsdt1.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "USER_DEFINED"
+End
+
+INFComponent
+    Name  = "DscAtiSsdt"
+    File  = "../../../../Build/DscAtiSsdt.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes="USER_DEFINED"
+End

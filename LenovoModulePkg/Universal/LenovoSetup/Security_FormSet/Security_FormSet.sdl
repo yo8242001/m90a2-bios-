@@ -1,0 +1,414 @@
+PATH
+    Name  = "Lenovo_Security_DIR"
+End
+
+#Y: The Load Optimal Defaults/F9 opration will load the defaut value of this item
+#N: The Load Optimal Defaults/F9 opration won't change the setting of this item.
+#Note: 1. F9 is a hot key for Load Optimal Defaults. Follow the same rule for the behavior of  F9 / Sr F9 cmd / WMI load default / Clr_CMOS & BBR/ Flash BIOS (user mode) 
+#         2. Please refer to the comments column for detail porting note for each item.
+#         3. To meet Manufature's requirement, If MFGDone is not set, flash BIOS (without /sp for non pldm system or with /clrmfg for pldm system) will keep the BIOS ROM file default valule.(Not in F9 control range)
+#         4. See tne table E-2 for more detail about F9 operation.
+TOKEN
+    Name  = "LEM_F9_WONT_CHANGE_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "Lenovo BIOS Setup Layout, Column F9, 0 - Y, 1 - N"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_PASSWORD_ENCRYPTION_ALGORITHM"
+    Value  = "0"
+    Help  = "default value of select Password Encryption Algorithm"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - SHA256, 1 - SM3"
+End
+
+TOKEN
+    Name  = "DEFAULT_DEVICE_GUARD_ENABLE"
+    Value  = "0"
+    Help  = "SETUP_DATA.LEMDeviceGuard Default Value; Don't modify this value!!!"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_CREDENTIAL_GUARD_ENABLE"
+    Value  = "0"
+    Help  = "SETUP_DATA.LEMCredentialGuard Default Value; Don't modify this value!!!"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_CUSTOM_PASSWORD_MODE"
+    Value  = "0"
+    Help  = "default value of Custom Password Mode"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disable, 1 - Enable"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_MAX_ADMIN_PASSWORD_ATTEMPTS"
+    Value  = "3"
+    Help  = "default times of maximum administrator password attempt "
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Hundred, 1 - One , 2 - Unlimited , 3 - Three"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_PASSWORD_CHANGE_TIME"
+    Value  = "0"
+    Help  = "default value of password Change effective time  "
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - After reboot, 1 - Immediately"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_MINIMUM_PASSWORD_LENGTH"
+    Value  = "0"
+    Help  = "default value of set password minimum password length "
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled , 4 - four characters , 5 - five characters , 6 - six characters , 7 - seven characters , 8 - eight characters , 9 - nine characters , 10 - ten characters , 11 - eleven characters , 12 - twelve characters"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_SET_STRONG_PASSWORD"
+    Value  = "0"
+    Help  = "default value of set strong password  "
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled , 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_PHYSICAL_PRESENCE_RESET_SVP"
+    Value  = "1"
+    Help  = "default value of allow the hardware jumper to clear the Supervisor Password "
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled , 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_SECURE_ROLLBACK_PREVENTION"
+    Value  = "1"
+    Help  = "default value of secure roll back prevention "
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled , 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_BIOS_FLASH_CHECK_ADMIN_PASSWORD"
+    Value  = "0"
+    Help  = "default value of require administrator password when flashing BIOS"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled , 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_WINDOWS_UEFI_FIRMWARE_UPDATE"
+    Value  = "1"
+    Help  = "default value of windows UEFI firmware update"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - disabled , 1 - enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_REQ_POP_SYSBOOT"
+    Value  = "1"
+    Help  = "default value of require POP on system boot"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - no, 1 - yes"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_REQ_POP_REBOOT"
+    Value  = "0"
+    Help  = "default value of require POP on system reboot"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - no, 1 - yes"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_POP_CHANGEABLE_BY_USER"
+    Value  = "1"
+    Help  = "default value of POP changeable by user"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - no, 1 - yes"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_REQ_PAP_BEFORE_POPUP"
+    Value  = "0"
+    Help  = "default value of require BIOS password at boot device list interface"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - no, 1 - yes"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_SMART_USB_PROTECTION"
+    Value  = "0"
+    Help  = "default value of smart USB protection"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Read only ,2 - Access denied"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_PCDOCTOR_FUNCTION"
+    Value  = "1"
+    Help  = "default value of diagnose PC firmware"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_SETUP_LOAD_DEFAULT"
+    Value  = "0"
+    Help  = "default value of setup load default"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_E_LOKER"
+    Value  = "0"
+    Help  = "default value of set electronic lock"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_COVER_TAMPER_DETECTED"
+    Value  = "0"
+    Help  = "default value of cover tamper detected"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_CONFIG_CHANGE_DETECT"
+    Value  = "0"
+    Help  = "default value of configuration change detection"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_PASSWORD_COUNT_EXCEEDED_ERROR"
+    Value  = "1"
+    Help  = "default value of password count exceeded error"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_LENOVE_SERVICE_ENGINE"
+    Value  = "1"
+    Help  = "default value of Lenovo service engine"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled, 2 - Permanently Disabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_REQ_HDP_ON_SYSBOOT"
+    Value  = "1"
+    Help  = "default value of require HDP on system boot"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - NO, 1 - Auto"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_LENOVO_SECURE_WIPE"
+    Value  = "1"
+    Help  = "default value of Lenovo Secure Wipe"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_FP_SETTING"
+    Value  = "1"
+    Help  = "default value of select whether to enable the fingerprint reader function for entering BIOS passwords."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_FP_CLEAR"
+    Value  = "0"
+    Help  = "default value of erase fingerprint data."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_NOL_SETTING"
+    Value  = "0"
+    Help  = "default value of Network Offline Locker"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_FACTORY_KEY_PROVISION1"
+    Value  = "1"
+    Help  = "default value of factory key provision"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_FACTORY_KEY_PROVISION2"
+    Value  = "0"
+    Help  = "default value of factory key provision"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_COMPUTRACE_SET"
+    Value  = "1"
+    Help  = "default value of factory key provision"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled, 2 - Permanently Disabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_ACCESS_SECURITY_SETTINGS"
+    Value  = "0"
+    Help  = "default value of access security settings"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_ACCESS_SMP"
+    Value  = "0"
+    Help  = "default value of access SMP"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+
+#EIP605467 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0407.>>++
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_SECURE_CORE_PC_LEVEL3"
+    Value  = "0"
+    Help  = "default value of secure core pc level3"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disabled, 1 - Enabled"
+End
+#EIP605467 [USI][Lenovo-AIO][M90a-2]LEM/ESA/Innovation Minimum Patch List - 0407.>>++
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/Security_FormSet.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/HardDiskPassword.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1"
+End
+
+#// EIP567553 Security Page Setup Layout >> ++
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/PasswordPolicy.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+#// EIP567553 Security Page Setup Layout << ++
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/LEMSecureBoot.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "Lem_SecureBoot_CallBack_Support" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/SecurityEraseHDDData.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "HdpEraseUnit_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/FingerprintSetup.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "FINGER_PRINT_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/ComputraceAction.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "Computrace_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/SystemEventLog.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "ErrorLogSubFunction_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/NetworkOfflineLockerSetup.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "NETWORK_OFFLINE_LOCKER_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/Security_FormSet.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/SystemManagementPasswordSetup.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Security_DIR)/Computrace2Action.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "ExtendedComputrace_Support" "=" "1" #EIP604618+
+End

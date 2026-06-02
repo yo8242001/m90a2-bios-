@@ -1,0 +1,151 @@
+####
+#{11,22,33,44}  input:11->22    output:33->44
+####
+
+TOKEN
+	Name  = "ITEEcSecureFlash_SUPPORT"
+	Value  = "0"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+    TargetH = Yes
+	Master = Yes
+#    Token = "IT8733_SUPPORT" "=" "1" 
+	Help  = "Main switch to enable ITEEcSecureFlash support in Project"
+End
+
+PATH
+    Name  = "ITE_EC_SECURE_FLASH_DIR"
+End
+
+TOKEN
+    Name  = "CONFIG_INDEX"
+    Value  = "0x2E"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "CONFIG_DATA"
+    Value  = "0x2F"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LDN_PMC1"
+    Value  = "0x11"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "LDN_PMC2"
+    Value  = "0x12"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PMC1_BASE1_ADDRESS"
+    Value  = "0x62"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "PMC2_BASE1_ADDRESS"
+    Value  = "0x68"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EC_SF_DATA_PORT"
+    Value  = "0x68"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "EC_SF_CMD_STS_PORT"
+    Value  = "0x6c"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_SetEphemeralAuthorizationValue"
+    Value  = "0x88"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_OpenProtectedSession"
+    Value  = "0x89"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_CloseProtectedSession"
+    Value  = "0x8a"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ECCMD_GetSecurityVersionNumber"
+    Value  = "0x8b"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+ELINK
+    Name  = "$(ITE_EC_SECURE_FLASH_DIR)/IteEcSecureFlash.h"
+    Parent  = "OFBD_FUNC_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ITE_EC_SECURE_FLASH_DIR)/ECIO.C"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ITE_EC_SECURE_FLASH_DIR)/EcProgram.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ITE_EC_SECURE_FLASH_DIR)/IFU.C"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ITE_EC_SECURE_FLASH_DIR)/rsa_dec.h"
+    Parent  = "OFBD_FUNC_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ITE_EC_SECURE_FLASH_DIR)/rsa_dec_lib.c"
+    Parent  = "OFBD_FUNC_SOURCES_FILES"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,48 @@
+TOKEN
+    Name  = "LnvSecureBootLib_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+# - LnvSecureBootNvramLib Start
+
+INFComponent
+    Name  = "LnvSecureBootNvramLib"
+    File  = "LnvSecureBootNvramLib.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoPkg.LnvSecureBootNvramLib"
+    Override  = "AmiModulePkg.NvramDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoPkg.LnvSecureBootNvramLib"
+    Override  = "AmiModulePkg.NvramSmm"
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+# - LnvSecureBootNvramLib End
+
+# - LnvSecureBootSecurityStubLib Start
+
+INFComponent
+    Name  = "LnvSecureBootSecurityStubLib"
+    File  = "LnvSecureBootSecurityStubLib.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoPkg.LnvSecureBootSecurityStubLib"
+    Override  = "MdeModulePkg.SecurityStubDxe"
+End
+
+# - LnvSecureBootSecurityStubLib End
+
+

@@ -1,0 +1,61 @@
+TOKEN
+	Name  = "LEMDiskRelatedProtocol_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMDiskRelatedProtocol support in Project"
+End
+
+PATH
+    Name  = "LEM_DISK_RELATED_PROTOCOL_PATH"
+End
+
+INFComponent
+    Name  = "LEMDiskRelatedProtocolNull"
+    File  = "LEMDiskRelatedProtocolNull.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+ELINK
+	Name  = "LEMDiskRelatedProtocolInitialize,"
+	Parent  = "LEMHddSecurityEndProtocolHooKList"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMDiskRelatedProtocol"
+    File  = "LEMDiskRelatedProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+	Class  = "LEMDiskRelatedProtocol"
+	Instance  = "LenovoModulePkg.LEMDiskRelatedProtocol"
+	Arch  = "X64"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.LEMDiskRelatedProtocol"
+    Override  = "LenovoModulePkg.LEMHddSecurityEndProtocolHook"
+End
+
+###############################################################
+
+INFComponent
+    Name  = "ThirdPartyNvme"
+    File  = "ThirdPartyNvme.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+###############################################################
+ELINK
+    Name  = "gEfiLEMDiskRelated2ProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End

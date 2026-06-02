@@ -1,0 +1,59 @@
+TOKEN
+    Name  = "LEMBSPLib_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling LEMBSPLib support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "LEMBSPLib_DIR"
+End
+
+MODULE
+    Help  = "Includes LEMBSPLib.mak to Project"
+    File  = "LEMBSPLib.mak"
+End
+
+#ELINK
+#    Name  = "CheckInDefaultConfigMode,"
+#    Parent  = "IsDefaultConfigMode"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "CheckUsbPortStateFuncList"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMBSPLib"
+    File  = "LEMBSPLib.inf"
+    Package  = "LenovoPkg"
+#    ModuleTypes  = "BASE"
+End
+
+INFComponent
+    Name  = "LEMBSPPEILib"
+    File  = "LEMBSPPEILib.inf"
+    Package  = "LenovoPkg"
+#    ModuleTypes  = "BASE"
+End
+
+LibraryMapping 
+    Class  = "LEMBSPLib"
+    Instance  = "LenovoPkg.LEMBSPLib"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SAL_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"        
+End
+
+LibraryMapping 
+    Class  = "LEMBSPLib"
+    Instance  = "LenovoPkg.LEMBSPPEILib"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoPkg.LEMBSPPEILib"
+    Override  = "AmiModulePkg.NvramPei"
+End

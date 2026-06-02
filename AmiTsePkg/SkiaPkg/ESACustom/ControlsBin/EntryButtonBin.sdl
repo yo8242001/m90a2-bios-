@@ -1,0 +1,46 @@
+TOKEN
+	Name  = "EntryButtonBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling EntryButtonBin_SUPPORT in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "EntryButton"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "ENTRY_BUTTON_DIR"
+End
+
+ELINK
+    Name  = "$(ENTRY_BUTTON_DIR)/EntryButtonDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_ENTRY_BUTTON, CreateCEntryButtonWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ENTRY_BUTTON_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_ENTRY_BUTTON"
+    Value  = "ESA_CUSTOM_CONTROL_21"
+    TokenType = Expression
+    TargetH = Yes
+End

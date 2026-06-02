@@ -1,0 +1,90 @@
+TOKEN
+    Name  = "TBT_COMMON_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable TBT common setting in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "====== Used to reduce TbtSetup.hfr override when Discrete_TBT_SUPPORT = 0 ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "DEFAULT_DTBT_HOST_0_ENABLE"
+    Value  = "0"
+    Help  = "Used to reduce TbtSetup.hfr override when Discrete_TBT_SUPPORT = 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_DTBT_HOST_1_ENABLE"
+    Value  = "0"
+    Help  = "Used to reduce TbtSetup.hfr override when Discrete_TBT_SUPPORT = 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_FROM_THUNDERBOLT_USB_SUPPORT"
+    Value  = "0"
+    Help  = "Used to reduce TbtSetup.hfr override when Discrete_TBT_SUPPORT = 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_TITAN_RIDGE_WA_ENABLE"
+    Value  = "0"
+    Help  = "Used to reduce TbtSetup.hfr override when Discrete_TBT_SUPPORT = 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "DEFAULT_BOOT_FROM_THUNDERBOLT_SUPPORT"
+    Value  = "0"
+    Help  = "Used to reduce TbtSetup.hfr override when Discrete_TBT_SUPPORT = 0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+    Lock = Yes
+End
+
+TOKEN
+    Name  = "====== Chipset PCIE Resource Configuration ======"
+    TokenType = Expression
+End
+
+TOKEN
+    Name  = "TBT_HOST_UPSTREAM_TEMP_BUS"
+    Value  = "0x3F"
+    Help  = "Thunderbolt Host Temp bus during DXE & PEI"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdTbtTempBusNumber"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "UINT8"
+    Value  = "$(TBT_HOST_UPSTREAM_TEMP_BUS)"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End

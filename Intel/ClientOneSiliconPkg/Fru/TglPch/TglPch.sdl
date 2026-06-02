@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "TglPch_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling TglPch RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "=============== PCH Regs Output =============="
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchReservedResources"
+    Path  = "Build"
+    File  = "AmiPchReservedResources.h"
+    Template  = "Include/PchReservedResources.h"
+End
+
+OUTPUTREGISTER
+    Name  = "PchReservedResources"
+    Path  = "Build"
+    File  = "PchReservedResources.h"
+    Template  = "Include/PchReservedResources.h"
+End

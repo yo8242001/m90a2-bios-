@@ -1,0 +1,34 @@
+TOKEN
+    Name = "LNV_LIBRARY_NULL"
+    Help = "NULL instances for library classes for LENOVO. please never add code in this eModule and never modify this eModule\n"
+End
+
+INFComponent
+    Name = "LnvLibraryNull"
+    File = "LibraryNull.inf"
+    Package = "LenovoPkg"
+End
+
+LibraryMapping
+    Class = "LnvHttpBootLib"
+    Instance = "LenovoPkg.LnvLibraryNull"
+    Token = "LnvHttpBootLib_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class = "LnvCapsuleUpdateLib"
+    Instance = "LenovoPkg.LnvLibraryNull"
+    Token = "LnvCapsuleUpdateLib_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class = "FmpDevLockLib"
+    Instance = "LenovoPkg.LnvLibraryNull"
+    Token = "FmpDevLockLib_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class = "LnvDevFwUpdHookLib"
+    Instance = "LenovoPkg.LnvLibraryNull"
+    Token = "LnvDevFwUpdHookLib_SUPPORT" "=" "0"
+End

@@ -1,0 +1,46 @@
+TOKEN
+    Name  = "Intel_TrustedDeviceSetup_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling TrustedDeviceSetup support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "TrustedDeviceSetup"
+    File  = "TrustedDeviceSetup.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+PcdMapping
+    Name  = "PcdConInConnectOnDemand"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdSkipOpalPasswordPrompt"
+    GuidSpace  = "gEfiSecurityPkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "AmiTrustedDeviceSetupExtensionProtocol"
+    Path  = "Build"
+    File  = "AmiTrustedDeviceSetupExtensionProtocol.h"
+    Template  = "TrustedDeviceSetupExtensionProtocol.h"
+End
+
+ELINK
+    Name  = "gTrustedDeviceSetupExtensionProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+

@@ -1,0 +1,26 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiSbMiscWrapperPeiLib
+  FILE_GUID                      = 4d79d3a1-0d09-4a06-b7d3-757e5c8c4526
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiSbMiscWrapperLib|PEIM
+
+[Sources]
+  AmiSbMiscWrapperLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  IoLib
+  PcdLib
+  BaseLib
+  AmiChipsetIoLib
+  HobLib
+  DebugLib
+

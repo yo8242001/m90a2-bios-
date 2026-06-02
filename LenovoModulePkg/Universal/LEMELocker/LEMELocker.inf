@@ -1,0 +1,58 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+
+
+[Defines]
+  INF_VERSION                  = 0x00010005
+  VERSION_STRING               = 1.0
+  BASE_NAME                    = LEMELocker
+  MODULE_TYPE                  = DXE_DRIVER
+  FILE_GUID                    = A27D40FC-EA2B-4f3f-BD17-D5032A79546F
+  ENTRY_POINT                  = LEMELockerEntry
+  PI_SPECIFICATION_VERSION     = 0x0001000A
+
+[Sources]
+  LEMELocker.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+
+[Protocols]
+ 
+[Guids]
+ 
+[Depex.common.DXE_DRIVER]
+  gAmiConInStartedProtocolGuid
+

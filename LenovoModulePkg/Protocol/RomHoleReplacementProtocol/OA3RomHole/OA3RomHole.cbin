@@ -1,0 +1,54 @@
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+
+//*****************************************************************************
+/** @file 
+    This file contains the OA3 Data Structure definition.  This structure
+    is filled out a build time token definitions that give information about the current 
+    BIOS code.
+*/
+
+// Module specific Includes
+#include <Token.h>
+#include <AmiLib.h>
+#include <OA3RomHoleData.h>
+
+
+/// This data structure is completed at build time and stored in a binary file in the ROM image.
+Digital_Marker  OA3RomHoleData = {
+    0xFFFFFFFF,                             //UINT32  Version;
+    0xFFFFFFFF,                             //UINT32  Reserved;
+    0xFFFFFFFF,                             //UINT32  DataType;
+    0xFFFFFFFF,                             //UINT32  DataReserved;
+    0xFFFFFFFF,                             //UINT32  DataLength;
+    {                                       //UINT8   MSDMData[29];
+        0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
+        0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,
+        0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF,0xFF
+    }
+};
+
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

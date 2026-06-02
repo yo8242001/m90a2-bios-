@@ -1,0 +1,689 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**  (C)Copyright 1985-2019, American Megatrends International LLC.     **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+#<AMI_FHDR_START>
+#
+# Name: BuildTimeBackup.sdl
+#
+# Description: SDL file for BuildTimeBackup
+#
+#<AMI_FHDR_END>
+#**********************************************************************
+
+TOKEN
+        Name  = "BOOT_GUARD_BUILD_TIME_BACKUP"
+        Value  = "0"
+        Help  = "Main switch to enable BOOT_GUARD_BUILD_TIME_BACKUP in Project"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+        Master = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BOOT_GUARD_ACM_FILE"
+        Value  = "AmiChipsetModulePkg/FIT/BootGuardACM/ModifyCNLACMSize.bin"
+        TokenType = File
+        TargetFDF = Yes
+        TargetMAK = Yes
+        Token = "BOOT_GUARD_SPECIFICATION_VERSION" "=" "11"
+End
+
+TOKEN
+        Name  = "====== Backup Fv Main Setting ======"
+        TokenType = Expression
+End
+
+TOKEN
+        Name  = "BAK_DXE_SEGMENT_BASE"
+        Help  = "BpmKmGen.exe only support the decimal value"
+        Value  = "$(FV_MAIN_BASE) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_DXE_SEGMENT_SIZE"
+        Help  = "BpmKmGen.exe only support the decimal value"
+        Value  = "$(FV_MAIN_BLOCKS) * $(FLASH_BLOCK_SIZE)"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_NESTED_FV_BASE"
+        Help  = "The base of nested FV in FvMain. The DXE_SEGMENT_SIZE must include the size of FvMain and the size of this FV."
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "====== Backup Fv After Memory Setting ======"
+        TokenType = Expression
+End
+
+TOKEN
+        Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY_SUPPORT_TOPSWAP"
+        Value = "0"
+        Help  = "If enable FV_BB_VERIFY_FV_AFTER_MEMORY and support Top Swap, please enable this Token for support Boot Guard verify Boot when Top Swap. Boot Guard will create two verify hash for FV_BB_AFTER_MEMORY."
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_FV_BB_AFTER_MEMORY_SEGMENT_BASE"
+        Help  = "BpmKmGen.exe only support the decimal value"
+        Value  = "$(FV_BB_AFTER_MEMORY_BACKUP_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_FV_BB_AFTER_MEMORY_SEGMENT_SIZE"
+        Help  = "BpmKmGen.exe only support the decimal value"
+        Value  = "$(FV_BB_AFTER_MEMORY_SIZE)+$(FV_FSP_SIZE)-$(FV_FSP_M_T_SIZE)"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "====== Backup Fv Area Setting ======"
+        TokenType = Expression
+End
+
+TOKEN
+        Name  = "BAK_FV_BB_VERIFY_FV_AREA_START_ADDRESS"
+        Value = "0"
+        Help  = "The FV_AREA Base address."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_FV_BB_VERIFY_FV_AREA_SIZE"
+        Value = "0"
+        Help  = "The FV_AREA Size."
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== Backup IBB Setting ======"
+    TokenType = Expression
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_1_BASE"
+        Help  = "Base address of IBB Segment 1, BpmKmGen.exe only support the decimal value."
+        Value  = "0xFFE00000 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_1_SIZE"
+        Help  = "Size of IBB Segment 1, BpmKmGen.exe only support the decimal value"
+        Value  = "0x100000 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_1_FLAG"
+        Help  = "Flag of IBB Segment 1, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_2_BASE"
+        Help  = "Base address of IBB Segment 2, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_2_SIZE"
+        Help  = "Size of IBB Segment 2, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_2_FLAG"
+        Help  = "Flag of IBB Segment 2, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_3_BASE"
+        Help  = "Base address of IBB Segment 3, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_3_SIZE"
+        Help  = "Size of IBB Segment 3, BpmKmGen.exe only support the decimal value"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_3_FLAG"
+        Help  = "Flag of IBB Segment 3, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_4_BASE"
+        Help  = "Base address of IBB Segment 4, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_4_SIZE"
+        Help  = "Size of IBB Segment 4, BpmKmGen.exe only support the decimal value"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_4_FLAG"
+        Help  = "Flag of IBB Segment 4, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_5_BASE"
+        Help  = "Base address of IBB Segment 5, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_5_SIZE"
+        Help  = "Size of IBB Segment 5, BpmKmGen.exe only support the decimal value"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_5_FLAG"
+        Help  = "Flag of IBB Segment 5, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_6_BASE"
+        Help  = "Base address of IBB Segment 6, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_6_SIZE"
+        Help  = "Size of IBB Segment 6, BpmKmGen.exe only support the decimal value"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_6_FLAG"
+        Help  = "Flag of IBB Segment 6, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_7_BASE"
+        Help  = "Base address of IBB Segment 7, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_7_SIZE"
+        Help  = "Size of IBB Segment 7, BpmKmGen.exe only support the decimal value"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_7_FLAG"
+        Help  = "Flag of IBB Segment 7, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_8_BASE"
+        Help  = "Base address of IBB Segment 8, BpmKmGen.exe only support the decimal value."
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_8_SIZE"
+        Help  = "Size of IBB Segment 8, BpmKmGen.exe only support the decimal value"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENT_8_FLAG"
+        Help  = "Flag of IBB Segment 8, BpmKmGen.exe only support the decimal value. [Bit 0] Segment Type {0: Hashed, 1:Non-Hashed}; [Bit 2:1] Caching Type {0: WP, 1:WB}"
+        Value  = "0 + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENTS_2_to_8"
+        Help  = "Token value of IBB Segments form 2 ~ 8"
+        Value  = "$(BAK_BPM_IBB_SEGMENT_2_BASE) $(BAK_BPM_IBB_SEGMENT_2_SIZE) $(BAK_BPM_IBB_SEGMENT_3_BASE) $(BAK_BPM_IBB_SEGMENT_3_BASE) $(BAK_BPM_IBB_SEGMENT_4_BASE) $(BAK_BPM_IBB_SEGMENT_4_SIZE) $(BAK_BPM_IBB_SEGMENT_5_BASE) $(BAK_BPM_IBB_SEGMENT_5_SIZE) $(BAK_BPM_IBB_SEGMENT_6_BASE) $(BAK_BPM_IBB_SEGMENT_6_SIZE) $(BAK_BPM_IBB_SEGMENT_7_BASE) $(BAK_BPM_IBB_SEGMENT_7_SIZE) $(BAK_BPM_IBB_SEGMENT_8_BASE) $(BAK_BPM_IBB_SEGMENT_8_SIZE)"
+        TokenType = Expression
+        TargetMAK = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENTS_SIZE"
+        Help  = "Token size of hashed IBB Segments"
+        Value  = "$(BAK_BPM_IBB_SEGMENT_1_SIZE)+$(BAK_BPM_IBB_SEGMENT_2_SIZE)+$(BAK_BPM_IBB_SEGMENT_3_BASE)+$(BAK_BPM_IBB_SEGMENT_4_SIZE)+$(BAK_BPM_IBB_SEGMENT_5_SIZE)+$(BAK_BPM_IBB_SEGMENT_6_SIZE)+$(BAK_BPM_IBB_SEGMENT_7_SIZE)+$(BAK_BPM_IBB_SEGMENT_8_SIZE)"
+        TokenType = Integer
+        TargetMAK = Yes
+End
+
+TOKEN
+        Name  = "BAK_BPM_IBB_SEGMENTS_FLAG_1_to_8"
+        Help  = "Token value of IBB Segments Flags form 1 ~ 8"
+        Value  = "$(BAK_BPM_IBB_SEGMENT_1_FLAG) $(BAK_BPM_IBB_SEGMENT_2_FLAG) $(BAK_BPM_IBB_SEGMENT_3_FLAG) $(BAK_BPM_IBB_SEGMENT_4_FLAG) $(BAK_BPM_IBB_SEGMENT_5_FLAG) $(BAK_BPM_IBB_SEGMENT_6_FLAG) $(BAK_BPM_IBB_SEGMENT_7_FLAG) $(BAK_BPM_IBB_SEGMENT_8_FLAG)"
+        TokenType = Expression
+        TargetMAK = Yes
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "SUPPORT_BUILD_TIME_FV_BB_OFFSET"
+        Value  = "0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FIT_FV_BB_BACKUP_SUPPORT_TOPSWAP"
+        Value  = "1"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_BootGuardSaveTokenValue1_PartA"
+        Value  = "$(BPM_IBB_MCHBAR) $(BPM_VTD_BAR) $(BAK_BPM_IBB_SEGMENT_1_BASE) $(BAK_BPM_IBB_SEGMENT_1_SIZE) $(BPM_PBET) $(BIOS_STARTING_ADDRESS) $(KM_KEY_MANIFEST_ID) $(BOOT_GUARD_ACMSVN) $(BPM_NEM_DATA_STACK_SIZE) $(BOOT_GUARD_BPMSVN) $(BOOT_GUARD_KMSVN) $(BPM_IBB_VARIOUS_FLAGS) $(BOOT_GUARD_SIGNING_SERVER_TIMEOUT) $(FIT_ACM_GUID) $(FIT_MICROCODE_GUID) $(FIT_TABLE_GUID) $(HASH_KM_WITH_EXP) $(BAK_DXE_SEGMENT_BASE) $(BAK_DXE_SEGMENT_SIZE) $(BAK_FV_BB_AFTER_MEMORY_SEGMENT_BASE) $(BAK_FV_BB_AFTER_MEMORY_SEGMENT_SIZE) $(FV_AFTER_MEMORY_BACKUP_ADDRESS) $(SUPPORT_BUILD_TIME_FV_BB_OFFSET) $(BOOT_GUARD_SPECIFICATION_VERSION)"
+        Help  = "Support the decimal value"
+        TokenType = Expression
+        TargetMAK = Yes
+End
+
+TOKEN
+        Name  = "BAK_BootGuardSaveTokenValue1_PartB"
+        Value  = "$(TXT_CONTROL_FLAG) $(FV_BB_VERIFY_FV_AFTER_MEMORY_METHOD) $(RESERVE_BPM_BIN_SIZE) $(RESERVE_KM_BIN_SIZE) $(TXT_PWR_DOWN_INTERVAL) $(TXT_PTT_CMOS_OFFSET_0) $(TXT_PTT_CMOS_OFFSET_1) $(TXT_ACPI_BASE_OFFSET) $(TXT_PWRM_BASE_OFFSET) $(HASH_AREA_USED) $(BAK_NESTED_FV_BASE)"
+        Help  = "Support the decimal value"
+        TokenType = Expression
+        TargetMAK = Yes
+End
+
+TOKEN
+        Name  = "BAK_BootGuardSaveTokenValue2"
+        Value  = "$(HASH_ALGORITHM) $(SIGN_ALGORITHM) $(BAK_FV_BB_VERIFY_FV_AREA_START_ADDRESS) $(BAK_FV_BB_VERIFY_FV_AREA_SIZE) $(BPM_PFR_SETTING)"
+        Help  = "Support the decimal value"
+        TokenType = Expression
+        TargetMAK = Yes
+End
+
+TOKEN
+        Name = "RESERVE_BPM_BIN_SIZE"
+        Value = "0x500"
+        Help = "Size of the ReserveBpmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+End
+
+FFS_FILE
+        Name  = "AnCACM"
+        FD_AREA  = "FV_DATA"
+        FILE_Stmt  = "AmiChipsetModulePkg/FIT/BuildTimeBackup/Boot_Guard_ACM_FdfFileStatement.txt"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+        Name  = "AnCACMBackup"
+        FD_AREA  = "FV_DATA_BACKUP"
+        FILE_Stmt  = "AmiChipsetModulePkg/FIT/BuildTimeBackup/Boot_Guard_ACM_FdfFileStatement.txt"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"
+        
+End
+
+FFS_FILE
+        Name = "ReserveBpmTable"
+        FD_AREA = "FV_DATA"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/BpmTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"      
+End
+
+FFS_FILE
+        Name = "ReserveKmTable"
+        FD_AREA = "FV_DATA"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/KmTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"        
+End
+
+FFS_FILE
+        Name = "ReserveBpmTableBackup"
+        FD_AREA = "FV_DATA_BACKUP"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/BpmTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"      
+End
+
+FFS_FILE
+        Name = "ReserveKmTableBackup"
+        FD_AREA = "FV_DATA_BACKUP"
+        FILE_Stmt = "AmiChipsetModulePkg/FIT/ReserveBinary/KmTableFdfFileStatement.txt"
+        Rule_Override  = "UncompressedNoChecksum"
+        Token = "INTEL_BOOT_GUARD_SUPPORT" "=" "1"        
+End
+
+TOKEN
+        Name  = "FV_FIT_SEARCH"
+        Help  = "The offset of FV where the FIT locate"
+        Value  = "$(FV_DATA_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_FIT_ADDR_UPDATE"
+        Help  = "The offset of FV where the FIT address will be updated(0x40)"
+        Value  = "$(FV_BB_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_UCODE_SEARCH"
+        Help  = "The offset of FV where the MicroCode locate"
+        Value  = "$(FV_DATA_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_ACM_SEARCH"
+        Help  = "The offset of FV where the ACM locate"
+        Value  = "$(FV_DATA_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_BPMKM_SEARCH"
+        Help  = "The offset of FV where the BPM&KM locate"
+        Value  = "$(FV_DATA_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_BAK_FIT_SEARCH"
+        Help  = "The offset of backup FV where the FIT locate"
+        Value  = "$(FV_DATA_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_BAK_FIT_ADDR_UPDATE"
+        Help  = "The offset of backup FV where the FIT address will be updated(0x40)"
+        Value  = "$(FV_BB_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_BAK_UCODE_SEARCH"
+        Help  = "The offset of backup FV where the MicroCode locate"
+        Value  = "$(FV_DATA_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_BAK_ACM_SEARCH"
+        Help  = "The offset of backup FV where the ACM locate"
+        Value  = "$(FV_DATA_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "FV_BAK_BPMKM_SEARCH"
+        Help  = "The offset of backup FV where the BPM&KM locate"
+        Value  = "$(FV_DATA_BACKUP_BASE) - $(FLASH_START_ADDRESS) + 0"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+ELINK
+        Name  = "FIT_BAK_INPUT_CMD"
+        InvokeOrder = ReplaceParent
+End
+
+TOKEN
+        Name  = "FIT_BAK_SKIP_UCODE"
+        Value  = "0"
+        Help  = "Switch to skip ucode patch for Bakcup FV"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+ELINK
+        Name  = "-SKIPUCODE"
+        Parent  = "FIT_BAK_INPUT_CMD"
+        InvokeOrder = AfterParent
+        Token = "FIT_BAK_SKIP_UCODE" "=" "1"
+End
+
+ELINK
+        Name  = "-GUIDACM $(FIT_BAK_ACM_GUID)"
+        Parent  = "FIT_BAK_INPUT_CMD"
+        InvokeOrder = AfterParent
+        Token = "FIT_BAK_ACM_GUID" "!=" "0"
+End
+
+TOKEN
+        Name  = "FIT_BAK_ACM_GUID"
+        Value = "$(FIT_ACM_GUID)"
+        Help  = "If you want to skip the area of ACM in FV_BB, input the ACM GUID or enter the '0'."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetFDF = Yes
+        TargetH = Yes
+End
+
+ELINK
+        Name  = "-GUIDFIT $(FIT_BAK_TABLE_GUID)"
+        Parent  = "FIT_BAK_INPUT_CMD"
+        InvokeOrder = AfterParent
+        Token = "FIT_BAK_TABLE_GUID" "!=" "0"
+End
+
+TOKEN
+        Name  = "FIT_BAK_TABLE_GUID"
+        Value = "$(FIT_TABLE_GUID)"
+        Help  = "When TopSwap is Enabled/Supported, FIT table will be included in FV_BB. So we must skip FIT table hash."
+        TokenType = Expression
+        TargetMAK = Yes
+        TargetFDF = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "USE_BAKEUP_FILE_INPUT"
+        Value  = "0"
+        Help  = "0: Search region of Build Time Backup in AmiRom.fd, 1: Search backup region in assigned Backup Rom image"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "BAK_FILE_NAME"
+        Value  = "$(subst /,$(PATH_SLASH),$(OUTPUT_DIRECTORY))$(PATH_SLASH)$(TARGET)_$(TOOL_CHAIN_TAG)$(PATH_SLASH)FV$(PATH_SLASH)AMIROM2.fd"
+        Help  = "Name of the Backup Rom image produced by EDKII build system."
+        TokenType = Expression
+        TargetMAK = Yes
+        Token = "USE_BAKEUP_FILE_INPUT" "=" "1"
+End
+
+TOKEN
+        Name  = "FV_BB_VERIFY_FV_AFTER_MEMORY_METHOD"
+        Value = "1"
+        Help  = "0: Use RSA 2048 or 3072 SHA256 to verify, 1: Use SHA256 to verify"
+        TokenType = Boolean
+        TargetMAK = Yes
+        TargetH = Yes    
+        Token = "USE_BAKEUP_FILE_INPUT" "=" "1"
+End
+
+ELINK
+        Name  = "-BAKBIN $(BAK_FILE_NAME)"
+        Parent  = "BPMKMGEN_INPUT_SBPMKM_CMD"
+        InvokeOrder = AfterParent
+        Token = "USE_BAKEUP_FILE_INPUT" "=" "1"
+End
+
+ELINK
+        Name  = "-BAKBIN $(BAK_FILE_NAME)"
+        Parent  = "BPMKMGEN_INPUT_BPMKMHASH_CMD"
+        InvokeOrder = AfterParent
+        Token = "USE_BAKEUP_FILE_INPUT" "=" "1"
+End
+
+ELINK
+        Name  = "-BAKBIN $(BAK_FILE_NAME)"
+        Parent  = "BPMKMGEN_INPUT_PFVBBAM_CMD"
+        InvokeOrder = AfterParent
+        Token = "USE_BAKEUP_FILE_INPUT" "=" "1"
+End
+
+TOKEN
+        Name = "RESERVE_BPM_BIN_SIZE"
+        Value = "0x500*2"
+        Help = "Size of the ReserveBpmTable.bin"
+        TokenType = Integer
+        TargetMAK = Yes
+        TargetH = Yes 
+        Token = "USE_BAKEUP_FILE_INPUT" "=" "1"
+End
+
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**  (C)Copyright 1985-2019, American Megatrends International LLC.     **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************

@@ -1,0 +1,151 @@
+TOKEN
+    Name  = "OEM_Microcode"
+    Value  = "1" 
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "OEM_MICROCODE_DIR"
+End
+
+TOKEN
+    Name  = "NON_PRODUCTION_MICROCODE"
+    Value  = "1"
+    Help  = "Enable Non-production Microcode"
+    TokenType = Boolean
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+End
+
+TOKEN
+    Name  = "DESKTOP_A067X_ROCKETLAKE"
+    Value  = "0"
+    Help = "Intel(R) RocketLake"
+    TokenType = Boolean
+    Token = "OEM_Microcode" "=" "1"
+End
+
+TOKEN
+    Name  = "DESKTOP_M02A0670_ROCKETLAKE"
+    Value  = "1"
+    Help  = "Intel(R) RocketLake-S A-0 Stepping(A0670)"
+    TokenType = Boolean
+    Token = "NON_PRODUCTION_MICROCODE" "=" "1"
+End
+
+TOKEN
+    Name  = "DESKTOP_M02A0671_ROCKETLAKE"
+    Value  = "1"
+    Help  = "1 - Intel(R) RocketLake-S B-0 Stepping(A0671) with TGL PCH  2 - Intel(R) RocketLake-S B-0 Stepping(A0671) with CML PCH"
+    TokenType = Boolean
+    Token = "NON_PRODUCTION_MICROCODE" "=" "1"
+End
+
+
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M02A0670_0000002A.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) RocketLake-S A-0 Stepping(A0670)"
+    Token = "DESKTOP_M02A0670_ROCKETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M02A0671_00000034.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) RocketLake-S B-0 Stepping(A0671) with TGL PCH "
+    Token = "DESKTOP_M02A0671_ROCKETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "DESKTOP_A065X_COMETLAKE"
+    Value  = "0"
+    Help = "Intel(R) CometLake"
+    TokenType = Boolean
+    Token = "PCD_RESILIENCY_ENABLE" "=" "0"
+    Token = "OEM_Microcode" "=" "1"
+End
+
+
+TOKEN
+    Name  = "DESKTOP_M22A0650_COMETLAKE"
+    Value  = "1"
+    Help  = "Intel(R) CometLake-S62 G-0 Stepping(A0650)"
+    TokenType = Boolean
+    Token = "NON_PRODUCTION_MICROCODE" "=" "1"
+End
+
+TOKEN
+    Name  = "DESKTOP_M22A0651_COMETLAKE"
+    Value  = "1"
+    Help  = "Intel(R) Comet Lake-S102 P-0 Stepping(A0651)"
+    TokenType = Boolean
+    Token = "NON_PRODUCTION_MICROCODE" "=" "1"
+End
+
+TOKEN
+    Name  = "DESKTOP_M22A0653_COMETLAKE"
+    Value  = "1"
+    Help  = "Intel(R) Comet Lake-S62 G-1 Stepping(A0653)"
+    TokenType = Boolean
+    Token = "NON_PRODUCTION_MICROCODE" "=" "1"
+End
+
+TOKEN
+    Name  = "DESKTOP_M22A0654_COMETLAKE"
+    Value  = "1"
+    Help  = "Intel(R) Comet Lake-S102 P-1 Stepping(A0654)"
+    TokenType = Boolean
+    Token = "NON_PRODUCTION_MICROCODE" "=" "1"
+End
+
+TOKEN
+    Name  = "DESKTOP_M22A0655_COMETLAKE"
+    Value  = "1"
+    Help  = "Intel(R) Comet Lake-S102 Q-0 Stepping(A0655)"
+    TokenType = Boolean    
+End
+
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M22A0650_000000BE.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) CometLake-S62 G-0 Stepping(A0650)"
+    Token = "DESKTOP_M22A0650_COMETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M22A0651_000000C2.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) Comet Lake-S102 P-0 Stepping(A0651)"
+    Token = "DESKTOP_M22A0651_COMETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+#Name  = "$(OEM_MICROCODE_DIR)/m22a0653_000000f0.pdb" 
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M22A0653_000000FC.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) Comet Lake-S62 G-1 Stepping(A0653)"
+    Token = "DESKTOP_M22A0653_COMETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M22A0654_000000C6.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) Comet Lake-S102 P-1 Stepping(A0654)"
+    Token = "DESKTOP_M22A0654_COMETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(OEM_MICROCODE_DIR)/M22A0655_000000FC.pdb"
+    Parent  = "MICROCODE_FILES"
+    Help  = "Intel(R) Comet Lake-S102 Q-0 Stepping(A0655)"
+    Token = "DESKTOP_M22A0655_COMETLAKE" "=" "1"
+    InvokeOrder = AfterParent
+End

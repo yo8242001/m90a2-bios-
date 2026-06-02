@@ -1,0 +1,17 @@
+TOKEN
+	Name  = "ShellApp_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable ShellApp support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "ShellApp"
+	File  = "ShellApp.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "UEFI_APPLICATION"
+	Token = "ShellApp_SUPPORT" "=" "1"
+End

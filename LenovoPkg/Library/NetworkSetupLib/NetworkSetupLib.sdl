@@ -1,0 +1,69 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+TOKEN
+    Name = "LEN_NETWORK_SETUP_LIB_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    Help = "Lenovo network seetup library is used to provide the function to control the network page\n"
+    Token = "LEM_NetworkSetup_Support" "=" "1"
+    Master = Yes
+End
+
+INFComponent
+    Name = "LenBaseNetworkSetupLib"
+    File = "NetworkSetupLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+    Help = "Provide the instance used during DXE phase.\n"
+End
+
+LibraryMapping
+    Class = "LenBaseNetworkSetupLib"
+    Instance = "LenovoPkg.LenBaseNetworkSetupLib"
+    ModuleTypes = "DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+ELINK
+    Name = "LenBaseNetworkSetupLib"
+    Parent = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "LenBaseNetworkSetupLib"
+    Parent = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "NetworkSetupInit,"
+    Parent = "ProcessEnterSetup,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name        = "ITEM_CALLBACK(CHIPSET_FORM_SET_CLASS,0,NETWORK_HTTPS_BOOT_KEY,OemHttpsBootCallback),"
+    Parent      = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GigabitLanDependency"
+    Value  = "0"
+    Help  = "Always launch GigabitLan."
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End

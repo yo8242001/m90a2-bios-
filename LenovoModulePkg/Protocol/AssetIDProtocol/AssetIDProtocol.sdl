@@ -1,0 +1,70 @@
+TOKEN
+	Name  = "ASSETID_PROCOTOL_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable AssetID support protocol in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+    Name  = "DO_NOT_USE_AES_ENCRYPTION_SUPPORT"
+    Value  = "0"
+    Help  = "Switch token to debug easier"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+PATH
+	Name  = "ASSETID_PROCOTOL_DIR"
+End  
+
+TOKEN
+    Name  = "LEM_AES_BLOCK_SIZE"
+    Value  = "16"
+    TokenType = Integer
+    TargetH = Yes
+    Help  = "internal usage, DO NOT MODIFY !!!"
+End
+
+INFComponent
+    Name  = "AESEncryptionLib"
+    File  = "AESEncryptionLib.inf"
+    ModuleTypes  = "BASE"
+    Package  = "LenovoModulePkg"
+End  
+       
+INFComponent
+    Name  = "AssetIDSimulationLib"
+    File  = "AssetIDSimulationLib.inf"
+    ModuleTypes  = "BASE"
+    Package  = "LenovoModulePkg"
+End   
+
+INFComponent
+    Name  = "AssetIDDxeProtocol"
+    File  = "AssetIDDxeProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "AssetIDSmmProtocol"
+    File  = "AssetIDSmmProtocol.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping 
+    Class  = "AESEncryptionLib"
+    Instance  = "LenovoModulePkg.AESEncryptionLib"
+End
+
+LibraryMapping 
+    Class  = "AssetIDSimulationLib"
+    Instance  = "LenovoModulePkg.AssetIDSimulationLib"
+End
+
+
+
+

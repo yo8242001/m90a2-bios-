@@ -1,0 +1,17 @@
+TOKEN
+	Name  = "OemPei_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemPei support in Project"
+	TokenType = Boolean
+	Master = Yes
+#	Token = "DEBUG_MODE" "=" "0"
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "OemPei"
+    File  = "OemPei.inf"
+    Package  = "OemPkg"
+    ModuleTypes  = "PEIM"
+    Token = "OemPei_SUPPORT" "=" "1"
+End

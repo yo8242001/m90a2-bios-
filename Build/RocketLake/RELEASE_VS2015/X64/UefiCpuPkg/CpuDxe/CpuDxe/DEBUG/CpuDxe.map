@@ -1,0 +1,643 @@
+ CpuDxe
+
+ Timestamp is 69fc3050 (Thu May  7 14:25:20 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000e14H .text                   CODE
+ 0001:00000e14 00008c84H .text$mn                CODE
+ 0002:00000000 00000006H .rodata                 CODE
+ 0003:00000000 000002f0H .data                   DATA
+ 0003:000002f0 00000c30H .rdata                  DATA
+ 0003:00000f20 0000010cH .bss                    DATA
+ 0003:0000102c 000000a0H .rdata$zzzdbg           DATA
+ 0004:00000000 00000504H .pdata                  DATA
+ 0005:00000000 000004f0H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       SetCodeSelector            00000000000002c0     CpuDxe:CpuAsm.obj
+ 0001:0000001c       SetDataSelectors           00000000000002dc     CpuDxe:CpuAsm.obj
+ 0001:00000030       CpuSleep                   00000000000002f0     BaseCpuLib:CpuSleep.obj
+ 0001:00000040       CpuFlushTlb                0000000000000300     BaseCpuLib:CpuFlushTlb.obj
+ 0001:00000050       InternalMemCopyMem         0000000000000310     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000090       InternalMemZeroMem         0000000000000350     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:000000b0       InternalMemSetMem          0000000000000370     BaseMemoryLibRepStr:SetMem.obj
+ 0001:000000d0       InternalMemSetMem64        0000000000000390     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000f0       InternalMemSetMem32        00000000000003b0     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:00000110       AsmReadCr0                 00000000000003d0     BaseLib:ReadCr0.obj
+ 0001:00000120       EnableInterrupts           00000000000003e0     BaseLib:EnableInterrupts.obj
+ 0001:00000130       AsmWbinvd                  00000000000003f0     BaseLib:Wbinvd.obj
+ 0001:00000140       AsmInvd                    0000000000000400     BaseLib:Invd.obj
+ 0001:00000150       AsmReadTsc                 0000000000000410     BaseLib:ReadTsc.obj
+ 0001:00000160       AsmCpuid                   0000000000000420     BaseLib:CpuId.obj
+ 0001:00000190       DisableInterrupts          0000000000000450     BaseLib:DisableInterrupts.obj
+ 0001:000001a0       AsmReadCr4                 0000000000000460     BaseLib:ReadCr4.obj
+ 0001:000001b0       AsmReadCr3                 0000000000000470     BaseLib:ReadCr3.obj
+ 0001:000001c0       AsmWriteCr0                0000000000000480     BaseLib:WriteCr0.obj
+ 0001:000001d0       AsmReadCr2                 0000000000000490     BaseLib:ReadCr2.obj
+ 0001:000001e0       InternalX86WriteGdtr       00000000000004a0     BaseLib:WriteGdtr.obj
+ 0001:000001f0       InternalX86ReadGdtr        00000000000004b0     BaseLib:ReadGdtr.obj
+ 0001:00000200       InternalX86ReadIdtr        00000000000004c0     BaseLib:ReadIdtr.obj
+ 0001:00000210       InitializeFloatingPointUnits 00000000000004d0     BaseUefiCpuLib:InitializeFpu.obj
+ 0001:00000441       CommonInterruptEntry       0000000000000701     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000610       AsmGetTemplateAddressMap   00000000000008d0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000074e       AsmVectorNumFixup          0000000000000a0e     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000760       RendezvousFunnelProc       0000000000000a20     DxeMpInitLib:MpFuncs.obj
+ 0001:000009d4       SwitchToRealProc           0000000000000c94     DxeMpInitLib:MpFuncs.obj
+ 0001:00000a6c       AsmRelocateApLoop          0000000000000d2c     DxeMpInitLib:MpFuncs.obj
+ 0001:00000b66       AsmGetAddressMap           0000000000000e26     DxeMpInitLib:MpFuncs.obj
+ 0001:00000bc4       AsmExchangeRole            0000000000000e84     DxeMpInitLib:MpFuncs.obj
+ 0001:00000c40       CpuPause                   0000000000000f00     BaseLib:CpuPause.obj
+ 0001:00000c50       AsmCpuidEx                 0000000000000f10     BaseLib:CpuIdEx.obj
+ 0001:00000c80       AsmEnableCache             0000000000000f40     BaseLib:EnableCache.obj
+ 0001:00000ca0       AsmDisableCache            0000000000000f60     BaseLib:DisableCache.obj
+ 0001:00000cc0       AsmWriteCr4                0000000000000f80     BaseLib:WriteCr4.obj
+ 0001:00000cd0       AsmWriteTr                 0000000000000f90     BaseLib:WriteTr.obj
+ 0001:00000ce0       AsmReadCs                  0000000000000fa0     BaseLib:ReadCs.obj
+ 0001:00000cf0       AsmReadDs                  0000000000000fb0     BaseLib:ReadDs.obj
+ 0001:00000d00       AsmMonitor                 0000000000000fc0     BaseLib:Monitor.obj
+ 0001:00000d10       AsmWriteDr2                0000000000000fd0     BaseLib:WriteDr2.obj
+ 0001:00000d20       AsmWriteDr3                0000000000000fe0     BaseLib:WriteDr3.obj
+ 0001:00000d30       AsmWriteDr1                0000000000000ff0     BaseLib:WriteDr1.obj
+ 0001:00000d40       AsmReadDr2                 0000000000001000     BaseLib:ReadDr2.obj
+ 0001:00000d50       AsmWriteDr7                0000000000001010     BaseLib:WriteDr7.obj
+ 0001:00000d60       AsmReadTr                  0000000000001020     BaseLib:ReadTr.obj
+ 0001:00000d70       AsmWriteCr3                0000000000001030     BaseLib:WriteCr3.obj
+ 0001:00000d80       AsmReadDr0                 0000000000001040     BaseLib:ReadDr0.obj
+ 0001:00000d90       AsmWriteDr0                0000000000001050     BaseLib:WriteDr0.obj
+ 0001:00000da0       AsmReadDr7                 0000000000001060     BaseLib:ReadDr7.obj
+ 0001:00000db0       AsmReadDr6                 0000000000001070     BaseLib:ReadDr6.obj
+ 0001:00000dc0       AsmMwait                   0000000000001080     BaseLib:Mwait.obj
+ 0001:00000dd0       AsmWriteDr6                0000000000001090     BaseLib:WriteDr6.obj
+ 0001:00000de0       AsmReadDr1                 00000000000010a0     BaseLib:ReadDr1.obj
+ 0001:00000df0       AsmReadDr3                 00000000000010b0     BaseLib:ReadDr3.obj
+ 0001:00000e00       InternalX86WriteIdtr       00000000000010c0     BaseLib:WriteIdtr.obj
+ 0001:00000e10       AsmReadEflags              00000000000010d0     BaseLib:ReadEflags.obj
+ 0001:00000e14       _ModuleEntryPoint          00000000000010d4 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000e30       ProcessLibraryConstructorList 00000000000010f0 f   CpuDxe:AutoGen.obj
+ 0001:00000f00       CpuFlushCpuDataCache       00000000000011c0 f   CpuDxe:CpuDxe.obj
+ 0001:00000f30       CpuEnableInterrupt         00000000000011f0 f   CpuDxe:CpuDxe.obj
+ 0001:00000f48       CpuDisableInterrupt        0000000000001208 f   CpuDxe:CpuDxe.obj
+ 0001:00000f60       CpuGetInterruptState       0000000000001220 f   CpuDxe:CpuDxe.obj
+ 0001:00000f7c       CpuInit                    000000000000123c f   CpuDxe:CpuDxe.obj
+ 0001:00000f88       CpuRegisterInterruptHandler 0000000000001248 f   CpuDxe:CpuDxe.obj
+ 0001:00000f94       CpuGetTimerValue           0000000000001254 f   CpuDxe:CpuDxe.obj
+ 0001:00001018       SetMtrrsFromBuffer         00000000000012d8 f   CpuDxe:CpuDxe.obj
+ 0001:00001020       CpuSetMemoryAttributes     00000000000012e0 f   CpuDxe:CpuDxe.obj
+ 0001:00001198       GetMemorySpaceAttributeFromMtrrType 0000000000001458 f   CpuDxe:CpuDxe.obj
+ 0001:000011d4       SetGcdMemorySpaceAttributes 0000000000001494 f   CpuDxe:CpuDxe.obj
+ 0001:000012dc       RefreshMemoryAttributesFromMtrr 000000000000159c f   CpuDxe:CpuDxe.obj
+ 0001:00001708       IdleLoopEventCallback      00000000000019c8 f   CpuDxe:CpuDxe.obj
+ 0001:00001710       InitializeCpu              00000000000019d0 f   CpuDxe:CpuDxe.obj
+ 0001:00001ac4       IsInSmm                    0000000000001d84 f   CpuDxe:CpuPageTable.obj
+ 0001:00001b30       GetCurrentPagingContext    0000000000001df0 f   CpuDxe:CpuPageTable.obj
+ 0001:00001c90       GetPageTableEntry          0000000000001f50 f   CpuDxe:CpuPageTable.obj
+ 0001:00001d80       SplitPage                  0000000000002040 f   CpuDxe:CpuPageTable.obj
+ 0001:00001e6c       ConvertMemoryPageAttributes 000000000000212c f   CpuDxe:CpuPageTable.obj
+ 0001:00002190       AssignMemoryPageAttributes 0000000000002450 f   CpuDxe:CpuPageTable.obj
+ 0001:00002200       RefreshGcdMemoryAttributesFromPaging 00000000000024c0 f   CpuDxe:CpuPageTable.obj
+ 0001:00002404       InitializePageTablePool    00000000000026c4 f   CpuDxe:CpuPageTable.obj
+ 0001:000024cc       AllocatePageTableMemory    000000000000278c f   CpuDxe:CpuPageTable.obj
+ 0001:00002520       GetNumberOfProcessors      00000000000027e0 f   CpuDxe:CpuMp.obj
+ 0001:00002544       GetProcessorInfo           0000000000002804 f   CpuDxe:CpuMp.obj
+ 0001:00002558       StartupAllAPs              0000000000002818 f   CpuDxe:CpuMp.obj
+ 0001:0000259c       StartupThisAP              000000000000285c f   CpuDxe:CpuMp.obj
+ 0001:000025d8       SwitchBSP                  0000000000002898 f   CpuDxe:CpuMp.obj
+ 0001:00002674       EnableDisableAP            0000000000002934 f   CpuDxe:CpuMp.obj
+ 0001:0000276c       WhoAmI                     0000000000002a2c f   CpuDxe:CpuMp.obj
+ 0001:00002788       UartInitialize             0000000000002a48 f   BaseSerialPortLib:BaseSerialPortLib.obj
+ 0001:00002844       InternalAllocatePages      0000000000002b04 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00002884       InternalAllocateAlignedPages 0000000000002b44 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00002948       AllocatePool               0000000000002c08 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:0000297c       InternalAllocateZeroPool   0000000000002c3c f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000029c8       InternalReallocatePool     0000000000002c88 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00002a44       EfiGetSystemConfigurationTable 0000000000002d04 f   UefiLib:UefiLib.obj
+ 0001:00002aa4       GetHobList                 0000000000002d64 f   DxeHobLib:HobLib.obj
+ 0001:00002ad4       GetFirstGuidHob            0000000000002d94 f   DxeHobLib:HobLib.obj
+ 0001:00002b20       InternalAcpiDelay          0000000000002de0 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00002b80       MicroSecondDelay           0000000000002e40 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00002bb4       LocalApicBaseAddressMsrSupported 0000000000002e74 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002bf0       GetLocalApicBaseAddress    0000000000002eb0 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002c2c       ReadLocalApicReg           0000000000002eec f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002c64       WriteLocalApicReg          0000000000002f24 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002cac       SendIpi                    0000000000002f6c f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002d58       GetApicMode                0000000000003018 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002d90       SetApicMode                0000000000003050 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002dd8       GetInitialApicId           0000000000003098 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002e64       GetApicId                  0000000000003124 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002ea0       ProgramVirtualWireMode     0000000000003160 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:00002f08       GetProcessorLocationByApicId 00000000000031c8 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:000031c4       GetProcessorLocation2ByApicId 0000000000003484 f   BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0001:0000333c       MtrrLibPreMtrrChange       00000000000035fc f   MtrrLib:MtrrLib.obj
+ 0001:000033b0       MtrrGetVariableMtrrWorker  0000000000003670 f   MtrrLib:MtrrLib.obj
+ 0001:000033f4       MtrrLibGetRawVariableRanges 00000000000036b4 f   MtrrLib:MtrrLib.obj
+ 0001:00003494       MtrrLibInitializeMtrrMask  0000000000003754 f   MtrrLib:MtrrLib.obj
+ 0001:00003518       MtrrGetMemoryAttributeByAddressWorker 00000000000037d8 f   MtrrLib:MtrrLib.obj
+ 0001:00003694       MtrrLibSetMemoryType       0000000000003954 f   MtrrLib:MtrrLib.obj
+ 0001:000038a0       MtrrLibGetNumberOfTypes    0000000000003b60 f   MtrrLib:MtrrLib.obj
+ 0001:00003940       MtrrLibCalculateLeastMtrrs 0000000000003c00 f   MtrrLib:MtrrLib.obj
+ 0001:00003ad8       MtrrLibAppendVariableMtrr  0000000000003d98 f   MtrrLib:MtrrLib.obj
+ 0001:00003b20       MtrrLibCalculateSubtractivePath 0000000000003de0 f   MtrrLib:MtrrLib.obj
+ 0001:00004028       MtrrLibCalculateMtrrs      00000000000042e8 f   MtrrLib:MtrrLib.obj
+ 0001:0000453c       MtrrLibApplyVariableMtrrs  00000000000047fc f   MtrrLib:MtrrLib.obj
+ 0001:00004678       MtrrLibGetCompatibleTypes  0000000000004938 f   MtrrLib:MtrrLib.obj
+ 0001:000046bc       MtrrLibSetMemoryRanges     000000000000497c f   MtrrLib:MtrrLib.obj
+ 0001:00004a08       MtrrSetMemoryAttributesInMtrrSettings 0000000000004cc8 f   MtrrLib:MtrrLib.obj
+ 0001:00005124       MtrrSetMemoryAttributeInMtrrSettings 00000000000053e4 f   MtrrLib:MtrrLib.obj
+ 0001:00005164       MtrrGetAllMtrrs            0000000000005424 f   MtrrLib:MtrrLib.obj
+ 0001:000051dc       MtrrSetAllMtrrs            000000000000549c f   MtrrLib:MtrrLib.obj
+ 0001:000052c0       IsMtrrSupported            0000000000005580 f   MtrrLib:MtrrLib.obj
+ 0001:00005310       CommonExceptionHandler     00000000000055d0 f   DxeCpuExceptionHandlerLib:DxeException.obj
+ 0001:00005320       InitializeCpuInterruptHandlers 00000000000055e0 f   DxeCpuExceptionHandlerLib:DxeException.obj
+ 0001:000054ec       RegisterCpuInterruptHandler 00000000000057ac f   DxeCpuExceptionHandlerLib:DxeException.obj
+ 0001:00005554       DumpCpuContext             0000000000005814 f   DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0001:00005888       CommonExceptionHandlerWorker 0000000000005b48 f   DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0001:00005b34       UpdateIdtTable             0000000000005df4 f   DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0001:00005c2c       InternalPrintMessage       0000000000005eec f   DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0001:00005cb4       InternalReportStatusCode   0000000000005f74 f   DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0001:00005d40       FutureBSPProc              0000000000006000 f   DxeMpInitLib:MpLib.obj
+ 0001:00005d54       SetApState                 0000000000006014 f   DxeMpInitLib:MpLib.obj
+ 0001:00005d88       SaveLocalApicTimerSetting  0000000000006048 f   DxeMpInitLib:MpLib.obj
+ 0001:00005e4c       SaveVolatileRegisters      000000000000610c f   DxeMpInitLib:MpLib.obj
+ 0001:00005ee8       RestoreVolatileRegisters   00000000000061a8 f   DxeMpInitLib:MpLib.obj
+ 0001:00005fb8       ApFuncEnableX2Apic         0000000000006278 f   DxeMpInitLib:MpLib.obj
+ 0001:00005fc0       ApInitializeSync           0000000000006280 f   DxeMpInitLib:MpLib.obj
+ 0001:00005ff4       GetProcessorNumber         00000000000062b4 f   DxeMpInitLib:MpLib.obj
+ 0001:00006050       CollectProcessorCount      0000000000006310 f   DxeMpInitLib:MpLib.obj
+ 0001:00006294       InitializeApData           0000000000006554 f   DxeMpInitLib:MpLib.obj
+ 0001:0000638c       ApWakeupFunction           000000000000664c f   DxeMpInitLib:MpLib.obj
+ 0001:000068c0       FillExchangeInfoData       0000000000006b80 f   DxeMpInitLib:MpLib.obj
+ 0001:00006b14       AllocateResetVector        0000000000006dd4 f   DxeMpInitLib:MpLib.obj
+ 0001:00006c74       WakeUpAP                   0000000000006f34 f   DxeMpInitLib:MpLib.obj
+ 0001:0000703c       CalculateTimeout           00000000000072fc f   DxeMpInitLib:MpLib.obj
+ 0001:000070a4       CheckTimeout               0000000000007364 f   DxeMpInitLib:MpLib.obj
+ 0001:000070f4       TimedWaitForApFinish       00000000000073b4 f   DxeMpInitLib:MpLib.obj
+ 0001:00007174       ResetProcessorToIdleState  0000000000007434 f   DxeMpInitLib:MpLib.obj
+ 0001:000071e8       CheckThisAP                00000000000074a8 f   DxeMpInitLib:MpLib.obj
+ 0001:00007288       CheckAllAPs                0000000000007548 f   DxeMpInitLib:MpLib.obj
+ 0001:0000745c       MpInitLibInitialize        000000000000771c f   DxeMpInitLib:MpLib.obj
+ 0001:000078f4       MpInitLibGetProcessorInfo  0000000000007bb4 f   DxeMpInitLib:MpLib.obj
+ 0001:00007a44       SwitchBSPWorker            0000000000007d04 f   DxeMpInitLib:MpLib.obj
+ 0001:00007c88       MpInitLibGetNumberOfProcessors 0000000000007f48 f   DxeMpInitLib:MpLib.obj
+ 0001:00007d34       StartupAllCPUsWorker       0000000000007ff4 f   DxeMpInitLib:MpLib.obj
+ 0001:00007f5c       CheckAndUpdateApsStatus    000000000000821c f   DxeMpInitLib:DxeMpLib.obj
+ 0001:00008028       CheckApsStatus             00000000000082e8 f   DxeMpInitLib:DxeMpLib.obj
+ 0001:00008040       RelocateApLoop             0000000000008300 f   DxeMpInitLib:DxeMpLib.obj
+ 0001:000080f4       MpInitChangeApLoopCallback 00000000000083b4 f   DxeMpInitLib:DxeMpLib.obj
+ 0001:00008298       InitMpGlobalData           0000000000008558 f   DxeMpInitLib:DxeMpLib.obj
+ 0001:0000848c       MpInitLibStartupThisAP     000000000000874c f   DxeMpInitLib:DxeMpLib.obj
+ 0001:000085e4       MicrocodeDetect            00000000000088a4 f   DxeMpInitLib:Microcode.obj
+ 0001:00008900       IsMicrocodePatchNeedLoad   0000000000008bc0 f   DxeMpInitLib:Microcode.obj
+ 0001:00008a00       ShadowMicrocodePatchByPcd  0000000000008cc0 f   DxeMpInitLib:Microcode.obj
+ 0001:00008bf4       AcquireSpinLock            0000000000008eb4 f   BaseSynchronizationLib:SynchronizationMsc.obj
+ 0001:00008c58       BasePrintLibFillBuffer     0000000000008f18 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00008c8c       BasePrintLibSPrintMarker   0000000000008f4c f   BasePrintLib:PrintLibInternal.obj
+ 0001:00009958       BasePrintLibSPrint         0000000000009c18 f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000997c       GetPiPcdProtocol           0000000000009c3c f   DxePcdLib:DxePcdLib.obj
+ 0001:000099b8       HighBitSet64               0000000000009c78 f   BaseLib:HighBitSet64.obj
+ 0001:000099fc       StrnLenS                   0000000000009cbc f   BaseLib:SafeString.obj
+ 0001:00009a28       AsciiStrnLenS              0000000000009ce8 f   BaseLib:SafeString.obj
+ 0001:00009a4c       StandardSignatureIsAuthenticAMD 0000000000009d0c f   BaseUefiCpuLib:BaseUefiCpuLib.obj
+ 0003:00000000       gEdkiiMicrocodePatchHobGuid 0000000000009d80     CpuDxe:AutoGen.obj
+ 0003:00000010       gEfiMpServiceProtocolGuid  0000000000009d90     CpuDxe:AutoGen.obj
+ 0003:00000020       gUefiCpuPkgTokenSpaceGuid  0000000000009da0     CpuDxe:AutoGen.obj
+ 0003:00000030       gIdleLoopEventGuid         0000000000009db0     CpuDxe:AutoGen.obj
+ 0003:00000040       gEfiStatusCodeRuntimeProtocolGuid 0000000000009dc0     CpuDxe:AutoGen.obj
+ 0003:00000050       gEfiSecPlatformInformation2PpiGuid 0000000000009dd0     CpuDxe:AutoGen.obj
+ 0003:00000060       gEfiSecPlatformInformationPpiGuid 0000000000009de0     CpuDxe:AutoGen.obj
+ 0003:00000070       gAmiLegacyBootProtocolGuid 0000000000009df0     CpuDxe:AutoGen.obj
+ 0003:00000080       gEfiPcdProtocolGuid        0000000000009e00     CpuDxe:AutoGen.obj
+ 0003:00000090       gEfiCpuArchProtocolGuid    0000000000009e10     CpuDxe:AutoGen.obj
+ 0003:000000a0       gEfiMdeModulePkgTokenSpaceGuid 0000000000009e20     CpuDxe:AutoGen.obj
+ 0003:000000b0       gEfiTimerArchProtocolGuid  0000000000009e30     CpuDxe:AutoGen.obj
+ 0003:000000c0       gEfiVectorHandoffTableGuid 0000000000009e40     CpuDxe:AutoGen.obj
+ 0003:000000d0       gEfiHobListGuid            0000000000009e50     CpuDxe:AutoGen.obj
+ 0003:000000e0       gEfiSmmBase2ProtocolGuid   0000000000009e60     CpuDxe:AutoGen.obj
+ 0003:000000f0       gEfiDxeServicesTableGuid   0000000000009e70     CpuDxe:AutoGen.obj
+ 0003:00000100       gEfiCallerIdGuid           0000000000009e80     CpuDxe:AutoGen.obj
+ 0003:00000110       mFixedMtrrTable            0000000000009e90     CpuDxe:CpuDxe.obj
+ 0003:000001a0       gCpu                       0000000000009f20     CpuDxe:CpuDxe.obj
+ 0003:000001f0       mPageAttributeTable        0000000000009f70     CpuDxe:CpuPageTable.obj
+ 0003:00000288       mNumberOfProcessors        000000000000a008     CpuDxe:CpuMp.obj
+ 0003:00000290       mMpServicesTemplate        000000000000a010     CpuDxe:CpuMp.obj
+ 0003:000002c8       mFrequencyHobGuid          000000000000a048     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000002d8       mCpuInitMpLibHobGuid       000000000000a058     DxeMpInitLib:MpLib.obj
+ 0003:000002e8       mStopCheckAllApsStatus     000000000000a068     DxeMpInitLib:DxeMpLib.obj
+ 0003:000002f0       mMtrrLibFixedMtrrTable     000000000000a070     MtrrLib:MtrrLib.obj
+ 0003:00000378       mDoFarReturnFlag           000000000000a0f8     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0003:00000380       ??_C@_0DN@OILJOCCP@?$CB?$CB?$CB?$CB?5X64?5Exception?5Type?5?9?5?$CF02x?$CI?$CF@ 000000000000a100     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000003c0       ??_C@_0BH@GDPLHCJG@ExceptionData?5?9?5?$CF016lx?$AA@ 000000000000a140     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000003d8       ??_C@_0CO@BBEHDOI@?5?5I?3?$CFx?5R?3?$CFx?5U?3?$CFx?5W?3?$CFx?5P?3?$CFx?5PK?3?$CFx@ 000000000000a158     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000408       ??_C@_01EEMJAFIK@?6?$AA@   000000000000a188     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000410       ??_C@_0CO@OABPHBNC@RIP?5?5?9?5?$CF016lx?0?5CS?5?5?9?5?$CF016lx?0?5RFL@ 000000000000a190     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000440       ??_C@_0CL@EBCIBAPN@RAX?5?5?9?5?$CF016lx?0?5RCX?5?9?5?$CF016lx?0?5RDX@ 000000000000a1c0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000470       ??_C@_0CL@NEKHLEEE@RBX?5?5?9?5?$CF016lx?0?5RSP?5?9?5?$CF016lx?0?5RBP@ 000000000000a1f0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000004a0       ??_C@_0BN@KJEBEAEC@RSI?5?5?9?5?$CF016lx?0?5RDI?5?9?5?$CF016lx?6?$AA@ 000000000000a220     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000004c0       ??_C@_0CL@IAICEOHO@R8?5?5?5?9?5?$CF016lx?0?5R9?5?5?9?5?$CF016lx?0?5R10@ 000000000000a240     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000004f0       ??_C@_0CL@JAMCECPD@R11?5?5?9?5?$CF016lx?0?5R12?5?9?5?$CF016lx?0?5R13@ 000000000000a270     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000520       ??_C@_0BN@PKAAKNBO@R14?5?5?9?5?$CF016lx?0?5R15?5?9?5?$CF016lx?6?$AA@ 000000000000a2a0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000540       ??_C@_0CL@DLLIMCBJ@DS?5?5?5?9?5?$CF016lx?0?5ES?5?5?9?5?$CF016lx?0?5FS?5@ 000000000000a2c0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000570       ??_C@_0BN@EICEFBKL@GS?5?5?5?9?5?$CF016lx?0?5SS?5?5?9?5?$CF016lx?6?$AA@ 000000000000a2f0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000590       ??_C@_0CL@DIOBDFLD@CR0?5?5?9?5?$CF016lx?0?5CR2?5?9?5?$CF016lx?0?5CR3@ 000000000000a310     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000005c0       ??_C@_0BN@JAPKHAJM@CR4?5?5?9?5?$CF016lx?0?5CR8?5?9?5?$CF016lx?6?$AA@ 000000000000a340     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000005e0       ??_C@_0CL@DONNALBH@DR0?5?5?9?5?$CF016lx?0?5DR1?5?9?5?$CF016lx?0?5DR2@ 000000000000a360     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000610       ??_C@_0CL@JNPELAID@DR3?5?5?9?5?$CF016lx?0?5DR6?5?9?5?$CF016lx?0?5DR7@ 000000000000a390     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000640       ??_C@_0CF@MGIBIPBB@GDTR?5?9?5?$CF016lx?5?$CF016lx?0?5LDTR?5?9?5?$CF01@ 000000000000a3c0     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000668       ??_C@_0CF@DMFPLAJK@IDTR?5?9?5?$CF016lx?5?$CF016lx?0?5?5?5TR?5?9?5?$CF01@ 000000000000a3e8     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:00000690       ??_C@_0BH@PFOFIBPH@FXSAVE_STATE?5?9?5?$CF016lx?6?$AA@ 000000000000a410     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0003:000006a8       mErrorCodeFlag             000000000000a428     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000006b0       ??_C@_0BD@PANICNEP@?$CDDE?5?9?5Divide?5Error?$AA@ 000000000000a430     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000006c8       ??_C@_0M@BENGJJME@?$CDDB?5?9?5Debug?$AA@ 000000000000a448     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000006d8       ??_C@_0O@PELAMGDH@NMI?5Interrupt?$AA@ 000000000000a458     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000006e8       ??_C@_0BB@ONIBFOGK@?$CDBP?5?9?5Breakpoint?$AA@ 000000000000a468     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000700       ??_C@_0P@BBLCINEF@?$CDOF?5?9?5Overflow?$AA@ 000000000000a480     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000710       ??_C@_0BL@FGFNPPKN@?$CDBR?5?9?5BOUND?5Range?5Exceeded?$AA@ 000000000000a490     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000730       ??_C@_0BF@PAJDEHLF@?$CDUD?5?9?5Invalid?5Opcode?$AA@ 000000000000a4b0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000748       ??_C@_0BL@HAMCGOMD@?$CDNM?5?9?5Device?5Not?5Available?$AA@ 000000000000a4c8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000768       ??_C@_0BD@POLKFCFP@?$CDDF?5?9?5Double?5Fault?$AA@ 000000000000a4e8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000780       ??_C@_0BM@LFJODCLN@Coprocessor?5Segment?5Overrun?$AA@ 000000000000a500     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000007a0       ??_C@_0BC@NJGFAHLO@?$CDTS?5?9?5Invalid?5TSS?$AA@ 000000000000a520     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000007b8       ??_C@_0BK@CJDBEANG@?$CDNP?5?9?5Segment?5Not?5Present?$AA@ 000000000000a538     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000007d8       ??_C@_0BI@DKNGHJJN@?$CDSS?5?9?5Stack?5Fault?5Fault?$AA@ 000000000000a558     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000007f0       ??_C@_0BJ@OPPOMNHK@?$CDGP?5?9?5General?5Protection?$AA@ 000000000000a570     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000810       ??_C@_0BB@CJKCEJGM@?$CDPF?5?9?5Page?9Fault?$AA@ 000000000000a590     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000828       ??_C@_08NKCLJDKG@Reserved?$AA@ 000000000000a5a8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000838       ??_C@_0CD@DAPDALEP@?$CDMF?5?9?5x87?5FPU?5Floating?9Point?5Err@ 000000000000a5b8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000860       ??_C@_0BG@JJECJFKO@?$CDAC?5?9?5Alignment?5Check?$AA@ 000000000000a5e0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000878       ??_C@_0BE@CIGFNHHH@?$CDMC?5?9?5Machine?9Check?$AA@ 000000000000a5f8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000890       ??_C@_0BK@IKBNPED@?$CDXM?5?9?5SIMD?5floating?9point?$AA@ 000000000000a610     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000008b0       ??_C@_0BF@MIEADEIE@?$CDVE?5?9?5Virtualization?$AA@ 000000000000a630     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000008c8       ??_C@_0CB@LDMPFCKF@?$CDCP?5?9?5Control?5ProtectionReserved@ 000000000000a648     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:000008f0       ??_C@_0BI@HOPEKCJH@?$CDVC?5?9?5VMM?5Communication?$AA@ 000000000000a670     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000908       ??_C@_0CJ@NIJFIMND@?$CB?$CB?$CB?$CB?5Can?8t?5find?5image?5informatio@ 000000000000a688     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000940       mExceptionNameStr          000000000000a6c0     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000a28       mExceptionReservedStr      000000000000a7a8     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0003:00000a38       ??_C@_07PBILKAFL@Success?$AA@ 000000000000a7b8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000a40       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 000000000000a7c0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000a58       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 000000000000a7d8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000a70       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 000000000000a7f0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000a88       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 000000000000a808     BasePrintLib:PrintLibInternal.obj
+ 0003:00000aa8       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 000000000000a828     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ac0       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 000000000000a840     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ad0       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 000000000000a850     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ae8       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 000000000000a868     BasePrintLib:PrintLibInternal.obj
+ 0003:00000af8       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 000000000000a878     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b08       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 000000000000a888     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b20       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 000000000000a8a0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b30       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 000000000000a8b0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b40       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 000000000000a8c0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b50       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 000000000000a8d0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b68       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 000000000000a8e8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b78       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 000000000000a8f8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b88       ??_C@_08KEGAJDNN@No?5Media?$AA@ 000000000000a908     BasePrintLib:PrintLibInternal.obj
+ 0003:00000b98       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 000000000000a918     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ba8       ??_C@_09CFCBFJND@Not?5Found?$AA@ 000000000000a928     BasePrintLib:PrintLibInternal.obj
+ 0003:00000bb8       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 000000000000a938     BasePrintLib:PrintLibInternal.obj
+ 0003:00000bc8       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 000000000000a948     BasePrintLib:PrintLibInternal.obj
+ 0003:00000bd8       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 000000000000a958     BasePrintLib:PrintLibInternal.obj
+ 0003:00000be8       ??_C@_08PAFJCNGP@Time?5out?$AA@ 000000000000a968     BasePrintLib:PrintLibInternal.obj
+ 0003:00000bf8       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 000000000000a978     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c08       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 000000000000a988     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c18       ??_C@_07LCKDCBKK@Aborted?$AA@ 000000000000a998     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c20       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 000000000000a9a0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c30       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 000000000000a9b0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c40       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 000000000000a9c0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c50       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 000000000000a9d0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c68       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 000000000000a9e8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c80       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 000000000000aa00     BasePrintLib:PrintLibInternal.obj
+ 0003:00000c90       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 000000000000aa10     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ca0       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 000000000000aa20     BasePrintLib:PrintLibInternal.obj
+ 0003:00000cb0       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 000000000000aa30     BasePrintLib:PrintLibInternal.obj
+ 0003:00000cc0       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 000000000000aa40     BasePrintLib:PrintLibInternal.obj
+ 0003:00000cd0       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 000000000000aa50     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ce8       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 000000000000aa68     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d00       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 000000000000aa80     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d10       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 000000000000aa90     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d20       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 000000000000aaa0     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d58       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 000000000000aad8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d68       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 000000000000aae8     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d84       ??_C@_04JIMNDDED@?$CF08X?$AA@ 000000000000ab04     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d8c       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 000000000000ab0c     BasePrintLib:PrintLibInternal.obj
+ 0003:00000d90       ??_C@_01LIIJDEN@?$AN?$AA@  000000000000ab10     BasePrintLib:PrintLibInternal.obj
+ 0003:00000da0       mStatusString              000000000000ab20     BasePrintLib:PrintLibInternal.obj
+ 0003:00000ee0       mHexStr                    000000000000ac60     BasePrintLib:PrintLibInternal.obj
+ 0003:00000f20       mIsAllocatingPageTable     000000000000aca0     CpuDxe:CpuDxe.obj
+ 0003:00000f28       mCpuHandle                 000000000000aca8     CpuDxe:CpuDxe.obj
+ 0003:00000f30       mTimerPeriod               000000000000acb0     CpuDxe:CpuDxe.obj
+ 0003:00000f38       InterruptState             000000000000acb8     CpuDxe:CpuDxe.obj
+ 0003:00000f39       mPageTablePoolLock         000000000000acb9     CpuDxe:CpuPageTable.obj
+ 0003:00000f40       mPageTablePool             000000000000acc0     CpuDxe:CpuPageTable.obj
+ 0003:00000f48       mSmmBase2                  000000000000acc8     CpuDxe:CpuPageTable.obj
+ 0003:00000f50       mMpServiceHandle           000000000000acd0     CpuDxe:CpuMp.obj
+ 0003:00000f58       gST                        000000000000acd8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0003:00000f60       gBS                        000000000000ace0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0003:00000f68       mHobList                   000000000000ace8     DxeHobLib:HobLib.obj
+ 0003:00000f70       mPerformanceCounterFrequency 000000000000acf0     DxeAcpiTimerLib:DxeAcpiTimerLib.obj
+ 0003:00000f78       gDS                        000000000000acf8     DxeServicesTableLib:DxeServicesTableLib.obj
+ 0003:00000f80       mReportStatusCodeLibStatusCodeProtocol 000000000000ad00     DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0003:00000f88       mCpuMpData                 000000000000ad08     DxeMpInitLib:DxeMpLib.obj
+ 0003:00000f90       mLegacyBootEvent           000000000000ad10     DxeMpInitLib:DxeMpLib.obj
+ 0003:00000f98       mMpInitExitBootServicesEvent 000000000000ad18     DxeMpInitLib:DxeMpLib.obj
+ 0003:00000fa0       mReservedApLoopFunc        000000000000ad20     DxeMpInitLib:DxeMpLib.obj
+ 0003:00000fa8       mCheckAllApsEvent          000000000000ad28     DxeMpInitLib:DxeMpLib.obj
+ 0003:00000fb0       mNumberToFinish            000000000000ad30     DxeMpInitLib:DxeMpLib.obj
+ 0003:00000fb8       mPiPcd                     000000000000ad38     DxePcdLib:DxePcdLib.obj
+ 0003:00000fc0       mReservedTopOfApStack      000000000000ad40     <common>
+ 0003:00000fe0       mExceptionHandlerData      000000000000ad60     <common>
+ 0003:00001000       mPagingContext             000000000000ad80     <common>
+ 0003:00001018       mValidMtrrAddressMask      000000000000ad98     <common>
+ 0003:00001020       mValidMtrrBitsMask         000000000000ada0     <common>
+ 0003:00001028       mIsFlushingGCD             000000000000ada8     <common>
+
+ entry point at        0001:00000e14
+
+ Static symbols
+
+ 0001:00000017       setCodeSelectorLongJump    00000000000002d7     CpuDxe:CpuAsm.obj
+ 0001:0000006a       InternalMemCopyMem.0       000000000000032a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000007a       @CopyBackward              000000000000033a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000083       @CopyBytes                 0000000000000343     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000016f       AsmCpuid.0                 000000000000042f     BaseLib:CpuId.obj
+ 0001:00000174       AsmCpuid.1                 0000000000000434     BaseLib:CpuId.obj
+ 0001:0000017b       AsmCpuid.2                 000000000000043b     BaseLib:CpuId.obj
+ 0001:00000184       AsmCpuid.3                 0000000000000444     BaseLib:CpuId.obj
+ 0001:00000230       AsmIdtVectorBegin          00000000000004f0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000410       HookAfterStubHeaderBegin   00000000000006d0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000410       AsmIdtVectorEnd            00000000000006d0     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000411       @VectorNum                 00000000000006d1     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000041d       JmpAbsoluteAddress         00000000000006dd     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000041f       HookAfterStubHeaderEnd     00000000000006df     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000043b       HookAfterStubHeaderEnd.0   00000000000006fb     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000045c       NoErrorCode                000000000000071c     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000468       HasErrorCode               0000000000000728     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000536       VcDebugRegs                00000000000007f6     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000053f       DrFinish                   00000000000007ff     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:000005e4       ErrorCode                  00000000000008a4     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:000005ec       DoReturn                   00000000000008ac     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:0000060e       DoIret                     00000000000008ce     DxeCpuExceptionHandlerLib:Xcode5ExceptionHandlerAsm.obj
+ 0001:00000760       RendezvousFunnelProcStart  0000000000000a20     DxeMpInitLib:MpFuncs.obj
+ 0001:000007a1       Flat32Start                0000000000000a61     DxeMpInitLib:MpFuncs.obj
+ 0001:000007c3       SkipEnableExecuteDisableBit 0000000000000a83     DxeMpInitLib:MpFuncs.obj
+ 0001:000007d9       SkipEnable5LevelPaging     0000000000000a99     DxeMpInitLib:MpFuncs.obj
+ 0001:00000807       LongModeStart              0000000000000ac7     DxeMpInitLib:MpFuncs.obj
+ 0001:00000834       TestLock                   0000000000000af4     DxeMpInitLib:MpFuncs.obj
+ 0001:0000084d       Releaselock                0000000000000b0d     DxeMpInitLib:MpFuncs.obj
+ 0001:000008b1       GetApicId                  0000000000000b71     DxeMpInitLib:MpFuncs.obj
+ 0001:00000924       NoX2ApicSevEs              0000000000000be4     DxeMpInitLib:MpFuncs.obj
+ 0001:0000093d       RestoreGhcb                0000000000000bfd     DxeMpInitLib:MpFuncs.obj
+ 0001:00000950       DoCpuid                    0000000000000c10     DxeMpInitLib:MpFuncs.obj
+ 0001:0000096f       NoX2Apic                   0000000000000c2f     DxeMpInitLib:MpFuncs.obj
+ 0001:0000097b       GetProcessorNumber         0000000000000c3b     DxeMpInitLib:MpFuncs.obj
+ 0001:00000987       GetNextProcNumber          0000000000000c47     DxeMpInitLib:MpFuncs.obj
+ 0001:00000993       ProgramStack               0000000000000c53     DxeMpInitLib:MpFuncs.obj
+ 0001:00000998       CProcedureInvoke           0000000000000c58     DxeMpInitLib:MpFuncs.obj
+ 0001:000009d4       RendezvousFunnelProcEnd    0000000000000c94     DxeMpInitLib:MpFuncs.obj
+ 0001:000009d4       SwitchToRealProcStart      0000000000000c94     DxeMpInitLib:MpFuncs.obj
+ 0001:00000a27       CompatMode                 0000000000000ce7     DxeMpInitLib:MpFuncs.obj
+ 0001:00000a4d       PM16Mode                   0000000000000d0d     DxeMpInitLib:MpFuncs.obj
+ 0001:00000a6c       SwitchToRealProcEnd        0000000000000d2c     DxeMpInitLib:MpFuncs.obj
+ 0001:00000a6c       AsmRelocateApLoopStart     0000000000000d2c     DxeMpInitLib:MpFuncs.obj
+ 0001:00000aae       NoSevEs                    0000000000000d6e     DxeMpInitLib:MpFuncs.obj
+ 0001:00000af3       PmEntry                    0000000000000db3     DxeMpInitLib:MpFuncs.obj
+ 0001:00000b19       MwaitCheck                 0000000000000dd9     DxeMpInitLib:MpFuncs.obj
+ 0001:00000b20       MwaitLoop                  0000000000000de0     DxeMpInitLib:MpFuncs.obj
+ 0001:00000b34       HltLoop                    0000000000000df4     DxeMpInitLib:MpFuncs.obj
+ 0001:00000b62       DoHlt                      0000000000000e22     DxeMpInitLib:MpFuncs.obj
+ 0001:00000b66       AsmRelocateApLoopEnd       0000000000000e26     DxeMpInitLib:MpFuncs.obj
+ 0001:00000bf9       WaitForOtherStored         0000000000000eb9     DxeMpInitLib:MpFuncs.obj
+ 0001:00000c02       OtherStored                0000000000000ec2     DxeMpInitLib:MpFuncs.obj
+ 0001:00000c11       WaitForOtherLoaded         0000000000000ed1     DxeMpInitLib:MpFuncs.obj
+ 0001:00000c1a       OtherLoaded                0000000000000eda     DxeMpInitLib:MpFuncs.obj
+ 0001:00000c65       AsmCpuidEx.0               0000000000000f25     BaseLib:CpuIdEx.obj
+ 0001:00000c6c       AsmCpuidEx.1               0000000000000f2c     BaseLib:CpuIdEx.obj
+ 0001:00000c73       AsmCpuidEx.2               0000000000000f33     BaseLib:CpuIdEx.obj
+ 0001:00000c7c       AsmCpuidEx.3               0000000000000f3c     BaseLib:CpuIdEx.obj
+ 0001:00006ac0       GetApResetVectorSize       0000000000006d80 f   DxeMpInitLib:MpLib.obj
+ 0002:00000000       mFpuControlWord            0000000000009d60     BaseUefiCpuLib:InitializeFpu.obj
+ 0002:00000002       mMmxControlWord            0000000000009d62     BaseUefiCpuLib:InitializeFpu.obj
+ 0003:00000240       GdtTemplate                0000000000009fc0     CpuDxe:CpuGdt.obj
+ 0004:00000000       $pdata$_ModuleEntryPoint   000000000000ae60     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:0000000c       $pdata$ProcessLibraryConstructorList 000000000000ae6c     CpuDxe:AutoGen.obj
+ 0004:00000018       $pdata$CpuFlushCpuDataCache 000000000000ae78     CpuDxe:CpuDxe.obj
+ 0004:00000024       $pdata$CpuEnableInterrupt  000000000000ae84     CpuDxe:CpuDxe.obj
+ 0004:00000030       $pdata$CpuDisableInterrupt 000000000000ae90     CpuDxe:CpuDxe.obj
+ 0004:0000003c       $pdata$CpuGetTimerValue    000000000000ae9c     CpuDxe:CpuDxe.obj
+ 0004:00000048       $pdata$CpuSetMemoryAttributes 000000000000aea8     CpuDxe:CpuDxe.obj
+ 0004:00000054       $pdata$SetGcdMemorySpaceAttributes 000000000000aeb4     CpuDxe:CpuDxe.obj
+ 0004:00000060       $pdata$RefreshMemoryAttributesFromMtrr 000000000000aec0     CpuDxe:CpuDxe.obj
+ 0004:0000006c       $pdata$InitializeCpu       000000000000aecc     CpuDxe:CpuDxe.obj
+ 0004:00000078       $pdata$IsInSmm             000000000000aed8     CpuDxe:CpuPageTable.obj
+ 0004:00000084       $pdata$GetCurrentPagingContext 000000000000aee4     CpuDxe:CpuPageTable.obj
+ 0004:00000090       $pdata$GetPageTableEntry   000000000000aef0     CpuDxe:CpuPageTable.obj
+ 0004:0000009c       $pdata$SplitPage           000000000000aefc     CpuDxe:CpuPageTable.obj
+ 0004:000000a8       $pdata$ConvertMemoryPageAttributes 000000000000af08     CpuDxe:CpuPageTable.obj
+ 0004:000000b4       $pdata$AssignMemoryPageAttributes 000000000000af14     CpuDxe:CpuPageTable.obj
+ 0004:000000c0       $pdata$RefreshGcdMemoryAttributesFromPaging 000000000000af20     CpuDxe:CpuPageTable.obj
+ 0004:000000cc       $pdata$InitializePageTablePool 000000000000af2c     CpuDxe:CpuPageTable.obj
+ 0004:000000d8       $pdata$AllocatePageTableMemory 000000000000af38     CpuDxe:CpuPageTable.obj
+ 0004:000000e4       $pdata$StartupAllAPs       000000000000af44     CpuDxe:CpuMp.obj
+ 0004:000000f0       $pdata$StartupThisAP       000000000000af50     CpuDxe:CpuMp.obj
+ 0004:000000fc       $pdata$SwitchBSP           000000000000af5c     CpuDxe:CpuMp.obj
+ 0004:00000108       $pdata$EnableDisableAP     000000000000af68     CpuDxe:CpuMp.obj
+ 0004:00000114       $pdata$UartInitialize      000000000000af74     BaseSerialPortLib:BaseSerialPortLib.obj
+ 0004:00000120       $pdata$InternalAllocatePages 000000000000af80     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000012c       $pdata$InternalAllocateAlignedPages 000000000000af8c     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000138       $pdata$AllocatePool        000000000000af98     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000144       $pdata$InternalAllocateZeroPool 000000000000afa4     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000150       $pdata$InternalReallocatePool 000000000000afb0     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000015c       $pdata$EfiGetSystemConfigurationTable 000000000000afbc     UefiLib:UefiLib.obj
+ 0004:00000168       $pdata$GetHobList          000000000000afc8     DxeHobLib:HobLib.obj
+ 0004:00000174       $pdata$GetFirstGuidHob     000000000000afd4     DxeHobLib:HobLib.obj
+ 0004:00000180       $pdata$InternalAcpiDelay   000000000000afe0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:0000018c       $pdata$MicroSecondDelay    000000000000afec     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000198       $pdata$LocalApicBaseAddressMsrSupported 000000000000aff8     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001a4       $pdata$GetLocalApicBaseAddress 000000000000b004     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001b0       $pdata$ReadLocalApicReg    000000000000b010     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001bc       $pdata$WriteLocalApicReg   000000000000b01c     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001c8       $pdata$SendIpi             000000000000b028     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001d4       $pdata$GetApicMode         000000000000b034     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001e0       $pdata$SetApicMode         000000000000b040     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001ec       $pdata$GetInitialApicId    000000000000b04c     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:000001f8       $pdata$GetApicId           000000000000b058     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000204       $pdata$ProgramVirtualWireMode 000000000000b064     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000210       $pdata$GetProcessorLocationByApicId 000000000000b070     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:0000021c       $pdata$GetProcessorLocation2ByApicId 000000000000b07c     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0004:00000228       $pdata$MtrrLibPreMtrrChange 000000000000b088     MtrrLib:MtrrLib.obj
+ 0004:00000234       $pdata$MtrrLibGetRawVariableRanges 000000000000b094     MtrrLib:MtrrLib.obj
+ 0004:00000240       $pdata$MtrrLibInitializeMtrrMask 000000000000b0a0     MtrrLib:MtrrLib.obj
+ 0004:0000024c       $pdata$MtrrGetMemoryAttributeByAddressWorker 000000000000b0ac     MtrrLib:MtrrLib.obj
+ 0004:00000258       $pdata$MtrrLibSetMemoryType 000000000000b0b8     MtrrLib:MtrrLib.obj
+ 0004:00000264       $pdata$MtrrLibGetNumberOfTypes 000000000000b0c4     MtrrLib:MtrrLib.obj
+ 0004:00000270       $pdata$MtrrLibCalculateLeastMtrrs 000000000000b0d0     MtrrLib:MtrrLib.obj
+ 0004:0000027c       $pdata$MtrrLibCalculateSubtractivePath 000000000000b0dc     MtrrLib:MtrrLib.obj
+ 0004:00000288       $pdata$MtrrLibCalculateMtrrs 000000000000b0e8     MtrrLib:MtrrLib.obj
+ 0004:00000294       $pdata$MtrrLibApplyVariableMtrrs 000000000000b0f4     MtrrLib:MtrrLib.obj
+ 0004:000002a0       $pdata$MtrrLibSetMemoryRanges 000000000000b100     MtrrLib:MtrrLib.obj
+ 0004:000002ac       $pdata$MtrrSetMemoryAttributesInMtrrSettings 000000000000b10c     MtrrLib:MtrrLib.obj
+ 0004:000002b8       $pdata$MtrrSetMemoryAttributeInMtrrSettings 000000000000b118     MtrrLib:MtrrLib.obj
+ 0004:000002c4       $pdata$MtrrGetAllMtrrs     000000000000b124     MtrrLib:MtrrLib.obj
+ 0004:000002d0       $pdata$MtrrSetAllMtrrs     000000000000b130     MtrrLib:MtrrLib.obj
+ 0004:000002dc       $pdata$IsMtrrSupported     000000000000b13c     MtrrLib:MtrrLib.obj
+ 0004:000002e8       $pdata$CommonExceptionHandler 000000000000b148     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0004:000002f4       $pdata$InitializeCpuInterruptHandlers 000000000000b154     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0004:00000300       $pdata$DumpCpuContext      000000000000b160     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0004:0000030c       $pdata$CommonExceptionHandlerWorker 000000000000b16c     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0004:00000318       $pdata$UpdateIdtTable      000000000000b178     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0004:00000324       $pdata$InternalPrintMessage 000000000000b184     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0004:00000330       $pdata$InternalReportStatusCode 000000000000b190     DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0004:0000033c       $pdata$SetApState          000000000000b19c     DxeMpInitLib:MpLib.obj
+ 0004:00000348       $pdata$SaveLocalApicTimerSetting 000000000000b1a8     DxeMpInitLib:MpLib.obj
+ 0004:00000354       $pdata$SaveVolatileRegisters 000000000000b1b4     DxeMpInitLib:MpLib.obj
+ 0004:00000360       $pdata$RestoreVolatileRegisters 000000000000b1c0     DxeMpInitLib:MpLib.obj
+ 0004:0000036c       $pdata$ApInitializeSync    000000000000b1cc     DxeMpInitLib:MpLib.obj
+ 0004:00000378       $pdata$GetProcessorNumber  000000000000b1d8     DxeMpInitLib:MpLib.obj
+ 0004:00000384       $pdata$CollectProcessorCount 000000000000b1e4     DxeMpInitLib:MpLib.obj
+ 0004:00000390       $pdata$InitializeApData    000000000000b1f0     DxeMpInitLib:MpLib.obj
+ 0004:0000039c       $pdata$ApWakeupFunction    000000000000b1fc     DxeMpInitLib:MpLib.obj
+ 0004:000003a8       $pdata$FillExchangeInfoData 000000000000b208     DxeMpInitLib:MpLib.obj
+ 0004:000003b4       $pdata$GetApResetVectorSize 000000000000b214     DxeMpInitLib:MpLib.obj
+ 0004:000003c0       $pdata$AllocateResetVector 000000000000b220     DxeMpInitLib:MpLib.obj
+ 0004:000003cc       $pdata$WakeUpAP            000000000000b22c     DxeMpInitLib:MpLib.obj
+ 0004:000003d8       $pdata$CalculateTimeout    000000000000b238     DxeMpInitLib:MpLib.obj
+ 0004:000003e4       $pdata$CheckTimeout        000000000000b244     DxeMpInitLib:MpLib.obj
+ 0004:000003f0       $pdata$TimedWaitForApFinish 000000000000b250     DxeMpInitLib:MpLib.obj
+ 0004:000003fc       $pdata$ResetProcessorToIdleState 000000000000b25c     DxeMpInitLib:MpLib.obj
+ 0004:00000408       $pdata$CheckThisAP         000000000000b268     DxeMpInitLib:MpLib.obj
+ 0004:00000414       $pdata$CheckAllAPs         000000000000b274     DxeMpInitLib:MpLib.obj
+ 0004:00000420       $pdata$MpInitLibInitialize 000000000000b280     DxeMpInitLib:MpLib.obj
+ 0004:0000042c       $pdata$MpInitLibGetProcessorInfo 000000000000b28c     DxeMpInitLib:MpLib.obj
+ 0004:00000438       $pdata$SwitchBSPWorker     000000000000b298     DxeMpInitLib:MpLib.obj
+ 0004:00000444       $pdata$MpInitLibGetNumberOfProcessors 000000000000b2a4     DxeMpInitLib:MpLib.obj
+ 0004:00000450       $pdata$StartupAllCPUsWorker 000000000000b2b0     DxeMpInitLib:MpLib.obj
+ 0004:0000045c       $pdata$CheckAndUpdateApsStatus 000000000000b2bc     DxeMpInitLib:DxeMpLib.obj
+ 0004:00000468       $pdata$CheckApsStatus      000000000000b2c8     DxeMpInitLib:DxeMpLib.obj
+ 0004:00000474       $pdata$RelocateApLoop      000000000000b2d4     DxeMpInitLib:DxeMpLib.obj
+ 0004:00000480       $pdata$MpInitChangeApLoopCallback 000000000000b2e0     DxeMpInitLib:DxeMpLib.obj
+ 0004:0000048c       $pdata$InitMpGlobalData    000000000000b2ec     DxeMpInitLib:DxeMpLib.obj
+ 0004:00000498       $pdata$MpInitLibStartupThisAP 000000000000b2f8     DxeMpInitLib:DxeMpLib.obj
+ 0004:000004a4       $pdata$MicrocodeDetect     000000000000b304     DxeMpInitLib:Microcode.obj
+ 0004:000004b0       $pdata$IsMicrocodePatchNeedLoad 000000000000b310     DxeMpInitLib:Microcode.obj
+ 0004:000004bc       $pdata$ShadowMicrocodePatchByPcd 000000000000b31c     DxeMpInitLib:Microcode.obj
+ 0004:000004c8       $pdata$AcquireSpinLock     000000000000b328     BaseSynchronizationLib:SynchronizationMsc.obj
+ 0004:000004d4       $pdata$BasePrintLibSPrintMarker 000000000000b334     BasePrintLib:PrintLibInternal.obj
+ 0004:000004e0       $pdata$BasePrintLibSPrint  000000000000b340     BasePrintLib:PrintLibInternal.obj
+ 0004:000004ec       $pdata$GetPiPcdProtocol    000000000000b34c     DxePcdLib:DxePcdLib.obj
+ 0004:000004f8       $pdata$StandardSignatureIsAuthenticAMD 000000000000b358     BaseUefiCpuLib:BaseUefiCpuLib.obj
+ 0005:00000000       $unwind$ProgramVirtualWireMode 000000000000b380     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000000       $unwind$InternalAllocatePages 000000000000b380     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0005:00000000       $unwind$ReadLocalApicReg   000000000000b380     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000000       $unwind$_ModuleEntryPoint  000000000000b380     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0005:00000000       $unwind$GetApicId          000000000000b380     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000000       $unwind$ApInitializeSync   000000000000b380     DxeMpInitLib:MpLib.obj
+ 0005:00000000       $unwind$GetFirstGuidHob    000000000000b380     DxeHobLib:HobLib.obj
+ 0005:00000000       $unwind$AllocatePageTableMemory 000000000000b380     CpuDxe:CpuPageTable.obj
+ 0005:00000000       $unwind$MicroSecondDelay   000000000000b380     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0005:00000000       $unwind$SplitPage          000000000000b380     CpuDxe:CpuPageTable.obj
+ 0005:00000000       $unwind$IsInSmm            000000000000b380     CpuDxe:CpuPageTable.obj
+ 0005:00000000       $unwind$InternalAllocateZeroPool 000000000000b380     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0005:00000000       $unwind$MtrrGetAllMtrrs    000000000000b380     MtrrLib:MtrrLib.obj
+ 0005:00000008       $unwind$GetProcessorNumber 000000000000b388     DxeMpInitLib:MpLib.obj
+ 0005:00000008       $unwind$InternalAcpiDelay  000000000000b388     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0005:00000008       $unwind$SendIpi            000000000000b388     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000008       $unwind$ProcessLibraryConstructorList 000000000000b388     CpuDxe:AutoGen.obj
+ 0005:00000008       $unwind$CheckTimeout       000000000000b388     DxeMpInitLib:MpLib.obj
+ 0005:00000018       $unwind$CommonExceptionHandler 000000000000b398     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0005:00000018       $unwind$GetPiPcdProtocol   000000000000b398     DxePcdLib:DxePcdLib.obj
+ 0005:00000018       $unwind$GetHobList         000000000000b398     DxeHobLib:HobLib.obj
+ 0005:00000018       $unwind$AllocatePool       000000000000b398     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0005:00000018       $unwind$CheckApsStatus     000000000000b398     DxeMpInitLib:DxeMpLib.obj
+ 0005:00000018       $unwind$GetApicMode        000000000000b398     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000018       $unwind$GetLocalApicBaseAddress 000000000000b398     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000018       $unwind$CpuFlushCpuDataCache 000000000000b398     CpuDxe:CpuDxe.obj
+ 0005:00000018       $unwind$CpuEnableInterrupt 000000000000b398     CpuDxe:CpuDxe.obj
+ 0005:00000018       $unwind$CpuDisableInterrupt 000000000000b398     CpuDxe:CpuDxe.obj
+ 0005:00000020       $unwind$CheckThisAP        000000000000b3a0     DxeMpInitLib:MpLib.obj
+ 0005:00000020       $unwind$CpuGetTimerValue   000000000000b3a0     CpuDxe:CpuDxe.obj
+ 0005:00000020       $unwind$CalculateTimeout   000000000000b3a0     DxeMpInitLib:MpLib.obj
+ 0005:00000020       $unwind$GetApResetVectorSize 000000000000b3a0     DxeMpInitLib:MpLib.obj
+ 0005:00000020       $unwind$WriteLocalApicReg  000000000000b3a0     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:0000002c       $unwind$CpuSetMemoryAttributes 000000000000b3ac     CpuDxe:CpuDxe.obj
+ 0005:00000048       $unwind$SetGcdMemorySpaceAttributes 000000000000b3c8     CpuDxe:CpuDxe.obj
+ 0005:00000048       $unwind$MtrrLibGetRawVariableRanges 000000000000b3c8     MtrrLib:MtrrLib.obj
+ 0005:00000060       $unwind$RefreshMemoryAttributesFromMtrr 000000000000b3e0     CpuDxe:CpuDxe.obj
+ 0005:00000078       $unwind$InitializeCpu      000000000000b3f8     CpuDxe:CpuDxe.obj
+ 0005:00000094       $unwind$GetCurrentPagingContext 000000000000b414     CpuDxe:CpuPageTable.obj
+ 0005:000000a4       $unwind$GetPageTableEntry  000000000000b424     CpuDxe:CpuPageTable.obj
+ 0005:000000b4       $unwind$ConvertMemoryPageAttributes 000000000000b434     CpuDxe:CpuPageTable.obj
+ 0005:000000cc       $unwind$AssignMemoryPageAttributes 000000000000b44c     CpuDxe:CpuPageTable.obj
+ 0005:000000d8       $unwind$RefreshGcdMemoryAttributesFromPaging 000000000000b458     CpuDxe:CpuPageTable.obj
+ 0005:000000f0       $unwind$InitializePageTablePool 000000000000b470     CpuDxe:CpuPageTable.obj
+ 0005:000000f0       $unwind$RelocateApLoop     000000000000b470     DxeMpInitLib:DxeMpLib.obj
+ 0005:000000f8       $unwind$StartupAllAPs      000000000000b478     CpuDxe:CpuMp.obj
+ 0005:00000100       $unwind$InternalReportStatusCode 000000000000b480     DxeReportStatusCodeLib:ReportStatusCodeLib.obj
+ 0005:00000100       $unwind$StartupThisAP      000000000000b480     CpuDxe:CpuMp.obj
+ 0005:00000100       $unwind$MtrrSetAllMtrrs    000000000000b480     MtrrLib:MtrrLib.obj
+ 0005:00000100       $unwind$SaveVolatileRegisters 000000000000b480     DxeMpInitLib:MpLib.obj
+ 0005:00000108       $unwind$SwitchBSP          000000000000b488     CpuDxe:CpuMp.obj
+ 0005:00000118       $unwind$EnableDisableAP    000000000000b498     CpuDxe:CpuMp.obj
+ 0005:00000130       $unwind$UartInitialize     000000000000b4b0     BaseSerialPortLib:BaseSerialPortLib.obj
+ 0005:0000013c       $unwind$InternalAllocateAlignedPages 000000000000b4bc     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0005:00000150       $unwind$InternalReallocatePool 000000000000b4d0     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0005:00000150       $unwind$TimedWaitForApFinish 000000000000b4d0     DxeMpInitLib:MpLib.obj
+ 0005:00000164       $unwind$EfiGetSystemConfigurationTable 000000000000b4e4     UefiLib:UefiLib.obj
+ 0005:0000016c       $unwind$LocalApicBaseAddressMsrSupported 000000000000b4ec     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:0000016c       $unwind$IsMtrrSupported    000000000000b4ec     MtrrLib:MtrrLib.obj
+ 0005:0000016c       $unwind$GetInitialApicId   000000000000b4ec     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000174       $unwind$SetApicMode        000000000000b4f4     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:0000017c       $unwind$GetProcessorLocationByApicId 000000000000b4fc     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:00000198       $unwind$GetProcessorLocation2ByApicId 000000000000b518     BaseXApicX2ApicLib:BaseXApicX2ApicLib.obj
+ 0005:000001b4       $unwind$SetApState         000000000000b534     DxeMpInitLib:MpLib.obj
+ 0005:000001b4       $unwind$MtrrLibPreMtrrChange 000000000000b534     MtrrLib:MtrrLib.obj
+ 0005:000001c0       $unwind$MtrrLibInitializeMtrrMask 000000000000b540     MtrrLib:MtrrLib.obj
+ 0005:000001cc       $unwind$MtrrGetMemoryAttributeByAddressWorker 000000000000b54c     MtrrLib:MtrrLib.obj
+ 0005:000001e0       $unwind$MtrrLibSetMemoryType 000000000000b560     MtrrLib:MtrrLib.obj
+ 0005:000001f8       $unwind$MtrrLibGetNumberOfTypes 000000000000b578     MtrrLib:MtrrLib.obj
+ 0005:00000210       $unwind$MtrrLibCalculateLeastMtrrs 000000000000b590     MtrrLib:MtrrLib.obj
+ 0005:0000022c       $unwind$MtrrLibCalculateSubtractivePath 000000000000b5ac     MtrrLib:MtrrLib.obj
+ 0005:0000023c       $unwind$MtrrLibCalculateMtrrs 000000000000b5bc     MtrrLib:MtrrLib.obj
+ 0005:00000254       $unwind$MtrrLibApplyVariableMtrrs 000000000000b5d4     MtrrLib:MtrrLib.obj
+ 0005:00000270       $unwind$MtrrLibSetMemoryRanges 000000000000b5f0     MtrrLib:MtrrLib.obj
+ 0005:00000288       $unwind$MtrrSetMemoryAttributesInMtrrSettings 000000000000b608     MtrrLib:MtrrLib.obj
+ 0005:000002a4       $unwind$MtrrSetMemoryAttributeInMtrrSettings 000000000000b624     MtrrLib:MtrrLib.obj
+ 0005:000002ac       $unwind$InitializeCpuInterruptHandlers 000000000000b62c     DxeCpuExceptionHandlerLib:DxeException.obj
+ 0005:000002c0       $unwind$DumpCpuContext     000000000000b640     DxeCpuExceptionHandlerLib:ArchExceptionHandler.obj
+ 0005:000002d0       $unwind$CommonExceptionHandlerWorker 000000000000b650     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0005:000002e8       $unwind$UpdateIdtTable     000000000000b668     DxeCpuExceptionHandlerLib:PeiDxeSmmCpuException.obj
+ 0005:00000300       $unwind$InternalPrintMessage 000000000000b680     DxeCpuExceptionHandlerLib:CpuExceptionCommon.obj
+ 0005:00000308       $unwind$SaveLocalApicTimerSetting 000000000000b688     DxeMpInitLib:MpLib.obj
+ 0005:00000308       $unwind$CheckAndUpdateApsStatus 000000000000b688     DxeMpInitLib:DxeMpLib.obj
+ 0005:0000031c       $unwind$ResetProcessorToIdleState 000000000000b69c     DxeMpInitLib:MpLib.obj
+ 0005:0000031c       $unwind$RestoreVolatileRegisters 000000000000b69c     DxeMpInitLib:MpLib.obj
+ 0005:00000328       $unwind$CollectProcessorCount 000000000000b6a8     DxeMpInitLib:MpLib.obj
+ 0005:00000344       $unwind$InitializeApData   000000000000b6c4     DxeMpInitLib:MpLib.obj
+ 0005:0000035c       $unwind$ApWakeupFunction   000000000000b6dc     DxeMpInitLib:MpLib.obj
+ 0005:00000374       $unwind$FillExchangeInfoData 000000000000b6f4     DxeMpInitLib:MpLib.obj
+ 0005:00000384       $unwind$AllocateResetVector 000000000000b704     DxeMpInitLib:MpLib.obj
+ 0005:00000394       $unwind$WakeUpAP           000000000000b714     DxeMpInitLib:MpLib.obj
+ 0005:000003ac       $unwind$CheckAllAPs        000000000000b72c     DxeMpInitLib:MpLib.obj
+ 0005:000003c4       $unwind$MpInitLibInitialize 000000000000b744     DxeMpInitLib:MpLib.obj
+ 0005:000003dc       $unwind$MpInitLibGetProcessorInfo 000000000000b75c     DxeMpInitLib:MpLib.obj
+ 0005:000003f4       $unwind$SwitchBSPWorker    000000000000b774     DxeMpInitLib:MpLib.obj
+ 0005:0000040c       $unwind$MpInitLibGetNumberOfProcessors 000000000000b78c     DxeMpInitLib:MpLib.obj
+ 0005:0000041c       $unwind$StartupAllCPUsWorker 000000000000b79c     DxeMpInitLib:MpLib.obj
+ 0005:00000438       $unwind$MpInitChangeApLoopCallback 000000000000b7b8     DxeMpInitLib:DxeMpLib.obj
+ 0005:00000448       $unwind$InitMpGlobalData   000000000000b7c8     DxeMpInitLib:DxeMpLib.obj
+ 0005:00000458       $unwind$MpInitLibStartupThisAP 000000000000b7d8     DxeMpInitLib:DxeMpLib.obj
+ 0005:00000474       $unwind$MicrocodeDetect    000000000000b7f4     DxeMpInitLib:Microcode.obj
+ 0005:00000488       $unwind$IsMicrocodePatchNeedLoad 000000000000b808     DxeMpInitLib:Microcode.obj
+ 0005:0000049c       $unwind$ShadowMicrocodePatchByPcd 000000000000b81c     DxeMpInitLib:Microcode.obj
+ 0005:000004b8       $unwind$AcquireSpinLock    000000000000b838     BaseSynchronizationLib:SynchronizationMsc.obj
+ 0005:000004c4       $unwind$BasePrintLibSPrintMarker 000000000000b844     BasePrintLib:PrintLibInternal.obj
+ 0005:000004e0       $unwind$BasePrintLibSPrint 000000000000b860     BasePrintLib:PrintLibInternal.obj
+ 0005:000004e8       $unwind$StandardSignatureIsAuthenticAMD 000000000000b868     BaseUefiCpuLib:BaseUefiCpuLib.obj

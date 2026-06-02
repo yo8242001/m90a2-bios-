@@ -1,0 +1,54 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#{BD809BFE-1E29-4ca0-AE2C-1C7C8E79A00C}
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SyncUpNvramToPostFlag
+  FILE_GUID                      = 0C9C3169-6F39-409e-990B-5B8B48B9D2B9
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = SyncUpNvramToPostFlagEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+  
+[Sources]
+  SyncUpNvramToPostFlag.c
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  AmiPeiLib
+  PeimEntryPoint
+  LEMBSPLib
+
+[Ppis]
+  gEfiPeiReadOnlyVariable2PpiGuid
+  gEfiLemPostFlagPpiGuid
+
+[Guids]
+
+[Depex.common.PEIM]
+  gEfiPeiReadOnlyVariable2PpiGuid AND
+  gEfiLemPostFlagPpiGuid
+  

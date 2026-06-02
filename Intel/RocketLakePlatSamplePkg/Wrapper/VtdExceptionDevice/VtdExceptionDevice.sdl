@@ -1,0 +1,35 @@
+TOKEN
+    Name = "AmiVtdExceptionDeviceLib_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable AmiVtdExceptionDeviceLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+ELINK
+   Name  = "VtdExceptionCheckList"
+   Help  = "ELINK function for report VTD exception devices."
+   InvokeOrder = ReplaceParent
+End
+
+OUTPUTREGISTER
+    Name  = "VtdExceptionDeviceHooks"
+    Path  = "Build"
+    File  = "AmiVtdExceptionDeviceHooks.h"
+    Template  = "VtdExceptionDeviceHooks.txt"
+End
+
+INFComponent
+    Name  = "AmiVtdExceptionDeviceDxeLib"
+    File  = "AmiVtdExceptionDeviceDxeLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakePlatSamplePkg.AmiVtdExceptionDeviceDxeLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Override  = "RocketLakePlatSamplePkg.PlatformVTdSampleDxe"
+End

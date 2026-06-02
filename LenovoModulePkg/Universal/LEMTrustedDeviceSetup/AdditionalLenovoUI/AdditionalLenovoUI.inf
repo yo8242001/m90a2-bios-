@@ -1,0 +1,51 @@
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AdditionalLenovoUI
+  FILE_GUID                      = 6956714c-acc3-448f-86b6-56ad3a2eb1bd
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = LenovoTdsUIEntryPoint
+  UEFI_HII_RESOURCE_SECTION      = TRUE
+  
+[Sources]
+  PromptLenovoUI.c
+  LenovoUIString.uni
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  HiiLib
+  UefiLib
+  LnvSmbiosLib
+  PcdLib
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  
+  RocketLakePlatSamplePkg/PlatformPkg.dec  ## need oem porting according to different platforms
+ 
+[Guids]
+    
+[Pcd]
+  gLenovoPkgTokenSpaceGuid.IsLnvTdsInterface
+  
+[Protocols]
+  gAmiPostManagerProtocolGuid
+  gTseInterfacesUsedOnLEMProtocolGuid
+  gAmiSmbiosProtocolGuid
+  gTrustedDeviceSetupExtensionProtocolGuid
+
+[Depex]
+  TRUE

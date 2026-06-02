@@ -1,0 +1,53 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+#
+##  @file PldmImportBin.inf
+#   This module imports PLDM in runtime
+##
+
+
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = PldmImportBin
+MODULE_TYPE = DXE_DRIVER
+FILE_GUID = 760640DA-ECAC-4229-A591-7D3066EB242D
+ENTRY_POINT = PldmPreserveEntry
+
+[Sources]
+PldmImport.c
+PldmPreserveImport.c
+
+[LibraryClasses]
+MemoryAllocationLib
+UefiLib
+PldmSupportLib
+PldmImportLib
+AmiDxeLib
+UefiDriverEntryPoint
+PldmLibrary
+HobLib
+ConfigPreserveInterfacelib
+
+[Packages]
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+	AmiCryptoPkg/AmiCryptoPkg.dec
+	PldmPkg/PldmLibraryBin/PldmLibraryBin.dec
+	PldmPkg/BiosConfigPreserve/BiosConfigPreserveBin.dec
+	
+[Guids]
+    gAmiPreservePldmInterfaceProtocolGuid
+    gBcpQueryVariableInfoGuid
+
+[Pcd]
+  gAmiModulePkgTokenSpaceGuid.PcdUseNewImageOnFlashUpdate
+  
+[Depex]
+	AFTER SetupDriverGuid

@@ -1,0 +1,123 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+## @file
+#  Access PXE-compatible devices for network access and network booting.
+#
+#  This driver provides PXE Base Code Protocol which is used to accessing
+#  PXE-compatible device for network access or booting. This driver supports
+#  both IPv4 and IPv6 network stack.
+#
+#  Copyright (c) 2007 - 2019, Intel Corporation. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = UefiPxeBcDxe
+  FILE_GUID                      = B95E9FDA-26DE-48d2-8807-1F9107AC5E3A
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = PxeBcDriverEntryPoint
+  UNLOAD_IMAGE                   = NetLibDefaultUnload
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/ComponentName.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcDriver.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcDriver.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcImpl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcImpl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcBoot.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcBoot.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcDhcp6.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcDhcp6.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcDhcp4.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcDhcp4.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcMtftp.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcMtftp.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcSupport.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/UefiPxeBcDxe/PxeBcSupport.h
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+LenovoPkg/LenovoPkg.dec
+
+
+[LibraryClasses]
+  BaseLib
+  UefiLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  BaseMemoryLib
+  MemoryAllocationLib
+  DebugLib
+  NetLib
+  DpcLib
+  DevicePathLib
+  PcdLib
+  AmiNetworkPostManagerLib
+AmiNetworkCommonLib
+LenManufactureLib
+
+  
+[Guids]
+  gReadyToPxeBootGuid
+
+
+[Protocols]
+  ## TO_START
+  ## SOMETIMES_CONSUMES
+  gEfiDevicePathProtocolGuid
+  gEfiNetworkInterfaceIdentifierProtocolGuid_31        ## SOMETIMES_CONSUMES
+  gEfiArpServiceBindingProtocolGuid                    ## TO_START
+  gEfiArpProtocolGuid                                  ## TO_START
+  gEfiIp4ServiceBindingProtocolGuid                    ## TO_START
+  gEfiIp4ProtocolGuid                                  ## TO_START
+  gEfiIp4Config2ProtocolGuid                           ## TO_START
+  gEfiIp6ServiceBindingProtocolGuid                    ## TO_START
+  gEfiIp6ProtocolGuid                                  ## TO_START
+  gEfiIp6ConfigProtocolGuid                            ## TO_START
+  gEfiUdp4ServiceBindingProtocolGuid                   ## TO_START
+  gEfiUdp4ProtocolGuid                                 ## TO_START
+  gEfiMtftp4ServiceBindingProtocolGuid                 ## TO_START
+  gEfiMtftp4ProtocolGuid                               ## TO_START
+  gEfiDhcp4ServiceBindingProtocolGuid                  ## TO_START
+  gEfiDhcp4ProtocolGuid                                ## TO_START
+  gEfiUdp6ServiceBindingProtocolGuid                   ## TO_START
+  gEfiUdp6ProtocolGuid                                 ## TO_START
+  gEfiMtftp6ServiceBindingProtocolGuid                 ## TO_START
+  gEfiMtftp6ProtocolGuid                               ## TO_START
+  gEfiDhcp6ServiceBindingProtocolGuid                  ## TO_START
+  gEfiDhcp6ProtocolGuid                                ## TO_START
+  gEfiDns6ServiceBindingProtocolGuid                   ## SOMETIMES_CONSUMES
+  gEfiDns6ProtocolGuid                                 ## SOMETIMES_CONSUMES
+  gEfiPxeBaseCodeCallbackProtocolGuid                  ## SOMETIMES_PRODUCES
+  gEfiPxeBaseCodeProtocolGuid                          ## BY_START
+  gEfiLoadFileProtocolGuid                             ## BY_START
+  gEfiAdapterInformationProtocolGuid                   ## SOMETIMES_CONSUMES
+
+[Guids]
+  gEfiAdapterInfoUndiIpv6SupportGuid                   ## SOMETIMES_CONSUMES ## GUID
+
+[Pcd]
+  gEfiNetworkPkgTokenSpaceGuid.PcdTftpBlockSize        ## SOMETIMES_CONSUMES
+  gEfiNetworkPkgTokenSpaceGuid.PcdPxeTftpWindowSize    ## SOMETIMES_CONSUMES
+  gEfiNetworkPkgTokenSpaceGuid.PcdIPv4PXESupport       ## CONSUMES
+  gEfiNetworkPkgTokenSpaceGuid.PcdIPv6PXESupport       ## CONSUMES
+[Depex]
+  gEfiVariableArchProtocolGuid

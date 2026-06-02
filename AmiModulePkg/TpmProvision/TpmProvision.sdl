@@ -1,0 +1,103 @@
+TOKEN
+    Name  = "TpmProvision_Support"
+    Value  = "1"
+    Help  = "Main switch to enable TpmProvision support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "TpmProvision"
+    File  = "TpmProvision.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+TOKEN
+    Name  = "Tpm12_Provision_Support"
+    Value  = "1"
+	Help  = "Enable Tpm12 provision support in module"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+	Name  = "Tpm12ProvisionTable"
+	Value  = "AmiModulePkg/TpmProvision/UnlockedProv1Table.dat"
+	TokenType = File
+	TargetFDF = Yes
+	TargetMAK = Yes
+	Token = "Tpm12_Provision_Support" "=" "1"
+End
+
+TOKEN
+    Name  = "Tpm20_Provision_Support"
+    Value  = "1"
+	Help  = "Enable Tpm20 provision support in module"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+	Name  = "Tpm20ProvisionTable"
+	Value  = "AmiModulePkg/TpmProvision/OriginalDefaultProv2Table.dat"
+	TokenType = File
+	TargetFDF = Yes
+	TargetMAK = Yes
+	Token = "Tpm20_Provision_Support" "=" "1"
+End
+
+INFComponent
+    Name  = "OemTpm12CommandLib"
+    File  = "Tpm12CommandLib/Tpm12CommandLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "OemTpm12CommandLib"
+    Instance  = "AmiModulePkg.OemTpm12CommandLib"
+End
+
+INFComponent
+    Name  = "OemTpm12DeviceLib"
+    File  = "Tpm12DeviceLibTcg/Tpm12DeviceLibTcg.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "OemTpm12DeviceLib"
+    Instance  = "AmiModulePkg.OemTpm12DeviceLib"
+End
+
+INFComponent
+    Name  = "OemTpm2CommandLib"
+    File  = "Tpm2CommandLib/Tpm2CommandLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "OemTpm2CommandLib"
+    Instance  = "AmiModulePkg.OemTpm2CommandLib"
+End
+
+INFComponent
+    Name  = "OemTpm2DeviceLib"
+    File  = "Tpm2DeviceLibTrEE/Tpm2DeviceLibTrEE.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "OemTpm2DeviceLib"
+    Instance  = "AmiModulePkg.OemTpm2DeviceLib"
+End
+
+FFS_FILE
+	Name  = "TpmProvTableFdfFileStatement"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "AmiModulePkg/TpmProvision/TpmProvTableFdfFileStatement.txt"
+	Token = "TpmProvision_Support" "=" "1"
+End

@@ -1,0 +1,277 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\Network.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\Network.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Network.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+#include "Token.h"
+
+#ifdef FORM_SET_TYPEDEF
+#include "AmiNetworkPkg\Include\Guid\NetworkStackSetup.h"
+//EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module >>++
+#include "AmiNetworkPkg\Include\Guid\HttpBootConfigHii.h"
+#include "AmiNetworkPkg\UefiNetworkStack\Common\TlsAuthConfigDxe\TlsAuthConfigNvData.h"
+//EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module <<++
+#endif
+
+//EIP567545 Device Page Setup Layout >> ++
+#ifdef SETUP_DATA_DEFINITION
+    UINT8   PchLan;
+#endif
+//EIP567545 Device Page Setup Layout << ++
+
+#ifdef FORM_SET_VARSTORE
+#endif
+
+//**********************************************************************
+//                              Devices - Network
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+//EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module >>/*
+    form formid = AUTO_ID(NETWORK_SETUP_FORM_ID),
+        title     = STRING_TOKEN(NETWORK_SETUP);
+//-            SEPARATOR
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+//        oneof varid     = SETUP_DATA.PchLan, questionid = AUTO_ID(LAN_SUPPORT),  //EIP574827 [USI][Lenovo-AIO][M90a-2]bIos setup  Onboard Ethernet Controller](Enabled/Disabled)fail --
+          oneof varid     = PCH_SETUP.PchLan, questionid = AUTO_ID(LAN_SUPPORT),   //EIP574827 [USI][Lenovo-AIO][M90a-2]bIos setup  Onboard Ethernet Controller](Enabled/Disabled)fail ++
+                    prompt      = STRING_TOKEN(NETWORK_ONBOARD_ETHERNET_CONTROLLER),
+                    help        = STRING_TOKEN(NETWORK_ONBOARD_ETHERNET_CONTROLLER_HELP),
+                    option text = STRING_TOKEN(NETWORK_ENABLED), value = VALUE_NETWORK_ONBOARD_CONTROLLER_ON, flags = INTERACTIVE | RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                    option text = STRING_TOKEN(NETWORK_DISABLED), value = VALUE_NETWORK_ONBOARD_CONTROLLER_OFF, flags = INTERACTIVE | RESET_REQUIRED ;
+            endoneof;
+
+            suppressif TRUE; //EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec ++
+            suppressif ideqval SETUP_DATA.PchLan == VALUE_NETWORK_ONBOARD_CONTROLLER_OFF;
+               #if defined CSM_SUPPORT && CSM_SUPPORT == 1	//EIP567545 Devices Page Setup Layout ++
+                oneof varid     = SETUP_DATA.PxeOpRom,
+                        prompt      = STRING_TOKEN(NETWORK_PXE_OPTION_ROM),
+                        help        = STRING_TOKEN(NETWORK_PXE_OPTION_ROM_HELP),
+                        option text = STRING_TOKEN(NETWORK_ENABLED), value = VALUE_NETWORK_PXE_OPTION_ROM_ON, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                        option text = STRING_TOKEN(NETWORK_DISABLED), value = VALUE_NETWORK_PXE_OPTION_ROM_OFF, flags = RESET_REQUIRED;
+                endoneof;
+               #endif					//EIP567545 Devices Page Setup Layout ++
+            endif; //suppressif ideqval SETUP_DATA.NetworkOnboardCtrl == VALUE_NETWORK_ONBOARD_CONTROLLER_OFF; //EIP570574 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 03(End)++
+
+            SEPARATOR
+            endif; //EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec ++
+//EIP591678 [USI][Lenovo-AIO][M90a2] After "Wireless LAN Access" BIOS item setting disable, BIOS Item will be hidden. >>*
+            //Wireless LAN Access
+            //suppressif ideqval SETUP_DATA.WifiDetected == 0; //EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function++
+                oneof varid = SETUP_DATA.NetworkWirelessLan , questionid = AUTO_ID(NETWORK_WIRELESS_LAN_KEY) , /// @todo THIS NEED Porting BASE BOARD
+                    prompt      = STRING_TOKEN(NETWORK_WIRELESS_LAN) ,
+                    help        = STRING_TOKEN(NETWORK_WIRELESS_LAN_HELP) ,
+                    default     = LEM_SETUP_DEFAULT_NETWORK_WIRELESS_LAN,
+                    option text = STRING_TOKEN(NETWORK_ENABLED), value = 1, flags = INTERACTIVE |RESET_REQUIRED| MANUFACTURING ;
+                    option text = STRING_TOKEN(NETWORK_DISABLED), value = 0, flags = INTERACTIVE |RESET_REQUIRED ;
+                endoneof ;
+            //Wireless LAN PXE boot
+//EIP577351  [USI][Lenovo-AIO][M90a-2] After setting EDU Flag, some BIOS item don't Hide. >>*    
+            suppressif ideqval SETUP_DATA.WifiDetected == 0;   
+//EIP591678 [USI][Lenovo-AIO][M90a2] After "Wireless LAN Access" BIOS item setting disable, BIOS Item will be hidden. <<*                 
+            suppressif ideqval LEM_DM_VAR.EDUFlag == 1 ;
+            suppressif ideqval SETUP_DATA.NetworkWirelessLan == 0;
+                oneof varid = SETUP_DATA.WirelessLanPxeBoot,
+                    prompt      = STRING_TOKEN(NETWORK_WIRELESS_LAN_PXE_BOOT) ,
+                    help        = STRING_TOKEN(NETWORK_WIRELESS_LAN_PXE_BOOT_HELP) ,
+                    default     = LEM_NETWORK_WLAN_PXE_BOOT_SUPPORT,
+                    option text = STRING_TOKEN(NETWORK_ENABLED), value = 1, flags = RESET_REQUIRED ;
+                    option text = STRING_TOKEN(NETWORK_DISABLED), value = 0, flags = RESET_REQUIRED ;
+                endoneof ;
+             endif;
+//EIP577351  [USI][Lenovo-AIO][M90a-2] After setting EDU Flag, some BIOS item don't Hide. <<*              
+            //Wireless Auto Disconnection
+                oneof varid = SETUP_DATA.WirelessAutoDisconnection,
+                    prompt      = STRING_TOKEN(NETWORK_WIRELESS_AUTO_DISCONNECTION) ,
+                    help        = STRING_TOKEN(NETWORK_WIRELESS_AUTO_DISCONNECTION_HELP) ,
+                    default     = LEM_NETWORK_WLAN_PXE_BOOT_SUPPORT,
+                    option text = STRING_TOKEN(NETWORK_ENABLED), value = 1, flags = RESET_REQUIRED ;
+                    option text = STRING_TOKEN(NETWORK_DISABLED), value = 0, flags = RESET_REQUIRED ;
+                endoneof ;                
+            //EIP567545 Device Page Setup Layout << ++
+            endif; //suppressif ideqval SETUP_DATA.NetworkWirelessLan == 0;
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec >>--
+//          endif; //suppressif ideqval SETUP_DATA.WifiDetected == 0;  //EIP570574 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 03(End)++
+//          SEPARATOR
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec >>--
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec >>++
+            SEPARATOR
+            endif; //suppressif ideqval SETUP_DATA.WifiDetected == 0;  //EIP570574 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 03(End)++
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec <<++
+
+            oneof varid = NETWORK_STACK.Ipv4Pxe,
+                prompt      = STRING_TOKEN(NETWORK_PXE_IPV4_NETWORK_STACK),
+                help        = STRING_TOKEN(NETWORK_PXE_IPV4_NETWORK_STACK_HELP),
+                option text = STRING_TOKEN(NETWORK_ENABLED), value = VALUE_NETWORK_PXE_IPV4_ON, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(NETWORK_DISABLED), value = VALUE_NETWORK_PXE_IPV4_OFF, flags = RESET_REQUIRED;
+                default = NETWORKSTACK_IPV4_PXE_SUPPORT,
+                default = NETWORKSTACK_IPV4_PXE_SUPPORT, defaultstore = AmiMfgDefault,
+            endoneof;
+
+            oneof varid = NETWORK_STACK.Ipv6Pxe,
+                prompt      = STRING_TOKEN(NETWORK_PXE_IPV6_NETWORK_STACK),
+                help        = STRING_TOKEN(NETWORK_PXE_IPV6_NETWORK_STACK_HELP),
+                option text = STRING_TOKEN(NETWORK_ENABLED), value = VALUE_NETWORK_PXE_IPV6_ON, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(NETWORK_DISABLED), value = VALUE_NETWORK_PXE_IPV6_OFF, flags = RESET_REQUIRED;
+                default = NETWORKSTACK_IPV6_PXE_SUPPORT,
+                default = NETWORKSTACK_IPV6_PXE_SUPPORT, defaultstore = AmiMfgDefault,                
+            endoneof;
+                
+            //HTTPs Support
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec >>++
+            grayoutif ideqval SECURE_BOOT_SETUP_VAR.SecureBootSupport == 0;
+            suppressif TRUE;
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec <<++
+            //oneof varid = SETUP_DATA.HttpsBoot, questionid = AUTO_ID(NETWORK_HTTPS_BOOT_KEY),
+            oneof varid = SETUP_DATA.HttpsBoot,
+                prompt      = STRING_TOKEN(STR_HTTPS_SUPPORT),
+                help        = STRING_TOKEN(STR_HTTPS_SUPPORT_HELP),
+                default     = 1,
+                option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = INTERACTIVE | RESET_REQUIRED;
+                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = INTERACTIVE | RESET_REQUIRED | MANUFACTURING;
+            endoneof;
+            endif; //EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec ++
+
+            //HTTPs Boot
+//            grayoutif ideqval SECURE_BOOT_SETUP_VAR.SecureBootSupport == 0; //EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec --
+                grayoutif ideqval SETUP_DATA.HttpsBoot == 0;//EIP570574
+                    oneof varid = SETUP_DATA.CustomHttpsBoot,questionid = AUTO_ID(NETWORK_HTTPS_BOOT_KEY),
+                        prompt  = STRING_TOKEN(STR_HTTPS_BOOT),
+                        help    = STRING_TOKEN(STR_HTTPS_BOOT_HELP),
+                        default = 0,
+                        option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = INTERACTIVE | RESET_REQUIRED;
+                        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = INTERACTIVE | RESET_REQUIRED;
+                    endoneof;
+
+                    //Lenovo Cloud Services
+                    oneof varid = SETUP_DATA.CLOUD_BOOT_SUPPORT,
+                        prompt      = STRING_TOKEN(STR_LEM_CLOUD_SERVICE),
+                        help        = STRING_TOKEN(STR_LEM_CLOUD_SERVICE_HELP),
+                        default     = 0,
+                        option text = STRING_TOKEN(NETWORK_ENABLED), value = 1, flags = INTERACTIVE | RESET_REQUIRED;
+                        option text = STRING_TOKEN(NETWORK_DISABLED), value = 0, flags = INTERACTIVE | RESET_REQUIRED | MANUFACTURING;
+                    endoneof;
+                endif;//grayoutif ideqval SETUP_DATA.HttpsSupport == 0;
+                    
+                    //Win VDI Boot
+                    oneof varid = SETUP_DATA.WinVdiHttpsBoot,
+                        prompt      = STRING_TOKEN(STR_WIN_VDI_BOOT),
+                        help        = STRING_TOKEN(STR_WIN_VDI_BOOT_HELP),
+                        default     = 0,
+                        option text = STRING_TOKEN(NETWORK_ENABLED), value = 1, flags = INTERACTIVE | RESET_REQUIRED;
+                        option text = STRING_TOKEN(NETWORK_DISABLED), value = 0, flags = INTERACTIVE | RESET_REQUIRED | MANUFACTURING;
+                    endoneof;
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec >>--
+//          endif; //grayoutif ideqval SECURE_BOOT_SETUP_VAR.SecureBootSupport == 0;
+//          SEPARATOR
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec <<--
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec >>++
+            SEPARATOR
+            endif; //grayoutif ideqval SECURE_BOOT_SETUP_VAR.SecureBootSupport == 0;
+//EIP575674 [USI][Lenovo-AIO][M90a-2] Network Setup BIOS item can't match layout spec <<++
+
+            suppressif ideqval SETUP_DATA.CustomHttpsBoot == 0;
+            goto
+                formsetguid = HTTP_BOOT_CONFIG_GUID,
+                formid = 0001,
+                question = 0,
+                prompt = STRING_TOKEN(STR_LEM_HTTP_BOOT_CONFIG_FORM_TITLE),
+                help = STRING_TOKEN(STR_LEM_HTTP_BOOT_CONFIG_FORM_HELP);
+
+            goto
+                formsetguid = TLS_AUTH_CONFIG_GUID,
+                formid = TLS_AUTH_CONFIG_FORMID1_FORM,
+                question = 0,
+                prompt = STRING_TOKEN(STR_TLS_AUTH_CONFIG_TITLE),
+                help = STRING_TOKEN(STR_TLS_AUTH_CONFIG_HELP);
+            endif;
+    
+            SEPARATOR//CN_20190912_CW_EIP495449_SetupLayout_V1.0
+
+            suppressif ideqval SETUP_DATA.WirelessLanPxeBoot == 0;
+            goto WIFI_CONFIG_FORM_ID,                                                                                                 //CN_20191016_LY_EIP501487_P340SetupLayoutV1.1
+//EIP590439 [USI][Lenovo-AIO][M90a-2]"WiFi Configuration" help has error >>/*
+                prompt  = STRING_TOKEN(STR_LEM_WIFI_CONFIGURATION),
+                help    = STRING_TOKEN(STR_LEM_WIFI_CONFIGURATION_HELP);
+//EIP590439 [USI][Lenovo-AIO][M90a-2]"WiFi Configuration" help has error >>*/
+            endif;
+    
+        endif;
+    endform;
+//EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module <<*/
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

@@ -1,0 +1,48 @@
+TOKEN
+	Name  = "LogVLContainerBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Custom LogVLContainerBin support in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "LogVLContainer"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "LOG_VL_CONTAINER_BIN_DIR"
+End
+
+ELINK
+    Name  = "$(LOG_VL_CONTAINER_BIN_DIR)/LogVLContainerDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_LOG_VL_CONTAINER, CreateCLogVLContainerWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LOG_VL_CONTAINER_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+
+TOKEN
+    Name  = "GUI_VIEW_LOG_VL_CONTAINER"
+    Value  = "ESA_CUSTOM_CONTROL_22"
+    TokenType = Expression
+    TargetH = Yes
+End

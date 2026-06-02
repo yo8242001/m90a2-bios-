@@ -1,0 +1,49 @@
+TOKEN
+    Name  = "ExtendedComputrace_Support"
+    Value  = "1"
+    Help  = "Main switch to enable Computrace support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "EXTENDED_COMPUTRACE_DIR"
+End
+
+TOKEN
+    Name  = "Computrace_Version"
+    Value  = "2"
+    Help  = "1: enable Computrace 1.0; 2: enable Computrace 2.0"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "LoadCptImage"
+    File  = "LoadCptImage.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+    Token = "Computrace_Version" "=" "2"
+End
+
+INFComponent
+    Name  = "SyncSetupCpt"
+    File  = "SyncSetupCpt.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+#porting guide please refer to LenovoModulePkg\Generic\FvData\FvData.txt
+TOKEN
+    Name  = "LEM_FV_DATA_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes   
+    Help  = "Main switch to enable LEM FV DATA support in Project"
+End

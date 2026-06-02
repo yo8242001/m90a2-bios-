@@ -1,0 +1,71 @@
+TOKEN
+    Name  = "TraceHubDbgrLib_Support"
+    Value  = "1"
+    Help  = "Main switch to enable TraceHubDbgrLib support"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "TraceHubDbgrLib_DIR"
+    Path  = "AMIDebuggerPkg\AMITraceHubDebugger\TraceHubDbgrLib"
+End
+
+ELINK
+    Name  = "ThRegisterExitBsEvent,"
+    Parent  = "DxeStatusCodeInitialize"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitPeiDbgPciExpressLib,"
+    Parent  = "PeiStatusCodeInitialize"
+    Priority  = -10
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitDxeDbgPciExpressLib,"
+    Parent  = "DxeStatusCodeInitialize"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "TraceHubDbgrLib"
+    File  = "TraceHubDbgrLib.inf"
+    Package  = "AmiDebuggerPkg"
+    Arch  = "common Ia32 X64"
+    Path  = "TraceHubDbgrLib_DIR"
+End
+
+INFComponent
+    Name  = "TraceHubDbgrCommonLib"
+    File  = "TraceHubDbgrCommonLib.inf"
+    Package  = "AmiDebuggerPkg"
+    Arch  = "common Ia32 X64"
+    Path  = "TraceHubDbgrLib_DIR"
+End
+
+LibraryMapping
+    Class  = "TraceHubDbgrLib"
+    Instance  = "AmiDebuggerPkg.TraceHubDbgrLib"
+End
+
+LibraryMapping
+    Class  = "TraceHubDbgrCommonLib"
+    Instance  = "AmiDebuggerPkg.TraceHubDbgrCommonLib"
+#    ModuleTypes  = "DXE_DRIVER DXE_CORE DXE_RUNTIME_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AMIDebuggerPkg.TraceHubDbgrCommonLib"
+    Override  = "AmiModulePkg.StatusCodeDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AMIDebuggerPkg.TraceHubDbgrCommonLib"
+    Override  = "AmiModulePkg.StatusCodePei"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End

@@ -1,0 +1,47 @@
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = IntelVtdSmm
+  FILE_GUID                      = BFE13A90-C143-43C2-9704-71E39E6D43AE
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeIntelVtdSmm
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+
+[Sources]
+  IntelVtdSmm.c
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  MdeModulePkg/MdeModulePkg.dec 
+  IntelSiliconPkg/IntelSiliconPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  
+[LibraryClasses]  
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  IoLib
+  DebugLib
+  BaseLib
+  BaseMemoryLib
+  SmmServicesTableLib
+  LockBoxLib
+  PcdLib
+  AmiBufferValidationLib
+  HobLib
+  
+[Guids]
+  gS3PmrBaseAndLengthGuid
+  gS3EndIntelVtdCommunicationGuid
+  gS3ResumeStartIntelVtdCommunicationGuid
+ 
+[Protocols]
+  gEdkiiIoMmuProtocolGuid
+  gEfiSmmBase2ProtocolGuid
+ 
+[Pcd]
+  gIntelSiliconPkgTokenSpaceGuid.PcdVTdPolicyPropertyMask
+  gIntelSiliconPkgTokenSpaceGuid.PcdVTdPeiDmaBufferSizeS3
+
+[Depex]
+  gEfiSmmBase2ProtocolGuid

@@ -1,0 +1,169 @@
+TOKEN
+    Name  = "AmiI2cPkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AmiI2cPkg support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "I2cInitializeDxe"
+    File  = "Drivers/I2cInitializeDxe/I2cInitializeDxe.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiI2cMaster"
+    File  = "Drivers/I2cMaster/I2cMaster.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiI2cBusConfMgmt"
+    File  = "Drivers/I2cBusConfMgmt/I2cBusConfMgmt.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "AmiI2cEnumerate"
+    File  = "Drivers/I2cEnumerate/I2cEnumerate.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "I2cHostDxe"
+    File  = "Drivers/I2cDxe/I2cHostDxe.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "I2cBusDxe"
+    File  = "Drivers/I2cDxe/I2cBusDxe.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "DxeI2cBdsLib"
+    File  = "Library/DxeI2cBdsLib/DxeI2cBdsLib.inf"
+    Package  = "AmiI2cPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiI2cPkg.DxeI2cBdsLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+ELINK
+    Name  = "ConnectAmiI2cHost,"
+    Parent  = "ConnectConInVariable,"
+    InvokeOrder = BeforeParent
+End
+
+TOKEN
+    Name  = "AmiI2cPkg_DEBUG_MESSAGES"
+    Value  = "0"
+    Help  = "Enables/disables debug messages for AmiI2cPkg"
+    TokenType = Boolean
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.I2cInitializeDxe"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.AmiI2cMaster"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.AmiI2cBusConfMgmt"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.AmiI2cEnumerate"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.I2cHostDxe"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.I2cBusDxe"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0"
+    Override  = "AmiI2cPkg.DxeI2cBdsLib"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Disables all debug messages based on AmiI2cPkg_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token = "AmiI2cPkg_DEBUG_MESSAGES" "=" "0"
+End

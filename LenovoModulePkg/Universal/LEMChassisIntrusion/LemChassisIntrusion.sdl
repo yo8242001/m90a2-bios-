@@ -1,0 +1,36 @@
+TOKEN
+	Name  = "LemChassisIntrusio_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable ChassisIntrusion support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "ChassisIntrusion_DIR"
+End
+
+INFComponent
+	Name  = "ClearChassisIntrusion"
+	File  = "ClearChassisIntrusion.inf"
+	ModuleTypes  = "DXE_DRIVER"
+	Package  = "LenovoModulePkg"
+End
+
+INFComponent
+	Name  = "DisableChassisIntrusion"
+	File  = "DisableChassisIntrusion.inf"
+	ModuleTypes  = "DXE_DRIVER"
+	Package  = "LenovoModulePkg"
+End
+
+INFComponent
+	Name  = "ChassisIntrusionS3"
+	File  = "ChassisIntrusionS3.inf"
+	ModuleTypes  = "PEIM"
+	Package  = "LenovoModulePkg"
+End
+

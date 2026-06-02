@@ -1,0 +1,476 @@
+ HttpDxe
+
+ Timestamp is 69fc307b (Thu May  7 14:26:03 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000148H .text                   CODE
+ 0001:00000148 0000959eH .text$mn                CODE
+ 0002:00000000 00000280H .data                   DATA
+ 0002:00000280 00000730H .rdata                  DATA
+ 0002:000009b0 00000030H .bss                    DATA
+ 0002:000009e0 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 0000048cH .pdata                  DATA
+ 0004:00000000 000003fcH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       InternalMemCopyMem         0000000000000280     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002c0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       InternalMemCompareMem      00000000000002e0     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:00000080       InternalMemSetMem          0000000000000300     BaseMemoryLibRepStr:SetMem.obj
+ 0001:000000a0       InternalMemSetMem64        0000000000000320     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000c0       InternalMemSetMem32        0000000000000340     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000000e0       AsmCpuid                   0000000000000360     BaseLib:CpuId.obj
+ 0001:00000110       InternalX86RdRand16        0000000000000390     BaseLib:RdRand.obj
+ 0001:00000122       InternalX86RdRand32        00000000000003a2     BaseLib:RdRand.obj
+ 0001:00000133       InternalX86RdRand64        00000000000003b3     BaseLib:RdRand.obj
+ 0001:00000148       _DriverUnloadHandler       00000000000003c8 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000002cc       _ModuleEntryPoint          000000000000054c f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000364       ProcessModuleEntryPointList 00000000000005e4 f   HttpDxe:AutoGen.obj
+ 0001:00000488       HttpCleanService           0000000000000708 f   HttpDxe:HttpDriver.obj
+ 0001:0000052c       HttpUtilitiesInstalledCallback 00000000000007ac f   HttpDxe:HttpDriver.obj
+ 0001:00000574       HttpDestroyChildEntryInHandleBuffer 00000000000007f4 f   HttpDxe:HttpDriver.obj
+ 0001:000005c4       HttpDxeStart               0000000000000844 f   HttpDxe:HttpDriver.obj
+ 0001:000007a0       HttpDxeStop                0000000000000a20 f   HttpDxe:HttpDriver.obj
+ 0001:00000998       HttpDxeIp4DriverBindingSupported 0000000000000c18 f   HttpDxe:HttpDriver.obj
+ 0001:000009e8       HttpDxeIp4DriverBindingStart 0000000000000c68 f   HttpDxe:HttpDriver.obj
+ 0001:000009f0       HttpDxeIp4DriverBindingStop 0000000000000c70 f   HttpDxe:HttpDriver.obj
+ 0001:00000a04       HttpDxeIp6DriverBindingSupported 0000000000000c84 f   HttpDxe:HttpDriver.obj
+ 0001:00000a54       HttpDxeIp6DriverBindingStart 0000000000000cd4 f   HttpDxe:HttpDriver.obj
+ 0001:00000a5c       HttpDxeIp6DriverBindingStop 0000000000000cdc f   HttpDxe:HttpDriver.obj
+ 0001:00000a70       HttpServiceBindingCreateChild 0000000000000cf0 f   HttpDxe:HttpDriver.obj
+ 0001:00000be0       HttpServiceBindingDestroyChild 0000000000000e60 f   HttpDxe:HttpDriver.obj
+ 0001:00000cfc       HttpCommonNotify           0000000000000f7c f   HttpDxe:HttpProto.obj
+ 0001:00000d0c       HttpTcpTransmitNotifyDpc   0000000000000f8c f   HttpDxe:HttpProto.obj
+ 0001:00000dd0       HttpTcpTransmitNotify      0000000000001050 f   HttpDxe:HttpProto.obj
+ 0001:00000dec       HttpTcpReceiveNotifyDpc    000000000000106c f   HttpDxe:HttpProto.obj
+ 0001:000010e4       HttpTcpReceiveNotify       0000000000001364 f   HttpDxe:HttpProto.obj
+ 0001:00001100       HttpCreateTcpConnCloseEvent 0000000000001380 f   HttpDxe:HttpProto.obj
+ 0001:000011e0       HttpCloseTcpConnCloseEvent 0000000000001460 f   HttpDxe:HttpProto.obj
+ 0001:00001274       HttpCreateTcpTxEvent       00000000000014f4 f   HttpDxe:HttpProto.obj
+ 0001:00001328       HttpCreateTcpRxEventForHeader 00000000000015a8 f   HttpDxe:HttpProto.obj
+ 0001:000013ec       HttpCreateTcpRxEvent       000000000000166c f   HttpDxe:HttpProto.obj
+ 0001:000014b0       HttpInitProtocol           0000000000001730 f   HttpDxe:HttpProto.obj
+ 0001:000017c4       HttpCleanProtocol          0000000000001a44 f   HttpDxe:HttpProto.obj
+ 0001:000019ec       HttpCreateConnection       0000000000001c6c f   HttpDxe:HttpProto.obj
+ 0001:00001aac       HttpCloseConnection        0000000000001d2c f   HttpDxe:HttpProto.obj
+ 0001:00001b5c       HttpConfigureTcp4          0000000000001ddc f   HttpDxe:HttpProto.obj
+ 0001:00001ca0       HttpConfigureTcp6          0000000000001f20 f   HttpDxe:HttpProto.obj
+ 0001:00001dc0       HttpConnectTcp4            0000000000002040 f   HttpDxe:HttpProto.obj
+ 0001:00001ee4       HttpConnectTcp6            0000000000002164 f   HttpDxe:HttpProto.obj
+ 0001:00002008       HttpTransmitTcp            0000000000002288 f   HttpDxe:HttpProto.obj
+ 0001:000022d8       HttpTokenExist             0000000000002558 f   HttpDxe:HttpProto.obj
+ 0001:000022f8       HttpTcpNotReady            0000000000002578 f   HttpDxe:HttpProto.obj
+ 0001:00002318       HttpTcpTransmit            0000000000002598 f   HttpDxe:HttpProto.obj
+ 0001:00002430       HttpTcpReceive             00000000000026b0 f   HttpDxe:HttpProto.obj
+ 0001:0000243c       HttpTcpReceiveHeader       00000000000026bc f   HttpDxe:HttpProto.obj
+ 0001:00002948       HttpTcpReceiveBody         0000000000002bc8 f   HttpDxe:HttpProto.obj
+ 0001:00002a18       HttpTcpTokenCleanup        0000000000002c98 f   HttpDxe:HttpProto.obj
+ 0001:00002b1c       HttpDxeComponentNameGetDriverName 0000000000002d9c f   HttpDxe:ComponentName.obj
+ 0001:00002c68       HttpDxeComponentNameGetControllerName 0000000000002ee8 f   HttpDxe:ComponentName.obj
+ 0001:00002c74       EfiHttpGetModeData         0000000000002ef4 f   HttpDxe:HttpImpl.obj
+ 0001:00002d04       EfiHttpConfigure           0000000000002f84 f   HttpDxe:HttpImpl.obj
+ 0001:00002e00       EfiHttpRequest             0000000000003080 f   HttpDxe:HttpImpl.obj
+ 0001:000036e8       HttpCancelTokens           0000000000003968 f   HttpDxe:HttpImpl.obj
+ 0001:00003770       HttpCancel                 00000000000039f0 f   HttpDxe:HttpImpl.obj
+ 0001:0000383c       EfiHttpCancel              0000000000003abc f   HttpDxe:HttpImpl.obj
+ 0001:00003868       HttpBodyParserCallback     0000000000003ae8 f   HttpDxe:HttpImpl.obj
+ 0001:000038a4       HttpResponseWorker         0000000000003b24 f   HttpDxe:HttpImpl.obj
+ 0001:00004294       EfiHttpResponse            0000000000004514 f   HttpDxe:HttpImpl.obj
+ 0001:000043e8       EfiHttpPoll                0000000000004668 f   HttpDxe:HttpImpl.obj
+ 0001:0000445c       FreeNbufList               00000000000046dc f   HttpDxe:HttpsSupport.obj
+ 0001:00004480       TlsCreateChild             0000000000004700 f   HttpDxe:HttpsSupport.obj
+ 0001:00004568       TlsCreateTxRxEvent         00000000000047e8 f   HttpDxe:HttpsSupport.obj
+ 0001:00004788       TlsCloseTxRxEvent          0000000000004a08 f   HttpDxe:HttpsSupport.obj
+ 0001:0000481c       TlsConfigCertificate       0000000000004a9c f   HttpDxe:HttpsSupport.obj
+ 0001:00004c04       TlsConfigCipherList        0000000000004e84 f   HttpDxe:HttpsSupport.obj
+ 0001:00004cec       TlsConfigureSession        0000000000004f6c f   HttpDxe:HttpsSupport.obj
+ 0001:00004e7c       TlsCommonTransmit          00000000000050fc f   HttpDxe:HttpsSupport.obj
+ 0001:00004fc0       TlsCommonReceive           0000000000005240 f   HttpDxe:HttpsSupport.obj
+ 0001:00005210       TlsReceiveOnePdu           0000000000005490 f   HttpDxe:HttpsSupport.obj
+ 0001:000053a8       TlsConnectSession          0000000000005628 f   HttpDxe:HttpsSupport.obj
+ 0001:000057ac       TlsCloseSession            0000000000005a2c f   HttpDxe:HttpsSupport.obj
+ 0001:0000592c       TlsProcessMessage          0000000000005bac f   HttpDxe:HttpsSupport.obj
+ 0001:00005aa4       HttpsReceive               0000000000005d24 f   HttpDxe:HttpsSupport.obj
+ 0001:00005f24       HttpDns4                   00000000000061a4 f   HttpDxe:HttpDns.obj
+ 0001:00006278       HttpDns6                   00000000000064f8 f   HttpDxe:HttpDns.obj
+ 0001:0000658c       GetPiPcdProtocol           000000000000680c f   DxePcdLib:DxePcdLib.obj
+ 0001:000065c8       InternalAsciiHexCharToUintn 0000000000006848 f   BaseLib:String.obj
+ 0001:000065f8       AsciiStriCmp               0000000000006878 f   BaseLib:String.obj
+ 0001:00006670       AsciiStrStr                00000000000068f0 f   BaseLib:String.obj
+ 0001:000066b8       StrnLenS                   0000000000006938 f   BaseLib:SafeString.obj
+ 0001:000066ec       AsciiStrnLenS              000000000000696c f   BaseLib:SafeString.obj
+ 0001:00006718       AsciiStrDecimalToUintnS    0000000000006998 f   BaseLib:SafeString.obj
+ 0001:000067e4       AsciiStrHexToUintnS        0000000000006a64 f   BaseLib:SafeString.obj
+ 0001:000068d8       UnicodeStrToAsciiStrS      0000000000006b58 f   BaseLib:SafeString.obj
+ 0001:0000696c       AsciiStrToIpv6Address      0000000000006bec f   BaseLib:SafeString.obj
+ 0001:00006b4c       InternalAllocatePool       0000000000006dcc f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00006b7c       AllocateZeroPool           0000000000006dfc f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00006ba8       IsLanguageSupported        0000000000006e28 f   UefiLib:UefiLib.obj
+ 0001:00006c3c       EfiLibInstallDriverBindingComponentName2 0000000000006ebc f   UefiLib:UefiDriverModel.obj
+ 0001:00006c94       AsciiInternalPrint         0000000000006f14 f   UefiLib:UefiLibPrint.obj
+ 0001:00006d18       AsciiPrint                 0000000000006f98 f   UefiLib:UefiLibPrint.obj
+ 0001:00006d48       NetMapClean                0000000000006fc8 f   DxeNetLib:DxeNetLib.obj
+ 0001:00006dcc       NetMapAllocItem            000000000000704c f   DxeNetLib:DxeNetLib.obj
+ 0001:00006e34       NetMapInsertTail           00000000000070b4 f   DxeNetLib:DxeNetLib.obj
+ 0001:00006e98       NetMapIterate              0000000000007118 f   DxeNetLib:DxeNetLib.obj
+ 0001:00006ef4       NetLibCreateServiceChild   0000000000007174 f   DxeNetLib:DxeNetLib.obj
+ 0001:00006f40       NetLibDestroyServiceChild  00000000000071c0 f   DxeNetLib:DxeNetLib.obj
+ 0001:00006f8c       NetLibAsciiStrToIp4        000000000000720c f   DxeNetLib:DxeNetLib.obj
+ 0001:00007070       NetbufAllocStruct          00000000000072f0 f   DxeNetLib:NetBuffer.obj
+ 0001:00007114       NetbufAlloc                0000000000007394 f   DxeNetLib:NetBuffer.obj
+ 0001:000071a4       NetbufFreeVector           0000000000007424 f   DxeNetLib:NetBuffer.obj
+ 0001:00007218       NetbufFree                 0000000000007498 f   DxeNetLib:NetBuffer.obj
+ 0001:00007244       NetbufFreeList             00000000000074c4 f   DxeNetLib:NetBuffer.obj
+ 0001:00007290       NetbufGetByte              0000000000007510 f   DxeNetLib:NetBuffer.obj
+ 0001:000072f0       NetbufBuildExt             0000000000007570 f   DxeNetLib:NetBuffer.obj
+ 0001:00007364       NetbufFromBufList          00000000000075e4 f   DxeNetLib:NetBuffer.obj
+ 0001:000074b8       NetbufAllocSpace           0000000000007738 f   DxeNetLib:NetBuffer.obj
+ 0001:00007570       NetbufCopy                 00000000000077f0 f   DxeNetLib:NetBuffer.obj
+ 0001:000076e0       UriPercentDecode           0000000000007960 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:000077fc       NetHttpParseAuthority      0000000000007a7c f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007970       NetHttpParseUrlChar        0000000000007bf0 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007a5c       HttpParseUrl               0000000000007cdc f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007bd8       HttpUrlGetHostName         0000000000007e58 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007ca0       HttpUrlGetIp6              0000000000007f20 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007dc4       HttpUrlGetPort             0000000000008044 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007ee8       HttpFindHeader             0000000000008168 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00007f54       HttpInitMsgParser          00000000000081d4 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:0000807c       HttpParseMessageBody       00000000000082fc f   DxeHttpLib:DxeHttpLib.obj
+ 0001:000083e8       HttpGenRequestMessage      0000000000008668 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:00008798       HttpMappingToStatusCode    0000000000008a18 f   DxeHttpLib:DxeHttpLib.obj
+ 0001:000089d4       BasePrintLibFillBuffer     0000000000008c54 f   BasePrintLib:PrintLibInternal.obj
+ 0001:00008a08       BasePrintLibSPrintMarker   0000000000008c88 f   BasePrintLib:PrintLibInternal.obj
+ 0001:000096c4       BasePrintLibSPrint         0000000000009944 f   BasePrintLib:PrintLibInternal.obj
+ 0002:00000000       gEfiLoadedImageProtocolGuid 0000000000009980     HttpDxe:AutoGen.obj
+ 0002:00000010       gEfiDns4ServiceBindingProtocolGuid 0000000000009990     HttpDxe:AutoGen.obj
+ 0002:00000020       gEfiDns4ProtocolGuid       00000000000099a0     HttpDxe:AutoGen.obj
+ 0002:00000030       gEfiTlsProtocolGuid        00000000000099b0     HttpDxe:AutoGen.obj
+ 0002:00000040       gEfiTlsCaCertificateGuid   00000000000099c0     HttpDxe:AutoGen.obj
+ 0002:00000050       gEdkiiHttpTlsCipherListGuid 00000000000099d0     HttpDxe:AutoGen.obj
+ 0002:00000060       gEfiComponentName2ProtocolGuid 00000000000099e0     HttpDxe:AutoGen.obj
+ 0002:00000070       gEfiTlsServiceBindingProtocolGuid 00000000000099f0     HttpDxe:AutoGen.obj
+ 0002:00000080       gEfiHttpProtocolGuid       0000000000009a00     HttpDxe:AutoGen.obj
+ 0002:00000090       gEfiNetworkPkgTokenSpaceGuid 0000000000009a10     HttpDxe:AutoGen.obj
+ 0002:000000a0       gEfiIp6ConfigProtocolGuid  0000000000009a20     HttpDxe:AutoGen.obj
+ 0002:000000b0       gEfiPcdProtocolGuid        0000000000009a30     HttpDxe:AutoGen.obj
+ 0002:000000c0       gEfiHttpUtilitiesProtocolGuid 0000000000009a40     HttpDxe:AutoGen.obj
+ 0002:000000d0       gEfiDns6ServiceBindingProtocolGuid 0000000000009a50     HttpDxe:AutoGen.obj
+ 0002:000000e0       gEfiIp4Config2ProtocolGuid 0000000000009a60     HttpDxe:AutoGen.obj
+ 0002:000000f0       gEfiCertX509Guid           0000000000009a70     HttpDxe:AutoGen.obj
+ 0002:00000100       gEfiDns6ProtocolGuid       0000000000009a80     HttpDxe:AutoGen.obj
+ 0002:00000110       gEfiHttpServiceBindingProtocolGuid 0000000000009a90     HttpDxe:AutoGen.obj
+ 0002:00000120       gEfiDriverBindingProtocolGuid 0000000000009aa0     HttpDxe:AutoGen.obj
+ 0002:00000130       gEfiTcp4ServiceBindingProtocolGuid 0000000000009ab0     HttpDxe:AutoGen.obj
+ 0002:00000140       gEfiComponentNameProtocolGuid 0000000000009ac0     HttpDxe:AutoGen.obj
+ 0002:00000150       gEfiDpcProtocolGuid        0000000000009ad0     HttpDxe:AutoGen.obj
+ 0002:00000160       gEfiTlsConfigurationProtocolGuid 0000000000009ae0     HttpDxe:AutoGen.obj
+ 0002:00000170       gEfiTcp6ServiceBindingProtocolGuid 0000000000009af0     HttpDxe:AutoGen.obj
+ 0002:00000180       gEfiTcp6ProtocolGuid       0000000000009b00     HttpDxe:AutoGen.obj
+ 0002:00000190       gEfiTcp4ProtocolGuid       0000000000009b10     HttpDxe:AutoGen.obj
+ 0002:000001a0       gHttpDxeIp4DriverBinding   0000000000009b20     HttpDxe:HttpDriver.obj
+ 0002:000001d0       gHttpDxeIp6DriverBinding   0000000000009b50     HttpDxe:HttpDriver.obj
+ 0002:00000200       gHttpDxeComponentName      0000000000009b80     HttpDxe:ComponentName.obj
+ 0002:00000218       gHttpDxeComponentName2     0000000000009b98     HttpDxe:ComponentName.obj
+ 0002:00000230       mHttpDxeDriverNameTable    0000000000009bb0     HttpDxe:ComponentName.obj
+ 0002:00000250       mEfiHttpTemplate           0000000000009bd0     HttpDxe:HttpImpl.obj
+ 0002:00000280       ??_C@_04FMMHFHOO@?$AN?6?$AN?6?$AA@ 0000000000009c00     HttpDxe:HttpProto.obj
+ 0002:00000288       ??_C@_03LKLGDMJI@eng?$AA@  0000000000009c08     HttpDxe:ComponentName.obj
+ 0002:0000028c       ??_C@_02LFNMGJAP@en?$AA@   0000000000009c0c     HttpDxe:ComponentName.obj
+ 0002:00000290       ??_C@_06DALJLGPG@eng?$DLen?$AA@ 0000000000009c10     HttpDxe:ComponentName.obj
+ 0002:00000298       ??_C@_1BA@CKLBJKNI@?$AAH?$AAt?$AAt?$AAp?$AAD?$AAx?$AAe?$AA?$AA@ 0000000000009c18     HttpDxe:ComponentName.obj
+ 0002:000002a8       ??_C@_08IJEMDJGI@HTTP?11?41?$AA@ 0000000000009c28     HttpDxe:HttpImpl.obj
+ 0002:000002b4       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 0000000000009c34     HttpDxe:HttpImpl.obj
+ 0002:000002b8       ??_C@_08MFLLBFBE@https?3?1?1?$AA@ 0000000000009c38     HttpDxe:HttpsSupport.obj
+ 0002:000002d0       ??_C@_1GA@MCJIOCHA@?$AAd?$AAo?$AAw?$AAn?$AAl?$AAo?$AAa?$AAd?$AA?4?$AAl?$AAe?$AAn?$AAo?$AAv?$AAo?$AA?4?$AAc?$AAo?$AAm?$AA?1?$AAp?$AAc?$AAc?$AAb?$AAb?$AAs?$AA?1?$AAc?$AAd?$AAe?$AAp?$AAl@ 0000000000009c50     HttpDxe:HttpsSupport.obj
+ 0002:00000330       ??_C@_1FG@HKFGEIKH@?$AAe?$AAf?$AAi?$AA?4?$AAv?$AAt?$AAt?$AA1?$AA1?$AAc?$AAl?$AAo?$AAu?$AAd?$AAs?$AAe?$AAr?$AAv?$AAi?$AAc?$AAe?$AA?4?$AAn?$AAe?$AAt?$AA?1?$AAv?$AAt?$AAt?$AA1?$AA1?$AA?1@ 0000000000009cb0     HttpDxe:HttpsSupport.obj
+ 0002:00000388       ??_C@_1DC@JOLAHNIE@?$AAE?$AAm?$AAb?$AAe?$AAd?$AAd?$AAe?$AAd?$AAT?$AAl?$AAs?$AAC?$AAa?$AAC?$AAe?$AAr?$AAt?$AAi?$AAf?$AAi?$AAc?$AAa?$AAt?$AAe?$AA?$AA@ 0000000000009d08     HttpDxe:HttpsSupport.obj
+ 0002:000003c0       ??_C@_0CK@EEMKOAGP@Embedded?5TLS?5CA?5Certificate?5is?5s@ 0000000000009d40     HttpDxe:HttpsSupport.obj
+ 0002:000003f0       ??_C@_1CC@GDBFHLFD@?$AAT?$AAl?$AAs?$AAC?$AAa?$AAC?$AAe?$AAr?$AAt?$AAi?$AAf?$AAi?$AAc?$AAa?$AAt?$AAe?$AA?$AA@ 0000000000009d70     HttpDxe:HttpsSupport.obj
+ 0002:00000418       ??_C@_0CO@JLJJNGEJ@User?5Enrolled?5TLS?5CA?5Certificate@ 0000000000009d98     HttpDxe:HttpsSupport.obj
+ 0002:00000448       ??_C@_1CE@OILMPCKI@?$AAH?$AAt?$AAt?$AAp?$AAT?$AAl?$AAs?$AAC?$AAi?$AAp?$AAh?$AAe?$AAr?$AAL?$AAi?$AAs?$AAt?$AA?$AA@ 0000000000009dc8     HttpDxe:HttpsSupport.obj
+ 0002:00000470       ??_C@_0P@HOJGPHBA@Content?9Length?$AA@ 0000000000009df0     DxeHttpLib:DxeHttpLib.obj
+ 0002:00000480       ??_C@_0BC@ELHLFCNH@Transfer?9Encoding?$AA@ 0000000000009e00     DxeHttpLib:DxeHttpLib.obj
+ 0002:00000498       ??_C@_08LBJOIDDC@identity?$AA@ 0000000000009e18     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004a8       ??_C@_0M@IHFDHEJ@?5HTTP?11?41?$AN?6?$AA@ 0000000000009e28     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004b4       ??_C@_03HAPOJHBM@GET?$AA@  0000000000009e34     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004b8       ??_C@_03KBBGFLEK@PUT?$AA@  0000000000009e38     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004bc       ??_C@_05CJDDEJDD@PATCH?$AA@ 0000000000009e3c     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004c4       ??_C@_04HCJEIHPL@POST?$AA@ 0000000000009e44     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004cc       ??_C@_04BINJNOJD@HEAD?$AA@ 0000000000009e4c     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004d4       ??_C@_06FKDAMKFP@DELETE?$AA@ 0000000000009e54     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004dc       ??_C@_01CLKCMJKC@?5?$AA@   0000000000009e5c     DxeHttpLib:DxeHttpLib.obj
+ 0002:000004e0       ??_C@_07PBILKAFL@Success?$AA@ 0000000000009e60     BasePrintLib:PrintLibInternal.obj
+ 0002:000004e8       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 0000000000009e68     BasePrintLib:PrintLibInternal.obj
+ 0002:00000500       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 0000000000009e80     BasePrintLib:PrintLibInternal.obj
+ 0002:00000518       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 0000000000009e98     BasePrintLib:PrintLibInternal.obj
+ 0002:00000530       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 0000000000009eb0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000550       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 0000000000009ed0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000568       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 0000000000009ee8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000578       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 0000000000009ef8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000590       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 0000000000009f10     BasePrintLib:PrintLibInternal.obj
+ 0002:000005a0       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 0000000000009f20     BasePrintLib:PrintLibInternal.obj
+ 0002:000005b0       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 0000000000009f30     BasePrintLib:PrintLibInternal.obj
+ 0002:000005c8       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 0000000000009f48     BasePrintLib:PrintLibInternal.obj
+ 0002:000005d8       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 0000000000009f58     BasePrintLib:PrintLibInternal.obj
+ 0002:000005e8       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 0000000000009f68     BasePrintLib:PrintLibInternal.obj
+ 0002:000005f8       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 0000000000009f78     BasePrintLib:PrintLibInternal.obj
+ 0002:00000610       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 0000000000009f90     BasePrintLib:PrintLibInternal.obj
+ 0002:00000620       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 0000000000009fa0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000630       ??_C@_08KEGAJDNN@No?5Media?$AA@ 0000000000009fb0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000640       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 0000000000009fc0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000650       ??_C@_09CFCBFJND@Not?5Found?$AA@ 0000000000009fd0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000660       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 0000000000009fe0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000670       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 0000000000009ff0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000680       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 000000000000a000     BasePrintLib:PrintLibInternal.obj
+ 0002:00000690       ??_C@_08PAFJCNGP@Time?5out?$AA@ 000000000000a010     BasePrintLib:PrintLibInternal.obj
+ 0002:000006a0       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 000000000000a020     BasePrintLib:PrintLibInternal.obj
+ 0002:000006b0       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 000000000000a030     BasePrintLib:PrintLibInternal.obj
+ 0002:000006c0       ??_C@_07LCKDCBKK@Aborted?$AA@ 000000000000a040     BasePrintLib:PrintLibInternal.obj
+ 0002:000006c8       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 000000000000a048     BasePrintLib:PrintLibInternal.obj
+ 0002:000006d8       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 000000000000a058     BasePrintLib:PrintLibInternal.obj
+ 0002:000006e8       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 000000000000a068     BasePrintLib:PrintLibInternal.obj
+ 0002:000006f8       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 000000000000a078     BasePrintLib:PrintLibInternal.obj
+ 0002:00000710       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 000000000000a090     BasePrintLib:PrintLibInternal.obj
+ 0002:00000728       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 000000000000a0a8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000738       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 000000000000a0b8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000748       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 000000000000a0c8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000758       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 000000000000a0d8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000768       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 000000000000a0e8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000778       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 000000000000a0f8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000790       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 000000000000a110     BasePrintLib:PrintLibInternal.obj
+ 0002:000007a8       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 000000000000a128     BasePrintLib:PrintLibInternal.obj
+ 0002:000007b8       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 000000000000a138     BasePrintLib:PrintLibInternal.obj
+ 0002:000007c8       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 000000000000a148     BasePrintLib:PrintLibInternal.obj
+ 0002:00000800       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 000000000000a180     BasePrintLib:PrintLibInternal.obj
+ 0002:00000810       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 000000000000a190     BasePrintLib:PrintLibInternal.obj
+ 0002:0000082c       ??_C@_04JIMNDDED@?$CF08X?$AA@ 000000000000a1ac     BasePrintLib:PrintLibInternal.obj
+ 0002:00000834       ??_C@_01LIIJDEN@?$AN?$AA@  000000000000a1b4     BasePrintLib:PrintLibInternal.obj
+ 0002:00000840       mStatusString              000000000000a1c0     BasePrintLib:PrintLibInternal.obj
+ 0002:00000980       mHexStr                    000000000000a300     BasePrintLib:PrintLibInternal.obj
+ 0002:000009b0       mHttpUtilities             000000000000a330     HttpDxe:HttpDriver.obj
+ 0002:000009b8       gST                        000000000000a338     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000009c0       gBS                        000000000000a340     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000009c8       gRT                        000000000000a348     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:000009d0       mPiPcd                     000000000000a350     DxePcdLib:DxePcdLib.obj
+ 0002:000009d8       mDpc                       000000000000a358     <common>
+
+ entry point at        0001:000002cc
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000029a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              00000000000002aa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 00000000000002b3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000ef       AsmCpuid.0                 000000000000036f     BaseLib:CpuId.obj
+ 0001:000000f4       AsmCpuid.1                 0000000000000374     BaseLib:CpuId.obj
+ 0001:000000fb       AsmCpuid.2                 000000000000037b     BaseLib:CpuId.obj
+ 0001:00000104       AsmCpuid.3                 0000000000000384     BaseLib:CpuId.obj
+ 0001:00000119       rn16_ok                    0000000000000399     BaseLib:RdRand.obj
+ 0001:0000012b       rn32_ok                    00000000000003ab     BaseLib:RdRand.obj
+ 0001:0000013d       rn64_ok                    00000000000003bd     BaseLib:RdRand.obj
+ 0003:00000000       $pdata$_DriverUnloadHandler 000000000000a400     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$_ModuleEntryPoint   000000000000a40c     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 000000000000a418     HttpDxe:AutoGen.obj
+ 0003:00000024       $pdata$HttpCleanService    000000000000a424     HttpDxe:HttpDriver.obj
+ 0003:00000030       $pdata$HttpUtilitiesInstalledCallback 000000000000a430     HttpDxe:HttpDriver.obj
+ 0003:0000003c       $pdata$HttpDxeStart        000000000000a43c     HttpDxe:HttpDriver.obj
+ 0003:00000048       $pdata$HttpDxeStop         000000000000a448     HttpDxe:HttpDriver.obj
+ 0003:00000054       $pdata$HttpDxeIp4DriverBindingSupported 000000000000a454     HttpDxe:HttpDriver.obj
+ 0003:00000060       $pdata$HttpDxeIp4DriverBindingStop 000000000000a460     HttpDxe:HttpDriver.obj
+ 0003:0000006c       $pdata$HttpDxeIp6DriverBindingSupported 000000000000a46c     HttpDxe:HttpDriver.obj
+ 0003:00000078       $pdata$HttpDxeIp6DriverBindingStop 000000000000a478     HttpDxe:HttpDriver.obj
+ 0003:00000084       $pdata$HttpServiceBindingCreateChild 000000000000a484     HttpDxe:HttpDriver.obj
+ 0003:00000090       $pdata$HttpServiceBindingDestroyChild 000000000000a490     HttpDxe:HttpDriver.obj
+ 0003:0000009c       $pdata$HttpTcpTransmitNotifyDpc 000000000000a49c     HttpDxe:HttpProto.obj
+ 0003:000000a8       $pdata$HttpTcpReceiveNotifyDpc 000000000000a4a8     HttpDxe:HttpProto.obj
+ 0003:000000b4       $pdata$HttpCreateTcpConnCloseEvent 000000000000a4b4     HttpDxe:HttpProto.obj
+ 0003:000000c0       $pdata$HttpCloseTcpConnCloseEvent 000000000000a4c0     HttpDxe:HttpProto.obj
+ 0003:000000cc       $pdata$HttpCreateTcpTxEvent 000000000000a4cc     HttpDxe:HttpProto.obj
+ 0003:000000d8       $pdata$HttpCreateTcpRxEventForHeader 000000000000a4d8     HttpDxe:HttpProto.obj
+ 0003:000000e4       $pdata$HttpCreateTcpRxEvent 000000000000a4e4     HttpDxe:HttpProto.obj
+ 0003:000000f0       $pdata$HttpInitProtocol    000000000000a4f0     HttpDxe:HttpProto.obj
+ 0003:000000fc       $pdata$HttpCleanProtocol   000000000000a4fc     HttpDxe:HttpProto.obj
+ 0003:00000108       $pdata$HttpCreateConnection 000000000000a508     HttpDxe:HttpProto.obj
+ 0003:00000114       $pdata$HttpCloseConnection 000000000000a514     HttpDxe:HttpProto.obj
+ 0003:00000120       $pdata$HttpConfigureTcp4   000000000000a520     HttpDxe:HttpProto.obj
+ 0003:0000012c       $pdata$HttpConfigureTcp6   000000000000a52c     HttpDxe:HttpProto.obj
+ 0003:00000138       $pdata$HttpConnectTcp4     000000000000a538     HttpDxe:HttpProto.obj
+ 0003:00000144       $pdata$HttpConnectTcp6     000000000000a544     HttpDxe:HttpProto.obj
+ 0003:00000150       $pdata$HttpTransmitTcp     000000000000a550     HttpDxe:HttpProto.obj
+ 0003:0000015c       $pdata$HttpTcpTransmit     000000000000a55c     HttpDxe:HttpProto.obj
+ 0003:00000168       $pdata$HttpTcpReceiveHeader 000000000000a568     HttpDxe:HttpProto.obj
+ 0003:00000174       $pdata$HttpTcpReceiveBody  000000000000a574     HttpDxe:HttpProto.obj
+ 0003:00000180       $pdata$HttpTcpTokenCleanup 000000000000a580     HttpDxe:HttpProto.obj
+ 0003:0000018c       $pdata$HttpDxeComponentNameGetDriverName 000000000000a58c     HttpDxe:ComponentName.obj
+ 0003:00000198       $pdata$EfiHttpGetModeData  000000000000a598     HttpDxe:HttpImpl.obj
+ 0003:000001a4       $pdata$EfiHttpConfigure    000000000000a5a4     HttpDxe:HttpImpl.obj
+ 0003:000001b0       $pdata$EfiHttpRequest      000000000000a5b0     HttpDxe:HttpImpl.obj
+ 0003:000001bc       $pdata$HttpCancelTokens    000000000000a5bc     HttpDxe:HttpImpl.obj
+ 0003:000001c8       $pdata$HttpCancel          000000000000a5c8     HttpDxe:HttpImpl.obj
+ 0003:000001d4       $pdata$HttpResponseWorker  000000000000a5d4     HttpDxe:HttpImpl.obj
+ 0003:000001e0       $pdata$EfiHttpResponse     000000000000a5e0     HttpDxe:HttpImpl.obj
+ 0003:000001ec       $pdata$EfiHttpPoll         000000000000a5ec     HttpDxe:HttpImpl.obj
+ 0003:000001f8       $pdata$FreeNbufList        000000000000a5f8     HttpDxe:HttpsSupport.obj
+ 0003:00000204       $pdata$TlsCreateChild      000000000000a604     HttpDxe:HttpsSupport.obj
+ 0003:00000210       $pdata$TlsCreateTxRxEvent  000000000000a610     HttpDxe:HttpsSupport.obj
+ 0003:0000021c       $pdata$TlsCloseTxRxEvent   000000000000a61c     HttpDxe:HttpsSupport.obj
+ 0003:00000228       $pdata$TlsConfigCertificate 000000000000a628     HttpDxe:HttpsSupport.obj
+ 0003:00000234       $pdata$TlsConfigCipherList 000000000000a634     HttpDxe:HttpsSupport.obj
+ 0003:00000240       $pdata$TlsConfigureSession 000000000000a640     HttpDxe:HttpsSupport.obj
+ 0003:0000024c       $pdata$TlsCommonTransmit   000000000000a64c     HttpDxe:HttpsSupport.obj
+ 0003:00000258       $pdata$TlsCommonReceive    000000000000a658     HttpDxe:HttpsSupport.obj
+ 0003:00000264       $pdata$TlsReceiveOnePdu    000000000000a664     HttpDxe:HttpsSupport.obj
+ 0003:00000270       $pdata$TlsConnectSession   000000000000a670     HttpDxe:HttpsSupport.obj
+ 0003:0000027c       $pdata$TlsCloseSession     000000000000a67c     HttpDxe:HttpsSupport.obj
+ 0003:00000288       $pdata$TlsProcessMessage   000000000000a688     HttpDxe:HttpsSupport.obj
+ 0003:00000294       $pdata$HttpsReceive        000000000000a694     HttpDxe:HttpsSupport.obj
+ 0003:000002a0       $pdata$HttpDns4            000000000000a6a0     HttpDxe:HttpDns.obj
+ 0003:000002ac       $pdata$HttpDns6            000000000000a6ac     HttpDxe:HttpDns.obj
+ 0003:000002b8       $pdata$GetPiPcdProtocol    000000000000a6b8     DxePcdLib:DxePcdLib.obj
+ 0003:000002c4       $pdata$AsciiStrDecimalToUintnS 000000000000a6c4     BaseLib:SafeString.obj
+ 0003:000002d0       $pdata$AsciiStrHexToUintnS 000000000000a6d0     BaseLib:SafeString.obj
+ 0003:000002dc       $pdata$UnicodeStrToAsciiStrS 000000000000a6dc     BaseLib:SafeString.obj
+ 0003:000002e8       $pdata$AsciiStrToIpv6Address 000000000000a6e8     BaseLib:SafeString.obj
+ 0003:000002f4       $pdata$InternalAllocatePool 000000000000a6f4     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000300       $pdata$AllocateZeroPool    000000000000a700     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000030c       $pdata$EfiLibInstallDriverBindingComponentName2 000000000000a70c     UefiLib:UefiDriverModel.obj
+ 0003:00000318       $pdata$AsciiInternalPrint  000000000000a718     UefiLib:UefiLibPrint.obj
+ 0003:00000324       $pdata$AsciiPrint          000000000000a724     UefiLib:UefiLibPrint.obj
+ 0003:00000330       $pdata$NetMapClean         000000000000a730     DxeNetLib:DxeNetLib.obj
+ 0003:0000033c       $pdata$NetMapAllocItem     000000000000a73c     DxeNetLib:DxeNetLib.obj
+ 0003:00000348       $pdata$NetMapInsertTail    000000000000a748     DxeNetLib:DxeNetLib.obj
+ 0003:00000354       $pdata$NetMapIterate       000000000000a754     DxeNetLib:DxeNetLib.obj
+ 0003:00000360       $pdata$NetLibCreateServiceChild 000000000000a760     DxeNetLib:DxeNetLib.obj
+ 0003:0000036c       $pdata$NetLibDestroyServiceChild 000000000000a76c     DxeNetLib:DxeNetLib.obj
+ 0003:00000378       $pdata$NetLibAsciiStrToIp4 000000000000a778     DxeNetLib:DxeNetLib.obj
+ 0003:00000384       $pdata$NetbufAllocStruct   000000000000a784     DxeNetLib:NetBuffer.obj
+ 0003:00000390       $pdata$NetbufAlloc         000000000000a790     DxeNetLib:NetBuffer.obj
+ 0003:0000039c       $pdata$NetbufFreeVector    000000000000a79c     DxeNetLib:NetBuffer.obj
+ 0003:000003a8       $pdata$NetbufFree          000000000000a7a8     DxeNetLib:NetBuffer.obj
+ 0003:000003b4       $pdata$NetbufFreeList      000000000000a7b4     DxeNetLib:NetBuffer.obj
+ 0003:000003c0       $pdata$NetbufGetByte       000000000000a7c0     DxeNetLib:NetBuffer.obj
+ 0003:000003cc       $pdata$NetbufBuildExt      000000000000a7cc     DxeNetLib:NetBuffer.obj
+ 0003:000003d8       $pdata$NetbufFromBufList   000000000000a7d8     DxeNetLib:NetBuffer.obj
+ 0003:000003e4       $pdata$NetbufAllocSpace    000000000000a7e4     DxeNetLib:NetBuffer.obj
+ 0003:000003f0       $pdata$NetbufCopy          000000000000a7f0     DxeNetLib:NetBuffer.obj
+ 0003:000003fc       $pdata$UriPercentDecode    000000000000a7fc     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000408       $pdata$NetHttpParseAuthority 000000000000a808     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000414       $pdata$HttpParseUrl        000000000000a814     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000420       $pdata$HttpUrlGetHostName  000000000000a820     DxeHttpLib:DxeHttpLib.obj
+ 0003:0000042c       $pdata$HttpUrlGetIp6       000000000000a82c     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000438       $pdata$HttpUrlGetPort      000000000000a838     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000444       $pdata$HttpFindHeader      000000000000a844     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000450       $pdata$HttpInitMsgParser   000000000000a850     DxeHttpLib:DxeHttpLib.obj
+ 0003:0000045c       $pdata$HttpParseMessageBody 000000000000a85c     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000468       $pdata$HttpGenRequestMessage 000000000000a868     DxeHttpLib:DxeHttpLib.obj
+ 0003:00000474       $pdata$BasePrintLibSPrintMarker 000000000000a874     BasePrintLib:PrintLibInternal.obj
+ 0003:00000480       $pdata$BasePrintLibSPrint  000000000000a880     BasePrintLib:PrintLibInternal.obj
+ 0004:00000000       $unwind$_DriverUnloadHandler 000000000000a8a0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000010       $unwind$HttpCreateTcpRxEvent 000000000000a8b0     HttpDxe:HttpProto.obj
+ 0004:00000010       $unwind$HttpCreateTcpRxEventForHeader 000000000000a8b0     HttpDxe:HttpProto.obj
+ 0004:00000010       $unwind$_ModuleEntryPoint  000000000000a8b0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000018       $unwind$ProcessModuleEntryPointList 000000000000a8b8     HttpDxe:AutoGen.obj
+ 0004:00000024       $unwind$HttpCleanService   000000000000a8c4     HttpDxe:HttpDriver.obj
+ 0004:00000024       $unwind$HttpTcpTransmitNotifyDpc 000000000000a8c4     HttpDxe:HttpProto.obj
+ 0004:0000002c       $unwind$TlsCloseTxRxEvent  000000000000a8cc     HttpDxe:HttpsSupport.obj
+ 0004:0000002c       $unwind$EfiHttpPoll        000000000000a8cc     HttpDxe:HttpImpl.obj
+ 0004:0000002c       $unwind$HttpCancelTokens   000000000000a8cc     HttpDxe:HttpImpl.obj
+ 0004:0000002c       $unwind$HttpUtilitiesInstalledCallback 000000000000a8cc     HttpDxe:HttpDriver.obj
+ 0004:0000002c       $unwind$HttpCleanProtocol  000000000000a8cc     HttpDxe:HttpProto.obj
+ 0004:0000002c       $unwind$HttpCloseConnection 000000000000a8cc     HttpDxe:HttpProto.obj
+ 0004:0000002c       $unwind$HttpCreateConnection 000000000000a8cc     HttpDxe:HttpProto.obj
+ 0004:0000002c       $unwind$AllocateZeroPool   000000000000a8cc     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000002c       $unwind$AsciiStrDecimalToUintnS 000000000000a8cc     BaseLib:SafeString.obj
+ 0004:0000002c       $unwind$FreeNbufList       000000000000a8cc     HttpDxe:HttpsSupport.obj
+ 0004:0000002c       $unwind$UnicodeStrToAsciiStrS 000000000000a8cc     BaseLib:SafeString.obj
+ 0004:0000002c       $unwind$HttpCloseTcpConnCloseEvent 000000000000a8cc     HttpDxe:HttpProto.obj
+ 0004:0000002c       $unwind$NetbufFree         000000000000a8cc     DxeNetLib:NetBuffer.obj
+ 0004:0000002c       $unwind$EfiHttpConfigure   000000000000a8cc     HttpDxe:HttpImpl.obj
+ 0004:00000034       $unwind$HttpDxeStart       000000000000a8d4     HttpDxe:HttpDriver.obj
+ 0004:00000044       $unwind$HttpDxeStop        000000000000a8e4     HttpDxe:HttpDriver.obj
+ 0004:0000005c       $unwind$HttpDxeIp6DriverBindingSupported 000000000000a8fc     HttpDxe:HttpDriver.obj
+ 0004:0000005c       $unwind$HttpDxeIp4DriverBindingSupported 000000000000a8fc     HttpDxe:HttpDriver.obj
+ 0004:0000005c       $unwind$HttpDxeIp4DriverBindingStop 000000000000a8fc     HttpDxe:HttpDriver.obj
+ 0004:0000005c       $unwind$HttpDxeIp6DriverBindingStop 000000000000a8fc     HttpDxe:HttpDriver.obj
+ 0004:00000064       $unwind$NetbufCopy         000000000000a904     DxeNetLib:NetBuffer.obj
+ 0004:00000064       $unwind$HttpServiceBindingCreateChild 000000000000a904     HttpDxe:HttpDriver.obj
+ 0004:00000064       $unwind$HttpInitMsgParser  000000000000a904     DxeHttpLib:DxeHttpLib.obj
+ 0004:0000007c       $unwind$HttpConnectTcp4    000000000000a91c     HttpDxe:HttpProto.obj
+ 0004:0000007c       $unwind$HttpServiceBindingDestroyChild 000000000000a91c     HttpDxe:HttpDriver.obj
+ 0004:0000007c       $unwind$HttpConnectTcp6    000000000000a91c     HttpDxe:HttpProto.obj
+ 0004:0000008c       $unwind$HttpTcpReceiveNotifyDpc 000000000000a92c     HttpDxe:HttpProto.obj
+ 0004:000000a0       $unwind$HttpCreateTcpConnCloseEvent 000000000000a940     HttpDxe:HttpProto.obj
+ 0004:000000b0       $unwind$HttpCreateTcpTxEvent 000000000000a950     HttpDxe:HttpProto.obj
+ 0004:000000bc       $unwind$HttpInitProtocol   000000000000a95c     HttpDxe:HttpProto.obj
+ 0004:000000d0       $unwind$HttpConfigureTcp6  000000000000a970     HttpDxe:HttpProto.obj
+ 0004:000000d0       $unwind$HttpFindHeader     000000000000a970     DxeHttpLib:DxeHttpLib.obj
+ 0004:000000d0       $unwind$NetMapIterate      000000000000a970     DxeNetLib:DxeNetLib.obj
+ 0004:000000d0       $unwind$HttpConfigureTcp4  000000000000a970     HttpDxe:HttpProto.obj
+ 0004:000000e4       $unwind$HttpTransmitTcp    000000000000a984     HttpDxe:HttpProto.obj
+ 0004:000000fc       $unwind$HttpTcpTransmit    000000000000a99c     HttpDxe:HttpProto.obj
+ 0004:00000110       $unwind$HttpTcpReceiveHeader 000000000000a9b0     HttpDxe:HttpProto.obj
+ 0004:00000128       $unwind$EfiHttpGetModeData 000000000000a9c8     HttpDxe:HttpImpl.obj
+ 0004:00000128       $unwind$AsciiStrHexToUintnS 000000000000a9c8     BaseLib:SafeString.obj
+ 0004:00000128       $unwind$InternalAllocatePool 000000000000a9c8     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000128       $unwind$HttpTcpReceiveBody 000000000000a9c8     HttpDxe:HttpProto.obj
+ 0004:00000128       $unwind$GetPiPcdProtocol   000000000000a9c8     DxePcdLib:DxePcdLib.obj
+ 0004:00000130       $unwind$NetMapClean        000000000000a9d0     DxeNetLib:DxeNetLib.obj
+ 0004:00000130       $unwind$HttpTcpTokenCleanup 000000000000a9d0     HttpDxe:HttpProto.obj
+ 0004:00000130       $unwind$NetbufFreeList     000000000000a9d0     DxeNetLib:NetBuffer.obj
+ 0004:00000130       $unwind$NetMapAllocItem    000000000000a9d0     DxeNetLib:DxeNetLib.obj
+ 0004:00000130       $unwind$NetbufFreeVector   000000000000a9d0     DxeNetLib:NetBuffer.obj
+ 0004:0000013c       $unwind$HttpDxeComponentNameGetDriverName 000000000000a9dc     HttpDxe:ComponentName.obj
+ 0004:00000150       $unwind$EfiHttpRequest     000000000000a9f0     HttpDxe:HttpImpl.obj
+ 0004:00000168       $unwind$NetMapInsertTail   000000000000aa08     DxeNetLib:DxeNetLib.obj
+ 0004:00000168       $unwind$TlsCommonTransmit  000000000000aa08     HttpDxe:HttpsSupport.obj
+ 0004:00000168       $unwind$HttpCancel         000000000000aa08     HttpDxe:HttpImpl.obj
+ 0004:00000168       $unwind$NetbufAlloc        000000000000aa08     DxeNetLib:NetBuffer.obj
+ 0004:00000168       $unwind$NetbufAllocStruct  000000000000aa08     DxeNetLib:NetBuffer.obj
+ 0004:00000178       $unwind$HttpResponseWorker 000000000000aa18     HttpDxe:HttpImpl.obj
+ 0004:00000190       $unwind$HttpParseUrl       000000000000aa30     DxeHttpLib:DxeHttpLib.obj
+ 0004:00000190       $unwind$EfiHttpResponse    000000000000aa30     HttpDxe:HttpImpl.obj
+ 0004:00000190       $unwind$NetbufFromBufList  000000000000aa30     DxeNetLib:NetBuffer.obj
+ 0004:000001a8       $unwind$TlsCreateChild     000000000000aa48     HttpDxe:HttpsSupport.obj
+ 0004:000001bc       $unwind$TlsCreateTxRxEvent 000000000000aa5c     HttpDxe:HttpsSupport.obj
+ 0004:000001d4       $unwind$TlsConfigCertificate 000000000000aa74     HttpDxe:HttpsSupport.obj
+ 0004:000001ec       $unwind$TlsConfigCipherList 000000000000aa8c     HttpDxe:HttpsSupport.obj
+ 0004:000001fc       $unwind$TlsConfigureSession 000000000000aa9c     HttpDxe:HttpsSupport.obj
+ 0004:00000214       $unwind$TlsCommonReceive   000000000000aab4     HttpDxe:HttpsSupport.obj
+ 0004:0000022c       $unwind$TlsReceiveOnePdu   000000000000aacc     HttpDxe:HttpsSupport.obj
+ 0004:00000248       $unwind$TlsConnectSession  000000000000aae8     HttpDxe:HttpsSupport.obj
+ 0004:00000260       $unwind$TlsCloseSession    000000000000ab00     HttpDxe:HttpsSupport.obj
+ 0004:00000274       $unwind$TlsProcessMessage  000000000000ab14     HttpDxe:HttpsSupport.obj
+ 0004:00000290       $unwind$HttpsReceive       000000000000ab30     HttpDxe:HttpsSupport.obj
+ 0004:000002a8       $unwind$HttpDns6           000000000000ab48     HttpDxe:HttpDns.obj
+ 0004:000002a8       $unwind$HttpDns4           000000000000ab48     HttpDxe:HttpDns.obj
+ 0004:000002c4       $unwind$AsciiStrToIpv6Address 000000000000ab64     BaseLib:SafeString.obj
+ 0004:000002dc       $unwind$EfiLibInstallDriverBindingComponentName2 000000000000ab7c     UefiLib:UefiDriverModel.obj
+ 0004:000002e4       $unwind$AsciiInternalPrint 000000000000ab84     UefiLib:UefiLibPrint.obj
+ 0004:000002f8       $unwind$AsciiPrint         000000000000ab98     UefiLib:UefiLibPrint.obj
+ 0004:00000300       $unwind$NetLibCreateServiceChild 000000000000aba0     DxeNetLib:DxeNetLib.obj
+ 0004:00000300       $unwind$NetLibDestroyServiceChild 000000000000aba0     DxeNetLib:DxeNetLib.obj
+ 0004:00000308       $unwind$NetLibAsciiStrToIp4 000000000000aba8     DxeNetLib:DxeNetLib.obj
+ 0004:00000318       $unwind$NetbufGetByte      000000000000abb8     DxeNetLib:NetBuffer.obj
+ 0004:00000318       $unwind$NetbufBuildExt     000000000000abb8     DxeNetLib:NetBuffer.obj
+ 0004:00000320       $unwind$NetbufAllocSpace   000000000000abc0     DxeNetLib:NetBuffer.obj
+ 0004:0000032c       $unwind$UriPercentDecode   000000000000abcc     DxeHttpLib:DxeHttpLib.obj
+ 0004:00000348       $unwind$NetHttpParseAuthority 000000000000abe8     DxeHttpLib:DxeHttpLib.obj
+ 0004:00000360       $unwind$HttpUrlGetHostName 000000000000ac00     DxeHttpLib:DxeHttpLib.obj
+ 0004:00000374       $unwind$HttpUrlGetIp6      000000000000ac14     DxeHttpLib:DxeHttpLib.obj
+ 0004:00000388       $unwind$HttpUrlGetPort     000000000000ac28     DxeHttpLib:DxeHttpLib.obj
+ 0004:000003a0       $unwind$HttpParseMessageBody 000000000000ac40     DxeHttpLib:DxeHttpLib.obj
+ 0004:000003bc       $unwind$HttpGenRequestMessage 000000000000ac5c     DxeHttpLib:DxeHttpLib.obj
+ 0004:000003d8       $unwind$BasePrintLibSPrintMarker 000000000000ac78     BasePrintLib:PrintLibInternal.obj
+ 0004:000003f4       $unwind$BasePrintLibSPrint 000000000000ac94     BasePrintLib:PrintLibInternal.obj

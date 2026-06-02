@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "RocketLakeBoardPkg_Setup_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for RocketLakeBoardPkg Setup Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseUefiVariableHelperLib"
+    File  = "BaseUefiVariableHelperLib/BaseUefiVariableHelperLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "UefiVariableHelperLib"
+    Instance  = "RocketLakeBoardPkg.BaseUefiVariableHelperLib"
+End
+
+INFComponent
+    Name  = "PeiSetupInitLib"
+    File  = "PeiSetupInitLib/PeiSetupInitLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "SetupInitLib"
+    Instance  = "RocketLakeBoardPkg.PeiSetupInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiUefiVariableDefaultHobLib"
+    File  = "PeiUefiVariableDefaultHobLib/PeiUefiVariableDefaultHobLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "UefiVariableDefaultHobLib"
+    Instance  = "RocketLakeBoardPkg.PeiUefiVariableDefaultHobLib"
+    ModuleTypes  = "PEIM"
+End

@@ -1,0 +1,105 @@
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2013, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************
+
+//**********************************************************************
+// $Header:  $
+//
+// $Revision:  $
+//
+// $Date:  $
+//**********************************************************************
+//<AMI_FHDR_START>
+//
+// Name:  Whea.sd
+//
+// Description:	Whea setup form
+//
+//<AMI_FHDR_END>
+//**********************************************************************
+
+#ifdef SETUP_DATA_DEFINITION
+/***********************************************************/
+/* Put NVRAM data definitions here.
+/* For example: UINT8 Data1;
+/* These definitions will be converted by the build process
+/* to a definitions of SETUP_DATA fields.
+/***********************************************************/
+	UINT8   Whea;
+	
+#endif //#ifdef SETUP_DATA_DEFINITION
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define WHEA_ONEOF_WHEA\
+        oneof varid = SETUP_DATA.Whea,\
+	        prompt  = STRING_TOKEN(STR_WHEA_PROMPT),\
+		    help    = STRING_TOKEN(STR_WHEA_HELP),\
+		    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+		    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+	    endoneof;
+
+
+#endif //#ifdef CONTROL_DEFINITION
+
+#ifdef CONTROLS_WITH_DEFAULTS
+    WHEA_ONEOF_WHEA
+#endif //#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef ADVANCED_FORM_SET
+
+
+	#ifdef FORM_SET_GOTO
+	// Define goto commands for the forms defined in this file
+  	    goto WHEA_FORM_ID, 
+   	        prompt = STRING_TOKEN(STR_WHEA_FORM),
+            help   = STRING_TOKEN(STR_WHEA_FORM_HELP);
+    #endif
+
+	#ifdef FORM_SET_FORM
+	// Define forms
+
+        #ifndef WHEA_FORM_WHEA
+    	#define WHEA_FORM_WHEA
+
+	        form formid = AUTO_ID(WHEA_FORM_ID),
+    	        title  = STRING_TOKEN (STR_WHEA_FORM);
+
+            WHEA_ONEOF_WHEA
+
+            endform;  // WHEA_FORM_ID
+
+	    #endif //#ifndef WHEA_FORM
+
+    #endif  // FORM_SET_FORM
+
+#endif  // ADVANCED_FORM_SET
+
+
+
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2013, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**         5555 Oakbrook Pkwy, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************

@@ -1,0 +1,6 @@
+#define EfiOsFilePathMaps {L"\\EFI\\Microsoft\\Boot\\bootmgfw.efi", L"Windows Boot Manager"}, {L"\\EFI\\Suse\\elilo.efi", L"Suse Boot Manager"}, {L"\\EFI\\Redhat\\elilo.efi", L"RedHat Boot Manager"}, {L"\\EFI\\Redhat\\grub.efi", L"RedHat Boot Manager"},   
+#define EfiOsFilePathPriorityMaps {{{L"\\EFI\\sles12\\shim.efi", L"sles12-secureboot"}, {L"\\EFI\\sles12\\grubx64.efi", L"sles12"}}}, {{{L"\\EFI\\opensuse\\shim.efi", L"opensuse-secureboot"}, {L"\\EFI\\sles12\\grubx64.efi", L"opensuse"}}}, {{{L"\\EFI\\ubuntu\\shimx64.efi", L"ubuntu"}, {L"\\EFI\\ubuntu\\grubx64.efi", L"ubuntu"}}}, {{{L"\\EFI\\Redhat\\shimx64.efi", L"RedHat Boot Manager"}, {L"\\EFI\\Redhat\\shim.efi", L"RedHat Boot Manager"}}}, {{{L"\\EFI\\Centos\\shimx64.efi", L"CentOS"}, {L"\\EFI\\Centos\\shim.efi", L"CentOS"}}}, {{{L"\\EFI\\fedora\\shimx64.efi", L"Fedora"}, {L"\\EFI\\fedora\\shim.efi", L"Fedora"}}}, {{{L"\\EFI\\debian\\shimx64.efi", L"debian"}, {L"\\EFI\\debian\\grubx64.efi", L"debian"}}},   
+#define CREATE_EFI_OS_BOOT_OPTION_FUNCTIONS CreateBootOptionsByMap, CreateBootOptionsByPriorityMap,
+#define ADJUST_EFI_OS_BOOT_ORDER_FUNCTIONS AdjustWindowsS4ResumeBootSequence, RemoveBootOptionByPriorityMap,
+#define CHECK_UEFI_OS_BOOT_OPTION_FUNCTIONS CheckUefiOsBootOptionByMap, CheckUefiOsBootOptionByUefiBootFile, CheckUefiOsBootOptionByPriorityMap,
+

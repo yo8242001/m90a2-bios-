@@ -1,0 +1,79 @@
+TOKEN
+        Name  = "SmmWhea_SUPPORT"
+        Value  = "1"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        Master = Yes
+        Help  = "Main switch to enable SmmWhea support in Project"
+End
+
+PATH
+        Name  = "SmmWhea_DIR"
+        Path  = "AmiWheaPkg/Whea/SmmWhea"
+End
+
+INFComponent
+        Name  = "SmmWhea"
+        File  = "SmmWhea.inf"
+        Package  = "AmiWheaPkg"
+        ModuleTypes  = "DXE_SMM_DRIVER"
+        PreProcess  = Yes
+End
+
+FFS_FILE
+        Name  = "SmmWhea"
+        FD_AREA  = "FV_MAIN"
+        INFComponent  = "AmiWheaPkg.SmmWhea"
+End
+
+TOKEN
+        Name  = "SMIPORT"
+        Value  = "0xB2"
+        TokenType = Integer
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "ELAR_SIZE"
+        Value  = "2000h"
+        Help  = "Size of Error Log Address Range."
+        TokenType = Integer
+        TargetH = Yes
+End
+
+
+TOKEN
+        Name  = "ERST_BUSY_STS_VALUE"
+        Value  = "1"
+        TokenType = Integer
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "ERST_EXECUTE_OPERATION_CMD"
+        Value  = "070h"
+        TokenType = Integer
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "EINJ_BEGIN_INJ_CMD"
+        Value  = "075h"
+        Help  = "SW SMI value to be used in WHEA EINJ"
+        TokenType = Integer
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "POLL_INTERVAL"
+        Value  = "60000"
+        Help  = "Poll Interval in milliseconds OSPM should use to periodically check for an error condition"
+        TokenType = Integer
+        TargetH = Yes
+End
+
+ELINK
+        Name = "WHEA_NMI_HOOK_LIB"
+        InvokeOrder = ReplaceParent
+End

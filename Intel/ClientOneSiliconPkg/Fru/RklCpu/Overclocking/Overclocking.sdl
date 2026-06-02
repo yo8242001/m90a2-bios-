@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "Rkl_Fru_Overclocking_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Rkl Fru Overclocking support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "OVER_CLOCK_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+PcdMapping
+    Name  = "PcdOverclockEnable"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "$(OVER_CLOCK_SUPPORT)"
+    TargetDSC = Yes
+End

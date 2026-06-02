@@ -1,0 +1,71 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LenovoServiceSwSmi
+  FILE_GUID                      = 467CC7D5-DF7F-4f0e-A3A3-BB5A7ED43BEE
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = LenovoServiceSwSmiEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  LenovoServiceSwSmi.c
+  LenovoServiceSwSmi.h
+  LenovoServicePassword.c
+  LenovoServiceHDDSecurity.c
+  LenovoServiceEncryptArithmetic.c
+  LenovoServiceFixedHDDInformation.c
+  LenovoServiceEepromWR.c
+  LenovoServiceSpiPartUsageArchitecture.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  FlashLib
+  SpiFlashLib
+  LEMCSPLib
+
+[Protocols]
+  gEfiSmmBase2ProtocolGuid
+  gFlashSmmProtocolGuid
+  gEfiOemSwSmiDispatchProtocolGuid
+  gEfiFirmwareVolumeBlockProtocolGuid
+  gEfiFirmwareVolumeBlock2ProtocolGuid
+
+[Depex.common.DXE_SMM_DRIVER]
+  #TRUE
+  gEfiSmmBase2ProtocolGuid       AND
+  gFlashSmmProtocolGuid			 AND
+  gEfiOemSwSmiDispatchProtocolGuid
+
+[Guids]
+  gRomHoleK0Guid

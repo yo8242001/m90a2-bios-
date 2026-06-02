@@ -1,0 +1,147 @@
+ SdioSmm
+
+ Timestamp is 69fc3060 (Thu May  7 14:25:36 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000224H .text                   CODE
+ 0001:00000224 0000146eH .text$mn                CODE
+ 0002:00000000 00000090H .data                   DATA
+ 0002:00000090 00000060H .rdata                  DATA
+ 0002:000000f0 00000168H .bss                    DATA
+ 0002:00000258 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000120H .pdata                  DATA
+ 0004:00000000 000000e0H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000001000     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         0000000000001040     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       SetJump                    0000000000001060     BaseLib:SetJump.obj
+ 0001:00000130       InternalLongJump           0000000000001130     BaseLib:LongJump.obj
+ 0001:000001e0       CpuPause                   00000000000011e0     BaseLib:CpuPause.obj
+ 0001:000001f0       AsmReadTsc                 00000000000011f0     BaseLib:ReadTsc.obj
+ 0001:00000200       EnableInterrupts           0000000000001200     BaseLib:EnableInterrupts.obj
+ 0001:00000210       DisableInterrupts          0000000000001210     BaseLib:DisableInterrupts.obj
+ 0001:00000220       AsmReadEflags              0000000000001220     BaseLib:ReadEflags.obj
+ 0001:00000224       _ModuleEntryPoint          0000000000001224 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000024c       ProcessLibraryConstructorList 000000000000124c f   SdioSmm:AutoGen.obj
+ 0001:000003dc       ProcessModuleEntryPointList 00000000000013dc f   SdioSmm:AutoGen.obj
+ 0001:000004b4       SdioInitSmmData            00000000000014b4 f   SdioSmm:SdioSmm.obj
+ 0001:00000634       SdioSwSmiHandler           0000000000001634 f   SdioSmm:SdioSmm.obj
+ 0001:000006a4       InstallSwSmiHandlerForLegacy 00000000000016a4 f   SdioSmm:SdioSmm.obj
+ 0001:00000720       GetDevEntry                0000000000001720 f   SdioSmm:SdioSmm.obj
+ 0001:00000758       SdMmcAPIRead               0000000000001758 f   SdioSmm:SdioSmm.obj
+ 0001:000008b8       SdMmcAPIWrite              00000000000018b8 f   SdioSmm:SdioSmm.obj
+ 0001:000009e4       SdMmcApiDeviceGeometry     00000000000019e4 f   SdioSmm:SdioSmm.obj
+ 0001:00000a60       SdMmcApiReset              0000000000001a60 f   SdioSmm:SdioSmm.obj
+ 0001:00000aa4       SdMmcNotSupported          0000000000001aa4 f   SdioSmm:SdioSmm.obj
+ 0001:00000aac       InternalAssertJumpBuffer   0000000000001aac f   BaseLib:SetJump.obj
+ 0001:00000ab0       BufferInSmram              0000000000001ab0 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000af4       InternalAllocatePool       0000000000001af4 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000b24       FreePool                   0000000000001b24 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000b60       GetHobList                 0000000000001b60 f   DxeHobLib:HobLib.obj
+ 0001:00000bcc       InternalAcpiDelay          0000000000001bcc f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00000c2c       MicroSecondDelay           0000000000001c2c f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00000c60       SdMmcCommand               0000000000001c60 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00000d3c       SdMmcWaitCMDComplete       0000000000001d3c f   SdioControllerDxeLib:SdioController.obj
+ 0001:00000e00       SdIoSendCmd                0000000000001e00 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00000e3c       SdMmcCardGetStatus         0000000000001e3c f   SdioControllerDxeLib:SdioController.obj
+ 0001:00000e94       SdMmcWaitXferComplete      0000000000001e94 f   SdioControllerDxeLib:SdioController.obj
+ 0001:000010fc       SdMmcRestoreStatus         00000000000020fc f   SdioControllerDxeLib:SdioController.obj
+ 0001:00001150       SdMmcRead                  0000000000002150 f   SdioControllerDxeLib:SdioController.obj
+ 0001:000012ac       SdMmcWrite                 00000000000022ac f   SdioControllerDxeLib:SdioController.obj
+ 0001:00001474       SDMmcRWCMDController       0000000000002474 f   SdioControllerDxeLib:SdioController.obj
+ 0001:00001570       SdMmcADMADescriptorEntry   0000000000002570 f   SdioControllerDxeLib:SdioController.obj
+ 0002:00000000       gEfiLegacyBiosProtocolGuid 0000000000003000     SdioSmm:AutoGen.obj
+ 0002:00000010       gAmiSmmBufferValidationProtocolGuid 0000000000003010     SdioSmm:AutoGen.obj
+ 0002:00000020       gEfiHobListGuid            0000000000003020     SdioSmm:AutoGen.obj
+ 0002:00000030       gEfiSmmEndOfDxeProtocolGuid 0000000000003030     SdioSmm:AutoGen.obj
+ 0002:00000040       gEfiSmmBase2ProtocolGuid   0000000000003040     SdioSmm:AutoGen.obj
+ 0002:00000050       gEfiSmmAccess2ProtocolGuid 0000000000003050     SdioSmm:AutoGen.obj
+ 0002:00000060       gEfiSmmSwDispatch2ProtocolGuid 0000000000003060     SdioSmm:AutoGen.obj
+ 0002:00000070       gAmiSdioCommunicationGuid  0000000000003070     SdioSmm:SdioSmm.obj
+ 0002:00000080       mFrequencyHobGuid          0000000000003080     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000090       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000003090     SdioSmm:AutoGen.obj
+ 0002:00000098       SdioApiTable               0000000000003098     SdioSmm:SdioSmm.obj
+ 0002:000000f0       gSdioData                  00000000000030f0     SdioSmm:SdioSmm.obj
+ 0002:000000f8       gLegacyBootNotify          00000000000030f8     SdioSmm:SdioSmm.obj
+ 0002:00000100       gST                        0000000000003100     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000108       gBS                        0000000000003108     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000110       gSmst                      0000000000003110     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:00000118       mHobList                   0000000000003118     DxeHobLib:HobLib.obj
+ 0002:00000120       gSDIO_Access               0000000000003120     SdioControllerDxeLib:SdioController.obj
+ 0002:00000128       SmmAmiBufferValidationLibValidationProtocol 0000000000003128     SmmAmiBufferValidationLib:SmmAmiBufferValidationLib.obj
+ 0002:00000238       mSmramRangeCount           0000000000003238     <common>
+ 0002:00000240       mSmramRanges               0000000000003240     <common>
+ 0002:00000248       gSmmBase2                  0000000000003248     <common>
+ 0002:00000250       pSmst2                     0000000000003250     <common>
+
+ entry point at        0001:00000224
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000101a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000102a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000001033     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000a3       CetDone                    00000000000010a3     BaseLib:SetJump.obj
+ 0001:00000160       CetDone                    0000000000001160     BaseLib:LongJump.obj
+ 0002:00000130       mJumpContext               0000000000003130     SdioSmm:AutoGen.obj
+ 0002:00000230       mDriverEntryPointStatus    0000000000003230     SdioSmm:AutoGen.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000004000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000400c     SdioSmm:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000004018     SdioSmm:AutoGen.obj
+ 0003:00000024       $pdata$SdioInitSmmData     0000000000004024     SdioSmm:SdioSmm.obj
+ 0003:00000030       $pdata$SdioSwSmiHandler    0000000000004030     SdioSmm:SdioSmm.obj
+ 0003:0000003c       $pdata$InstallSwSmiHandlerForLegacy 000000000000403c     SdioSmm:SdioSmm.obj
+ 0003:00000048       $pdata$SdMmcAPIRead        0000000000004048     SdioSmm:SdioSmm.obj
+ 0003:00000054       $pdata$SdMmcAPIWrite       0000000000004054     SdioSmm:SdioSmm.obj
+ 0003:00000060       $pdata$SdMmcApiDeviceGeometry 0000000000004060     SdioSmm:SdioSmm.obj
+ 0003:0000006c       $pdata$SdMmcApiReset       000000000000406c     SdioSmm:SdioSmm.obj
+ 0003:00000078       $pdata$InternalAllocatePool 0000000000004078     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000084       $pdata$FreePool            0000000000004084     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000090       $pdata$InternalAcpiDelay   0000000000004090     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:0000009c       $pdata$MicroSecondDelay    000000000000409c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000000a8       $pdata$SdMmcCommand        00000000000040a8     SdioControllerDxeLib:SdioController.obj
+ 0003:000000b4       $pdata$SdMmcWaitCMDComplete 00000000000040b4     SdioControllerDxeLib:SdioController.obj
+ 0003:000000c0       $pdata$SdIoSendCmd         00000000000040c0     SdioControllerDxeLib:SdioController.obj
+ 0003:000000cc       $pdata$SdMmcCardGetStatus  00000000000040cc     SdioControllerDxeLib:SdioController.obj
+ 0003:000000d8       $pdata$SdMmcWaitXferComplete 00000000000040d8     SdioControllerDxeLib:SdioController.obj
+ 0003:000000e4       $pdata$SdMmcRestoreStatus  00000000000040e4     SdioControllerDxeLib:SdioController.obj
+ 0003:000000f0       $pdata$SdMmcRead           00000000000040f0     SdioControllerDxeLib:SdioController.obj
+ 0003:000000fc       $pdata$SdMmcWrite          00000000000040fc     SdioControllerDxeLib:SdioController.obj
+ 0003:00000108       $pdata$SDMmcRWCMDController 0000000000004108     SdioControllerDxeLib:SdioController.obj
+ 0003:00000114       $pdata$SdMmcADMADescriptorEntry 0000000000004114     SdioControllerDxeLib:SdioController.obj
+ 0004:00000000       $unwind$MicroSecondDelay   0000000000005000     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000000       $unwind$SdIoSendCmd        0000000000005000     SdioControllerDxeLib:SdioController.obj
+ 0004:00000000       $unwind$SdMmcRestoreStatus 0000000000005000     SdioControllerDxeLib:SdioController.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000005000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$SdioSwSmiHandler   0000000000005000     SdioSmm:SdioSmm.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000005008     SdioSmm:AutoGen.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000005014     SdioSmm:AutoGen.obj
+ 0004:0000001c       $unwind$SdMmcWaitCMDComplete 000000000000501c     SdioControllerDxeLib:SdioController.obj
+ 0004:0000001c       $unwind$SdioInitSmmData    000000000000501c     SdioSmm:SdioSmm.obj
+ 0004:00000030       $unwind$InstallSwSmiHandlerForLegacy 0000000000005030     SdioSmm:SdioSmm.obj
+ 0004:00000038       $unwind$SdMmcAPIRead       0000000000005038     SdioSmm:SdioSmm.obj
+ 0004:00000050       $unwind$SdMmcAPIWrite      0000000000005050     SdioSmm:SdioSmm.obj
+ 0004:00000050       $unwind$SdMmcWrite         0000000000005050     SdioControllerDxeLib:SdioController.obj
+ 0004:00000068       $unwind$SdMmcApiDeviceGeometry 0000000000005068     SdioSmm:SdioSmm.obj
+ 0004:00000068       $unwind$SdMmcApiReset      0000000000005068     SdioSmm:SdioSmm.obj
+ 0004:00000068       $unwind$InternalAllocatePool 0000000000005068     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000068       $unwind$FreePool           0000000000005068     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000070       $unwind$SDMmcRWCMDController 0000000000005070     SdioControllerDxeLib:SdioController.obj
+ 0004:00000070       $unwind$InternalAcpiDelay  0000000000005070     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000070       $unwind$SdMmcCardGetStatus 0000000000005070     SdioControllerDxeLib:SdioController.obj
+ 0004:00000080       $unwind$SdMmcCommand       0000000000005080     SdioControllerDxeLib:SdioController.obj
+ 0004:0000009c       $unwind$SdMmcWaitXferComplete 000000000000509c     SdioControllerDxeLib:SdioController.obj
+ 0004:000000b8       $unwind$SdMmcRead          00000000000050b8     SdioControllerDxeLib:SdioController.obj
+ 0004:000000d0       $unwind$SdMmcADMADescriptorEntry 00000000000050d0     SdioControllerDxeLib:SdioController.obj

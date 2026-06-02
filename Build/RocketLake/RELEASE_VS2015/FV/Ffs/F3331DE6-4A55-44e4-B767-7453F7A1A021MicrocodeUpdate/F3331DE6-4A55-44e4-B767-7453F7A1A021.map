@@ -1,0 +1,371 @@
+ MicrocodeUpdate
+
+ Timestamp is 69fc3047 (Thu May  7 14:25:11 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000374H .text                   CODE
+ 0001:00000374 00003a07H .text$mn                CODE
+ 0002:00000000 00000230H .data                   DATA
+ 0002:00000230 00000450H .rdata                  DATA
+ 0002:00000680 00000260H .bss                    DATA
+ 0002:000008e0 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000002c4H .pdata                  DATA
+ 0004:00000000 000001ccH .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         0000000000001000     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemCompareMem      0000000000001040     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:00000060       InternalMemSetMem          0000000000001060     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000080       InternalMemSetMem64        0000000000001080     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000a0       InternalMemSetMem32        00000000000010a0     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000000c0       SetJump                    00000000000010c0     BaseLib:SetJump.obj
+ 0001:00000190       AsmCpuid                   0000000000001190     BaseLib:CpuId.obj
+ 0001:000001c0       InternalLongJump           00000000000011c0     BaseLib:LongJump.obj
+ 0001:00000270       InternalMemZeroMem         0000000000001270     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000290       CpuPause                   0000000000001290     BaseLib:CpuPause.obj
+ 0001:000002a0       AsmReadTsc                 00000000000012a0     BaseLib:ReadTsc.obj
+ 0001:000002b0       AsmWbinvd                  00000000000012b0     BaseLib:Wbinvd.obj
+ 0001:000002c0       AsmCpuidEx                 00000000000012c0     BaseLib:CpuIdEx.obj
+ 0001:000002f0       EnableInterrupts           00000000000012f0     BaseLib:EnableInterrupts.obj
+ 0001:00000300       DisableInterrupts          0000000000001300     BaseLib:DisableInterrupts.obj
+ 0001:00000310       AsmReadEflags              0000000000001310     BaseLib:ReadEflags.obj
+ 0001:00000320       AsmFlushCacheLine          0000000000001320     BaseLib:FlushCacheLine.obj
+ 0001:00000330       AsmInvd                    0000000000001330     BaseLib:Invd.obj
+ 0001:00000340       AsmReadCr0                 0000000000001340     BaseLib:ReadCr0.obj
+ 0001:00000350       AsmWriteCr0                0000000000001350     BaseLib:WriteCr0.obj
+ 0001:00000360       AsmWriteCr4                0000000000001360     BaseLib:WriteCr4.obj
+ 0001:00000370       AsmReadCr4                 0000000000001370     BaseLib:ReadCr4.obj
+ 0001:00000374       _ModuleEntryPoint          0000000000001374 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000003a4       ProcessLibraryConstructorList 00000000000013a4 f   MicrocodeUpdate:AutoGen.obj
+ 0001:000005c4       ProcessModuleEntryPointList 00000000000015c4 f   MicrocodeUpdate:AutoGen.obj
+ 0001:0000069c       GetInstalledMicrocodeRevision 000000000000169c f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:000006e4       InitMcodeBlkMap            00000000000016e4 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:000008b8       InitMicrocodeVariables     00000000000018b8 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000a44       FindMicrocodeOfStepping    0000000000001a44 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000b00       LoadMicrocode              0000000000001b00 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000b14       LoadMicrocodeEachCpu       0000000000001b14 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000b78       PresenceTest               0000000000001b78 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000b9c       UpdateControl              0000000000001b9c f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000ba4       ReadUpdateData             0000000000001ba4 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000c88       FlushBufferToFlash         0000000000001c88 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000cd0       CopyToFlashBuffer          0000000000001cd0 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000da4       WriteValueToFlashBuffer    0000000000001da4 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000e40       FillFlashBufferAndFlush    0000000000001e40 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000e94       ReWriteFit                 0000000000001e94 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:00000fdc       WriteUpdateData            0000000000001fdc f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:000013e0       MicrocodeUpdateCallback    00000000000023e0 f   MicrocodeUpdate:MicrocodeUpdate.obj
+ 0001:000014c0       FwhErase                   00000000000024c0 f   MicrocodeUpdate:FwhFvb.obj
+ 0001:00001584       FwhWrite                   0000000000002584 f   MicrocodeUpdate:FwhFvb.obj
+ 0001:00001648       InternalAssertJumpBuffer   0000000000002648 f   BaseLib:SetJump.obj
+ 0001:00001648       BiosGuardDeviceVirtualFixup 0000000000002648 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:0000164c       BufferInSmram              000000000000264c f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00001690       InternalAllocatePool       0000000000002690 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000016c0       FreePool                   00000000000026c0 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000016f8       GetHobList                 00000000000026f8 f   DxeHobLib:HobLib.obj
+ 0001:00001764       GetFirstGuidHob            0000000000002764 f   DxeHobLib:HobLib.obj
+ 0001:000017b4       InternalAcpiDelay          00000000000027b4 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001814       MicroSecondDelay           0000000000002814 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001848       IdentifyBiosGuardFlash     0000000000002848 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:000018d8       IsBiosGuardFlashInitialized 00000000000028d8 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001948       BiosGuardFlashEraseCommandEx 0000000000002948 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001a20       BiosGuardFlashEraseCommand 0000000000002a20 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001a40       BiosGuardProgramCommand    0000000000002a40 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001b14       BiosGuardReadCommand       0000000000002b14 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001b20       BiosGuardBlockWriteEnable  0000000000002b20 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001b68       BiosGuardBlockWriteDisable 0000000000002b68 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001bb0       BiosGuardDeviceWriteEnable 0000000000002bb0 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001bd4       BiosGuardDeviceWriteDisable 0000000000002bd4 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001c04       ChipsetFlashDeviceWriteEnable 0000000000002c04 f   SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0001:00001ca0       ChipsetFlashDeviceWriteDisable 0000000000002ca0 f   SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0001:00001d2c       GetFlashRegion             0000000000002d2c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00001db0       FlashRegionOperation       0000000000002db0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00001ec0       WaitForSpiCycleDone        0000000000002ec0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00001f28       WaitForWriteOperationCompleted 0000000000002f28 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000020ec       CommonConvertSpiAddress    00000000000030ec f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002220       ProgramVsccByDescriptor    0000000000003220 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:0000232c       ProgramVsccBySfdp          000000000000332c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002548       GlobalBlockProtectionUnlock 0000000000003548 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000025ec       ReinitializeSpiEnvironment 00000000000035ec f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002630       CommonSpiReadId            0000000000003630 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002c48       SpiBlockProtectUpdate      0000000000003c48 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002ddc       CheckAlignmentWithGranularity 0000000000003ddc f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00002e70       FlashInit                  0000000000003e70 f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00002eb0       AmiFlashDeviceWriteEnable  0000000000003eb0 f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00002f08       AmiFlashDeviceWriteDisable 0000000000003f08 f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00002f60       AmiFlashWriteEnable        0000000000003f60 f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00002fb0       AmiFlashWriteDisable       0000000000003fb0 f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00003000       AmiFlashProgramEx          0000000000004000 f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00003084       WriteBackInvalidateDataCacheRange 0000000000004084 f   BaseCacheMaintenanceLib:X86Cache.obj
+ 0001:0000310c       IdentifySst_25LF           000000000000410c f   SpiFlashLib:SpiIdentify.obj
+ 0001:000031e4       IdentifyAtmel_26DF         00000000000041e4 f   SpiFlashLib:SpiIdentify.obj
+ 0001:000033bc       StmCheckMemoryCapacity     00000000000043bc f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003464       SpansionCheckMemoryCapacity 0000000000004464 f   SpiFlashLib:SpiIdentify.obj
+ 0001:000034b4       SstCheckMemoryCapacity     00000000000044b4 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003514       IdentifyStm_25PExx         0000000000004514 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003c5c       IdentifySst_25VF           0000000000004c5c f   SpiFlashLib:SpiIdentify.obj
+ 0002:00000000       gEfiSmmCpuProtocolGuid     0000000000005000     MicrocodeUpdate:AutoGen.obj
+ 0002:00000010       gAmiSmmBufferValidationProtocolGuid 0000000000005010     MicrocodeUpdate:AutoGen.obj
+ 0002:00000020       gEfiHobListGuid            0000000000005020     MicrocodeUpdate:AutoGen.obj
+ 0002:00000030       gEfiSmmBase2ProtocolGuid   0000000000005030     MicrocodeUpdate:AutoGen.obj
+ 0002:00000040       gEfiSmmAccess2ProtocolGuid 0000000000005040     MicrocodeUpdate:AutoGen.obj
+ 0002:00000050       gEfiSmmSwDispatch2ProtocolGuid 0000000000005050     MicrocodeUpdate:AutoGen.obj
+ 0002:00000060       gMcodeFfsguid              0000000000005060     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000070       gFirstEmptyBlk             0000000000005070     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000078       mFrequencyHobGuid          0000000000005078     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000090       mBiosGuardFlash            0000000000005090     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:000000f8       gExFlashPart               00000000000050f8     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000120       gCommonSpiFlash            0000000000005120     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000180       gSpiBase                   0000000000005180     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000188       gAmiFlashDeviceBase        0000000000005188     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:00000190       gOemFlashWriteDisable      0000000000005190     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:000001a0       gOemFlashWriteEnable       00000000000051a0     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:000001b0       Atmel_26DF                 00000000000051b0     SpiFlashLib:SpiIdentify.obj
+ 0002:000001d0       Sst_25VF                   00000000000051d0     SpiFlashLib:SpiIdentify.obj
+ 0002:000001f0       Stm_25PE                   00000000000051f0     SpiFlashLib:SpiIdentify.obj
+ 0002:00000210       Sst_25LF                   0000000000005210     SpiFlashLib:SpiIdentify.obj
+ 0002:00000230       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 0000000000005230     MicrocodeUpdate:AutoGen.obj
+ 0002:00000238       MicrocodeUpdate            0000000000005238     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000260       gFlashList                 0000000000005260     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:00000290       ??_C@_0M@ICAIJEMN@SST?525LF040?$AA@ 0000000000005290     SpiFlashLib:SpiIdentify.obj
+ 0002:000002a0       ??_C@_0M@ILBCGNKJ@SST?525LF080?$AA@ 00000000000052a0     SpiFlashLib:SpiIdentify.obj
+ 0002:000002b0       ??_C@_0BG@LPBGKOOP@ATMEL?526DF041?125DF041?$AA@ 00000000000052b0     SpiFlashLib:SpiIdentify.obj
+ 0002:000002c8       ??_C@_0BG@LMBGMFEM@ATMEL?526DF081?125DF081?$AA@ 00000000000052c8     SpiFlashLib:SpiIdentify.obj
+ 0002:000002e0       ??_C@_0BG@BFCHKDNI@ATMEL?526DF161?125DQ161?$AA@ 00000000000052e0     SpiFlashLib:SpiIdentify.obj
+ 0002:000002f8       ??_C@_0BG@DGAFGFAA@ATMEL?526DF321?125DF321?$AA@ 00000000000052f8     SpiFlashLib:SpiIdentify.obj
+ 0002:00000310       ??_C@_0BG@HFEAFEND@ATMEL?526DF641?125DF641?$AA@ 0000000000005310     SpiFlashLib:SpiIdentify.obj
+ 0002:00000328       ??_C@_0BB@LHFCFDKL@ADESTO?5AT25SF641?$AA@ 0000000000005328     SpiFlashLib:SpiIdentify.obj
+ 0002:00000340       ??_C@_0BB@PNOCELAK@ADESTO?5AT25SL641?$AA@ 0000000000005340     SpiFlashLib:SpiIdentify.obj
+ 0002:00000358       ??_C@_0BC@JBNAMNFC@ADESTO?5AT25SL128A?$AA@ 0000000000005358     SpiFlashLib:SpiIdentify.obj
+ 0002:00000370       ??_C@_0BI@MCLCCDBN@STM?1Numonyx?525PE?5Series?$AA@ 0000000000005370     SpiFlashLib:SpiIdentify.obj
+ 0002:00000388       ??_C@_0BA@PNOHMLAP@SST?526VF?5Series?$AA@ 0000000000005388     SpiFlashLib:SpiIdentify.obj
+ 0002:00000398       ??_C@_0BD@FMNGBIFG@PMC?525LV?1LQ?5Series?$AA@ 0000000000005398     SpiFlashLib:SpiIdentify.obj
+ 0002:000003b0       ??_C@_0BA@KIAEJIGD@AMIC?525L?5Series?$AA@ 00000000000053b0     SpiFlashLib:SpiIdentify.obj
+ 0002:000003c0       ??_C@_0BD@OILELCMH@AMIC?525L?1LQ?5Series?$AA@ 00000000000053c0     SpiFlashLib:SpiIdentify.obj
+ 0002:000003d8       ??_C@_0BG@BPJEDPN@EON?525F?1Q?1S?1QH?5Series?$AA@ 00000000000053d8     SpiFlashLib:SpiIdentify.obj
+ 0002:000003f0       ??_C@_0CC@GBNBPHNC@STM?1Micron?1Numonyx?525PF?1PX?5Serie@ 00000000000053f0     SpiFlashLib:SpiIdentify.obj
+ 0002:00000418       ??_C@_0BA@ODCBPCOI@XMC?525QU?5Series?$AA@ 0000000000005418     SpiFlashLib:SpiIdentify.obj
+ 0002:00000428       ??_C@_0BA@LOKOFHMO@XMC?525QH?5Series?$AA@ 0000000000005428     SpiFlashLib:SpiIdentify.obj
+ 0002:00000438       ??_C@_0BC@BFAMEEKH@MXIC?525L?1U?5Series?$AA@ 0000000000005438     SpiFlashLib:SpiIdentify.obj
+ 0002:00000450       ??_C@_0BA@BMMBPDIM@MXIC?525R?5Series?$AA@ 0000000000005450     SpiFlashLib:SpiIdentify.obj
+ 0002:00000460       ??_C@_0BA@NGBBGBA@MXIC?577L?5Series?$AA@ 0000000000005460     SpiFlashLib:SpiIdentify.obj
+ 0002:00000470       ??_C@_0BF@MFCAJJDK@Winbond?525X?1Q?5Series?$AA@ 0000000000005470     SpiFlashLib:SpiIdentify.obj
+ 0002:00000488       ??_C@_0BG@IBFPLILI@GigaDevice?525Q?5Series?$AA@ 0000000000005488     SpiFlashLib:SpiIdentify.obj
+ 0002:000004a0       ??_C@_0P@CJOJOBJA@EON?525P?5Series?$AA@ 00000000000054a0     SpiFlashLib:SpiIdentify.obj
+ 0002:000004b0       ??_C@_0BO@MDOPJKIC@STM?1Micron?1Numonyx?525P?5Series?$AA@ 00000000000054b0     SpiFlashLib:SpiIdentify.obj
+ 0002:000004d0       ??_C@_0BK@DLOLFAHB@Micron?1Numonyx?525Q?5Series?$AA@ 00000000000054d0     SpiFlashLib:SpiIdentify.obj
+ 0002:000004f0       ??_C@_0BF@PAFNJCPP@Spansion?525FL?5Series?$AA@ 00000000000054f0     SpiFlashLib:SpiIdentify.obj
+ 0002:00000508       ??_C@_0BI@KLDHOHPJ@Spansion?525FL?$CIP?$CJ?5Series?$AA@ 0000000000005508     SpiFlashLib:SpiIdentify.obj
+ 0002:00000520       ??_C@_0BI@HEHJJNOG@Spansion?525FL?$CIK?$CJ?5Series?$AA@ 0000000000005520     SpiFlashLib:SpiIdentify.obj
+ 0002:00000538       ??_C@_0BI@JGKFIGJP@Spansion?525FL?$CIL?$CJ?5Series?$AA@ 0000000000005538     SpiFlashLib:SpiIdentify.obj
+ 0002:00000550       ??_C@_0BJ@BOEGKLMD@Intel?1Numonyx?525F160?1320?$AA@ 0000000000005550     SpiFlashLib:SpiIdentify.obj
+ 0002:00000570       ??_C@_0BD@EBCIPMOE@FIDELIX?525Q?5Series?$AA@ 0000000000005570     SpiFlashLib:SpiIdentify.obj
+ 0002:00000588       ??_C@_0BD@LNMENIB@FIDELIX?525M?5Series?$AA@ 0000000000005588     SpiFlashLib:SpiIdentify.obj
+ 0002:000005a0       ??_C@_0BD@DJENFMCM@Fudan?5FM25Q?5Series?$AA@ 00000000000055a0     SpiFlashLib:SpiIdentify.obj
+ 0002:000005b8       ??_C@_0BB@EDLPJACC@ISSI?525LP?5Series?$AA@ 00000000000055b8     SpiFlashLib:SpiIdentify.obj
+ 0002:000005d0       ??_C@_0BB@JMPBOKDN@ISSI?525WP?5Series?$AA@ 00000000000055d0     SpiFlashLib:SpiIdentify.obj
+ 0002:000005e8       ??_C@_0BG@HJCBFCGC@ESMT?525L?5QA?1PA?5Series?$AA@ 00000000000055e8     SpiFlashLib:SpiIdentify.obj
+ 0002:00000600       ??_C@_0P@HDDHEJKO@XTX?525F?5Series?$AA@ 0000000000005600     SpiFlashLib:SpiIdentify.obj
+ 0002:00000610       ??_C@_0BA@GEAFKNAO@SST?525VF?5Series?$AA@ 0000000000005610     SpiFlashLib:SpiIdentify.obj
+ 0002:00000620       ??_C@_0BC@FKPFGNKN@ESMT?525L?5T?5Series?$AA@ 0000000000005620     SpiFlashLib:SpiIdentify.obj
+ 0002:00000638       ??_C@_0BC@IFCPFGFG@ESMT?525L?5B?5Series?$AA@ 0000000000005638     SpiFlashLib:SpiIdentify.obj
+ 0002:00000680       gMcodeFlashStartUpdate     0000000000005680     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000690       gMcodeBlkMap               0000000000005690     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000698       gNumMcodeBlks              0000000000005698     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:000006a0       pFit                       00000000000056a0     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:000006a8       gMcodeFlashSizeUpdate      00000000000056a8     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:000006b0       gST                        00000000000056b0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000006b8       gBS                        00000000000056b8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000006c0       gSmst                      00000000000056c0     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:000006c8       mHobList                   00000000000056c8     DxeHobLib:HobLib.obj
+ 0002:000006d0       gBiosGuardInstance         00000000000056d0     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:000006d8       gFlashInitialized          00000000000056d8     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:000006e0       gBiosGuardSmst             00000000000056e0     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:000006e8       gBiosGuardSmmBase2         00000000000056e8     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:00000710       gDeviceVirtual             0000000000005710     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000720       gDeviceWriteEnabled        0000000000005720     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000728       gFlashApi                  0000000000005728     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:00000730       gFlashId                   0000000000005730     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:00000738       SmmAmiBufferValidationLibValidationProtocol 0000000000005738     SmmAmiBufferValidationLib:SmmAmiBufferValidationLib.obj
+ 0002:00000880       gFlashDeviceNumber         0000000000005880     <common>
+ 0002:000008b0       mSmramRangeCount           00000000000058b0     <common>
+ 0002:000008b8       mSmramRanges               00000000000058b8     <common>
+ 0002:000008c0       SmmCpuProtocol             00000000000058c0     <common>
+ 0002:000008c8       gFlashWriteBuffer          00000000000058c8     <common>
+ 0002:000008d0       gCpuSignature              00000000000058d0     <common>
+ 0002:000008d4       gFitSize                   00000000000058d4     <common>
+ 0002:000008d8       gUcRevision                00000000000058d8     <common>
+ 0002:000008dc       gCpuFlag                   00000000000058dc     <common>
+
+ entry point at        0001:00000374
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000101a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000102a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000001033     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000103       CetDone                    0000000000001103     BaseLib:SetJump.obj
+ 0001:0000019f       AsmCpuid.0                 000000000000119f     BaseLib:CpuId.obj
+ 0001:000001a4       AsmCpuid.1                 00000000000011a4     BaseLib:CpuId.obj
+ 0001:000001ab       AsmCpuid.2                 00000000000011ab     BaseLib:CpuId.obj
+ 0001:000001b4       AsmCpuid.3                 00000000000011b4     BaseLib:CpuId.obj
+ 0001:000001f0       CetDone                    00000000000011f0     BaseLib:LongJump.obj
+ 0001:000002d5       AsmCpuidEx.0               00000000000012d5     BaseLib:CpuIdEx.obj
+ 0001:000002dc       AsmCpuidEx.1               00000000000012dc     BaseLib:CpuIdEx.obj
+ 0001:000002e3       AsmCpuidEx.2               00000000000012e3     BaseLib:CpuIdEx.obj
+ 0001:000002ec       AsmCpuidEx.3               00000000000012ec     BaseLib:CpuIdEx.obj
+ 0001:00001bf8       BiosGuardGetEraseGranularity 0000000000002bf8 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001f6c       IsEqualOrClean             0000000000002f6c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002694       CommonSpiEraseCommandEx    0000000000003694 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000028dc       CommonSpiEraseCommand      00000000000038dc f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000028f8       CommonSpiProgramCommand    00000000000038f8 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002b40       CommonSpiReadCommand       0000000000003b40 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002cf0       CommonSpiBlockWriteEnable  0000000000003cf0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002d30       CommonSpiBlockWriteDisable 0000000000003d30 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002d48       CommonSpiDeviceWriteEnable 0000000000003d48 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002d64       CommonSpiDeviceWriteDisable 0000000000003d64 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002d6c       CommonSpiGetEraseGranularity 0000000000003d6c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002dc4       CommonSpiDeviceVirtualFixup 0000000000003dc4 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000000f0       ?TryErase64K@?1??CommonSpiEraseCommandEx@@9@9 00000000000050f0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000688       ?IsInitError@?1??MicrocodeUpdateCallback@@9@9 0000000000005688     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:000006ac       ?IsInit@?1??MicrocodeUpdateCallback@@9@9 00000000000056ac     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:000006f0       gAmiCspSmmBase2            00000000000056f0     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:000006f8       gAmiCspInSmm               00000000000056f8     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000700       gMaxFlashLimit             0000000000005700     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000708       gBiosRegionBase            0000000000005708     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000718       gBiosRegionLimit           0000000000005718     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000740       mJumpContext               0000000000005740     MicrocodeUpdate:AutoGen.obj
+ 0002:00000840       mDriverEntryPointStatus    0000000000005840     MicrocodeUpdate:AutoGen.obj
+ 0002:00000848       gFlashBuffer               0000000000005848     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000850       gFlashBlk                  0000000000005850     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000858       gFlashBufferPos            0000000000005858     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000860       gFlashBufferUsed           0000000000005860     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0002:00000868       gGranularity               0000000000005868     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000006000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000600c     MicrocodeUpdate:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000006018     MicrocodeUpdate:AutoGen.obj
+ 0003:00000024       $pdata$GetInstalledMicrocodeRevision 0000000000006024     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000030       $pdata$InitMcodeBlkMap     0000000000006030     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:0000003c       $pdata$InitMicrocodeVariables 000000000000603c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000048       $pdata$FindMicrocodeOfStepping 0000000000006048     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000054       $pdata$LoadMicrocodeEachCpu 0000000000006054     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000060       $pdata$ReadUpdateData      0000000000006060     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:0000006c       $pdata$FlushBufferToFlash  000000000000606c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000078       $pdata$CopyToFlashBuffer   0000000000006078     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000084       $pdata$WriteValueToFlashBuffer 0000000000006084     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:00000090       $pdata$FillFlashBufferAndFlush 0000000000006090     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:0000009c       $pdata$ReWriteFit          000000000000609c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:000000a8       $pdata$WriteUpdateData     00000000000060a8     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:000000b4       $pdata$MicrocodeUpdateCallback 00000000000060b4     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0003:000000c0       $pdata$FwhErase            00000000000060c0     MicrocodeUpdate:FwhFvb.obj
+ 0003:000000cc       $pdata$FwhWrite            00000000000060cc     MicrocodeUpdate:FwhFvb.obj
+ 0003:000000d8       $pdata$InternalAllocatePool 00000000000060d8     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:000000e4       $pdata$FreePool            00000000000060e4     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:000000f0       $pdata$GetFirstGuidHob     00000000000060f0     DxeHobLib:HobLib.obj
+ 0003:000000fc       $pdata$InternalAcpiDelay   00000000000060fc     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:00000108       $pdata$MicroSecondDelay    0000000000006108     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:00000114       $pdata$IdentifyBiosGuardFlash 0000000000006114     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000120       $pdata$IsBiosGuardFlashInitialized 0000000000006120     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:0000012c       $pdata$BiosGuardFlashEraseCommandEx 000000000000612c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000138       $pdata$BiosGuardFlashEraseCommand 0000000000006138     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000144       $pdata$BiosGuardProgramCommand 0000000000006144     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000150       $pdata$BiosGuardBlockWriteEnable 0000000000006150     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:0000015c       $pdata$BiosGuardBlockWriteDisable 000000000000615c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000168       $pdata$BiosGuardDeviceWriteEnable 0000000000006168     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000174       $pdata$BiosGuardDeviceWriteDisable 0000000000006174     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000180       $pdata$FlashRegionOperation 0000000000006180     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:0000018c       $pdata$WaitForWriteOperationCompleted 000000000000618c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000198       $pdata$IsEqualOrClean      0000000000006198     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001a4       $pdata$CommonConvertSpiAddress 00000000000061a4     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001b0       $pdata$ProgramVsccByDescriptor 00000000000061b0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001bc       $pdata$ProgramVsccBySfdp   00000000000061bc     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001c8       $pdata$GlobalBlockProtectionUnlock 00000000000061c8     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001d4       $pdata$ReinitializeSpiEnvironment 00000000000061d4     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001e0       $pdata$CommonSpiReadId     00000000000061e0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001ec       $pdata$CommonSpiEraseCommandEx 00000000000061ec     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001f8       $pdata$CommonSpiEraseCommand 00000000000061f8     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000204       $pdata$CommonSpiProgramCommand 0000000000006204     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000210       $pdata$CommonSpiReadCommand 0000000000006210     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:0000021c       $pdata$SpiBlockProtectUpdate 000000000000621c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000228       $pdata$CommonSpiBlockWriteEnable 0000000000006228     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000234       $pdata$CheckAlignmentWithGranularity 0000000000006234     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:00000240       $pdata$FlashInit           0000000000006240     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:0000024c       $pdata$AmiFlashDeviceWriteEnable 000000000000624c     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:00000258       $pdata$AmiFlashDeviceWriteDisable 0000000000006258     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:00000264       $pdata$AmiFlashWriteEnable 0000000000006264     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:00000270       $pdata$AmiFlashWriteDisable 0000000000006270     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:0000027c       $pdata$AmiFlashProgramEx   000000000000627c     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:00000288       $pdata$WriteBackInvalidateDataCacheRange 0000000000006288     BaseCacheMaintenanceLib:X86Cache.obj
+ 0003:00000294       $pdata$IdentifySst_25LF    0000000000006294     SpiFlashLib:SpiIdentify.obj
+ 0003:000002a0       $pdata$IdentifyAtmel_26DF  00000000000062a0     SpiFlashLib:SpiIdentify.obj
+ 0003:000002ac       $pdata$IdentifyStm_25PExx  00000000000062ac     SpiFlashLib:SpiIdentify.obj
+ 0003:000002b8       $pdata$IdentifySst_25VF    00000000000062b8     SpiFlashLib:SpiIdentify.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000007000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$AmiFlashWriteEnable 0000000000007000     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:00000000       $unwind$CommonSpiReadId    0000000000007000     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000000       $unwind$AmiFlashDeviceWriteDisable 0000000000007000     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:00000000       $unwind$AmiFlashDeviceWriteEnable 0000000000007000     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:00000000       $unwind$ReinitializeSpiEnvironment 0000000000007000     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000000       $unwind$AmiFlashWriteDisable 0000000000007000     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:00000000       $unwind$GlobalBlockProtectionUnlock 0000000000007000     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000000       $unwind$FreePool           0000000000007000     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$MicroSecondDelay   0000000000007000     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000000       $unwind$CommonConvertSpiAddress 0000000000007000     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000007008     MicrocodeUpdate:AutoGen.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000007014     MicrocodeUpdate:AutoGen.obj
+ 0004:0000001c       $unwind$GetInstalledMicrocodeRevision 000000000000701c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:00000024       $unwind$InitMcodeBlkMap    0000000000007024     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:0000003c       $unwind$InitMicrocodeVariables 000000000000703c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:00000048       $unwind$FindMicrocodeOfStepping 0000000000007048     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:00000050       $unwind$LoadMicrocodeEachCpu 0000000000007050     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:00000050       $unwind$FlashInit          0000000000007050     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:0000005c       $unwind$BiosGuardBlockWriteDisable 000000000000705c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:0000005c       $unwind$InternalAcpiDelay  000000000000705c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:0000005c       $unwind$IdentifyAtmel_26DF 000000000000705c     SpiFlashLib:SpiIdentify.obj
+ 0004:0000005c       $unwind$IdentifyBiosGuardFlash 000000000000705c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:0000005c       $unwind$BiosGuardBlockWriteEnable 000000000000705c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:0000005c       $unwind$ReWriteFit         000000000000705c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:0000005c       $unwind$IdentifySst_25LF   000000000000705c     SpiFlashLib:SpiIdentify.obj
+ 0004:0000005c       $unwind$IdentifySst_25VF   000000000000705c     SpiFlashLib:SpiIdentify.obj
+ 0004:0000005c       $unwind$ReadUpdateData     000000000000705c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:0000005c       $unwind$FwhErase           000000000000705c     MicrocodeUpdate:FwhFvb.obj
+ 0004:0000005c       $unwind$IdentifyStm_25PExx 000000000000705c     SpiFlashLib:SpiIdentify.obj
+ 0004:0000006c       $unwind$BiosGuardFlashEraseCommand 000000000000706c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:0000006c       $unwind$CommonSpiEraseCommand 000000000000706c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:0000006c       $unwind$FlushBufferToFlash 000000000000706c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:0000006c       $unwind$GetFirstGuidHob    000000000000706c     DxeHobLib:HobLib.obj
+ 0004:0000006c       $unwind$FillFlashBufferAndFlush 000000000000706c     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:0000006c       $unwind$WaitForWriteOperationCompleted 000000000000706c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:0000006c       $unwind$BiosGuardDeviceWriteDisable 000000000000706c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:0000006c       $unwind$InternalAllocatePool 000000000000706c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000006c       $unwind$BiosGuardDeviceWriteEnable 000000000000706c     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:0000006c       $unwind$SpiBlockProtectUpdate 000000000000706c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:0000006c       $unwind$CommonSpiBlockWriteEnable 000000000000706c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000074       $unwind$CopyToFlashBuffer  0000000000007074     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:00000084       $unwind$WriteValueToFlashBuffer 0000000000007084     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:00000090       $unwind$WriteUpdateData    0000000000007090     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:000000ac       $unwind$MicrocodeUpdateCallback 00000000000070ac     MicrocodeUpdate:MicrocodeUpdate.obj
+ 0004:000000b8       $unwind$FwhWrite           00000000000070b8     MicrocodeUpdate:FwhFvb.obj
+ 0004:000000d0       $unwind$IsBiosGuardFlashInitialized 00000000000070d0     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:000000d8       $unwind$BiosGuardFlashEraseCommandEx 00000000000070d8     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:000000e8       $unwind$BiosGuardProgramCommand 00000000000070e8     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:000000fc       $unwind$FlashRegionOperation 00000000000070fc     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:0000010c       $unwind$IsEqualOrClean     000000000000710c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000128       $unwind$ProgramVsccByDescriptor 0000000000007128     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000140       $unwind$ProgramVsccBySfdp  0000000000007140     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000158       $unwind$CommonSpiEraseCommandEx 0000000000007158     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000170       $unwind$CommonSpiProgramCommand 0000000000007170     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:0000018c       $unwind$CommonSpiReadCommand 000000000000718c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:000001a4       $unwind$CheckAlignmentWithGranularity 00000000000071a4     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:000001ac       $unwind$AmiFlashProgramEx  00000000000071ac     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:000001bc       $unwind$WriteBackInvalidateDataCacheRange 00000000000071bc     BaseCacheMaintenanceLib:X86Cache.obj

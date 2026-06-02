@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "LEM_ESA_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "ESA_BINARY_SUPPORT" "=" "1"
+#    Token = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "1"
+    Help  = "LEM Esa Only"
+End
+
+PATH
+    Name  = "LEM_ESA_DIR"
+End
+
+ELINK
+    Name  = "$(LEM_ESA_DIR)/LEMESAHelper.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "$(LEM_ESA_DIR)/LemPswPrompt.c"
+#    Parent  = "ESA_TSE_SOURCE_FILES"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "$(LEM_ESA_DIR)/buffer.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_ESA_DIR)/page.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "LemESAShowComputraceMsgBox,"
+    Parent  = "ShowSetupStartingPage,"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "$(LEM_ESA_DIR)/CommonLib.c"
+#    Parent  = "ESA_TSE_SOURCE_FILES"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "$(LEM_ESA_DIR)/PopupPassword.c"
+#    Parent  = "ESA_TSE_SOURCE_FILES"
+#    InvokeOrder = AfterParent
+#End

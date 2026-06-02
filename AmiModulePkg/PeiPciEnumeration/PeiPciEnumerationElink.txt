@@ -1,0 +1,13 @@
+#define PEI_PCI_BRIDGE_LIST @Elink(PEI_PCI_BRIDGE_LIST, "@Child", " ", "%n")
+#define PEI_PCI_CLASS_CODE_LIST @Elink(PEI_PCI_CLASSCODE_LIST, "@Child", " ", "%n")
+
+typedef EFI_STATUS (INIT_FUNCTION)(IN EFI_PHYSICAL_ADDRESS);
+
+@Elink(PreEnumerationInitFuncHook,
+"EFI_STATUS @Child(IN EFI_PHYSICAL_ADDRESS PciConfigAddress);
+", "", "")
+
+INIT_FUNCTION *PreEnumerationInitFuncHookList[] = {
+@Elink(PreEnumerationInitFuncHook,
+"    @Child,", "%n", "%n    NULL")
+};

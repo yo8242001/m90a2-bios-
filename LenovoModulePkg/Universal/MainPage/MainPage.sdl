@@ -1,0 +1,77 @@
+TOKEN
+	Name  = "MainPage_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable MainPage support in Project"
+End
+
+PATH
+	Name  = "Lenovo_MainPage_DIR"
+End
+
+ELINK
+    Name  = "$(Lenovo_MainPage_DIR)\MainPage.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmiSmbiosProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+    Token = "SMBIOS_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gMiscFunctionPortingProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLEMDeviceInfoProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_MainPage_DIR)\SMBMainPage.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+    Token = "SMBIOS_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "InitSMBStrings,"
+	Parent  = "SetupStringInit"
+	InvokeOrder = AfterParent
+	Token = "SMBIOS_SUPPORT" "=" "1"
+End
+			
+ELINK
+	Name  = "InitSysSummaryStrings,"
+	Parent  = "SetupStringInit"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMCSPLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LnvSmbiosLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ITEM_CALLBACK(MAIN_FORM_SET_CLASS,0,SETUP_INTERACTIVE_KEY,UpdateSysSummaryStringsITEMCallback),"
+	Parent  = "SetupItemCallbacks"
+	InvokeOrder = AfterParent
+End

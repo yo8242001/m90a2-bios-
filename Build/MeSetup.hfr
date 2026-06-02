@@ -1,0 +1,1218 @@
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define MAIN_FORM_SET
+#define ADVANCED_FORM_SET
+#define CHIPSET_FORM_SET
+#define SECURITY_FORM_SET
+#define BOOT_FORM_SET
+#define EXIT_FORM_SET
+#define FORM_SET_FORM
+#define FORM_SET_ITEM
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_VARSTORE
+  
+     
+     
+     
+
+  
+     
+     
+     
+#endif 
+    
+#ifdef FORM_SET_GOTO
+  
+  
+     
+     
+#endif 
+
+#ifdef FORM_SET_FORM
+ 
+   
+
+  
+     
+     
+     
+     
+     
+   
+    
+    
+    
+    
+    
+   
+
+  
+     
+     
+     
+     
+     
+  
+     
+     
+     
+     
+     
+
+  
+     
+     
+     
+     
+     
+  
+     
+     
+     
+     
+     
+
+  
+    
+             
+    #ifndef ME_ONEOF_MESTATECONTROL 
+      #define ME_ONEOF_MESTATECONTROL \
+      oneof varid   = ME_SETUP_STORAGE.MeStateControl,\
+      prompt      = STRING_TOKEN(STR_ME_STATE_CONTROL_PROMPT),\
+      help        = STRING_TOKEN(STR_ME_STATE_CONTROL_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+  
+
+   
+     
+                
+                
+       
+
+         
+          #ifndef ME_ONEOF_MNGSTATE 
+      #define ME_ONEOF_MNGSTATE \
+      oneof varid   = ME_SETUP_STORAGE.MngState,\
+            questionid  = AUTO_ID(MNG_STATE_KEY),\
+\
+            prompt      = STRING_TOKEN(STR_MNG_STATE_PROMPT),\
+            help        = STRING_TOKEN(STR_MNG_STATE_HELP),\
+            option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = INTERACTIVE | RESET_REQUIRED;\
+            option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = DEFAULT | INTERACTIVE | RESET_REQUIRED;\
+          endoneof;
+      #endif
+
+        
+         
+           
+            #ifndef ME_ONEOF_AMT 
+      #define ME_ONEOF_AMT \
+      oneof varid   = ME_SETUP.Amt,\
+              prompt      = STRING_TOKEN(STR_AMT_PROMPT),\
+              help        = STRING_TOKEN(STR_AMT_HELP),\
+              option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+              option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | RESET_REQUIRED;\
+            endoneof;
+      #endif
+
+          
+
+           
+              
+                 
+                 
+          
+         
+
+       
+     
+     
+      #ifndef ME_ONEOF_MEUNCONFIGONRTCCLEAR 
+      #define ME_ONEOF_MEUNCONFIGONRTCCLEAR \
+      oneof varid   = ME_SETUP.MeUnconfigOnRtcClear,\
+        prompt      = STRING_TOKEN (STR_ME_UNCONF_RTC_STATE_PROMPT),\
+        help        = STRING_TOKEN (STR_ME_UNCONF_RTC_STATE_PROMPT_HELP),\
+\
+        option text = STRING_TOKEN (STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN (STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+
+    #ifndef ME_ONEOF_COMMSHUBENABLE 
+      #define ME_ONEOF_COMMSHUBENABLE \
+      oneof varid   = ME_SETUP.CommsHubEnable,\
+      prompt      = STRING_TOKEN (STR_COMMS_HUB_PROMPT),\
+      help        = STRING_TOKEN (STR_COMMS_HUB_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef ME_ONEOF_MEJHISUPPORT 
+      #define ME_ONEOF_MEJHISUPPORT \
+      oneof varid   = ME_SETUP.MeJhiSupport,\
+      prompt      = STRING_TOKEN(STR_ME_JHI_CONTROL_PROMPT),\
+      help        = STRING_TOKEN(STR_ME_JHI_CONTROL_PROMPT_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+
+    #ifndef ME_ONEOF_COREBIOSDONEENABLED 
+      #define ME_ONEOF_COREBIOSDONEENABLED \
+      oneof varid   = ME_SETUP.CoreBiosDoneEnabled,\
+      prompt      = STRING_TOKEN(STR_ME_CORE_BIOS_DONE_PROMPT),\
+      help        = STRING_TOKEN(STR_ME_CORE_BIOS_DONE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    
+
+    
+       
+       
+    
+       
+       
+
+    
+       
+       
+     
+       
+        
+           
+           
+       
+     
+
+    
+       
+       
+    
+       
+       
+
+   
+ 
+
+ 
+   
+  
+  
+  
+  
+   
+          
+          
+          
+
+          
+  
+
+  
+     
+     
+     
+     
+     
+  
+
+  #ifndef ME_ONEOF_TPMDEVICESELECTION 
+      #define ME_ONEOF_TPMDEVICESELECTION \
+      oneof varid  = AMI_WRAPPER_SETUP.TpmDeviceSelection,\
+    prompt   = STRING_TOKEN(STR_TPMDEVICE_SELECTION_PROMPT),\
+    help     = STRING_TOKEN(STR_TPMDEVICE_SELECTION_HELP),\
+    option text    = STRING_TOKEN(STR_DTPM_STRING), value = 0, flags = RESET_REQUIRED;\
+\
+    option text    = STRING_TOKEN(STR_PTT_STRING), value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+   
+
+      
+                
+      #ifndef ME_ONEOF_TPMDEACTIVATE 
+      #define ME_ONEOF_TPMDEACTIVATE \
+      oneof varid   = ME_SETUP_STORAGE.TpmDeactivate,\
+        prompt      = STRING_TOKEN(STR_TPM_1_2_DEACTIVATE_PROMPT),\
+        help        = STRING_TOKEN(STR_TPM_1_2_DEACTIVATE_PROMPT_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+      endoneof;
+      #endif
+
+     
+   
+
+ 
+ 
+   
+
+  #ifndef ME_ONEOF_MEFWDOWNGRADE 
+      #define ME_ONEOF_MEFWDOWNGRADE \
+      oneof varid   = ME_SETUP.MeFwDowngrade,\
+    prompt      = STRING_TOKEN(STR_AMT_ME_FW_DOWNGRADE_PROMPT),\
+    help        = STRING_TOKEN(STR_AMT_ME_FW_DOWNGRADE_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+   
+    #ifndef ME_ONEOF_FWUPDENABLED 
+      #define ME_ONEOF_FWUPDENABLED \
+      oneof varid   = ME_SETUP_STORAGE.FwUpdEnabled,\
+      prompt      = STRING_TOKEN(STR_FW_UPDATE_PROMPT),\
+      help        = STRING_TOKEN(STR_FW_UPDATE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+
+ 
+ 
+
+   
+  
+     
+     
+     
+     
+     
+
+  
+     
+     
+     
+     
+     
+  
+
+   
+    #ifndef ME_ONEOF_UPIDSTATE 
+      #define ME_ONEOF_UPIDSTATE \
+      oneof varid   = ME_SETUP_STORAGE.UpidState,\
+      prompt      = STRING_TOKEN(STR_UPID_STATE_PROMPT),\
+      help        = STRING_TOKEN(STR_UPID_STATE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+    #ifndef ME_ONEOF_UPIDOSCONTROLSTATE 
+      #define ME_ONEOF_UPIDOSCONTROLSTATE \
+      oneof varid   = ME_SETUP_STORAGE.UpidOsControlState,\
+      prompt      = STRING_TOKEN(STR_UPID_OS_CONTROL_STATE_PROMPT),\
+      help        = STRING_TOKEN(STR_UPID_OS_CONTROL_STATE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+
+ 
+ 
+   
+
+  #ifndef ME_CHECKBOX_HECITIMEOUTS 
+      #define ME_CHECKBOX_HECITIMEOUTS \
+      checkbox varid    = ME_SETUP.HeciTimeouts,\
+    prompt   = STRING_TOKEN(STR_HECI_TIMEOUTS_PROMPT),\
+    help     = STRING_TOKEN(STR_HECI_TIMEOUTS_HELP),\
+    \
+    \
+    flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key      = 0,\
+  endcheckbox;
+      #endif
+
+  
+
+  #ifndef ME_ONEOF_DIDINITSTAT 
+      #define ME_ONEOF_DIDINITSTAT \
+      oneof varid = ME_SETUP.DidInitStat,\
+    prompt   = STRING_TOKEN(STR_ME_DID_INIT_STAT_PROMPT),\
+    help     = STRING_TOKEN(STR_ME_DID_INIT_STAT_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ME_DID_INIT_STAT_0), value = 1, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ME_DID_INIT_STAT_1), value = 2, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ME_DID_INIT_STAT_2), value = 3, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+  #ifndef ME_ONEOF_DISABLECPUREPLACEDPOLLING 
+      #define ME_ONEOF_DISABLECPUREPLACEDPOLLING \
+      oneof varid    = ME_SETUP.DisableCpuReplacedPolling,\
+    prompt   = STRING_TOKEN(STR_CPU_REPLACED_POLLING_DISABLE_PROMPT),\
+    help     = STRING_TOKEN(STR_CPU_REPLACED_POLLING_DISABLE_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef ME_ONEOF_DISABLEMESSAGECHECK 
+      #define ME_ONEOF_DISABLEMESSAGECHECK \
+      oneof varid    = ME_SETUP.DisableMessageCheck,\
+    prompt   = STRING_TOKEN(STR_DISABLE_MESSAGE_CHECK_PROMPT),\
+    help     = STRING_TOKEN(STR_DISABLE_MESSAGE_CHECK_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+  #ifndef ME_ONEOF_SKIPMBPHOB 
+      #define ME_ONEOF_SKIPMBPHOB \
+      oneof varid    = ME_SETUP.SkipMbpHob,\
+    prompt   = STRING_TOKEN(STR_SKIP_MBP_HOB_PROMPT),\
+    help     = STRING_TOKEN(STR_SKIP_MBP_HOB_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef ME_CHECKBOX_HECICOMMUNICATION2 
+      #define ME_CHECKBOX_HECICOMMUNICATION2 \
+      checkbox varid = ME_SETUP.HeciCommunication2,\
+    prompt = STRING_TOKEN(STR_HECI_COMM_PROMPT2),\
+    help   = STRING_TOKEN(STR_HECI_COMM_HELP2),\
+    \
+    \
+    flags  = RESET_REQUIRED,\
+    key    = 0,\
+  endcheckbox;
+      #endif
+
+  #ifndef ME_CHECKBOX_KTDEVICEENABLE 
+      #define ME_CHECKBOX_KTDEVICEENABLE \
+      checkbox varid = ME_SETUP.KtDeviceEnable,\
+    prompt = STRING_TOKEN(STR_KT_DEVICE_ENABLE_PROMPT),\
+    help   = STRING_TOKEN(STR_KT_DEVICE_ENABLE_HELP),\
+    \
+    \
+    flags  = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key    = 0,\
+  endcheckbox;
+      #endif
+
+
+  #ifndef ME_ONEOF_ENDOFPOSTMESSAGE 
+      #define ME_ONEOF_ENDOFPOSTMESSAGE \
+      oneof varid = ME_SETUP.EndOfPostMessage,\
+    prompt = STRING_TOKEN(STR_END_OF_POST_PROMPT),\
+    help = STRING_TOKEN(STR_END_OF_POST_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED),                value = 0, flags = RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_END_OF_POST_SEND_IN_DXE), value = 2, flags = DEFAULT | RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+  #ifndef ME_ONEOF_DISABLED0I3SETTINGFORHECI 
+      #define ME_ONEOF_DISABLED0I3SETTINGFORHECI \
+      oneof varid    = ME_SETUP.DisableD0I3SettingForHeci,\
+    prompt   = STRING_TOKEN(STR_D0I3_SETTING_DISABLE_PROMPT),\
+    help     = STRING_TOKEN(STR_D0I3_SETTING_DISABLE_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+
+  #ifndef ME_ONEOF_MCTPBROADCASTCYCLE 
+      #define ME_ONEOF_MCTPBROADCASTCYCLE \
+      oneof varid    = ME_SETUP.MctpBroadcastCycle,\
+    prompt   = STRING_TOKEN(STR_MCTP_BROADCAST_CYCLE_PROMPT),\
+    help     = STRING_TOKEN(STR_MCTP_BROADCAST_CYCLE_HELP),\
+    option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | RESET_REQUIRED;\
+    option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+      #endif
+
+  
+     
+     
+
+ 
+
+ 
+   
+
+  #ifndef ME_CHECKBOX_BIOSREFLASH 
+      #define ME_CHECKBOX_BIOSREFLASH \
+      checkbox varid  = ME_SETUP.BiosReflash,\
+    prompt   = STRING_TOKEN(STR_FW_SMBIOS_REFLASH_PROMPT),\
+    help     = STRING_TOKEN(STR_FW_SMBIOS_REFLASH_HELP),\
+    \
+    \
+    flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key      = 0,\
+  endcheckbox;
+      #endif
+
+  #ifndef ME_CHECKBOX_BIOSSETUP 
+      #define ME_CHECKBOX_BIOSSETUP \
+      checkbox varid  = ME_SETUP.BiosSetup,\
+    prompt   = STRING_TOKEN(STR_FW_SMBIOS_SETUP_PROMPT),\
+    help     = STRING_TOKEN(STR_FW_SMBIOS_SETUP_HELP),\
+    \
+    \
+    flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key      = 0,\
+  endcheckbox;
+      #endif
+
+
+  #ifndef ME_CHECKBOX_BIOSPAUSE 
+      #define ME_CHECKBOX_BIOSPAUSE \
+      checkbox varid  = ME_SETUP.BiosPause,\
+    prompt   = STRING_TOKEN(STR_FW_SMBIOS_PAUSE_PROMPT),\
+    help     = STRING_TOKEN(STR_FW_SMBIOS_PAUSE_HELP),\
+    \
+    \
+    flags    = RESET_REQUIRED,\
+    key      = 0,\
+  endcheckbox;
+      #endif
+
+  #ifndef ME_CHECKBOX_SECUREBOOTEXPOSURETOFW 
+      #define ME_CHECKBOX_SECUREBOOTEXPOSURETOFW \
+      checkbox varid  = ME_SETUP.SecureBootExposureToFw,\
+    prompt   = STRING_TOKEN(STR_FW_SMBIOS_SECURE_BOOT_PROMPT),\
+    help     = STRING_TOKEN(STR_FW_SMBIOS_SECURE_BOOT_HELP),\
+    \
+    \
+    flags    = CHECKBOX_DEFAULT | RESET_REQUIRED,\
+    key      = 0,\
+  endcheckbox;
+      #endif
+
+
+ 
+ 
+
+   
+   
+    #ifndef ME_ONEOF_FIPSMODESELECT 
+      #define ME_ONEOF_FIPSMODESELECT \
+      oneof varid   = ME_SETUP_STORAGE.FipsModeSelect,\
+      prompt      = STRING_TOKEN(STR_FIPS_MODE_PROMPT),\
+      help        = STRING_TOKEN(STR_FIPS_MODE_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+   
+
+  
+     
+     
+     
+     
+     
+  
+     
+     
+     
+     
+     
+
+ 
+ 
+   
+
+  
+     
+     
+     
+     
+     
+  
+     
+     
+     
+     
+     
+
+   
+    #ifndef ME_ONEOF_AUTOARBSVNCOMMIT 
+      #define ME_ONEOF_AUTOARBSVNCOMMIT \
+      oneof varid   = ME_SETUP.AutoArbSvnCommit,\
+      prompt      = STRING_TOKEN(STR_ARB_SVN_AUTO_PROMPT),\
+      help        = STRING_TOKEN(STR_ARB_SVN_AUTO_HELP),\
+      option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+      option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED;\
+    endoneof;
+      #endif
+
+     
+      #ifndef ME_ONEOF_INVOKEARBSVNCOMMIT 
+      #define ME_ONEOF_INVOKEARBSVNCOMMIT \
+      oneof varid   = ME_SETUP_STORAGE.InvokeArbSvnCommit,\
+        prompt      = STRING_TOKEN(STR_ARB_SVN_COMMIT_PROMPT),\
+        help        = STRING_TOKEN(STR_ARB_SVN_COMMIT_HELP),\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | INTERACTIVE;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = INTERACTIVE;\
+      endoneof;
+      #endif
+
+     
+   
+
+ 
+#endif 
+#endif 
+#undef FORM_SET_ITEM
+#undef FORM_SET_FORM
+#undef EXIT_FORM_SET
+#undef BOOT_FORM_SET
+#undef SECURITY_FORM_SET
+#undef CHIPSET_FORM_SET
+#undef ADVANCED_FORM_SET
+#undef MAIN_FORM_SET
+
+#endif
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_VARSTORE
+  varstore ME_SETUP,
+    key   = AUTO_ID(ME_SETUP_ID),
+    name  = MeSetup,
+    guid  = ME_SETUP_GUID;
+
+  varstore ME_SETUP_STORAGE,
+    key   = AUTO_ID(ME_SETUP_STORAGE_ID),
+    name  = MeSetupStorage,
+    guid  = ME_SETUP_GUID;
+#endif 
+    
+#ifdef FORM_SET_GOTO
+  
+  goto ME_FORM_ID,
+    prompt  = STRING_TOKEN(STR_ME_FORM),
+    help    = STRING_TOKEN(STR_ME_FORM_HELP);
+#endif 
+
+#ifdef FORM_SET_FORM
+form formid = AUTO_ID(ME_FORM_ID),
+  title     = STRING_TOKEN(STR_ME_FORM);
+
+  text
+    help  = STRING_TOKEN(STR_ME_FW_VERSION_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_VERSION_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_VERSION_VALUE),
+    flags = 0,
+    key   = 0;
+  suppressif NOT ideqval ME_SETUP.MeFirmwareInfo == 0xFF;
+    INVENTORY(STRING_TOKEN(STR_ME_FW_MODE_PROMPT),STRING_TOKEN(STR_ME_FW_MODE_NORMAL_MODE))
+    INVENTORY(STRING_TOKEN(STR_ME_FW_MODE_PROMPT),STRING_TOKEN(STR_ME_FW_MODE_ALT_DISABLED))
+    INVENTORY(STRING_TOKEN(STR_ME_FW_MODE_PROMPT),STRING_TOKEN(STR_ME_FW_MODE_TEMP_DISABLED))
+    INVENTORY(STRING_TOKEN(STR_ME_FW_MODE_PROMPT),STRING_TOKEN(STR_ME_FW_MODE_SECOVER))
+    INVENTORY(STRING_TOKEN(STR_ME_FW_MODE_PROMPT),STRING_TOKEN(STR_ME_FW_MODE_FAILED))
+  endif; 
+
+  text
+    help  = STRING_TOKEN(STR_ME_FW_MODE_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_MODE_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_MODE_VALUE),
+    flags = 0,
+    key   = 0;
+  text
+    help  = STRING_TOKEN(STR_ME_FW_SKU_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_SKU_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_SKU_VALUE),
+    flags = 0,
+    key   = 0;
+
+  text
+    help  = STRING_TOKEN(STR_ME_FW_STATUS_1_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_STATUS_1_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_STATUS_1_VALUE),
+    flags = 0,
+    key   = 0;
+  text
+    help  = STRING_TOKEN(STR_ME_FW_STATUS_2_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_STATUS_2_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_STATUS_2_VALUE),
+    flags = 0,
+    key   = 0;
+
+  SEPARATOR
+  grayoutif ideqval ME_SETUP_STORAGE.RemoteSessionActive == 0x1 OR
+            ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+          ME_ONEOF_MESTATECONTROL
+
+  endif;
+
+  suppressif ideqval ME_SETUP_STORAGE.MeStateControl == 0;
+    suppressif NOT ideqval ME_SETUP.MeImageType == ME_IMAGE_CORPORATE_SKU_FW OR
+               NOT ideqval ME_SETUP.MeFirmwareInfo == NORMAL_MODE OR
+               ideqval ME_SETUP_STORAGE.AmtState == 0;
+      grayoutif ideqval ME_SETUP_STORAGE.RemoteSessionActive == 0x1;
+
+        grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+                ME_ONEOF_MNGSTATE
+
+        endif;
+        suppressif ideqval ME_SETUP_STORAGE.MngState == 0;
+          grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+                  ME_ONEOF_AMT
+
+          endif;
+
+          grayoutif ideqval ME_SETUP.Amt == 0;
+              goto AMT_FORM_ID,
+                prompt = STRING_TOKEN(STR_AMT_FORM),
+                help   = STRING_TOKEN(STR_AMT_FORM_HELP);
+          endif;
+        endif; 
+
+      endif; 
+    endif; 
+    suppressif NOT ideqval ME_SETUP.UnconfigOnRtcAvailable == 1;
+            ME_ONEOF_MEUNCONFIGONRTCCLEAR
+
+    endif; 
+
+          ME_ONEOF_COMMSHUBENABLE
+
+          ME_ONEOF_MEJHISUPPORT
+
+
+          ME_ONEOF_COREBIOSDONEENABLED
+
+    SEPARATOR
+
+    goto ME_FW_UPGRADE_FORM_ID,
+      prompt = STRING_TOKEN(STR_FW_UPGRADE_FORM),
+      help   = STRING_TOKEN(STR_FW_UPGRADE_FORM_HELP);
+    goto ME_PTT_CONFIGURATION_FORM_ID,
+      prompt = STRING_TOKEN(STR_ME_PTT_CONFIGURATION_FORM),
+      help   = STRING_TOKEN(STR_ME_PTT_CONFIGURATION_FORM_HELP);
+
+    goto ME_FW_FIPS_MODE_FORM_ID,
+      prompt = STRING_TOKEN(STR_FW_FIPS_MODE),
+      help   = STRING_TOKEN(STR_FW_FIPS_MODE_HELP);
+    suppressif NOT ideqval ME_SETUP.MeImageType == ME_IMAGE_CORPORATE_SKU_FW;
+      grayoutif ideqval ME_SETUP_STORAGE.UpidSupport == 0x0;
+        goto ME_FW_UPID_FORM_ID,
+          prompt = STRING_TOKEN(STR_UPID_CONFIGURATION_FORM),
+          help   = STRING_TOKEN(STR_UPID_CONFIGURATION_FORM_HELP);
+      endif; 
+    endif; 
+
+    goto ME_DEBUG_CONFIGURATION_FORM_ID,
+      prompt = STRING_TOKEN(STR_ME_DEBUG_CONFIGURATION_FORM),
+      help   = STRING_TOKEN(STR_ME_DEBUG_CONFIGURATION_FORM_HELP);
+    goto ARB_SVN_CONFIGURATION_FORM_ID,
+      prompt = STRING_TOKEN(STR_ARB_SVN_FORM),
+      help   = STRING_TOKEN(STR_ARB_SVN_FORM_HELP);
+
+  endif; 
+endform; 
+
+form formid = AUTO_ID(ME_PTT_CONFIGURATION_FORM_ID),
+  title     = STRING_TOKEN(STR_ME_PTT_CONFIGURATION_FORM);
+  
+  
+  
+  suppressif TRUE;
+   text
+         help  = STRING_TOKEN(STR_NONE),
+         text  = STRING_TOKEN(STR_NONE),
+         flags = INTERACTIVE,
+
+         key   = AUTO_ID(PTT_TRIGGER_FORM_OPEN_ACTION_KEY);
+  endif;
+
+  text
+    help  = STRING_TOKEN(STR_PTT_CAP_STATE_HELP),
+    text  = STRING_TOKEN(STR_PTT_CAP_STATE_PROMPT),
+    text  = STRING_TOKEN(STR_PTT_CAP_STATE_VALUE),
+    flags = 0,
+    key   = 0;
+  SEPARATOR
+
+        ME_ONEOF_TPMDEVICESELECTION
+
+
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+
+    suppressif ideqval ME_SETUP_STORAGE.BootGuardSupport == 0 OR
+               ideqval ME_SETUP_STORAGE.MeasureBoot == 0;
+            ME_ONEOF_TPMDEACTIVATE
+
+    endif; 
+  endif; 
+
+endform; 
+form formid = AUTO_ID(ME_FW_UPGRADE_FORM_ID),
+  title     = STRING_TOKEN(STR_FW_UPGRADE_FORM);
+
+        ME_ONEOF_MEFWDOWNGRADE
+
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+          ME_ONEOF_FWUPDENABLED
+
+  endif; 
+
+endform; 
+form formid = AUTO_ID(ME_FW_UPID_FORM_ID),
+
+  title     = STRING_TOKEN(STR_UPID_CONFIGURATION_FORM);
+  text
+    help  = STRING_TOKEN(STR_UPID_OEM_PLAT_ID_PROMPT),
+    text  = STRING_TOKEN(STR_UPID_OEM_PLAT_ID_PROMPT),
+    text  = STRING_TOKEN(STR_UPID_OEM_PLAT_ID_VALUE),
+    flags = 0,
+    key   = 0;
+
+  text
+    help  = STRING_TOKEN(STR_UPID_CSME_PLAT_ID_PROMPT),
+    text  = STRING_TOKEN(STR_UPID_CSME_PLAT_ID_PROMPT),
+    text  = STRING_TOKEN(STR_UPID_CSME_PLAT_ID_VALUE),
+    flags = 0,
+    key   = 0;
+  SEPARATOR
+
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+          ME_ONEOF_UPIDSTATE
+
+          ME_ONEOF_UPIDOSCONTROLSTATE
+
+  endif; 
+
+endform; 
+form formid = AUTO_ID(ME_DEBUG_CONFIGURATION_FORM_ID),
+  title     = STRING_TOKEN(STR_ME_DEBUG_CONFIGURATION_FORM);
+
+        ME_CHECKBOX_HECITIMEOUTS
+
+  SEPARATOR
+
+        ME_ONEOF_DIDINITSTAT
+
+        ME_ONEOF_DISABLECPUREPLACEDPOLLING
+
+
+        ME_ONEOF_DISABLEMESSAGECHECK
+
+        ME_ONEOF_SKIPMBPHOB
+
+
+        ME_CHECKBOX_HECICOMMUNICATION2
+
+        ME_CHECKBOX_KTDEVICEENABLE
+
+
+        ME_ONEOF_ENDOFPOSTMESSAGE
+
+        ME_ONEOF_DISABLED0I3SETTINGFORHECI
+
+
+        ME_ONEOF_MCTPBROADCASTCYCLE
+
+  goto ME_SMBIOS_FORM_ID,
+    prompt  = STRING_TOKEN(STR_FW_SMBIOS_MENU_TITLE),
+    help    = STRING_TOKEN(STR_FW_SMBIOS_MENU_HELP);
+
+endform; 
+
+form formid = AUTO_ID(ME_SMBIOS_FORM_ID),
+  title     = STRING_TOKEN(STR_FW_SMBIOS_MENU_TITLE);
+
+        ME_CHECKBOX_BIOSREFLASH
+
+        ME_CHECKBOX_BIOSSETUP
+
+
+        ME_CHECKBOX_BIOSPAUSE
+
+        ME_CHECKBOX_SECUREBOOTEXPOSURETOFW
+
+
+endform; 
+form formid = AUTO_ID(ME_FW_FIPS_MODE_FORM_ID),
+
+  title     = STRING_TOKEN(STR_ME_FW_FIPS_MODE_FORM);
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+          ME_ONEOF_FIPSMODESELECT
+
+  endif; 
+
+  text
+    help  = STRING_TOKEN(STR_ME_FW_FIPS_CURRENT_MODE_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_FIPS_CURRENT_MODE_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_FIPS_CURRENT_MODE_VALUE),
+    flags = 0,
+    key   = 0;
+  text
+    help  = STRING_TOKEN(STR_ME_FW_FIPS_CRYPTO_VER_HELP),
+    text  = STRING_TOKEN(STR_ME_FW_FIPS_CRYPTO_VER_PROMPT),
+    text  = STRING_TOKEN(STR_ME_FW_FIPS_CRYPTO_VER_VALUE),
+    flags = 0,
+    key   = 0;
+
+endform; 
+form formid = AUTO_ID(ARB_SVN_CONFIGURATION_FORM_ID),
+  title     = STRING_TOKEN(STR_ARB_SVN_FORM);
+
+  text
+    help  = STRING_TOKEN(STR_ARB_SVN_MIN_HELP),
+    text  = STRING_TOKEN(STR_ARB_SVN_MIN_PROMPT),
+    text  = STRING_TOKEN(STR_ARB_SVN_MIN_VALUE),
+    flags = 0,
+    key   = 0;
+  text
+    help  = STRING_TOKEN(STR_ARB_SVN_CURR_HELP),
+    text  = STRING_TOKEN(STR_ARB_SVN_CURR_PROMPT),
+    text  = STRING_TOKEN(STR_ARB_SVN_CURR_VALUE),
+    flags = 0,
+    key   = 0;
+
+  grayoutif ideqval ME_SETUP_STORAGE.AfterEoP == 0x1;
+          ME_ONEOF_AUTOARBSVNCOMMIT
+
+    suppressif ideqval ME_SETUP.AutoArbSvnCommit == 1;
+            ME_ONEOF_INVOKEARBSVNCOMMIT
+
+    endif; 
+  endif; 
+
+endform; 
+#endif 
+#endif 
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef ADVANCED_FORM_SET
+#ifdef FORM_SET_VARSTORE
+   
+        
+       
+       
+
+   
+        
+       
+       
+#endif 
+    
+#ifdef FORM_SET_GOTO
+  
+   
+       
+         
+#endif 
+
+#ifdef FORM_SET_FORM
+   
+        
+
+  
+       
+       
+       
+      
+        
+       
+    
+    
+    
+    
+    
+   
+
+  
+       
+       
+       
+      
+        
+  
+       
+       
+       
+      
+        
+
+  
+       
+       
+       
+      
+        
+  
+       
+       
+       
+      
+        
+
+  
+       
+               
+    ME_ONEOF_MESTATECONTROL
+
+  
+
+      
+          
+                    
+                  
+          
+
+            
+          ME_ONEOF_MNGSTATE
+
+        
+            
+              
+            ME_ONEOF_AMT
+
+          
+
+              
+               
+                  
+                    
+          
+         
+
+       
+     
+         
+      ME_ONEOF_MEUNCONFIGONRTCCLEAR
+
+     
+
+    ME_ONEOF_COMMSHUBENABLE
+
+    ME_ONEOF_MEJHISUPPORT
+
+
+    ME_ONEOF_COREBIOSDONEENABLED
+
+    
+
+     
+        
+          
+     
+        
+          
+
+     
+        
+          
+         
+          
+         
+            
+              
+       
+     
+
+     
+        
+          
+     
+        
+          
+
+   
+ 
+
+   
+        
+  
+  
+  
+   
+   
+            
+            
+           
+
+             
+  
+
+  
+       
+       
+       
+      
+        
+  
+
+  ME_ONEOF_TPMDEVICESELECTION
+
+
+      
+
+         
+                  
+      ME_ONEOF_TPMDEACTIVATE
+
+     
+   
+
+ 
+   
+        
+
+  ME_ONEOF_MEFWDOWNGRADE
+
+      
+    ME_ONEOF_FWUPDENABLED
+
+   
+
+ 
+   
+
+        
+  
+       
+       
+       
+      
+        
+
+  
+       
+       
+       
+      
+        
+  
+
+      
+    ME_ONEOF_UPIDSTATE
+
+    ME_ONEOF_UPIDOSCONTROLSTATE
+
+   
+
+ 
+   
+        
+
+  ME_CHECKBOX_HECITIMEOUTS
+
+  
+
+  ME_ONEOF_DIDINITSTAT
+
+  ME_ONEOF_DISABLECPUREPLACEDPOLLING
+
+
+  ME_ONEOF_DISABLEMESSAGECHECK
+
+  ME_ONEOF_SKIPMBPHOB
+
+
+  ME_CHECKBOX_HECICOMMUNICATION2
+
+  ME_CHECKBOX_KTDEVICEENABLE
+
+
+  ME_ONEOF_ENDOFPOSTMESSAGE
+
+  ME_ONEOF_DISABLED0I3SETTINGFORHECI
+
+
+  ME_ONEOF_MCTPBROADCASTCYCLE
+
+   
+       
+         
+
+ 
+
+   
+        
+
+  ME_CHECKBOX_BIOSREFLASH
+
+  ME_CHECKBOX_BIOSSETUP
+
+
+  ME_CHECKBOX_BIOSPAUSE
+
+  ME_CHECKBOX_SECUREBOOTEXPOSURETOFW
+
+
+ 
+   
+
+        
+      
+    ME_ONEOF_FIPSMODESELECT
+
+   
+
+  
+       
+       
+       
+      
+        
+  
+       
+       
+       
+      
+        
+
+ 
+   
+        
+
+  
+       
+       
+       
+      
+        
+  
+       
+       
+       
+      
+        
+
+      
+    ME_ONEOF_AUTOARBSVNCOMMIT
+
+        
+      ME_ONEOF_INVOKEARBSVNCOMMIT
+
+     
+   
+
+ 
+#endif 
+#endif 
+
+#endif

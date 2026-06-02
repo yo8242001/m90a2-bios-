@@ -1,0 +1,23 @@
+
+INFComponent
+	Name  = "AmiPldmInterfaceLibBin"
+	File  = "AmiPldmInterfaceLibBin.inf"
+	Package  = "BiosConfigPreservePkg"
+	Arch  = "IA32 X64"
+	ModuleTypes = "DXE_DRIVER"
+	Token = "APTIOV_TOOLS_VERSION" "<" "32"
+End
+
+LibraryMapping
+    Class  = "AmiPldmInterfaceLibBin"
+    Instance  = "BiosConfigPreservePkg.AmiPldmInterfaceLibBin"
+End
+
+INFComponent
+    Name  = "AmiPldmInterfaceLibBin"
+    File  = "AmiPldmInterfaceLibBinBT32.inf"
+    Package  = "BiosConfigPreservePkg"
+    Arch  = "IA32 X64"
+    ModuleTypes = "DXE_DRIVER"
+    Token = "APTIOV_TOOLS_VERSION" ">=" "32"
+End

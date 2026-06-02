@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "LEM_COMPUTRACE_API_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEM Computrace API support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LEM_COMPUTRACE_API_DIR"
+End
+
+INFComponent
+    Name  = "LEMComputraceApiDxe"
+    File  = "LEMComputraceApiDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMComputraceApiSmm"
+    File  = "LEMComputraceApiSmm.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "gLEMComputraceSmmProtocolGuid"
+    Parent  = "SWSMI_534D3220_PROTOCOLS"
+    Token = "SWSMI_534D3220_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End

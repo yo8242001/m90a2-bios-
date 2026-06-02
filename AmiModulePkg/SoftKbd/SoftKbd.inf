@@ -1,0 +1,77 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2017, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+## @file
+# Produces the SoftKbd Protocol
+##
+[Defines]
+  INF_VERSION           = 0x00010015
+  VERSION_STRING        = 1.0
+  BASE_NAME             = SoftKbd
+  MODULE_TYPE           = DXE_RUNTIME_DRIVER
+  FILE_GUID             = 8A2FDFC3-0395-442c-B9F7-9A3D69D2094C
+  ENTRY_POINT           = SoftKbdEntryPoint
+
+[Sources]
+  SoftKbd.c
+  SoftKbdIn.c
+  SoftKbdPng.c
+  SoftKbdPng.h
+  SoftKbd.h
+  SoftKbdShape.h  
+  OemSoftKbd.c
+
+[Packages]
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec 
+  MdePkg/MdePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiDxeLib
+  MemoryAllocationLib	
+  DebugLib
+  PrintLib
+  
+[Protocols]
+  gEfiSimpleTextInProtocolGuid
+  gEfiSimpleTextOutProtocolGuid
+  gEfiSimpleTextInputExProtocolGuid
+  gAmiEfiKeycodeProtocolGuid
+  gEfiGraphicsOutputProtocolGuid
+  gEfiHiiFontProtocolGuid
+  gEfiDevicePathProtocolGuid
+  gAmiPostManagerProtocolGuid
+  gAmiMultiLangSupportProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+
+[Guids]
+  gAmiTseSetupEnterGuid
+[Depex]
+  TRUE
+ 
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2017, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+

@@ -1,0 +1,33 @@
+TOKEN
+    Name = "Intel_RoyalPark_MdePkg_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable MdePkg in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes      
+End
+
+INFComponent
+    Name  = "MmServicesTableLib"
+    File  = "Library/MmServicesTableLib/MmServicesTableLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "MmServicesTableLib"
+    Instance  = "ClientOneSiliconPkg.MmServicesTableLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"    
+End
+
+INFComponent
+    Name  = "SmiHandlerProfileLibNull"
+    File  = "Library/SmiHandlerProfileLibNull/SmiHandlerProfileLibNull.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "SmiHandlerProfileLib"
+    Instance  = "MdeModulePkg.SmiHandlerProfileLibNull"    
+    Override = "ClientOneSiliconPkg.PchSmiDispatcher"
+End

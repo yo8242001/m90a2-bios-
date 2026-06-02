@@ -1,0 +1,41 @@
+TOKEN
+    Name  = "SerialIo_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SerialIo LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSerialIoLibVer2"
+    File  = "PeiDxeSmmSerialIoPrivateLib/PeiDxeSmmSerialIoPrivateLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SerialIoPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSerialIoLibVer2"
+End
+
+INFComponent
+    Name  = "PeiSerialIoInitLib"
+    File  = "PeiSerialIoInitLib/PeiSerialIoInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSerialIoInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSerialIoInitLib"
+End
+
+INFComponent
+    Name  = "PeiSerialIoPolicyLib"
+    File  = "PeiSerialIoPolicyLib/PeiSerialIoPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSerialIoPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSerialIoPolicyLib"
+    ModuleTypes  = "PEIM"    
+End

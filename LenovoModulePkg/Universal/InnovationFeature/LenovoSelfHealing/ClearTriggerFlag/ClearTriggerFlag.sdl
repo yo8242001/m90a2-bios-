@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "ClearTriggerFlag_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable ClearTriggerFlag support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name = "ClearGppB14TriggerFlag_Support"
+    Value = "1"
+    Help = "When Capsule update using AFU tool, BIOS will save file to ESP. 1: Open; 0: Close"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "ClearGppB14TriggerFlag,"
+    Parent  = "OemAfterFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "ClearGppB14TriggerFlag_Support" "=" "1"
+End
+
+INFComponent
+    Name  = "ClearTriggerFlag"
+    File  = "ClearTriggerFlag.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.ClearTriggerFlag"
+    Override  = "AmiModulePkg.ReFlash"
+End
+

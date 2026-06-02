@@ -1,0 +1,112 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\PciExpress.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\PciExpress.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: PciExpress.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - PCIE
+//**********************************************************************
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(PCI_EXPRESS_SETUP_FORM_ID),
+            title     = STRING_TOKEN(PCI_EXPRESS_SETUP);
+
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+        oneof varid     = SETUP_DATA.AspmSupport,
+                prompt      = STRING_TOKEN(PCIE_ASPM_SUPPORT),
+                help        = STRING_TOKEN(PCIE_ASPM_SUPPORT_HELP),
+                option text = STRING_TOKEN(PCIE_SLOT_SPEED_AUTO), value = VALUE_PCIE_ASPM_AUTO, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;//CN_GL20171021_EIP369779
+                option text = STRING_TOKEN(PCIE_SLOT_SPEED_DISABLE), value = VALUE_PCIE_ASPM_DISABLED, flags = RESET_REQUIRED; //Setup1.08_20171110
+        endoneof;
+
+        oneof varid     = SA_SETUP.Peg0MaxLinkSpeed,
+                prompt      = STRING_TOKEN(PCIE_X16_SLOT_SPEED),
+                help        = STRING_TOKEN(PCIE_SLOT_SPEED_HELP),
+                option text = STRING_TOKEN(PCIE_SLOT_SPEED_AUTO), value = VALUE_PCIE_SLOT_SPEED_AUTO, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(PCIE_SLOT_SPEED_GEN1), value = VALUE_PCIE_SLOT_SPEED_GEN1, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(PCIE_SLOT_SPEED_GEN2), value = VALUE_PCIE_SLOT_SPEED_GEN2, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(PCIE_SLOT_SPEED_GEN3), value = VALUE_PCIE_SLOT_SPEED_GEN3, flags = RESET_REQUIRED;
+        endoneof;
+        endif; //grayoutif
+
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

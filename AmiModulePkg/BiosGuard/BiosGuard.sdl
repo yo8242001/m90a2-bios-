@@ -1,0 +1,179 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+TOKEN
+	Name  = "BiosGuard_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling BiosGuard support in the project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+TOKEN
+	Name  = "NVRAM_SMM_SUPPORT"
+	Value  = "1"
+	Help  = "Enables/disable NVRAM SMM driver.\"
+	TokenType = Boolean
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "BIOS_LOCK_ENABLE"
+	Value  = "1"
+	Help  = "1:Enable BIOS Lock.\0:Disable BIOS Lock.\Only read cycles result in Firmware Hub I/F cycles."
+	TokenType = Boolean
+	TargetH = Yes
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "SMM_BIOS_WRITE_PROTECT"
+	Value  = "1"
+	Help  = "SMM BIOS Write Protect(SMM_BWP, B0:D31:F0 Reg#DCh[5]).\0 = BIOS region SMM protection is disabled.\1 = BIOS region SMM protection is enabled."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Lock = Yes
+End
+
+TOKEN
+	Name  = "SHA256_FULL_IMAGE_WAY"
+	Value  = "2"
+	Help  = "0: Skip Verify Full Image hash and Skip create Full Image SHA256 hash\1: Skip Verify Full Image hash still keep create Full Image SHA256 hash\2: Keep verify/create Full Image SHA256 hash"
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FIXED_USE_SHA256_FULL_IMAGE"
+	Value  = "1"
+	Help  = "0: Base on Romlayoutdata.h separate range to sign the image data.\1: Will Sign Full Image with SHA256."
+	TokenType = Integer
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_DEBUG_MODE"
+	Value  = "0"
+	Help  = "If you want to debug BIOS Guard, please enable the token."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+    Name  = "RUNTIME_BUILD_TOPSWAP_SUPPORT"
+    Value  = "1"
+    TokenType = Integer
+    TargetMAK = Yes
+    Token = "BUILD_TIME_BACKUP" "=" "0"
+    Token = "BIOS_GUARD_TOP_SWAP_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "BUILD_BIOS_PATH"
+End
+
+PATH
+    Name  = "BIOSGUARD_TOOLS_PATH"
+    Path  = "AmiModulePkg$(PATH_SLASH)BiosGuard$(PATH_SLASH)Tools"
+End
+
+PATH
+	Name  = "FIT_IMAGE_PATH"
+	Help  = "BG module will search this path for FIT map and bin to create BiosGuard Image."
+	Path  = "Build$(PATH_SLASH)AmiCrbMeRoms"
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_CAPSULE_VARIABLE_GUID"
+	Value  = " { 0x368b3153, 0x563d, 0x4610, {0x8d, 0x94, 0x47, 0xa9, 0xfa, 0x8c, 0x4c, 0x16 }}"
+	Help  = "This GUID is used for BIOS Guard capsule variable"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_RECOVERY_ADDRESS_GUID"
+	Value  = " { 0x368b3152, 0x563d, 0x4670, {0x8d, 0x94, 0x47, 0xa9, 0xfa, 0x8c, 0x4c, 0x16 }}"
+	Help  = "This GUID is used for BIOS Guard capsule variable"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_CAPSULE_GUID"
+	Value  = " { 0xaeca034c, 0x5436, 0x4bde, {0x8a, 0x2e, 0xcb, 0xee, 0x1f, 0x59, 0x57, 0x53 }}"
+	Help  = "This GUID is used for BIOS Guard capsule"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_RECOVERY_GUID"
+	Value  = " { 0x3cdf5aa6, 0x2e40, 0x4f53, {0xa7, 0xb2, 0x29, 0x59, 0x59, 0x9, 0x19, 0x7e }}"
+	Help  = "This GUID is used for BIOS Guard recovery"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_CAPSULE_HEADER_BACKUP_GUID"
+	Value  = " { 0xa9146ac1, 0x60a9, 0x4c27, {0xa3, 0x2f, 0x69, 0x3d, 0x9, 0x3c, 0x78, 0x3a }}"
+	Help  = "This GUID is used to backup the data of BIOS Guard capsule header"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "BIOS_GUARD_BGT_VERSION"
+	Value  = "4"
+	Help  = "For AMI BGT tool support version."
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Lock = Yes
+End
+
+TOKEN
+    Name  = "BIOS_GUARD_MSR_STATUS"
+    Value = "0x00000115"
+    Help  = "Read MSR_PLAT_FRMW_PROT_TRIG_PARAM to get BIOS Guard Binary status"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+MODULE
+	Help  = "Includes BiosGuard.mak to Project"
+	File  = "BiosGuard.mak"
+End
+
+ELINK
+	Name  = "FIT_IMAGE_NAME_LIST"
+	Help  = "Fit Image list format Path\Name.bin*Path\name.map"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "-D BIOS_GUARD_SUPPORT_FLAG"
+	Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "AMI_BIOSGUARD_INCLUDE_FILES"
+	Help  = "Those header files will be included in $(BUILD_DIR)/AmiBiosGuardHeader.h"
+	InvokeOrder = ReplaceParent
+End
+

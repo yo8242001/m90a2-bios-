@@ -1,0 +1,123 @@
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  This modules produce the Load File Protocol for UEFI HTTP boot.
+#
+#  Copyright (c) 2015 - 2018, Intel Corporation. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION               = 0x00010005
+  BASE_NAME                 = HttpBootDxe
+  FILE_GUID                 = ecebcb00-d9c8-11e4-af3d-8cdcd426c973
+  MODULE_TYPE               = UEFI_DRIVER
+  VERSION_STRING            = 1.0
+  ENTRY_POINT               = HttpBootDxeDriverEntryPoint
+  UNLOAD_IMAGE              = NetLibDefaultUnload
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+AmiCryptoPkg/AmiCryptoPkg.dec
+LenovoPkg/LenovoPkg.dec
+
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootConfigNVDataStruc.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootDxe.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootDxe.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootConfig.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootConfig.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootComponentName.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootComponentName.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootImpl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootImpl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootDhcp4.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootDhcp4.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootDhcp6.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootDhcp6.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootSupport.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootSupport.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootClient.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootClient.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootConfigVfr.vfr
+ ../AmiNetworkPkg/UefiNetworkStack/Common/HttpBootDxe/HttpBootConfigStrings.uni
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  MemoryAllocationLib
+  BaseLib
+  UefiLib
+  DevicePathLib
+  DebugLib
+  NetLib
+  HttpLib
+  HiiLib
+  PrintLib
+  DpcLib
+  UefiHiiServicesLib
+  UefiBootManagerLib
+ AmiNetworkCommonLib     			 # AMI PORTING.   
+  AmiNetworkPostManagerLib
+AmiNetworkCommonLib
+AmiDxeLib
+AmiBiosGuardMiscLib
+LnvHttpBootLib
+
+
+[Protocols]
+  ## TO_START
+  ## BY_START
+  gEfiDevicePathProtocolGuid
+
+  gEfiLoadFileProtocolGuid                        ## BY_START
+  gEfiHttpServiceBindingProtocolGuid              ## CONSUMES
+  gEfiHttpProtocolGuid                            ## CONSUMES
+  gEfiDhcp4ServiceBindingProtocolGuid             ## TO_START
+  gEfiDhcp4ProtocolGuid                           ## TO_START
+  gEfiIp4Config2ProtocolGuid                      ## TO_START
+  gEfiDhcp6ServiceBindingProtocolGuid             ## TO_START
+  gEfiDhcp6ProtocolGuid                           ## TO_START
+  gEfiDns6ServiceBindingProtocolGuid              ## SOMETIMES_CONSUMES
+  gEfiDns6ProtocolGuid                            ## SOMETIMES_CONSUMES
+  gEfiIp6ServiceBindingProtocolGuid               ## TO_START
+  gEfiIp6ProtocolGuid                             ## TO_START
+  gEfiIp6ConfigProtocolGuid                       ## TO_START
+  gEfiNetworkInterfaceIdentifierProtocolGuid_31   ## SOMETIMES_CONSUMES
+  gEfiRamDiskProtocolGuid                         ## SOMETIMES_CONSUMES
+  gEfiHiiConfigAccessProtocolGuid                 ## BY_START
+  gEfiHttpBootCallbackProtocolGuid                ## SOMETIMES_PRODUCES
+  gEfiAdapterInformationProtocolGuid              ## SOMETIMES_CONSUMES
+
+[Guids]
+  ## SOMETIMES_CONSUMES ## GUID # HiiIsConfigHdrMatch   mHttpBootConfigStorageName
+  ## SOMETIMES_PRODUCES ## GUID # HiiConstructConfigHdr mHttpBootConfigStorageName
+  ## SOMETIMES_PRODUCES ## GUID # HiiGetBrowserData     mHttpBootConfigStorageName
+  ## SOMETIMES_CONSUMES ## HII
+  gHttpBootConfigGuid
+  gEfiVirtualCdGuid            ## SOMETIMES_CONSUMES ## GUID
+  gEfiVirtualDiskGuid          ## SOMETIMES_CONSUMES ## GUID
+  gEfiAdapterInfoUndiIpv6SupportGuid             ## SOMETIMES_CONSUMES ## GUID
+#EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module >>++
+  gAmiSetupVariableGuid
+                   ## Lenovo_Innovation
+#EIP573593 [USI][Lenovo-AIO][M90a-2][Internal] Integrate CloudBootMenu module <<++
+
+[Pcd]
+  gEfiNetworkPkgTokenSpaceGuid.PcdAllowHttpConnections       ## CONSUMES
+
+[Depex]
+  gEfiVariableArchProtocolGuid

@@ -1,0 +1,348 @@
+ OemBadgingSupport
+
+ Timestamp is 69fc3053 (Thu May  7 14:25:23 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000200H .text                   CODE
+ 0001:00000200 00003d50H .text$mn                CODE
+ 0002:00000000 00000350H .data                   DATA
+ 0002:00000350 00000490H .rdata                  DATA
+ 0002:000007e0 00000130H .bss                    DATA
+ 0002:00000910 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 0000027cH .pdata                  DATA
+ 0004:00000000 00000234H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0001:00000000       InternalMemCopyMem         00000000000002a0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002e0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       InternalMemSetMem          0000000000000300     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000080       InternalMemSetMem64        0000000000000320     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000000a0       InternalMemSetMem32        0000000000000340     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000000c0       CpuPause                   0000000000000360     BaseLib:CpuPause.obj
+ 0001:000000d0       AsmReadTsc                 0000000000000370     BaseLib:ReadTsc.obj
+ 0001:000000e0       AsmWbinvd                  0000000000000380     BaseLib:Wbinvd.obj
+ 0001:000000f0       AsmCpuidEx                 0000000000000390     BaseLib:CpuIdEx.obj
+ 0001:00000120       AsmCpuid                   00000000000003c0     BaseLib:CpuId.obj
+ 0001:00000150       EnableInterrupts           00000000000003f0     BaseLib:EnableInterrupts.obj
+ 0001:00000160       DisableInterrupts          0000000000000400     BaseLib:DisableInterrupts.obj
+ 0001:00000170       AsmReadEflags              0000000000000410     BaseLib:ReadEflags.obj
+ 0001:00000180       InternalMemCompareMem      0000000000000420     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:000001a0       AsmFlushCacheLine          0000000000000440     BaseLib:FlushCacheLine.obj
+ 0001:000001b0       AsmInvd                    0000000000000450     BaseLib:Invd.obj
+ 0001:000001c0       AsmReadCr0                 0000000000000460     BaseLib:ReadCr0.obj
+ 0001:000001d0       AsmWriteCr0                0000000000000470     BaseLib:WriteCr0.obj
+ 0001:000001e0       AsmWriteCr4                0000000000000480     BaseLib:WriteCr4.obj
+ 0001:000001f0       AsmReadCr4                 0000000000000490     BaseLib:ReadCr4.obj
+ 0001:00000200       _ModuleEntryPoint          00000000000004a0 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:0000022c       ProcessLibraryConstructorList 00000000000004cc f   OemBadgingSupport:AutoGen.obj
+ 0001:00000380       UpdateCheckSumValue        0000000000000620 f   OemBadgingSupport:OemBadging.obj
+ 0001:0000044c       BadgingGetImage            00000000000006ec f   OemBadgingSupport:OemBadging.obj
+ 0001:0000064c       GetRomholeImage            00000000000008ec f   OemBadgingSupport:OemBadging.obj
+ 0001:000007f0       IsChangeLogoChanged        0000000000000a90 f   OemBadgingSupport:OemBadging.obj
+ 0001:000008c0       CheckAndGetLogoImage       0000000000000b60 f   OemBadgingSupport:OemBadging.obj
+ 0001:00000c10       NoInSmmFunction            0000000000000eb0 f   OemBadgingSupport:OemBadging.obj
+ 0001:00000c4c       OEMBadgingEntryPoint       0000000000000eec f   OemBadgingSupport:OemBadging.obj
+ 0001:000016a0       LemDecompress              0000000000001940 f   OemBadgingSupport:Decompress.obj
+ 0001:000017b0       GetEfiConfigurationTable   0000000000001a50 f   AmiDxeLib:EfiLib.obj
+ 0001:000017f8       LibInitStatusCodePtr       0000000000001a98 f   AmiDxeLib:EfiLib.obj
+ 0001:00001880       TraceGetAmiDebugServicesProtocolInstance 0000000000001b20 f   AmiDxeLib:EfiLib.obj
+ 0001:00001964       GetSmstConfigurationTable  0000000000001c04 f   AmiDxeLib:EfiLib.obj
+ 0001:000019b8       MemCmp                     0000000000001c58 f   AmiDxeLib:Memory.obj
+ 0001:00001a2c       GetHobList                 0000000000001ccc f   DxeHobLib:HobLib.obj
+ 0001:00001a98       GetFirstGuidHob            0000000000001d38 f   DxeHobLib:HobLib.obj
+ 0001:00001ae8       InternalAcpiDelay          0000000000001d88 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001b48       MicroSecondDelay           0000000000001de8 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00001b7c       IdentifyBiosGuardFlash     0000000000001e1c f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001c0c       IsBiosGuardFlashInitialized 0000000000001eac f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001c7c       BiosGuardFlashEraseCommandEx 0000000000001f1c f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001d54       BiosGuardFlashEraseCommand 0000000000001ff4 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001d74       BiosGuardProgramCommand    0000000000002014 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001e48       BiosGuardReadCommand       00000000000020e8 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001e54       BiosGuardBlockWriteEnable  00000000000020f4 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001e9c       BiosGuardBlockWriteDisable 000000000000213c f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001ee4       BiosGuardDeviceWriteEnable 0000000000002184 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001f08       BiosGuardDeviceWriteDisable 00000000000021a8 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001f38       BiosGuardDeviceVirtualFixup 00000000000021d8 f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:00001f3c       GetFlashRegion             00000000000021dc f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00001fc0       FlashRegionOperation       0000000000002260 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000020d0       WaitForSpiCycleDone        0000000000002370 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002138       WaitForWriteOperationCompleted 00000000000023d8 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000022fc       CommonConvertSpiAddress    000000000000259c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002430       ProgramVsccByDescriptor    00000000000026d0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:0000253c       ProgramVsccBySfdp          00000000000027dc f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002758       GlobalBlockProtectionUnlock 00000000000029f8 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000027fc       ReinitializeSpiEnvironment 0000000000002a9c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002840       CommonSpiReadId            0000000000002ae0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002e58       SpiBlockProtectUpdate      00000000000030f8 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002fec       FlashInit                  000000000000328c f   AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0001:00003030       GetFFSDataAddress          00000000000032d0 f   OEMEMLibDxe:OEMEMLibCommon.obj
+ 0001:000030f8       WriteBackInvalidateDataCacheRange 0000000000003398 f   BaseCacheMaintenanceLib:X86Cache.obj
+ 0001:00003180       IdentifySst_25LF           0000000000003420 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003258       IdentifyAtmel_26DF         00000000000034f8 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003430       StmCheckMemoryCapacity     00000000000036d0 f   SpiFlashLib:SpiIdentify.obj
+ 0001:000034d8       SpansionCheckMemoryCapacity 0000000000003778 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003528       SstCheckMemoryCapacity     00000000000037c8 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003588       IdentifyStm_25PExx         0000000000003828 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003cd0       IdentifySst_25VF           0000000000003f70 f   SpiFlashLib:SpiIdentify.obj
+ 0001:00003df0       GetCpuTimer                0000000000004090 f   AmiDxeLib:GetCpuTimer.obj
+ 0001:00003e00       CPULib_CpuID               00000000000040a0 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00003e40       memset                     00000000000040e0     AmiDxeLib:MemSet.obj
+ 0001:00003e4e       MemSetAsm                  00000000000040ee f   AmiDxeLib:MemSet.obj
+ 0001:00003ea0       memcpy                     0000000000004140 f   AmiDxeLib:MemCpy.obj
+ 0001:00003ea0       MemCpyAsm                  0000000000004140 f   AmiDxeLib:MemCpy.obj
+ 0002:00000000       gAmiDebugServiceProtocolGuid 0000000000004200     OemBadgingSupport:AutoGen.obj
+ 0002:00000010       gEfiOEMBadgingProtocolGuid 0000000000004210     OemBadgingSupport:AutoGen.obj
+ 0002:00000020       gRomHoleReplacementProtocolGuid 0000000000004220     OemBadgingSupport:AutoGen.obj
+ 0002:00000030       gAmiSmmDebugServiceProtocolGuid 0000000000004230     OemBadgingSupport:AutoGen.obj
+ 0002:00000040       gEfiFirmwareVolume2ProtocolGuid 0000000000004240     OemBadgingSupport:AutoGen.obj
+ 0002:00000050       gEfiLEMPostFlagProtocolGuid 0000000000004250     OemBadgingSupport:AutoGen.obj
+ 0002:00000060       gEfiHobListGuid            0000000000004260     OemBadgingSupport:AutoGen.obj
+ 0002:00000070       gEfiSmmBase2ProtocolGuid   0000000000004270     OemBadgingSupport:AutoGen.obj
+ 0002:00000080       gEfiDecompressProtocolGuid 0000000000004280     OemBadgingSupport:AutoGen.obj
+ 0002:00000090       gLenovoGlobalVariableGuid  0000000000004290     OemBadgingSupport:AutoGen.obj
+ 0002:000000b0       mBadgingData               00000000000042b0     OemBadgingSupport:OemBadging.obj
+ 0002:000001b0       SmmRsTableGuid             00000000000043b0     AmiDxeLib:EfiLib.obj
+ 0002:000001c0       mFrequencyHobGuid          00000000000043c0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:000001d0       mBiosGuardFlash            00000000000043d0     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:00000238       gExFlashPart               0000000000004438     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000260       gCommonSpiFlash            0000000000004460     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000002c0       gSpiBase                   00000000000044c0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000002c8       gAmiFlashDeviceBase        00000000000044c8     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:000002d0       Atmel_26DF                 00000000000044d0     SpiFlashLib:SpiIdentify.obj
+ 0002:000002f0       Sst_25VF                   00000000000044f0     SpiFlashLib:SpiIdentify.obj
+ 0002:00000310       Stm_25PE                   0000000000004510     SpiFlashLib:SpiIdentify.obj
+ 0002:00000330       Sst_25LF                   0000000000004530     SpiFlashLib:SpiIdentify.obj
+ 0002:00000350       ??_C@_1DM@MELEGDBO@?$AAU?$AAp?$AAd?$AAa?$AAt?$AAe?$AAL?$AAo?$AAg?$AAo?$AAR?$AAo?$AAm?$AAH?$AAo?$AAl?$AAe?$AAS?$AAu?$AAc?$AAc?$AAe?$AAs?$AAs?$AAf?$AAu?$AAl?$AAl?$AAy?$AA?$AA@ 0000000000004550     OemBadgingSupport:OemBadging.obj
+ 0002:00000390       gFlashList                 0000000000004590     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:000003c0       ??_C@_1CC@DLPAMMPC@?$AAR?$AAo?$AAm?$AAh?$AAo?$AAl?$AAe?$AAL?$AAo?$AAg?$AAo?$AAS?$AAt?$AAy?$AAl?$AAe?$AA?$AA@ 00000000000045c0     OEMEMLibDxe:OEMEMLibDxe.obj
+ 0002:000003e8       ??_C@_0M@ICAIJEMN@SST?525LF040?$AA@ 00000000000045e8     SpiFlashLib:SpiIdentify.obj
+ 0002:000003f8       ??_C@_0M@ILBCGNKJ@SST?525LF080?$AA@ 00000000000045f8     SpiFlashLib:SpiIdentify.obj
+ 0002:00000408       ??_C@_0BG@LPBGKOOP@ATMEL?526DF041?125DF041?$AA@ 0000000000004608     SpiFlashLib:SpiIdentify.obj
+ 0002:00000420       ??_C@_0BG@LMBGMFEM@ATMEL?526DF081?125DF081?$AA@ 0000000000004620     SpiFlashLib:SpiIdentify.obj
+ 0002:00000438       ??_C@_0BG@BFCHKDNI@ATMEL?526DF161?125DQ161?$AA@ 0000000000004638     SpiFlashLib:SpiIdentify.obj
+ 0002:00000450       ??_C@_0BG@DGAFGFAA@ATMEL?526DF321?125DF321?$AA@ 0000000000004650     SpiFlashLib:SpiIdentify.obj
+ 0002:00000468       ??_C@_0BG@HFEAFEND@ATMEL?526DF641?125DF641?$AA@ 0000000000004668     SpiFlashLib:SpiIdentify.obj
+ 0002:00000480       ??_C@_0BB@LHFCFDKL@ADESTO?5AT25SF641?$AA@ 0000000000004680     SpiFlashLib:SpiIdentify.obj
+ 0002:00000498       ??_C@_0BB@PNOCELAK@ADESTO?5AT25SL641?$AA@ 0000000000004698     SpiFlashLib:SpiIdentify.obj
+ 0002:000004b0       ??_C@_0BC@JBNAMNFC@ADESTO?5AT25SL128A?$AA@ 00000000000046b0     SpiFlashLib:SpiIdentify.obj
+ 0002:000004c8       ??_C@_0BI@MCLCCDBN@STM?1Numonyx?525PE?5Series?$AA@ 00000000000046c8     SpiFlashLib:SpiIdentify.obj
+ 0002:000004e0       ??_C@_0BA@PNOHMLAP@SST?526VF?5Series?$AA@ 00000000000046e0     SpiFlashLib:SpiIdentify.obj
+ 0002:000004f0       ??_C@_0BD@FMNGBIFG@PMC?525LV?1LQ?5Series?$AA@ 00000000000046f0     SpiFlashLib:SpiIdentify.obj
+ 0002:00000508       ??_C@_0BA@KIAEJIGD@AMIC?525L?5Series?$AA@ 0000000000004708     SpiFlashLib:SpiIdentify.obj
+ 0002:00000518       ??_C@_0BD@OILELCMH@AMIC?525L?1LQ?5Series?$AA@ 0000000000004718     SpiFlashLib:SpiIdentify.obj
+ 0002:00000530       ??_C@_0BG@BPJEDPN@EON?525F?1Q?1S?1QH?5Series?$AA@ 0000000000004730     SpiFlashLib:SpiIdentify.obj
+ 0002:00000548       ??_C@_0CC@GBNBPHNC@STM?1Micron?1Numonyx?525PF?1PX?5Serie@ 0000000000004748     SpiFlashLib:SpiIdentify.obj
+ 0002:00000570       ??_C@_0BA@ODCBPCOI@XMC?525QU?5Series?$AA@ 0000000000004770     SpiFlashLib:SpiIdentify.obj
+ 0002:00000580       ??_C@_0BA@LOKOFHMO@XMC?525QH?5Series?$AA@ 0000000000004780     SpiFlashLib:SpiIdentify.obj
+ 0002:00000590       ??_C@_0BC@BFAMEEKH@MXIC?525L?1U?5Series?$AA@ 0000000000004790     SpiFlashLib:SpiIdentify.obj
+ 0002:000005a8       ??_C@_0BA@BMMBPDIM@MXIC?525R?5Series?$AA@ 00000000000047a8     SpiFlashLib:SpiIdentify.obj
+ 0002:000005b8       ??_C@_0BA@NGBBGBA@MXIC?577L?5Series?$AA@ 00000000000047b8     SpiFlashLib:SpiIdentify.obj
+ 0002:000005c8       ??_C@_0BF@MFCAJJDK@Winbond?525X?1Q?5Series?$AA@ 00000000000047c8     SpiFlashLib:SpiIdentify.obj
+ 0002:000005e0       ??_C@_0BG@IBFPLILI@GigaDevice?525Q?5Series?$AA@ 00000000000047e0     SpiFlashLib:SpiIdentify.obj
+ 0002:000005f8       ??_C@_0P@CJOJOBJA@EON?525P?5Series?$AA@ 00000000000047f8     SpiFlashLib:SpiIdentify.obj
+ 0002:00000608       ??_C@_0BO@MDOPJKIC@STM?1Micron?1Numonyx?525P?5Series?$AA@ 0000000000004808     SpiFlashLib:SpiIdentify.obj
+ 0002:00000628       ??_C@_0BK@DLOLFAHB@Micron?1Numonyx?525Q?5Series?$AA@ 0000000000004828     SpiFlashLib:SpiIdentify.obj
+ 0002:00000648       ??_C@_0BF@PAFNJCPP@Spansion?525FL?5Series?$AA@ 0000000000004848     SpiFlashLib:SpiIdentify.obj
+ 0002:00000660       ??_C@_0BI@KLDHOHPJ@Spansion?525FL?$CIP?$CJ?5Series?$AA@ 0000000000004860     SpiFlashLib:SpiIdentify.obj
+ 0002:00000678       ??_C@_0BI@HEHJJNOG@Spansion?525FL?$CIK?$CJ?5Series?$AA@ 0000000000004878     SpiFlashLib:SpiIdentify.obj
+ 0002:00000690       ??_C@_0BI@JGKFIGJP@Spansion?525FL?$CIL?$CJ?5Series?$AA@ 0000000000004890     SpiFlashLib:SpiIdentify.obj
+ 0002:000006a8       ??_C@_0BJ@BOEGKLMD@Intel?1Numonyx?525F160?1320?$AA@ 00000000000048a8     SpiFlashLib:SpiIdentify.obj
+ 0002:000006c8       ??_C@_0BD@EBCIPMOE@FIDELIX?525Q?5Series?$AA@ 00000000000048c8     SpiFlashLib:SpiIdentify.obj
+ 0002:000006e0       ??_C@_0BD@LNMENIB@FIDELIX?525M?5Series?$AA@ 00000000000048e0     SpiFlashLib:SpiIdentify.obj
+ 0002:000006f8       ??_C@_0BD@DJENFMCM@Fudan?5FM25Q?5Series?$AA@ 00000000000048f8     SpiFlashLib:SpiIdentify.obj
+ 0002:00000710       ??_C@_0BB@EDLPJACC@ISSI?525LP?5Series?$AA@ 0000000000004910     SpiFlashLib:SpiIdentify.obj
+ 0002:00000728       ??_C@_0BB@JMPBOKDN@ISSI?525WP?5Series?$AA@ 0000000000004928     SpiFlashLib:SpiIdentify.obj
+ 0002:00000740       ??_C@_0BG@HJCBFCGC@ESMT?525L?5QA?1PA?5Series?$AA@ 0000000000004940     SpiFlashLib:SpiIdentify.obj
+ 0002:00000758       ??_C@_0P@HDDHEJKO@XTX?525F?5Series?$AA@ 0000000000004958     SpiFlashLib:SpiIdentify.obj
+ 0002:00000768       ??_C@_0BA@GEAFKNAO@SST?525VF?5Series?$AA@ 0000000000004968     SpiFlashLib:SpiIdentify.obj
+ 0002:00000778       ??_C@_0BC@FKPFGNKN@ESMT?525L?5T?5Series?$AA@ 0000000000004978     SpiFlashLib:SpiIdentify.obj
+ 0002:00000790       ??_C@_0BC@IFCPFGFG@ESMT?525L?5B?5Series?$AA@ 0000000000004990     SpiFlashLib:SpiIdentify.obj
+ 0002:000007e0       mInstanceCount             00000000000049e0     OemBadgingSupport:OemBadging.obj
+ 0002:000007e8       gST                        00000000000049e8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000007f0       gBS                        00000000000049f0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:000007f8       pBS                        00000000000049f8     AmiDxeLib:EfiLib.obj
+ 0002:00000800       pRS                        0000000000004a00     AmiDxeLib:EfiLib.obj
+ 0002:00000808       pST                        0000000000004a08     AmiDxeLib:EfiLib.obj
+ 0002:00000838       pSmst                      0000000000004a38     AmiDxeLib:EfiLib.obj
+ 0002:00000840       pSmmBase                   0000000000004a40     AmiDxeLib:EfiLib.obj
+ 0002:00000850       mHobList                   0000000000004a50     DxeHobLib:HobLib.obj
+ 0002:00000868       gBiosGuardInstance         0000000000004a68     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:00000870       gFlashInitialized          0000000000004a70     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:00000878       gBiosGuardSmst             0000000000004a78     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:00000880       gBiosGuardSmmBase2         0000000000004a80     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0002:00000898       gDeviceVirtual             0000000000004a98     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000008a8       gDeviceWriteEnabled        0000000000004aa8     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000008b0       gFlashApi                  0000000000004ab0     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:000008b8       gFlashId                   0000000000004ab8     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0002:000008e0       gFlashDeviceNumber         0000000000004ae0     <common>
+
+ entry point at        0001:00000200
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       00000000000002ba     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              00000000000002ca     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 00000000000002d3     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000105       AsmCpuidEx.0               00000000000003a5     BaseLib:CpuIdEx.obj
+ 0001:0000010c       AsmCpuidEx.1               00000000000003ac     BaseLib:CpuIdEx.obj
+ 0001:00000113       AsmCpuidEx.2               00000000000003b3     BaseLib:CpuIdEx.obj
+ 0001:0000011c       AsmCpuidEx.3               00000000000003bc     BaseLib:CpuIdEx.obj
+ 0001:0000012f       AsmCpuid.0                 00000000000003cf     BaseLib:CpuId.obj
+ 0001:00000134       AsmCpuid.1                 00000000000003d4     BaseLib:CpuId.obj
+ 0001:0000013b       AsmCpuid.2                 00000000000003db     BaseLib:CpuId.obj
+ 0001:00000144       AsmCpuid.3                 00000000000003e4     BaseLib:CpuId.obj
+ 0001:00000e3c       FillBuf                    00000000000010dc f   OemBadgingSupport:Decompress.obj
+ 0001:00000ed0       MakeTable                  0000000000001170 f   OemBadgingSupport:Decompress.obj
+ 0001:00001138       ReadPTLen                  00000000000013d8 f   OemBadgingSupport:Decompress.obj
+ 0001:000012d4       ReadCLen                   0000000000001574 f   OemBadgingSupport:Decompress.obj
+ 0001:00001490       Decode                     0000000000001730 f   OemBadgingSupport:Decompress.obj
+ 0001:00001f2c       BiosGuardGetEraseGranularity 00000000000021cc f   BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0001:0000217c       IsEqualOrClean             000000000000241c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:000028a4       CommonSpiEraseCommandEx    0000000000002b44 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002aec       CommonSpiEraseCommand      0000000000002d8c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002b08       CommonSpiProgramCommand    0000000000002da8 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002d50       CommonSpiReadCommand       0000000000002ff0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002f00       CommonSpiBlockWriteEnable  00000000000031a0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002f40       CommonSpiBlockWriteDisable 00000000000031e0 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002f58       CommonSpiDeviceWriteEnable 00000000000031f8 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002f74       CommonSpiDeviceWriteDisable 0000000000003214 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002f7c       CommonSpiGetEraseGranularity 000000000000321c f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00002fd4       CommonSpiDeviceVirtualFixup 0000000000003274 f   ICHxCspSpiFlashLib:SPIFlash.obj
+ 0001:00003df0       $$000000                   0000000000004090     AmiDxeLib:GetCpuTimer.obj
+ 0001:00003e00       $$000000                   00000000000040a0     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:00003e40       $$000000                   00000000000040e0     AmiDxeLib:MemSet.obj
+ 0001:00003ea0       $$000000                   0000000000004140     AmiDxeLib:MemCpy.obj
+ 0002:000000a0       gOemBadgingProtocol        00000000000042a0     OemBadgingSupport:OemBadging.obj
+ 0002:00000180       gLocalEfiStatusCodeRuntimeProtocolGuid 0000000000004380     AmiDxeLib:EfiLib.obj
+ 0002:00000190       gLocalEfiSmmStatusCodeProtocolGuid 0000000000004390     AmiDxeLib:EfiLib.obj
+ 0002:000001a0       gLocalEfiSmmBase2ProtocolGuid 00000000000043a0     AmiDxeLib:EfiLib.obj
+ 0002:00000230       ?TryErase64K@?1??CommonSpiEraseCommandEx@@9@9 0000000000004430     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000810       IsInSmm                    0000000000004a10     AmiDxeLib:EfiLib.obj
+ 0002:00000818       StatusCodeSmmPtr           0000000000004a18     AmiDxeLib:EfiLib.obj
+ 0002:00000820       IsAtRuntime                0000000000004a20     AmiDxeLib:EfiLib.obj
+ 0002:00000828       AmiDebugServiceProtocolSmmPtr 0000000000004a28     AmiDxeLib:EfiLib.obj
+ 0002:00000830       StatusCodePtr              0000000000004a30     AmiDxeLib:EfiLib.obj
+ 0002:00000848       AmiDebugServiceProtocol    0000000000004a48     AmiDxeLib:EfiLib.obj
+ 0002:00000858       gAmiCspSmmBase2            0000000000004a58     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000860       gAmiCspInSmm               0000000000004a60     SbCspFlashDxeLib:SbCspFlashDxeLib.obj
+ 0002:00000888       gMaxFlashLimit             0000000000004a88     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:00000890       gBiosRegionBase            0000000000004a90     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000008a0       gBiosRegionLimit           0000000000004aa0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0002:000008c0       gGranularity               0000000000004ac0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000004ba0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000004bac     OemBadgingSupport:AutoGen.obj
+ 0003:00000018       $pdata$UpdateCheckSumValue 0000000000004bb8     OemBadgingSupport:OemBadging.obj
+ 0003:00000024       $pdata$BadgingGetImage     0000000000004bc4     OemBadgingSupport:OemBadging.obj
+ 0003:00000030       $pdata$GetRomholeImage     0000000000004bd0     OemBadgingSupport:OemBadging.obj
+ 0003:0000003c       $pdata$IsChangeLogoChanged 0000000000004bdc     OemBadgingSupport:OemBadging.obj
+ 0003:00000048       $pdata$CheckAndGetLogoImage 0000000000004be8     OemBadgingSupport:OemBadging.obj
+ 0003:00000054       $pdata$NoInSmmFunction     0000000000004bf4     OemBadgingSupport:OemBadging.obj
+ 0003:00000060       $pdata$OEMBadgingEntryPoint 0000000000004c00     OemBadgingSupport:OemBadging.obj
+ 0003:0000006c       $pdata$FillBuf             0000000000004c0c     OemBadgingSupport:Decompress.obj
+ 0003:00000078       $pdata$MakeTable           0000000000004c18     OemBadgingSupport:Decompress.obj
+ 0003:00000084       $pdata$ReadPTLen           0000000000004c24     OemBadgingSupport:Decompress.obj
+ 0003:00000090       $pdata$ReadCLen            0000000000004c30     OemBadgingSupport:Decompress.obj
+ 0003:0000009c       $pdata$Decode              0000000000004c3c     OemBadgingSupport:Decompress.obj
+ 0003:000000a8       $pdata$LemDecompress       0000000000004c48     OemBadgingSupport:Decompress.obj
+ 0003:000000b4       $pdata$GetEfiConfigurationTable 0000000000004c54     AmiDxeLib:EfiLib.obj
+ 0003:000000c0       $pdata$LibInitStatusCodePtr 0000000000004c60     AmiDxeLib:EfiLib.obj
+ 0003:000000cc       $pdata$TraceGetAmiDebugServicesProtocolInstance 0000000000004c6c     AmiDxeLib:EfiLib.obj
+ 0003:000000d8       $pdata$GetSmstConfigurationTable 0000000000004c78     AmiDxeLib:EfiLib.obj
+ 0003:000000e4       $pdata$GetFirstGuidHob     0000000000004c84     DxeHobLib:HobLib.obj
+ 0003:000000f0       $pdata$InternalAcpiDelay   0000000000004c90     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000000fc       $pdata$MicroSecondDelay    0000000000004c9c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:00000108       $pdata$IdentifyBiosGuardFlash 0000000000004ca8     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000114       $pdata$IsBiosGuardFlashInitialized 0000000000004cb4     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000120       $pdata$BiosGuardFlashEraseCommandEx 0000000000004cc0     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:0000012c       $pdata$BiosGuardFlashEraseCommand 0000000000004ccc     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000138       $pdata$BiosGuardProgramCommand 0000000000004cd8     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000144       $pdata$BiosGuardBlockWriteEnable 0000000000004ce4     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000150       $pdata$BiosGuardBlockWriteDisable 0000000000004cf0     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:0000015c       $pdata$BiosGuardDeviceWriteEnable 0000000000004cfc     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000168       $pdata$BiosGuardDeviceWriteDisable 0000000000004d08     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0003:00000174       $pdata$FlashRegionOperation 0000000000004d14     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000180       $pdata$WaitForWriteOperationCompleted 0000000000004d20     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:0000018c       $pdata$IsEqualOrClean      0000000000004d2c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000198       $pdata$CommonConvertSpiAddress 0000000000004d38     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001a4       $pdata$ProgramVsccByDescriptor 0000000000004d44     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001b0       $pdata$ProgramVsccBySfdp   0000000000004d50     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001bc       $pdata$GlobalBlockProtectionUnlock 0000000000004d5c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001c8       $pdata$ReinitializeSpiEnvironment 0000000000004d68     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001d4       $pdata$CommonSpiReadId     0000000000004d74     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001e0       $pdata$CommonSpiEraseCommandEx 0000000000004d80     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001ec       $pdata$CommonSpiEraseCommand 0000000000004d8c     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:000001f8       $pdata$CommonSpiProgramCommand 0000000000004d98     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000204       $pdata$CommonSpiReadCommand 0000000000004da4     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000210       $pdata$SpiBlockProtectUpdate 0000000000004db0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:0000021c       $pdata$CommonSpiBlockWriteEnable 0000000000004dbc     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0003:00000228       $pdata$FlashInit           0000000000004dc8     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0003:00000234       $pdata$GetFFSDataAddress   0000000000004dd4     OEMEMLibDxe:OEMEMLibCommon.obj
+ 0003:00000240       $pdata$WriteBackInvalidateDataCacheRange 0000000000004de0     BaseCacheMaintenanceLib:X86Cache.obj
+ 0003:0000024c       $pdata$IdentifySst_25LF    0000000000004dec     SpiFlashLib:SpiIdentify.obj
+ 0003:00000258       $pdata$IdentifyAtmel_26DF  0000000000004df8     SpiFlashLib:SpiIdentify.obj
+ 0003:00000264       $pdata$IdentifyStm_25PExx  0000000000004e04     SpiFlashLib:SpiIdentify.obj
+ 0003:00000270       $pdata$IdentifySst_25VF    0000000000004e10     SpiFlashLib:SpiIdentify.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000004e20     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$FlashInit          0000000000004e20     AmiFlashLibDxe:AmiFlashLibCommon.obj
+ 0004:00000000       $unwind$TraceGetAmiDebugServicesProtocolInstance 0000000000004e20     AmiDxeLib:EfiLib.obj
+ 0004:00000000       $unwind$ProcessLibraryConstructorList 0000000000004e20     OemBadgingSupport:AutoGen.obj
+ 0004:0000000c       $unwind$UpdateCheckSumValue 0000000000004e2c     OemBadgingSupport:OemBadging.obj
+ 0004:00000020       $unwind$BadgingGetImage    0000000000004e40     OemBadgingSupport:OemBadging.obj
+ 0004:00000038       $unwind$GetRomholeImage    0000000000004e58     OemBadgingSupport:OemBadging.obj
+ 0004:0000004c       $unwind$IsChangeLogoChanged 0000000000004e6c     OemBadgingSupport:OemBadging.obj
+ 0004:00000058       $unwind$CheckAndGetLogoImage 0000000000004e78     OemBadgingSupport:OemBadging.obj
+ 0004:00000078       $unwind$SpiBlockProtectUpdate 0000000000004e98     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000078       $unwind$LibInitStatusCodePtr 0000000000004e98     AmiDxeLib:EfiLib.obj
+ 0004:00000078       $unwind$CommonSpiBlockWriteEnable 0000000000004e98     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000078       $unwind$CommonSpiEraseCommand 0000000000004e98     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000078       $unwind$BiosGuardDeviceWriteDisable 0000000000004e98     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000078       $unwind$NoInSmmFunction    0000000000004e98     OemBadgingSupport:OemBadging.obj
+ 0004:00000078       $unwind$GetFirstGuidHob    0000000000004e98     DxeHobLib:HobLib.obj
+ 0004:00000078       $unwind$BiosGuardFlashEraseCommand 0000000000004e98     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000078       $unwind$WaitForWriteOperationCompleted 0000000000004e98     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000078       $unwind$BiosGuardDeviceWriteEnable 0000000000004e98     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000080       $unwind$OEMBadgingEntryPoint 0000000000004ea0     OemBadgingSupport:OemBadging.obj
+ 0004:00000094       $unwind$FillBuf            0000000000004eb4     OemBadgingSupport:Decompress.obj
+ 0004:0000009c       $unwind$MakeTable          0000000000004ebc     OemBadgingSupport:Decompress.obj
+ 0004:000000b4       $unwind$ReadPTLen          0000000000004ed4     OemBadgingSupport:Decompress.obj
+ 0004:000000d0       $unwind$ReadCLen           0000000000004ef0     OemBadgingSupport:Decompress.obj
+ 0004:000000ec       $unwind$Decode             0000000000004f0c     OemBadgingSupport:Decompress.obj
+ 0004:00000108       $unwind$LemDecompress      0000000000004f28     OemBadgingSupport:Decompress.obj
+ 0004:00000120       $unwind$GetEfiConfigurationTable 0000000000004f40     AmiDxeLib:EfiLib.obj
+ 0004:00000120       $unwind$GetSmstConfigurationTable 0000000000004f40     AmiDxeLib:EfiLib.obj
+ 0004:00000120       $unwind$CommonConvertSpiAddress 0000000000004f40     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000120       $unwind$GlobalBlockProtectionUnlock 0000000000004f40     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000120       $unwind$CommonSpiReadId    0000000000004f40     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000120       $unwind$ReinitializeSpiEnvironment 0000000000004f40     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000120       $unwind$MicroSecondDelay   0000000000004f40     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000128       $unwind$BiosGuardBlockWriteDisable 0000000000004f48     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000128       $unwind$IdentifyAtmel_26DF 0000000000004f48     SpiFlashLib:SpiIdentify.obj
+ 0004:00000128       $unwind$IdentifySst_25LF   0000000000004f48     SpiFlashLib:SpiIdentify.obj
+ 0004:00000128       $unwind$IdentifySst_25VF   0000000000004f48     SpiFlashLib:SpiIdentify.obj
+ 0004:00000128       $unwind$InternalAcpiDelay  0000000000004f48     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:00000128       $unwind$BiosGuardBlockWriteEnable 0000000000004f48     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000128       $unwind$IdentifyBiosGuardFlash 0000000000004f48     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000128       $unwind$IdentifyStm_25PExx 0000000000004f48     SpiFlashLib:SpiIdentify.obj
+ 0004:00000138       $unwind$IsBiosGuardFlashInitialized 0000000000004f58     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000140       $unwind$BiosGuardFlashEraseCommandEx 0000000000004f60     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000150       $unwind$BiosGuardProgramCommand 0000000000004f70     BiosGuardFlashLib:BiosGuardFlashLib.obj
+ 0004:00000164       $unwind$FlashRegionOperation 0000000000004f84     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000174       $unwind$IsEqualOrClean     0000000000004f94     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:00000190       $unwind$ProgramVsccByDescriptor 0000000000004fb0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:000001a8       $unwind$ProgramVsccBySfdp  0000000000004fc8     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:000001c0       $unwind$CommonSpiEraseCommandEx 0000000000004fe0     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:000001d8       $unwind$CommonSpiProgramCommand 0000000000004ff8     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:000001f4       $unwind$CommonSpiReadCommand 0000000000005014     ICHxCspSpiFlashLib:SPIFlash.obj
+ 0004:0000020c       $unwind$GetFFSDataAddress  000000000000502c     OEMEMLibDxe:OEMEMLibCommon.obj
+ 0004:00000224       $unwind$WriteBackInvalidateDataCacheRange 0000000000005044     BaseCacheMaintenanceLib:X86Cache.obj

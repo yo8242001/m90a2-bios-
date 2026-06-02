@@ -1,0 +1,49 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LenovoBoardPeiLib
+  FILE_GUID                      = 13542AA3-3C72-4a5c-8849-0A3718EF8574
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS					 = LenovoBoardPeiLib
+[Sources.Common]
+  ../LenovoBoardPkg\MiscFunction/CheckCMOSBad.C
+ ../LenovoBoardPkg\MiscFunction/CheckACBatteryLow.C
+ ../LenovoBoardPkg\MiscFunction/ChassisIntrusion.c
+
+  
+[Sources.Ia32]
+  ../LenovoBoardPkg\MiscFunction/CheckWakeupEvent.c
+
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+ AmiChipsetPkg/AmiChipsetPkg.dec
+ AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+ ClientOneSiliconPkg/SiPkg.dec
+ LenovoPkg/LenovoPkg.dec
+ Intel\ClientOneSiliconPkg\SiPkg.dec
+  
+[Ppis]
+  gEfiLemPostFlagPpiGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+ gChassisIntrudeDetHobGuid
+  
+[LibraryClasses]
+  AmiCspLib
+ AmiPeiLib
+  
+[Depex]
+  TRUE
+[BuildOptions]
+MSFT:*_*_*_CC_FLAGS = /D BUILD_LEMBOARD_PEI_LIB
+
+

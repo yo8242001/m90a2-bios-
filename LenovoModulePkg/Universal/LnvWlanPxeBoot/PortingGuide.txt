@@ -1,0 +1,20 @@
+
+LnvWlanPxeBoot Module 控制
+Setup\Devices\Network Setup\Wireless LAN PXE boot
+
+Wireless LAN PXE boot item 的值默认为0
+1> 设置成 "Disabled"
+Wireless LAN PXE boot or https boot will be disabled
+
+2> 设置成"Eabled"
+Will install Wireless LAN MAC Driver to support wireless LAN PXE boot or https boot
+
+
+//////////////////////////////
+Project porting guide:
+
+LnvWlanPxeBoot Module 目录下的 WifiFmacDriver.efi 应该由无线网卡厂商提供,
+目录中的WifiFmacDriver.efi 仅仅是一个sample(为Intel Fmac Driver).
+
+即主板使用的是哪一家厂商的无线网卡, project 应该向对应厂商寻求 FMAC(Full MAC) Driver,
+将从厂商处得到.efi Driver 文件改名为 WifiFmacDriver.efi 进行替换

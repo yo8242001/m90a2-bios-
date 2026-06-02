@@ -1,0 +1,1480 @@
+TOKEN
+    Name  = "RC_SETUP_SUPPORT"
+    Value  = "1"
+    Help  = "This is a master token that enables/disables the RC Setup in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "Setup_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "RC_SETUP_DIR"
+End
+
+TOKEN
+    Name  = "DEVICE_NAME_LENGTH"
+    Value  = "14"
+    Help  = "ATA/ATAPI Device name length, this token is defined the maximum characters of the device name will be showed on SETUP."
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "2-41"
+End
+
+TOKEN
+    Name = "PLATFORM_DEBUG_CONSENT_DEFAULT"
+    Value = "0"
+    Help  = "Default value of Platform Debug Consent for Trace Hub. 0:Disabled / 2:DCI OOB / 3:USB3 DbC / 4:XDP/MIPI60 / 5:USB2 DbC"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "SERIAL_SETUP_OPTION"
+    Value = "1"
+    Help = "Enable/Disbale SerialDebug setup setting options."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "DEFAULT_FPRR_ENABLE_OPTION"
+    Value = "1"
+    Help = "Default value of Flash Protection Range Registers (FPRR) option. 0:Disabled/ 1:Enabled"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "DEFAULT_CONTROL_IOMMU_OPTION"
+    Value = "1"
+    Help = "Default value of Control Iommu Pre-boot Behavior option. 0:Disable IOMMU / 1:Enable IOMMU during boot without exception list"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+# Setup variable items
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SetupItems.h"
+    Parent  = "SETUP_DEFINITIONS"
+    Priority  = 1
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/HiiConfigAccess.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+# Main Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/Main.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+# Acpi Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AcpiSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AcpiSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AcpiSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AcpiSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAcpiDebugFeaturePkgTokenSpaceGuid.PcdAcpiDebugAddress"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitAcpiStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+#Connectivity Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/ConnectivitySetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/ConnectivitySetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/ConnectivitySetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/ConnectivitySetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitConnectivityStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+# CPU Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/CpuSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/CpuSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/CpuSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/CpuSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitCPUStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gCpuPcieHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gTcssHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSaSetupVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSaSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPchSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gCpuSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gChipsetInitHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiMpServiceProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gDxeAmtPolicyGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gDxeAmtPolicyGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+# SA Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SaSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SaPcieStringPool.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SaSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SaSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SaSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitSaStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "GraphicsInfoLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "GraphicsInfoFruLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "InitSaTbtStrings,"
+#    Parent  = "SetupStringInit"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "gAmiChipsetVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gVmdInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gTxtInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gIpuDataHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+# PCIE Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PcieSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PcieSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PcieSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PcieSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitPcieInfo,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PciExpressGen3.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PciExpressGen3xAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+# PCH Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PchSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PchPcieStringPool.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/RstStringPool.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PchSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PchSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PchSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitSBStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiDiskInfoProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPchInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "IshInfoLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ThcLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CpuPcieInfoFruLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "TwoLmLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+# ME Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/MeSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/MeSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/MeSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/MeSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitMeInfo,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+# Platform Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PlatformSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PlatformSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PlatformSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/FwConfig.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/FwConfigxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PlatformSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitPlatformStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+# OverClock Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/OverClockSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/OverClockSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/OverClockSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/OverClockSetup.c"
+    Parent  = "SetupCallbackFiles"
+    Token = "OVER_CLOCK_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitOverClockStrings,"
+    Parent  = "SetupStringInit"
+    Token = "OVER_CLOCK_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+End
+
+# PchIshStringPool Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/PchIshStringPool.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+# AMT Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AmtSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AmtSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/AmtSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+# ICC Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/IccSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/IccSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/IccSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/IccSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitIccStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+# TBT Setup
+
+ELINK
+    Name  = "MdePkg/MdePkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "ConfigBlockLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/TbtSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/TbtSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/TbtSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/TbtSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "InitTbtStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/TbtSetupHook.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "TbtSetupEnterHook,"
+    Parent  = "ProcessEnterSetup,"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "TbtSetupLoadDefaultHook,"
+    Parent  = "LoadedConfigDefaultsHook,"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "TbtSetupResetHook,"
+    Parent  = "PreSystemResetHook,"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gDTbtInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gDTbtInfoHobGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "DTbtCommonLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "TbtCommonLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "HobLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+    Token = "Thunderbolt_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "DxeMeLib"
+	Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+# TCC Setup
+# ELINK
+#     Name  = "$(RC_SETUP_DIR)/TccSetup.hfr"
+#     Parent  = "SETUP_DEFINITIONS"
+#     InvokeOrder = AfterParent
+# End
+
+# ELINK
+#     Name  = "$(RC_SETUP_DIR)/TccSetup.uni"
+#     Parent  = "SetupStringFiles"
+#     InvokeOrder = AfterParent
+# End
+
+# Fusa Setup
+# ELINK
+#     Name  = "$(RC_SETUP_DIR)/FusaSetup.hfr"
+#     Parent  = "SETUP_DEFINITIONS"
+#     InvokeOrder = AfterParent
+# End
+
+# ELINK
+#     Name  = "$(RC_SETUP_DIR)/FusaSetup.uni"
+#     Parent  = "SetupStringFiles"
+#     InvokeOrder = AfterParent
+# End
+
+# Debug Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/DebugSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/DebugSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/DebugSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/DebugSetup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitDebugStrings,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+# StatusCode Setup
+ELINK
+    Name  = "$(RC_SETUP_DIR)/StatusCodeSetup.hfr"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/StatusCodeSetup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/StatusCodeSetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/Setup.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/SetupxAmi.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/Setup.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "InitMain,"
+    Parent  = "SetupStringInit"
+    InvokeOrder = AfterParent
+End
+
+# AdditionalSetupPackages
+ELINK
+    Name  = "RocketLakeFspBinPkg/RocketLakeFspBinPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "IntelSiliconPkg/IntelSiliconPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "MdePkg/MdePkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AmiTsePkg/AmiTsePkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UefiCpuPkg/UefiCpuPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "AcpiDebugFeaturePkg/AcpiDebugFeaturePkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Build/ChipsetReference.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RocketLakeBoardPkg/BoardPkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BoardModulePkg/BoardModulePkg.dec"
+    Parent  = "AdditionalSetupPackages"
+    InvokeOrder = AfterParent
+End
+
+# AdditionalSetupLibraryClasses
+ELINK
+    Name  = "AmiCspLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BootGuardLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DimmInfoLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "GbeLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "TsnLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DxeMeLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PttHeciLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RngLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CpuMailboxLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "EcMiscLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PcdLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "MmPciLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CmosAccessLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CnviLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CpuPlatformLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "GbeMdiLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PlatformNvRamHookLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "MeFwStsLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BoardIdsLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "VmdInfoLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "HostBridgeInfoFruLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "DxeTbtSecurityLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+# AdditionalSetupProtocols
+ELINK
+    Name  = "gEfiSmbiosProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPchSpiProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gCpuInfoProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSaPolicyProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gDxeMePolicyGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmtWrapperProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformConfigChangeProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEdkiiPlatformSpecificResetFilterProtocolGuid"
+    Parent  = "AdditionalSetupProtocols"
+    InvokeOrder = AfterParent
+End
+
+# AdditionalSetupGuids
+ELINK
+    Name  = "gFspInfoGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "gGraphicsDxeConfigGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSetupEnterGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gWdtPersistentDataGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSystemConfigGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gMeInfoSetupGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gIccGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gMeSetupVariableGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gBootStateGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gAmiTseNVRAMUpdateGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPchPcieStorageDetectHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gScsInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gTxtInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gTwoLmInfoHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gCpuDataHobGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+# AdditionalSetupPcds
+#ELINK
+#    Name  = "gBoardModuleTokenSpaceGuid.PcdSensorHubSupport"
+#    Parent  = "AdditionalSetupPcds"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "gBoardModuleTokenSpaceGuid.PcdPlatformType"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gBoardModuleTokenSpaceGuid.PcdBoardType"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gBoardModuleTokenSpaceGuid.PcdDockAttached"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdMchBaseAddress"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdDmiBaseAddress"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdSmbiosOemTypeFirmwareVersionInfo"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdFspWrapperEnable"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdBiosGuardEnable"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdTxtEnable"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdAmtEnable"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdDTbtToPcieRegister"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdPcieToDTbtRegister"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gBoardModuleTokenSpaceGuid.PcdEcEspiFlashSharingMode"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gBoardModuleTokenSpaceGuid.PcdDTbtControllerNumber"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdITbtToPcieRegister"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdPcieToITbtRegister"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gBoardModuleTokenSpaceGuid.PcdITbtRootPortNumber"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSiPkgTokenSpaceGuid.PcdITbtEnable"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gPlatformModuleTokenSpaceGuid.PcdUpServerEnable"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "gBoardModuleTokenSpaceGuid.PcdEceSpiFlashSharingMode"
+#    Parent  = "AdditionalSetupPcds"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection"
+    Parent  = "AdditionalSetupPcds"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "DimmInfoLib"
+    File  = "DimmInfoLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DimmInfoLib"
+    Instance  = "RocketLakePlatSamplePkg.DimmInfoLib"
+End
+
+TOKEN
+    Name  = "DEFAULT_INTEL_GRAPHICS_PEI_DISPLAY_OPTION"
+    Value  = "0"
+    Help  = "1:Enable Intel Graphics Pei Display Peim/0:Disable Intel Graphics Pei Display Peim"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(RC_SETUP_DIR)/MeSetupHook.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "MeLoadDefaultSetupHook,"
+    Parent  = "LoadedConfigDefaultsHook,"
+    InvokeOrder = AfterParent
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gMeSetupVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio0,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio1,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio2,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio3,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio4,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio5,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio6,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitRatio7,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore0,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore1,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore2,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore3,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore4,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore5,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore6,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_RatioLimitNumCore7,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_CpuRatioLimit,CpuFormCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_TXT_POLICY_FIT,TxtPolicyCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(ADVANCED_FORM_SET_CLASS,0,KEY_VrPowerDeliveryChange,CpuVrConfigCallBackFunction),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+End

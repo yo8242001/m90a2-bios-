@@ -1,0 +1,21 @@
+TOKEN
+	Name  = "UpdateSerial_NUM_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling UpdateSerial_NUM support in the project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "UPDATE_SERIAL_NUMBER_DIR"
+    Help  = "Path to LNV Uefi boot module"
+End
+
+INFComponent
+	Name  = "UpdateSerial_NUM"
+	File  = "UpdateSerial_NUM.inf"
+	Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+

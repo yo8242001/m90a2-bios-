@@ -1,0 +1,131 @@
+TOKEN
+    Name  = "PlatformInitAdvanced_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable PlatformInitAdvanced support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedPostMem"
+    File  = "PlatformInitAdvancedPei/PlatformInitAdvancedPostMem.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedPostMem"
+    File  = "PlatformInitAdvancedPei/PlatformInitAdvancedPostMemFsp.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedSmm"
+    File  = "PlatformInitAdvancedSmm/PlatformInitAdvancedSmm.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.AmiUpdatePeiPolicyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedPreMem"
+    File  = "PlatformInitAdvancedPei/PlatformInitAdvancedPreMem.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.AmiUpdatePeiPolicyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+End
+
+INFComponent
+    Name  = "PlatformInitAdvancedDxe"
+    File  = "PlatformInitAdvancedDxe/PlatformInitAdvancedDxe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakePlatSamplePkg.AmiSetupValueHookPeiLib"
+    ModuleTypes  = "PEIM"
+    Override  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "RocketLakePlatSamplePkg.AmiSetupValueHookPeiLib"
+    ModuleTypes  = "PEIM"
+    Override  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+End
+
+FFS_FILE
+    Name  = "PlatformInitAdvancedPreMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+    Index  = '"AFTER" "PlatformInitPreMem"'
+End
+
+#FFS_FILE
+#    Name  = "PlatformInitAdvancedPreMem"
+#    FD_AREA  = "FV_BB"
+#    INFComponent  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPreMem"
+#    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+#End
+
+FFS_FILE
+    Name  = "PlatformInitAdvancedPostMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "RocketLakePlatSamplePkg.PlatformInitAdvancedPostMem"
+    Index  = '"AFTER" "BiosGuardCpuPolicyOverride"'
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdSinitAcmBinEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "BOOLEAN"
+    Value  = "FALSE"
+    Offset  = 00h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdIntelGopEnable"
+    GuidSpace  = "gBoardModuleTokenSpaceGuid"
+    PcdType  = "PcdsFeatureFlag"
+    Value  = "TRUE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdDTbtEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "TRUE"
+    TargetDSC = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdDTbtEnable"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "FALSE"
+    TargetDSC = Yes
+    Token = "Discrete_TBT_SUPPORT" "=" "0"
+End

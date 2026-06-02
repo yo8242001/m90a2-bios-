@@ -1,0 +1,20 @@
+TOKEN
+	Name  = "Nt32HpetTimerLibBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Nt32HpetTimerLib support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+INFComponent
+    Name  = "Nt32HpetTimerLib"
+    File  = "Nt32HpetTimerLibBin.inf"
+    Package  = "SkiaPkg"
+    ModuleTypes  = "BASE"
+End
+
+LibraryMapping
+	Class  = "SkiaTimerLib"
+	Instance  = "SkiaPkg.Nt32HpetTimerLib"
+End
+

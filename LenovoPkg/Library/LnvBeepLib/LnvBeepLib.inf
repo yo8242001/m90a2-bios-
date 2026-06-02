@@ -1,0 +1,35 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+    INF_VERSION     =  0x00010005
+    BASE_NAME       =  LnvBeepLib
+    FILE_GUID       =  124a59f5-0bab-4ad0-bed5-43e8c94df1ff
+    VERSION_STRING  =  1.0
+    MODULE_TYPE     =  BASE
+    LIBRARY_CLASS   =  LnvBeepLib
+    
+[Sources]
+    LnvBeepLib.c
+    
+[Packages]      
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    LenovoPkg/LenovoPkg.dec
+        
+[LibraryClasses]
+    TimerLib
+    DebugLib
+    

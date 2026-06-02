@@ -1,0 +1,506 @@
+## @file
+#   The [Sources] section for this file is auto-generated from ELINKs:
+#   SETUP_DEFINITIONS, SETUP_FORMSETS, SetupStringFiles, and SetupCallbackFiles
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Setup
+  FILE_GUID                      = 899407D7-99FE-43d8-9A21-79EC328CAC21
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = SetupEntry
+#
+#  This flag specifies whether HII resource section is generated into PE image.
+#
+  UEFI_HII_RESOURCE_SECTION      = TRUE
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../AmiCompatibilityPkg\Setup/Setup.c
+  ../AmiCompatibilityPkg\Setup/SetupHiiAccess.c
+  ../AmiCompatibilityPkg\Setup/Setup.uni
+  ../AmiCompatibilityPkg\Setup/Setup.vfr
+  ../AmiCompatibilityPkg\Setup/SetupLibrary.c
+  ../AmiCompatibilityPkg\Setup/SetupPrivate.h
+
+  ../Build/AcpiSetup.hfr
+ ../Build/ConnectivitySetup.hfr
+ ../Build/CpuSetup.hfr
+ ../Build/SaSetup.hfr
+ ../Build/SaPcieStringPool.hfr
+ ../Build/PcieSetup.hfr
+ ../Build/PchSetup.hfr
+ ../Build/PchPcieStringPool.hfr
+ ../Build/RstStringPool.hfr
+ ../Build/MeSetup.hfr
+ ../Build/PlatformSetup.hfr
+ ../Build/OverClockSetup.hfr
+ ../Build/PchIshStringPool.hfr
+ ../Build/AmtSetup.hfr
+ ../Build/IccSetup.hfr
+ ../Build/TbtSetup.hfr
+ ../Build/DebugSetup.hfr
+ ../Build/StatusCodeSetup.hfr
+ ../AmiCompatibilityPkg/Setup/AmiBiosInfo.sd
+ ../AmiCompatibilityPkg/Setup/AmiTse.sd
+ ../AmiCompatibilityPkg/Setup/AmiBootOrder.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/TYPEDEFAndVARSTORE.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/SetupDataDefinition.sd
+ ../Intel/ClientOneSiliconPkg/IpBlock/CpuPcieRp/Include/CpuPcieInfo.h
+ ../Intel/ClientOneSiliconPkg/Pch/Include/PchLimits.h
+ ../AmiModulePkg/FastBoot/FastBoot.sd
+ ../AmiModulePkg/TCG2/Common/Setup/TcgSetup.sd
+ ../Intel/RocketLakePlatSamplePkg/Setup/SetupItems.h
+ ../AmiModulePkg/ACPI/ACPI.sd
+ ../AmiChipsetModulePkg/SB/SbSetup/Sb.sd
+ ../CrbPkg/CrbSetup/Crb.sd
+ ../AmiModulePkg/HddSmart/HddSMART.sd
+ ../AmiModulePkg/IO/It8638/It8638HwmSetup.sd
+ ../AmiModulePkg/GenericSio/SioStaticSetup.sd
+ ../AmiModulePkg/Terminal/Terminal.sd
+ ../AmiChipsetModulePkg/NB/NbSetup/Nb.sd
+ ../AmiCpuModulePkg/Dxe/AmiTxtDxe/AmiTxtInfoSetup.sd
+ ../Intel/RocketLakePlatSamplePkg/Wrapper/AmiWrapperSetup/AmiWrapperSetup.sd
+ ../AmiTsePkg/EDK/MiniSetup/TseAdvanced/AddDelBootDrvOpts.sd
+ ../AmiModulePkg/HddAcoustic/HddAcousticDynamicSetup.sd
+ ../AmiChipsetModulePkg/ThirdPartyVideo/ThirdPartyVideo.sd
+ ../AmiChipsetModulePkg/NB/IntelSaGopSetup/IntelSaGopSetup.sd
+ ../AmiModulePkg/GenericSio/GenericSio.sd
+ ../AmiModulePkg/KeyboardLayouts/KeyboardLayouts.sd
+ ../AmiModulePkg/PCI/PciDynamicSetup.sd
+ ../AmiModulePkg/Usb/Setup/Usb.sd
+ ../AmiModulePkg/Wifi/Setup/WifiSetup.sd
+ ../AmiNetworkPkg/UefiNetworkStack/Common/NetworkStackSetupScreen/NetworkStackSetupScreen.sd
+ ../AmiModulePkg/CSM/CsmPolicy/Csm.sd
+ ../AmiModulePkg/HddSecurity/HddSecurityCommon.sd
+ ../AmiModulePkg/Nvme/NvmeDynamicSetup/NvmeDynamicSetup.sd
+ ../AmiModulePkg/Sdio/setup/SdioSetup.sd
+ ../AmiModulePkg/TcgStorageSecurity/TcgStorageDynamicSetup/TcgStorageDynamicSetup.sd
+ ../AmiTsePkg/SkiaPkg/ESACustom/Miscellaneous/TseEsaSwitch/SetupModeItem.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Main_FormSet/Main_FormSet.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Main_FormSet/SystemSummary.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Main_FormSet/SystemTimeDate.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Devices_FormSet/Devices_FormSet.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Advanced_FormSet/Advanced_FormSet.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Power_FormSet/Power_FormSet.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Power_FormSet/AutomaticPowerOn.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/Security_FormSet.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/HardDiskPassword.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/PasswordPolicy.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/LEMSecureBoot.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/SecurityEraseHDDData.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/SystemEventLog.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/SystemManagementPasswordSetup.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/Computrace2Action.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Startup_FormSet/Startup_FormSet.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Startup_FormSet/ExBootSequence.sd
+ ../LenovoModulePkg/Universal/LenovoSetup/Exit_FormSet/Exit_FormSet.sd
+ ../LenovoModulePkg/Universal/SpecialItemsSupport/LemSecureBoot36.sd
+ ../LenovoModulePkg/Universal/NECWlanInfo/NECWlanInfo.sd
+ ../LenovoModulePkg/Universal/LenovoFastBoot/LenovoFastBoot.sd
+ ../OemPkg/Setup/Power/PowerOthers.sd
+ ../OemPkg/Setup/Power/PowerOthers.h
+ ../OemPkg/Setup/Power/IntelCoolEngine.h
+ ../OemPkg/Setup/Advanced/Cpu.sd
+ ../OemPkg/Setup/Advanced/Cpu.h
+ ../OemPkg/Setup/Advanced/IntelManageability.sd
+ ../OemPkg/Setup/Advanced/IntelManageability.h
+ ../OemPkg/Setup/Advanced/AdvancedOthers.sd
+ ../OemPkg/Setup/Advanced/AdvancedOthers.h
+ ../OemPkg/Setup/Devices/SerialPort.sd
+ ../OemPkg/Setup/Devices/SerialPort.h
+ ../OemPkg/Setup/Devices/Usb.sd
+ ../OemPkg/Setup/Devices/Usb.h
+ ../OemPkg/Setup/Devices/AtaDrive.sd
+ ../OemPkg/Setup/Devices/AtaDrive.h
+ ../OemPkg/Setup/Devices/Video.sd
+ ../OemPkg/Setup/Devices/Video.h
+ ../OemPkg/Setup/Devices/Audio.sd
+ ../OemPkg/Setup/Devices/Audio.h
+ ../OemPkg/Setup/Devices/Network.sd
+ ../OemPkg/Setup/Devices/Network.h
+ ../AmiCompatibilityPkg/Setup/DynamicPages.sd
+ ../LenovoModulePkg/Generic/SetupData/ReservedSetupData.sd
+ ../Build/Main.hfr
+
+  ../AmiModulePkg/IO/It8638/It8638HwmSetup.uni
+ ../AmiChipsetModulePkg/NB/NbSetup/Nb.uni
+ ../AmiChipsetModulePkg/SB/SbSetup/Sb.uni
+ ../AmiCpuModulePkg/Dxe/AmiTxtDxe/AmiTxtInfoSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/AcpiSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/AcpiSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/ConnectivitySetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/ConnectivitySetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/CpuSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/CpuSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/SaSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/SaSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PcieSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PcieSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PciExpressGen3.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PciExpressGen3xAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PchSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PchSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/MeSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/MeSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PlatformSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/PlatformSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/FwConfig.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/FwConfigxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/OverClockSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/OverClockSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/AmtSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/AmtSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/IccSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/IccSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/TbtSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/TbtSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/DebugSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/DebugSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/StatusCodeSetup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/StatusCodeSetupxAmi.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/Setup.uni
+ ../Intel/RocketLakePlatSamplePkg/Setup/SetupxAmi.uni
+ ../AmiTsePkg/EDK/MiniSetup/TseAdvanced/AddDelBootDrvOpts.uni
+ ../AmiModulePkg/HddAcoustic/HddAcousticDynamicSetup.uni
+ ../AmiChipsetModulePkg/ThirdPartyVideo/ThirdPartyVideo.uni
+ ../AmiModulePkg/ACPI/ACPI.uni
+ ../AmiChipsetModulePkg/NB/IntelSaGopSetup/IntelSaGopSetup.uni
+ ../AmiModulePkg/FastBoot/FastBoot.uni
+ ../AmiModulePkg/GenericSio/SioDynamicSetup.uni
+ ../AmiModulePkg/GenericSio/SioStaticSetup.uni
+ ../AmiModulePkg/KeyboardLayouts/KeyboardLayouts.uni
+ ../AmiModulePkg/PCI/PciDynamicSetup.uni
+ ../AmiModulePkg/Terminal/Terminal.uni
+ ../AmiModulePkg/TpmFwUpd/TpmFmpFwUpdLib/EzTpmFmpFwUpdLib.uni
+ ../AmiModulePkg/Usb/Setup/Usb.uni
+ ../AmiModulePkg/Wifi/Setup/WifiSetup.uni
+ ../AmiNetworkPkg/UefiNetworkStack/Common/NetworkStackSetupScreen/NetworkStackSetupScreen.uni
+ ../AmiModulePkg/CSM/CsmPolicy/Csm.uni
+ ../AmiModulePkg/HddSmart/HddSMART.uni
+ ../AmiModulePkg/HddSecurity/HddSecurity.uni
+ ../AmiModulePkg/Nvme/NvmeDynamicSetup/NvmeDynamicSetup.uni
+ ../AmiModulePkg/Sdio/setup/SdioSetup.uni
+ ../AmiModulePkg/SecureBoot/SecureBoot.uni
+ ../AmiModulePkg/TCG2/Common/Setup/TcgSetup.uni
+ ../AmiModulePkg/TcgStorageSecurity/TcgStorageDynamicSetup/TcgStorageDynamicSetup.uni
+ ../AmiTsePkg/SkiaPkg/ESACustom/Miscellaneous/TseEsaSwitch/SetupModeItem.uni
+ ../CrbPkg/CrbSetup/Crb.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Common.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Main_FormSet/Main_FormSet.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Devices_FormSet/Devices_FormSet.uni
+ ../AmiNetworkPkg/UefiNetworkStack/Common/TlsAuthConfigDxe/TlsAuthConfigDxeStrings.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Advanced_FormSet/Advanced_FormSet.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Power_FormSet/Power_FormSet.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Security_FormSet/Security_FormSet.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Startup_FormSet/Startup_FormSet.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Exit_FormSet/Exit_FormSet.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/EsaCustomHiiString/EsaCustomHiiString.uni
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/Callback.uni
+ ../LenovoModulePkg/Universal/SpecialItemsSupport/SpecialItems.uni
+ ../LenovoModulePkg/Universal/LEMDeviceGuard/LEMDeviceGuardCallbackMessage.uni
+ ../LenovoModulePkg/Universal/ExBootSequence/SetupExItemStr.uni
+ ../LenovoModulePkg/Universal/LenovoFastBoot/LenovoFastBoot.uni
+ ../OemPkg/Setup/Power/PowerOthers.uni
+ ../OemPkg/Setup/Advanced/Cpu.uni
+ ../OemPkg/Setup/Advanced/IntelManageability.uni
+ ../OemPkg/Setup/Advanced/AdvancedOthers.uni
+ ../OemPkg/Setup/Devices/SerialPort.uni
+ ../OemPkg/Setup/Devices/Usb.uni
+ ../OemPkg/Setup/Devices/AtaDrive.uni
+ ../OemPkg/Setup/Devices/Video.uni
+ ../OemPkg/Setup/Devices/Audio.uni
+ ../OemPkg/Setup/Devices/Network.uni
+
+	../AmiModulePkg/IO/It8638/It8638HwmSetup.c
+ ../AmiChipsetModulePkg/SB/SbSetup/SbSetup.c
+ ../AmiCpuModulePkg/Dxe/AmiTxtDxe/AmiTxtInfoSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/HiiConfigAccess.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/AcpiSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/ConnectivitySetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/CpuSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/SaSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/PcieSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/PchSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/MeSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/PlatformSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/OverClockSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/IccSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/TbtSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/DebugSetup.c
+ ../Intel/RocketLakePlatSamplePkg/Setup/Setup.c
+ ../AmiModulePkg/AmiGopPolicy/AmiGopPolicySetup.c
+ ../AmiModulePkg/GenericSio/SioStaticSetup.c
+ ../AmiModulePkg/KeyboardLayouts/KeyboardLayoutsCallback.c
+ ../AmiModulePkg/Terminal/InitTerminalStrings.c
+ ../AmiModulePkg/Usb/Setup/UsbSetup.c
+ ../AmiModulePkg/Wifi/Setup/WifiSetup.c
+ ../AmiModulePkg/Wifi/Setup/WifiSetup.h
+ ../AmiModulePkg/Wifi/Wifi.h
+ ../AmiModulePkg/CSM/CsmPolicy/CsmSetup.c
+ ../AmiModulePkg/HddSecurity/HddSecuritySetup.c
+ ../AmiModulePkg/Sdio/setup/SdioSetup.c
+ ../AmiModulePkg/SecureBoot/SecureBoot.c
+ ../AmiModulePkg/TCG2/Common/Setup/TcgSetup.c
+ ../AmiModulePkg/TCG2/Common/TpmNvmeSupport/TpmNvmeSetupSupport.c
+ ../AmiModulePkg/TcgStorageSecurity/TcgStorageDynamicSetup/TcgStorageDynamicSetup.c
+ ../CrbPkg/CrbSetup/CrbSetup.c
+ ../LenovoModulePkg/Universal/LenovoSetup/EsaCustomHiiString/EsaCustomHiiString.c
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/OSOptimizedDefaults.c
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/SecureBoot.c
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/CSM.c
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/PasswordItemsChange.c
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/LEMKeyboardLayoutCallback.c
+ ../LenovoModulePkg/Universal/LenovoSetup/Callback/Cpt2PermanentlyCallback.c
+ ../LenovoModulePkg/Universal/LenovoSetup/LEMPostFlag/StoreSetupHiiHandle.c
+ ../LenovoModulePkg/Universal/ErrorLogSubFunction/ErrorLogSetupPage/ErrorLogSetupPage.c
+ ../LenovoModulePkg/Universal/MainPage/MainPage.c
+ ../LenovoModulePkg/Universal/MainPage/SMBMainPage.c
+ ../LenovoModulePkg/Universal/LEMHddSecurity/HDDSecuritySetup/HddSecSetup.c
+ ../LenovoModulePkg/Universal/LEMHddSecurity/HDDSecuritySetup/HddSecSetupTokens.c
+ ../LenovoModulePkg/Universal/LEMHddSecurity/HdpEraseUnit/HdpEraseSetupTokens.c
+ ../LenovoModulePkg/Universal/LEMHddSecurity/HardDiskDynamicSetup/HardDiskDynamicSetup.c
+ ../LenovoModulePkg/Universal/LEMNvmeSecurity/NvmeSecuritySetup/NvmeSecuritySetup.c
+ ../LenovoModulePkg/Universal/LEMNvmeSecurity/NvmeSecuritySetup/NvmeSecuritySetupTokens.c
+ ../LenovoModulePkg/Universal/LEMNvmeSecurity/LEMNVMeDynamicSetup/LEMNVMeDynamicSetup.c
+ ../LenovoModulePkg/Universal/LEMNvmeSecurity/NVMeErase/NVMeEraseSetupTokens.c
+ ../LenovoModulePkg/Universal/LEMDeviceGuard/LEMDeviceGuardCallback.c
+ ../LenovoModulePkg/Universal/ExBootSequence/UpdateSetupExItemStr.c
+ ../OemPkg/Setup/OemSetupCallback.c
+ ../OemPkg/Setup/OemSetupInitStrings.c
+
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiCpuModulePkg/AmiCpuModulePkg.dec
+ AmiChipsetPkg/AmiChipsetPkg.dec
+ AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+ ClientOneSiliconPkg/SiPkg.dec
+ RocketLakeFspBinPkg/RocketLakeFspBinPkg.dec
+ IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+ RocketLakePlatSamplePkg/PlatformPkg.dec
+ IntelSiliconPkg/IntelSiliconPkg.dec
+ AmiTsePkg/AmiTsePkg.dec
+ UefiCpuPkg/UefiCpuPkg.dec
+ AcpiDebugFeaturePkg/AcpiDebugFeaturePkg.dec
+ Build/ChipsetReference.dec
+ RocketLakeBoardPkg/BoardPkg.dec
+ BoardModulePkg/BoardModulePkg.dec
+ AmiPkg/AmiPkg.dec
+ AmiNetworkPkg/AmiNetworkPkg.dec
+ AmiCryptoPkg\AmiCryptoPkg.dec
+ AmiSecureBootPkg\AmiSecureBootPkg.dec
+ IntelFrameworkPkg\IntelFrameworkPkg.dec
+ MdePkg/MdePkg.dec
+ AmiTcgPkg/AmiTcgPkg.dec
+ MdeModulePkg/MdeModulePkg.dec
+ LenovoPkg\LenovoPkg.dec
+
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  DxeServicesTableLib
+  DevicePathLib
+  HiiLib
+  BaseLib
+  PrintLib
+  UefiLib
+  DebugLib
+  MemoryAllocationLib
+
+  IntelSaGopSetupLib
+ GraphicsInfoLib
+ GraphicsInfoFruLib
+ IshInfoLib
+ ThcLib
+ CpuPcieInfoFruLib
+ TwoLmLib
+ DTbtCommonLib
+ TbtCommonLib
+ AmiCspLib
+ BootGuardLib
+ DimmInfoLib
+ GbeLib
+ TsnLib
+ DxeMeLib
+ PttHeciLib
+ CpuMailboxLib
+ EcMiscLib
+ PcdLib
+ MmPciLib
+ CmosAccessLib
+ CnviLib
+ CpuPlatformLib
+ GbeMdiLib
+ PlatformNvRamHookLib
+ MeFwStsLib
+ BoardIdsLib
+ VmdInfoLib
+ HostBridgeInfoFruLib
+ DxeTbtSecurityLib
+ DebugLib
+ PrintLib
+ DxeServicesLib
+ AmiSecureBootLib
+ RngLib
+ OEMEMLib
+ LEMPostErrorLib
+ LEMPostFlagLib
+ LEMTseLib
+ LenBaseNetworkSetupLib
+ LEMCSPLib
+ LnvSmbiosLib
+ HiiLib
+ AmiHiiUpdateLib
+ LenovoBoardLib
+ CpuCspLib
+
+
+[Protocols]
+  gEfiHiiPackageListProtocolGuid    ## CONSUMES
+  gEfiHiiStringProtocolGuid    ## CONSUMES
+  gEfiHiiDatabaseProtocolGuid    ## CONSUMES
+  gEfiLoadedImageDevicePathProtocolGuid ## CONSUMES
+  gEfiDevicePathProtocolGuid            ## CONSUMES
+  gEfiHiiConfigAccessProtocolGuid  	    ## PRODUCES
+  gEfiHiiConfigRoutingProtocolGuid      ## CONSUMES
+
+  gEfiPciRootBridgeIoProtocolGuid
+ gEfiDevicePathProtocolGuid
+ gMemInfoProtocolGuid
+ gEfiMpServiceProtocolGuid
+ gDxeAmtPolicyGuid
+ gEfiDiskInfoProtocolGuid
+ gEfiSmbiosProtocolGuid
+ gPchSpiProtocolGuid
+ gCpuInfoProtocolGuid
+ gSaPolicyProtocolGuid
+ gDxeMePolicyGuid
+ gAmtWrapperProtocolGuid
+ gPlatformConfigChangeProtocolGuid
+ gEdkiiPlatformSpecificResetFilterProtocolGuid
+ gEfiComponentNameProtocolGuid
+ gEfiComponentName2ProtocolGuid
+ gEfiDriverBindingProtocolGuid
+ gEfiEdidDiscoveredProtocolGuid
+ gEfiGraphicsOutputProtocolGuid
+ gAmiCmosAccessDxeProtocolGuid
+ gEfiBlockIoProtocolGuid
+ gSdioBusInitProtocolGuid
+ gAmiPostManagerProtocolGuid
+ gEfiSimpleFileSystemProtocolGuid
+ gAmiDigitalSignatureProtocolGuid
+ gAmiDeviceGuardSecBootApiGuid
+ gEfiLegacyBiosProtocolGuid
+ gEdkiiVariableLockProtocolGuid
+ gEfiNvmExpressPassThruProtocolGuid
+ gAmiPostManagerProtocolGuid
+ gEfiPciIoProtocolGuid
+ gEfiLEMDiskRelated2ProtocolGuid
+ gEfiLEMPostFlagProtocolGuid
+ gEfiLEMSataPortOverride2ProtocolGuid
+ gCollectBootInfoProtocolGuid
+ gSetupItemLinkageTseProtocolGuid
+ gEsaInterfacesForTseProtocolGuid
+ gAmiSmbiosProtocolGuid
+ gMiscFunctionPortingProtocolGuid
+ gLEMDeviceInfoProtocolGuid
+
+[Guids]
+  gEfiGlobalVariableGuid    ## CONSUMES
+  gAmiTseSetupEnterGuid
+  gCpuPcieHobGuid
+ gTcssHobGuid
+ gSaSetupVariableGuid
+ gPchSetupVariableGuid
+ gCpuSetupVariableGuid
+ gSiSetupVariableGuid
+ gChipsetInitHobGuid
+ gAmiChipsetVariableGuid
+ gVmdInfoHobGuid
+ gIpuDataHobGuid
+ gPchInfoHobGuid
+ gDTbtInfoHobGuid
+ gFspInfoGuid
+ gGraphicsDxeConfigGuid
+ gSetupEnterGuid
+ gWdtPersistentDataGuid
+ gSystemConfigGuid
+ gMeInfoSetupGuid
+ gIccGuid
+ gMeSetupVariableGuid
+ gBootStateGuid
+ gAmiTseNVRAMUpdateGuid
+ gPchPcieStorageDetectHobGuid
+ gScsInfoHobGuid
+ gTxtInfoHobGuid
+ gTwoLmInfoHobGuid
+ gCpuDataHobGuid
+ gAmiWrapperSetupVariableGuid
+ gEfiImageSecurityDatabaseGuid
+ gEfiGlobalVariableGuid
+ gEfiCertX509Sha256Guid
+ gEfiCertX509Sha384Guid
+ gEfiCertX509Sha512Guid
+ gEfiCertSha256Guid
+ gEfiCertX509Guid
+ gEfiCertRsa2048Guid
+ 
+ gEfiHashAlgorithmSha256Guid
+ gAmiDeploymentModeNvGuid
+ gAmiVendorKeysNvGuid
+ gAmiSigOwherGuid
+ gTcgInternalflagGuid
+ gSetupVariableGuid
+ gLenovoGlobalSmiFlashSaveVarGuid
+ gLEMHddSecurityConfigVariableGuid
+ gEfiIfrTianoGuid
+
+
+[Pcd]
+
+  gAcpiDebugFeaturePkgTokenSpaceGuid.PcdAcpiDebugAddress
+ gBoardModuleTokenSpaceGuid.PcdPlatformType
+ gBoardModuleTokenSpaceGuid.PcdBoardType
+ gBoardModuleTokenSpaceGuid.PcdDockAttached
+ gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+ gSiPkgTokenSpaceGuid.PcdMchBaseAddress
+ gPlatformModuleTokenSpaceGuid.PcdDmiBaseAddress
+ gPlatformModuleTokenSpaceGuid.PcdSmbiosOemTypeFirmwareVersionInfo
+ gSiPkgTokenSpaceGuid.PcdFspWrapperEnable
+ gSiPkgTokenSpaceGuid.PcdBiosGuardEnable
+ gSiPkgTokenSpaceGuid.PcdTxtEnable
+ gSiPkgTokenSpaceGuid.PcdAmtEnable
+ gPlatformModuleTokenSpaceGuid.PcdDTbtToPcieRegister
+ gPlatformModuleTokenSpaceGuid.PcdPcieToDTbtRegister
+ gBoardModuleTokenSpaceGuid.PcdEcEspiFlashSharingMode
+ gBoardModuleTokenSpaceGuid.PcdDTbtControllerNumber
+ gSiPkgTokenSpaceGuid.PcdITbtToPcieRegister
+ gSiPkgTokenSpaceGuid.PcdPcieToITbtRegister
+ gBoardModuleTokenSpaceGuid.PcdITbtRootPortNumber
+ gSiPkgTokenSpaceGuid.PcdITbtEnable
+ gPlatformModuleTokenSpaceGuid.PcdUpServerEnable
+ gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection
+ gLenovoPkgTokenSpaceGuid.PcdForceTseMode
+ gLenovoPkgTokenSpaceGuid.IsLnvTdsInterface
+
+
+[Depex]
+  gAmiConInStartedProtocolGuid
+
+[BuildOptions]
+  *_*_*_BUILD_FLAGS=-s
+

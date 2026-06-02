@@ -1,0 +1,20 @@
+TOKEN
+    Name  = "MinPlatform_Pci_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for MinPlatform Pci Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PciHostBridgeLibSimple"
+    File  = "PciHostBridgeLibSimple/PciHostBridgeLibSimple.inf"
+    Package  = "MinPlatformPkg"
+    Token = "PciHostBridge_RC_SUPPORT" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PciHostBridgeLib"
+    Instance  = "MinPlatformPkg.PciHostBridgeLibSimple"
+    Token = "PciHostBridge_RC_SUPPORT" "=" "1"      
+End

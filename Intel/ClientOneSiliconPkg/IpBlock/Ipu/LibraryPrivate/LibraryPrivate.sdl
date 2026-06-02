@@ -1,0 +1,85 @@
+TOKEN
+    Name  = "Ipu_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Ipu LibraryPrivate RC support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+#INFComponent
+#    Name  = "DxeIpuInitLib"
+#    File  = "DxeIpuInitLib/DxeIpuInitLib.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+#LibraryMapping
+#    Class  = "DxeIpuInitLib"
+#    Instance  = "ClientOneSiliconPkg.DxeIpuInitLib"
+#End
+
+INFComponent
+    Name  = "DxeIpuInitLibNull"
+    File  = "DxeIpuInitLibNull/DxeIpuInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeIpuInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeIpuInitLibNull"
+End
+
+INFComponent
+    Name  = "PeiIpuInitLibNull"
+    File  = "PeiIpuInitPrivateLibNull/PeiIpuInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "IpuInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiIpuInitLibNull"
+    ModuleTypes  = "PEIM"    
+End
+
+INFComponent
+    Name  = "PeiIpuInitLib"
+    File  = "PeiIpuInitPrivateLib/PeiIpuInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Ipu_ENABLE" "=" "1"   
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "IpuInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiIpuInitLib"
+    ModuleTypes  = "PEIM"    
+    Token = "Ipu_ENABLE" "=" "1"   
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiIpuPolicyPrivateLib"
+    File  = "PeiIpuPolicyPrivateLibNull/PeiIpuPolicyPrivateLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiIpuPolicyPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiIpuPolicyPrivateLib"
+    ModuleTypes  = "PEIM"    
+End
+
+INFComponent
+    Name  = "PeiIpuPolicyPrivateLib"
+    File  = "PeiIpuPolicyPrivateLib/PeiIpuPolicyPrivateLib.inf"
+    Package  = "ClientOneSiliconPkg"    
+    Token = "Ipu_ENABLE" "=" "1"   
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiIpuPolicyPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiIpuPolicyPrivateLib"
+    ModuleTypes  = "PEIM"    
+    Token = "Ipu_ENABLE" "=" "1"   
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End

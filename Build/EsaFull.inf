@@ -1,0 +1,420 @@
+
+## @file
+#   The [Sources] section for this file is auto-generated from ELINKs:
+#   SETUP_DEFINITIONS, SETUP_FORMSETS, SetupStringFiles, and SetupCallbackFiles
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010015
+  BASE_NAME                      = EsaFull
+  FILE_GUID                      = A2DF5376-C2ED-49C0-90FF-8B173B0FD066
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MiniSetupApplication
+#
+#  This flag specifies whether HII resource section is generated into PE image.
+#
+  UEFI_HII_RESOURCE_SECTION      = TRUE
+  
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+
+
+[Sources]
+../AmiTsePkg\Core\em\AMITSE/bootflow.c
+../AmiTsePkg\Core\em\AMITSE/bootflow.h
+../AmiTsePkg\Core\em\AMITSE/commonoem.h
+../AmiTsePkg\Core\em\AMITSE/FakeTokens.c
+../AmiTsePkg\Core\em\AMITSE/Inc/boot.h
+../AmiTsePkg\Core\em\AMITSE/Inc/HiiLib.h
+../AmiTsePkg\Core\em\AMITSE/Inc/LogoLib.h
+../AmiTsePkg\Core\em\AMITSE/Inc/mem.h
+../AmiTsePkg\Core\em\AMITSE/Inc/PwdLib.h
+../AmiTsePkg\Core\em\AMITSE/Inc/variable.h
+../AmiTsePkg\Core\em\AMITSE/Inc/HookAnchor.h
+../AmiTsePkg\Core\em\AMITSE/HookList.c
+../AmiTsePkg\Core\em\AMITSE/Keymon.c
+../AmiTsePkg\Core\em\AMITSE/Keymon.h
+../AmiTsePkg\Core\em\AMITSE/Inc/TseElinks.h
+../AmiTsePkg\Core\em\AMITSE/Inc/TseCommon.h
+../AmiTsePkg\Core\em\AMITSE/Inc/setupdata.h
+../AmiTsePkg\Core\em\AMITSE/TseDrvHealth.h
+../AmiTsePkg\Core\em\AMITSE/setupdbg.h
+../AmiTsePkg/SkiaPkg/EsaHelper.c
+../AmiTsePkg/SkiaPkg/EsaCppHelper.cpp
+
+  ../AmiTsePkg\EDK\MiniSetup\TseAdvanced/Bbs.c
+ ../AmiTsePkg\EDK\MiniSetup\TseLite/variable.c
+ ../AmiTsePkg\EDK\MiniSetup\TseLite/AddBootOption.c
+ ../AmiTsePkg\EDK\MiniSetup\TseLite/callback.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMEsa/LEMESAHelper.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMEsa/buffer.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMEsa/page.c
+
+  ../Intel\RocketLakePlatSamplePkg\Setup/TbtSetupHook.c
+ ../Intel\RocketLakePlatSamplePkg\Setup/MeSetupHook.c
+ ../Intel\RocketLakePlatSamplePkg\Wrapper\MeWrapper\Amt\AmtSetup/AmtTseFunc.c
+ ../Intel\RocketLakePlatSamplePkg\Wrapper\MeWrapper\MebxPrompt/MebxPrompt.c
+ ../Intel\RocketLakePlatSamplePkg\Wrapper\TrustedDeviceWrapper/TrustedDeviceTse.c
+ ../AmiTsePkg\Core\em\AMITSE/commonoem.c
+ ../AmiTsePkg\Core\em\AMITSE/CommonHelper.c
+ ../AmiModulePkg\NVRAM/NvramRead.c
+ ../AmiTsePkg\EDK\MiniSetup\TseAdvanced/Mouse.c
+ ../AmiTsePkg\EDK\MiniSetup\BootOnly/hiistring21.c
+ ../AmiTsePkg\EDK\MiniSetup\Ezport/HotkeyBin.h
+ ../AmiTsePkg\EDK\MiniSetup\Ezport/HotkeyBin.c
+ ../AmiTsePkg\EDK\MiniSetup\Ezport/HotclickBin.c
+ ../AmiTsePkg\EDK\MiniSetup\Ezport/HotclickBin.h
+ ../AmiModulePkg\EfiOsBootOptionNames/EfiOsBootOptionNames.c
+ ../AmiModulePkg\HardwareSignature/SignalSetupConfig.c
+ ../AmiModulePkg\SecureBoot\SecureBoot.c
+ ../AmiModulePkg\TCG2\Common\Setup/HandleLoadDefaultsSetup.c
+ ../AmiModulePkg\TCG2\Common\Setup/AmiTcgPpiHandshake.c
+ ../AmiModulePkg\TCG2\LEMTCGSupport\CredentailGuardLinkageTCG/CredentailGuard_Linkage_TCG_Tse.c
+ ../AmiModulePkg\MouseDriver\AmiTseMouse/AmiTseMouse.c
+ ../AmiTsePkg\SkiaPkg\ESACustom\Miscellaneous\TseEsaSwitch/TseEsaSwitch.c
+ ../AmiTsePkg\SkiaPkg\ESACustom\Miscellaneous\EsacustomMisc/EsacustomMisc.c
+ ../AmiTsePkg\SkiaPkg\ESACustom\Miscellaneous\CustomFrontPageMisc/CustomFrontPageMisc.c
+ ../OemModuleWrapperPkg\OemProtocol\OemProtocol.h
+ ../LenovoModulePkg\Protocol\LEMHotKeyDetect/RegisterLEMHotKeyNotify.c
+ ../LenovoModulePkg\Protocol\TseInterfacesUsedOnLEMProtocol/TseInterfacesUsedOnLEMProtocol.c
+ ../LenovoModulePkg\Protocol\TseInterfacesUsedOnLEMProtocol/TseKeyTimer.c
+ ../LenovoModulePkg\Universal\LenovoSetup\AmiSetupFormSet/AmiSetupFormSet.c
+ ../LenovoModulePkg\Universal\LenovoSetup\LEMPostFlagSetupData/LEMPostFlagSetupData.c
+ ../LenovoModulePkg\Universal\OemBadging\OemSpecialLogo\OemSpecialLogoTSE.c
+ ../LenovoModulePkg\Universal\OemBadging/LEMDrawQuietBootLogo.c
+ ../LenovoModulePkg\Universal\ErrorMessage/ErrorMessageTse.c
+ ../LenovoModulePkg\Universal\ErrorMessage/ErrorMessageEsa.c
+ ../LenovoModulePkg\Universal\AssetID\AssetIDChangePassword/AssetIDChangePassword.c
+ ../LenovoModulePkg\Universal\ErrorLogSubFunction\ErrorLogSetupPage/ClearEventLogCallback.c
+ ../LenovoModulePkg\Universal\WarmResetFlag\UpdateACPIResetType/UpdateACPIResetType.c
+ ../LenovoModulePkg\Universal\TVT\LNVRNR/StartupInterruptMenu.c
+ ../LenovoModulePkg\Universal\TVT\LNVUEFIRNR/LNVUEFIRNR.c
+ ../LenovoModulePkg\Universal\TVT\LNVTVT/LNVTVT.c
+ ../LenovoModulePkg\Universal\PostScreenInfo/PostScreenTseLib.c
+ ../LenovoModulePkg\Universal\LEMHddSecurity\HdpEraseUnit/HdpEraseUnit.c
+ ../LenovoModulePkg\Universal\LEMHddSecurity\HdpEraseUnitApp/HdpEraseUnitAppTse.c
+ ../LenovoModulePkg\Universal\LEMHddSecurity\LEMHddSecurityLoadDefault/LEMHddSecurityLoadDefault.c
+ ../LenovoModulePkg\Universal\LEMNvmeSecurity\NVMeErase/NVMeErase.c
+ ../LenovoModulePkg\Universal\ACPIUpdate/ACPIUpdateTSE.c
+ ../LenovoModulePkg\Universal\LEMPapPop\LEMRemoveProcessConInAvailability.c
+ ../LenovoModulePkg\Universal\LEMPapPop/PapForPopupMenu.c
+ ../LenovoModulePkg\Universal\SetupCheckSum\SetupChecksumCallBack.c
+ ../LenovoModulePkg\Universal\LegacyRegionPlus\BiosVerPlus.c
+ ../LenovoModulePkg\Universal\LegacyRegionPlus\SMBIOSTablePlus.c
+ ../LenovoModulePkg\Universal\Win8UseDevice/Win8UseDeviceTse.c
+ ../LenovoModulePkg\Universal\MultiLanguageSupport\MultiLanguageSupport.h
+ ../LenovoModulePkg\Universal\MultiLanguageSupport/KeepTSEHiiHandle.c
+ ../LenovoModulePkg\Universal\ExtendedComputrace\PermanentlyRemoval/AbtSyncSetup.c
+ ../LenovoModulePkg\Universal\ExtendedComputrace\PermanentlyRemoval/LoadDefaultKeepComputrace.c
+ ../LenovoModulePkg\Universal\MfgDoneSyncItem\BIOSLock/LoadDefaultKeepPchBiosLock.c
+ ../LenovoModulePkg\Universal\MfgDoneSyncItem\MFGDoneSyncFprrEnable/LoadDefaultKeepFprrEnable.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTse/PopupPassword.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTse/CommonHelper.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTse/bootflow.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/LenovoTSELib.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/LemPswPrompt.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/PopupPassword.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/LemNewFPProtocol.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/LenovoFPPromptProtocol.h
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/commonoem.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/stylecommon.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/CommonHelper.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/minisetupext.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/CommonLib.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\LEMTseEsaCompat/SysMgmtPsw.c
+ ../LenovoModulePkg\Universal\LEMTseEsa\SetupLoopOverride/LemPreSetupLoopHook.c
+ ../LenovoModulePkg\Universal\LEMOsUpdateCapsule/CommonHelper.c
+ ../LenovoModulePkg\Universal\LEMOsUpdateCapsule/DeviceFirmwareUpdGuid.h
+ ../LenovoModulePkg\Universal\LEMOsUpdateCapsule/bootflow.c
+ ../LenovoModulePkg\Universal\LEMOsUpdateCapsule/GetOSLanguage.c
+ ../LenovoModulePkg\Universal\NECWlanInfo/NECWlanInfoCallback.c
+ ../LenovoModulePkg\Universal\NECWlanInfo/NECWlanInfoProtocol.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExOrderedList.h
+ ../LenovoModulePkg\Universal\ExBootSequence\ExOrderedList.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExPopupBox.h
+ ../LenovoModulePkg\Universal\ExBootSequence\ExPopupBox.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExStyleOverriding.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExOrderedListCommon.h
+ ../LenovoModulePkg\Universal\ExBootSequence\ExOrderedListCommon.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExBootSequenceCommon.h
+ ../LenovoModulePkg\Universal\ExBootSequence\ExBootSequenceCommon.c
+ ../LenovoModulePkg\Universal\ExBootSequence\MegerExBootItem.c
+ ../LenovoModulePkg\Universal\ExBootSequence\CreateExBootSequence.c
+ ../LenovoModulePkg\Universal\ExBootSequence\SaveExBootSequence.c
+ ../LenovoModulePkg\Universal\ExBootSequence\SetExBootOrder.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExPopupMenuDisplay.h
+ ../LenovoModulePkg\Universal\ExBootSequence\ExPopupMenuDisplay.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExPopupErrorDisplay.h
+ ../LenovoModulePkg\Universal\ExBootSequence\ExPopupErrorDisplay.c
+ ../LenovoModulePkg\Universal\InnovationFeature\OemCloudBootMenu/OemCloudBootEnable.c
+ ../LenovoModulePkg\Universal\LEMTrustedDeviceSetup/LEMTrustedDeviceInactiveHotKey.c
+ ../LenovoBoardPkg\Universal\LEMDeviceGuard\RocketLakeSample/LEMDeviceGuardTseLinkage.c
+ ../OemPkg\Setup/TseOemCallback.c
+
+  ../AmiTsePkg\Core\em\AMITSE/AmiTSEStr.uni
+ ../AmiTsePkg\SkiaPkg/Esa.uni
+ ../AmiTsePkg\SkiaPkg\ESACustom/ESACustomStr.uni
+ ../AmiTsePkg\Board\Em\AMITSEBoard/TseOem.uni
+ ../AmiTsePkg\EDK\MiniSetup\Ezport/StyleStr.uni
+ ../AmiModulePkg\HddSecurity\AmiTseHddSecurity/AmiTSEHDDSecurity.uni
+ ../AmiModulePkg\TcgStorageSecurity\AmiTseTcgStorageSecurity/AmiTseTcgStorageSecurity.uni
+ ../AmiTsePkg\SkiaPkg\TseEsaSupport/TSE_Override.c
+ ../LenovoModulePkg\Protocol\LenovoGamingFunctionProtocol/LenovoGamingUI.uni
+ ../LenovoModulePkg\Universal\ErrorLogSubFunction\ErrorLogSetupPage/ClearEventLogCallback.uni
+ ../LenovoModulePkg\Universal\PostScreenInfo/LemPauseKey.uni
+ ../LenovoModulePkg\Universal\MultiLanguageSupport/MultiLanguageSupport.uni
+ ../LenovoModulePkg\Universal\LEMTseEsa/LEMTSEStr.uni
+ ../LenovoModulePkg\Universal\ExBootSequence\ExBootSequenceStr.uni
+ ../LenovoModulePkg\Universal\LEMTrustedDeviceSetup/AdditionalLenovoUI/LenovoUIString.uni
+
+  ../AmiTsePkg\Core\em\AMITSE/FakeTokens.c
+ ../AmiTsePkg\SkiaPkg/EsaTokens.c
+ ../AmiTsePkg\SkiaPkg\ESACustom/ESACustomTokens.c
+ ../AmiTsePkg\SkiaPkg\ESACustom/EsaStrings.c
+ ../OemPkg\Setup/OemStringTokens.c
+ ../AmiTsePkg\Board\Em\AMITSEBoard/OemTokens.c
+ ../AmiTsePkg\EDK\MiniSetup\Ezport/StyleTokens.c
+ ../AmiModulePkg\HddSecurity\AmiTseHddSecurity/AmiTSEHDDSecurityFakeTokens.c
+ ../AmiModulePkg\TcgStorageSecurity\AmiTseTcgStorageSecurity/AmiTseTcgStorageSecurityFakeTokens.c
+ ../LenovoModulePkg\Protocol\LenovoGamingFunctionProtocol/FakeTokens.c
+ ../LenovoModulePkg\Universal\MultiLanguageSupport\MultiLanguageSupportTokens.c
+ ../LenovoModulePkg\Universal\LEMTseEsa/FakeTokens.c
+ ../LenovoModulePkg\Universal\ExBootSequence\ExBootSequenceTokens.c
+
+
+[Packages]
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  AmiTsePkg/SkiaPkg/SkiaPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  ClientOneSiliconPkg\SiPkg.dec
+ SecurityPkg/SecurityPkg.dec
+ MdePkg/MdePkg.dec
+ AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+ AmiSecureBootPkg\AmiSecureBootPkg.dec
+ AmiCryptoPkg\AmiCryptoPkg.dec
+ AmiTcgPkg/AmiTcgPkg.dec
+ AmiModulePkg/AmiModulePkg.dec
+ LenovoPkg/LenovoPkg.dec
+ AmiNetworkPkg/AmiNetworkPkg.dec
+ ClientOneSiliconPkg/SiPkg.dec
+ RocketLakePlatSamplePkg/PlatformPkg.dec
+
+
+[LibraryClasses]
+  AmiLoadPatchConfigurationDataLib
+ DxeMeLib
+ HobLib
+ UefiBootServicesTableLib
+ ConfigBlockLib
+ UefiRuntimeServicesTableLib
+ AmiFileBrowserLib
+ UefiHiiServicesLib
+ AMITSEBoard
+ 
+ 
+ TseAdvancedImages
+ Minisetup
+ PasswordEncode
+ TsePasswordEncode
+ 
+ 
+ TseOEM
+ 
+ 
+ 
+ 
+ FastBootTseLib
+ RsdpPlusLib
+ AmiTseHddPasswordLib
+ DebugLib
+ AmiSecureBootLib
+ TcgPwdTseHookLib
+ AmiTseTcgStorageSecurity
+ OEMEMLib
+ LEMPostErrorLib
+ LEMPostFlagLib
+ LEMTseLib
+ LenBaseNetworkSetupLib
+ LenBasePasswordSetupLib
+ LenBasePasswordDxeLib
+ LEMBoardIdsLib
+ LnvDevicePathLib
+ LnvBeepLib
+ LEMPasswordStoreTseLib
+ PasswordEncodeTseLib
+ SetupItemLinkageTseLib
+ LenovoGamingFunctionProtocolLib
+ UpdateEnterSetupPolicy
+ uefiDMBMLib
+ UefiDMBMSetupLoopHook
+ HddSecTSECallBack
+ AmiSbMiscLib
+ NVMeSecurityTSECallBack
+ PapPopTSECallBack
+ SetupUnlockPAP
+ PostUnlockPassword
+ AfuCapsuleOnDiskTseLib
+ MultiLanguageSupport
+ KeepHiiHandle
+ LEMBSPLib
+ ExBootSequenceEsaPageLib
+ UefiBootManagerLib
+ 
+  ImageDecoder
+ EsaBin
+ GraphicsLib
+  AmiDxeLib
+  MemoryAllocationLib
+  BaseLib
+  BaseMemoryLib
+  PerformanceLib
+  DevicePathLib
+  DebugLib
+  UefiLib
+  PrintLib
+  ReportStatusCodeLib
+  UefiDriverEntryPoint
+  PcdLib
+
+
+[Protocols]
+  gEfiConsoleControlProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiUnicodeCollation2ProtocolGuid
+  gEfiUnicodeCollationProtocolGuid
+  gEfiOEMBadgingProtocolGuid
+  gEfiSimpleFileSystemProtocolGuid
+  gEfiUnicodeCollation2ProtocolGuid
+  gEfiUnicodeCollationProtocolGuid
+  gEfiBlockIoProtocolGuid
+  gEfiLegacyBiosProtocolGuid
+  gEfiFirmwareVolumeProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiLoadedImageProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gAmiPostManagerProtocolGuid
+  gTSEInvalidateBgrtStatusProtocolGuid
+  gEsaInterfacesForTseProtocolGuid
+  gDataSourceProtocolGuid
+  gTrustedDeviceSetupExtensionProtocolGuid
+ gDxeAmtPolicyGuid
+ gAlertStandardFormatProtocolGuid
+ gHeciProtocolGuid
+ gAmtWrapperProtocolGuid
+ gTSEScreenMgmtProtocolGuid
+ gEfiHiiDatabaseProtocolGuid
+ gEfiHiiStringProtocolGuid
+ gEfiHiiConfigRoutingProtocolGuid
+ gEfiFormBrowser2ProtocolGuid
+ gAmiDigitalSignatureProtocolGuid
+ gAmiDeviceGuardSecBootApiGuid
+ gTcgPlatformSetupPolicyGuid
+ gRomHoleReplacementProtocolGuid
+ gEfiLEMPostFlagProtocolGuid
+ gCollectBootInfoProtocolGuid
+ gTseInterfacesUsedOnLEMProtocolGuid
+ gLenovoKeyboardLayoutProtocolGuid
+ gLenovoGamingFunctionProtocolGuid
+ gAssetIDProtocolGuid
+ gEfiConsoleControlProtocolGuid
+ gEfiSimpleTextInputExProtocolGuid
+ gEfiSimpleTextOutProtocolGuid
+ gEfiUsbIoProtocolGuid
+ gEfiLEMDiskRelatedProtocolGuid
+ gEfiPciIoProtocolGuid
+ gEfiLenovoPasswordEncodeProtocolGuid
+ gLEMBeforeBootLaunchBootOptionEventGuid
+
+
+[Guids]
+   gAmiTseSetupEnterGuid
+   gAmiTseAfterFirstBootOptionGuid
+   gAmiTseEventBeforeBootGuid
+   gAmiTseEventAfterBootGuid
+   gAmiTseBootOrderChangeGuid
+   gAmiTseNVRAMUpdateGuid
+   gAmiTsePasswordPromptEnterGuid
+   gAmiTsePasswordPromptExitGuid
+   gAmiTseUserPasswordValidGuid
+   gAmiTseAdminPasswordValidGuid
+   gAmiTseInvalidPasswordGuid
+   gAmiTseBeforeTimeOutGuid
+   gAmiTseAfterTimeOutGuid
+   gAmiTseOemTSEVarGuid
+   gAmiTseOemPortingVar1Guid
+   gAmiTseOemPortingVar2Guid
+   gAmiTseOemPortingVar3Guid
+   gAmiTseOemPortingVar4Guid
+   gAmiTseOemPortingVar5Guid
+   gAmiTseOemPortingGuid1
+   gAmiTseOemPortingGuid2
+  gDTbtInfoHobGuid
+ gMeSetupVariableGuid
+ gAmtDxeConfigGuid
+ gAmtMebxDataGuid
+ gAmtPolicyHobGuid
+ gMeBiosPayloadHobGuid
+ gSetupCompleteRedrawGuid
+ gEvaluateDefaults4FirstBootGuid
+ gPlatformRecoveryOrderGuid
+ gNvramPreserveStatusGuid
+ gAmiTseEventBeforeLegacyBootGuid
+ gAmiTseEventAfterLegacyBootGuid
+ gAmiTseProcessCapsuleGuid
+ gEfiImageSecurityDatabaseGuid
+ gEfiGlobalVariableGuid
+ gEfiCertX509Guid
+ gEfiCertRsa2048Guid
+ gEfiHashAlgorithmSha256Guid
+ gAmiDeploymentModeNvGuid
+ gAmiVendorKeysNvGuid
+ gAmiSigOwherGuid
+ gTcgInternalflagGuid
+ gAmiPpiGuid
+ gLenovoPasswordUpdateGuid
+ gLenovoPkgTokenSpaceGuid
+ gAmiTseSetupVarGuid
+ gLenovoGlobalSmiFlashSaveVarGuid
+ gLEMPostErrorDetectGuid
+ gEfiManufactureModeVarGuid
+ gLEMHddSecurityConfigVariableGuid
+ gPchSetupVariableGuid
+ gLenovoGlobalVariableGuid
+ gLemTseSetupSaveAndResetEventGuid
+ gLemTseSetupPressESCResetEventGuid
+ gAmiRecoveryImageHobGuid
+ gExBootManagerGuid
+ gSaSetupVariableGuid
+ gCpuSetupVariableGuid
+
+
+[Pcd]
+
+  gEfiIntelFrameworkModulePkgTokenSpaceGuid.PcdShellFile
+  gAmiTsePkgTokenSpaceGuid.AmiTsePcdResetType
+ gAmiTsePkgTokenSpaceGuid.AmiTsePcdPasswordPolicy
+ gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderLoad
+ gEfiMdeModulePkgTokenSpaceGuid.PcdProgressCodeOsLoaderStart
+ gLenovoPkgTokenSpaceGuid.LnvRequirePswAtReadyToBootEnterMebx
+ gLenovoPkgTokenSpaceGuid.IsLnvPostDisplayInterface
+ gLenovoPkgTokenSpaceGuid.PcdForceTseMode
+ gLenovoPkgTokenSpaceGuid.IsLnvTdsInterface
+
+
+[Depex]
+  TRUE
+
+
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50 /DBUILD_FOR_ESA
+  GCC:*_*_*_CC_FLAGS = -fno-exceptions -nodefaultlibs -DTSE_FOR_APTIO_4_50 -DBUILD_FOR_ESA
+  *_*_*_BUILD_FLAGS=-s
+

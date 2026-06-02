@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "AmtLockKBD_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable AmtInt16 support in Project"
+End
+
+PATH
+    Name  = "AmtLockKBD_DIR"
+End
+
+INFComponent
+    Name  = "AmtLockKBD"
+    File  = "AmtLockKBD.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AmtLockUsbKBD"
+    File  = "AmtLockUsbKBD.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "AmtLockPbtn"
+    File  = "AmtLockPbtn.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

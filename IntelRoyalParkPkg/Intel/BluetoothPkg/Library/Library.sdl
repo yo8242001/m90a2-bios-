@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "BluetoothPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for BluetoothPkg library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BluetoothLib"
+    File  = "BluetoothLib/BluetoothLib.inf"
+    Package  = "BluetoothPkg"
+End
+
+LibraryMapping
+    Class  = "BluetoothLib"
+    Instance  = "BluetoothPkg.BluetoothLib" 
+End
+
+INFComponent
+    Name  = "HidLib"
+    File  = "HidLib/HidLib.inf"
+    Package  = "BluetoothPkg"
+End
+
+LibraryMapping
+    Class  = "HidLib"
+    Instance  = "BluetoothPkg.HidLib" 
+End

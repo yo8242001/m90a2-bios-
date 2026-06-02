@@ -1,0 +1,1171 @@
+TITLE	AssetID.ASM -- OEM INTERRUPT IMPLEMENTATION EXAMPLE
+;//******************************************************************************
+;//******************************************************************************
+;//**                                                                          **
+;//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+;//**                                                                          **
+;//**                           All Rights Reserved.                           **
+;//**                                                                          **
+;//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+;//**                                                                          **
+;//**                         Phone (86)-512-57360204                          **
+;//**                                                                          **
+;//******************************************************************************
+;//******************************************************************************
+;//******************************************************************************
+;//**                                                                          **
+;//**                 	(C)Copyright 1984-2009  Lenovo Group                   **
+;//**                                                                          **
+;//**                         All Rights Reserved                              **
+;//**                                                                          **
+;//**        No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;//**                                                                          **
+;//**                         Phone: 86-10-58868888                            **
+;//**                                                                          **
+;//******************************************************************************
+;//******************************************************************************
+
+;//******************************************************************************
+;// $Header:\Universal\OEMINT15\AssetIDInt15\AssetIDInt15_INTEL.csm16   08/01/07 10:00a Duly Du $
+;//
+;// $Revision: 1 $
+;//
+;// $Date: 08/01/07 10:00a $
+;//******************************************************************************
+;// Revision History
+;// ----------------
+;// $Log:\Universal\OEMINT15\AssetIDInt15\AssetIDInt15_INTEL.csm16 $
+;//
+;// 1. 08/01/07 10:00a Duly Du
+;// 
+;//******************************************************************************
+;//<AMI_FHDR_START>
+;//
+;// Name: AssetIDInt15_INTEL.csm16
+;//
+;// Description: 
+;//		
+;//
+;//<AMI_FHDR_END>
+;//******************************************************************************
+
+INCLUDE  token.equ
+INCLUDE  AssetIDInt15.equ
+
+;SMbus pci address 
+MKF_SMBUS_PCI_ADD EQU 8000FB20H
+
+;----------------------------------------------------------------------------
+;        MACRO DEFINED
+;----------------------------------------------------------------------------
+INPUT_PARAMETER_STORE_LOCAL_BUFFER MACRO INPUT_PAR, LOCAL_BUFFER
+    push ax
+    mov al, INPUT_PAR
+    mov LOCAL_BUFFER, al
+    pop ax
+ENDM
+;----------------------------------------------------------------------------
+RETURN_WITH_ERROR MACRO
+    mov al, 0FFh
+    RET
+ENDM
+;----------------------------------------------------------------------------
+RETURN_WITH_SUCCESSFUL MACRO
+    xor al, al
+    RET
+ENDM
+;----------------------------------------------------------------------------
+INT15_SUCESS_RETF   MACRO
+    xor ah, ah
+    CLC                 ; CY = Set if failed, Clear if successful
+    nop
+    retf    0002        ; Interrupt serviced, iret from Int15
+ENDM
+;----------------------------------------------------------------------------
+INT15_ERR_RETF  MACRO   ERR_CODE
+    mov ah, ERR_CODE
+    STC                 ; CY = Set if failed, Clear if successful
+    nop
+    retf    0002        ; Interrupt serviced, iret from Int15
+ENDM
+;----------------------------------------------------------------------------
+;        MACRO DEFINED END
+;----------------------------------------------------------------------------
+
+;----------------------------------------------------------------------------
+;       EXTERNS USED
+;----------------------------------------------------------------------------
+
+    PROGRAM_CMOS_EEPROM_FAR             PROTO FAR C, BLK_Num:BYTE, REG_OFFSET:BYTE, LENGTH_FLAG:BYTE, RW_FLAG:BYTE
+    ;CLEAR_CMOS_EEPROM_BLK_FAR           PROTO FAR C, BLK_Num:BYTE, CLR_DATA:BYTE
+    Get_CMOS_EEPROM_SLAVE_ADD_FAR       PROTO FAR C, BLK_Num:BYTE
+    Get_ABSOLUTE_REG_INDEX_FAR          PROTO FAR C, BLK_Num:BYTE, REG_OFFSET:BYTE
+    CHK_ACC_VALID_FAR                   PROTO FAR C, REG_OFFSET:BYTE, LENGTH_FLAG:BYTE
+    CMOS_EEPROM_BLK_ACC_PROTECT_FAR     PROTO FAR C, BLK_Num:BYTE, ACC_ATTR:BYTE
+    PROGRAM_ACCESS_PROTECTION_PAGE_FAR  PROTO FAR C, REG_INDEX:BYTE, RW_FLAG:BYTE
+    ;CMOS_EEPROM_BLK0_PAGE_PROTECT_FAR   PROTO FAR C, PAGE_NUM:BYTE, PAGE_ACC_ATTR:BYTE	
+
+;----------------------------------------------------------------------------
+;       EXTERNS USED END
+;----------------------------------------------------------------------------
+
+CSMOEM_CSEG SEGMENT PARA PUBLIC 'CODE' USE16
+    ASSUME cs:CSMOEM_CSEG, ds:CSMOEM_CSEG
+
+.386p
+
+OldIntHandler   LABEL DWORD
+    IntOfsSav   dw  0
+    IntSegSav   dw  0
+
+;<AMI_FHDR_START>
+;---------------------------------------------------------------------------
+;
+; Name:     AssetIDProc
+;
+; Description:  AssetID INT15 function implememtation
+;
+;---------------------------------------------------------------------------
+;<AMI_FHDR_END>
+
+
+AssetIDProc PROC NEAR PUBLIC
+
+    cmp ax, MKF_LENINT15_READ_DATA_EEPROM_FUN_NUM       ; Read data from EEPROM
+    je  ProgramEepromData
+
+    cmp ax, MKF_LENINT15_WRITE_DATA_EEPROM_FUN_NUM      ; Write data to EEPROM
+    je  ProgramEepromData
+
+    cmp ax, MKF_LENINT15_GET_BLK_PROTECT_STS_FUN_NUM    ; Get block protection status
+    je  GetBlockProtectStatus
+
+    cmp ax, MKF_LENINT15_SET_BLK_PROTECT_STS_FUN_NUM    ; Set block protection status
+    je  SetBlockProtectStstus
+
+    jmp DWORD PTR cs:[OldIntHandler]
+
+;;===================================================================================
+;
+; Procedure:    ProgramEepromData
+;
+; Description:  Read data from EEPROM. (AX=4201h) / Write data to EEPROM. (AX=4202h)
+;
+; Input:    CX = Number of bytes to read/Write (will be range checked)
+;           BH = Block number (0-7) (will be range checked)
+;           BL = Address of byte within the block to read/Write.
+;           ES:DI = buffer that contains data to read buffer./buffer that contains data to be written
+;
+; Output:   CY = Set if failed, Clear if successful.
+;           CX = Number of bytes read or written.
+;           AH = 0 If success, no error.
+;           AH = 2 If device access is blocked for this operation (read/Write).
+;           AH = 3 Input parameter out of range
+;           AH = 4 Device access error.
+; Note:
+;;===================================================================================
+ProgramEepromData:
+    pushad
+;; Store the int15 function number for late use
+    mov bp, ax
+;; Implement Range checking
+    movzx dx, bl
+    add dx, cx
+.IF (BH>=ASSETID_EEPROM_BLK_0)&&(BH<=ASSETID_EEPROM_BLK_7)&&(BL>=000H)&&(BL<=07FH)&&(CX>000H)&&(CX<=080H)&&(dx<=080H)
+;; Check If device access is blocked for this operation (read/Write)
+    push cx
+    invoke PROGRAM_ACCESS_PROTECTION_PAGE_FAR, bh, ASSETID_EEPROM_READ_FLAG
+    and cl, (BIT0 + BIT1)
+    .IF (bp == MKF_LENINT15_READ_DATA_EEPROM_FUN_NUM)
+        .IF (cl == 00H) || (cl == 01H)          ; if <No accesses permitted in the block>
+            pop cx
+            popad
+            INT15_ERR_RETF	2                   ; AH = 2 If device access is blocked for this operation (read)
+        .ENDIF
+    .ELSE
+        .IF (cl == 00H) || (cl == 01H) || (cl == READ_ONLY)     ; if <No accesses permitted in the block> or <Read only, writes cause a NACK> 
+            pop cx
+            popad
+            INT15_ERR_RETF 2                   ; AH = 2 If device access is blocked for this operation (write).
+        .ENDIF
+    .ENDIF
+    pop cx
+@@:
+    push cx
+    .IF (bp == MKF_LENINT15_READ_DATA_EEPROM_FUN_NUM)
+        invoke PROGRAM_CMOS_EEPROM_FAR, BH, BL, ASSETID_EEPROM_BYTE_ACC, ASSETID_EEPROM_READ_FLAG
+    .ELSE
+        mov cl, byte ptr ES:[DI]
+        ;; Add some delay for the next RW, because the CMOS EEPROM is not so quickly
+        jmp $ + 2
+        jmp $ + 2
+        invoke PROGRAM_CMOS_EEPROM_FAR, BH, BL, ASSETID_EEPROM_BYTE_ACC, ASSETID_EEPROM_WRITE_FLAG
+    .ENDIF
+    or al, al
+    jnz PROGRAM_DATA_ERROR
+    .IF (bp == MKF_LENINT15_READ_DATA_EEPROM_FUN_NUM)
+        ;; Add some delay for the next RW, because the CMOS EEPROM is not so quickly
+        jmp $ + 2
+        jmp $ + 2
+        mov byte ptr ES:[DI], cl
+    .ENDIF
+    inc di
+    inc bl
+    pop cx
+    loop @B
+    popad
+    INT15_SUCESS_RETF
+PROGRAM_DATA_ERROR:
+    pop cx
+    popad
+    INT15_ERR_RETF 4           ; AH = 4 Device access error.
+.ENDIF
+    popad
+    INT15_ERR_RETF 3            ; AH = 3 Input parameter out of range.
+
+;;===================================================================================
+;
+; Procedure:    LENINT15_GET_BLK_PROTECT_STS_FAR
+;
+; Description:  Get block protection status. (AX=4203h)
+;
+; Input:    BH = Block number (0-7)
+;
+; Output:   CY = Set if failed, Clear if successful
+;           AH = 00 if successful, then:
+;           BL = attributes	(00 = no read, no write)
+;               (01 = read only)
+;               (02 = read / write)
+;           AH = 3 Input parameter out of range
+;           AH = 4 Device access error.
+; Note:
+;;===================================================================================
+GetBlockProtectStatus:
+;; Implement Range checking
+.IF (BH>=ASSETID_EEPROM_BLK_0)&&(BH<=ASSETID_EEPROM_BLK_7)
+    invoke PROGRAM_ACCESS_PROTECTION_PAGE_FAR, BH, ASSETID_EEPROM_READ_FLAG
+    or al, al
+    jnz GET_BLK_PROTECT_STS_ERR
+    and cl, (BIT0 + BIT1)
+    dec cl
+    .IF (cl == 0FFh)
+        xor cl, cl
+    .ENDIF
+    mov bl, cl
+    INT15_SUCESS_RETF
+GET_BLK_PROTECT_STS_ERR:
+    INT15_ERR_RETF 4                ; AH = 4 Device access error.
+.ENDIF
+    INT15_ERR_RETF 3                ; AH = 3 Input parameter out of range.
+
+;;===================================================================================
+;
+; Procedure:    LENINT15_SET_BLK_PROTECT_STS_FAR
+;
+; Description:  Set block protection status. (AX=4204h)
+;
+; Input:    BH = Block number (0 - 7)
+;           BL = attributes (00 = no read, no write)
+;               (01 = read only)
+;               (02 = read / write)
+;
+; Output:   CY = Set if failed, Clear if successful
+;           AH = 0 if successful
+;           AH = 2 Protection bit could not be changed ("Sticky" bit situation)
+;           AH = 3 Input parameter out of range
+;           AH = 4 Device access error.
+; Note:
+;;===================================================================================
+SetBlockProtectStstus:
+;; Implement Range checking
+.IF (BH>=ASSETID_EEPROM_BLK_0)&&(BH<=ASSETID_EEPROM_BLK_7)
+    inc bl                              ; attributes
+    invoke CMOS_EEPROM_BLK_ACC_PROTECT_FAR, BH, BL
+    or al, al
+    jnz CHK_SB_BIT                      ; if error, go to check SB bit and Device access error
+    INT15_SUCESS_RETF
+CHK_SB_BIT:
+    invoke PROGRAM_ACCESS_PROTECTION_PAGE_FAR, BH, ASSETID_EEPROM_READ_FLAG
+    test cl, BIT7
+    jnz REPORT_DEVICE_ACC_ERR
+    INT15_ERR_RETF 2                    ; AH = 2 Protection bit could not be changed ("Sticky" bit situation)
+REPORT_DEVICE_ACC_ERR:
+    INT15_ERR_RETF 4                    ; AH = 4 Device access error.
+.ENDIF
+    INT15_ERR_RETF 3                    ; AH = 3 Input parameter out of range.
+
+AssetIDProc ENDP
+
+
+;;***********************************************************************************
+;;***********************************************************************************
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    PROGRAM_ACCESS_PROTECTION_PAGE_FAR
+;
+; Description:  Implement read or write operation to the Access Protection Page in CMOS EEPROM.
+;
+; Input:    1. REG_INDEX - the register index located at Access Protection Page.
+;           2. RW_FLAG   - I. ASSETID_EEPROM_READ_FLAG
+;                          II. ASSETID_EEPROM_WRITE_FLAG
+;           3. CL        - the control data if it's a write cmd
+;
+; Output:   AL = 00H    Successful
+;           AL = 0FFH   Error
+;           CL - the read data if it's a read cmd.
+; Modify:   None.
+;
+; Note:
+;----------------------------------------------------------------------------
+PROGRAM_ACCESS_PROTECTION_PAGE_FAR PROC FAR C PUBLIC USES EBX EDX EDI ESI EBP, REG_INDEX:BYTE, RW_FLAG:BYTE
+    LOCAL REG_INDEX_BUFFER:BYTE, RW_FLAG_BUFFER:BYTE, CL_BUFFER:BYTE
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER REG_INDEX, REG_INDEX_BUFFER  ; Store "REG_INDEX"
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER RW_FLAG, RW_FLAG_BUFFER      ; Store "RW_FLAG"
+;; Store control data
+.IF (RW_FLAG_BUFFER == ASSETID_EEPROM_WRITE_FLAG)
+    mov CL_BUFFER, cl
+.ENDIF
+
+;; Check if valid REG_INDEX and RW_FLAG
+.IF (REG_INDEX_BUFFER >= 00H)&&(REG_INDEX_BUFFER <= 1FH)
+    mov ah, 0B8h                            ; SMBUS Slave address for Access Protection Page
+    mov al, REG_INDEX_BUFFER                ; AL = Index
+    .IF (RW_FLAG_BUFFER == ASSETID_EEPROM_READ_FLAG)
+        call LEM_READ_SMBUS_BYTE_FAR
+        jnc PROGRAM_ACCESS_PROTECTION_PAGE_SUCCESS
+    .ELSEIF (RW_FLAG_BUFFER == ASSETID_EEPROM_WRITE_FLAG)
+        mov cl, CL_BUFFER
+        call LEM_WRITE_SMBUS_BYTE_FAR
+        jnc PROGRAM_ACCESS_PROTECTION_PAGE_SUCCESS
+    .ENDIF
+.ENDIF
+PROGRAM_ACCESS_PROTECTION_PAGE_ERROR:
+    RETURN_WITH_ERROR                               ; Return with ERROR
+PROGRAM_ACCESS_PROTECTION_PAGE_SUCCESS:
+    RETURN_WITH_SUCCESSFUL                          ; Return with Successful
+PROGRAM_ACCESS_PROTECTION_PAGE_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    PROGRAM_CMOS_EEPROM_FAR
+;
+; Description:  Read a BYTE/WORD/DWORD from the CMOS EEPROM.
+;
+; Input:    1. CL/CX/ECX - The 8/16/32 BITS Data to be written if it's a write cmd.
+;
+;           2. BLK_Num - the block# while accessing CMOS EEPROM, in total,
+;               there are 8 blocks exist in current CMOS EEPROM, as 
+;               well as 128 bytes per block, and the block# can be: 0 - 7.
+;                   * ASSETID_EEPROM_BLK_0
+;                   * ASSETID_EEPROM_BLK_1
+;                   * ASSETID_EEPROM_BLK_2
+;                   * ASSETID_EEPROM_BLK_3
+;                   * ASSETID_EEPROM_BLK_4
+;                   * ASSETID_EEPROM_BLK_5
+;                   * ASSETID_EEPROM_BLK_6
+;                   * ASSETID_EEPROM_BLK_7
+;
+;           3. REG_OFFSET - the offset of the related CMOS EEPROM Block.
+;
+;           4. LENGTH_FLAG - I.   ASSETID_EEPROM_BYTE_ACC
+;                            II.  ASSETID_EEPROM_WORD_ACC
+;                            III. ASSETID_EEPROM_DWORD_ACC
+;
+;           5. RW_FLAG - Flag for read/ write program:
+;                   I.  ASSETID_EEPROM_READ_FLAG
+;                   II. ASSETID_EEPROM_WRITE_FLAG
+;
+; Output: CL/CX/ECX For BYTE/WORD/DWORD if if it's a read cmd.
+;         AL = 00H Successful
+;         AL = 0FFH Error
+; Note:   Now it uses SMBUS to access the CMOS EEPROM
+;
+;   For Example:
+;
+;   1. For Read --
+;       INCLUDE LEMCORE.EQU
+;   PROGRAM_CMOS_EEPROM_FAR PROTO FAR C, BLK_Num:BYTE, REG_OFFSET:BYTE, LENGTH_FLAG:BYTE, RW_FLAG:BYTE
+;       invoke PROGRAM_CMOS_EEPROM_FAR, ASSETID_EEPROM_BLK_7, 7Ch, ASSETID_EEPROM_DWORD_ACC, ASSETID_EEPROM_READ_FLAG
+;       or al, al
+;       jnz _ERROR
+;       ......
+;   _ERROR:
+;
+;   2. For WRITE --
+;       INCLUDE LEMCORE.EQU
+;   PROGRAM_CMOS_EEPROM_FAR PROTO FAR C, BLK_Num:BYTE, REG_OFFSET:BYTE, LENGTH_FLAG:BYTE, RW_FLAG:BYTE
+;       mov cx, 1234h
+;       invoke  PROGRAM_CMOS_EEPROM_FAR, ASSETID_EEPROM_BLK_7, 7Ch, ASSETID_EEPROM_WORD_ACC, ASSETID_EEPROM_WRITE_FLAG
+;       or  al, al
+;       jnz _ERROR
+;       ......
+;   _ERROR:
+;----------------------------------------------------------------------------
+PROGRAM_CMOS_EEPROM_FAR PROC FAR C PUBLIC USES EBX EDX EDI ESI EBP, BLK_Num:BYTE, REG_OFFSET:BYTE, LENGTH_FLAG:BYTE, RW_FLAG:BYTE
+;; Define a local buffer for write implement
+    LOCAL WRITE_BUFFER:DWORD, BLK_Num_BUFFER:BYTE, REG_OFFSET_BUFFER:BYTE, LENGTH_FLAG_BUFFER:BYTE, RW_FLAG_BUFFER:BYTE
+;; Store "BLK_Num", "REG_OFFSET", "LENGTH_FLAG", "RW_FLAG" into reltaed local buffer for the late use
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER BLK_Num, BLK_Num_BUFFER          ; Store "BLK_Num"
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER REG_OFFSET, REG_OFFSET_BUFFER    ; Store "REG_OFFSET"
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER LENGTH_FLAG, LENGTH_FLAG_BUFFER  ; Store "LENGTH_FLAG"
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER RW_FLAG, RW_FLAG_BUFFER          ; Store "RW_FLAG"
+;; Store the write data to the local buffer for late use
+.IF (RW_FLAG_BUFFER == ASSETID_EEPROM_WRITE_FLAG)
+    mov WRITE_BUFFER, ecx
+.ENDIF
+
+;; check if the valid input parameters: "BLK_Num" & "REG_OFFSET"
+    invoke CHK_ACC_VALID_FAR, REG_OFFSET_BUFFER, LENGTH_FLAG_BUFFER
+    or al, al
+    jnz PROGRAM_CMOS_EEPROM_ERROR
+.IF ((BLK_Num_BUFFER >= ASSETID_EEPROM_BLK_0)&&(BLK_Num_BUFFER <= ASSETID_EEPROM_BLK_7))
+    invoke Get_CMOS_EEPROM_SLAVE_ADD_FAR, BLK_Num_BUFFER                    ; Output: AH -- Slave address
+    invoke Get_ABSOLUTE_REG_INDEX_FAR, BLK_Num_BUFFER, REG_OFFSET_BUFFER    ; Output: AL -- Register Index
+    shl eax, 16         ; store AX for late use
+;; check the read length according to the input parameter: "LENGTH_FLAG"
+;; check if the valid input parameters: "LENGTH_FLAG"
+    .IF ((LENGTH_FLAG_BUFFER >= 00h)&&(LENGTH_FLAG_BUFFER <= ASSETID_EEPROM_DWORD_ACC))
+        movzx si, LENGTH_FLAG_BUFFER
+        shl si, 1                           ; LENGTH_FLAG * 2
+        shr eax, 16                         ; restore EAX for Slave address and Register Index
+;; check if Read or write implement
+        .IF (RW_FLAG_BUFFER == ASSETID_EEPROM_READ_FLAG)
+            mov si, word ptr cs:[CMOS_EEPROM_SMBUS_ACC_READ_TABL + si]
+        .ELSEIF (RW_FLAG_BUFFER == ASSETID_EEPROM_WRITE_FLAG)
+            mov ecx, WRITE_BUFFER
+            mov si, word ptr cs:[CMOS_EEPROM_SMBUS_ACC_WRITE_TABL + si]
+        .ENDIF
+        push cs
+        call near ptr si                ; invoke the related smbus access subroutine
+        jnc PROGRAM_CMOS_EEPROM_SUCCESS
+    .ENDIF
+.ENDIF
+PROGRAM_CMOS_EEPROM_ERROR:
+    RETURN_WITH_ERROR                   ; Return with ERROR
+PROGRAM_CMOS_EEPROM_SUCCESS:
+;; Add some delay for the next RW, because the CMOS EEPROM is not so quickly
+    push cx
+    mov cx, 67 * 10                     ; 10ms delay
+    call fixed_delay
+    pop cx
+    RETURN_WITH_SUCCESSFUL              ; Return with Successful
+PROGRAM_CMOS_EEPROM_FAR ENDP
+ 
+;----------------------------------------------------------------------------
+;
+; Procedure:    CHK_ACC_VALID_FAR
+;
+; Description:  Check if the SMBUS read access is valid.
+;       a. For BYTE ACCESS:
+;           An error should be reported if the "REG_OFFSET" > 7Fh.
+;       b. For WORD ACCESS:
+;           An error should be reported if the "REG_OFFSET" > 7Eh.
+;       c. For DWORD ACCESS:
+;           An error should be reported if the "REG_OFFSET" > 7Ch.
+;
+; Input:    1. REG_OFFSET - the offset of the related CMOS EEPROM Block
+;           2. LENGTH_FLAG - I.   ASSETID_EEPROM_BYTE_ACC
+;                            II.  ASSETID_EEPROM_WORD_ACC
+;                            III. ASSETID_EEPROM_DWORD_ACC
+;
+; Output: AL = 00H Access valid
+;         AL = 0FFH Access invalid
+; Modify: None.
+; Note: Now it uses SMBUS to access the CMOS EEPROM
+;----------------------------------------------------------------------------
+CHK_ACC_VALID_FAR PROC FAR C PUBLIC USES EBX ECX EDX EDI ESI EBP, REG_OFFSET:BYTE, LENGTH_FLAG:BYTE
+    LOCAL REG_OFFSET_BUFFER:BYTE, LENGTH_FLAG_BUFFER:BYTE
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER REG_OFFSET, REG_OFFSET_BUFFER    ; Store "REG_OFFSET"
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER LENGTH_FLAG, LENGTH_FLAG_BUFFER  ; Store "LENGTH_FLAG"
+    movzx si, LENGTH_FLAG_BUFFER
+    mov ah, byte ptr CS:[CHK_ACC_VALID_TABL + SI]
+    mov al, 07Fh
+    sub al, ah              ; Assume that it's invalid
+.IF ((REG_OFFSET_BUFFER >= 00h)&&(REG_OFFSET_BUFFER <= al))
+;; Return with Access valid
+    xor al, al
+.ELSE
+;; Return with Access invalid
+    mov al, 0FFh
+.ENDIF
+    RET
+CHK_ACC_VALID_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    Get_CMOS_EEPROM_SLAVE_ADD_FAR
+;
+; Description:  Get the SMBUS slave address according to the CMOS EEPROM block#.
+;
+; Input:    1. BLK_Num - the block# while accessing CMOS EEPROM, in total,
+;               there are 8 blocks exist in current CMOS EEPROM, as 
+;               well as 128 bytes per block, and the block# can be: 0 - 7.
+; Output: AH
+; Modify: AH
+; Note: Now it uses SMBUS to access the CMOS EEPROM
+;
+;       The CMOS EEPROM SMBUS Slave Address Mapping Table:
+;
+;       BLK#    SLAVE Address   Absolute Register Range
+;       00H     0A8h            00H - 07FH
+;       01H     0A8H            80H - 0FFH
+;       02H     0AAH            00H - 07FH
+;       03H     0AAH            80H - 0FFH
+;       04H     0ACH            00H - 07FH
+;       05H     0ACH            80H - 0FFH
+;       06H     0AEH            00H - 07FH
+;       07H     0AEH            80H - 0FFH
+;----------------------------------------------------------------------------
+Get_CMOS_EEPROM_SLAVE_ADD_FAR PROC FAR C PUBLIC, BLK_Num:BYTE
+    mov ah, BLK_Num
+    shr ah, 1
+    shl ah, 1       ; AL * 2
+    add ah, 0A8h
+    RET
+Get_CMOS_EEPROM_SLAVE_ADD_FAR	ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    Get_ABSOLUTE_REG_INDEX_FAR
+;
+; Description:  Get the absolute register index according to the input parameter: REG_OFFSET
+;
+; Input:    1. BLK_Num - the block# while accessing CMOS EEPROM, in total,
+;               there are 8 blocks exist in current CMOS EEPROM, as 
+;               well as 128 bytes per block, and the block# can be: 0 - 7.
+;
+;           2. REG_OFFSET - the offset of the related CMOS EEPROM Block
+;
+; Output: AL
+; Modify: AL
+; Note: Now it uses SMBUS to access the CMOS EEPROM
+;
+;       The CMOS EEPROM Absolute Register Index Mapping Table:
+;
+;       BLK#    Input: REG_OFFSET   Absolute Register INDEX
+;       00H     00H - 07FH          00H - 07FH
+;       01H     00H - 07FH          80H - 0FFH
+;       02H     00H - 07FH          00H - 07FH
+;       03H     00H - 07FH          80H - 0FFH
+;       04H     00H - 07FH          00H - 07FH
+;       05H     00H - 07FH          80H - 0FFH
+;       06H     00H - 07FH          00H - 07FH
+;       07H     00H - 07FH          80H - 0FFH
+;----------------------------------------------------------------------------
+Get_ABSOLUTE_REG_INDEX_FAR PROC FAR C PUBLIC USES BX, BLK_Num:BYTE, REG_OFFSET:BYTE
+    mov bh, ah
+    mov al, BLK_Num
+    and al, BIT0
+    mov bl, 80h
+    mul bl
+    mov bl, REG_OFFSET
+    add al, bl
+    mov ah, bh
+    RET
+Get_ABSOLUTE_REG_INDEX_FAR	ENDP
+
+IF	MKF_CMOS_EEPROM_PORT_PIN_CTL
+;----------------------------------------------------------------------------
+;
+; Procedure:    PROGRAM_PORT_PIN_FAR
+;
+; Description:  Drive the PORT# PIN to LOW LVL to reset the Sticky Bit (SBx BIT will be set to "1b"). 
+;
+; Input:    None.
+;
+; Output:   NC = Successful
+;           CY = Error
+;
+; Modify:   None.
+;
+; Note: When the value of the sticky bit is "0", the Protection Bits (PB) for 
+;       the corresponding block may not be changed via the software. These
+;       bits are all set to one when power is initially applied or when the
+;       PROT pin is LOW.
+;----------------------------------------------------------------------------
+PROGRAM_PORT_PIN_FAR PROC FAR PUBLIC
+;; Note!!! Subroutine: PROGRAM_PORT_PIN_FAR Need OEM Porting!!!
+    ;;call DRIVE_PORT_PIN_LOW_LVL_FAR	
+    RET
+PROGRAM_PORT_PIN_FAR
+ENDIF   ; IF MKF_CMOS_EEPROM_PORT_PIN_CTL
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    CMOS_EEPROM_BLK_ACC_PROTECT_FAR
+;
+; Description:  Control access attribute for each of the blocks. (block 0 -7)
+;
+; Input:    1. BLK_Num - the block# while accessing CMOS EEPROM, in total,
+;               there are 8 blocks exist in current CMOS EEPROM, as 
+;               well as 128 bytes per block, and the block# can be: 0 - 7.
+;                   * ASSETID_EEPROM_BLK_0
+;                   * ASSETID_EEPROM_BLK_1
+;                   * ASSETID_EEPROM_BLK_2
+;                   * ASSETID_EEPROM_BLK_3
+;                   * ASSETID_EEPROM_BLK_4
+;                   * ASSETID_EEPROM_BLK_5
+;                   * ASSETID_EEPROM_BLK_6
+;                   * ASSETID_EEPROM_BLK_7
+;
+;           2. ACC_ATTR - the access attribute for the block:
+;                   * NO_ACC_PERMITTED -- No accesses permitted in the block
+;                   * READ_ONLY -- Read only, writes cause a NACK
+;                   * READ_WRITE -- Read/write ¡ªNo access constraints for data within this block
+;
+; Output:   AL = 00H    Successful
+;           AL = 0FFH   Error
+;
+; Modify:   None.
+;
+; Note:     The protection bits fields in the Access Protection Page determine
+;           what type of accesses will be permitted via the serial port for each of
+;           the blocks on the chip.
+;
+;  For Example:
+;
+;   INCLUDE LEMCORE.EQU
+;   CMOS_EEPROM_BLK_ACC_PROTECT_FAR PROTO FAR C, BLK_Num:BYTE, ACC_ATTR:BYTE
+;       invoke CMOS_EEPROM_BLK_ACC_PROTECT_FAR, ASSETID_EEPROM_BLK_7, READ_ONLY
+;       or al, al
+;       jnz _ERROR
+;       ........
+;       _ERROR
+;----------------------------------------------------------------------------
+CMOS_EEPROM_BLK_ACC_PROTECT_FAR PROC FAR C PUBLIC USES EBX ECX EDX EDI ESI EBP, BLK_Num:BYTE, ACC_ATTR:BYTE
+    LOCAL BLK_Num_BUFFER:BYTE, ACC_ATTR_BUFFER:BYTE
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER BLK_Num, BLK_Num_BUFFER      ; Store "BLK_Num"
+    INPUT_PARAMETER_STORE_LOCAL_BUFFER ACC_ATTR, ACC_ATTR_BUFFER    ; Store "ACC_ATTR"
+;; Check if valid BLK_Num
+.IF ((BLK_Num_BUFFER >= ASSETID_EEPROM_BLK_0)&&(BLK_Num_BUFFER <= ASSETID_EEPROM_BLK_7))
+    invoke PROGRAM_ACCESS_PROTECTION_PAGE_FAR, BLK_Num_BUFFER, ASSETID_EEPROM_READ_FLAG    ; Output: CL - [BIT1]&[BIT0]:PBx [BIT7]:SBx
+;; Check the CL BIT7 - Sticky Bit, When the value of the sticky bit is "0", the 
+;; Protection Bits (PB) for the corresponding block may not be changed via the software.
+    test cl, BIT7
+    jnz PROGRAM_PBx_BIT
+;; Assume that CY for Error
+    STC
+    IF MKF_CMOS_EEPROM_PORT_PIN_CTL
+        call PROGRAM_PORT_PIN_FAR
+    ENDIF
+;; BLK access type can't be programed while SBx BIT is "0" if PORT# PIN control isn't supported in BIOS
+    jc CMOS_EEPROM_BLK_ACC_PROTECT_ERROR
+
+PROGRAM_PBx_BIT:
+;; Setp1: program the PBx
+    and cl, not (BIT0 + BIT1)
+    or cl, ACC_ATTR_BUFFER
+;; Step2: reset the SBx BIT (Sticky Bit),  then the Protection Bits (PB) for the corresponding 
+;; block may not be changed via the software any more.
+    IF MKF_RESET_SBx_BIT_AFTER_PROGRAM_PBx
+        and cl, not BIT7
+    ELSE
+        or cl, BIT7
+    ENDIF
+    invoke PROGRAM_ACCESS_PROTECTION_PAGE_FAR, BLK_Num_BUFFER, ASSETID_EEPROM_WRITE_FLAG
+    or al, al
+    jz CMOS_EEPROM_BLK_ACC_PROTECT_SUCCESS
+.ENDIF
+CMOS_EEPROM_BLK_ACC_PROTECT_ERROR:
+    RETURN_WITH_ERROR                       ; Return with ERROR
+CMOS_EEPROM_BLK_ACC_PROTECT_SUCCESS:
+;; Add some delay for the next RW, because the CMOS EEPROM is not so quickly
+    mov cx, 67 * 10                         ; 10ms delay
+    call fixed_delay
+    RETURN_WITH_SUCCESSFUL                  ; Return with Successful
+CMOS_EEPROM_BLK_ACC_PROTECT_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    LEM_READ_SMBUS_WORD_FAR
+;
+; Description: Read SMBUS in WORD based on ATI SB600.
+;
+; Input:    AL = Index
+;           AH = SMBUS Slave address
+;
+; Output:   CX = Data if it is Read byte command
+;           NC = Successful
+;           CY = Error
+;
+; Register destory: NONE
+; Note:
+;----------------------------------------------------------------------------
+LEM_READ_SMBUS_WORD_FAR PROC FAR PUBLIC
+    push bx
+    mov bx, ax
+    inc al
+    call LEM_READ_SMBUS_BYTE_FAR            ; First BYTE (HIGH BYTE)
+    jc _Error
+    mov ch, cl
+    mov ax, bx
+    call LEM_READ_SMBUS_BYTE_FAR            ; Second BYTE (LOW BYTE)
+    jc _Error
+;; NC = Successful
+    CLC
+    pop bx
+    RET
+_Error:
+;; CY = Error
+    STC
+    pop bx
+    RET
+LEM_READ_SMBUS_WORD_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    LEM_READ_SMBUS_DWORD_FAR
+;
+; Description: Read SMBUS in DWORD based on ATI SB600.
+;
+; Input:    AL = Index
+;           AH = SMBUS Slave address
+;
+; Output:   ECX = Data if it is Read byte command
+;           NC = Successful
+;           CY = Error
+;
+; Register destory: NONE
+; Note:
+;----------------------------------------------------------------------------
+LEM_READ_SMBUS_DWORD_FAR PROC FAR PUBLIC
+    push bx
+    mov bx, ax
+    add al, 02h                         ; First WORD (HIGH WORD)
+    call LEM_READ_SMBUS_WORD_FAR
+    jc _Error
+    shl ecx, 16
+    mov ax, bx
+    call LEM_READ_SMBUS_WORD_FAR        ; Second WORD (LOW WORD)
+    jc _Error
+;; NC = Successful
+    CLC
+    pop bx
+    RET
+_Error:
+;; CY = Error
+    STC
+    pop bx
+    RET
+LEM_READ_SMBUS_DWORD_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    LEM_WRITE_SMBUS_WORD_FAR
+;
+; Description: Write SMBUS in WORD based on ATI SB600.
+;
+; Input:    AL = Index
+;           AH = SMBUS Slave address
+;           CX = Data to write if it is Block Write command
+;
+; Output:   NC = Successful
+;           CY = Error
+;
+; Register destory: NONE
+; Note:
+;----------------------------------------------------------------------------
+LEM_WRITE_SMBUS_WORD_FAR PROC FAR PUBLIC
+    LOCAL AX_BUFFER:WORD, CX_BUFFER:WORD
+    mov AX_BUFFER, ax
+    mov CX_BUFFER, cx
+    call LEM_WRITE_SMBUS_BYTE_FAR           ; First BYTE (LOW BYTE)
+    jc _Error
+;; Add some delay for next byte writting
+    mov cx, 67 * 10                         ; 10ms delay
+    call    fixed_delay
+    mov ax, AX_BUFFER                       ; 2cond BYTE (HIGH BYTE)
+    inc al
+    mov cx, CX_BUFFER
+    xchg cl, ch
+    call LEM_WRITE_SMBUS_BYTE_FAR
+    jc _Error
+;; NC = Successful
+    CLC
+    RET
+_Error:
+;; CY = Error
+    STC
+    RET
+LEM_WRITE_SMBUS_WORD_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    LEM_WRITE_SMBUS_DWORD_FAR
+;
+; Description:  Write SMBUS in DWORD based on ATI SB600.
+;
+; Input:    AL = Index
+;           AH = SMBUS Slave address
+;           ECX = Data to write if it is Block Write command
+;
+; Output:   NC = Successful
+;           CY = Error
+;
+; Register destory: NONE
+; Note:
+;----------------------------------------------------------------------------
+LEM_WRITE_SMBUS_DWORD_FAR PROC FAR PUBLIC
+    LOCAL AX_BUFFER:WORD, ECX_BUFFER:DWORD
+    mov AX_BUFFER, ax
+    mov ECX_BUFFER, ecx
+    call LEM_WRITE_SMBUS_WORD_FAR
+    jc _Error
+;; Add some delay for next byte writting
+    mov cx, 67 * 10                     ; 10ms delay
+    call    fixed_delay	
+    mov ax, AX_BUFFER                   ; 2cond BYTE (HIGH BYTE)
+    add al, 02h
+    mov ecx, ECX_BUFFER
+    shr ecx, 16
+    call LEM_WRITE_SMBUS_WORD_FAR
+    jc _Error
+;; NC = Successful
+    CLC
+    RET
+_Error:
+;; CY = Error
+    STC
+    RET
+LEM_WRITE_SMBUS_DWORD_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    LEM_READ_SMBUS_BYTE_FAR
+;
+; Description:  Read SMBUS in BYTE based on ATI SB600.
+;
+; Input:    AL = Index
+;           AH = SMBUS Slave address
+;
+; Output:   CL = Data if it is Read byte command
+;           NC = Successful
+;           CY = Error
+;
+; Register destory: NONE
+; Note:
+;----------------------------------------------------------------------------
+LEM_READ_SMBUS_BYTE_FAR PROC FAR PUBLIC
+    call read_SMBUS_far
+    RET
+LEM_READ_SMBUS_BYTE_FAR ENDP
+
+;----------------------------------------------------------------------------
+;
+; Procedure:    LEM_WRITE_SMBUS_BYTE_FAR
+;
+; Description:  Write SMBUS in BYTE based on ATI SB600.
+;
+; Input:    AL = Index
+;           AH = SMBUS Slave address
+;           CL = Data to write if it is Block Write command
+;
+; Output:   NC = Successful
+;           CY = Error
+;
+; Register destory: NONE
+; Note:
+;----------------------------------------------------------------------------
+LEM_WRITE_SMBUS_BYTE_FAR PROC FAR PUBLIC
+    call write_SMBUS_far
+    RET
+LEM_WRITE_SMBUS_BYTE_FAR ENDP
+
+
+;----------------------------------------------------------------------------
+;<AMI_PHDR_START>
+;----------------------------------------------------------------------------
+Read_Smbus_FAR PROC FAR PUBLIC
+    call Read_Smbus
+    ret
+Read_Smbus_FAR ENDP
+;-----------------------------------------------------------
+; Procedure:     Read_Smbus
+; Description:   Read Byte
+; Input:    AH = Slave address
+;           AL = device register index (command code)
+; Output:   CL = Data
+;           YC : fail
+;           NC : success and AL = byte data read
+; Modified: AX ,DX 
+;-----------------------------------------------------------
+;<AMI_PHDR_END>
+Read_Smbus PROC NEAR PUBLIC
+    push si
+
+    push eax
+    call Get_SMBUS_Base_Address
+    mov si, ax
+    pop eax
+
+    mov dx, si
+    add dx, SMB_HST_CMD        ; 03h, Index
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    mov dx, si
+    add dx, SMB_HST_ADDR       ; 04h, Set Slave address
+    xchg ah, al
+    or al, 01h
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    mov dx, si
+    add dx, SMB_HST_CTRL       ; 02h, Read byte Command.
+    mov al, 48h
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    call CheckSmbusStatReady
+
+    mov dx, si
+    add dx, SMB_HST_DATA_0     ; 05h, Data out.
+    in al, dx
+    jmp short $+2
+    jmp short $+2
+    mov cl, al
+
+    call ClearSmbusStatusAndDelay
+
+    pop si
+    ret
+Read_Smbus ENDP
+
+
+;-----------------------------------------------------------
+;<AMI_PHDR_START>
+;-----------------------------------------------------------
+Write_Smbus_FAR PROC FAR PUBLIC
+    call Write_Smbus
+    ret
+Write_Smbus_FAR ENDP
+;-----------------------------------------------------------
+; Procedure:     Write_Smbus
+; Description:   Write Byte
+; Input:    AH = Slave address
+;           AL = device register index (command code)
+;           CL = byte data to write
+; Output:   YC : fail
+;           NC : success
+; Modified: AX ,DX 
+;-----------------------------------------------------------
+;<AMI_PHDR_END>
+Write_Smbus PROC NEAR PUBLIC
+    push si
+
+    push eax
+    call Get_SMBUS_Base_Address
+    mov si, ax
+    pop eax
+
+    mov dx, si
+    add dx, SMB_HST_CMD        ; 03h, Index
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    mov dx, si
+    add dx, SMB_HST_ADDR       ; 04h, Set Slave address
+    xchg ah, al
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    mov dx, si
+    add dx, SMB_HST_DATA_0     ; 05h, Data write
+    mov al, cl
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    mov dx, si
+    add dx, SMB_HST_CTRL       ; 02h, Write byte Command.
+    mov al, 48h
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+
+    call CheckSmbusStatReady
+    call ClearSmbusStatusAndDelay
+
+    pop si
+    ret
+Write_Smbus ENDP
+
+;----------------------------------------------------------------------------
+; Input: None
+; Output:   YC : fail
+;           NC : success
+;----------------------------------------------------------------------------
+CheckSmbusStatReady proc
+
+    pusha
+    mov dx, si
+    mov cx, 1000h
+
+WaitSmbusStatusLoop:
+    in al, dx
+    test al, bit4
+    jnz short SmbusStatusFail
+    test al, bit3
+    jnz short SmbusStatusFail
+    test al, bit2
+    jnz short SmbusStatusFail
+    test al, bit1
+    jnz short SmbusStatusOk
+    loop short WaitSmbusStatusLoop
+
+SmbusStatusFail:
+    popa
+    stc
+    ret
+
+SmbusStatusOk:
+    popa
+    clc
+    ret
+CheckSmbusStatReady endp
+
+;----------------------------------------------------------------------------
+; Input: None
+; Output: None
+;----------------------------------------------------------------------------
+ClearSmbusStatusAndDelay proc
+
+    pusha
+    mov dx, si    ;Clear Status
+    in al, dx
+    jmp short $+2
+    jmp short $+2
+    out dx, al
+    jmp short $+2
+    jmp short $+2
+    popa
+    ret
+ClearSmbusStatusAndDelay endp
+
+
+;----------------------------------------------------------------------------
+; Input: None
+; Output: eax
+;----------------------------------------------------------------------------
+Get_SMBUS_Base_Address PROC NEAR PUBLIC
+    push dx
+
+    mov eax, MKF_SMBUS_PCI_ADD
+    mov dx, 0cf8h
+    out dx, eax
+    add dx, 4
+    in  eax, dx
+    and eax, not BIT0   ; clear bit0
+
+    pop dx
+    ret
+Get_SMBUS_Base_Address ENDP
+;----------------------------------------------------------------------------
+;
+; Procedure:    fixed_delay
+;
+; Description:  This routine waits for asked amount of time.
+;
+; Input:    CX - Loop count in units of Refresh Signal Toggling rate.
+;                Usually around 13 micro seconds.
+;           STACK - Available.
+;
+; Output:   None.
+;
+; Modified: CX
+;
+; Referrals: fixed_delay_si
+;
+; Notes:    1. This routine in all probability need not to be modified.
+;           2. If refresh signal is not working, put a non-zero value in
+;              SOFTWARE_DELAY byte depending on CPU clock and reassemble
+;              and link.
+;
+;----------------------------------------------------------------------------
+;<AMI_PHDR_END>
+
+fixed_delay PROC NEAR PUBLIC
+
+fixed_delay_1:
+    in al, 61h
+    test al, 00010000b
+    jz fixed_delay_1
+
+    dec cx
+    jz fixed_delay_2
+
+fixed_delay_3:
+    in al, 61h
+    test al, 00010000b
+    jnz fixed_delay_3
+
+    dec cx
+    jnz fixed_delay_1
+
+fixed_delay_2:
+    ret
+fixed_delay ENDP
+
+;;***********************************************************************************
+;;***********************************************************************************
+
+;----------------------------------------------------------------------------
+;; You can find out the defination of subrotine: "LEM_READ_SMBUS_BYTE_FAR" 
+;; in the eModule: "Lenovo eModule Chipset (OEM Select)".
+    PUBLIC  CMOS_EEPROM_SMBUS_ACC_READ_TABL
+CMOS_EEPROM_SMBUS_ACC_READ_TABL Label WORD
+    WORD    OFFSET   LEM_READ_SMBUS_BYTE_FAR
+    WORD    OFFSET   LEM_READ_SMBUS_WORD_FAR
+    WORD    OFFSET   LEM_READ_SMBUS_DWORD_FAR
+
+;----------------------------------------------------------------------------
+;; You can find out the defination of subrotine: "LEM_WRITE_SMBUS_BYTE_FAR" 
+;; in the eModule: "Lenovo eModule Chipset (OEM Select)".
+    PUBLIC  CMOS_EEPROM_SMBUS_ACC_WRITE_TABL
+CMOS_EEPROM_SMBUS_ACC_WRITE_TABL    Label WORD
+    WORD    OFFSET   LEM_WRITE_SMBUS_BYTE_FAR
+    WORD    OFFSET   LEM_WRITE_SMBUS_WORD_FAR
+    WORD    OFFSET   LEM_WRITE_SMBUS_DWORD_FAR
+
+;----------------------------------------------------------------------------
+    PUBLIC CHK_ACC_VALID_TABL
+CHK_ACC_VALID_TABL  Label BYTE	
+    BYTE    00H
+    BYTE    01H
+    BYTE    03H
+;----------------------------------------------------------------------------
+
+CSMOEM_CSEG ENDS
+
+END
+
+;//*************************************************************************
+;//**                                                                     **
+;//**                 (C)Copyright 1984-2009  Lenovo Group                **
+;//**                                                                     **
+;//**                       All Rights Reserved                           **
+;//**                                                                     **
+;//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;//**                                                                     **
+;//**                       Phone: 86-10-58868888                         **
+;//**                                                                     **
+;//*************************************************************************
+;//*************************************************************************
+;//*************************************************************************
+;//**                                                                     **
+;//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+;//**                                                                     **
+;//**                       All Rights Reserved.                          **
+;//**                                                                     **
+;//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+;//**                                                                     **
+;//**                       Phone: (770)-246-8600                         **
+;//**                                                                     **
+;//*************************************************************************
+;//*************************************************************************

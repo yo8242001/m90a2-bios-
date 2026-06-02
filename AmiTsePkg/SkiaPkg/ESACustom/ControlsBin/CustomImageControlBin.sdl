@@ -1,0 +1,40 @@
+TOKEN
+	Name  = "CustomImageControlBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+    TargetH = Yes
+	Help  = "Switch for Enabling CustomImageControl support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomImageControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "CUSTOM_IMAGE_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_IMAGE_CONTROL_DIR)/CustomImageDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_IMAGE_CONTROL, CreateCCustomImageControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_IMAGE_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_3"
+    TokenType = Expression   
+    TargetH = Yes   
+End

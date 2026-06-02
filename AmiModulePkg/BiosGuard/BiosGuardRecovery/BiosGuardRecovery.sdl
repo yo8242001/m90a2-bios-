@@ -1,0 +1,117 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+TOKEN
+	Name = "BIOS_GUARD_RECOVERY_SUPPORT"
+	Value = "1"
+	Help = "Support Bios Guard recovery"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name = "MAX_DEVICE_RECOVERY_MODULE"
+        Value = "8"
+        TokenType = Integer
+        TargetH = Yes
+End
+
+TOKEN
+        Name = "AMI_BIOSGUARD_RECOVERY_IMAGE_HOB_GUID"
+        Value = " { 0x3878f550, 0x1a55, 0x4e6e, {0x8c, 0x6f, 0x6a, 0x2a, 0xa1, 0x7e, 0xe, 0x65 }}"
+        TokenType = Expression
+        TargetH = Yes
+End
+
+INFComponent
+        Name = "BiosGuardRecovery"
+        File = "BiosGuardRecovery.inf"
+        Package = "AmiModulePkg"
+        Arch = "IA32"
+        ModuleTypes = "PEIM"
+        PreProcess = Yes
+End
+
+INFComponent
+        Name = "BiosGuardRecoveryWorker"
+        File = "BiosGuardRecoveryWorker.inf"
+        Package = "AmiModulePkg"
+End
+
+INFComponent
+    Name  = "IsSecRecoveryPEI"
+    File  = "IsSecRecoveryPEI.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "FwCapsuleInfoPeiLib"
+    File  = "FwCapsuleInfoPeiLib.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "FwCapsuleInfoPeiLib"
+    Instance  = "AmiModulePkg.FwCapsuleInfoPeiLib"
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.FwCapsuleInfoPeiLib"
+    Override  = "AmiModulePkg.FsRecovery"
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "IsSecRecoveryPEI"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "IsSecRecoveryPEI"
+    Apriori_Index  = "5"
+    Token = "SecureMod_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+        Class = "NULL"
+        Instance = "AmiModulePkg.BiosGuardRecoveryWorker"
+        Override = "AmiModulePkg.Reflash"
+End
+
+ELINK
+	Name  = "BiosGuardRecoveryBeforeFlash,"
+	Parent  = "OemBeforeFlashUpdateList"
+	InvokeOrder = AfterParent
+        Token = "BIOS_GUARD_TOP_SWAP_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+        Name  = "BiosGuardRecovery"
+        FD_AREA  = "FV_BB"
+        INFComponent  = "AmiModulePkg.BiosGuardRecovery"
+End
+
+ELINK
+    Name  = "ADDITIONAL_BiosGuard_Packages"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+
+ELINK
+    Name  = "BIOSGUARD_INITDONE_GUID"
+    InvokeOrder = ReplaceParent
+    OutDSC = Yes
+End
+

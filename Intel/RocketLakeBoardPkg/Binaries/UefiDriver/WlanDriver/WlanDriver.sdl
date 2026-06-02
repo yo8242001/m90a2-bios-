@@ -1,0 +1,42 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_WLANDRIVER_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Wifi in POST in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "WIFI_BOOT_SUPPORT" "=" "1"    
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_WLANDRIVER_PATH"
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_FMAC_BINARY"
+    Value  = "$(BINARIES_UEFIDRIVER_WLANDRIVER_PATH)/FmacDriver/FmacDrv.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+TOKEN
+    Name  = "INTEL_WIFI_SUPPLICANT_BINARY"
+    Value  = "$(BINARIES_UEFIDRIVER_WLANDRIVER_PATH)/Supplicant/Supplicant.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+End
+
+FFS_FILE
+    Name  = "FmacDrvFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_WLANDRIVER_PATH)/FmacDrvFdfFileStatement.txt"
+End
+
+FFS_FILE
+    Name  = "SupplicantFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_WLANDRIVER_PATH)/SupplicantFdfFileStatement.txt"
+End

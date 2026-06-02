@@ -1,0 +1,679 @@
+## @file
+#   The [Sources] section for this file is auto-generated from ELINKs:
+#   SETUP_DEFINITIONS, SETUP_FORMSETS, SetupStringFiles, and SetupCallbackFiles
+##
+
+# DO NOT EDIT
+# FILE auto-generated
+
+[Defines]
+  INF_VERSION                = 0x00010017
+  BASE_NAME                  = Setup
+  FILE_GUID                  = 899407D7-99FE-43d8-9A21-79EC328CAC21
+  MODULE_TYPE                = DXE_DRIVER
+  VERSION_STRING             = 1.0
+  ENTRY_POINT                = SetupEntry
+  UEFI_HII_RESOURCE_SECTION  = TRUE
+
+[Packages.X64]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakeFspBinPkg/RocketLakeFspBinPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  Build/ChipsetReference.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+  AmiCryptoPkg/AmiCryptoPkg.dec
+  AmiSecureBootPkg/AmiSecureBootPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiTcgPkg/AmiTcgPkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[Binaries.X64]
+  PE32|Setup.efi
+  DXE_DEPEX|Setup.depex
+
+[PatchPcd.X64]
+
+[Protocols.X64]
+  ## CONSUMES
+  gEfiHiiPackageListProtocolGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gEfiHiiStringProtocolGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gEfiHiiDatabaseProtocolGuid
+
+  ## CONSUMES
+  gEfiLoadedImageDevicePathProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  ## SOMETIMES_CONSUMES
+  gEfiDevicePathProtocolGuid
+
+  ## PRODUCES
+  gEfiHiiConfigAccessProtocolGuid
+
+  ## CONSUMES
+  ## CONSUMES
+  gEfiHiiConfigRoutingProtocolGuid
+
+  gEfiPciRootBridgeIoProtocolGuid
+
+  gMemInfoProtocolGuid
+
+  gEfiMpServiceProtocolGuid
+
+  gDxeAmtPolicyGuid
+
+  gEfiDiskInfoProtocolGuid
+
+  gEfiSmbiosProtocolGuid
+
+  gPchSpiProtocolGuid
+
+  gCpuInfoProtocolGuid
+
+  gSaPolicyProtocolGuid
+
+  ## CONSUMES
+  gDxeMePolicyGuid
+
+  gAmtWrapperProtocolGuid
+
+  gPlatformConfigChangeProtocolGuid
+
+  gEdkiiPlatformSpecificResetFilterProtocolGuid
+
+  ## SOMETIMES_PRODUCES # User chooses to produce it
+  gEfiComponentNameProtocolGuid
+
+  ## SOMETIMES_PRODUCES # User chooses to produce it
+  gEfiComponentName2ProtocolGuid
+
+  ## SOMETIMES_PRODUCES
+  gEfiDriverBindingProtocolGuid
+
+  gEfiEdidDiscoveredProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiGraphicsOutputProtocolGuid
+
+  gAmiCmosAccessDxeProtocolGuid
+
+  gEfiBlockIoProtocolGuid
+
+  gSdioBusInitProtocolGuid
+
+  gAmiPostManagerProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  ## SOMETIMES_CONSUMES
+  ## SOMETIMES_CONSUMES
+  gEfiSimpleFileSystemProtocolGuid
+
+  gAmiDigitalSignatureProtocolGuid
+
+  gAmiDeviceGuardSecBootApiGuid
+
+  gEfiLegacyBiosProtocolGuid
+
+  gEdkiiVariableLockProtocolGuid
+
+  gEfiNvmExpressPassThruProtocolGuid
+
+  gEfiPciIoProtocolGuid
+
+  gEfiLEMDiskRelated2ProtocolGuid
+
+  gEfiLEMPostFlagProtocolGuid
+
+  gEfiLEMSataPortOverride2ProtocolGuid
+
+  gCollectBootInfoProtocolGuid
+
+  gSetupItemLinkageTseProtocolGuid
+
+  gEsaInterfacesForTseProtocolGuid
+
+  gAmiSmbiosProtocolGuid
+
+  gMiscFunctionPortingProtocolGuid
+
+  gLEMDeviceInfoProtocolGuid
+
+  ## CONSUMES
+  gEfiStatusCodeRuntimeProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiFirmwareVolume2ProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gPcdProtocolGuid
+
+  ## CONSUMES
+  gEfiPcdProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gGetPcdInfoProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiGetPcdInfoProtocolGuid
+
+  gEfiAcpiTableProtocolGuid
+
+  ## CONSUMES
+  gEfiSmmBase2ProtocolGuid
+
+  ## CONSUMES
+  gAmiDebugServiceProtocolGuid
+
+  ## UNDEFINED
+  gEfiDebugPortProtocolGuid
+
+  gAmiSmmDebugServiceProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiSimpleTextOutProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  ## SOMETIMES_CONSUMES
+  gEfiHiiFontProtocolGuid
+
+  ## SOMETIMES_CONSUMES # Consumes if gEfiGraphicsOutputProtocolGuid uninstalled
+  gEfiUgaDrawProtocolGuid
+
+  ## SOMETIMES_PRODUCES # User chooses to produce it
+  gEfiDriverConfigurationProtocolGuid
+
+  ## SOMETIMES_PRODUCES # User chooses to produce it
+  gEfiDriverConfiguration2ProtocolGuid
+
+  ## SOMETIMES_PRODUCES # User chooses to produce it
+  gEfiDriverDiagnosticsProtocolGuid
+
+  ## SOMETIMES_PRODUCES # User chooses to produce it
+  gEfiDriverDiagnostics2ProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiHiiImageProtocolGuid
+
+  gHeciAccessProtocolGuid
+
+  ## CONSUMES
+  gHeciProtocolGuid
+
+  gHeciControlProtocolGuid
+
+  gHeciAccessSmmProtocolGuid
+
+  gHeciControlSmmProtocolGuid
+
+  gSmmHeciProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  ## SOMETIMES_CONSUMES
+  gEfiLoadedImageProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiLoadFileProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiLoadFile2ProtocolGuid
+
+  ## SOMETIMES_CONSUMES
+  gEfiFormBrowser2ProtocolGuid
+
+  ## CONSUMES
+  gPlatformMeHookProtocolGuid
+
+  ## CONSUMES
+  gWdtProtocolGuid
+
+  ## PRODUCES
+  gMeEopDoneProtocolGuid
+
+  gEsaFileBrowserProtocolGuid
+
+
+[Ppis.X64]
+  gHeciAccessPpiGuid
+
+  gHeciControlPpiGuid
+
+  gHeciPpiGuid
+
+
+[Guids.X64]
+  ## SOMETIMES_CONSUMES  ## Variable
+  gEfiGlobalVariableGuid
+
+  gAmiTseSetupEnterGuid
+
+  gCpuPcieHobGuid
+
+  gTcssHobGuid
+
+  gSaSetupVariableGuid
+
+  gPchSetupVariableGuid
+
+  gCpuSetupVariableGuid
+
+  gSiSetupVariableGuid
+
+  gChipsetInitHobGuid
+
+  gAmiChipsetVariableGuid
+
+  gVmdInfoHobGuid
+
+  gIpuDataHobGuid
+
+  gPchInfoHobGuid
+
+  gDTbtInfoHobGuid
+
+  gFspInfoGuid
+
+  gGraphicsDxeConfigGuid
+
+  gSetupEnterGuid
+
+  gWdtPersistentDataGuid
+
+  gSystemConfigGuid
+
+  gMeInfoSetupGuid
+
+  gIccGuid
+
+  gMeSetupVariableGuid
+
+  gBootStateGuid
+
+  gAmiTseNVRAMUpdateGuid
+
+  gPchPcieStorageDetectHobGuid
+
+  gScsInfoHobGuid
+
+  gTxtInfoHobGuid
+
+  gTwoLmInfoHobGuid
+
+  gCpuDataHobGuid
+
+  gAmiWrapperSetupVariableGuid
+
+  gEfiImageSecurityDatabaseGuid
+
+  gEfiCertX509Sha256Guid
+
+  gEfiCertX509Sha384Guid
+
+  gEfiCertX509Sha512Guid
+
+  gEfiCertSha256Guid
+
+  gEfiCertX509Guid
+
+  gEfiCertRsa2048Guid
+
+  gEfiHashAlgorithmSha256Guid
+
+  gAmiDeploymentModeNvGuid
+
+  gAmiVendorKeysNvGuid
+
+  gAmiSigOwherGuid
+
+  gTcgInternalflagGuid
+
+  gSetupVariableGuid
+
+  gLenovoGlobalSmiFlashSaveVarGuid
+
+  gLEMHddSecurityConfigVariableGuid
+
+  gEfiIfrTianoGuid
+
+  gSiPkgTokenSpaceGuid
+
+  gSiMemoryInfoDataGuid
+
+  gSiScheduleResetHobGuid
+
+  ## SOMETIMES_CONSUMES   ## UNDEFINED # Locate protocol
+  gEdkiiPerformanceMeasurementProtocolGuid
+
+  gGpioCheckConflictHobGuid
+
+  ## SOMETIMES_CONSUMES ## UNDEFINED
+  gEfiStatusCodeSpecificDataGuid
+
+  ## SOMETIMES_CONSUMES ## UNDEFINED
+  gEfiStatusCodeDataTypeDebugGuid
+
+  ## CONSUMES
+  gPchDmiConfigGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiVTUTF8Guid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiVT100Guid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiVT100PlusGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiPcAnsiGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiUartDevicePathGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiSasDevicePathGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiVirtualDiskGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiVirtualCdGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiPersistentVirtualDiskGuid
+
+  ## SOMETIMES_CONSUMES  ## GUID
+  gEfiPersistentVirtualCdGuid
+
+  gAmiGlobalVariableGuid
+
+  ## SOMETIMES_CONSUMES  ## Event
+  gEfiEventReadyToBootGuid
+
+  ## SOMETIMES_CONSUMES  ## Event
+  gEfiEventLegacyBootGuid
+
+  ## SOMETIMES_CONSUMES  ## SystemTable
+  gEfiAcpi20TableGuid
+
+  ## SOMETIMES_CONSUMES  ## SystemTable
+  gEfiAcpi10TableGuid
+
+  ## CONSUMES  ## SystemTable
+  gEfiHobListGuid
+
+  ## CONSUMES
+  gMeFwHobGuid
+
+  gMeBiosPayloadHobGuid
+
+  gMeFirmwareVersionHobGuid
+
+  gLenovoGlobalVariableGuid
+
+  gChassisIntrudeDetHobGuid
+
+  ## SOMETIMES_CONSUMES ## UNDEFINED
+  ## SOMETIMES_CONSUMES ## GUID
+  gEfiFileInfoGuid
+
+  ## SOMETIMES_CONSUMES ## GUID
+  gEdkiiIfrBitVarstoreGuid
+
+  ## CONSUMES
+  gEfiStatusCodeDataTypeStringGuid
+
+  ## CONSUMES
+  gPchGlobalResetGuid
+
+  ## CONSUMES
+  gMePeiPreMemConfigGuid
+
+  ## CONSUMES
+  gMePeiConfigGuid
+
+  ## CONSUMES
+  gMeDxeConfigGuid
+
+  ## CONSUMES
+  gMeEopDoneHobGuid
+
+  ## CONSUMES
+  gMePreMemPolicyHobGuid
+
+  ## CONSUMES
+  gMePolicyHobGuid
+
+  gEfiFileSystemInfoGuid
+
+  gEfiNetworkStackSetupGuid
+
+  ## CONSUMES  ## SystemTable
+  gEfiDxeServicesTableGuid
+
+  gEfiCertPkcs7Guid
+
+  gAmiPkFileGuid
+
+  gAmiKekFileGuid
+
+  gAmiDbFileGuid
+
+  gAmiDbxFileGuid
+
+  gAmiDbtFileGuid
+
+  gAmiDbrFileGuid
+
+  gEfiManufactureModeVarGuid
+
+
+[PcdEx.X64]
+  ## SOMETIMES_CONSUMES
+  gSiPkgTokenSpaceGuid.PcdSiPciExpressBaseAddress
+
+  gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength
+
+
+[LibraryClasses.X64]
+## @LIB_INSTANCES
+#  MdePkg/Library/UefiBootServicesTableLib/UefiBootServicesTableLib.inf
+#  MdePkg/Library/UefiRuntimeServicesTableLib/UefiRuntimeServicesTableLib.inf
+#  MdePkg/Library/BaseDebugPrintErrorLevelLib/BaseDebugPrintErrorLevelLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/Library/BasePcieHelperLib/BasePcieHelperLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/Library/PeiDxeSmmCpuSbiAccessLib/PeiDxeSmmCpuSbiAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/Library/PeiDxeSmmCpuRegbarAccessLib/PeiDxeSmmCpuRegbarAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuPcieRp/Library/PeiDxeSmmCpuPcieRpLib/PeiDxeSmmCpuPcieRpLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/CpuPcieRp/Library/PeiDxeSmmCpuPcieInitCommonLib/PeiDxeSmmCpuPcieInitCommonLib.inf
+#  MdePkg/Library/BasePciCf8Lib/BasePciCf8Lib.inf
+#  AmiChipsetModulePkg/Library/AmiPirqRouterLib/AmiPirqRouterLib.inf
+#  OemPkg/Library/OemBoardIdLib/OemBoardIdLib.inf
+#  OemPkg/Library/OemSioLib/OemSioLib.inf
+#  CrbPkg/Library/CrbLib/CrbLib.inf
+#  AmiChipsetModulePkg/Library/AmiHpetApicLib/AmiHpetApicLib.inf
+#  AmiChipsetModulePkg/Library/AmiSmbiosLib/AmiSmbiosLib.inf
+#  AmiChipsetModulePkg/Library/AmiSmmLib/AmiSmmLib.inf
+#  AmiChipsetModulePkg/Library/AmiGpioLib/AmiGpioLib.inf
+#  AmiChipsetModulePkg/Library/SbCspIoDecodeLib/SbCspIoDecodeLib.inf
+#  AmiChipsetModulePkg/Library/AmiNbMiscLib/AmiNbMiscLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/LibraryPrivate/BaseSiScheduleResetLib/BaseSiScheduleResetLib.inf
+#  Edk2Platforms/Silicon/Intel/IntelSiliconPkg/Library/BaseConfigBlockLib/BaseConfigBlockLib.inf
+#  MdeModulePkg/Library/DxePerformanceLib/DxePerformanceLib.inf
+#  AmiChipsetModulePkg/Library/AmiCmosLib/AmiCmosLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/LibraryPrivate/PeiDxeSmmCpuCommonLib/PeiDxeSmmCpuCommonLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/LibraryPrivate/BaseMsrFruLib/BaseMsrFruLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/LibraryPrivate/BaseCpuInfoFruLib/BaseCpuInfoFruLib.inf
+#  MdePkg/Library/BaseSynchronizationLib/BaseSynchronizationLib.inf
+#  MdePkg/Library/BaseCpuLib/BaseCpuLib.inf
+#  Intel/ClientOneSiliconPkg/Library/TraceHubHookLibNull/TraceHubHookLibNull.inf
+#  Intel/ClientOneSiliconPkg/Library/TraceHubDebugLibSvenTx/DxeTraceHubDebugLibSvenTx.inf
+#  Intel/ClientOneSiliconPkg/Wrapper/Library/BasePostCodeLibPort80TraceHub/BasePostCodeLibPort80TraceHub.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/Library/BaseGpioCheckConflictLib/BaseGpioCheckConflictLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/LibraryPrivate/BaseGpioHelpersLibNull/BaseGpioHelpersLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/LibraryPrivate/PeiDxeSmmPchSbiAccessLib/PeiDxeSmmPchSbiAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/LibraryPrivate/DxeGpioNameBufferLib/DxeGpioNameBufferLib.inf
+#  AmiChipsetModulePkg/Library/AmiSbMiscLib/Dxe/AmiSbMiscWrapperLib.inf
+#  MdeModulePkg/Library/DxeReportStatusCodeLib/DxeReportStatusCodeLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Wdt/LibraryPrivate/PeiDxeSmmWdtCommonLib/PeiDxeSmmWdtCommonLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/LibraryPrivate/PeiDxeSmmGpioPrivateLib/PeiDxeSmmGpioPrivateLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gpio/Library/PeiDxeSmmGpioLib/PeiDxeSmmGpioLib.inf
+#  AmiChipsetModulePkg/Library/AmiSbMiscLib/AmiSbMiscLib.inf
+#  AmiChipsetModulePkg/Library/AmiShadowLib/AmiShadowLib.inf
+#  AmiChipsetModulePkg/Library/AmiCspPcieLib/AmiCspPcieBaseLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Espi/Library/PeiDxeSmmEspiLib/PeiDxeSmmEspiLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/PeiDxeSmmPchCycleDecodingLib/PeiDxeSmmPchCycleDecodingLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/TglPch/LibraryPrivate/PeiDxeSmmPmcSocLib/PeiDxeSmmPmcSocLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePreSiliconEnvDetectLib/BasePreSiliconEnvDetectLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Dci/LibraryPrivate/PeiDxeSmmDciPrivateLib/PeiDxeSmmDciPrivateLibVer2.inf
+#  Intel/ClientOneSiliconPkg/Fru/TglPch/Library/SataSocLib/SataSocLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PchDmi/LibraryPrivate/PeiDxeSmmPchDmiLib/PeiDxeSmmPchDmiLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Psf/LibraryPrivate/PsfLib/PeiDxeSmmPsfLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Pmc/Library/PeiDxeSmmPmcLib/PeiDxeSmmPmcLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/PcieRp/Library/PeiDxeSmmPchPcieRpLib/PeiDxeSmmPchPcieRpLibVer2.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/BasePchPciBdfLib/BasePchPciBdfLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Pmc/LibraryPrivate/PeiDxeSmmPmcPrivateLib/PeiDxeSmmPmcPrivateLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePciSegmentMultiSegLibPci/BasePciSegmentMultiSegLibPci.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/PeiDxeSmmPchInfoLib/PeiDxeSmmPchInfoLibTgl.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/P2sb/Library/PeiDxeSmmPchPcrLib/PeiDxeSmmPchPcrLib.inf
+#  AmiChipsetPkg/Library/AmiChipsetIoLib/AmiChipsetIoLib.inf
+#  Intel/ClientOneSiliconPkg/Library/BasePciExpressMultiSegLib/BasePciExpressMultiSegLib.inf
+#  MdePkg/Library/BaseIoLibIntrinsic/BaseIoLibIntrinsic.inf
+#  MdePkg/Library/BasePciLibPciExpress/BasePciLibPciExpress.inf
+#  Build/Signal.inf
+#  Build/daUtility.inf
+#  Build/AMIFileXRefMin.inf
+#  Build/UefiMin.inf
+#  Build/Time.inf
+#  Build/Locale.inf
+#  Build/gdtoa.inf
+#  Build/Ctype.inf
+#  Build/String.inf
+#  Build/Stdio.inf
+#  Build/StdLibMin.inf
+#  Build/LibCMin.inf
+#  MdePkg/Library/BaseMemoryLibRepStr/BaseMemoryLibRepStr.inf
+#  LenovoPkg/Library/LnvSmbiosLib/LnvSmbiosLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeSmmCpuPlatformLib/PeiDxeSmmCpuPlatformLib.inf
+#  Intel/RocketLakePlatSamplePkg/Wrapper/Library/AmiCmosAccessLib/AmiCmosAccessLib.inf
+#  Intel/ClientOneSiliconPkg/Library/PeiDxeSmmMmPciLib/PeiDxeSmmMmPciLib.inf
+#  MdePkg/Library/DxePcdLib/DxePcdLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeSmmCpuMailboxLib/PeiDxeSmmCpuMailboxLib.inf
+#  Intel/ClientOneSiliconPkg/Cpu/Library/PeiDxeSmmBootGuardLib/PeiDxeSmmBootGuardLib.inf
+#  Build/AmiCspLibDxe.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/TwoLm/Library/PeiDxeSmmTwoLmLib/PeiDxeSmmTwoLmLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/CpuPcieRp/Library/PeiDxeSmmCpuPcieInfoFruLib/PeiDxeSmmCpuPcieInfoFruLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/Graphics/Library/PeiDxeSmmGraphicsInfoFruLib/GraphicsInfoFruLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Graphics/Library/PeiDxeSmmGraphicsInfoLib/GraphicsInfoLibVer1.inf
+#  MdePkg/Library/UefiMemoryAllocationLib/UefiMemoryAllocationLib.inf
+#  AmiModulePkg/Library/DxeAmiDebugLib/DxeAmiDebugLib.inf
+#  Intel/ClientOneSiliconPkg/Wrapper/Library/BasePrintLibAmiOverride/BasePrintLib.inf
+#  MdePkg/Library/BaseLib/BaseLib.inf
+#  MdePkg/Library/UefiDevicePathLib/UefiDevicePathLib.inf
+#  AmiCompatibilityPkg/Library/AmiDxeLib.inf
+#  MdePkg/Library/UefiLib/UefiLib.inf
+#  MdePkg/Library/DxeHobLib/DxeHobLib.inf
+#  Intel/ClientOneSiliconPkg/Pch/Library/BaseResetSystemLib/BaseResetSystemLib.inf
+#  IntelRoyalParkPkg/Edk2/PcAtChipsetPkg/Library/AcpiTimerLib/DxeAcpiTimerLib.inf
+#  Build/Wchar.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Rtc/Library/PeiDxeSmmTopSwapLib/PeiDxeSmmTopSwapLib.inf
+#  AmiChipsetModulePkg/Library/AmiCspFlashLib/SbCspFlashDxeLib.inf
+#  Build/NetUtil.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiDxeMeTypeLib/PeiDxeMeTypeLib.inf
+#  MdeModulePkg/Library/UefiHiiServicesLib/UefiHiiServicesLib.inf
+#  CryptoPkg/Library/BaseCryptLib/CrtWrapperLib.inf
+#  CryptoPkg/Library/IntrinsicLib/IntrinsicLib.inf
+#  Build/OpensslLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiDxeSmmMeUtilsLib/MeUtilsLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/PeiDxeMeChipsetLib/PeiDxeMeChipsetLib.inf
+#  LenovoBoardPkg/LenovoBoardSample/Library/LEMUsbLibSample/LEMUsbLibSample.inf
+#  Build/LenovoBoardLib.inf
+#  MdeModulePkg/Library/BaseSortLib/BaseSortLib.inf
+#  MdePkg/Library/DxeServicesLib/DxeServicesLib.inf
+#  MdeModulePkg/Library/UefiHiiLib/UefiHiiLib.inf
+#  CryptoPkg/Library/BaseCryptLib/BaseCryptLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Spi/Library/PeiDxeSmmSpiAccessLib/PeiDxeSmmSpiAccessLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gbe/LibraryPrivate/PeiDxeSmmGbeMdiLib/PeiDxeSmmGbeMdiLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/DxeMeLib/DxeMeLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/BaseEcLibNull/BaseEcLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Tbt/Library/PeiDxeSmmTbtCommonLib/TbtCommonLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/Tbt/Library/DTbtCommonLib/DTbtCommonLib.inf
+#  LenovoPkg/Library/LEMBSPLib/LEMBSPLib.inf
+#  AmiTsePkg/Library/FileBrowser/FileBrowser.inf
+#  MdePkg/Library/UefiFileHandleLib/UefiFileHandleLib.inf
+#  AmiModulePkg/Wifi/DxeWifiCfgRwLib.inf
+#  AmiModulePkg/Wifi/DxeWifiMiscLib.inf
+#  MdePkg/Library/UefiDriverEntryPoint/UefiDriverEntryPoint.inf
+#  MdePkg/Library/DxeServicesTableLib/DxeServicesTableLib.inf
+#  AmiChipsetModulePkg/NB/IntelSaGopSetup/IntelSaGopSetup.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Ish/Library/IshInfoLib/IshInfoLibVer2.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Thc/Library/PeiDxeSmmThcLib/PeiDxeSmmThcLib.inf
+#  Intel/RocketLakePlatSamplePkg/Setup/DimmInfoLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Gbe/Library/PeiDxeSmmGbeLib/PeiDxeSmmGbeLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Tsn/Library/PeiDxeSmmTsnLib/PeiDxeSmmTsnLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/DxePttHeciLib/DxePttHeciLib.inf
+#  Intel/RocketLakePlatSamplePkg/Library/BaseEcMiscLibNull/BaseEcMiscLibNull.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Cnvi/Library/PeiDxeSmmCnviLib/PeiDxeSmmCnviLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/Cmos/Library/PlatformNvRamHookLibCmos/PlatformNvRamHookLibCmos.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Me/Library/BaseMeFwStsLib/BaseMeFwStsLib.inf
+#  Intel/RocketLakeBoardPkg/Library/PeiDxeBoardIdsLib/PeiDxeBoardIdsLib.inf
+#  Intel/ClientOneSiliconPkg/IpBlock/Vmd/Library/VmdInfoLib/VmdInfoLib.inf
+#  Intel/ClientOneSiliconPkg/Fru/RklCpu/HostBridge/Library/PeiDxeSmmHostBridgeInfoFruLib/HostBridgeInfoFruLib.inf
+#  Intel/RocketLakePlatSamplePkg/Features/Tbt/Library/DxeTbtSecurityLib/DxeTbtSecurityLib.inf
+#  AmiSecureBootPkg/Library/AmiSecureBootLib.inf
+#  MdePkg/Library/BaseRngLib/BaseRngLib.inf
+#  LenovoPkg/Library/OEMEMLib/OEMEMLibDxe.inf
+#  LenovoPkg/Library/LEMPostErrorLib/LEMPostErrorDxeLib.inf
+#  LenovoPkg/Library/LEMPostFlagLib/LEMPostFlagDxeLib.inf
+#  LenovoPkg/Library/LEMTseLib/LEMTseDxeLib.inf
+#  LenovoPkg/Library/NetworkSetupLib/NetworkSetupLib.inf
+#  Build/LemCspLib.inf
+#  AmiModulePkg/Library/AmiHiiUpdateLib/AmiHiiUpdateLib.inf
+#  AmiCpuModulePkg/Library/CpuCspLib/CpuCspLib.inf
+#  AmiModulePkg/Wifi/Setup/DxeWifiSetupImplLib.inf
+
+[Depex.X64]
+#  (gAmiConInStartedProtocolGuid) AND (gEfiPcdProtocolGuid) AND (gEfiPcdProtocolGuid) AND (gEfiPcdProtocolGuid) AND (gEfiPcdProtocolGuid) AND (gEfiHiiStringProtocolGuid        AND gEfiHiiDatabaseProtocolGuid      AND gEfiHiiConfigRoutingProtocolGuid) AND (gEfiHiiStringProtocolGuid        AND gEfiHiiDatabaseProtocolGuid      AND gEfiHiiConfigRoutingProtocolGuid) AND (gEfiHiiStringProtocolGuid        AND gEfiHiiDatabaseProtocolGuid      AND gEfiHiiConfigRoutingProtocolGuid) AND (gEfiHiiStringProtocolGuid        AND gEfiHiiDatabaseProtocolGuid      AND gEfiHiiConfigRoutingProtocolGuid) AND (TRUE) AND () AND (gEfiVariableArchProtocolGuid AND gEfiVariableWriteArchProtocolGuid) AND (gEfiVariableArchProtocolGuid) AND (gEfiBdsArchProtocolGuid AND gEfiCpuArchProtocolGuid AND gEfiMetronomeArchProtocolGuid AND gEfiMonotonicCounterArchProtocolGuid AND gEfiRealTimeClockArchProtocolGuid AND gEfiResetArchProtocolGuid AND gEfiRuntimeArchProtocolGuid AND gEfiSecurityArchProtocolGuid AND gEfiTimerArchProtocolGuid AND gEfiVariableWriteArchProtocolGuid AND gEfiVariableArchProtocolGuid AND gEfiWatchdogTimerArchProtocolGuid) AND (gEfiVariableArchProtocolGuid AND gEfiVariableWriteArchProtocolGuid) AND (TRUE) AND (gEfiVariableArchProtocolGuid AND gEfiVariableWriteArchProtocolGuid)
+
+
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[BuildOptions.X64]
+## @AsBuilt
+##   MSFT:RELEASE_VS2015_X64_CC_FLAGS = -DEFIx64 -DEFIX64 /nologo /c /WX /GS- /Gs32768 /Gy /D UNICODE /GL /FIAutoGen.h /EHs-c- /GR- /GF -D PI_SPECIFICATION_VERSION=0x1003C -D EFI_SPECIFICATION_VERSION=0x20046 /O1ib2  /W3 /wd4091 /wd4311 /wd4312 /wd4819 -DMDEPKG_NDEBUG  /Gw /wd4189 -D OEM_HDA_VERB_TABLE_INSTALL -D OEM_SSID_POLICY_UPDATE_FLAG -D COLD_RESET_WITH_POWER_CYCLE $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D EFI_S3_RESUME -D AMT_SUPPORT -D AMI_CRB_I2C_IO_EXPANDER_SUPPORT_FLAG -D OC_SUPPORT -D AMI_DEBUG_INTERFACE_PARAMETER=0x82 -D ENHANCE_PEI_VARIABLE_FLAG -D AMI_MULTIPLE_VBT_SUPPORT_FLAG -D SG_SUPPORT -D AMI_KEYCODE_SUPPORT -DOPENSSL_NO_TLS1_1 -DOPENSSL_NO_TLS1 -DOPENSSL_NO_TLS1_METHOD -DOPENSSL_NO_TLS1_1_METHOD -DOPENSSL_NO_CHACHA -DOPENSSL_NO_POLY1305 -D__STDC_NO_ATOMICS__
+##   MSFT:RELEASE_VS2015_X64_MAKE_FLAGS = /nologo
+##   MSFT:RELEASE_VS2015_X64_ASLDLINK_FLAGS = /nologo /NODEFAULTLIB /ENTRY:ReferenceAcpiTable /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER
+##   MSFT:RELEASE_VS2015_X64_VFRPP_FLAGS = /nologo /E /TC /DVFRCOMPILE /FI$(MODULE_NAME)StrDefs.h -D PI_SPECIFICATION_VERSION=0x1003C -D EFI_SPECIFICATION_VERSION=0x20046 /O1ib2  /W3 /wd4091 /wd4311 /wd4312 /wd4819 -DMDEPKG_NDEBUG  $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D ACPI_DEBUG_FLAG
+##   MSFT:RELEASE_VS2015_X64_NASM_FLAGS = -Ox -f win64
+##   MSFT:RELEASE_VS2015_X64_OPTROM_FLAGS = -e
+##   MSFT:RELEASE_VS2015_X64_VFR_FLAGS = -n
+##   MSFT:RELEASE_VS2015_X64_ASM_FLAGS = /nologo /c /WX /W3 /Cx /Zd $(DSC_SIPKG_FEATURE_BUILD_OPTIONS)
+##   MSFT:RELEASE_VS2015_X64_CBINDLINK_FLAGS = /nologo /NODEFAULTLIB /NOENTRY /DLL /ALIGN:16 /IGNORE:4108
+##   MSFT:RELEASE_VS2015_X64_NASMB_FLAGS = -f bin
+##   MSFT:RELEASE_VS2015_X64_ASL_FLAGS = 
+##   MSFT:RELEASE_VS2015_X64_PP_FLAGS = /nologo /E /TC /FIAutoGen.h $(DSC_SIPKG_FEATURE_BUILD_OPTIONS)
+##   MSFT:RELEASE_VS2015_X64_GENFW_FLAGS = 
+##   MSFT:RELEASE_VS2015_X64_CBINCC_FLAGS = /nologo /c /TC /Os /FIAutoGen.h
+##   MSFT:RELEASE_VS2015_X64_ASMLINK_FLAGS = option quiet format dos com
+##   MSFT:RELEASE_VS2015_X64_ASLCC_FLAGS = /nologo /c /TC /FIAutoGen.h /Dmain=ReferenceAcpiTable $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D EFI_S3_RESUME
+##   MSFT:RELEASE_VS2015_X64_OBJCOPY_FLAGS = objcopy not needed for
+##   MSFT:RELEASE_VS2015_X64_SLINK_FLAGS = /LIB /nologo /LTCG
+##   MSFT:RELEASE_VS2015_X64_APP_FLAGS = /nologo /E /TC $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) $(EXTERNAL_CC_FLAGS)
+##   MSFT:RELEASE_VS2015_X64_ASLPP_FLAGS = /nologo /E /TC /FIAutoGen.h /FIc:\m90a2_2fa\Intel\ClientOneSiliconPkg\Include\Register\PchPcieRpRegs.h /FIc:\m90a2_2fa\Build\TokenAsl.h /FIc:\m90a2_2fa\Intel\RocketLakeBoardPkg\Include\PlatformBoardId.h /FIc:\m90a2_2fa\MdePkg\Include\Base.h /D SIO_PTS=\_SB.PC00.LPCB.SIO1.SIOS /D SIO_WAK=\_SB.PC00.LPCB.SIO1.SIOW $(DSC_SIPKG_FEATURE_BUILD_OPTIONS) -D EFI_S3_RESUME
+##   MSFT:RELEASE_VS2015_X64_SYMRENAME_FLAGS = Symbol renaming not needed for
+##   MSFT:RELEASE_VS2015_X64_BUILD_FLAGS = -s - s
+##   MSFT:RELEASE_VS2015_X64_DLINK_FLAGS = /Machine:AMD64 /NOLOGO /NODEFAULTLIB /IGNORE:4001 /OPT:REF /OPT:ICF=10 /MAP /ALIGN:32 /SECTION:.xdata,D /SECTION:.pdata,D /LTCG /DLL /ENTRY:$(IMAGE_ENTRY_POINT) /SUBSYSTEM:EFI_BOOT_SERVICE_DRIVER /SAFESEH:NO /BASE:0 /DRIVER /MERGE:.rdata=.data /IGNORE:4254

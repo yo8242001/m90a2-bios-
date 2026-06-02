@@ -1,0 +1,477 @@
+TOKEN
+    Name  = "Common_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Common Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseCacheAsRamLib"
+    File  = "BaseCacheAsRamLib/BaseCacheAsRamLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"     
+End
+
+LibraryMapping
+    Class  = "CacheAsRamLib"
+    Instance  = "ClientOneSiliconPkg.BaseCacheAsRamLib"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1" 
+End
+
+INFComponent
+    Name  = "BasePciExpressMultiSegLib"
+    File  = "BasePciExpressMultiSegLib/BasePciExpressMultiSegLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PciExpressLib"
+    Instance  = "ClientOneSiliconPkg.BasePciExpressMultiSegLib"
+End
+
+INFComponent
+    Name  = "BasePciSegmentMultiSegLibPci"
+    File  = "BasePciSegmentMultiSegLibPci/BasePciSegmentMultiSegLibPci.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PciSegmentLib"
+    Instance  = "ClientOneSiliconPkg.BasePciSegmentMultiSegLibPci"
+End
+
+TOKEN
+    Name  = "====== Based on RC DSC to disable PciExpressLib of MdePkg >>> START"
+    TokenType = Expression
+End
+
+LibraryMapping
+    Class  = "PciExpressLib"
+    Instance  = "MdePkg.DxeRuntimePciExpressLib"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+    Disable = Yes
+End
+
+LibraryMapping
+    Class  = "PciExpressLib"
+    Instance  = "MdePkg.SmmPciExpressLib"
+    ModuleTypes  = "DXE_SMM_DRIVER SMM_CORE"
+    Disable = Yes
+    Token = "SMM_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "====== Based on RC DSC to disable PciExpressLib of MdePkg <<< END"
+    TokenType = Expression
+End
+
+INFComponent
+    Name  = "BasePostCodeLibPort80TraceHub"
+    File  = "BasePostCodeLibPort80TraceHub/BasePostCodeLibPort80TraceHub.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PostCodeLib"
+    Instance  = "ClientOneSiliconPkg.BasePostCodeLibPort80TraceHub"
+End
+
+INFComponent
+    Name  = "BasePostCodeToScratchPadLibNull"
+    File  = "BasePostCodeToScratchPadLibNull/BasePostCodeToScratchPadLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PostCodeToScratchPadLib"
+    Instance  = "ClientOneSiliconPkg.BasePostCodeToScratchPadLibNull"
+End
+
+INFComponent
+    Name  = "BasePreSiliconEnvDetectLib"
+    File  = "BasePreSiliconEnvDetectLib/BasePreSiliconEnvDetectLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PreSiliconEnvDetectLib"
+    Instance  = "ClientOneSiliconPkg.BasePreSiliconEnvDetectLib"
+End
+
+INFComponent
+    Name  = "BaseSiConfigBlockLib"
+    File  = "BaseSiConfigBlockLib/BaseSiConfigBlockLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiConfigBlockLib"
+    Instance  = "ClientOneSiliconPkg.BaseSiConfigBlockLib"
+End
+
+INFComponent
+    Name  = "DxeAslUpdateLib"
+    File  = "DxeAslUpdateLib/DxeAslUpdateLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "AslUpdateLib"
+    Instance  = "ClientOneSiliconPkg.DxeAslUpdateLib"
+End
+
+INFComponent
+    Name  = "DxeAslUpdateLibNull"
+    File  = "DxeAslUpdateLibNull/DxeAslUpdateLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+#LibraryMapping
+#    Class  = "AslUpdateLib"
+#    Instance  = "ClientOneSiliconPkg.DxeAslUpdateLibNull"
+#End
+
+INFComponent
+    Name  = "DxeSiFviLib"
+    File  = "DxeSiFviLib/DxeSiFviLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiFviLib"
+    Instance  = "ClientOneSiliconPkg.DxeSiFviLib"
+End
+
+INFComponent
+    Name  = "DxeSmbiosProcessorLib"
+    File  = "DxeSmbiosProcessorLib/DxeSmbiosProcessorLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_SMBIOS_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "DxeSmbiosProcessorLib"
+    Instance  = "ClientOneSiliconPkg.DxeSmbiosProcessorLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "PCD_SMBIOS_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "DxeSmbiosProcessorLibNull"
+    File  = "DxeSmbiosProcessorLibNull/DxeSmbiosProcessorLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_SMBIOS_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "DxeSmbiosProcessorLib"
+    Instance  = "ClientOneSiliconPkg.DxeSmbiosProcessorLibNull"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "PCD_SMBIOS_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiDxeFspErrorInfoLib"
+    File  = "FspErrorInfoLib/PeiDxeFspErrorInfoLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FspErrorInfoLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeFspErrorInfoLib"
+End
+
+INFComponent
+    Name  = "FspPciExpressMultiSegLib"
+    File  = "FspPciExpressMultiSegLib/FspPciExpressMultiSegLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PciExpressLib"
+    Instance  = "ClientOneSiliconPkg.FspPciExpressMultiSegLib"
+    Arch  = "X64
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "DxeSmmBootMediaLib"
+    File  = "PeiDxeSmmBootMediaLib/DxeSmmBootMediaLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "BootMediaLib"
+    Instance  = "ClientOneSiliconPkg.DxeSmmBootMediaLib"
+End
+
+INFComponent
+    Name  = "PeiBootMediaLib"
+    File  = "PeiDxeSmmBootMediaLib/PeiBootMediaLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "BootMediaLib"
+    Instance  = "ClientOneSiliconPkg.PeiBootMediaLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmMmPciLib"
+    File  = "PeiDxeSmmMmPciLib/PeiDxeSmmMmPciLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmMmPciLib"
+End
+
+INFComponent
+    Name  = "PeiStallPpiLib"
+    File  = "PeiInstallStallPpiLib/PeiStallPpiLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "StallPpiLib"
+    Instance  = "ClientOneSiliconPkg.PeiStallPpiLib"
+End
+
+INFComponent
+  Name  = "PeiProcessorTraceMemoryAllocationLib"
+  File  = "PeiProcessorTraceMemoryAllocationLib/PeiProcessorTraceMemoryAllocationLib.inf"
+  Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+  Class  = "ProcessorTraceMemoryAllocationLib"
+  Instance  = "ClientOneSiliconPkg.PeiProcessorTraceMemoryAllocationLib"
+  Arch  = "IA32"
+End
+
+INFComponent
+    Name  = "PeiSiPolicyLib"
+    File  = "PeiSiPolicyLib/PeiSiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSiPolicyLib"
+End
+
+INFComponent
+    Name  = "SecGetFsptApiParameterLib"
+    File  = "SecGetFsptApiParameterLib/SecGetFsptApiParameterLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SecGetFsptApiParameterLib"
+    Instance  = "ClientOneSiliconPkg.SecGetFsptApiParameterLib"
+    ModuleTypes  = "SEC"
+End
+
+INFComponent
+    Name  = "PeiReadyToInstallMpLib"
+    File  = "PeiReadyToInstallMpLib/PeiReadyToInstallMpLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.PeiReadyToInstallMpLib"
+    Override  = "UefiCpuPkg.CpuMpPei"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.PeiReadyToInstallMpLib"
+    Override  = "UefiCpuPkg.CpuMpPei"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiPostMemSiliconPolicyInitLibDependency"
+    File  = "PeiSiliconPolicyInitLibDependency/PeiPostMemSiliconPolicyInitLibDependency.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.PeiPostMemSiliconPolicyInitLibDependency"
+    Override  = "IntelFsp2Pkg.FspNotifyPhasePeim"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SiMtrrLib"
+    File  = "SiMtrrLib/SiMtrrLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiMtrrLib"
+    Instance  = "ClientOneSiliconPkg.SiMtrrLib"
+End
+
+INFComponent
+    Name  = "PlatformSecLib"
+    File  = "PlatformSecLib/PlatformSecLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PlatformSecLib"
+    Instance  = "ClientOneSiliconPkg.PlatformSecLib"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "FspMPlatformSecLib"
+    File  = "PlatformSecLib/FspMPlatformSecLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FspSecPlatformLib"
+    Instance  = "ClientOneSiliconPkg.FspMPlatformSecLib"
+    Override  = "IntelFsp2Pkg.FspSecCoreM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FspSPlatformSecLib"
+    File  = "PlatformSecLib/FspSPlatformSecLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FspSecPlatformLib"
+    Instance  = "ClientOneSiliconPkg.FspSPlatformSecLib"
+    Override  = "IntelFsp2Pkg.Fsp22SecCoreS"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FspTPlatformSecLib"
+    File  = "PlatformSecLib/FspTPlatformSecLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FspSecPlatformLib"
+    Instance  = "ClientOneSiliconPkg.FspTPlatformSecLib"
+    Override  = "IntelFsp2Pkg.FspSecCoreT"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SecPlatformLib"
+    Instance  = "ClientOneSiliconPkg.FspTPlatformSecLib"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "TraceHubDebugLibNull"
+    File  = "TraceHubDebugLibNull/TraceHubDebugLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "TraceHubDebugLib"
+    Instance  = "ClientOneSiliconPkg.TraceHubDebugLibNull"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "BaseTraceHubDebugLibSvenTx"
+    File  = "TraceHubDebugLibSvenTx/BaseTraceHubDebugLibSvenTx.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "TraceHubDebugLib"
+    Instance  = "ClientOneSiliconPkg.BaseTraceHubDebugLibSvenTx"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiTraceHubDebugLibSvenTx"
+    File  = "TraceHubDebugLibSvenTx/PeiTraceHubDebugLibSvenTx.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "TraceHubDebugLib"
+    Instance  = "ClientOneSiliconPkg.PeiTraceHubDebugLibSvenTx"
+    ModuleTypes  = "PEIM"
+    Token = "FSP_WRAPPER_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "DxeTraceHubDebugLibSvenTx"
+    File  = "TraceHubDebugLibSvenTx/DxeTraceHubDebugLibSvenTx.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "TraceHubDebugLib"
+    Instance  = "ClientOneSiliconPkg.DxeTraceHubDebugLibSvenTx"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "TraceHubHookLibNull"
+    File  = "TraceHubHookLibNull/TraceHubHookLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "TraceHubHookLib"
+    Instance  = "ClientOneSiliconPkg.TraceHubHookLibNull"
+    Token = "TRACE_HUB_STATUS_CODE_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdTraceHubDebugLibMaster"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "0x48"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdTraceHubDebugLibChannel"
+    GuidSpace  = "gSiPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "0xE"
+    TargetDSC = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "AmiSecSettings.h"
+    Path  = "Build"
+    File  = "AmiSecSettings.h"
+    Template  = "AmiSecSettings.txt"
+End

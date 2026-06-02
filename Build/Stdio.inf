@@ -1,0 +1,169 @@
+#//*************************************************************************
+#//*************************************************************************
+#//**                                                                     **
+#//**        (C)Copyright 1985-2015, American Megatrends, Inc.            **
+#//**                                                                     **
+#//**                       All Rights Reserved.                          **
+#//**                                                                     **
+#//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#//**                                                                     **
+#//**                       Phone: (770)-246-8600                         **
+#//**                                                                     **
+#//*************************************************************************
+#//*************************************************************************
+## @file
+#  Standard C library: Implementation for <stdio.h>.
+#
+#  Copyright (c) 2010, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php.
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LibStdio
+  FILE_GUID                      = 7d2bd134-500d-4f42-aee2-26accfb6cb1d
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = LibStdio
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF
+#
+
+[Sources]
+ ../StdLib/LibC/Stdio/clrerr.c            #
+ ../StdLib/LibC/Stdio/fclose.c            #
+ ../StdLib/LibC/Stdio/fdopen.c            #
+ ../StdLib/LibC/Stdio/feof.c              #
+ ../StdLib/LibC/Stdio/ferror.c            #
+ ../StdLib/LibC/Stdio/fflush.c            #
+ ../StdLib/LibC/Stdio/fgetc.c             #
+ ../StdLib/LibC/Stdio/fgetln.c            #
+ ../StdLib/LibC/Stdio/fgetpos.c           #
+ ../StdLib/LibC/Stdio/fgets.c             #
+ ../StdLib/LibC/Stdio/fopen.c             #
+ ../StdLib/LibC/Stdio/fprintf.c           #
+ ../StdLib/LibC/Stdio/fputc.c             #
+ ../StdLib/LibC/Stdio/fputs.c             #
+ ../StdLib/LibC/Stdio/fread.c             #
+ ../StdLib/LibC/Stdio/freopen.c           #
+ ../StdLib/LibC/Stdio/fscanf.c            #
+ ../StdLib/LibC/Stdio/fseek.c             #
+ ../StdLib/LibC/Stdio/fsetpos.c           #
+ ../StdLib/LibC/Stdio/ftell.c             #
+ ../StdLib/LibC/Stdio/fwrite.c            #
+ ../StdLib/LibC/Stdio/getc.c              #
+ ../StdLib/LibC/Stdio/getchar.c           #
+ ../StdLib/LibC/Stdio/gets.c              #
+ ../StdLib/LibC/Stdio/perror.c            #
+ ../StdLib/LibC/Stdio/printf.c            #
+ ../StdLib/LibC/Stdio/putc.c              #
+ ../StdLib/LibC/Stdio/putchar.c           #
+ ../StdLib/LibC/Stdio/puts.c              #
+ ../StdLib/LibC/Stdio/remove.c            #
+ ../StdLib/LibC/Stdio/rewind.c            #
+ ../StdLib/LibC/Stdio/scanf.c             #
+ ../StdLib/LibC/Stdio/setbuf.c            #
+ ../StdLib/LibC/Stdio/setvbuf.c           #
+ ../StdLib/LibC/Stdio/sprintf.c           #
+ ../StdLib/LibC/Stdio/sscanf.c            #
+ ../StdLib/LibC/Stdio/tempnam.c           #
+ ../StdLib/LibC/Stdio/tmpfile.c           #
+ ../StdLib/LibC/Stdio/tmpnam.c            #
+ ../StdLib/LibC/Stdio/ungetc.c            #
+ ../StdLib/LibC/Stdio/vfprintf.c          #
+ ../StdLib/LibC/Stdio/vfwprintf.c         #
+ ../StdLib/LibC/Stdio/vprintf.c           #
+ ../StdLib/LibC/Stdio/vsprintf.c          #
+
+ ../StdLib/LibC/Stdio/snprintf.c
+ ../StdLib/LibC/Stdio/vsnprintf.c
+ ../StdLib/LibC/Stdio/fparseln.c
+
+  # Wide character functions
+ ../StdLib/LibC/Stdio/fgetwc.c            #
+ ../StdLib/LibC/Stdio/fgetws.c            #
+ ../StdLib/LibC/Stdio/fputwc.c            #
+ ../StdLib/LibC/Stdio/fputws.c            #
+ ../StdLib/LibC/Stdio/fwide.c             #
+ ../StdLib/LibC/Stdio/fwprintf.c          #
+ ../StdLib/LibC/Stdio/fwscanf.c           #
+ ../StdLib/LibC/Stdio/getwc.c             #
+ ../StdLib/LibC/Stdio/getwchar.c          #
+ ../StdLib/LibC/Stdio/putwc.c             #
+ ../StdLib/LibC/Stdio/putwchar.c          #
+ ../StdLib/LibC/Stdio/swprintf.c          #
+ ../StdLib/LibC/Stdio/swscanf.c           #
+ ../StdLib/LibC/Stdio/ungetwc.c           #
+ ../StdLib/LibC/Stdio/vfwscanf.c          #
+ ../StdLib/LibC/Stdio/vswprintf.c         #
+ ../StdLib/LibC/Stdio/vswscanf.c          #
+ ../StdLib/LibC/Stdio/vwprintf.c          #
+ ../StdLib/LibC/Stdio/vwscanf.c           #
+ ../StdLib/LibC/Stdio/wprintf.c           #
+ ../StdLib/LibC/Stdio/wscanf.c            #
+
+
+  # Files internal to the implementation
+ ../StdLib/LibC/Stdio/fgetstr.c           #
+ ../StdLib/LibC/Stdio/findfp.c            #
+ ../StdLib/LibC/Stdio/flags.c             #
+ ../StdLib/LibC/Stdio/fseeko.c            #
+ ../StdLib/LibC/Stdio/ftello.c            #
+ ../StdLib/LibC/Stdio/fvwrite.c           #
+ ../StdLib/LibC/Stdio/fwalk.c             #
+ ../StdLib/LibC/Stdio/gettemp.c           #
+ ../StdLib/LibC/Stdio/makebuf.c           #
+ ../StdLib/LibC/Stdio/mkstemp.c           #
+ ../StdLib/LibC/Stdio/mktemp.c            #
+ ../StdLib/LibC/Stdio/refill.c            #
+ ../StdLib/LibC/Stdio/rget.c              #
+ ../StdLib/LibC/Stdio/snprintf.c          #
+ ../StdLib/LibC/Stdio/stdio.c             #
+ ../StdLib/LibC/Stdio/vfscanf.c           #
+ ../StdLib/LibC/Stdio/wbuf.c              #
+ ../StdLib/LibC/Stdio/wsetup.c            #
+
+
+[Packages]
+  StdLib/StdLib.dec
+  StdLibPrivateInternalFiles/DoNotUse.dec
+  MdePkg/MdePkg.dec
+  ShellPkg/ShellPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec	# AMI PORTING
+
+[LibraryClasses]
+  LibC
+  LibCType
+  LibGdtoa
+  LibLocale
+  LibStdLib
+  LibString
+  LibTime
+  LibUefi
+  LibWchar
+  AMIFileXRef		# AMI PORTING
+
+################################################################
+#
+# The Build Options, below, are only used when building the C library.
+# DO NOT use them when building your application!
+# Nasty things could happen if you do.
+#
+[BuildOptions]
+#!!!AMI PORTING BEGINS!!!
+  MSFT:*_*_*_CC_FLAGS   = /DMINI_LIB_SUPPORT=1
+  GCC:*_*_*_CC_FLAGS    = -fno-builtin -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -Wno-format -DMINI_LIB_SUPPORT=1 # AMI PORTING
+  GCC:*_*_AARCH64_CC_FLAGS = -D NO_FLOATING_POINT=1 -fno-builtin -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast -Wno-format#!!!AMI PORTING!!!
+#!!!AMI PORTING ENDS!!!
+
+ #[Protocols]
+ #gEfiFirmwareVolume2ProtocolGuid

@@ -1,0 +1,1 @@
+AFUDOSLV.EXE /aOA2.BIN /cmd:{Oa2} /oemsmi:e1

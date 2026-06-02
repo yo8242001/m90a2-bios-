@@ -1,0 +1,93 @@
+TOKEN
+    Name  = "MinPlatform_Test_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for MinPlatform Test Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "TestPointCheckLibNull"
+    File  = "TestPointCheckLibNull/TestPointCheckLibNull.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "TestPointCheckLib"
+    Instance  = "MinPlatformPkg.TestPointCheckLibNull"
+End
+
+# INFComponent
+#     Name  = "DxeTestPointCheckLib"
+#     File  = "TestPointCheckLib/DxeTestPointCheckLib.inf"
+#     Package  = "MinPlatformPkg"
+# End
+
+# LibraryMapping
+#     Class  = "TestPointCheckLib"
+#     Instance  = "MinPlatformPkg.DxeTestPointCheckLib"
+#     ModuleTypes  = "DXE_DRIVER"
+#     Token = "DEBUG_MODE" "=" "1"
+# End
+
+# INFComponent
+#     Name  = "PeiTestPointCheckLib"
+#     File  = "TestPointCheckLib/PeiTestPointCheckLib.inf"
+#     Package  = "MinPlatformPkg"
+# End
+
+# LibraryMapping
+#     Class  = "TestPointCheckLib"
+#     Instance  = "MinPlatformPkg.PeiTestPointCheckLib"
+#     ModuleTypes  = "PEIM"
+#     Token = "DEBUG_MODE" "=" "1"
+# End
+
+# INFComponent
+#     Name  = "SmmTestPointCheckLib"
+#     File  = "TestPointCheckLib/SmmTestPointCheckLib.inf"
+#     Package  = "MinPlatformPkg"
+# End
+
+# LibraryMapping
+#     Class  = "TestPointCheckLib"
+#     Instance  = "MinPlatformPkg.SmmTestPointCheckLib"
+#     ModuleTypes  = "DXE_SMM_DRIVER"
+#     Token = "DEBUG_MODE" "=" "1"
+# End
+
+INFComponent
+    Name  = "DxeTestPointLib"
+    File  = "TestPointLib/DxeTestPointLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "TestPointLib"
+    Instance  = "MinPlatformPkg.DxeTestPointLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiTestPointLib"
+    File  = "TestPointLib/PeiTestPointLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "TestPointLib"
+    Instance  = "MinPlatformPkg.PeiTestPointLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "SmmTestPointLib"
+    File  = "TestPointLib/SmmTestPointLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "TestPointLib"
+    Instance  = "MinPlatformPkg.SmmTestPointLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End

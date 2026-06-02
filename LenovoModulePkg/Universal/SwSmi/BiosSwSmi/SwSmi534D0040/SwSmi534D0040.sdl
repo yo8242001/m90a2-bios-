@@ -1,0 +1,124 @@
+TOKEN
+	Name  = "SWSMI_534D0040_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable SwSmi534D0040 support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "SWSMI_534D0040_DIR"
+    Help  = "AMI BiosSwSmi SwSmi534D0040 files source directory"
+End
+
+MODULE
+    Help  = "Includes SwSmi534D0040.mak into project"
+    Path  = "$(SWSMI_534D0040_DIR)"
+    File  = "SwSmi534D0040.mak"
+End
+
+OUTPUTREGISTER
+    Name  = "SWSMI_534D0040_ELINKS_H"
+    Path  = "Build"
+    File  = "SwSmi534D0040Elinks.h"
+    Template  = "SwSmi534D0040ElinkTempl.txt"
+End
+
+ELINK
+    Name  = "SWSMI_534D0040_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D0040_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D0040_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D0040_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "SWSMI_534D0040_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(NVRAM_DIR)/NVRAM.h"
+    Parent  = "SWSMI_534D0040_SOURCES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "$(NVRAM_DIR)/NvramRead.c"
+    Parent  = "SWSMI_534D0040_SOURCES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLemPasswordSmmStoreProtocolGuid"
+    Parent  = "SWSMI_534D0040_PROTOCOLS"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "SwSmi534D0040"
+    File  = "../../../../../Build/SwSmi534D0040.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "BeforeSrToolF9LoadDefaultList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AfterSrToolF9LoadDefaultList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "AmiBufferValidationLib"
+    Parent  = "SWSMI_534D0040_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "OEMEMLib"
+    Parent  = "SWSMI_534D0040_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code >>++
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "SWSMI_534D0040_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RocketLakeBoardPkg/BoardPkg.dec"
+    Parent  = "SWSMI_534D0040_PACKAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CpuPlatformLib"
+    Parent  = "SWSMI_534D0040_LIBRARIES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gCpuSetupVariableGuid"
+    Parent  = "SWSMI_534D0040_GUIDS"
+    InvokeOrder = AfterParent
+End
+##EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code <<++

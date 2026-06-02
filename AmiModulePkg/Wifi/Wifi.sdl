@@ -1,0 +1,236 @@
+TOKEN
+    Name      = "WIFI_SUPPORT"
+    Value     = "1"
+    Help      = "Main switch to enable Wifi support in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+    TargetMAK = Yes
+    Master    = Yes
+End
+
+TOKEN
+    Name      = "WIFI_AUTO_CNCT_MISC_LIB_SUPPORT"
+    Value     = "0"
+    Help      = "Main switch to enable WifiAutoCnctMiscLib support in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+End
+
+TOKEN
+    Name      = "WIFI_CFG_RW_LIB_OVERRIDE"
+    Value     = "0"
+    Help      = "Enable override of WifiCfgRwLib."
+    TokenType = Boolean
+    TargetH   = Yes
+End
+
+TOKEN
+    Name      = "WIFI_AUTO_CNCT_MISC_LIB_OVERRIDE"
+    Value     = "0"
+    Help      = "Enable override of WifiAutoCnctMiscLib."
+    TokenType = Boolean
+    TargetH   = Yes
+End
+
+PATH
+    Name = "WIFI_MODULE_DIR"
+End
+
+ELINK
+    Name        = "ADDITIONAL_WIFI_LIBRARY"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name        = "WifiAutoCnctMiscLib"
+    Parent      = "ADDITIONAL_WIFI_LIBRARY"
+    InvokeOrder = AfterParent
+    Token       = "WIFI_AUTO_CNCT_MISC_LIB_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name        = "DxeWifiManager"
+    File        = "DxeWifiManager.inf"
+    Package     = "AmiModulePkg"
+    ModuleTypes = "UEFI_DRIVER"
+    PreProcess  = Yes
+End
+
+INFComponent
+    Name     = "DxeWifiMiscLib"
+    File     = "DxeWifiMiscLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+INFComponent
+    Name     = "DxeWifiCfgRwLib"
+    File     = "DxeWifiCfgRwLib.inf"
+    Package  = "AmiModulePkg"
+    Token    = "WIFI_CFG_RW_LIB_OVERRIDE" "=" "0"
+End
+
+INFComponent
+    Name     = "SmmWifiCfgRwLib"
+    File     = "SmmWifiCfgRwLib.inf"
+    Package  = "AmiModulePkg"
+    Token    = "WIFI_CFG_RW_LIB_OVERRIDE" "=" "0"
+    Token    = "WIFI_HIGH_PRIORITY_AP_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name     = "DxeWifiAutoCnctMiscLib"
+    File     = "DxeWifiAutoCnctMiscLib.inf"
+    Package  = "AmiModulePkg"
+    Token    = "WIFI_AUTO_CNCT_MISC_LIB_SUPPORT" "=" "1"
+    Token    = "WIFI_AUTO_CNCT_MISC_LIB_OVERRIDE" "=" "0"
+End
+
+INFComponent
+    Name         = "SmmWifiToolDriver"
+    File         = "SmmWifiToolDriver.inf"
+    Package      = "AmiModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token        = "WIFI_HIGH_PRIORITY_AP_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class       = "WifiMiscLib"
+    Instance    = "AmiModulePkg.DxeWifiMiscLib"
+    ModuleTypes = "DXE_DRIVER UEFI_DRIVER"
+End
+
+LibraryMapping
+    Class       = "WifiCfgRwLib"
+    Instance    = "AmiModulePkg.DxeWifiCfgRwLib"
+    ModuleTypes = "DXE_DRIVER UEFI_DRIVER"
+    Token       = "WIFI_CFG_RW_LIB_OVERRIDE" "=" "0"
+End
+
+LibraryMapping
+    Class       = "WifiCfgRwLib"
+    Instance    = "AmiModulePkg.SmmWifiCfgRwLib"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+    Token       = "WIFI_CFG_RW_LIB_OVERRIDE" "=" "0"
+    Token       = "WIFI_HIGH_PRIORITY_AP_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class       = "WifiAutoCnctMiscLib"
+    Instance    = "AmiModulePkg.DxeWifiAutoCnctMiscLib"
+    ModuleTypes = "DXE_DRIVER UEFI_DRIVER"
+    Token       = "WIFI_AUTO_CNCT_MISC_LIB_SUPPORT" "=" "1"
+    Token       = "WIFI_AUTO_CNCT_MISC_LIB_OVERRIDE" "=" "0"
+End
+
+TOKEN
+    Name      = "WIFI_DEBUG_MESSAGES"
+    Value     = "0"
+    Help      = "Show debug messages"
+    TokenType = Boolean
+    Token     = "DEBUG_CODE" "=" "1"
+    TargetH   = Yes
+End
+
+PcdMapping
+    Name      = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType   = "PcdsFixedAtBuild"
+    Value     = "0"
+    Override  = "AmiModulePkg.DxeWifiManager"
+    Offset    = 00h
+    Length    = 00h
+    Help      = "Disables all debug messages based on WIFI_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token     = "WIFI_DEBUG_MESSAGES" "=" "0"
+End
+
+PcdMapping
+    Name      = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType   = "PcdsFixedAtBuild"
+    Value     = "0"
+    Override  = "AmiModulePkg.DxeWifiCfgRwLib"
+    Offset    = 00h
+    Length    = 00h
+    Help      = "Disables all debug messages based on WIFI_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token     = "WIFI_DEBUG_MESSAGES" "=" "0"
+    Token     = "WIFI_CFG_RW_LIB_OVERRIDE" "=" "0"
+End
+
+PcdMapping
+    Name      = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace = "gEfiMdePkgTokenSpaceGuid"
+    PcdType   = "PcdsFixedAtBuild"
+    Value     = "0"
+    Override  = "AmiModulePkg.DxeWifiAutoCnctMiscLib"
+    Offset    = 00h
+    Length    = 00h
+    Help      = "Disables all debug messages based on WIFI_DEBUG_MESSAGES token value"
+    TargetDSC = Yes
+    Token     = "WIFI_DEBUG_MESSAGES" "=" "0"
+    Token     = "WIFI_AUTO_CNCT_MISC_LIB_SUPPORT" "=" "1"
+    Token     = "WIFI_AUTO_CNCT_MISC_LIB_OVERRIDE" "=" "0"
+End
+
+TOKEN
+    Name      = "WIFI_HIGH_PRIORITY_AP_SUPPORT"
+    Value     = "0"
+    Help      = "Main switch to enable use high priority APs in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+End
+
+TOKEN
+    Name      = "WIFI_AUTO_CONNECT_DEFAULT_VALUE"
+    Value     = "1"
+    Help      = "Controls default value of automatic connection support"
+    TokenType = Boolean
+    TargetH   = Yes
+    Range     = "0 - Do not auto connect, 1 - Enable auto connect"
+End
+
+TOKEN
+    Name      = "WIFI_REMEMBER_LAST_CONNECTION"
+    Value     = "0"
+    Help      = "Always remember the last connection for next launch."
+    TokenType = Boolean
+    TargetH   = Yes
+    Range     = "0 - Disable this configuration, 1 - Remember the last connection"
+End
+
+TOKEN
+    Name      = "WIFI_RECONNECT_TO_SPECIFIED_CONNECTION"
+    Value     = "0"
+    Help      = "Reconnect to the user specified AP when the automatic connection fails"
+    TokenType = Boolean
+    TargetH   = Yes
+    Range     = "0 - Do not reconnect, 1 - Guide the user to reconnect"
+End
+
+TOKEN
+    Name      = "WIFI_NETWORK_STACK_CHECK"
+    Value     = "1"
+    Help      = "Main switch to enable Wifi checking if NetworkStack is enabled support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH   = Yes
+End
+
+TOKEN
+    Name      = "WIFI_RETRY_MAXIMUM_DEFAULT_VALUE"
+    Value     = "1"
+    Help      = "Controls default value of maximum number of times for reconnection"
+    TokenType = Integer
+    TargetH   = Yes
+    Range     = "0 - 30"
+End
+
+TOKEN
+    Name      = "WIFI_CONNECT_TIMEOUT_DEFAULT_VALUE"
+    Value     = "30"
+    Help      = "Controls default value of timeout for connection"
+    TokenType = Integer
+    TargetH   = Yes
+    Range     = "5 - 100"
+End

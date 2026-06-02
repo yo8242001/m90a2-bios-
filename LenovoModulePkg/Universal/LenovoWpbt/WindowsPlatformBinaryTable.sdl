@@ -1,0 +1,46 @@
+TOKEN
+    Name  = "LENOVO_WPBT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WPBT table support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+ELINK
+    Name  = "PE32_BINARY_GUID_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "TYPE1_COMMAND_LINE_ARGUMENTS_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "WpbtDxe"
+    File  = "WpbtDxe.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "WpbtInitialEntry,"
+    Parent  = "LEMAllDriversConnectedEventHookList"
+    Priority = 9
+    InvokeOrder = AfterParent
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.WpbtDxe"
+    Override  = "LenovoModulePkg.LEMAllDriversConnectedEventHook"
+End
+
+OUTPUTREGISTER
+    Name  = "WPBT_BINARY_ELINKS_H"
+    Path  = "Build"
+    File  = "UserModeApplicationBinary.h"
+    Template  = "UserModeApplicationBinaryLink.txt"
+End

@@ -1,0 +1,141 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Devices\Video.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Devices\Video.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Video.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              Devices - Video
+//**********************************************************************
+#include "Token.h"
+#ifdef CHIPSET_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+        form formid = AUTO_ID(VIDEO_SETUP_FORM_ID),
+            title     = STRING_TOKEN(VIDEO_SETUP);
+//-            SEPARATOR
+
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;  
+//EIP594833_1 [USI][Lenovo-AIO][M90a2]BIOS Item "Select Active Video" value layout has error. >>--
+//-            oneof varid     = SETUP_DATA.PrimaryDisplayOem,questionid = AUTO_ID(OEM_DEVICES_VGA_DISPALY_KEY),
+//-                    prompt      = STRING_TOKEN(VIDEO_MODE),
+//-                    help        = STRING_TOKEN(VIDEO_MODE_HELP),
+//-//EIP594833 [USI][Lenovo-AIO][M90a2]BIOS Item "Select Active Video" value layout has error. >>*
+//-                    option text = STRING_TOKEN(VIDEO_MODE_IGD), value = VALUE_VIDEO_MODE_IGD, flags =INTERACTIVE | RESET_REQUIRED;
+//-                    option text = STRING_TOKEN(VIDEO_MODE_IGD_PLUS_PEG), value = VALUE_VIDEO_MODE_PEG, flags = INTERACTIVE |RESET_REQUIRED;          
+//-//-                    option text = STRING_TOKEN(VIDEO_MODE_AUTO), value = VALUE_VIDEO_MODE_AUTO, flags = INTERACTIVE |RESET_REQUIRED | DEFAULT | MANUFACTURING;
+//-//EIP594833 [USI][Lenovo-AIO][M90a2]BIOS Item "Select Active Video" value layout has error. <<*
+//-            endoneof;
+//EIP594833_1 [USI][Lenovo-AIO][M90a2]BIOS Item "Select Active Video" value layout has error. <<--
+
+            suppressif NOT ideqval SETUP_DATA.PrimaryDisplayOem == VALUE_VIDEO_MODE_IGD ;
+    
+                oneof varid     = SA_SETUP.IgdDvmt50PreAlloc,questionid = AUTO_ID(OEM_IGD_DVMT_PRE_ALLOC_KEY),
+                        prompt      = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE),
+                        help        = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_HELP),
+                        option text = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_32MB), value = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_32MB, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING | INTERACTIVE;
+                        option text = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_64MB), value = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_64MB, flags = RESET_REQUIRED | INTERACTIVE;
+                        option text = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_128MB), value = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_128MB, flags = RESET_REQUIRED | INTERACTIVE;
+                        option text = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_256MB), value = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_256MB, flags = RESET_REQUIRED | INTERACTIVE;
+                        option text = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_512MB), value = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_512MB, flags = RESET_REQUIRED | INTERACTIVE;
+//                        option text = STRING_TOKEN(VIDEO_PRE_ALLOCATED_MEMORY_SIZE_1024MB), value = VALUE_VIDEO_PRE_ALLOCATED_MEMORY_SIZE_1024MB, flags = RESET_REQUIRED | INTERACTIVE; //EIP575668 [USI][Lenovo-AIO][M90a-2] Pre-Allocated Memory Size item value has error. 
+                endoneof;
+        
+                oneof varid     = SA_SETUP.IgdDvmt50TotalAlloc,questionid = AUTO_ID(OEM_IGD_DVMT_TOTAL_ALLOC_KEY),
+                        prompt      = STRING_TOKEN(VIDEO_TOTAL_GRAPHICS_MEMORY),
+                        help        = STRING_TOKEN(VIDEO_TOTAL_GRAPHICS_MEMORY_HELP),
+                        option text = STRING_TOKEN(VIDEO_TOTAL_GRAPHICS_MEMORY_128MB), value = VALUE_VIDEO_TOTAL_GRAPHICS_MEMORY_128MB, flags = RESET_REQUIRED | INTERACTIVE; // CN_20170920_JZ_EIP363582_Total Graphics Memory
+                        option text = STRING_TOKEN(VIDEO_TOTAL_GRAPHICS_MEMORY_256MB), value = VALUE_VIDEO_TOTAL_GRAPHICS_MEMORY_256MB, flags = RESET_REQUIRED | INTERACTIVE; // CN_20170920_JZ_EIP363582_Total Graphics Memory
+                        option text = STRING_TOKEN(VIDEO_TOTAL_GTAPHICS_MEMORY_MAX), value = VALUE_VIDEO_TOTAL_GTAPHICS_MEMORY_MAX, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING | INTERACTIVE;
+                endoneof;
+                
+                suppressif TRUE;	//EIP567545 Device Page Setup Layout ++
+                oneof varid     = SETUP_DATA.VideoMultiMonitor,
+                    prompt      = STRING_TOKEN(VIDEO_MULTI_MONITOR_SUPPORT),
+                    help        = STRING_TOKEN(VIDEO_MULTI_MONITOR_SUPPORT_HELP),
+                    option text = STRING_TOKEN(VIDEO_ENABLED), value = VALUE_VIDEO_MULTI_MONITOR_ON, flags = RESET_REQUIRED;
+                    option text = STRING_TOKEN(VIDEO_DISABLED), value = VALUE_VIDEO_MULTI_MONITOR_OFF, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                endoneof;
+                endif;			//EIP567545 Device Page Setup Layout ++
+    
+            endif ; 
+        endif; 
+        endform;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef CHIPSET_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

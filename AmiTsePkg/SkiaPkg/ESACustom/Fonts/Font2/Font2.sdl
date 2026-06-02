@@ -1,0 +1,67 @@
+TOKEN
+	Name  = "Font2_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling this module support in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	TOKEN = "CustomFonts_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "FONT2_GUID"
+	Value  = "{0x0eeab920, 0xcefa, 0x4e68, 0x8f, 0xe8, 0x89, 0x2a, 0x1d, 0x37, 0xee, 0xb6}"
+	Help  = "GUID used to identify Font data file"
+	TokenType = Expression
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "FONT2_FILE_NAME"
+	Value  = "DroidSansFallback.ttf"
+	Help  = "Specifies the font data file for Font2"
+	TokenType = Expression
+	TargetMAK = Yes
+	TargetFDF = Yes
+	TargetH = Yes
+	Token = "OPTIMIZED_FONT_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "FONT2_DIR"
+End
+
+ELINK
+	Name  = "FONT2_GUID,"
+	Parent  = "FONT_LIST_ORDER"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{FONT2_GUID, STRINGIZE(DroidSansFallback.ttf)},"
+	Parent  = "FONT_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(FONT2_DIR)$(PATH_SLASH)$(FONT2_FILE_NAME)"
+	Parent  = "CUSTOM_FONT_LIST"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "FONT2"
+	File  = "FONT2.inf"
+	Package  = "AmiTsePkg"
+	ModuleTypes  = "USER_DEFINED"
+	Token = "OPTIMIZED_FONT_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+	Name  = "FONT2Statement"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "AmiTsePkg/SkiaPkg/ESACustom/Fonts/Font2/FONT2Statement.txt"
+	Token = "OPTIMIZED_FONT_SUPPORT" "=" "1"
+End

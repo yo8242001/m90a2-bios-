@@ -1,0 +1,109 @@
+TOKEN
+    Name  = "TraceHub_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling TraceHub LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BasePchTraceHubLibNull"
+    File  = "BasePchTraceHubLibNull/BasePchTraceHubLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "DxeTraceHubInitLib"
+    File  = "DxeTraceHubInitLib/DxeTraceHubInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "DxeTraceHubInitLibNull"
+    File  = "DxeTraceHubInitLibNull/DxeTraceHubInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeTraceHubInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeTraceHubInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "RklCpu_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiCpuTraceHubLib"
+    File  = "PeiCpuTraceHubLib/PeiCpuTraceHubLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiCpuTraceHubLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuTraceHubLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiCpuTraceHubLibNull"
+    File  = "PeiCpuTraceHubLibNull/PeiCpuTraceHubLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiCpuTraceHubPolicyLib"
+    File  = "PeiCpuTraceHubPolicyLib/PeiCpuTraceHubPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiCpuTraceHubPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuTraceHubPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiCpuTraceHubPolicyLibNull"
+    File  = "PeiCpuTraceHubPolicyLibNull/PeiCpuTraceHubPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmPchTraceHubLib"
+    File  = "PeiDxeSmmPchTraceHubLib/PeiDxeSmmPchTraceHubLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PchTraceHubLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmPchTraceHubLib"
+End
+
+INFComponent
+    Name  = "PeiPchTraceHubPolicyLib"
+    File  = "PeiPchTraceHubPolicyLib/PeiPchTraceHubPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPchTraceHubPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiPchTraceHubPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPchTraceHubPolicyLibNull"
+    File  = "PeiPchTraceHubPolicyLibNull/PeiPchTraceHubPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiTraceHubLib"
+    File  = "PeiTraceHubLib/PeiTraceHubLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiTraceHubLib"
+    Instance  = "ClientOneSiliconPkg.PeiTraceHubLib"
+    ModuleTypes  = "PEIM"
+End

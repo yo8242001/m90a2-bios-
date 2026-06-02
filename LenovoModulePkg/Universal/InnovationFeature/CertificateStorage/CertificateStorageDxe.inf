@@ -1,0 +1,47 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = CertificateStorageDxe
+    MODULE_TYPE     = DXE_DRIVER
+    FILE_GUID       = 1374882C-B994-48DB-8D1B-93E817541FBD
+    ENTRY_POINT     = CertificateStorageDxeEntry
+
+[Sources]
+  CertificateStorageDxe.c
+  CertificateStorageCommon.h
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  PcdLib
+  DebugLib
+  MemoryAllocationLib
+  DxeServicesTableLib
+  AmiDxeLib      ## Added to use AcpiRes.c functions to update ASL Object names.
+
+  
+[Protocols]
+  gLenovoCertificateStorageProtocolGuid    
+  gEfiSmmCommunicationProtocolGuid         
+  gBdsAllDriversConnectedProtocolGuid
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+  
+[Pcd]
+  gLenovoPkgTokenSpaceGuid.PcdMaxCertSlotForNormalOperation
+
+[Depex]
+  gEfiSmmCommunicationProtocolGuid

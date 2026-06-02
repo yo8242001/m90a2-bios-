@@ -1,0 +1,23 @@
+[Defines]
+ INF_VERSION                    = 0x00010015
+ BASE_NAME                      = TimePopupPage
+ FILE_GUID                      = 0342c886-ae5f-4c0b-beb1-b6cad530d508
+ MODULE_TYPE                    = BASE
+ VERSION_STRING                 = 1.0
+ LIBRARY_CLASS                  = TimePopupPage
+
+[Binaries.IA32]
+
+[Binaries.X64]
+ LIB | TimePopupPagex64.lib
+
+[Packages]
+ MdePkg/MdePkg.dec
+ MdeModulePkg/MdeModulePkg.dec
+ AmiTsePkg/SkiaPkg/SkiaPkg.dec
+ AmiTsePkg/AmiTsePkg.dec
+ StdLib/StdLib.dec
+ AmiTsePkg/SkiaPkg/ESACustom/ESACustom.dec
+
+[LibraryClasses]
+ ESASetup

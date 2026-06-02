@@ -1,0 +1,22 @@
+
+
+1.
+只有在重装系统后第一次切换选项 "Smart USB Protection" 时可以复现
+
+测试步骤:
+接USB KEY 开机, 进setup 调整选项 “Smart USB Protection” 从”Disabled”到 “No Access”
+进系统, 发现USB KEY 可以被detect/读/写 (fail)
+插拔USB KEY. USB KEY 不再可见(pass)
+
+联想回复:
+这个是一个limitation, 在插着USB key开机并Enable Smart USB 时, 第一次开机都不能正确的block USB Key, 需要再重启一次或者插拔一次才能将USBF.sys load起来.
+
+2.
+Duplicate steps:
+1. Power on and press F1 into BIOS setup;
+2. set Security-> Smart USB Protection as ‘read only’;
+3. Press F10 save and exit;
+4. boot to OS;
+5. Mobile phone can not be recognized in the OS.
+
+Lenovo ZhiQiang: 这个是正常的行为, 由于smart phone设备比较复杂, 并不是单纯的USB Storage device, 所以在read only下也直接block掉了

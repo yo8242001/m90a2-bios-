@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "CpuDmi_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuDmi LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiCpuDmiDekelInitLib"
+    File  = "PeiCpuDmiDekelInitLib/PeiCpuDmiDekelInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "Pcd_SaDmi_Enable" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DmiDekelInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuDmiDekelInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "Pcd_SaDmi_Enable" "=" "1"
+End

@@ -1,0 +1,53 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DustFilterAlertSmm
+  FILE_GUID                      = EE54D4EA-B2AD-437f-860F-1AB9685237E9
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = DustFilterAlertSmm_EntryPoint
+
+[Sources]
+  DustFilterAlertSmm.c
+  DustFilterAlertLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  AmiDxeLib
+
+[Protocols]
+  gEfiSmmPowerButtonDispatchProtocolGuid        #Consume
+  gEfiSmmPowerButtonDispatch2ProtocolGuid
+  gEfiSmmBase2ProtocolGuid        #consumes
+  gEfiSmmSxDispatch2ProtocolGuid      #consumes
+  gEfiSmmSwDispatch2ProtocolGuid
+
+[Guids]
+  gLenovoGlobalSmiFlashSaveVarGuid
+
+[Depex.common.DXE_SMM_DRIVER] 
+  gEfiSmmBase2ProtocolGuid AND
+  gEfiSmmSxDispatch2ProtocolGuid AND
+  gEfiSmmPowerButtonDispatch2ProtocolGuid AND
+  gEfiOemSwSmiDispatchProtocolGuid

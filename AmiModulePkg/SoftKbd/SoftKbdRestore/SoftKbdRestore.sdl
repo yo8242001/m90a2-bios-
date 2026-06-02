@@ -1,0 +1,34 @@
+TOKEN
+    Name  = SoftKbdRestore_SUPPORT
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Help  = "Main switch to enable SoftKbdRestore support in Project"
+    Token = "SOFTKBD_RESTORE_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "SOFT_KBD_RESTORE_DIR"
+End
+
+ELINK
+    Name  = "$(SOFT_KBD_RESTORE_DIR)/SokftRestoreDeativateHook.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "SokftRestoreDeativateHook,"
+	Parent  = "AfterEfiBootLaunchHook,"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "SoftKbdRestore"
+    File  = "SoftKbdRestore.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "SoftKbdRestore_SUPPORT" "=" "1"
+End

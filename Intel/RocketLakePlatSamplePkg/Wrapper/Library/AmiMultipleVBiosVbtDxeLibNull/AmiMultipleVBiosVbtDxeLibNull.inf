@@ -1,0 +1,44 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file AmiMultipleVBiosVbtDxeLibNull.inf
+#  Support multiple VBIOS and VBT library 
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = AmiMultipleVBiosVbtDxeLibNull
+  FILE_GUID                      = 5be741de-bdd5-4317-89d0-4d72a334619c
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_DRIVER
+  LIBRARY_CLASS                  = AmiMultipleVBiosVbtDxeLib|DXE_DRIVER
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  AmiMultipleVBiosVbtDxeLibNull.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  IntelSiliconPkg/IntelSiliconPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  PcdLib
+  HobLib
+  
+[Pcd]
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdIntelGraphicsVBiosFileGuid
+  gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid

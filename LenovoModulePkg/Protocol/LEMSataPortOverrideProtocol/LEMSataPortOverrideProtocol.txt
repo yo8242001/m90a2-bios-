@@ -1,0 +1,70 @@
+
+--------------------------------------------------------------------------------
+-------------------------------- Porting Guide ---------------------------------
+--------------------------------------------------------------------------------
+
+      LEM_SATA_PORT_OVERRIDE2_PROTOCOL->gLspoList(DLIST)
+            |
+            |
+         |-----------------|
+         |Pcie Slot 1      |
+         |                 |
+         |DeviceList(DLIST)|--- Pcie Nvme 1 ------------- Pcie Nvme 2 -------------
+         |                 | (DLINK LSPO_PCIE_SLOT_NVME)
+         |-----------------|
+        (DLINK LSPO_PCIE_SLOT)
+            |
+            |
+         |-----------------|
+         |Pcie Slot 2      |
+         |                 |
+         |DeviceList(DLIST)|--- Pcie Nvme 1 ------------- Pcie Nvme 2 -------------
+         |                 | (DLINK LSPO_PCIE_SLOT_NVME)
+         |-----------------|
+        (DLINK LSPO_PCIE_SLOT)
+            |
+            |
+         |-----------------|
+         |                 |
+         |   Rst NVMe      |
+         |                 |
+         |-----------------|
+         (DLINK LSPO_RST_NVME)
+            |
+            |
+         |-----------------|
+         |                 |
+         |   Vmd NVMe      |
+         |                 |
+         |-----------------|
+         (DLINK LSPO_VMD_NVME)
+            |
+            |
+--------------------------------------------------------------------------------
+
+date: 2019/02/12
+comment:
+now, LEM use "one Pcie slot <--> one Nvme Device" as default setting
+and not support setup HDP page string dynamic update -- will update at feature
+not support pcie nvme hot-plug 
+
+--------------------------------------------------------------------------------
+
+date: 2019/01/14
+
+LenovoModulePkg\Protocol\LEMSataPortOverrideProtocol\LEMSataPortMappingTable.h
+LenovoModulePkg\Protocol\LEMSataPortOverrideProtocol\LEMPcieSlotPrintedTable.h
+LenovoModulePkg\Protocol\LEMSataPortOverrideProtocol\LEMSataPortOverrideStr.uni
+
+please project modify case by case
+
+--------------------------------------------------------------------------------
+
+date: 2019/01/09
+comment:
+VOID
+AddLEMPcieSlotTitleDlink(
+    IN LEM_PCIE_SLOT_PRINTED_TABLE *PcieSlotPrintedTable
+)
+function not support LEM_PCIE_SLOT_PRINTED_TABLE table auto build till now
+

@@ -1,0 +1,34 @@
+TOKEN
+        Name  = "LEMTCGSupport_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable LEMTCGSupport support in Project"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Master = Yes
+End
+
+TOKEN
+        Name  = "LEN_TCG_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable OEM ModulePart - Lenovo TCPA DXE Function support in Project"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Token = "LenovoPKG_SUPPORT" "=" "1"
+        Token = "LNV_IPG_SUPPORT" "=" "0"
+End
+
+TOKEN
+        Name  = "LENTCPA_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable LenovoNTCLib support in Project"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        TargetH = Yes
+        Token = "LEN_TCG_SUPPORT" "=" "1"
+        Token = "LNV_IPG_SUPPORT" "=" "0"
+End

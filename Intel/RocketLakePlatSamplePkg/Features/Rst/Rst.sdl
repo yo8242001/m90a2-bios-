@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "PlatSamplePkg_Rst_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform AMT support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "RstOneClickEnable"
+    File  = "RstOneClickEnable/RstOneClickEnable.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End
+
+INFComponent
+    Name  = "RstUefiDriverSupport"
+    File  = "RstUefiDriverSupport/RstUefiDriverSupport.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    ModuleTypes  = "UEFI_DRIVER"
+End

@@ -1,0 +1,30 @@
+TOKEN
+	Name  = "UltraFunctionSwSmi_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable LuftSwSmi support in Project"
+	Master = Yes
+	TokenType = Boolean
+End
+
+TOKEN
+	Name  = "ULTRA_FUNCTION_SW_SMI_VALUE"
+	Value  = "0x534D0A40"
+	TokenType = Integer
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+ELINK
+    Name = "$(ULTRA_FUNCTION_SW_SMI_VALUE),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "UltraFunctionSwSmi"
+    File  = "UltraFunctionSwSmi.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

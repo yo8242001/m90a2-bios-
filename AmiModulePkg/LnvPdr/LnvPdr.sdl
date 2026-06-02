@@ -1,0 +1,90 @@
+TOKEN
+    Name  = "LnvPdr_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LnvPdr support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "LnvPdrDxe"
+    File  = "Dxe/LnvPdrDxe.inf"
+    Package  = "AmiModulePkg"
+    PreProcess = Yes
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "LnvPdrSmm"
+    File  = "Smm/LnvPdrSmm.inf"
+    Package  = "AmiModulePkg"
+    PreProcess = Yes
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "LnvPdrReFlashLib"
+    File  = "Library/Dxe/LnvPdrReFlashLib/LnvPdrReFlashLib.inf"
+    Package  = "AmiModulePkg"
+    PreProcess = Yes
+End
+
+LibraryMapping
+	Class  = "NULL"
+	Instance  = "AmiModulePkg.LnvPdrReFlashLib"
+	Override  = "AmiModulePkg.ReFlash"
+End
+
+ELINK
+    Name  = "LnvPdrOemBeforeHook,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LnvPdrOemAfterHook,"
+    Parent  = "OemAfterFlashUpdateList"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LnvPdrUpdateLib"
+    File  = "Library/Smm/LnvPdrUpdateLib/LnvPdrUpdateLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+	Class  = "NULL"
+	Instance  = "AmiModulePkg.LnvPdrUpdateLib"
+	Override  = "AmiModulePkg.Ofbd"
+End
+
+ELINK
+    Name  = "LnvPdrOfbdEntry,"
+    Parent  = "OFBD_INIT_FUNC_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(LnvPdr_DIR)/Ofbd/LnvPdrOfbd.c"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(LnvPdr_DIR)/Ofbd/LnvPdrOfbdInc.h"
+	Parent  = "OFBD_FUNC_SOURCES_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(LnvPdr_DIR)/Ofbd/LnvPdrOfbd.h"
+	Parent  = "OFBD_FUNC_INCLUDE_FILES"
+	InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "LnvPdr_DIR"
+End

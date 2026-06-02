@@ -1,0 +1,93 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+#
+# This file contains code for North Bridge initialization in the PEI stage.
+#
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = NbPei
+  FILE_GUID                      = 79AA6086-035A-4ad9-A89A-A6D5AA27F0E2
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = NbPeiInit
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  HOB Guid C Name: gEfiHtBistHobGuid Hob Type: GUID_EXTENSION
+#
+
+[Sources]
+  NbPei.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  RocketLakeFspPkg/RocketLakeFspPkg.dec
+  IntelFsp2Pkg/IntelFsp2Pkg.dec
+  IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec
+
+[LibraryClasses]
+  PeimEntryPoint
+  AmiPeiLib
+  PeiServicesLib
+  DebugLib
+  HobLib
+  PcdLib
+  AmiChipsetIoLib
+  AmiShadowLib
+  AmiNbMiscLib
+  AmiSbMiscLib
+  NbGetSetupData
+  ConfigBlockLib
+  SiPolicyLib
+  CpuPlatformLib
+
+[Guids]
+  gSaMiscPeiPreMemConfigGuid
+  gS3MemoryVariableGuid
+  gSaPciePeiPreMemConfigGuid
+  gCpuPciePeiPreMemConfigGuid
+  gAmiNbPegInfoGuid
+  gCpuSetupVariableGuid
+  gSaSetupVariableGuid
+
+[Ppis]
+  gPeiBaseMemoryTestPpiGuid
+  gAmiPeiNbInitPolicyGuid
+  gSiPreMemPolicyReadyPpiGuid
+  gAmiPeiBeforeMrcGuid
+  gAmiPeiAfterMrcGuid
+  gAmiPeiEndOfMemDetectGuid
+  gSiPolicyPpiGuid
+  gEfiEndOfPeiSignalPpiGuid
+  gSiPreMemPolicyPpiGuid
+  gWdtPpiGuid
+
+[Depex]
+  gEfiPeiCpuIoPpiInstalledGuid AND    #MdePkg.dec
+  gEfiPciCfg2PpiGuid                  #MdePkg.dec
+
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+  gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspmUpdDataAddress
+
+[FixedPcd]
+  gSiPkgTokenSpaceGuid.PcdFspWrapperEnable
+  gIntelFsp2WrapperTokenSpaceGuid.PcdFspModeSelection

@@ -1,0 +1,81 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = TpmEsrtFmpUpd
+  FILE_GUID                      = 3AEE139D-EDC8-4599-BABC-508323B5D4A3
+  MODULE_TYPE                    = DXE_DRIVER
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = TpmEsrtFmpUpdEntryPoint
+
+[Sources]
+  TpmEsrt/TpmEsrtFmpUpdEntry.c
+  TpmEsrt/TpmEsrtFmpUpdFunc.c
+  TpmEsrt/TpmEsrtUpdAuxFunc.c
+  TpmFmpDrv/FmpAuthenticationLib.c
+  TpmFmpDrv/FmpPayloadHeaderLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec                             
+  MdeModulePkg/MdeModulePkg.dec                 
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiCryptoPkg/AmiCryptoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiTcgPkg/AmiTcgPkg.dec
+
+[LibraryClasses]
+  UefiLib                   
+  UefiDriverEntryPoint      
+  DevicePathLib             
+  BaseMemoryLib             
+  UefiBootServicesTableLib  
+  UefiRuntimeServicesTableLib   
+  BaseLib                   
+  IoLib                     
+  HobLib                    
+
+[Protocols]
+  gEfiTcgProtocolGuid
+  gEfiTrEEProtocolGuid
+  gEsrtManagementProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gAmiDigitalSignatureProtocolGuid
+  gEfiFirmwareManagementProtocolGuid
+  
+[Guids]  
+  gAmiResetSystemEventGuid
+  gTpm20ShutdownOverrideguid
+  gEfiCapsuleVendorGuid
+  gEfiCertTypeRsa2048Sha256Guid
+  gEfiCertRsa2048Guid
+  gEfiHashAlgorithmSha256Guid
+
+[Depex]
+  TRUE   
+  
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

@@ -1,0 +1,100 @@
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+
+//*****************************************************************************
+/** @file 
+    This file contains the FIT Structure definition.  This structure
+    is given a temporary value. During build process, other tools will 
+    update this sturcture.
+*/
+
+// Module specific Includes
+#include <Token.h>
+
+#define FIT_HEADER  0x2020205F5449465F  // "   _FIT_"
+#define TYPE_A_DATA CMOS_BANK0_INDEX + \
+                   (CMOS_BANK0_DATA<<16) + \
+                   ((UINT64)FIT_TYPE_A_CMOS_ACCESS_WIDTH<<32) + \
+                   ((UINT64)FIT_TYPE_A_CMOS_BIT_POSITION<<40) + \
+                   ((UINT64)FIT_TYPE_A_CMOS_OFFSET<<48)
+
+typedef struct _FIT_ENTRY
+{
+    UINT64           TblAddress;
+    UINT32           TblSIZE;
+    UINT16           TblVer;
+    UINT8            TblType;
+    UINT8            TblChkSum;
+} FIT_ENTRY;
+
+FIT_ENTRY   Fit[24] = 
+{
+    {        FIT_HEADER,          0, 0x0100, 0x00, 0x00},   // FIT type 0x00 - FIT Header Entry
+    {0x00000000FFFFFFFF,          0, 0x0100, 0x01, 0x00},   // FIT type 0x01 - Microcode Update Entry
+#if (defined BOOT_GUARD_ACM_SUPPORT) && (BOOT_GUARD_ACM_SUPPORT == 1)
+    {0x00000000FFFFFFFF,          0, 0x0100, 0x02, 0x00},   // FIT type 0x02 - BootGuard ACM location
+#endif
+#if (defined FIT_TYPE_A_SUPPORT) && (FIT_TYPE_A_SUPPORT == 1)
+    {       TYPE_A_DATA,          0, 0x0000, 0x0A, 0x00},   // FIT type 0x0A - TXT Policy
+#endif
+#if (defined INTEL_BOOT_GUARD_SUPPORT) && (INTEL_BOOT_GUARD_SUPPORT == 1)
+    {0x00000000FFFFFFFF,          0, 0x0100, 0x0B, 0x00},   // FIT type 0x0B - Key Manifest
+    {0x00000000FFFFFFFF,          0, 0x0100, 0x0C, 0x00},   // FIT type 0x0C - Boot Policy Manifest
+#endif
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+#if (defined BOOT_GUARD_ACM_SUPPORT) && (BOOT_GUARD_ACM_SUPPORT == 1)
+#else
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+#endif
+#if (defined FIT_TYPE_A_SUPPORT) && (FIT_TYPE_A_SUPPORT == 1)    
+#else
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+#endif
+#if (defined INTEL_BOOT_GUARD_SUPPORT) && (INTEL_BOOT_GUARD_SUPPORT == 1)
+#else
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF},   // 
+#endif
+    {0xFFFFFFFFFFFFFFFF, 0xFFFFFFFF, 0xFFFF, 0xFF, 0xFF}
+};
+
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

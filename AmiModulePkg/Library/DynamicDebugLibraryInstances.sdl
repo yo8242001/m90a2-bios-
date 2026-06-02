@@ -1,0 +1,61 @@
+TOKEN
+    Name  = "DynamicDebugLibraryInstances_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable DynamicDebugLibraryInstances support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiAmiDebugPrintErrorLib"
+    File  = "PeiAmiDebugPrintErrorLib/PeiAmiDebugPrintErrorLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+INFComponent
+    Name  = "DxeAmiDebugPrintErrorLib"
+    File  = "DxeAmiDebugPrintErrorLib/DxeAmiDebugPrintErrorLib.inf"
+    Package  = "AmiModulePkg"
+End
+
+INFComponent
+    Name  = "PeiDynamicDebugNvramLib"
+    File  = "PeiDynamicDebugNvramLib/PeiDynamicDebugNvramLib.inf"
+    Package  = "AmiModulePkg"
+    Token = "DYNAMIC_DEBUG_CONFIGURATION_INTERFACE" "=" "1"
+End
+
+INFComponent
+    Name  = "DxeDynamicDebugNvramLib"
+    File  = "DxeDynamicDebugNvramLib/DxeDynamicDebugNvramLib.inf"
+    Package  = "AmiModulePkg"
+    Token = "DYNAMIC_DEBUG_CONFIGURATION_INTERFACE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugPrintErrorLevelLib"
+    Instance  = "AmiModulePkg.PeiAmiDebugPrintErrorLib"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+LibraryMapping
+    Class  = "DebugPrintErrorLevelLib"
+    Instance  = "AmiModulePkg.DxeAmiDebugPrintErrorLib"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_APPLICATION UEFI_DRIVER SMM_CORE DXE_SMM_DRIVER"
+End
+
+LibraryMapping
+    Class  = "DynamicDebugConfigInterfaceLib"
+    Instance  = "AmiModulePkg.PeiDynamicDebugNvramLib"
+    Token = "DYNAMIC_DEBUG_CONFIGURATION_INTERFACE" "=" "1"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "DynamicDebugConfigInterfaceLib"
+    Instance  = "AmiModulePkg.DxeDynamicDebugNvramLib"
+    Token = "DYNAMIC_DEBUG_CONFIGURATION_INTERFACE" "=" "1"
+    ModuleTypes  = "DXE_DRIVER"
+End

@@ -1,0 +1,10 @@
+#define BATTERY_LEVEL_LIST CheckIfACBatteryLow,
+#define CPU_SPEED_LIST LemGetCpuSpeedValue,
+#define CPU_FSB_LIST LemGetCpuFSBValue,
+#define CPU_CORE_COUNT_LIST LemGetCpuCoreCountValue,
+#define MEMORY_SPEED_LIST LemGetMemoryBusSpeed,
+#define ENHANCE_CHECK_CMOS_LIST IsCMOSBad,
+#define MAIN_SYSTEM_SUMMARY_ONBOARD_ETHERNET_LIST GetOnboardEthernetValueRoutine,
+#define MAIN_SYSTEM_SUMMARY_ONBOARD_AUDIO_LIST GetOnboardAudioValueRoutine,
+#define MEMORY_SIZE_LIST LemGetMemoryTotalSize,
+

@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "SHA256Lib_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SHA256Lib support in the project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SHA256"
+    File  = "SHA256Lib.inf"
+    ModuleTypes  = "BASE"
+    Package  = "LenovoPkg"	
+    Token = "SHA256Lib_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "SHA256_DIR"	
+End
+
+LibraryMapping 
+    Class  = "SHA256Lib"
+    Instance  = "LenovoPkg.SHA256"
+End
+

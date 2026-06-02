@@ -1,0 +1,114 @@
+TOKEN
+    Name  = "PcAtChipsetPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for PcAtChipsetPkg Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseAcpiTimerLib"
+    File  = "AcpiTimerLib/BaseAcpiTimerLib.inf"
+    Package  = "PcAtChipsetPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "PcAtChipsetPkg.BaseAcpiTimerLib"
+    Arch  = "IA32"
+#    ModuleTypes  = "SEC PEI_CORE PEIM"  
+End
+
+INFComponent
+    Name  = "DxeAcpiTimerLib"
+    File  = "AcpiTimerLib/DxeAcpiTimerLib.inf"
+    Package  = "PcAtChipsetPkg"   
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "PcAtChipsetPkg.DxeAcpiTimerLib"
+    Arch  = "X64"
+    ModuleTypes  = "DXE_CORE DXE_SMM_DRIVER SMM_CORE" 
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "PcAtChipsetPkg.DxeAcpiTimerLib"
+    Arch  = "X64"
+End
+
+INFComponent
+    Name  = "BaseIoApicLib"
+    File  = "BaseIoApicLib/BaseIoApicLib.inf"
+    Package  = "PcAtChipsetPkg"
+End
+
+LibraryMapping
+    Class  = "IoApicLib"
+    Instance  = "PcAtChipsetPkg.BaseIoApicLib"
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPciBusNumber"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x0"
+    TargetDSC = Yes      
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPciDeviceNumber"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x1F"
+    TargetDSC = Yes     
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPciFunctionNumber"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x2"
+    TargetDSC = Yes       
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPciEnableRegisterOffset"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x44"
+    TargetDSC = Yes     
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoBarEnableMask"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x80"
+    TargetDSC = Yes       
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPortBaseAddress"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x1800"
+    TargetDSC = Yes       
+End
+
+PcdMapping
+    Name  = "PcdAcpiPm1TmrOffset"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x08"
+    TargetDSC = Yes       
+End
+
+PcdMapping
+    Name  = "PcdAcpiIoPortBaseAddressMask"
+    GuidSpace  = "gPcAtChipsetPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0xFFFC"
+    TargetDSC = Yes       
+End

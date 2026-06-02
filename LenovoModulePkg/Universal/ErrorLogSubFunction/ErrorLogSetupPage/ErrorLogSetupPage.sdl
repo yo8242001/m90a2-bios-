@@ -1,0 +1,72 @@
+TOKEN
+	Name  = "ErrorLogSetupPage_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable ErrorLogSetupPage support in Project"
+End
+
+PATH
+	Name  = "ERROR_LOG_SETUP_DIR"
+End
+
+TOKEN
+    Name  = "System_Event_Log_Count"
+    Value  = "13"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(ERROR_LOG_SETUP_DIR)\ErrorLogSetupPage.c"
+    Parent  = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "InitLenovoErrorLogStrings,"
+	Parent  = "SetupStringInit"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ERROR_LOG_SETUP_DIR)/ClearEventLogCallback.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{ ClearEventLogCallBackKey,  ClearEventLogCallback },"
+    Parent  = "EXIT_PAGE_OPTIONS_LIST"
+    Priority = 0
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "GetELogStyleBeforeLoadDefaults,"
+    Parent  = "LoadSetupDefaults,"
+    InvokeOrder = BeforeParent
+End
+
+ELINK
+    Name  = "LoadDefaultKeepELogStyle,"
+    Parent  = "LoadedConfigDefaults,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ERROR_LOG_SETUP_DIR)/ClearEventLogCallback.uni"
+    Parent  = "TSE_STRING_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLenovoGlobalSmiFlashSaveVarGuid"
+    Parent  = "AdditionalSetupGuids"
+    InvokeOrder = AfterParent
+End
+
+

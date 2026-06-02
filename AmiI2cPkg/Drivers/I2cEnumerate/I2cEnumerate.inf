@@ -1,0 +1,49 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = I2cEnumerateDriver
+  FILE_GUID                      = f23fbec1-987e-4b4b-bf47-7ddcc118dbf3
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeI2cEnumerateDriver
+
+[Sources]
+  I2cEnumerate.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiI2cPkg/AmiI2cPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  DebugLib
+
+[Protocols]
+  gEfiI2cBusConfigurationManagementProtocolGuid
+  gEfiI2cMasterProtocolGuid
+  gEfiI2cEnumerateProtocolGuid
+  gAmiI2cDevicePolicyProtocolGuid
+  gAmiI2cMasterServiceBindingProtocolGuid
+  gAmiI2cBusConfnMgmtServiceBindingProtocolGuid
+
+[Depex]
+  TRUE
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

@@ -1,0 +1,1289 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+    "UsbPortXhciRklSSodimmRvp.aml",
+    "SSDT",
+    0x02,       
+                
+                
+    "INTEL",    
+    "xh_rkss4", 
+    0x0         
+    )
+{
+  External(\_SB.PC00.XHCI.RHUB.HS01, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS02, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS03, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS04, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS05, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS06, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS07, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS08, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS09, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS10, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS11, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS12, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS13, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.HS14, DeviceObj)
+
+  External(\_SB.PC00.XHCI.RHUB.SS01, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS02, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS03, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS04, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS05, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS06, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS07, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS08, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS09, DeviceObj)
+  External(\_SB.PC00.XHCI.RHUB.SS10, DeviceObj)
+
+  External(\_SB.PC00.RP04.PXSX.WIST, MethodObj)
+  External(\_SB.GGIV, MethodObj)  
+  External(\_SB.UBTC.RUCC, MethodObj)
+
+  External(ATDV)
+  External(BTSE)
+  External(BTBR)
+  External(BED2)
+  External(BED3)
+  External(BTLE)
+  External(BTL2)
+  External(BTLL)
+  External(CECV)
+  External(BOID)  
+
+  External (\_SB.PC00.XHCI, DeviceObj)
+  External (PPOE, IntObj) 
+
+  If (LNotEqual (PPOE, 0)) { 
+    Scope (\_SB.PC00.XHCI) {
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      External (\GPRV, MethodObj) 
+      
+      External (\PSOS, MethodObj) 
+      External (\PSON, IntObj)    
+      
+      External (\_SB.SGOV, MethodObj)
+      External (\_SB.GGOV, MethodObj)
+      External (\_SB.GGIV, MethodObj)
+      
+      
+      
+      External (UCMS, IntObj)
+      External (PPOE, IntObj)
+      External (POVP, IntObj)
+      External (PSG1, IntObj)
+      External (PSG2, IntObj)
+      
+      
+      
+      
+      
+      Name (PDLV, 0) 
+                     
+                     
+                     
+      Name (PDLK, 0) 
+                     
+                     
+      
+      
+      
+      
+      
+      
+      
+      
+      Method (PDDP, 0, Serialized) {
+      }
+      
+      
+      Method (PDBG, 0, Serialized) {
+        PDDP ()
+      }
+      
+      
+      
+      
+      
+      
+      
+      Method (PDOF, 0, Serialized) {
+        
+        PDDP ()
+      
+        
+        If (LEqual (UCMS, 2)) {
+          
+          
+          If (LNotEqual (\_SB.GGOV (PSG1), 1)) {
+            
+            \_SB.SGOV (PSG1, 1)
+      
+            Store (0, Local0)
+      
+            While (LLess (Local0, 100)) {
+              Sleep (10) 
+              
+              If (LEqual (\_SB.GGIV (PSG2), 1)) {
+                Break
+              } Else {
+                Increment (Local0)
+              }
+            }
+          } else {
+          }
+        }
+        PDDP ()
+      }
+      
+      Method (PDON) {
+        
+        PDDP ()
+      
+        
+        If (LEqual (UCMS, 2)) {
+          
+          
+          If (LEqual (\_SB.GGOV (PSG1), 1)) {
+            
+            \_SB.SGOV (PSG1, 0)
+      
+            Store (0, Local0)
+            While (LLess (Local0, 100)) { 
+              Sleep (10)
+      
+              
+              If (LEqual (\_SB.GGIV (PSG2), 0)) {
+                Break
+              } Else {
+                
+                Increment (Local0)
+              }
+            }
+          } else {
+          }
+        }
+        PDDP ()
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method (NCS1, 0, Serialized) {
+      
+        If (LEqual (PSON, 1)) {
+          PDOF ()
+        } else {
+        }
+      
+        GPRV (2, 0)     
+      }
+      
+      
+      Method (XCS1, 0, Serialized) {
+        PDON ()
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method (PPEN, 0, Serialized) {
+        PDBG ()
+      
+        Switch (ToInteger(PDLV)) {
+          Case (0) { 
+      
+            Increment (PDLV) 
+            
+            
+            
+            
+            
+            If (LAnd (LEqual (PPOE, 2), LEqual (\_SB.GGIV (POVP), 0))) {
+              
+              GPRV (2, 1) 
+              Break
+            } else {
+              
+              
+              NCS1 ()
+              Break
+            }
+          }
+          Case (1) {
+            NCS1 ()
+            Increment (PDLV) 
+            Store (1, PDLK)  
+            Break
+          }
+          Default {
+            If (LEqual (PDLK, 0)) {
+            }
+          }
+        }
+      
+        PDBG ()
+        Return (PDLV)
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method (PPEX, 0, Serialized) {
+        PDBG ()
+      
+        If (LEqual (PDLK, 1)) {
+           Return (PDLV)
+        }
+      
+        Switch (ToInteger (PDLV)) {
+          Case (0) {  
+            Break
+          }
+      
+          Case (1) {
+            XCS1 () 
+            Decrement (PDLV)
+            Break
+          }
+      
+          Case (2) {
+            Decrement (PDLV)
+            Break
+          }
+          Default {
+            If (LEqual (PDLK, 0)) {
+            }
+          }
+        }
+      
+        PDBG ()
+        Return (PDLV)
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method (PSLI, 1, Serialized) {
+        Switch (ToInteger (Arg0)) {
+          Case (5) {
+            If (LLess (PDLV, 1)) {
+              Store (1, PDLV)
+            }
+            PPEN ()
+          }
+          Case (6) {
+            Store (0, PDLK) 
+            Store (1, PDLV)
+            PPEX ()
+          }
+          Default {
+          }
+        }
+      }
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method (PSLP, 1, Serialized) {
+        Store (1, PDLV)
+        PPEN ()
+      
+        
+        Store (0, PDLV)
+        Store (0, PDLK)
+      }
+      
+      
+      
+      
+      
+      Name (PDSA, 0x1) 
+                      
+                      
+      
+      PowerResource (PDPG,
+                        0,
+                        0)  
+      {
+      
+        Method (_STA, 0)
+        {
+          Return (PDSA)
+        }
+      
+        Method (_ON)
+        {
+          PPEX ()
+          if (LEqual (PDLV, 0)) {
+            Store (1, PDSA)  
+          }
+        }
+      
+        Method (_OFF)
+        {
+          PPEN ()
+          if (LEqual (PDLV, 2)) {
+            Store (0, PDSA)  
+          }
+        }
+      } 
+
+      Method (_PR0) {
+        Return (Package() {PDPG})
+      }
+
+      Method (_PR3) {
+        Return (Package() {PDPG})
+      }
+    } 
+  } 
+
+  Method (GPLD, 2, Serialized) {
+    
+    
+    
+    
+    Name(PCKG, Package() { Buffer(0x10) {} })
+    CreateField(DerefOf(Index(PCKG,0)), 0, 7, REV)
+    Store(2,REV)
+    CreateField(DerefOf(Index(PCKG,0)), 7, 1, RGB)
+    Store(1,RGB)
+    CreateField(DerefOf(Index(PCKG,0)), 64, 1, VISI) 
+    Store(Arg0, VISI)
+    CreateField(DerefOf(Index(PCKG,0)), 87, 8, GPOS) 
+    Store(Arg1, GPOS)
+    return (PCKG)
+  }
+
+  Method (GUPC, 2, Serialized) {
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    Name(PCKG, Package(4) { 0xFF, 0xFF, 0, 0 } )
+    Store(Arg0,Index(PCKG,0))
+    Store(Arg1,Index(PCKG,1))
+    return (PCKG)
+  }
+
+
+  
+  
+  
+  Scope (\_SB.PC00.XHCI.RHUB.HS01) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,1))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS02) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,2))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS03) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x0A))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,3))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS04) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,4))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS05) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,5))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS06) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,6))
+    }
+  }
+
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS07) {  
+    Method (_UPC) {
+      If(LOr(LEqual(BOID,3), LOr(LEqual(BOID, 1),LEqual(BOID, 0))))
+      {
+        Return (GUPC (1,0x00))
+      }Else{
+        Return (GUPC (0,0x00))
+      }
+    }
+    Method (_PLD) {
+      If(LOr(LEqual(BOID,3), LOr(LEqual(BOID, 1),LEqual(BOID, 0))))
+      {
+        Return (GPLD (1,7))
+      }Else{
+        Return (GPLD (0,0))
+      }
+    }
+  }
+
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS08) {  
+    Method (_UPC) {
+
+      Return (GUPC (0xFF,0xFF)) 
+    }
+    Method (_PLD) {
+    
+      Return (GPLD (0,8)) 
+    }
+
+    Device(Wcam)
+    {
+      Name(_ADR, 0x08)
+      Name(_PLD, Package(1) {
+        Buffer(0x14) {
+                0x82, 0x00, 0x00, 0x00,
+                0x00, 0x00, 0x00, 0x00,
+                0x24, 0x1D, 0x00, 0x00,
+                0x00, 0x00, 0x00, 0x00,
+                0xCD, 0x00, 0xA0, 0x00
+        }
+      })
+    }
+    Device(CAM1)
+    {
+      Name(_ADR, 0x0A)
+      Name(_PLD, Package(1) {
+        Buffer(0x14) {
+              0x82, 0x00, 0x00, 0x00,
+              0x00, 0x00, 0x00, 0x00,
+              0x24, 0x1D, 0x00, 0x07,
+              0x00, 0x00, 0x00, 0x00,
+              0xFF, 0xFF, 0xFF, 0xFF
+        }
+      })
+    } 
+
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS09) {  
+    Method (_UPC) {
+      Return (GUPC (0,0xFF))
+    }
+    Method (_PLD) {
+    
+      Return (GPLD (0,9)) 
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS10) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,10))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS11) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS12) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS13) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.HS14) {  
+    Method (_UPC) {
+      Return (GUPC (0,0xFF))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,14))
+    }
+    If (\_SB.PC00.RP04.PXSX.WIST()) {
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      Name (SADX, Package()
+      {
+        0,            
+        Package()     
+        {
+          0x07,       
+          0x80000000, 
+        },
+        Package()
+        {
+          0x12,       
+          0x80000000, 
+        }
+      })
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(SADS,0,Serialized)
+      {
+        Store(\ATDV,Index (DeRefOf (Index (SADX, 1)), 1)) 
+        Store(\ATDV,Index (DeRefOf (Index (SADX, 2)), 1)) 
+      
+        Return(SADX)
+      }
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      Name (BRDY, Package()
+      {
+        0,                      
+        Package()               
+        {
+          0x12,                 
+          0x80,                 
+          0x80,                 
+          0x80,                 
+          0x80,                 
+          0x80,                 
+          0x80,                 
+          0x80,                 
+        }
+      })                        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(BRDS,0,Serialized)
+      {
+        Store(\BTSE,Index (DeRefOf (Index (BRDY, 1)), 1))  
+        Store(\BTBR,Index (DeRefOf (Index (BRDY, 1)), 2))  
+        Store(\BED2,Index (DeRefOf (Index (BRDY, 1)), 3))  
+        Store(\BED3,Index (DeRefOf (Index (BRDY, 1)), 4))  
+        Store(\BTLE,Index (DeRefOf (Index (BRDY, 1)), 5))  
+        Store(\BTL2,Index (DeRefOf (Index (BRDY, 1)), 6))  
+        Store(\BTLL,Index (DeRefOf (Index (BRDY, 1)), 7))  
+      
+        Return(BRDY)
+      }
+      
+      Name (ECKY, Package()
+      {
+        0,                      
+        Package()               
+        {
+          0x12,                 
+          0x00,                 
+        }
+      })                        
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(ECKV,0,Serialized)
+      {
+        Store(\CECV,Index (DeRefOf (Index (ECKY, 1)), 1))
+        Return(ECKY)
+      }
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
+      Name (GPCX, Package()
+      {
+        0,                      
+        Package()               
+        {
+          0x07,                 
+          Package()
+          {
+            0,                  
+            0,                  
+            0,                  
+          },
+        },
+        Package()               
+        {
+          0x12,                 
+          Package()
+          {
+            0,                  
+            0,                  
+            0,                  
+          },
+        }
+      })
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      Method(GPC,0,Serialized)
+      {
+        Return(GPCX)
+      }
+
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS01) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,1))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS02) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,2))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS03) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x0A))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,3))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS04) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,4))
+    }
+  }
+
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS05) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,5))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS06) {  
+    Method (_UPC) {
+      Return (GUPC (1,0x03))
+    }
+    Method (_PLD) {
+      Return (GPLD (1,6))
+    }
+  }
+
+
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS07) {  
+    Method (_UPC) {
+      If(LOr(LEqual(BOID,3), LOr(LEqual(BOID, 1),LEqual(BOID, 0))))
+      {
+        Return (GUPC (1,0x03))
+      }Else{
+        Return (GUPC (0,0x00))
+      }
+    }
+    Method (_PLD) {
+      If(LOr(LEqual(BOID,3), LOr(LEqual(BOID, 1),LEqual(BOID, 0))))
+      {
+        Return (GPLD (1,7))
+      }Else{
+        Return (GPLD (0,0))
+      }
+    }
+  }
+
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS08) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS09) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+  Scope (\_SB.PC00.XHCI.RHUB.SS10) {  
+    Method (_UPC) {
+      Return (GUPC (0,0x00))
+    }
+    Method (_PLD) {
+      Return (GPLD (0,0))
+    }
+  }
+
+}
+

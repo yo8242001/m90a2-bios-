@@ -1,0 +1,65 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemThermalPolicy
+  FILE_GUID                      = 634df746-6f4b-4684-93e6-526653e7c35a
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = OemThermalPolicyEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+#  HOB Guid C Name: gEfiHtBistHobGuid Hob Type: GUID_EXTENSION
+#
+
+[Sources]
+  OemThermalPolicy.c
+
+[Packages]
+  MdePkg/MdePkg.dec                                 
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec       
+  CometLakeSiliconPkg/SiPkg.dec                     
+  OemPkg/OemPkg.dec 						
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  AmiModulePkg/AmiModulePkg.dec 			
+  CometLakePlatSamplePkg\PlatformPkg.dec	
+  OemPkg/OemPkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  PcdLib     								
+  UefiLib
+  OemSioLib
+  
+[Protocols]						
+  gAmiCpuInfoProtocolGuid 					
+  gPlatformNvsAreaProtocolGuid				
+  gEfiPciIoProtocolGuid
+  gOemCpuSetupGuid                           #EIP581809 
+  
+[Pcd]
+  gSiPkgTokenSpaceGuid.PcdMchBaseAddress
+  
+[Guids]
+
+[Depex]
+  TRUE

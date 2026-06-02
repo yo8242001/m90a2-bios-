@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "WARM_RESET_FALG_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WarmResetFlag support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "WARM_RESET_FLAG_SMI_VALUE"
+    Value  = "0xE5"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    TargetMAK = Yes
+End
+
+#ELINK
+#    Name  = "$(WARM_RESET_FLAG_SMI_VALUE),"
+#    Parent  = "OEM_SWSMI_VALUES_LIST"
+#    InvokeOrder = AfterParent
+#End
+
+PATH
+    Name  = "WARM_RESET_FALG_DIR"
+End
+
+INFComponent
+    Name  = "WarmResetFlag"
+    File  = "WarmResetFlag.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End

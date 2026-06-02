@@ -1,0 +1,90 @@
+## @file
+#  Standard C library: Math Library.
+#
+#  Copyright (c) 2010, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php.
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LibMath1
+  FILE_GUID                      = a9dc6f60-f861-47d1-8751-ecaae7d27282
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = LibMath1
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF
+#
+
+[Sources]
+  # ieee 754 specific
+ 
+  # $$RG$$ added begin
+  e_powf.c
+  e_sqrtf.c
+  e_acosf.c
+  e_rem_pio2f.c
+  e_asinf.c
+  e_atan2f.c
+  e_expf.c
+  e_fmodf.c
+  e_logf.c
+  # $$RG$$ added end
+
+  # kernel functions
+ 
+  # $$RG$$ added begin
+  k_cosf.c
+  k_sinf.c
+  k_rem_pio2f.c
+  k_tanf.c
+  # $$RG$$ added end
+
+  # Simple, unadorned, functions
+  # $$RG$$ added begin
+  s_abs.c
+  s_floorf.c
+  s_ceilf.c
+  s_cosf.c
+  s_sinf.c
+  s_fabsf.c
+  s_scalbnf.c
+  s_copysignf.c  
+  s_tanf.c
+  s_atanf.c
+  # $$RG$$ added end
+  # wrapper functions
+
+# $$RG$$ added begin
+  sincos.c
+# $$RG$$ added end
+
+[Packages]
+  StdLib/StdLib.dec
+  StdLibPrivateInternalFiles/DoNotUse.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  LibC
+
+################################################################
+# The Build Options, below, are only used when building the C library.
+# DO NOT use them when building your application!
+# Nasty things could happen if you do.
+#
+# /Oi- is required for Microsoft VC++ to allow "intrinsic" functions to be
+# defined in this library.
+# /GL- is required so that LTCG generated references to functions in this library,
+# such as memcpy(), can be resolved.
+#
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS     = /Oi- /GL-

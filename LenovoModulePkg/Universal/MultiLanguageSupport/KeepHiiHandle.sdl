@@ -1,0 +1,39 @@
+TOKEN
+	Name  = "KeepHiiHandle_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable KeepHiiHandle support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+INFComponent
+	Name  = "KeepHiiHandle"
+	File  = "KeepHiiHandle.inf"
+	Package  = "LenovoModulePkg"
+	Token = "KeepHiiHandle_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "KeepTSEHiiHandle,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_ADD_STRING_DIR)/KeepTSEHiiHandle.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+LibraryMapping
+    Class  = "KeepHiiHandle"
+    Instance  = "LenovoModulePkg.KeepHiiHandle"
+End
+
+ELINK
+    Name  = "KeepHiiHandle"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End

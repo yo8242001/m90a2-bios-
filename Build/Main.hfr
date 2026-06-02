@@ -1,0 +1,1075 @@
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+#define MAIN_FORM_SET
+#define ADVANCED_FORM_SET
+#define CHIPSET_FORM_SET
+#define SECURITY_FORM_SET
+#define BOOT_FORM_SET
+#define EXIT_FORM_SET
+#define FORM_SET_FORM
+#define FORM_SET_ITEM
+
+#ifdef MAIN_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+  #include <OemSetup.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+  
+     
+                              
+
+  
+     
+     
+     
+#endif 
+#ifdef FORM_SET_ITEM
+    
+    
+    
+    
+    
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+    
+    
+    
+    
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+    
+    
+    
+    
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+     
+      
+         
+         
+         
+         
+         
+
+      
+         
+         
+         
+         
+         
+     
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+    
+    
+    
+    
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+      
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+     
+      
+         
+         
+         
+         
+         
+      
+
+    
+       
+       
+       
+       
+       
+    
+    
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+    
+       
+       
+       
+       
+       
+    
+       
+       
+       
+       
+       
+
+#endif 
+#endif 
+#undef FORM_SET_ITEM
+#undef FORM_SET_FORM
+#undef EXIT_FORM_SET
+#undef BOOT_FORM_SET
+#undef SECURITY_FORM_SET
+#undef CHIPSET_FORM_SET
+#undef ADVANCED_FORM_SET
+#undef MAIN_FORM_SET
+
+#endif
+
+#ifdef MAIN_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+  #include <OemSetup.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+  defaultstore MyStandardDefault,
+    prompt      = STRING_TOKEN(STR_EMPTY),
+    attribute   = 0x0000;                         
+
+  varstore SETUP_VOLATILE_DATA,
+    key   = AUTO_ID(SETUP_VOLATILE_DATA_ID),
+    name  = SetupVolatileData,
+    guid  = SETUP_GUID;
+#endif 
+#ifdef FORM_SET_ITEM
+    
+    
+    
+    SEPARATOR
+    SUBTITLE(STRING_TOKEN(STR_FSP_INFO))
+
+    text
+      help  = STRING_TOKEN(STR_FSP_VERSION_HELP),
+      text  = STRING_TOKEN(STR_FSP_VERSION_STRING),
+      text  = STRING_TOKEN(STR_FSP_VERSION_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_RC_VERSION_HELP),
+      text  = STRING_TOKEN(STR_RC_VERSION_STRING),
+      text  = STRING_TOKEN(STR_RC_VERSION_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_BUILD_DATE_HELP),
+      text  = STRING_TOKEN(STR_BUILD_DATE_STRING),
+      text  = STRING_TOKEN(STR_BUILD_DATE_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_FSP_MODE_HELP),
+      text  = STRING_TOKEN(STR_FSP_MODE_STRING),
+      text  = STRING_TOKEN(STR_FSP_MODE_VALUE),
+      flags = 0,
+      key   = 0;
+
+    
+    
+    
+    SEPARATOR
+    SUBTITLE(STRING_TOKEN(STR_BOARD_FORM_SUBTITLE))
+
+    text
+      help  = STRING_TOKEN(STR_BOARD_NAME_HELP),
+      text  = STRING_TOKEN(STR_BOARD_NAME_STRING),
+      text  = STRING_TOKEN(STR_BOARD_NAME_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_BOARD_ID_HELP),
+      text  = STRING_TOKEN(STR_BOARD_ID_STRING),
+      text  = STRING_TOKEN(STR_BOARD_ID_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_FAB_ID_HELP),
+      text  = STRING_TOKEN(STR_FAB_ID_STRING),
+      text  = STRING_TOKEN(STR_FAB_ID_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_LAN_PHY_REV_HELP),
+      text  = STRING_TOKEN(STR_LAN_PHY_REV_STRING),
+      text  = STRING_TOKEN(STR_LAN_PHY_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+    
+    
+    
+    SEPARATOR
+    SUBTITLE(STRING_TOKEN(STR_CPU_FORM_SUBTITLE))
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_VERSION_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_VERSION_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_VERSION_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_SPEED_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_SPEED_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_SPEED_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_ID_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_ID_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_ID_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_STEPPING_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_STEPPING_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_STEPPING_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_PACKAGE_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_PACKAGE_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_PACKAGE_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_COUNT_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_COUNT_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_COUNT_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_MICROCODE_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_MICROCODE_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_MICROCODE_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_PROCESSOR_GT_HELP),
+      text  = STRING_TOKEN(STR_PROCESSOR_GT_STRING),
+      text  = STRING_TOKEN(STR_PROCESSOR_GT_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_EDRAM_SIZE_HELP),
+      text  = STRING_TOKEN(STR_EDRAM_SIZE_STRING),
+      text  = STRING_TOKEN(STR_EDRAM_SIZE_VALUE),
+      flags = 0,
+      key   = 0;
+    SEPARATOR
+    suppressif ideqval SETUP_VOLATILE_DATA.PlatformFlavor == 0x4;
+      text
+        help  = STRING_TOKEN(STR_CHIP_IGFX_VBIOS_REV_HELP),
+        text  = STRING_TOKEN(STR_CHIP_IGFX_VBIOS_REV_NAME),
+        text  = STRING_TOKEN(STR_CHIP_IGFX_VBIOS_REV_VALUE),
+        flags = 0,
+        key   = 0;
+
+      text
+        help  = STRING_TOKEN(STR_CHIP_IGFX_GOP_REV_HELP),
+        text  = STRING_TOKEN(STR_CHIP_IGFX_GOP_REV_NAME),
+        text  = STRING_TOKEN(STR_CHIP_IGFX_GOP_REV_VALUE),
+        flags = 0,
+        key   = 0;
+    endif; 
+    text
+      help  = STRING_TOKEN(STR_DEKEL_FIRMWARE_VERSION_HELP),
+      text  = STRING_TOKEN(STR_DEKEL_FIRMWARE_VERSION_NAME),
+      text  = STRING_TOKEN(STR_DEKEL_FIRMWARE_VERSION_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_SAM_FIRMWARE_VERSION_HELP),
+      text  = STRING_TOKEN(STR_SAM_FIRMWARE_VERSION_NAME),
+      text  = STRING_TOKEN(STR_SAM_FIRMWARE_VERSION_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_MRC_REV_HELP),
+      text  = STRING_TOKEN(STR_MRC_REV_NAME),
+      text  = STRING_TOKEN(STR_MRC_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_MEMORY_SIZE_HELP),
+      text  = STRING_TOKEN(STR_MEMORY_SIZE_NAME),
+      text  = STRING_TOKEN(STR_MEMORY_SIZE_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_MEMORY_FREQ_HELP),
+      text  = STRING_TOKEN(STR_MEMORY_FREQ_NAME),
+      text  = STRING_TOKEN(STR_MEMORY_FREQ_VALUE),
+      flags = 0,
+      key   = 0;
+
+    
+    
+    
+    SEPARATOR
+    SUBTITLE(STRING_TOKEN(STR_SB_INFORMATION))
+    text
+      help  = STRING_TOKEN(STR_CHIP_SB_NAME_HELP),
+      text  = STRING_TOKEN(STR_CHIP_SB_NAME),
+      text  = STRING_TOKEN(STR_CHIP_SB_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_CHIP_SB_SKU_NAME_HELP),
+      text  = STRING_TOKEN(STR_CHIP_SB_SKU_NAME),
+      text  = STRING_TOKEN(STR_CHIP_SB_SKU_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_CHIP_SB_REV_HELP),
+      text  = STRING_TOKEN(STR_CHIP_SB_REV_NAME),
+      text  = STRING_TOKEN(STR_CHIP_SB_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_CHIP_HSIO_BASE_REV_HELP),
+      text  = STRING_TOKEN(STR_CHIP_HSIO_BASE_REV_NAME),
+      text  = STRING_TOKEN(STR_CHIP_HSIO_BASE_REV_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_CHIP_HSIO_OEM_REV_HELP),
+      text  = STRING_TOKEN(STR_CHIP_HSIO_OEM_REV_NAME),
+      text  = STRING_TOKEN(STR_CHIP_HSIO_OEM_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_CHIP_SB_PACKAGE_HELP),
+      text  = STRING_TOKEN(STR_CHIP_SB_PACKAGE_NAME),
+      text  = STRING_TOKEN(STR_CHIP_SB_PACKAGE_VALUE),
+      flags = 0,
+      key   = 0;
+    
+    text
+      help  = STRING_TOKEN(STR_PLATFORM_TXT_HELP),
+      text  = STRING_TOKEN(STR_PLATFORM_TXT_NAME),
+      text  = STRING_TOKEN(STR_PLATFORM_TXT_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_PRODUCTION_TYPE_HELP),
+      text  = STRING_TOKEN(STR_PRODUCTION_TYPE_NAME),
+      text  = STRING_TOKEN(STR_PRODUCTION_TYPE_VALUE),
+      flags = 0,
+      key   = 0;
+    SEPARATOR
+    text
+      help   = STRING_TOKEN(STR_SPI_DUAL_OUTPUT_FAST_READ_SUPPORT_HELP),
+      text   = STRING_TOKEN(STR_SPI_DUAL_OUTPUT_FAST_READ_SUPPORT_PROMPT),
+      text   = STRING_TOKEN(STR_SPI_DUAL_OUTPUT_FAST_READ_SUPPORT_VALUE),
+      flags  = 0,
+      key    = 0;
+
+    text
+      help   = STRING_TOKEN(STR_SPI_READ_ID_STATUS_CLOCK_FREQUENCY_HELP),
+      text   = STRING_TOKEN(STR_SPI_READ_ID_STATUS_CLOCK_FREQUENCY_PROMPT),
+      text   = STRING_TOKEN(STR_SPI_READ_ID_STATUS_CLOCK_FREQUENCY_VALUE),
+      flags  = 0,
+      key    = 0;
+    text
+      help   = STRING_TOKEN(STR_SPI_WRITE_ERASE_CLOCK_FREQUENCY_HELP),
+      text   = STRING_TOKEN(STR_SPI_WRITE_ERASE_CLOCK_FREQUENCY_PROMPT),
+      text   = STRING_TOKEN(STR_SPI_WRITE_ERASE_CLOCK_FREQUENCY_VALUE),
+      flags  = 0,
+     key    = 0;
+
+    text
+      help   = STRING_TOKEN(STR_SPI_FAST_READ_CLOCK_FREQUENCY_HELP),
+      text   = STRING_TOKEN(STR_SPI_FAST_READ_CLOCK_FREQUENCY_PROMPT),
+      text   = STRING_TOKEN(STR_SPI_FAST_READ_CLOCK_FREQUENCY_VALUE),
+      flags  = 0,
+      key    = 0;
+    text
+      help   = STRING_TOKEN(STR_SPI_FAST_READ_SUPPORT_HELP),
+      text   = STRING_TOKEN(STR_SPI_FAST_READ_SUPPORT_PROMPT),
+      text   = STRING_TOKEN(STR_SPI_FAST_READ_SUPPORT_VALUE),
+      flags  = 0,
+      key    = 0;
+
+    text
+      help   = STRING_TOKEN(STR_SPI_NUMBER_OF_COMPONENTS_HELP),
+      text   = STRING_TOKEN(STR_SPI_NUMBER_OF_COMPONENTS_PROMPT),
+      text   = STRING_TOKEN(STR_SPI_NUMBER_OF_COMPONENTS_VALUE),
+      flags  = 0,
+      key    = 0;
+    suppressif   ideqval SETUP_DATA.TwoComponents == 0;
+      text
+        help   = STRING_TOKEN(STR_SPI1_DENSITY_HELP),
+        text   = STRING_TOKEN(STR_SPI1_DENSITY_PROMPT),
+        text   = STRING_TOKEN(STR_SPI1_DENSITY_VALUE),
+        flags  = 0,
+        key    = 0;
+    endif;  
+
+    text
+      help   = STRING_TOKEN(STR_SPI0_DENSITY_HELP),
+      text   = STRING_TOKEN(STR_SPI0_DENSITY_PROMPT),
+      text   = STRING_TOKEN(STR_SPI0_DENSITY_VALUE),
+      flags  = 0,
+      key    = 0;
+    
+    SEPARATOR
+    text
+      help  = STRING_TOKEN(STR_CHIP_EC_REV_HELP),
+      text  = STRING_TOKEN(STR_CHIP_EC_REV_NAME),
+      text  = STRING_TOKEN(STR_CHIP_EC_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_ESPI_SHARING_MODE_HELP),
+      text  = STRING_TOKEN(STR_ESPI_SHARING_MODE_NAME),
+      text  = STRING_TOKEN(STR_ESPI_SHARING_MODE_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_ME_FW_REV_HELP),
+      text  = STRING_TOKEN(STR_ME_FW_REV_PROMPT),
+      text  = STRING_TOKEN(STR_ME_FW_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+    text
+      help  = STRING_TOKEN(STR_ME_FW_SKU_HELP),
+      text  = STRING_TOKEN(STR_ME_FW_SKU_PROMPT),
+      text  = STRING_TOKEN(STR_ME_FW_SKU_VALUE),
+      flags = 0,
+      key   = 0;
+    text
+      help  = STRING_TOKEN(STR_PMC_FW_REV_HELP),
+      text  = STRING_TOKEN(STR_PMC_FW_REV_PROMPT),
+      text  = STRING_TOKEN(STR_PMC_FW_REV_VALUE),
+      flags = 0,
+      key   = 0;
+
+#endif 
+#endif 
+
+#ifdef CONTROLS_WITH_DEFAULTS
+
+#ifdef MAIN_FORM_SET
+#ifdef FORM_SET_TYPEDEF
+  #include <OemSetup.h>
+#endif 
+#ifdef FORM_SET_VARSTORE
+   
+           
+                                 
+
+   
+        
+       
+       
+#endif 
+#ifdef FORM_SET_ITEM
+    
+    
+    
+    
+    
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+    
+    
+    
+    
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+    
+    
+    
+    
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+        
+      
+           
+           
+           
+          
+            
+
+      
+           
+           
+           
+          
+            
+     
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+    
+    
+    
+    
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+    
+          
+          
+          
+         
+           
+
+    
+          
+          
+          
+         
+           
+    
+          
+          
+          
+         
+          
+
+    
+          
+          
+          
+         
+           
+    
+          
+          
+          
+         
+           
+
+    
+          
+          
+          
+         
+           
+          
+      
+            
+            
+            
+           
+             
+      
+
+    
+          
+          
+          
+         
+           
+    
+    
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+    
+         
+         
+         
+        
+          
+    
+         
+         
+         
+        
+          
+
+#endif 
+#endif 
+
+#endif

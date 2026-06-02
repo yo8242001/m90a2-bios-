@@ -1,0 +1,20 @@
+#TOKEN
+#    Name = "LEM_PROGRESS_REPORT_LIB_SUPPORT"
+#    Value = "1"
+#    TokenType = Boolean
+#    Master = Yes
+#End
+
+INFComponent
+    Name  = "LEMProgressReportLib"
+    File  = "LEMProgressReportLib.inf"
+    Package  = "LenovoPkg"
+End
+
+## override the AmiProgressReportLib with Lenovo's progress report Library
+## this is used during flash update.
+LibraryMapping
+    Class  = "AmiProgressReportLib"
+    Instance  = "LenovoPkg.LEMProgressReportLib"
+End
+

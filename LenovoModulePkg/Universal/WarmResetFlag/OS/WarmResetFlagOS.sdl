@@ -1,0 +1,48 @@
+PCIDEVICE
+    Title  = "WarmReset"
+    Parent  = "PciHost (Virtual)"
+    Attribute  = "0x0"
+    Dev_type  = "Container"
+    Dev  = 00h
+    Fun  = 00h
+    SleepNum  = 01h
+    ASLfile  = "'LenovoModulePkg\Universal\WarmResetFlag\OS\WarmResetFlagOS.asl;After Pci Tree'"
+    DeviceType = OnBoard
+    PCIBusSize = 32bit
+    ROMMain = No
+    Virtual = Yes
+    ASL_PTS  = "Method;\RPOP(Arg0)"
+    ASL_WAK  = ""
+End
+
+TOKEN
+    Name  = "WARM_RESET_FALG_OS_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WarmResetFlag on OS support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "WVAL"
+    Value  = "$(WARM_RESET_FLAG_SMI_VALUE)"
+    Help  = "warm reset flag Sw SMI value"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+TOKEN
+    Name  = "IOB2"
+    Value  = "$(SW_SMI_IO_ADDRESS)"
+    TokenType = Integer
+    TargetASL = Yes
+End
+
+INFComponent
+    Name  = "WarmResetFlagOS"
+    File  = "WarmResetFlagOS.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+

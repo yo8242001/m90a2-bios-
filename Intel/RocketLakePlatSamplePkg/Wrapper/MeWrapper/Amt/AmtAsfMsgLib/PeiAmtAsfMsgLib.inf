@@ -1,0 +1,36 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+[Defines]
+  INF_VERSION = 0x00010017
+  BASE_NAME = PeiAmtAsfMsgLib
+  FILE_GUID = AE52DEC7-D432-4366-B77F-2D20CDCD4AB0
+  VERSION_STRING = 1.0
+  MODULE_TYPE = PEIM
+  LIBRARY_CLASS = PeiAmtAsfMsgLib
+
+[LibraryClasses]
+  PeimEntryPoint
+  BaseLib
+  DebugLib
+  AsfMsgLib
+  ActiveManagementLib
+  PeiServicesLib
+  BaseMemoryLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[Sources]
+  PeiAmtAsfMsgLib.c
+
+[Ppis]
+  gHeciPpiGuid

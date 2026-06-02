@@ -1,0 +1,87 @@
+TOKEN
+    Name  = "IpBlock_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IpBlock support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "PTT_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Intel PTT support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MeGuidLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MeGuidLib support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "MeLibPpi_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MeLibPpi support in Project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "MeProtocolLib_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MeProtocolLib support in Project"
+    TokenType = Boolean
+End
+
+PATH
+    Name  = "MeGuidLib_DIR"
+    Path  = "Intel/ClientOneSiliconPkg/Me/Guid"
+End
+
+PATH
+    Name  = "MeLibPpi_DIR"
+    Path  = "Intel/ClientOneSiliconPkg/Me/Ppi"
+End
+
+PATH
+    Name  = "MeProtocolLib_DIR"
+    Path  = "Intel/ClientOneSiliconPkg/Me/Protocol"
+End
+
+
+TOKEN
+    Name  = "=============== IpBlock Regs Output =============="
+    TokenType = Expression
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsPmcPlat"
+    Path  = "Build"
+    File  = "AmiPchRegsPmcPlat.h"
+    Template  = "Pmc/IncludePrivate/Register/PmcRegsVer2.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsPsfPlat"
+    Path  = "Build"
+    File  = "AmiPchRegsPsfPlat.h"
+    Template  = "Psf/IncludePrivate/Register/PsfRegsVer2.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsThermal"
+    Path  = "Build"
+    File  = "AmiPchRegsThermal.h"
+    Template  = "Thermal/IncludePrivate/Register/ThermalRegs.h"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPchRegsSpi"
+    Path  = "Build"
+    File  = "AmiPchRegsSpi.h"
+    Template  = "Spi/IncludePrivate/Register/SpiRegs.h"
+End

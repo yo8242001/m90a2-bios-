@@ -1,0 +1,111 @@
+TOKEN
+    Name  = "PlatSamplePkg_CapsuleUpdate_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform CapsuleUpdate support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "CapsuleUpdatePolicyLib"
+    File  = "CapsuleUpdatePolicyLib/CapsuleUpdatePolicyLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "CapsuleUpdatePolicyLib"
+    Instance  = "RocketLakePlatSamplePkg.CapsuleUpdatePolicyLib"
+End
+
+INFComponent
+    Name  = "FwUpdateLib"
+    File  = "FwUpdateLib/FwUpdateLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    PreProcess = Yes
+End
+
+LibraryMapping
+    Class  = "FwUpdateLib"
+    Instance  = "RocketLakePlatSamplePkg.FwUpdateLib"
+End
+
+INFComponent
+    Name  = "PlatformFlashAccessLib"
+    File  = "PlatformFlashAccessLib/PlatformFlashAccessLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PlatformFlashAccessLib"
+    Instance  = "RocketLakePlatSamplePkg.PlatformFlashAccessLib"
+End
+
+INFComponent
+    Name  = "SeamlessRecoverySupportLib"
+    File  = "SeamlessRecoverySupportLib/SeamlessRecoverySupportLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "SeamlessRecoverySupportLib"
+    Instance  = "RocketLakePlatSamplePkg.SeamlessRecoverySupportLib"
+End
+
+INFComponent
+    Name  = "FmpDeviceLibMe"
+    File  = "FmpDeviceLibMe/FmpDeviceLibMe.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "FmpDeviceLib"
+    Instance  = "RocketLakePlatSamplePkg.FmpDeviceLibMe" 
+    Override = "FmpDevicePkg.FmpDeviceDxeMe"
+    TOKEN = "FMP_DEVICE_DXE_ME_SUPPORT" "=" "1"
+End
+
+#======     FMP BtgAcm Confing   ==========
+TOKEN
+    Name  = "FMP_DEVICE_DXE_BTGACM_SUPPORT"
+    Value  = "1"
+    Help  = "Enable FMP device dxe mp support"
+    TokenType = Boolean
+    TargetH = Yes
+    TOKEN = "FlashUcAcm_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "FmpDeviceDxeBtGAcm"
+    File  = "FmpDxe/FmpDxe.inf"
+    Package  = "FmpDevicePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Path = "FMPDEVICEPKG_DIR" 
+    FILE_GUID = "4e88068b-41b2-4e05-893c-db0b43f7d348"
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1"
+End
+
+
+PcdMapping
+    Name  = "PcdFmpDeviceImageIdName"
+    GuidSpace  = "gFmpDevicePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "L'RocketLake BtGACM BIOS Firmware Device'"
+    Override  = "FmpDevicePkg.FmpDeviceDxeBtGAcm"
+    TargetDSC = Yes
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1" 
+End
+
+INFComponent
+    Name  = "FmpDeviceLibBtGAcm"
+    File  = "FmpDeviceLibBtGAcm/FmpDeviceLibBtGAcm.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1" 
+End
+
+LibraryMapping
+    Class  = "FmpDeviceLib"
+    Instance  = "RocketLakePlatSamplePkg.FmpDeviceLibBtGAcm" 
+    Override = "FmpDevicePkg.FmpDeviceDxeBtGAcm"
+    TOKEN = "FMP_DEVICE_DXE_BTGACM_SUPPORT" "=" "1" 
+End

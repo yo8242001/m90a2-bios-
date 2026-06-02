@@ -1,0 +1,150 @@
+ AmtInitDxe
+
+ Timestamp is 69fc3081 (Thu May  7 14:26:09 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000174H .text                   CODE
+ 0001:00000174 00000db4H .text$mn                CODE
+ 0002:00000000 00000810H .data                   DATA
+ 0002:00000810 00000050H .rdata                  DATA
+ 0002:00000860 00000048H .bss                    DATA
+ 0002:000008a8 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 000000e4H .pdata                  DATA
+ 0004:00000000 000000c0H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       InternalMemCopyMem         0000000000000260     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000040       InternalMemZeroMem         00000000000002a0     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000060       CpuPause                   00000000000002c0     BaseLib:CpuPause.obj
+ 0001:00000070       AsmReadTsc                 00000000000002d0     BaseLib:ReadTsc.obj
+ 0001:00000080       AsmWbinvd                  00000000000002e0     BaseLib:Wbinvd.obj
+ 0001:00000090       EnableInterrupts           00000000000002f0     BaseLib:EnableInterrupts.obj
+ 0001:000000a0       DisableInterrupts          0000000000000300     BaseLib:DisableInterrupts.obj
+ 0001:000000b0       AsmReadEflags              0000000000000310     BaseLib:ReadEflags.obj
+ 0001:000000c0       InternalMemCompareMem      0000000000000320     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:000000e0       AsmCpuidEx                 0000000000000340     BaseLib:CpuIdEx.obj
+ 0001:00000110       AsmCpuid                   0000000000000370     BaseLib:CpuId.obj
+ 0001:00000140       AsmReadCr0                 00000000000003a0     BaseLib:ReadCr0.obj
+ 0001:00000150       AsmWriteCr0                00000000000003b0     BaseLib:WriteCr0.obj
+ 0001:00000160       AsmWriteCr4                00000000000003c0     BaseLib:WriteCr4.obj
+ 0001:00000170       AsmReadCr4                 00000000000003d0     BaseLib:ReadCr4.obj
+ 0001:00000174       _ModuleEntryPoint          00000000000003d4 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:00000188       ProcessLibraryConstructorList 00000000000003e8 f   AmtInitDxe:AutoGen.obj
+ 0001:00000308       ProcessModuleEntryPointList 0000000000000568 f   AmtInitDxe:AutoGen.obj
+ 0001:000003dc       AsfTableRmcpOnReadyToBoot  000000000000063c f   AmtInitDxe:AmtInitDxe.obj
+ 0001:000004e0       QueryKvm                   0000000000000740 f   AmtInitDxe:Kvm.obj
+ 0001:00000618       SendPostPacket             0000000000000878 f   AmtInitDxe:PetMessage.obj
+ 0001:00000708       SaveForcePushErrorEvent    0000000000000968 f   AmtInitDxe:PetMessage.obj
+ 0001:00000834       AmtReportStatusCode        0000000000000a94 f   AmtInitDxe:PetMessage.obj
+ 0001:00000930       PetStatusCodeReportListener 0000000000000b90 f   AmtInitDxe:PetMessage.obj
+ 0001:00000938       PetExitBootServicesEventNotify 0000000000000b98 f   AmtInitDxe:PetMessage.obj
+ 0001:0000097c       PetMessageInit             0000000000000bdc f   AmtInitDxe:PetMessage.obj
+ 0001:00000aec       InternalAllocatePool       0000000000000d4c f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000b1c       AllocateZeroPool           0000000000000d7c f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000b48       InternalAllocateCopyPool   0000000000000da8 f   UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00000b88       EfiGetSystemConfigurationTable 0000000000000de8 f   UefiLib:UefiLib.obj
+ 0001:00000be4       GetNextGuidHob             0000000000000e44 f   DxeHobLib:HobLib.obj
+ 0001:00000c20       GetFirstGuidHob            0000000000000e80 f   DxeHobLib:HobLib.obj
+ 0001:00000c58       InternalAcpiDelay          0000000000000eb8 f   DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0001:00000cb8       AmtQueryKvm                0000000000000f18 f   DxeAmtHeciLib:DxeAmtHeciLib.obj
+ 0001:00000ddc       InitializeAsfLib           000000000000103c f   DxeAsfLib:DxeAsfLib.obj
+ 0001:00000e44       InitializeAslUpdateLib     00000000000010a4 f   DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0001:00000e88       LocateAcpiTableBySignature 00000000000010e8 f   DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0002:00000000       gAmtDxeConfigGuid          00000000000011a0     AmtInitDxe:AutoGen.obj
+ 0002:00000010       gHeciProtocolGuid          00000000000011b0     AmtInitDxe:AutoGen.obj
+ 0002:00000020       gAmtPolicyHobGuid          00000000000011c0     AmtInitDxe:AutoGen.obj
+ 0002:00000030       gEfiConsoleOutDeviceGuid   00000000000011d0     AmtInitDxe:AutoGen.obj
+ 0002:00000040       gEfiEventReadyToBootGuid   00000000000011e0     AmtInitDxe:AutoGen.obj
+ 0002:00000050       gAmtPetQueueHobGuid        00000000000011f0     AmtInitDxe:AutoGen.obj
+ 0002:00000060       gAmtForcePushPetHobGuid    0000000000001200     AmtInitDxe:AutoGen.obj
+ 0002:00000070       gAmtForcePushPetPolicyGuid 0000000000001210     AmtInitDxe:AutoGen.obj
+ 0002:00000080       gEfiRscHandlerProtocolGuid 0000000000001220     AmtInitDxe:AutoGen.obj
+ 0002:00000090       gEfiAcpiTableProtocolGuid  0000000000001230     AmtInitDxe:AutoGen.obj
+ 0002:000000a0       gEfiAcpiSdtProtocolGuid    0000000000001240     AmtInitDxe:AutoGen.obj
+ 0002:000000b0       gEfiHobListGuid            0000000000001250     AmtInitDxe:AutoGen.obj
+ 0002:000000c0       gAlertStandardFormatProtocolGuid 0000000000001260     AmtInitDxe:AutoGen.obj
+ 0002:000000d0       gEfiEventExitBootServicesGuid 0000000000001270     AmtInitDxe:AutoGen.obj
+ 0002:000000e0       gAmtForcePushPetVariableGuid 0000000000001280     AmtInitDxe:AutoGen.obj
+ 0002:000000f0       gEfiSmmBase2ProtocolGuid   0000000000001290     AmtInitDxe:AutoGen.obj
+ 0002:00000100       gDxeAmtPolicyGuid          00000000000012a0     AmtInitDxe:AutoGen.obj
+ 0002:00000110       mFrequencyHobGuid          00000000000012b0     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000120       mAsfProgressDataHubMap     00000000000012c0     PeiDxeAsfMsgLib:AsfMsgLib.obj
+ 0002:00000200       mAsfFrameworkMessage       00000000000013a0     PeiDxeAsfMsgLib:AsfMsgLib.obj
+ 0002:000006b0       mAsfErrorDataHubMap        0000000000001850     PeiDxeAsfMsgLib:AsfMsgLib.obj
+ 0002:00000810       ??_C@_1CK@EHDKLLIH@?$AAA?$AAm?$AAt?$AAF?$AAo?$AAr?$AAc?$AAe?$AAP?$AAu?$AAs?$AAh?$AAE?$AAr?$AAr?$AAo?$AAr?$AAP?$AAE?$AAT?$AA?$AA@ 00000000000019b0     AmtInitDxe:PetMessage.obj
+ 0002:00000860       mProgressEventEnabled      0000000000001a00     AmtInitDxe:PetMessage.obj
+ 0002:00000868       gST                        0000000000001a08     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000870       gBS                        0000000000001a10     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000878       gRT                        0000000000001a18     UefiRuntimeServicesTableLib:UefiRuntimeServicesTableLib.obj
+ 0002:00000880       mHobList                   0000000000001a20     DxeHobLib:HobLib.obj
+ 0002:00000890       mAsfBootOptions            0000000000001a30     DxeAsfLib:DxeAsfLib.obj
+
+ entry point at        0001:00000174
+
+ Static symbols
+
+ 0001:0000001a       InternalMemCopyMem.0       000000000000027a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000002a       @CopyBackward              000000000000028a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000033       @CopyBytes                 0000000000000293     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000000f5       AsmCpuidEx.0               0000000000000355     BaseLib:CpuIdEx.obj
+ 0001:000000fc       AsmCpuidEx.1               000000000000035c     BaseLib:CpuIdEx.obj
+ 0001:00000103       AsmCpuidEx.2               0000000000000363     BaseLib:CpuIdEx.obj
+ 0001:0000010c       AsmCpuidEx.3               000000000000036c     BaseLib:CpuIdEx.obj
+ 0001:0000011f       AsmCpuid.0                 000000000000037f     BaseLib:CpuId.obj
+ 0001:00000124       AsmCpuid.1                 0000000000000384     BaseLib:CpuId.obj
+ 0001:0000012b       AsmCpuid.2                 000000000000038b     BaseLib:CpuId.obj
+ 0001:00000134       AsmCpuid.3                 0000000000000394     BaseLib:CpuId.obj
+ 0001:00000da8       GetSpecialParamLowByteState 0000000000001008 f   DxeAsfLib:DxeAsfLib.obj
+ 0002:00000888       mInSmm                     0000000000001a28     MeUtilsLib:MeUtilsDxeSmmLib.obj
+ 0002:00000898       mAcpiSdt                   0000000000001a38     DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0002:000008a0       mAcpiTable                 0000000000001a40     DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   0000000000001ae0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 0000000000001aec     AmtInitDxe:AutoGen.obj
+ 0003:00000018       $pdata$ProcessModuleEntryPointList 0000000000001af8     AmtInitDxe:AutoGen.obj
+ 0003:00000024       $pdata$AsfTableRmcpOnReadyToBoot 0000000000001b04     AmtInitDxe:AmtInitDxe.obj
+ 0003:00000030       $pdata$QueryKvm            0000000000001b10     AmtInitDxe:Kvm.obj
+ 0003:0000003c       $pdata$SendPostPacket      0000000000001b1c     AmtInitDxe:PetMessage.obj
+ 0003:00000048       $pdata$SaveForcePushErrorEvent 0000000000001b28     AmtInitDxe:PetMessage.obj
+ 0003:00000054       $pdata$AmtReportStatusCode 0000000000001b34     AmtInitDxe:PetMessage.obj
+ 0003:00000060       $pdata$PetExitBootServicesEventNotify 0000000000001b40     AmtInitDxe:PetMessage.obj
+ 0003:0000006c       $pdata$PetMessageInit      0000000000001b4c     AmtInitDxe:PetMessage.obj
+ 0003:00000078       $pdata$InternalAllocatePool 0000000000001b58     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000084       $pdata$AllocateZeroPool    0000000000001b64     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000090       $pdata$InternalAllocateCopyPool 0000000000001b70     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:0000009c       $pdata$GetFirstGuidHob     0000000000001b7c     DxeHobLib:HobLib.obj
+ 0003:000000a8       $pdata$InternalAcpiDelay   0000000000001b88     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0003:000000b4       $pdata$AmtQueryKvm         0000000000001b94     DxeAmtHeciLib:DxeAmtHeciLib.obj
+ 0003:000000c0       $pdata$InitializeAsfLib    0000000000001ba0     DxeAsfLib:DxeAsfLib.obj
+ 0003:000000cc       $pdata$InitializeAslUpdateLib 0000000000001bac     DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0003:000000d8       $pdata$LocateAcpiTableBySignature 0000000000001bb8     DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000001be0     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$InitializeAslUpdateLib 0000000000001be0     DxeAslUpdateLib:DxeAslUpdateLib.obj
+ 0004:00000000       $unwind$InternalAllocatePool 0000000000001be0     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000000       $unwind$PetExitBootServicesEventNotify 0000000000001be0     AmtInitDxe:PetMessage.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000001be8     AmtInitDxe:AutoGen.obj
+ 0004:00000014       $unwind$ProcessModuleEntryPointList 0000000000001bf4     AmtInitDxe:AutoGen.obj
+ 0004:0000001c       $unwind$AsfTableRmcpOnReadyToBoot 0000000000001bfc     AmtInitDxe:AmtInitDxe.obj
+ 0004:0000002c       $unwind$QueryKvm           0000000000001c0c     AmtInitDxe:Kvm.obj
+ 0004:0000003c       $unwind$SendPostPacket     0000000000001c1c     AmtInitDxe:PetMessage.obj
+ 0004:00000048       $unwind$SaveForcePushErrorEvent 0000000000001c28     AmtInitDxe:PetMessage.obj
+ 0004:00000058       $unwind$AmtReportStatusCode 0000000000001c38     AmtInitDxe:PetMessage.obj
+ 0004:0000006c       $unwind$PetMessageInit     0000000000001c4c     AmtInitDxe:PetMessage.obj
+ 0004:00000078       $unwind$InitializeAsfLib   0000000000001c58     DxeAsfLib:DxeAsfLib.obj
+ 0004:00000078       $unwind$AllocateZeroPool   0000000000001c58     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000078       $unwind$GetFirstGuidHob    0000000000001c58     DxeHobLib:HobLib.obj
+ 0004:00000080       $unwind$InternalAllocateCopyPool 0000000000001c60     UefiMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:0000008c       $unwind$InternalAcpiDelay  0000000000001c6c     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0004:0000009c       $unwind$AmtQueryKvm        0000000000001c7c     DxeAmtHeciLib:DxeAmtHeciLib.obj
+ 0004:000000b0       $unwind$LocateAcpiTableBySignature 0000000000001c90     DxeAslUpdateLib:DxeAslUpdateLib.obj

@@ -1,0 +1,47 @@
+TOKEN
+	Name  = "CustomComboControlBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling CCustomComboControlBin_SUPPORT in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+    TargetH = Yes
+	Master = Yes
+	TOKEN = "CustomListBoxControlBin_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "CustomComboControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "CUSTOM_COMBO_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_COMBO_CONTROL_DIR)/CustomComboDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_COMBO_CONTROL, CreateCCustomComboControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_COMBO_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_COMBO_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_2"
+    Help  = ""
+    TokenType = Expression   
+    TargetH = Yes   
+End

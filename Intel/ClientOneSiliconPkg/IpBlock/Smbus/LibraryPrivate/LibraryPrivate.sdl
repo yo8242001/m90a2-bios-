@@ -1,0 +1,53 @@
+TOKEN
+    Name  = "Smbus_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Smbus LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseSmbusLib"
+    File  = "BaseSmbusLib/BaseSmbusLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmbusLib"
+    Instance  = "ClientOneSiliconPkg.BaseSmbusLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSmbusCommonLib"
+    File  = "PeiDxeSmmSmbusCommonLib/PeiDxeSmmSmbusCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmbusCommonLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSmbusCommonLib"
+End
+
+INFComponent
+    Name  = "PeiSmbusLib"
+    File  = "PeiSmbusLib/PeiSmbusLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSmbusLib"
+    Instance  = "ClientOneSiliconPkg.PeiSmbusLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiSmbusPolicyLib"
+    File  = "PeiSmbusPolicyLib/PeiSmbusPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSmbusPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSmbusPolicyLib"
+    ModuleTypes  = "PEIM"
+End

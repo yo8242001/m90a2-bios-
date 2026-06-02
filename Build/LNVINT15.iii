@@ -1,0 +1,130 @@
+TITLE	LNVINT15.ASM -- OEM INTERRUPT IMPLEMENTATION EXAMPLE
+;*************************************************************************
+;*************************************************************************
+;**                                                                     **
+;**                 (C)Copyright 1984-2009 Lenovo Group		           **
+;**                                                                     **
+;**                       All Rights Reserved                           **
+;**                                                                     **
+;**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;**                                                                     **
+;**                       Phone: 86-10-58868888                         **
+;**										    **
+;*************************************************************************
+;*************************************************************************
+;
+; $Header: \Lenovo\TVT\LNVInt15\LNVINT15.asm $
+;
+;******************************************************************************
+; Revision History
+; ----------------
+;
+; 1     2010/12/06 2:00p Jakesenwang
+;
+;******************************************************************************
+	include token.equ
+.586p
+
+SYRMA_SWSMI_SBDS	equ	534d2120h
+	
+CSMOEM_CSEG SEGMENT PARA PUBLIC 'CODE' USE16
+	ASSUME cs:CSMOEM_CSEG, ds:CSMOEM_CSEG
+
+
+OldIntHandler	LABEL DWORD
+	IntOfsSav	dw	0
+	IntSegSav	dw	0
+;<LENOVO_PHDR_START>
+;---------------------------------------------------------------------------
+;
+; Name:		OemInt15
+;
+; Description:	OEM Interrupt function implementation example. In this example
+;				int 15 function FF return AA55 in AX with CF=0.
+;
+; Input:        	AX	- 4200h
+;
+; Output:       	NC - function supported
+;			AX = 0001 - F11/Enter was hit
+;			AX = 0000 - F11/Enter was not hit
+;		CY - function not supported
+;---------------------------------------------------------------------------
+;<LENOVO_PHDR_END>
+
+RnRInt15Proc PROC NEAR PUBLIC
+
+	cmp	ax, 04200h  ; Lenovo TVT function
+	je	CheckTVTF11KeyPress
+
+    STC ; CY - function not supported
+	jmp	DWORD PTR cs:[OldIntHandler]
+
+CheckTVTF11KeyPress:
+
+IF 	MKF_RNR_USE_CMOS
+; change back to use cmos set int15 f11 flags because we maybe remove the syrma support
+	push	ax
+	push	dx
+	
+	mov	dx, MKF_TVT_CMOS_IO_EXT_INDEX
+	mov	al, MKF_CMOS_RNR_OFFSET
+	cmp	al, 80h
+	jae	isBank2
+	mov	dx, MKF_TVT_CMOS_ADDR_PORT
+isBank2:
+
+	out	dx, al
+	mov	al, 1
+	inc	dx
+	out	dx, al
+	
+	pop	dx
+	pop	ax
+	
+ELSE	;MKF_RNR_USE_CMOS
+
+; we trige a sw smi to save the int 15 have been done: the variable RnRApNvs(in syamaswsmi.c)
+	push	eax
+	push	ebx
+	mov	eax, SYRMA_SWSMI_SBDS
+	mov	ebx, MKF_AP_SwSmi_Ebx
+	out	MKF_SW_SMI_IO_ADDRESS, al
+	pop	ebx
+	pop	eax
+	
+ENDIF	;MKF_RNR_USE_CMOS
+
+;read flag from BDA 4d0h
+	push 	es
+	xor 	ax, ax
+	push 	ax
+	pop 	es
+
+	mov	al, byte ptr es:[4d0h]
+
+;	mov	byte ptr es:[4d0h], 0    ; clear flag
+	CLC ; NC - function supported
+
+	pop es
+	nop
+	retf 2
+RnRInt15Proc ENDP
+
+CSMOEM_CSEG ENDS
+
+END
+
+;*************************************************************************
+;*************************************************************************
+;**                                                                     **
+;**                 (C)Copyright 1984-2009 Lenovo Group		           **
+;**                                                                     **
+;**                       All Rights Reserved                           **
+;**                                                                     **
+;**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+;**                                                                     **
+;**                       Phone: 86-10-58868888                         **
+;**										    **
+;*************************************************************************
+;*************************************************************************
+

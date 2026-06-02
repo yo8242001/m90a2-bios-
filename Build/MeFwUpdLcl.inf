@@ -1,0 +1,36 @@
+
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MeFwUpdLcl
+  FILE_GUID                      = A11585B7-8FA2-4F1C-AA6F-DD6309469613
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = MeFwUpdLclEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../AmiModulePkg\Ofbd\Meud\MEFwUpdLcl/MEFwUpdLcl.c
+
+[Packages] 
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  Build/ChipsetReference.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  MemoryAllocationLib
+  UefiLib
+  
+[Depex]
+gHeciProtocolGuid
+
+

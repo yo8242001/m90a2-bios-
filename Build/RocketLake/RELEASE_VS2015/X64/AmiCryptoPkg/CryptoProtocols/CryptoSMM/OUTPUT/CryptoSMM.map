@@ -1,0 +1,566 @@
+ CryptoSMM
+
+ Timestamp is 69fc306c (Thu May  7 14:25:48 2026)
+
+ Preferred load address is 0000000000000000
+
+ Start         Length     Name                   Class
+ 0001:00000000 00000360H .text                   CODE
+ 0001:00000360 0000c8aaH .text$mn                CODE
+ 0002:00000000 00000190H .data                   DATA
+ 0002:00000190 00000920H .rdata                  DATA
+ 0002:00000ab0 000002d0H .bss                    DATA
+ 0002:00000d80 00000090H .rdata$zzzdbg           DATA
+ 0003:00000000 00000594H .pdata                  DATA
+ 0004:00000000 00000644H .xdata                  DATA
+
+  Address         Publics by Value              Rva+Base               Lib:Object
+
+ 0000:00000000       __guard_iat_table          0000000000000000     <absolute>
+ 0000:00000000       __dynamic_value_reloc_table 0000000000000000     <absolute>
+ 0000:00000000       __guard_iat_count          0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_table      0000000000000000     <absolute>
+ 0000:00000000       __guard_flags              0000000000000000     <absolute>
+ 0000:00000000       __guard_longjmp_count      0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_count         0000000000000000     <absolute>
+ 0000:00000000       __guard_fids_table         0000000000000000     <absolute>
+ 0000:00000000       __ImageBase                0000000000000000     <linker-defined>
+ 0001:00000000       SetJump                    0000000000001000     BaseLib:SetJump.obj
+ 0001:000000d0       InternalLongJump           00000000000010d0     BaseLib:LongJump.obj
+ 0001:00000180       CpuPause                   0000000000001180     BaseLib:CpuPause.obj
+ 0001:00000190       AsmReadTsc                 0000000000001190     BaseLib:ReadTsc.obj
+ 0001:000001a0       AsmWbinvd                  00000000000011a0     BaseLib:Wbinvd.obj
+ 0001:000001b0       EnableInterrupts           00000000000011b0     BaseLib:EnableInterrupts.obj
+ 0001:000001c0       DisableInterrupts          00000000000011c0     BaseLib:DisableInterrupts.obj
+ 0001:000001d0       AsmReadEflags              00000000000011d0     BaseLib:ReadEflags.obj
+ 0001:000001e0       InternalMemCopyMem         00000000000011e0     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000220       InternalMemZeroMem         0000000000001220     BaseMemoryLibRepStr:ZeroMem.obj
+ 0001:00000240       InternalMemCompareMem      0000000000001240     BaseMemoryLibRepStr:CompareMem.obj
+ 0001:00000260       InternalMemSetMem          0000000000001260     BaseMemoryLibRepStr:SetMem.obj
+ 0001:00000280       InternalMemSetMem64        0000000000001280     BaseMemoryLibRepStr:SetMem64.obj
+ 0001:000002a0       InternalMemSetMem32        00000000000012a0     BaseMemoryLibRepStr:SetMem32.obj
+ 0001:000002c0       AsmCpuidEx                 00000000000012c0     BaseLib:CpuIdEx.obj
+ 0001:000002f0       AsmCpuid                   00000000000012f0     BaseLib:CpuId.obj
+ 0001:00000320       AsmReadCr0                 0000000000001320     BaseLib:ReadCr0.obj
+ 0001:00000330       AsmWriteCr0                0000000000001330     BaseLib:WriteCr0.obj
+ 0001:00000340       AsmWriteCr4                0000000000001340     BaseLib:WriteCr4.obj
+ 0001:00000350       AsmReadCr4                 0000000000001350     BaseLib:ReadCr4.obj
+ 0001:00000360       _ModuleEntryPoint          0000000000001360 f   UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0001:000003d8       ProcessLibraryConstructorList 00000000000013d8 f   CryptoSMM:AutoGen.obj
+ 0001:00000554       DxeHash                    0000000000001554 f   CryptoSMM:CryptoDxe.obj
+ 0001:00000688       DxePkcs7Verify             0000000000001688 f   CryptoSMM:CryptoDxe.obj
+ 0001:00000d30       DxePkcs1Verify             0000000000001d30 f   CryptoSMM:CryptoDxe.obj
+ 0001:00000ea0       CryptoGetFwKey             0000000000001ea0 f   CryptoSMM:CryptoDxe.obj
+ 0001:00000f50       DxeGetKey                  0000000000001f50 f   CryptoSMM:CryptoDxe.obj
+ 0001:0000102c       DxeVerifyKey               000000000000202c f   CryptoSMM:CryptoDxe.obj
+ 0001:0000120c       InSmmFunction              000000000000220c f   CryptoSMM:CryptoDxe.obj
+ 0001:00001360       InternalAssertJumpBuffer   0000000000002360 f   BaseLib:SetJump.obj
+ 0001:00001364       BufferInSmram              0000000000002364 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000013a8       InternalAllocatePool       00000000000023a8 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:000013d8       FreePool                   00000000000023d8 f   SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0001:00001414       GetHobList                 0000000000002414 f   DxeHobLib:HobLib.obj
+ 0001:00001480       GetFirstGuidHob            0000000000002480 f   DxeHobLib:HobLib.obj
+ 0001:000014d0       MemCmp                     00000000000024d0 f   AmiDxeLib:Memory.obj
+ 0001:00001548       GetEfiConfigurationTable   0000000000002548 f   AmiDxeLib:EfiLib.obj
+ 0001:00001598       LibInitStatusCodePtr       0000000000002598 f   AmiDxeLib:EfiLib.obj
+ 0001:00001620       TraceGetAmiDebugServicesProtocolInstance 0000000000002620 f   AmiDxeLib:EfiLib.obj
+ 0001:00001704       GetSmstConfigurationTable  0000000000002704 f   AmiDxeLib:EfiLib.obj
+ 0001:00001764       crypto_import_rsa2048_public_key 0000000000002764 f   AmiCryptLibSmm:RSAKeyImport.obj
+ 0001:00001850       crypto_public_key_import   0000000000002850 f   AmiCryptLibSmm:RSAKeyImport.obj
+ 0001:00001914       crypto_public_key_decrypt_pkcs1 0000000000002914 f   AmiCryptLibSmm:RSAKeyImport.obj
+ 0001:00001a20       Pkcs7_store_octet_string   0000000000002a20 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00001ad4       Pkcs7_parse_IssuerSerial_sequence 0000000000002ad4 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00001bb4       pkcs7_parse_signer_info_enc_digest_info 0000000000002bb4 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00001e24       Pkcs7_signer_info_common_hdr_parse 0000000000002e24 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00002440       Pkcs7_TimeStamp_parse      0000000000003440 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:000025d4       Pkcs7_signer_info_parse    00000000000035d4 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00002684       Pkcs7_parse_Authenticode_contentInfo 0000000000003684 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00002840       Pkcs7_parse_contentInfo_tstInfo 0000000000003840 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00002c98       Pkcs7_parse_Authenticode_certificate 0000000000003c98 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:000032bc       Pkcs7_return_signing_cerificate 00000000000042bc f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003340       Pkcs7_x509_certificate_chain_validate_with_timestamp 0000000000004340 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:000036a4       Pkcs7_parse_digestAlgorithm 00000000000046a4 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003754       crypto_calculate_digest    0000000000004754 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003828       Pkcs7_Pkcs1_decrypt_validate_digest 0000000000004828 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003a04       Pkcs7_RsaSsa_Pss_decrypt_validate_digest 0000000000004a04 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003b28       Pkcs7_certificate_validate_digest 0000000000004b28 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003da0       Pkcs7_certificate_validate_timestamp_digest 0000000000004da0 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003ec8       Pkcs7_x509_return_pubKey   0000000000004ec8 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00003f74       Pkcs7_return_cerificate_ptr 0000000000004f74 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00004000       Pkcs7_x509_get_certificates_List 0000000000005000 f   AmiCryptLibSmm:Pkcs7.obj
+ 0001:00004158       sha256_vector              0000000000005158 f   AmiCryptLibSmm:sha256.obj
+ 0001:00004630       crypto_rsa_exptmod         0000000000005630 f   AmiCryptLibSmm:rsa.obj
+ 0001:000047dc       crypto_rsa_free            00000000000057dc f   AmiCryptLibSmm:rsa.obj
+ 0001:00004960       x509_name_compare          0000000000005960 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00004a20       x509_parse_algorithm_identifier 0000000000005a20 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00004ba4       x509_parse_name            0000000000005ba4 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00004f00       x509_name_string           0000000000005f00 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005078       x509_parse_time            0000000000006078 f   AmiCryptLibSmm:x509v3.obj
+ 0001:000058d4       x509_pkcs_oid              00000000000068d4 f   AmiCryptLibSmm:x509v3.obj
+ 0001:0000590c       x509_sha1_oid              000000000000690c f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005980       x509_certificate_parse     0000000000006980 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005b0c       x509_certificate_check_signature 0000000000006b0c f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005b6c       x509_check_signature       0000000000006b6c f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005e9c       x509_valid_issuer          0000000000006e9c f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005ed4       x509_certificate_chain_validate 0000000000006ed4 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00006004       sha1_vector                0000000000007004 f   AmiCryptLibSmm:sha1.obj
+ 0001:00007318       SHA1Update                 0000000000008318 f   AmiCryptLibSmm:sha1.obj
+ 0001:000073f8       sha384_vector              00000000000083f8 f   AmiCryptLibSmm:sha384.obj
+ 0001:00007524       pkcs_1_mgf1                0000000000008524 f   AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0001:00007660       pkcs_1_pss_decode          0000000000008660 f   AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0001:00007958       pkcs_1_v1_5_decode         0000000000008958 f   AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0001:00007c58       sha512_process             0000000000008c58 f   AmiCryptLibSmm:sha512.obj
+ 0001:00007d54       sha512_done                0000000000008d54 f   AmiCryptLibSmm:sha512.obj
+ 0001:00007e78       sha512_vector              0000000000008e78 f   AmiCryptLibSmm:sha512.obj
+ 0001:00007f68       amicrypt_malloc            0000000000008f68 f   AmiCryptLibSmm:Memalloc.obj
+ 0001:0000804c       amicrypt_free              000000000000904c f   AmiCryptLibSmm:Memalloc.obj
+ 0001:000080e0       ResetCRmm                  00000000000090e0 f   AmiCryptLibSmm:Memalloc.obj
+ 0001:0000a0f4       fast_mp_montgomery_reduce  000000000000b0f4 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000abf0       bignum_init                000000000000bbf0 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000ac28       bignum_set_unsigned_bin    000000000000bc28 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000aca0       md5_vector                 000000000000bca0 f   AmiCryptLibSmm:md5.obj
+ 0001:0000b5f8       _strdup                    000000000000c5f8 f   AmiCryptLibSmm:Scrtlib.obj
+ 0001:0000b67c       AtoiEX                     000000000000c67c f   AmiCryptLibSmm:Scrtlib.obj
+ 0001:0000b6e0       Snprintf                   000000000000c6e0 f   AmiCryptLibSmm:Scrtlib.obj
+ 0001:0000b71c       asn1_get_next              000000000000c71c f   AmiCryptLibSmm:asn1.obj
+ 0001:0000b838       asn1_parse_oid             000000000000c838 f   AmiCryptLibSmm:asn1.obj
+ 0001:0000b8ec       asn1_get_oid               000000000000c8ec f   AmiCryptLibSmm:asn1.obj
+ 0001:0000b924       asn1_bit_string_to_long    000000000000c924 f   AmiCryptLibSmm:asn1.obj
+ 0001:0000ba20       os_mktime                  000000000000ca20 f   AmiCryptLibSmm:TimeWrapper.obj
+ 0001:0000bb9c       os_get_time                000000000000cb9c f   AmiCryptLibSmm:TimeWrapper.obj
+ 0001:0000bc18       BasePrintLibFillBuffer     000000000000cc18 f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000bc4c       BasePrintLibSPrintMarker   000000000000cc4c f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000c918       BasePrintLibSPrint         000000000000d918 f   BasePrintLib:PrintLibInternal.obj
+ 0001:0000c93c       AsciiStriCmp               000000000000d93c f   BaseLib:String.obj
+ 0001:0000c9b4       StrnLenS                   000000000000d9b4 f   BaseLib:SafeString.obj
+ 0001:0000c9e0       AsciiStrnLenS              000000000000d9e0 f   BaseLib:SafeString.obj
+ 0001:0000ca04       AsciiStrDecimalToUintnS    000000000000da04 f   BaseLib:SafeString.obj
+ 0001:0000cab0       CPULib_CpuID               000000000000dab0 f   AmiDxeLib:CpuLib_CpuId.obj
+ 0001:0000caf0       memset                     000000000000daf0     AmiDxeLib:MemSet.obj
+ 0001:0000cafe       MemSetAsm                  000000000000dafe f   AmiDxeLib:MemSet.obj
+ 0001:0000cb50       MemCpyAsm                  000000000000db50 f   AmiDxeLib:MemCpy.obj
+ 0001:0000cb50       memcpy                     000000000000db50 f   AmiDxeLib:MemCpy.obj
+ 0001:0000cc00       GetCpuTimer                000000000000dc00 f   AmiDxeLib:GetCpuTimer.obj
+ 0002:00000000       gAmiDebugServiceProtocolGuid 000000000000e000     CryptoSMM:AutoGen.obj
+ 0002:00000010       gEfiHashAlgorithmSha256NoPadGuid 000000000000e010     CryptoSMM:AutoGen.obj
+ 0002:00000020       gEfiHashAlgorithmSha256Guid 000000000000e020     CryptoSMM:AutoGen.obj
+ 0002:00000030       gEfiHashAlgorithmSha1Guid  000000000000e030     CryptoSMM:AutoGen.obj
+ 0002:00000040       gEfiCertSha256Guid         000000000000e040     CryptoSMM:AutoGen.obj
+ 0002:00000050       gAmiSmmDebugServiceProtocolGuid 000000000000e050     CryptoSMM:AutoGen.obj
+ 0002:00000060       gAmiSmmDigitalSignatureProtocolGuid 000000000000e060     CryptoSMM:AutoGen.obj
+ 0002:00000070       gEfiCertX509Guid           000000000000e070     CryptoSMM:AutoGen.obj
+ 0002:00000080       gEfiHobListGuid            000000000000e080     CryptoSMM:AutoGen.obj
+ 0002:00000090       gEfiHashAlgorithmSha384Guid 000000000000e090     CryptoSMM:AutoGen.obj
+ 0002:000000a0       gEfiHashAlgorithmSha1NoPadGuid 000000000000e0a0     CryptoSMM:AutoGen.obj
+ 0002:000000b0       gPRKeyGuid                 000000000000e0b0     CryptoSMM:AutoGen.obj
+ 0002:000000c0       gEfiHashAlgorithmSha512Guid 000000000000e0c0     CryptoSMM:AutoGen.obj
+ 0002:000000d0       gEfiSmmBase2ProtocolGuid   000000000000e0d0     CryptoSMM:AutoGen.obj
+ 0002:000000e0       gEfiSmmAccess2ProtocolGuid 000000000000e0e0     CryptoSMM:AutoGen.obj
+ 0002:000000f0       gEfiCertRsa2048Guid        000000000000e0f0     CryptoSMM:AutoGen.obj
+ 0002:00000100       mAmiSig                    000000000000e100     CryptoSMM:CryptoDxe.obj
+ 0002:00000128       mFrequencyHobGuid          000000000000e128     DxeAcpiTimerLib:AcpiTimerLib.obj
+ 0002:00000168       SmmRsTableGuid             000000000000e168     AmiDxeLib:EfiLib.obj
+ 0002:00000190       _gPcd_FixedAtBuild_PcdControlFlowEnforcementPropertyMask 000000000000e190     CryptoSMM:AutoGen.obj
+ 0002:00000194       KeyE                       000000000000e194     CryptoSMM:CryptoDxe.obj
+ 0002:00000198       ??_C@_0DB@PMLHLBMO@?$CF08x?9?$CF04x?9?$CF04x?9?$CF02x?$CF02x?9?$CF02x?$CF02x@ 000000000000e198     AmiDxeLib:StdLibC.obj
+ 0002:000001cc       ??_C@_02ECNOPIAA@?$CFa?$AA@ 000000000000e1cc     AmiCryptLibSmm:Pkcs7.obj
+ 0002:000002d0       ??_C@_05EJKLDLMG@?$FLN?1A?$FN?$AA@ 000000000000e2d0     AmiCryptLibSmm:x509v3.obj
+ 0002:000002d8       ??_C@_02KMHJBPDH@DC?$AA@   000000000000e2d8     AmiCryptLibSmm:x509v3.obj
+ 0002:000002dc       ??_C@_02BMJIHHPP@CN?$AA@   000000000000e2dc     AmiCryptLibSmm:x509v3.obj
+ 0002:000002e0       ??_C@_01GFHCPBMG@C?$AA@    000000000000e2e0     AmiCryptLibSmm:x509v3.obj
+ 0002:000002e4       ??_C@_01OCOKONAJ@L?$AA@    000000000000e2e4     AmiCryptLibSmm:x509v3.obj
+ 0002:000002e8       ??_C@_02LAJDCOFE@ST?$AA@   000000000000e2e8     AmiCryptLibSmm:x509v3.obj
+ 0002:000002ec       ??_C@_01MJMHLOMK@O?$AA@    000000000000e2ec     AmiCryptLibSmm:x509v3.obj
+ 0002:000002f0       ??_C@_02LMLEEFAB@OU?$AA@   000000000000e2f0     AmiCryptLibSmm:x509v3.obj
+ 0002:000002f4       ??_C@_01OGPIMHDM@?$DP?$AA@ 000000000000e2f4     AmiCryptLibSmm:x509v3.obj
+ 0002:000002f8       ??_C@_07JAAGLELC@?$CFa?$DN?$CFa?0?5?$AA@ 000000000000e2f8     AmiCryptLibSmm:x509v3.obj
+ 0002:00000300       ??_C@_0BB@BMKOKLLA@?1emailAddress?$DN?$CFa?$AA@ 000000000000e300     AmiCryptLibSmm:x509v3.obj
+ 0002:00000314       ??_C@_01IFKFHFEL@?$IA?$AA@ 000000000000e314     AmiCryptLibSmm:sha1.obj
+ 0002:00000318       ??_C@_01LOCGONAA@?$AA?$AA@ 000000000000e318     AmiCryptLibSmm:sha1.obj
+ 0002:00000610       ??_C@_07PBILKAFL@Success?$AA@ 000000000000e610     BasePrintLib:PrintLibInternal.obj
+ 0002:00000618       ??_C@_0BG@CFJMNNJK@Warning?5Unknown?5Glyph?$AA@ 000000000000e618     BasePrintLib:PrintLibInternal.obj
+ 0002:00000630       ??_C@_0BH@GKKCJEPJ@Warning?5Delete?5Failure?$AA@ 000000000000e630     BasePrintLib:PrintLibInternal.obj
+ 0002:00000648       ??_C@_0BG@ECIJMOED@Warning?5Write?5Failure?$AA@ 000000000000e648     BasePrintLib:PrintLibInternal.obj
+ 0002:00000660       ??_C@_0BJ@ODIPDGHB@Warning?5Buffer?5Too?5Small?$AA@ 000000000000e660     BasePrintLib:PrintLibInternal.obj
+ 0002:00000680       ??_C@_0BD@IFJNJCCO@Warning?5Stale?5Data?$AA@ 000000000000e680     BasePrintLib:PrintLibInternal.obj
+ 0002:00000698       ??_C@_0L@PLPBEPPC@Load?5Error?$AA@ 000000000000e698     BasePrintLib:PrintLibInternal.obj
+ 0002:000006a8       ??_C@_0BC@HOFHKGJN@Invalid?5Parameter?$AA@ 000000000000e6a8     BasePrintLib:PrintLibInternal.obj
+ 0002:000006c0       ??_C@_0M@BEECMOIL@Unsupported?$AA@ 000000000000e6c0     BasePrintLib:PrintLibInternal.obj
+ 0002:000006d0       ??_C@_0BA@FLNMPMCF@Bad?5Buffer?5Size?$AA@ 000000000000e6d0     BasePrintLib:PrintLibInternal.obj
+ 0002:000006e0       ??_C@_0BB@EGELJFOB@Buffer?5Too?5Small?$AA@ 000000000000e6e0     BasePrintLib:PrintLibInternal.obj
+ 0002:000006f8       ??_C@_09NKFGCIPN@Not?5Ready?$AA@ 000000000000e6f8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000708       ??_C@_0N@HHEABDHO@Device?5Error?$AA@ 000000000000e708     BasePrintLib:PrintLibInternal.obj
+ 0002:00000718       ??_C@_0BA@LNEDDFNB@Write?5Protected?$AA@ 000000000000e718     BasePrintLib:PrintLibInternal.obj
+ 0002:00000728       ??_C@_0BB@GOILNEAA@Out?5of?5Resources?$AA@ 000000000000e728     BasePrintLib:PrintLibInternal.obj
+ 0002:00000740       ??_C@_0P@EIOJGIF@Volume?5Corrupt?$AA@ 000000000000e740     BasePrintLib:PrintLibInternal.obj
+ 0002:00000750       ??_C@_0M@HDLEPOFA@Volume?5Full?$AA@ 000000000000e750     BasePrintLib:PrintLibInternal.obj
+ 0002:00000760       ??_C@_08KEGAJDNN@No?5Media?$AA@ 000000000000e760     BasePrintLib:PrintLibInternal.obj
+ 0002:00000770       ??_C@_0O@JNCJKCCD@Media?5changed?$AA@ 000000000000e770     BasePrintLib:PrintLibInternal.obj
+ 0002:00000780       ??_C@_09CFCBFJND@Not?5Found?$AA@ 000000000000e780     BasePrintLib:PrintLibInternal.obj
+ 0002:00000790       ??_C@_0O@NFHOBIDO@Access?5Denied?$AA@ 000000000000e790     BasePrintLib:PrintLibInternal.obj
+ 0002:000007a0       ??_C@_0M@ENKCBFEP@No?5Response?$AA@ 000000000000e7a0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007b0       ??_C@_0L@IFPBNFC@No?5mapping?$AA@ 000000000000e7b0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007c0       ??_C@_08PAFJCNGP@Time?5out?$AA@ 000000000000e7c0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007d0       ??_C@_0M@DCJFAFHJ@Not?5started?$AA@ 000000000000e7d0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007e0       ??_C@_0BA@IGIBFFPH@Already?5started?$AA@ 000000000000e7e0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007f0       ??_C@_07LCKDCBKK@Aborted?$AA@ 000000000000e7f0     BasePrintLib:PrintLibInternal.obj
+ 0002:000007f8       ??_C@_0L@LKIFCMNO@ICMP?5Error?$AA@ 000000000000e7f8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000808       ??_C@_0L@DJKNJKHM@TFTP?5Error?$AA@ 000000000000e808     BasePrintLib:PrintLibInternal.obj
+ 0002:00000818       ??_C@_0P@NCJHBCLM@Protocol?5Error?$AA@ 000000000000e818     BasePrintLib:PrintLibInternal.obj
+ 0002:00000828       ??_C@_0BF@EHOBGFMI@Incompatible?5Version?$AA@ 000000000000e828     BasePrintLib:PrintLibInternal.obj
+ 0002:00000840       ??_C@_0BD@KHMPCIOG@Security?5Violation?$AA@ 000000000000e840     BasePrintLib:PrintLibInternal.obj
+ 0002:00000858       ??_C@_09BOMAGJEG@CRC?5Error?$AA@ 000000000000e858     BasePrintLib:PrintLibInternal.obj
+ 0002:00000868       ??_C@_0N@JEJDHPO@End?5of?5Media?$AA@ 000000000000e868     BasePrintLib:PrintLibInternal.obj
+ 0002:00000878       ??_C@_0O@NMJOLAMF@Reserved?5?$CI29?$CJ?$AA@ 000000000000e878     BasePrintLib:PrintLibInternal.obj
+ 0002:00000888       ??_C@_0O@GLPDOMCP@Reserved?5?$CI30?$CJ?$AA@ 000000000000e888     BasePrintLib:PrintLibInternal.obj
+ 0002:00000898       ??_C@_0M@FKGOBENP@End?5of?5File?$AA@ 000000000000e898     BasePrintLib:PrintLibInternal.obj
+ 0002:000008a8       ??_C@_0BB@KFJAMCOC@Invalid?5Language?$AA@ 000000000000e8a8     BasePrintLib:PrintLibInternal.obj
+ 0002:000008c0       ??_C@_0BB@MFGDFIJM@Compromised?5Data?$AA@ 000000000000e8c0     BasePrintLib:PrintLibInternal.obj
+ 0002:000008d8       ??_C@_0O@MLOLIMFM@?$DMnull?5string?$DO?$AA@ 000000000000e8d8     BasePrintLib:PrintLibInternal.obj
+ 0002:000008e8       ??_C@_0M@BJJDNPHK@?$DMnull?5guid?$DO?$AA@ 000000000000e8e8     BasePrintLib:PrintLibInternal.obj
+ 0002:000008f8       ??_C@_0M@LHGBCIKM@?$DMnull?5time?$DO?$AA@ 000000000000e8f8     BasePrintLib:PrintLibInternal.obj
+ 0002:00000908       ??_C@_0BK@FCPKCIDD@?$CF02d?1?$CF02d?1?$CF04d?5?5?$CF02d?3?$CF02d?$AA@ 000000000000e908     BasePrintLib:PrintLibInternal.obj
+ 0002:00000924       ??_C@_04JIMNDDED@?$CF08X?$AA@ 000000000000e924     BasePrintLib:PrintLibInternal.obj
+ 0002:0000092c       ??_C@_02PCIJFNDE@?$AN?6?$AA@ 000000000000e92c     BasePrintLib:PrintLibInternal.obj
+ 0002:00000930       ??_C@_01LIIJDEN@?$AN?$AA@  000000000000e930     BasePrintLib:PrintLibInternal.obj
+ 0002:00000940       mStatusString              000000000000e940     BasePrintLib:PrintLibInternal.obj
+ 0002:00000a80       mHexStr                    000000000000ea80     BasePrintLib:PrintLibInternal.obj
+ 0002:00000ad0       gST                        000000000000ead0     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000ad8       gBS                        000000000000ead8     UefiBootServicesTableLib:UefiBootServicesTableLib.obj
+ 0002:00000ae0       gSmst                      000000000000eae0     SmmServicesTableLib:SmmServicesTableLib.obj
+ 0002:00000ae8       mHobList                   000000000000eae8     DxeHobLib:HobLib.obj
+ 0002:00000af0       pBS                        000000000000eaf0     AmiDxeLib:EfiLib.obj
+ 0002:00000af8       pSmst                      000000000000eaf8     AmiDxeLib:EfiLib.obj
+ 0002:00000b28       pRS                        000000000000eb28     AmiDxeLib:EfiLib.obj
+ 0002:00000b30       pSmmBase                   000000000000eb30     AmiDxeLib:EfiLib.obj
+ 0002:00000b40       pST                        000000000000eb40     AmiDxeLib:EfiLib.obj
+ 0002:00000d70       mSmramRangeCount           000000000000ed70     <common>
+ 0002:00000d78       mSmramRanges               000000000000ed78     <common>
+
+ entry point at        0001:00000360
+
+ Static symbols
+
+ 0001:00000043       CetDone                    0000000000001043     BaseLib:SetJump.obj
+ 0001:00000100       CetDone                    0000000000001100     BaseLib:LongJump.obj
+ 0001:000001fa       InternalMemCopyMem.0       00000000000011fa     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:0000020a       @CopyBackward              000000000000120a     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:00000213       @CopyBytes                 0000000000001213     BaseMemoryLibRepStr:CopyMem.obj
+ 0001:000002d5       AsmCpuidEx.0               00000000000012d5     BaseLib:CpuIdEx.obj
+ 0001:000002dc       AsmCpuidEx.1               00000000000012dc     BaseLib:CpuIdEx.obj
+ 0001:000002e3       AsmCpuidEx.2               00000000000012e3     BaseLib:CpuIdEx.obj
+ 0001:000002ec       AsmCpuidEx.3               00000000000012ec     BaseLib:CpuIdEx.obj
+ 0001:000002ff       AsmCpuid.0                 00000000000012ff     BaseLib:CpuId.obj
+ 0001:00000304       AsmCpuid.1                 0000000000001304     BaseLib:CpuId.obj
+ 0001:0000030b       AsmCpuid.2                 000000000000130b     BaseLib:CpuId.obj
+ 0001:00000314       AsmCpuid.3                 0000000000001314     BaseLib:CpuId.obj
+ 0001:000043ec       sha256_compress            00000000000053ec f   AmiCryptLibSmm:sha256.obj
+ 0001:000045d8       crypto_rsa_parse_integer   00000000000055d8 f   AmiCryptLibSmm:rsa.obj
+ 0001:00004844       x509_str_strip_whitespace  0000000000005844 f   AmiCryptLibSmm:x509v3.obj
+ 0001:000048a8       x509_str_compare           00000000000058a8 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00004a8c       x509_parse_public_key      0000000000005a8c f   AmiCryptLibSmm:x509v3.obj
+ 0001:000051dc       x509_parse_validity        00000000000061dc f   AmiCryptLibSmm:x509v3.obj
+ 0001:000052cc       x509_parse_ext_basic_constraints 00000000000062cc f   AmiCryptLibSmm:x509v3.obj
+ 0001:000053d4       x509_parse_extensions      00000000000063d4 f   AmiCryptLibSmm:x509v3.obj
+ 0001:000055d0       x509_parse_tbs_certificate 00000000000065d0 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00005940       x509_sha2_oid              0000000000006940 f   AmiCryptLibSmm:x509v3.obj
+ 0001:00006188       SHA1Transform              0000000000007188 f   AmiCryptLibSmm:sha1.obj
+ 0001:00007a24       sha512_compress            0000000000008a24 f   AmiCryptLibSmm:sha512.obj
+ 0001:00008138       s_mp_add                   0000000000009138 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008248       s_mp_sub                   0000000000009248 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008330       mp_init                    0000000000009330 f   AmiCryptLibSmm:bignum.obj
+ 0001:000083d0       mp_clear                   00000000000093d0 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008414       mp_add                     0000000000009414 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000847c       mp_sub                     000000000000947c f   AmiCryptLibSmm:bignum.obj
+ 0001:000084dc       mp_mul                     00000000000094dc f   AmiCryptLibSmm:bignum.obj
+ 0001:00008550       mp_mulmod                  0000000000009550 f   AmiCryptLibSmm:bignum.obj
+ 0001:000085d0       mp_mod                     00000000000095d0 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008690       mp_cmp_mag                 0000000000009690 f   AmiCryptLibSmm:bignum.obj
+ 0001:000086e4       mp_to_unsigned_bin         00000000000096e4 f   AmiCryptLibSmm:bignum.obj
+ 0001:000087cc       mp_div_2d                  00000000000097cc f   AmiCryptLibSmm:bignum.obj
+ 0001:00008970       mp_zero                    0000000000009970 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008998       mp_copy                    0000000000009998 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008a08       mp_rshd                    0000000000009a08 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008a58       mp_clamp                   0000000000009a58 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008a84       mp_grow                    0000000000009a84 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008b74       mp_mul_2d                  0000000000009b74 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008c6c       mp_lshd                    0000000000009c6c f   AmiCryptLibSmm:bignum.obj
+ 0001:00008cfc       mp_count_bits              0000000000009cfc f   AmiCryptLibSmm:bignum.obj
+ 0001:00008d28       mp_mod_2d                  0000000000009d28 f   AmiCryptLibSmm:bignum.obj
+ 0001:00008de4       mp_div                     0000000000009de4 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000933c       s_mp_exptmod               000000000000a33c f   AmiCryptLibSmm:bignum.obj
+ 0001:000098a4       mp_sqr                     000000000000a8a4 f   AmiCryptLibSmm:bignum.obj
+ 0001:000098e0       mp_2expt                   000000000000a8e0 f   AmiCryptLibSmm:bignum.obj
+ 0001:00009954       mp_reduce                  000000000000a954 f   AmiCryptLibSmm:bignum.obj
+ 0001:00009ae4       s_mp_mul_digs              000000000000aae4 f   AmiCryptLibSmm:bignum.obj
+ 0001:00009c50       fast_s_mp_mul_digs         000000000000ac50 f   AmiCryptLibSmm:bignum.obj
+ 0001:00009dc4       mp_init_size               000000000000adc4 f   AmiCryptLibSmm:bignum.obj
+ 0001:00009e48       s_mp_sqr                   000000000000ae48 f   AmiCryptLibSmm:bignum.obj
+ 0001:00009fc0       s_mp_mul_high_digs         000000000000afc0 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000a2d4       mp_montgomery_calc_normalization 000000000000b2d4 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000a41c       mp_exptmod_fast            000000000000b41c f   AmiCryptLibSmm:bignum.obj
+ 0001:0000a9b4       fast_s_mp_sqr              000000000000b9b4 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000ab34       mp_mul_d                   000000000000bb34 f   AmiCryptLibSmm:bignum.obj
+ 0001:0000ae14       MD5Transform               000000000000be14 f   AmiCryptLibSmm:md5.obj
+ 0001:0000cab0       $$000000                   000000000000dab0     AmiDxeLib:CpuLib_CpuId.obj
+ 0001:0000caf0       $$000000                   000000000000daf0     AmiDxeLib:MemSet.obj
+ 0001:0000cb50       $$000000                   000000000000db50     AmiDxeLib:MemCpy.obj
+ 0001:0000cc00       $$000000                   000000000000dc00     AmiDxeLib:GetCpuTimer.obj
+ 0002:00000138       gLocalEfiStatusCodeRuntimeProtocolGuid 000000000000e138     AmiDxeLib:EfiLib.obj
+ 0002:00000148       gLocalEfiSmmStatusCodeProtocolGuid 000000000000e148     AmiDxeLib:EfiLib.obj
+ 0002:00000158       gLocalEfiSmmBase2ProtocolGuid 000000000000e158     AmiDxeLib:EfiLib.obj
+ 0002:00000178       gEfiTime                   000000000000e178     AmiCryptLibSmm:TimeWrapper.obj
+ 0002:000001d0       K                          000000000000e1d0     AmiCryptLibSmm:sha256.obj
+ 0002:00000320       K                          000000000000e320     AmiCryptLibSmm:sha512.obj
+ 0002:000005a0       CumulativeDays             000000000000e5a0     AmiCryptLibSmm:TimeWrapper.obj
+ 0002:00000ab0       gKey                       000000000000eab0     CryptoSMM:CryptoDxe.obj
+ 0002:00000b00       IsInSmm                    000000000000eb00     AmiDxeLib:EfiLib.obj
+ 0002:00000b08       StatusCodeSmmPtr           000000000000eb08     AmiDxeLib:EfiLib.obj
+ 0002:00000b10       IsAtRuntime                000000000000eb10     AmiDxeLib:EfiLib.obj
+ 0002:00000b18       AmiDebugServiceProtocolSmmPtr 000000000000eb18     AmiDxeLib:EfiLib.obj
+ 0002:00000b20       StatusCodePtr              000000000000eb20     AmiDxeLib:EfiLib.obj
+ 0002:00000b38       AmiDebugServiceProtocol    000000000000eb38     AmiDxeLib:EfiLib.obj
+ 0002:00000b48       gDstAddress                000000000000eb48     AmiCryptLibSmm:CryptLibInitSmm.obj
+ 0002:00000b50       gHeapSize                  000000000000eb50     AmiCryptLibSmm:CryptLibInitSmm.obj
+ 0002:00000b60       mJumpContext               000000000000eb60     CryptoSMM:AutoGen.obj
+ 0002:00000c60       mDriverEntryPointStatus    000000000000ec60     CryptoSMM:AutoGen.obj
+ 0002:00000c68       ?PKCS7cert@?1??DxePkcs7Verify@@9@9 000000000000ec68     CryptoSMM:CryptoDxe.obj
+ 0002:00000c70       Rsa2048Sig                 000000000000ec70     CryptoSMM:CryptoDxe.obj
+ 0003:00000000       $pdata$_ModuleEntryPoint   000000000000f000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0003:0000000c       $pdata$ProcessLibraryConstructorList 000000000000f00c     CryptoSMM:AutoGen.obj
+ 0003:00000018       $pdata$DxeHash             000000000000f018     CryptoSMM:CryptoDxe.obj
+ 0003:00000024       $pdata$DxePkcs7Verify      000000000000f024     CryptoSMM:CryptoDxe.obj
+ 0003:00000030       $pdata$DxePkcs1Verify      000000000000f030     CryptoSMM:CryptoDxe.obj
+ 0003:0000003c       $pdata$CryptoGetFwKey      000000000000f03c     CryptoSMM:CryptoDxe.obj
+ 0003:00000048       $pdata$DxeGetKey           000000000000f048     CryptoSMM:CryptoDxe.obj
+ 0003:00000054       $pdata$DxeVerifyKey        000000000000f054     CryptoSMM:CryptoDxe.obj
+ 0003:00000060       $pdata$InSmmFunction       000000000000f060     CryptoSMM:CryptoDxe.obj
+ 0003:0000006c       $pdata$InternalAllocatePool 000000000000f06c     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000078       $pdata$FreePool            000000000000f078     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0003:00000084       $pdata$GetFirstGuidHob     000000000000f084     DxeHobLib:HobLib.obj
+ 0003:00000090       $pdata$GetEfiConfigurationTable 000000000000f090     AmiDxeLib:EfiLib.obj
+ 0003:0000009c       $pdata$LibInitStatusCodePtr 000000000000f09c     AmiDxeLib:EfiLib.obj
+ 0003:000000a8       $pdata$TraceGetAmiDebugServicesProtocolInstance 000000000000f0a8     AmiDxeLib:EfiLib.obj
+ 0003:000000b4       $pdata$GetSmstConfigurationTable 000000000000f0b4     AmiDxeLib:EfiLib.obj
+ 0003:000000c0       $pdata$crypto_import_rsa2048_public_key 000000000000f0c0     AmiCryptLibSmm:RSAKeyImport.obj
+ 0003:000000cc       $pdata$crypto_public_key_import 000000000000f0cc     AmiCryptLibSmm:RSAKeyImport.obj
+ 0003:000000d8       $pdata$crypto_public_key_decrypt_pkcs1 000000000000f0d8     AmiCryptLibSmm:RSAKeyImport.obj
+ 0003:000000e4       $pdata$Pkcs7_store_octet_string 000000000000f0e4     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000000f0       $pdata$Pkcs7_parse_IssuerSerial_sequence 000000000000f0f0     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000000fc       $pdata$pkcs7_parse_signer_info_enc_digest_info 000000000000f0fc     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000108       $pdata$Pkcs7_signer_info_common_hdr_parse 000000000000f108     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000114       $pdata$Pkcs7_TimeStamp_parse 000000000000f114     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000120       $pdata$Pkcs7_signer_info_parse 000000000000f120     AmiCryptLibSmm:Pkcs7.obj
+ 0003:0000012c       $pdata$Pkcs7_parse_Authenticode_contentInfo 000000000000f12c     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000138       $pdata$Pkcs7_parse_contentInfo_tstInfo 000000000000f138     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000144       $pdata$Pkcs7_parse_Authenticode_certificate 000000000000f144     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000150       $pdata$Pkcs7_return_signing_cerificate 000000000000f150     AmiCryptLibSmm:Pkcs7.obj
+ 0003:0000015c       $pdata$Pkcs7_x509_certificate_chain_validate_with_timestamp 000000000000f15c     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000168       $pdata$Pkcs7_parse_digestAlgorithm 000000000000f168     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000174       $pdata$crypto_calculate_digest 000000000000f174     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000180       $pdata$Pkcs7_Pkcs1_decrypt_validate_digest 000000000000f180     AmiCryptLibSmm:Pkcs7.obj
+ 0003:0000018c       $pdata$Pkcs7_RsaSsa_Pss_decrypt_validate_digest 000000000000f18c     AmiCryptLibSmm:Pkcs7.obj
+ 0003:00000198       $pdata$Pkcs7_certificate_validate_digest 000000000000f198     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000001a4       $pdata$Pkcs7_certificate_validate_timestamp_digest 000000000000f1a4     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000001b0       $pdata$Pkcs7_x509_return_pubKey 000000000000f1b0     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000001bc       $pdata$Pkcs7_return_cerificate_ptr 000000000000f1bc     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000001c8       $pdata$Pkcs7_x509_get_certificates_List 000000000000f1c8     AmiCryptLibSmm:Pkcs7.obj
+ 0003:000001d4       $pdata$sha256_vector       000000000000f1d4     AmiCryptLibSmm:sha256.obj
+ 0003:000001e0       $pdata$sha256_compress     000000000000f1e0     AmiCryptLibSmm:sha256.obj
+ 0003:000001ec       $pdata$crypto_rsa_parse_integer 000000000000f1ec     AmiCryptLibSmm:rsa.obj
+ 0003:000001f8       $pdata$crypto_rsa_exptmod  000000000000f1f8     AmiCryptLibSmm:rsa.obj
+ 0003:00000204       $pdata$crypto_rsa_free     000000000000f204     AmiCryptLibSmm:rsa.obj
+ 0003:00000210       $pdata$x509_str_compare    000000000000f210     AmiCryptLibSmm:x509v3.obj
+ 0003:0000021c       $pdata$x509_name_compare   000000000000f21c     AmiCryptLibSmm:x509v3.obj
+ 0003:00000228       $pdata$x509_parse_algorithm_identifier 000000000000f228     AmiCryptLibSmm:x509v3.obj
+ 0003:00000234       $pdata$x509_parse_public_key 000000000000f234     AmiCryptLibSmm:x509v3.obj
+ 0003:00000240       $pdata$x509_parse_name     000000000000f240     AmiCryptLibSmm:x509v3.obj
+ 0003:0000024c       $pdata$x509_name_string    000000000000f24c     AmiCryptLibSmm:x509v3.obj
+ 0003:00000258       $pdata$x509_parse_time     000000000000f258     AmiCryptLibSmm:x509v3.obj
+ 0003:00000264       $pdata$x509_parse_validity 000000000000f264     AmiCryptLibSmm:x509v3.obj
+ 0003:00000270       $pdata$x509_parse_ext_basic_constraints 000000000000f270     AmiCryptLibSmm:x509v3.obj
+ 0003:0000027c       $pdata$x509_parse_extensions 000000000000f27c     AmiCryptLibSmm:x509v3.obj
+ 0003:00000288       $pdata$x509_parse_tbs_certificate 000000000000f288     AmiCryptLibSmm:x509v3.obj
+ 0003:00000294       $pdata$x509_certificate_parse 000000000000f294     AmiCryptLibSmm:x509v3.obj
+ 0003:000002a0       $pdata$x509_certificate_check_signature 000000000000f2a0     AmiCryptLibSmm:x509v3.obj
+ 0003:000002ac       $pdata$x509_check_signature 000000000000f2ac     AmiCryptLibSmm:x509v3.obj
+ 0003:000002b8       $pdata$x509_certificate_chain_validate 000000000000f2b8     AmiCryptLibSmm:x509v3.obj
+ 0003:000002c4       $pdata$sha1_vector         000000000000f2c4     AmiCryptLibSmm:sha1.obj
+ 0003:000002d0       $pdata$SHA1Transform       000000000000f2d0     AmiCryptLibSmm:sha1.obj
+ 0003:000002dc       $pdata$SHA1Update          000000000000f2dc     AmiCryptLibSmm:sha1.obj
+ 0003:000002e8       $pdata$sha384_vector       000000000000f2e8     AmiCryptLibSmm:sha384.obj
+ 0003:000002f4       $pdata$pkcs_1_mgf1         000000000000f2f4     AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0003:00000300       $pdata$pkcs_1_pss_decode   000000000000f300     AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0003:0000030c       $pdata$pkcs_1_v1_5_decode  000000000000f30c     AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0003:00000318       $pdata$sha512_compress     000000000000f318     AmiCryptLibSmm:sha512.obj
+ 0003:00000324       $pdata$sha512_process      000000000000f324     AmiCryptLibSmm:sha512.obj
+ 0003:00000330       $pdata$sha512_done         000000000000f330     AmiCryptLibSmm:sha512.obj
+ 0003:0000033c       $pdata$sha512_vector       000000000000f33c     AmiCryptLibSmm:sha512.obj
+ 0003:00000348       $pdata$amicrypt_malloc     000000000000f348     AmiCryptLibSmm:Memalloc.obj
+ 0003:00000354       $pdata$amicrypt_free       000000000000f354     AmiCryptLibSmm:Memalloc.obj
+ 0003:00000360       $pdata$ResetCRmm           000000000000f360     AmiCryptLibSmm:Memalloc.obj
+ 0003:0000036c       $pdata$s_mp_add            000000000000f36c     AmiCryptLibSmm:bignum.obj
+ 0003:00000378       $pdata$s_mp_sub            000000000000f378     AmiCryptLibSmm:bignum.obj
+ 0003:00000384       $pdata$mp_init             000000000000f384     AmiCryptLibSmm:bignum.obj
+ 0003:00000390       $pdata$mp_clear            000000000000f390     AmiCryptLibSmm:bignum.obj
+ 0003:0000039c       $pdata$mp_add              000000000000f39c     AmiCryptLibSmm:bignum.obj
+ 0003:000003a8       $pdata$mp_sub              000000000000f3a8     AmiCryptLibSmm:bignum.obj
+ 0003:000003b4       $pdata$mp_mul              000000000000f3b4     AmiCryptLibSmm:bignum.obj
+ 0003:000003c0       $pdata$mp_mulmod           000000000000f3c0     AmiCryptLibSmm:bignum.obj
+ 0003:000003cc       $pdata$mp_mod              000000000000f3cc     AmiCryptLibSmm:bignum.obj
+ 0003:000003d8       $pdata$mp_to_unsigned_bin  000000000000f3d8     AmiCryptLibSmm:bignum.obj
+ 0003:000003e4       $pdata$mp_div_2d           000000000000f3e4     AmiCryptLibSmm:bignum.obj
+ 0003:000003f0       $pdata$mp_copy             000000000000f3f0     AmiCryptLibSmm:bignum.obj
+ 0003:000003fc       $pdata$mp_grow             000000000000f3fc     AmiCryptLibSmm:bignum.obj
+ 0003:00000408       $pdata$mp_mul_2d           000000000000f408     AmiCryptLibSmm:bignum.obj
+ 0003:00000414       $pdata$mp_lshd             000000000000f414     AmiCryptLibSmm:bignum.obj
+ 0003:00000420       $pdata$mp_mod_2d           000000000000f420     AmiCryptLibSmm:bignum.obj
+ 0003:0000042c       $pdata$mp_div              000000000000f42c     AmiCryptLibSmm:bignum.obj
+ 0003:00000438       $pdata$s_mp_exptmod        000000000000f438     AmiCryptLibSmm:bignum.obj
+ 0003:00000444       $pdata$mp_sqr              000000000000f444     AmiCryptLibSmm:bignum.obj
+ 0003:00000450       $pdata$mp_2expt            000000000000f450     AmiCryptLibSmm:bignum.obj
+ 0003:0000045c       $pdata$mp_reduce           000000000000f45c     AmiCryptLibSmm:bignum.obj
+ 0003:00000468       $pdata$s_mp_mul_digs       000000000000f468     AmiCryptLibSmm:bignum.obj
+ 0003:00000474       $pdata$fast_s_mp_mul_digs  000000000000f474     AmiCryptLibSmm:bignum.obj
+ 0003:00000480       $pdata$mp_init_size        000000000000f480     AmiCryptLibSmm:bignum.obj
+ 0003:0000048c       $pdata$s_mp_sqr            000000000000f48c     AmiCryptLibSmm:bignum.obj
+ 0003:00000498       $pdata$s_mp_mul_high_digs  000000000000f498     AmiCryptLibSmm:bignum.obj
+ 0003:000004a4       $pdata$fast_mp_montgomery_reduce 000000000000f4a4     AmiCryptLibSmm:bignum.obj
+ 0003:000004b0       $pdata$mp_montgomery_calc_normalization 000000000000f4b0     AmiCryptLibSmm:bignum.obj
+ 0003:000004bc       $pdata$mp_exptmod_fast     000000000000f4bc     AmiCryptLibSmm:bignum.obj
+ 0003:000004c8       $pdata$fast_s_mp_sqr       000000000000f4c8     AmiCryptLibSmm:bignum.obj
+ 0003:000004d4       $pdata$mp_mul_d            000000000000f4d4     AmiCryptLibSmm:bignum.obj
+ 0003:000004e0       $pdata$bignum_init         000000000000f4e0     AmiCryptLibSmm:bignum.obj
+ 0003:000004ec       $pdata$bignum_set_unsigned_bin 000000000000f4ec     AmiCryptLibSmm:bignum.obj
+ 0003:000004f8       $pdata$md5_vector          000000000000f4f8     AmiCryptLibSmm:md5.obj
+ 0003:00000504       $pdata$MD5Transform        000000000000f504     AmiCryptLibSmm:md5.obj
+ 0003:00000510       $pdata$_strdup             000000000000f510     AmiCryptLibSmm:Scrtlib.obj
+ 0003:0000051c       $pdata$AtoiEX              000000000000f51c     AmiCryptLibSmm:Scrtlib.obj
+ 0003:00000528       $pdata$Snprintf            000000000000f528     AmiCryptLibSmm:Scrtlib.obj
+ 0003:00000534       $pdata$asn1_get_next       000000000000f534     AmiCryptLibSmm:asn1.obj
+ 0003:00000540       $pdata$asn1_parse_oid      000000000000f540     AmiCryptLibSmm:asn1.obj
+ 0003:0000054c       $pdata$asn1_bit_string_to_long 000000000000f54c     AmiCryptLibSmm:asn1.obj
+ 0003:00000558       $pdata$os_mktime           000000000000f558     AmiCryptLibSmm:TimeWrapper.obj
+ 0003:00000564       $pdata$os_get_time         000000000000f564     AmiCryptLibSmm:TimeWrapper.obj
+ 0003:00000570       $pdata$BasePrintLibSPrintMarker 000000000000f570     BasePrintLib:PrintLibInternal.obj
+ 0003:0000057c       $pdata$BasePrintLibSPrint  000000000000f57c     BasePrintLib:PrintLibInternal.obj
+ 0003:00000588       $pdata$AsciiStrDecimalToUintnS 000000000000f588     BaseLib:SafeString.obj
+ 0004:00000000       $unwind$bignum_init        0000000000010000     AmiCryptLibSmm:bignum.obj
+ 0004:00000000       $unwind$pkcs_1_v1_5_decode 0000000000010000     AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0004:00000000       $unwind$_ModuleEntryPoint  0000000000010000     UefiDriverEntryPoint:DriverEntryPoint.obj
+ 0004:00000000       $unwind$mp_sqr             0000000000010000     AmiCryptLibSmm:bignum.obj
+ 0004:00000000       $unwind$mp_clear           0000000000010000     AmiCryptLibSmm:bignum.obj
+ 0004:00000000       $unwind$ResetCRmm          0000000000010000     AmiCryptLibSmm:Memalloc.obj
+ 0004:00000000       $unwind$crypto_calculate_digest 0000000000010000     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000008       $unwind$ProcessLibraryConstructorList 0000000000010008     CryptoSMM:AutoGen.obj
+ 0004:00000014       $unwind$x509_str_compare   0000000000010014     AmiCryptLibSmm:x509v3.obj
+ 0004:00000014       $unwind$mp_mul_d           0000000000010014     AmiCryptLibSmm:bignum.obj
+ 0004:00000014       $unwind$DxeHash            0000000000010014     CryptoSMM:CryptoDxe.obj
+ 0004:00000014       $unwind$mp_2expt           0000000000010014     AmiCryptLibSmm:bignum.obj
+ 0004:00000014       $unwind$crypto_import_rsa2048_public_key 0000000000010014     AmiCryptLibSmm:RSAKeyImport.obj
+ 0004:00000014       $unwind$mp_mul_2d          0000000000010014     AmiCryptLibSmm:bignum.obj
+ 0004:00000028       $unwind$DxePkcs7Verify     0000000000010028     CryptoSMM:CryptoDxe.obj
+ 0004:00000040       $unwind$DxePkcs1Verify     0000000000010040     CryptoSMM:CryptoDxe.obj
+ 0004:00000054       $unwind$SHA1Update         0000000000010054     AmiCryptLibSmm:sha1.obj
+ 0004:00000054       $unwind$mp_grow            0000000000010054     AmiCryptLibSmm:bignum.obj
+ 0004:00000054       $unwind$x509_name_compare  0000000000010054     AmiCryptLibSmm:x509v3.obj
+ 0004:00000054       $unwind$CryptoGetFwKey     0000000000010054     CryptoSMM:CryptoDxe.obj
+ 0004:0000006c       $unwind$DxeGetKey          000000000001006c     CryptoSMM:CryptoDxe.obj
+ 0004:0000006c       $unwind$amicrypt_malloc    000000000001006c     AmiCryptLibSmm:Memalloc.obj
+ 0004:0000006c       $unwind$GetEfiConfigurationTable 000000000001006c     AmiDxeLib:EfiLib.obj
+ 0004:0000006c       $unwind$sha512_done        000000000001006c     AmiCryptLibSmm:sha512.obj
+ 0004:0000006c       $unwind$mp_lshd            000000000001006c     AmiCryptLibSmm:bignum.obj
+ 0004:0000006c       $unwind$mp_mod_2d          000000000001006c     AmiCryptLibSmm:bignum.obj
+ 0004:0000006c       $unwind$TraceGetAmiDebugServicesProtocolInstance 000000000001006c     AmiDxeLib:EfiLib.obj
+ 0004:0000006c       $unwind$mp_sub             000000000001006c     AmiCryptLibSmm:bignum.obj
+ 0004:0000006c       $unwind$GetSmstConfigurationTable 000000000001006c     AmiDxeLib:EfiLib.obj
+ 0004:0000006c       $unwind$mp_copy            000000000001006c     AmiCryptLibSmm:bignum.obj
+ 0004:00000078       $unwind$DxeVerifyKey       0000000000010078     CryptoSMM:CryptoDxe.obj
+ 0004:00000090       $unwind$InSmmFunction      0000000000010090     CryptoSMM:CryptoDxe.obj
+ 0004:00000098       $unwind$InternalAllocatePool 0000000000010098     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000098       $unwind$LibInitStatusCodePtr 0000000000010098     AmiDxeLib:EfiLib.obj
+ 0004:00000098       $unwind$AsciiStrDecimalToUintnS 0000000000010098     BaseLib:SafeString.obj
+ 0004:00000098       $unwind$Pkcs7_parse_digestAlgorithm 0000000000010098     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000098       $unwind$FreePool           0000000000010098     SmmMemoryAllocationLib:MemoryAllocationLib.obj
+ 0004:00000098       $unwind$GetFirstGuidHob    0000000000010098     DxeHobLib:HobLib.obj
+ 0004:000000a0       $unwind$crypto_public_key_import 00000000000100a0     AmiCryptLibSmm:RSAKeyImport.obj
+ 0004:000000a0       $unwind$mp_mulmod          00000000000100a0     AmiCryptLibSmm:bignum.obj
+ 0004:000000b4       $unwind$crypto_public_key_decrypt_pkcs1 00000000000100b4     AmiCryptLibSmm:RSAKeyImport.obj
+ 0004:000000c4       $unwind$Pkcs7_store_octet_string 00000000000100c4     AmiCryptLibSmm:Pkcs7.obj
+ 0004:000000c4       $unwind$mp_to_unsigned_bin 00000000000100c4     AmiCryptLibSmm:bignum.obj
+ 0004:000000d8       $unwind$Pkcs7_parse_IssuerSerial_sequence 00000000000100d8     AmiCryptLibSmm:Pkcs7.obj
+ 0004:000000ec       $unwind$pkcs7_parse_signer_info_enc_digest_info 00000000000100ec     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000108       $unwind$Pkcs7_signer_info_common_hdr_parse 0000000000010108     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000124       $unwind$Pkcs7_TimeStamp_parse 0000000000010124     AmiCryptLibSmm:Pkcs7.obj
+ 0004:0000013c       $unwind$Pkcs7_signer_info_parse 000000000001013c     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000148       $unwind$Pkcs7_parse_Authenticode_contentInfo 0000000000010148     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000160       $unwind$Pkcs7_parse_contentInfo_tstInfo 0000000000010160     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000180       $unwind$Pkcs7_parse_Authenticode_certificate 0000000000010180     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000198       $unwind$amicrypt_free      0000000000010198     AmiCryptLibSmm:Memalloc.obj
+ 0004:00000198       $unwind$asn1_parse_oid     0000000000010198     AmiCryptLibSmm:asn1.obj
+ 0004:00000198       $unwind$mp_montgomery_calc_normalization 0000000000010198     AmiCryptLibSmm:bignum.obj
+ 0004:00000198       $unwind$mp_init_size       0000000000010198     AmiCryptLibSmm:bignum.obj
+ 0004:00000198       $unwind$_strdup            0000000000010198     AmiCryptLibSmm:Scrtlib.obj
+ 0004:00000198       $unwind$mp_add             0000000000010198     AmiCryptLibSmm:bignum.obj
+ 0004:00000198       $unwind$mp_mul             0000000000010198     AmiCryptLibSmm:bignum.obj
+ 0004:00000198       $unwind$Pkcs7_return_signing_cerificate 0000000000010198     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000198       $unwind$asn1_get_next      0000000000010198     AmiCryptLibSmm:asn1.obj
+ 0004:00000198       $unwind$bignum_set_unsigned_bin 0000000000010198     AmiCryptLibSmm:bignum.obj
+ 0004:000001a8       $unwind$Pkcs7_x509_certificate_chain_validate_with_timestamp 00000000000101a8     AmiCryptLibSmm:Pkcs7.obj
+ 0004:000001c0       $unwind$Pkcs7_Pkcs1_decrypt_validate_digest 00000000000101c0     AmiCryptLibSmm:Pkcs7.obj
+ 0004:000001dc       $unwind$Pkcs7_RsaSsa_Pss_decrypt_validate_digest 00000000000101dc     AmiCryptLibSmm:Pkcs7.obj
+ 0004:000001f4       $unwind$Pkcs7_certificate_validate_digest 00000000000101f4     AmiCryptLibSmm:Pkcs7.obj
+ 0004:0000020c       $unwind$Pkcs7_certificate_validate_timestamp_digest 000000000001020c     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000218       $unwind$Pkcs7_x509_return_pubKey 0000000000010218     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000224       $unwind$Pkcs7_return_cerificate_ptr 0000000000010224     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000238       $unwind$Pkcs7_x509_get_certificates_List 0000000000010238     AmiCryptLibSmm:Pkcs7.obj
+ 0004:00000250       $unwind$sha256_vector      0000000000010250     AmiCryptLibSmm:sha256.obj
+ 0004:00000270       $unwind$sha256_compress    0000000000010270     AmiCryptLibSmm:sha256.obj
+ 0004:00000290       $unwind$crypto_rsa_parse_integer 0000000000010290     AmiCryptLibSmm:rsa.obj
+ 0004:00000290       $unwind$os_get_time        0000000000010290     AmiCryptLibSmm:TimeWrapper.obj
+ 0004:00000290       $unwind$x509_parse_algorithm_identifier 0000000000010290     AmiCryptLibSmm:x509v3.obj
+ 0004:00000298       $unwind$crypto_rsa_exptmod 0000000000010298     AmiCryptLibSmm:rsa.obj
+ 0004:000002b0       $unwind$crypto_rsa_free    00000000000102b0     AmiCryptLibSmm:rsa.obj
+ 0004:000002bc       $unwind$x509_parse_public_key 00000000000102bc     AmiCryptLibSmm:x509v3.obj
+ 0004:000002d4       $unwind$x509_parse_name    00000000000102d4     AmiCryptLibSmm:x509v3.obj
+ 0004:000002f4       $unwind$x509_name_string   00000000000102f4     AmiCryptLibSmm:x509v3.obj
+ 0004:0000030c       $unwind$x509_parse_time    000000000001030c     AmiCryptLibSmm:x509v3.obj
+ 0004:00000320       $unwind$x509_parse_validity 0000000000010320     AmiCryptLibSmm:x509v3.obj
+ 0004:00000338       $unwind$x509_parse_ext_basic_constraints 0000000000010338     AmiCryptLibSmm:x509v3.obj
+ 0004:00000338       $unwind$mp_mod             0000000000010338     AmiCryptLibSmm:bignum.obj
+ 0004:0000034c       $unwind$x509_parse_extensions 000000000001034c     AmiCryptLibSmm:x509v3.obj
+ 0004:00000364       $unwind$x509_parse_tbs_certificate 0000000000010364     AmiCryptLibSmm:x509v3.obj
+ 0004:00000380       $unwind$x509_certificate_parse 0000000000010380     AmiCryptLibSmm:x509v3.obj
+ 0004:00000394       $unwind$x509_certificate_check_signature 0000000000010394     AmiCryptLibSmm:x509v3.obj
+ 0004:0000039c       $unwind$x509_check_signature 000000000001039c     AmiCryptLibSmm:x509v3.obj
+ 0004:000003b8       $unwind$x509_certificate_chain_validate 00000000000103b8     AmiCryptLibSmm:x509v3.obj
+ 0004:000003d4       $unwind$sha1_vector        00000000000103d4     AmiCryptLibSmm:sha1.obj
+ 0004:000003ec       $unwind$SHA1Transform      00000000000103ec     AmiCryptLibSmm:sha1.obj
+ 0004:00000404       $unwind$sha384_vector      0000000000010404     AmiCryptLibSmm:sha384.obj
+ 0004:00000420       $unwind$pkcs_1_mgf1        0000000000010420     AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0004:0000043c       $unwind$pkcs_1_pss_decode  000000000001043c     AmiCryptLibSmm:Pkcs1_sigDecode.obj
+ 0004:00000454       $unwind$sha512_compress    0000000000010454     AmiCryptLibSmm:sha512.obj
+ 0004:00000474       $unwind$sha512_process     0000000000010474     AmiCryptLibSmm:sha512.obj
+ 0004:00000474       $unwind$s_mp_sub           0000000000010474     AmiCryptLibSmm:bignum.obj
+ 0004:0000048c       $unwind$sha512_vector      000000000001048c     AmiCryptLibSmm:sha512.obj
+ 0004:000004a8       $unwind$s_mp_add           00000000000104a8     AmiCryptLibSmm:bignum.obj
+ 0004:000004c4       $unwind$mp_init            00000000000104c4     AmiCryptLibSmm:bignum.obj
+ 0004:000004d8       $unwind$mp_div_2d          00000000000104d8     AmiCryptLibSmm:bignum.obj
+ 0004:000004d8       $unwind$mp_reduce          00000000000104d8     AmiCryptLibSmm:bignum.obj
+ 0004:000004f0       $unwind$mp_div             00000000000104f0     AmiCryptLibSmm:bignum.obj
+ 0004:0000050c       $unwind$mp_exptmod_fast    000000000001050c     AmiCryptLibSmm:bignum.obj
+ 0004:0000050c       $unwind$s_mp_exptmod       000000000001050c     AmiCryptLibSmm:bignum.obj
+ 0004:00000528       $unwind$s_mp_mul_high_digs 0000000000010528     AmiCryptLibSmm:bignum.obj
+ 0004:00000528       $unwind$s_mp_mul_digs      0000000000010528     AmiCryptLibSmm:bignum.obj
+ 0004:00000544       $unwind$fast_s_mp_mul_digs 0000000000010544     AmiCryptLibSmm:bignum.obj
+ 0004:00000560       $unwind$s_mp_sqr           0000000000010560     AmiCryptLibSmm:bignum.obj
+ 0004:0000057c       $unwind$fast_mp_montgomery_reduce 000000000001057c     AmiCryptLibSmm:bignum.obj
+ 0004:00000598       $unwind$fast_s_mp_sqr      0000000000010598     AmiCryptLibSmm:bignum.obj
+ 0004:000005b4       $unwind$md5_vector         00000000000105b4     AmiCryptLibSmm:md5.obj
+ 0004:000005cc       $unwind$MD5Transform       00000000000105cc     AmiCryptLibSmm:md5.obj
+ 0004:000005e4       $unwind$AtoiEX             00000000000105e4     AmiCryptLibSmm:Scrtlib.obj
+ 0004:000005f4       $unwind$Snprintf           00000000000105f4     AmiCryptLibSmm:Scrtlib.obj
+ 0004:000005fc       $unwind$asn1_bit_string_to_long 00000000000105fc     AmiCryptLibSmm:asn1.obj
+ 0004:00000608       $unwind$os_mktime          0000000000010608     AmiCryptLibSmm:TimeWrapper.obj
+ 0004:00000620       $unwind$BasePrintLibSPrintMarker 0000000000010620     BasePrintLib:PrintLibInternal.obj
+ 0004:0000063c       $unwind$BasePrintLibSPrint 000000000001063c     BasePrintLib:PrintLibInternal.obj

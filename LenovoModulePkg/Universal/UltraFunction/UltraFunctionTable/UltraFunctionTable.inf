@@ -1,0 +1,65 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**      Rm501,#3 Bldg,177 ChangJiang Rd.(M) KunShan City,JiangSu,China      **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**                     (C)Copyright 1984-2009  Lenovo Group                 **
+#**                                                                          **
+#**                               All Rights Reserved                        **
+#**                                                                          **
+#**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+#**                                                                          **
+#**                            Phone: 86-10-58868888                         **
+#**                                                                          **
+#******************************************************************************
+#******************************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010015
+  BASE_NAME                      = UltraFunctionTable
+  FILE_GUID                      = EB098808-8FC1-4fb1-AB66-26784633B745
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+#  ENTRY_POINT                    = UltraFunctionTableEntry
+  LIBRARY_CLASS                  = UltraFunctionTable
+
+
+[Sources]
+  UltraFunctionTable.c
+  UltraFunctionTable.h
+  
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  OEMEMLib
+  UefiDriverEntryPoint
+  LEMComputraceLib
+  
+[Protocols]
+  gEfiAcpiSupportGuid
+  gLemRomLayoutProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid 
+#  gLenovoUltraFunctionTableInstalledGuid
+  
+#[Depex.common.DXE_DRIVER]
+#  gEfiAcpiSupportGuid AND
+#  gAmiConInStartedProtocolGuid
+  

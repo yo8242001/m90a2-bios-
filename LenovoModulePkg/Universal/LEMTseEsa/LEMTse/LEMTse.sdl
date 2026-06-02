@@ -1,0 +1,181 @@
+TOKEN
+    Name  = "LEM_TSE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "AMITSE_SUPPORT" "=" "1"
+#    Token = "ESA_BINARY_SUPPORT" "=" "0"
+    Help  = "LEM Tse Only"
+End
+
+TOKEN
+    Name  = "LenovoTSE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+PATH
+    Name  = "LEM_TSE_DIR"
+End
+
+ELINK
+    Name  = " "
+    Parent  = "{{SCAN_F2, 0 },0,HandlePrevValuesKey, 1 },"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = " "
+    Parent  = "{{SCAN_F4, 0},0, HandleSaveExitKey, 0 },"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = " "
+    Parent  = "{{SCAN_F3, 0 },0,HandleOptimalKey, 1 },"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+    Name  = "{{SCAN_F9, 0 },0,HandleOptimalKey, 1 },"
+    Parent  = "HOTKEY_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{{SCAN_F10, 0},0, HandleSaveResetKey, 0 },"
+    Parent  = "HOTKEY_LIST"
+    InvokeOrder = AfterParent
+End
+#LEM_D201500714_FL_EIP226860 Start
+ELINK
+    Name  = " "
+    Parent  = "{{SCAN_ESC,0},0, HandleEscKey, 0 },"
+    InvokeOrder = ReplaceParent
+End
+ELINK
+#-   Name  = "{{SCAN_ESC,0},0, HandleEscKey, 0 },"
+    Name  = "{{SCAN_ESC,0},0, HandleResetSysKey, 0 },"
+    Parent  = "HOTKEY_LIST"
+    InvokeOrder = AfterParent
+End
+#LEM_D201500714_FL_EIP226860 End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/LemPswPrompt.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/Date.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gDateredirection,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/time.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gTimeRedirection,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/page.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gPageredirection,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/PopupEdit.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+#HOOK22
+ELINK
+    Name  = "LEMInvalidActionHook,"
+    Parent  = "InvalidActionHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/MessageBox.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/style.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/stylecommon.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/buffer.c"
+    Parent  = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/PopupPassword.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/CommonHelper.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+TOKEN
+    Name  = "OVERRIDE_GetAMITSEVariable"
+    Value  = "1"
+    Help  = "set to 1 if oem wants to override the GetAMITSEVariable function from Board module."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "$(LEM_TSE_DIR)/bootflow.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gBootFlowTabledirection,"
+    Parent  = "MinisetupDriverEntryHookHook,"
+    InvokeOrder = AfterParent
+End
+
+#ELINK
+#    Name  = "LemESAShowComputraceMsgBox,"
+#    Parent  = "ShowSetupStartingPage,"
+#    InvokeOrder = AfterParent
+#    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+#End
+

@@ -1,0 +1,90 @@
+TOKEN
+    Name  = "LEMDeviceGuardCometLakeSample"
+    Value  = "1"
+    Help  = "Switch for Enabling LEMDeviceGuard CometLake Sample"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "PLATFORM_NAME" "=" "CometLake"
+End
+
+PATH
+    Name  = "LEM_DEVICE_GUARD_COMETLAKE_SAMPLE_DIR"
+End
+
+INFComponent
+    Name  = "LEMDeviceGuardSample"
+    File  = "LEMDeviceGuardSample.inf"
+    Package  = "LenovoBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoBoardPkg.LEMDeviceGuardSample"
+    Override  = "LenovoModulePkg.LEMDeviceGuardInit"
+End
+
+ELINK
+    Name  = "LEMDeviceGuardSupported,"
+    Parent  = "LEMDeviceGuardSupportedList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CometLakeSiliconPkg/SiPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "CometLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LEM_DEVICE_GUARD_COMETLAKE_SAMPLE_DIR)/LEMDeviceGuardTseLinkage.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gSaSetupVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gCpuSetupVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMDeviceGuardTseLinkage,"
+    Parent  = "DeviceGuard_Linkage_Tse_List"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "LEMDeviceGuardLinkageSample"
+    File  = "LEMDeviceGuardLinkageSample.inf"
+    Package  = "LenovoBoardPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoBoardPkg.LEMDeviceGuardLinkageSample"
+    Override  = "LenovoModulePkg.SetupItemLinkageDxe"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoBoardPkg.LEMDeviceGuardLinkageSample"
+    Override  = "LenovoModulePkg.SetupItemLinkageSmm"
+End
+
+ELINK
+    Name  = "LEMDeviceGuardDxeSmmLinkage,"
+    Parent  = "DeviceGuard_Linkage_Dxe_Smm_List"
+    InvokeOrder = AfterParent
+End

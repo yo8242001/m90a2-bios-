@@ -1,0 +1,84 @@
+TOKEN
+    Name  = "SaInit_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SaInit support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "DETECT_PCH_PCIE_VGA"
+    Value  = "1"
+    Help  = "0: Skip External Gfx Device Scan under PCH; 1: Scan for external graphics devices under PCH."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DETECT_SA_PEG_VGA"
+    Value  = "1"
+    Help  = "0: Skip External Gfx Device Scan under SA; 1: Scan for external graphics devices under SA."
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "SaInitDxe"
+    File  = "Dxe/SaInitDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class = "SaPcieLib"
+    Instance = "ClientOneSiliconPkg.DxeSmmSaPcieLib"
+    Override = "ClientOneSiliconPkg.SaInitDxe"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "SaInitFsp"
+    File  = "Dxe/SaInitFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SaInitDxeFsp"
+    File  = "Dxe/SaInitDxeFsp.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "X64_SUPPORT" "=" "1"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "SaLateInitSmm"
+    File  = "Smm/SaLateInitSmm.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"       
+End
+
+LibraryMapping
+    Class = "S3BootScriptLib"
+    Instance = "MdePkg.BaseS3BootScriptLibNull"
+    Override = "ClientOneSiliconPkg.SaLateInitSmm"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class = "SaPcieLib"
+    Instance = "ClientOneSiliconPkg.DxeSmmSaPcieLib"
+    Override = "ClientOneSiliconPkg.SaLateInitSmm"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name  = "SaInitDxe"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.SaInitDxe"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"       
+End

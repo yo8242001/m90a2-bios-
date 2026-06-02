@@ -1,0 +1,77 @@
+TOKEN
+    Name  = "AMT_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AMT Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "DxeAmtHeciLib"
+    File  = "DxeAmtHeciLib/DxeAmtHeciLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DxeAmtHeciLib"
+    Instance  = "ClientOneSiliconPkg.DxeAmtHeciLib"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "DxeAmtPolicyLib"
+    File  = "DxeAmtPolicyLib/DxeAmtPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DxeAmtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeAmtPolicyLib"
+    ModuleTypes  = "DXE_DRIVER"    
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "DxeAmtPolicyLibNull"
+    File  = "DxeAmtPolicyLibNull/DxeAmtPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "DxeAmtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeAmtPolicyLibNull"
+    ModuleTypes  = "DXE_DRIVER"    
+    Token = "iAMT_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiAmtPolicyLib"
+    File  = "PeiAmtPolicyLib/PeiAmtPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiAmtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiAmtPolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "iAMT_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiAmtPolicyLibNull"
+    File  = "PeiAmtPolicyLibNull/PeiAmtPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "iAMT_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiAmtPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiAmtPolicyLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "iAMT_SUPPORT" "=" "0"
+End

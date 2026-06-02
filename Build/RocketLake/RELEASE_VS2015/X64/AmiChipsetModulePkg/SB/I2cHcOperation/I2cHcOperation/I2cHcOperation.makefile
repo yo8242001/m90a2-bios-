@@ -1,0 +1,1 @@
+c:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiChipsetModulePkg\SB\I2cHcOperation\I2cHcOperation\Makefile

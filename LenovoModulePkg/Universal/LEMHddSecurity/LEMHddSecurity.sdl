@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "LEM_HDDSECURITY_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    TargetEQU = Yes
+    Master = Yes
+#    Token = "SECURITY_SUPPORT" "=" "1"
+    Help  = "Main switch to enable LEMHddSecurity support in Project"
+End
+
+ELINK
+    Name  = "gEfiLEMDiskRelatedProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gLEMHddSecurityConfigVariableGuid"
+    Parent  = "ADDITIONAL_AMITSE_Guids"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "gEfiPciIoProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End

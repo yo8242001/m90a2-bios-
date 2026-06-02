@@ -1,0 +1,66 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**        5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+## @file PeiPciEnumeration.inf
+#   INF file for PeiPciEnumeration
+##
+[Defines]
+  INF_VERSION         = 0x00010015
+  VERSION_STRING      = 1.0
+  BASE_NAME           = PeiPciEnumeration
+  MODULE_TYPE         = PEIM
+  FILE_GUID           = 01FB5D53-4FF9-4ad9-ADF5-7DC63659A1B2
+  ENTRY_POINT         = PeiPciEnumerationEntry
+
+[Sources]
+  PeiPciEnumeration.c
+  PeiPciEnumeration.h
+
+[Packages]
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg/MdePkg.dec
+
+  
+[LibraryClasses]
+  PeimEntryPoint
+  DebugLib
+  MemoryAllocationLib
+  HobLib
+
+[Ppis]
+  gAmiPeiPciEnumerationPpiGuid             ## Produces
+  gAmiPeiPciResetResourcesPpiGuid          ## Produces
+  gEfiEndOfPeiSignalPpiGuid
+ 
+[Pcd]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+  gAmiModulePkgTokenSpaceGuid.AmiPcdPeiPciEnumerationLastBusNumber
+  gAmiModulePkgTokenSpaceGuid.AmiPcdPeiPciMmioTopAddress
+
+[Depex]
+  gEfiPciCfg2PpiGuid AND
+  gEfiPeiMemoryDiscoveredPpiGuid
+  
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2018, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**        5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************

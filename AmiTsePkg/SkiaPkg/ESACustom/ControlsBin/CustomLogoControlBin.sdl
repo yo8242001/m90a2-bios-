@@ -1,0 +1,45 @@
+TOKEN
+	Name  = "CustomLogoControlBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+    TargetH = Yes
+	Help  = "Switch for Enabling CustomLogoControl support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomLogoControl"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+PATH
+    Name  = "CUSTOM_LOGO_CONTROL_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_LOGO_CONTROL_DIR)/CustomLogoDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_LOGO_CONTROL, CreateCCustomLogoControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_LOGO_NEW_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_LOGO_CONTROL"
+    Value  = "ESA_CUSTOM_CONTROL_12"
+    TokenType = Expression   
+    TargetH = Yes   
+End

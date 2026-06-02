@@ -1,0 +1,205 @@
+TOKEN
+    Name  = "AcpiRcSsdt_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AcpiRcSsdt support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "ZPODD_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable ZpODD support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CRB_THERMAL_ASL_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to Include/Remove CRB THERMAL Zone Code/ASL support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_RKLSRVPRTD3_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSRvpRtd3.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_RKLSAEPRTD3_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSAepRtd3.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_RKLSRVPTBTRTD3_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSRvpTbtRtd3.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_RKLSAEPTBTRTD3_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRtd3/RklSAepTbtRtd3.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_THERMAL_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtRvp/Thermal.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_USBPORTXHCI_RKLSOCRVP_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/UsbPortXhciRklSOcRvp.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_USBPORTXHCI_RKLSUDIMMRVP_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/UsbPortXhciRklSUdimmRvp.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_USBPORTXHCI_RKLSSODIMMRVP_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/UsbPortXhciRklSSodimmRvp.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_AMI_USBPORTXHCI_DEFAULT_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/SsdtXhci/AmiUsbPortXhciDefault.asl"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_HPET_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Hpet/Hpet.act"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "HPET_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "ACPI_RC_MADT_SSDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Madt/Madt.act"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ACPI_RC_ECDT_PATH"
+    Value  = "Intel/RocketLakeBoardPkg/Acpi/AcpiTables/Ecdt/Ecdt.act"
+    TokenType = Expression
+    TargetMAK = Yes
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_RKLSRVPRTD3_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_RKLSAEPRTD3_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_RKLSRVPTBTRTD3_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_RKLSAEPTBTRTD3_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_THERMAL_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_USBPORTXHCI_RKLSOCRVP_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_USBPORTXHCI_RKLSUDIMMRVP_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_USBPORTXHCI_RKLSSODIMMRVP_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_AMI_USBPORTXHCI_DEFAULT_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_HPET_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+    Token = "HPET_SUPPORT" "=" "1" 
+End
+
+ELINK
+    Name  = "$(ACPI_RC_MADT_SSDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(ACPI_RC_ECDT_PATH)"
+    Parent  = "ACPI_RC_SSDT_LIST"
+    InvokeOrder = AfterParent
+    Token = "CRB_EC_SUPPORT" "=" "1"    
+End
+
+INFComponent
+    Name = "AcpiRcSsdt"
+    File = "AcpiRcSsdt.inf"
+    Package = "RocketLakeBoardPkg"
+    PreProcess = Yes
+    ModuleTypes = "USER_DEFINED"
+End
+
+FFS_FILE
+    Name  = "AcpiRcSsdt"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "RocketLakeBoardPkg.AcpiRcSsdt"
+    Rule_Override  = "ACPITABLE"
+End

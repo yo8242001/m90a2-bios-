@@ -1,0 +1,57 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HidKeyboardDxe
+  FILE_GUID                      = 043a3340-7cd0-4338-b7fe-7a6aeb790a28
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeAmiKeyboard
+
+[Sources]
+  ComponentName.c
+  HidKeyboardDxe.c
+  HidKeyboardDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiHidPkg/AmiHidPkg.dec
+  $(Hid_Packages_List)
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  DebugLib
+  BaseHidParseReportLib
+  MemoryAllocationLib
+  BaseLib
+
+[Guids]
+
+
+[Protocols]
+  gAmiHidIoProtocolGuid
+  gAmiHidDeviceProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiSimpleTextInputExProtocolGuid
+  $(Hid_Protocols_List)
+
+[Depex]
+  TRUE
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

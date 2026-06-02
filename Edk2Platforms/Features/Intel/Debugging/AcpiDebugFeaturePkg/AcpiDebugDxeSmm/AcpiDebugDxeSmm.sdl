@@ -1,0 +1,58 @@
+TOKEN
+    Name  = "AcpiDebugDxeSmm_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling AcpiDebugDxeSmm support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+TOKEN
+    Name  = "AcpiDebugDxe_INF_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AcpiDebugDxe support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "AcpiDebugDxe"
+    File  = "AcpiDebugDxe.inf"
+    Package  = "AcpiDebugFeaturePkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AcpiDebugDxe_INF_SUPPORT" "=" "1"
+End
+
+FFS_FILE
+    Name  = "AcpiDebugDxe"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "AcpiDebugFeaturePkg.AcpiDebugDxe"
+    Rule_Override = "DRIVER_ACPITABLE"
+    Token = "AcpiDebugDxe_INF_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AcpiDebugSmm_INF_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AcpiDebugSmm support in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "AcpiDebugSmm"
+    File  = "AcpiDebugSmm.inf"
+    Package  = "AcpiDebugFeaturePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Token = "AcpiDebugSmm_INF_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "-D ACPI_DEBUG_FLAG"
+    Parent  = "*_*_*_VFRPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-D ACPI_DEBUG_FLAG"
+    Parent  = "DSC_SIPKG_FEATURE_BUILD_OPTIONS"
+    InvokeOrder = AfterParent
+End

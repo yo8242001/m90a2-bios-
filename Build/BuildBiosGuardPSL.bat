@@ -1,0 +1,1 @@
+call AmiModulePkg\BiosGuard\Tools\BuildPSL.exe --MeBios -m Build\MeBiosMap.map -w Build\BuildBiosGuard -b 356352 -s 0x100000 -n Build\BiosGuardName.txt -o Build\BiosGuardHeader.ini -t1 BIOSGuardSL2BIN.exe -t2 BIOSGuardPB.exe 

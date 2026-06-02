@@ -1,0 +1,17 @@
+TOKEN
+    Name = "IntelSiliconPkg_Wrapper_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable IntelSiliconPkg Wrapper support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "IntelVtdSmm"
+    File  = "VTd/IntelVtdSmm/IntelVtdSmm.inf"
+    Package  = "IntelSiliconPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    TOKEN = "IntelSiliconPkg_VTd_SUPPORT" "=" "1"          
+End

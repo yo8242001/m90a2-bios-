@@ -1,0 +1,51 @@
+TOKEN
+	Name  = "AssetIDChangeHdp"
+	Value  = "1"
+	Help  = "Main switch to enable AssetIDChangeHdp support in Project"
+	TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes	
+    Token = "LEM_HDDSECURITY_SUPPORT" "=" "1" 
+End
+
+TOKEN
+    Name  = "CHANGE_HDP_MESSAGEID"
+    Value  = "0xfe"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "MAILBOX_HDDMASK_NVMEOFFSET"
+    Value  = "0x32"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "AssetIDChangeHdpEntryPoint,"
+    Parent  = "LEMDiskRelatedProtocolInitialize,"
+    Priority = 7
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "AssetIDChangeHdp"
+	File  = "AssetIDChangeHdp.inf"
+	ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "AssetIDChangeHdp"
+    Instance  = "LenovoModulePkg.AssetIDChangeHdp"
+    Arch  = "X64"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.AssetIDChangeHdp"
+    Override  = "LenovoModulePkg.LEMHddSecurityEndProtocolHook"
+End
+

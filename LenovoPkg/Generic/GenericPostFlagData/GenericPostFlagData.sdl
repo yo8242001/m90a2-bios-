@@ -1,0 +1,263 @@
+TOKEN
+	Name  = "GenericPostFlagData_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable GenericPostFlagData support in Project"
+End
+
+#Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)
+#others are undefined !!!
+ELINK
+    Name  = "LEM_POSTFLAG_STRUCTURE"
+    InvokeOrder = ReplaceParent
+End
+
+MODULE
+    Help  = "Includes LEMPostFlag.mak to Project"
+    File  = "LEMPostFlag.Mak"
+End
+
+ELINK
+    Name  = "UINT8 CurrentBootSequence;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record current boot sequence. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 WakeUpMode;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record if bios run under wakeup mode. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LEMEnterSetup;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record if enter BIOS setup. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 DMBMHOTKey;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record DMBM HotKey. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 AvoidRunDMBM;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record if Avoid Run DMBM. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 SetupChecksumBad;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record if Setup Checksum Bad. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "BOOLEAN IsPOPNotRequired;$(EOL)"
+	Parent  = "LEM_POSTFLAG_STRUCTURE"
+	Help  = "Will record if POP Not required. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LnvPostPasswordPromoteUI;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record Post Password Promote UI. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "UINT8 LogoIndex;$(EOL)"
+	Parent  = "LEM_POSTFLAG_STRUCTURE"
+	Help  = "Will record logo type:romhole or normal. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "UINT8 ManufactureMode;$(EOL)"
+	Parent  = "LEM_POSTFLAG_STRUCTURE"
+	Help  = "Will record manufacture mode. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LemProductType;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+	Help  = "Will record product type. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "UINT8 PostErrorCount;$(EOL)"
+	Parent  = "LEM_POSTFLAG_STRUCTURE"
+	Help  = "Will record post error count. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "UINT8 BGRTFlag;$(EOL)"
+	Parent  = "LEM_POSTFLAG_STRUCTURE"
+	Help  = "Will record if need invalid BGRT. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "BOOLEAN LastIsWarmReset;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record if Last is WarmRest. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LastSystemLoadDefautType;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = " {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+# HiiDatabase.h HII_HANDLE
+ELINK
+    Name  = "UINT64 SetupHiiHandle;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record the setup HII handle, for hdd securiry module use. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT32 LEMBootMode;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    InvokeOrder = AfterParent
+    Help  = "Init when gEfiEndOfPeiSignalPpiGuid install. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+End
+
+ELINK
+    Name  = "UINT8 IsHdpRequired;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "0 - HDP not required on next boot; 1,2 - HDP is required on next boot; POST_FLAG_DEFAULT_VALUE - Default value. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 RtFlashPwdRtyEr;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Runtime Flash Password Retry Error. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+#LEMDeviceGuard_SUPPORT Start
+ELINK
+    Name  = "UINT8 LEMDeviceGuardSupported;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record if LEM Device Guard Supported. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+#LEMDeviceGuard_SUPPORT End
+
+ELINK
+    Name  = "BOOLEAN SetupLoadDefaultFlag;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record the Setup LoadDefault Flag. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+# HiiDatabase.h HII_HANDLE
+ELINK
+    Name  = "UINT64 TSEHiiHandle;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record the TSE HII handle, for AddSomeSpecialStrings module use. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT32 RomHoleReplaceFlag;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    InvokeOrder = AfterParent
+    Help  = "{Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+End
+
+ELINK
+    Name  = "BOOLEAN BbrFailLastTime;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Boot Block Recovery Failed Last Time. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT16 LEMHotKeyActive;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "LEM Hot Key Detect Lock. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 CdromPrintedPortExist;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Cdrom Printed Port Exist. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LRSNotLoaded;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Lenovo Referenced EFI System OKR / EDU; 0: LRS Loaded; others: LRS Not Loaded. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LEMBoardId;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record LEM BoardId. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT32 LEMAfudosCommandFlag;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Will record LEM BoardId. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LEMBootOnSccmPhyRestart;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "LEM Boot On Capsule On Disk physical Restart. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "UINT8 LEMNECWlanPresent;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "LEM Boot On Capsule On Disk physical Restart. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+# 0 - not support
+# 1 - support
+# default(0xFF) - not define
+ELINK
+    Name  = "UINT8 LnvKbdLayoutSupported;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "LEM Keyboard Layout Supported. {Type(UINT8/UINT16/UINT32/UINT64/BOOLEAN)}"
+    InvokeOrder = AfterParent
+End
+
+#If SVP hasn't been checked ,show POP prompt when select the boot device
+#BIT 2 : SVP has been checked
+#RESERVE BIT1 :For SMP 
+#RESERVE BIT0 :For POP 
+ELINK
+    Name  = "UINT8 LnvPasswordCheckBeforeF12List;$(EOL)"
+    Parent  = "LEM_POSTFLAG_STRUCTURE"
+    Help  = "Record the password type after the password check "
+    InvokeOrder  = AfterParent
+End 

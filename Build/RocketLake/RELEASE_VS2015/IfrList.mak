@@ -1,0 +1,9 @@
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\GenericSio\SioDynamicSetup\OUTPUT\. 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\HddAcoustic\HddAcousticDynamicSetup\OUTPUT\. 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\Nvme\NvmeDynamicSetup\NvmeDynamicSetup\OUTPUT\. 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\PCI\PciDynamicSetup\OUTPUT\. 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\PCI\PciRes\PciOutOfResourceSetupPage\OUTPUT\. 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\AmiModulePkg\Recovery\ReFlash\ReFlash\OUTPUT\. 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\Build\SetupDefaults\OUTPUT\AmiCompatibilityPkg\Setup 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\Build\Setup\OUTPUT\AmiCompatibilityPkg\Setup 
+IFR_DIR_LIST+= -ic:\m90a2_2fa\Build\RocketLake\RELEASE_VS2015\X64\LenovoModulePkg\Universal\LEMHddSecurity\HdpEraseUnitApp\HdpEraseAppScreen\OUTPUT\. 

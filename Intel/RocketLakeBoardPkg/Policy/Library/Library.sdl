@@ -1,0 +1,21 @@
+TOKEN
+    Name = "Board_FspWrapper_Library_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspWrapper Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeSiliconPolicyUpdateLib"
+    File  = "DxeSiliconPolicyUpdateLib/DxeSiliconPolicyUpdateLib.inf"
+    Package  = "RocketLakeBoardPkg"
+End
+
+LibraryMapping
+    Class  = "SiliconPolicyUpdateLib"
+    Instance  = "RocketLakeBoardPkg.DxeSiliconPolicyUpdateLib"
+    ModuleTypes  = "DXE_DRIVER"
+End

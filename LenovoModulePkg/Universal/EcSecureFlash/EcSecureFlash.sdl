@@ -1,0 +1,54 @@
+TOKEN
+    Name  = "EcSecureFlash_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable EcSecureFlash support in Project"
+End
+
+PATH
+    Name  = "EC_SECURE_FLASH_DIR"
+End
+
+TOKEN
+    Name  = "EcSecureFlash_TimeOut"
+    Value  = "0xFFFFFFFF"
+#    Value  = "0x0000FFFF"
+    TokenType = Integer
+    TargetH = Yes
+    TargetMAK = Yes
+    Help  = "Read Write EC port 68 ,6C; Times IoWrite8 PORT 0x80"
+End
+
+INFComponent
+    Name  = "EcSecureFlashPei"
+    File  = "EcSecureFlashPei.inf"
+    ModuleTypes  = "PEIM"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "EcSecureFlashDxe"
+    File  = "EcSecureFlashDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "EcSecureFlashSmm"
+    File  = "EcSecureFlashSmm.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "EcSecureFlashLib"
+    File  = "EcSecureFlashLib.inf"
+    Package = "LenovoModulePkg"
+End
+LibraryMapping
+    Class  = "EcSecureFlashLib"
+    Instance  = "LenovoModulePkg.EcSecureFlashLib"
+    ModuleTypes  = "DXE_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION UEFI_DRIVER"
+End

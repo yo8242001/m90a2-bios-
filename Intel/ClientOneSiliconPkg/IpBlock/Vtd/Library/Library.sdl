@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "Vtd_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Vtd Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmVtdInfoLib"
+    File  = "PeiDxeSmmVtdInfoLib/PeiDxeSmmVtdInfoLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "VtdInfoLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmVtdInfoLib"
+End

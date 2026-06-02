@@ -1,0 +1,29 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ChipsetLogDataPeiLib
+  FILE_GUID                      = 08534029-2713-4536-93FA-2ED9A3C02A5B
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ChipsetLogDataPeiLib
+
+[Sources]
+  LogDataPeiLib.c
+  LogDataPeiLib.h
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetErrorLogPkg/AmiChipsetErrorLogPkg.dec
+
+[LibraryClasses]
+  PeiServicesTablePointerLib
+  BaseLib
+  DebugLib
+  HobLib
+  
+[Ppis]
+  gAmiPeiChipsetErrorStorePpiGuid
+  
+[Guids]
+  gAmiChipsetErrorLogHobGuid

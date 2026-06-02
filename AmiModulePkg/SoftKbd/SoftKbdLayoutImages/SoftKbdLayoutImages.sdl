@@ -1,0 +1,106 @@
+TOKEN
+	Name  = "SoftKbdLayoutImages_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable SoftKbdLayoutImages support in Project"
+    Token = "SOFTKBD_DESIGN_SELECTION" ">" "0"
+End
+
+TOKEN
+    Name  = "FONT1_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 20"
+    TargetH = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "2"
+End
+
+TOKEN
+    Name  = "FONT2_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 22"
+    TargetH = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "2"
+End
+
+TOKEN
+    Name  = "FONT3_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 28"
+    TargetH = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "2"
+End
+
+TOKEN
+    Name  = "FONT4_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 36"
+    TargetH = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "2"
+End
+
+TOKEN
+    Name  = "NUMERIC_LAYOUT_IMAGE_PATH"
+    Value  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/NumericLayout.png"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "1"
+End
+
+TOKEN
+    Name  = "PRINTABLE_KEY_LAYOUT_IMAGE_PATH"
+    Value  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/PrintableKeyLayout.png"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "1"
+End
+
+TOKEN
+    Name  = "FULL_US_LAYOUT_IMAGE_PATH"
+    Value  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/FullUsLayout.png"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "1"
+End
+
+TOKEN
+    Name  = "SPECIAL_NUMERIC_LAYOUT_IMAGE_PATH"
+    Value  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/SpecialNumericLayout.png"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "1"
+End
+
+TOKEN
+    Name  = "FUNCTIONAL_KEY_LAYOUT_IMAGE_PATH"
+    Value  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/FunctionalKeyLayout.png"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "1"
+End
+
+TOKEN
+    Name  = "SINGLE_KEY_IMAGE_PATH"
+    Value  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/AmiKeyTemplate.png"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "2"
+End
+
+FFS_FILE
+    Name  = "AmiSoftkbdKeyBmpImage"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "AmiModulePkg/SoftKbd/SoftKbdLayoutImages/LayoutImageInput.txt"
+End

@@ -1,0 +1,261 @@
+TOKEN
+    Name  = "IpBlock_CpuPcieRp_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuPcieRp LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeCpuPcieRpLib"
+    File  = "DxeCpuPcieRpLib/DxeCpuPcieRpLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "DxeCpuPcieRpLib"
+    Instance  = "ClientOneSiliconPkg.DxeCpuPcieRpLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "DxeCpuPcieRpLib"
+    File  = "DxeCpuPcieRpLibNull/DxeCpuPcieRpLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "DxeCpuPcieRpLib"
+    Instance  = "ClientOneSiliconPkg.DxeCpuPcieRpLib"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiSaPciePolicyLib"
+    File  = "LegacyGen3/PeiSaPciePolicyLibNull/PeiSaPciePolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "PeiSaPciePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPciePolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieHsPhyInfoLib"
+    File  = "PeiCpuPcieHsPhyInfoLibNull/PeiCpuPcieHsPhyInfoLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "HsPhyInfoLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieHsPhyInfoLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiCpuPciePolicyLib"
+    File  = "PeiCpuPciePolicyLib/PeiCpuPciePolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPciePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPciePolicyLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiCpuPciePolicyLibNull"
+    File  = "PeiCpuPciePolicyLibNull/PeiCpuPciePolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPciePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPciePolicyLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiCpuPciePreMemRpInitLib"
+    File  = "PeiCpuPcieRpInitLib/PeiCpuPciePreMemRpInitLibVer1.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPciePreMemRpInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPciePreMemRpInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiCpuPciePreMemRpInitLib"
+    File  = "PeiCpuPcieRpInitLibNull/PeiCpuPciePreMemRpInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPciePreMemRpInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPciePreMemRpInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieRpInitLib"
+    File  = "PeiCpuPcieRpInitLib/PeiCpuPcieRpInitLibVer1.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPcieRpInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieRpInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieRpInitLib"
+    File  = "PeiCpuPcieRpInitLibNull/PeiCpuPcieRpInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPcieRpInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieRpInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieSip16InitLib"
+    File  = "PeiCpuPcieSip16InitLib/PeiCpuPcieSip16InitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPcieSip16InitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieSip16InitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieSip17InitLib"
+    File  = "PeiCpuPcieSip17InitLibNull/PeiCpuPcieSip17InitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPcieSip17InitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieSip17InitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieVgaInitLib"
+    File  = "PeiCpuPcieVgaInitLib/PeiCpuPcieVgaInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPcieVgaInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieVgaInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "1"    
+End
+
+INFComponent
+    Name  = "PeiCpuPcieVgaInitLibNull"
+    File  = "PeiCpuPcieVgaInitLibNull/PeiCpuPcieVgaInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "PeiCpuPcieVgaInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiCpuPcieVgaInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+End
+
+INFComponent
+    Name  = "ItbtPcieRpInitLib"
+    File  = "PeiItbtPcieRpInitLib/ItbtPcieRpInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"    
+End
+
+LibraryMapping
+    Class  = "ItbtPcieRpInitLib"
+    Instance  = "ClientOneSiliconPkg.ItbtPcieRpInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"    
+End
+
+INFComponent
+    Name  = "ItbtPcieRpInitLib"
+    File  = "PeiItbtPcieRpInitLibNull/ItbtPcieRpInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+LibraryMapping
+    Class  = "ItbtPcieRpInitLib"
+    Instance  = "ClientOneSiliconPkg.ItbtPcieRpInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"    
+End
+
+INFComponent
+    Name  = "PeiPcieInitLib"
+    File  = "PeiPcieInitLibNull/PeiPcieInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PcieInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiPcieInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiSaPcieDmiLib"
+    File  = "PeiSaPcieDmiLibNull\PeiSaPcieDmiLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SaPcieDmiLib"
+    Instance  = "ClientOneSiliconPkg.PeiSaPcieDmiLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_CPUPCIE_ENABLE" "=" "0"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End

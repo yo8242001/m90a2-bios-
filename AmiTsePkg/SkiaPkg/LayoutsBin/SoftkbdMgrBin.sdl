@@ -1,0 +1,31 @@
+TOKEN
+	Name  = "SoftkbdMgrBin_SUPPORT"
+	Value  = "1"
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling SoftkbdMgrBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+	Token = "SoftKbd_SUPPORT" "=" "1"
+End
+
+INFComponent
+	Name  = "SoftkbdMgr"
+	File  = "SoftkbdMgrBin.inf"
+	Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "SoftkbdMgr"
+	Instance  = "SkiaPkg.SoftkbdMgr"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "SoftkbdMgr"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+    Token = "SoftkbdMgr_SUPPORT" "=" "1"
+End

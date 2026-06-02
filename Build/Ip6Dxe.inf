@@ -1,0 +1,124 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+## @file
+#  Basic IPv6 packet I/O Service.
+#
+#  This module provides basic network IPv6 packet I/O services which includes support for
+#  Neighbor Discovery Protocol (ND), Multicast Listener Discovery Protocol (MLD),
+#  and a subset of the Internet Control Message Protocol (ICMPv6). This driver
+#  also provides the mechanism to set and get various types of configurations for
+#  the EFI IPv6 network stack.
+#
+#  Copyright (c) 2009 - 2018, Intel Corporation. All rights reserved.<BR>
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Ip6Dxe
+  FILE_GUID                      = 5BEDB5CC-D830-4eb2-8742-2D4CC9B54F2C
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = Ip6DriverEntryPoint
+  UNLOAD_IMAGE                   = NetLibDefaultUnload
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+#  DRIVER_BINDING                =  gIp6DriverBinding
+#  COMPONENT_NAME                =  gIp6ComponentName
+#  COMPONENT_NAME2               =  gIp6ComponentName2
+#
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Output.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Option.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Input.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Nd.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Mld.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Impl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Driver.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/ComponentName.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Nd.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Input.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6ConfigImpl.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6ConfigImpl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Impl.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Option.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6If.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Icmp.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Mld.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Common.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Route.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6If.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Driver.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Output.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Icmp.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Common.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Route.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6DxeStrings.uni
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6NvData.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6ConfigNv.c
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6ConfigNv.h
+ ../AmiNetworkPkg/UefiNetworkStack/Ipv6/Ip6Dxe/Ip6Config.vfr
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec
+
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DevicePathLib
+  HiiLib
+  UefiHiiServicesLib
+  PrintLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiRuntimeServicesTableLib
+  UefiLib
+  DebugLib
+  NetLib
+  DpcLib
+  AmiNetworkPostManagerLib
+AmiNetworkCommonLib
+
+AmiNetworkCommonLib  		# AMI PORTING.
+
+[Protocols]
+  gEfiManagedNetworkServiceBindingProtocolGuid     ## TO_START
+  gEfiManagedNetworkProtocolGuid                   ## TO_START
+  gEfiIp6ServiceBindingProtocolGuid                ## BY_START
+  gEfiIp6ProtocolGuid                              ## BY_START
+  gEfiIp6ConfigProtocolGuid                        ## BY_START
+  gEfiDhcp6ServiceBindingProtocolGuid              ## SOMETIMES_CONSUMES
+  gEfiDhcp6ProtocolGuid                            ## SOMETIMES_CONSUMES
+  gEfiIpSec2ProtocolGuid                           ## SOMETIMES_CONSUMES
+  gEfiHiiConfigAccessProtocolGuid                  ## SOMETIMES_CONSUMES
+  gEfiArpServiceBindingProtocolGuid
+
+
+[Guids]
+  ## SOMETIMES_CONSUMES ## HII
+  gEfiIfrTianoGuid
+  ## SOMETIMES_CONSUMES ## UNDEFINED # HiiIsConfigHdrMatch   mIp6ConfigStorageName
+  ## SOMETIMES_PRODUCES ## UNDEFINED # HiiConstructConfigHdr mIp6ConfigStorageName
+  ## SOMETIMES_PRODUCES ## UNDEFINED # HiiAddPackages        Ip6DxeStrings Ip6ConfigBin
+  ## SOMETIMES_CONSUMES ## UNDEFINED # HiiUpdateForm
+  ## SOMETIMES_CONSUMES ## HII
+  gIp6ConfigNvDataGuid
+  
+[Depex]
+  gEfiVariableArchProtocolGuid

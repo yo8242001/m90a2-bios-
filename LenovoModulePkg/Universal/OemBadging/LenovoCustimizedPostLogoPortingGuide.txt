@@ -1,0 +1,23 @@
+Please follow below steps for Lenovo Display Logo supported :
+1. Add "NTFSBinary" module from AMI SS : AptioV/Binary/Modules/NTFSBinary.cif;
+2. Add "EXT" module from AMI SS : AptioV/Source/Modules/FileSystem/EXT.cif;
+3. Set GIFLogo enabled / disabled by token control
+TOKEN
+    Name  = "SETUP_GIF_LOGO_SUPPORT"
+    Value  = "1"
+    Help  = "GIF Logo support in Setup"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+0 : Disbaled
+1 : Enabled (by default)
+
+4. Since the GIF play performance depend on CPU/GPU. By designed. If GIF delay time less than 0ms~30ms, the GIF file will be skip. Customer can modify the setting by their request.\AmiTsePkg\EDK\MiniSetup\TseAdvanced\AdvancedImages\dogif.c
+//Lenovo_eModule_Files_Override
+//LEM_Customized_PostLogo_MOD >>
+    if( (ret > 0) && (ret < 30) )
+        ret = 0;
+//LEM_Customized_PostLogo_MOD <<
+//Lenovo_eModule_Files_Override

@@ -1,0 +1,40 @@
+TOKEN
+	Name  = "OemBoardIdLib_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemBoardIdLib support in Project"
+	TargetH = Yes
+	TokenType = Boolean
+	Master = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PATH
+   	Name = "OEM_BOARD_ID_DIR"
+End
+
+INFComponent
+	Name  = "OemBoardIdLib"
+	File  = "OemBoardIdLib.inf"
+	Package  = "OemPkg"
+	Token = "OemBoardIdLib_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+    Class  = "OemBoardIdLib"
+    Instance  = "OemPkg.OemBoardIdLib"
+    Token = "OemBoardIdLib_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name = "OemPkg\Include\Library\OemBoardIdLib.h"
+    Parent = "AMI_CSP_LIB_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+    Token = "OemBoardIdLib_SUPPORT" "=" "1"
+End
+
+ELINK
+   	Name  = "OemBoardIdLib"
+   	Parent  = "AMI_CSP_LIBRARIES"
+   	InvokeOrder = AfterParent
+   	Token = "OemBoardIdLib_SUPPORT" "=" "1"
+End

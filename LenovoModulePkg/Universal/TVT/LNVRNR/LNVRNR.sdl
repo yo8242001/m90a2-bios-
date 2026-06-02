@@ -1,0 +1,51 @@
+TOKEN
+	Name  = "LNVRNR_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling LNVRNR support in the project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+End
+
+PATH
+    Name  = "LNV_RNR_DIR"
+End
+
+INFComponent
+	Name  = "LNVRNR"
+	File  = "LNVRNR.inf"
+	ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+TOKEN
+    Name  = "-- StartupInterruptMenu.c --"
+    TokenType = Integer
+End
+
+ELINK
+    Name  = "gEfiConsoleControlProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gEfiSimpleTextInputExProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "gEfiSimpleTextOutProtocolGuid"
+    Parent  = "ADDITIONAL_AMITSE_Protocols"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(LNV_RNR_DIR)/StartupInterruptMenu.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "DrawStartupInterruptMenu,"
+    Parent  = "MinisetupDriverEntryHook,"
+    InvokeOrder = AfterParent
+End

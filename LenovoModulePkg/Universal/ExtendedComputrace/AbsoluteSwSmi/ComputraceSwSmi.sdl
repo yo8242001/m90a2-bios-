@@ -1,0 +1,132 @@
+TOKEN
+    Name = "AbsoluteSwSmi_SUPPORT"
+    Value = "1"
+    Help = "Switch for Enabling Computrace Interface support in the project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "Computrace_Version" "=" "2"
+End
+
+PATH
+    Name  = "COMPUTRACE_SWSMI_DIR"
+End
+
+TOKEN
+    Name = "COMPUTRACE_EN_DIS_OVEROVER"
+    Value = "1"
+    Help = "Support enable disable over over"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+MODULE
+    Help  = "Includes ComputraceSwSmi.mak into project"
+    Path  = "$(COMPUTRACE_SWSMI_DIR)"
+    File  = "ComputraceSwSmi.mak"
+End
+
+TOKEN
+    Name = "GetSetTempKey"
+    Value = "0x544241C1"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "EnableComputrace"
+    Value = "0x534D8520"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "DisableComputrace"
+    Value = "0x534D8720"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "GetComputraceState"
+    Value = "0x534D8820"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "DisableComputraceMsg"
+    Value  = "0x534D8D20"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "EnableComputraceMsg"
+    Value  = "0x534D8E20"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PermanentlyDisableKey"
+    Value  = "0x534D9020"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes  
+End
+
+TOKEN
+    Name  = "CheckPermanentlyDisableKey"
+    Value  = "0x534D9120"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes  
+End
+
+TOKEN
+    Name  = "HiddenPageKey"
+    Value  = "0x534DAB20"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK
+    Name = "$(GetSetTempKey),$(EnableComputrace),$(DisableComputrace),$(GetComputraceState),$(DisableComputraceMsg),$(EnableComputraceMsg),$(PermanentlyDisableKey),$(CheckPermanentlyDisableKey),$(HiddenPageKey),"
+    Parent = "OEM_SWSMI_VALUES_LIST"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "CptSwSmi"
+    File  = "../../../../Build/ComputraceSwSmi.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+ELINK
+    Name  = "COMPUTRACE_SWSMI_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(EXTENDED_COMPUTRACE_DIR)/Computrace/ComputraceLib.h"
+    Parent  = "COMPUTRACE_SWSMI_SOURCES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "$(BiosSwSmi_DIR)/BiosSwSmiCommon.c"
+    Parent  = "COMPUTRACE_SWSMI_SOURCES"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "$(BiosSwSmi_DIR)/BiosSwSmiCommon.h"
+    Parent  = "COMPUTRACE_SWSMI_SOURCES"
+    InvokeOrder = AfterParent
+End

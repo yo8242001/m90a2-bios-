@@ -1,0 +1,1686 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+
+
+/** @file Sb.sd
+    South Bridge setup form
+
+**/
+
+#ifdef SETUP_DATA_DEFINITION
+//----------------------------------------------------------------------------
+// Put NVRAM data definitions here.
+// For example: UINT8 Data1;
+// These definitions will be converted by the build process
+// to a definitions of SETUP_DATA fields.
+//----------------------------------------------------------------------------
+    UINT8   PcieRPDetectNonComplaint[PCH_MAX_PCIE_ROOT_PORTS];
+    UINT16  PciePFMemRsvd[PCH_MAX_PCIE_ROOT_PORTS];
+    UINT8   PcieMemRsvdalig[PCH_MAX_PCIE_ROOT_PORTS];     // AMI Feature for Thunderbolt
+    UINT8   PciePFMemRsvdalig[PCH_MAX_PCIE_ROOT_PORTS];   // AMI Feature for Thunderbolt    
+#endif
+
+//---------------------------------------------------------------------------
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+//---------------------------------------------------------------------------
+
+#ifdef CONTROL_DEFINITION
+
+#define SB_ONEOF_PCIEROOTPORTDNCD00\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[0],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_00),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD01\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[1],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_01),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD02\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[2],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_02),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD03\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[3],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_03),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD04\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[4],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_04),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD05\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[5],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_05),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD06\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[6],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_06),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD07\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[7],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_07),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD08\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[8],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_08),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD09\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[9],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_09),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD10\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[10],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_10),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD11\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[11],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_11),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD12\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[12],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_12),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD13\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[13],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_13),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD14\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[14],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_14),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD15\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[15],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_15),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD16\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[16],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_16),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD17\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[17],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_17),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD18\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[18],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_18),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD19\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[19],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_19),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;                                        
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD20\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[20],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_20),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;   
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD21\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[21],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_21),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;   
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD22\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[22],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_22),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;   
+  
+#define SB_ONEOF_PCIEROOTPORTDNCD23\
+  oneof varid    = SETUP_DATA.PcieRPDetectNonComplaint[23],\
+    prompt       = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_PROMPT_23),\
+    help         = STRING_TOKEN (STR_PCIE_NON_COMPLIANCE_HELP),\
+    option text  = STRING_TOKEN (STR_COMMON_DISABLED), value = 0, flags = DEFAULT | MANUFACTURING | RESET_REQUIRED;\
+    option text  = STRING_TOKEN (STR_COMMON_ENABLED), value = 1, flags = RESET_REQUIRED;\
+  endoneof;           
+
+#define SB_ONEOF_PCIEPFMEMRSVD00\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[0],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_00),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD01\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[1],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_01),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD02\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[2],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_02),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD03\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[3],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_03),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD04\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[4],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_04),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD05\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[5],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_05),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD06\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[6],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_06),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD07\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[7],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_07),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD08\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[8],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_08),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD09\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[9],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_09),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD10\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[10],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_10),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD11\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[11],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_11),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD12\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[12],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_12),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD13\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[13],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_13),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD14\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[14],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_14),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD15\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[15],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_15),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD16\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[16],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_16),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD17\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[17],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_17),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD18\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[18],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_18),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD19\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[19],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_19),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD20\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[20],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_20),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD21\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[21],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_21),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD22\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[22],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_22),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVD23\
+  numeric varid  = SETUP_DATA.PciePFMemRsvd[23],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_PROMPT_23),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = MAX_PCIE_PF_MEM_RESERVED,\
+    step         = 1,\
+    default      = 10,\
+    default      = 10, defaultstore = AmiMfgDefault,\
+  endnumeric;        
+                                        
+#define SB_ONEOF_PCIEMEMRSVDALIG00\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[0],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_00),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG01\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[1],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_01),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG02\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[2],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_02),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG03\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[3],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_03),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG04\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[4],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_04),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG05\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[5],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_05),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG06\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[6],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_06),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG07\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[7],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_07),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG08\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[8],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_08),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG09\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[9],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_09),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG10\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[10],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_10),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG11\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[11],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_11),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG12\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[12],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_12),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG13\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[13],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_13),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG14\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[14],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_14),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG15\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[15],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_15),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG16\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[16],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_16),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG17\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[17],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_17),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG18\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[18],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_18),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG19\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[19],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_19),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG20\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[20],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_20),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG21\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[21],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_21),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG22\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[22],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_22),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEMEMRSVDALIG23\
+  numeric varid  = SETUP_DATA.PcieMemRsvdalig[23],\
+    prompt       = STRING_TOKEN (STR_PCIE_RMEM_ALIG_PROMPT_23),\
+    help         = STRING_TOKEN (STR_PCIE_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;        
+ 
+#define SB_ONEOF_PCIEPFMEMRSVDALIG00\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[0],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_00),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG01\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[1],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_01),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG02\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[2],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_02),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG03\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[3],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_03),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG04\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[4],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_04),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG05\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[5],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_05),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG06\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[6],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_06),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG07\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[7],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_07),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG08\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[8],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_08),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG09\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[9],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_09),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG10\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[10],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_10),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG11\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[11],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_11),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG12\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[12],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_12),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG13\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[13],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_13),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG14\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[14],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_14),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG15\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[15],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_15),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG16\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[16],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_16),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG17\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[17],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_17),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG18\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[18],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_18),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG19\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[19],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_19),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG20\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[20],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_20),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG21\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[21],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_21),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG22\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[22],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_22),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;
+  
+#define SB_ONEOF_PCIEPFMEMRSVDALIG23\
+  numeric varid  = SETUP_DATA.PciePFMemRsvdalig[23],\
+    prompt       = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_PROMPT_23),\
+    help         = STRING_TOKEN (STR_PCIE_PF_RMEM_ALIG_HELP),\
+    flags        = RESET_REQUIRED,\
+    minimum      = 1,\
+    maximum      = 31,\
+    step         = 1,\
+    default      = 1,\
+    default      = 1, defaultstore = AmiMfgDefault,\
+  endnumeric;        
+                                                                          
+#endif // CONTROL_DEFINITION
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#ifdef CONTROLS_WITH_DEFAULTS
+    SB_ONEOF_PCIEROOTPORTDNCD00
+    SB_ONEOF_PCIEROOTPORTDNCD01
+    SB_ONEOF_PCIEROOTPORTDNCD02
+    SB_ONEOF_PCIEROOTPORTDNCD03
+    SB_ONEOF_PCIEROOTPORTDNCD04
+    SB_ONEOF_PCIEROOTPORTDNCD05
+    SB_ONEOF_PCIEROOTPORTDNCD06
+    SB_ONEOF_PCIEROOTPORTDNCD07
+    SB_ONEOF_PCIEROOTPORTDNCD08
+    SB_ONEOF_PCIEROOTPORTDNCD09
+    SB_ONEOF_PCIEROOTPORTDNCD10
+    SB_ONEOF_PCIEROOTPORTDNCD11
+    SB_ONEOF_PCIEROOTPORTDNCD12
+    SB_ONEOF_PCIEROOTPORTDNCD13
+    SB_ONEOF_PCIEROOTPORTDNCD14
+    SB_ONEOF_PCIEROOTPORTDNCD15
+    SB_ONEOF_PCIEROOTPORTDNCD16
+    SB_ONEOF_PCIEROOTPORTDNCD17
+    SB_ONEOF_PCIEROOTPORTDNCD18
+    SB_ONEOF_PCIEROOTPORTDNCD19
+    SB_ONEOF_PCIEROOTPORTDNCD20
+    SB_ONEOF_PCIEROOTPORTDNCD21
+    SB_ONEOF_PCIEROOTPORTDNCD22
+    SB_ONEOF_PCIEROOTPORTDNCD23
+    SB_ONEOF_PCIEPFMEMRSVD00
+    SB_ONEOF_PCIEPFMEMRSVD01
+    SB_ONEOF_PCIEPFMEMRSVD02
+    SB_ONEOF_PCIEPFMEMRSVD03
+    SB_ONEOF_PCIEPFMEMRSVD04
+    SB_ONEOF_PCIEPFMEMRSVD05
+    SB_ONEOF_PCIEPFMEMRSVD06
+    SB_ONEOF_PCIEPFMEMRSVD07
+    SB_ONEOF_PCIEPFMEMRSVD08
+    SB_ONEOF_PCIEPFMEMRSVD09
+    SB_ONEOF_PCIEPFMEMRSVD10
+    SB_ONEOF_PCIEPFMEMRSVD11
+    SB_ONEOF_PCIEPFMEMRSVD12
+    SB_ONEOF_PCIEPFMEMRSVD13
+    SB_ONEOF_PCIEPFMEMRSVD14
+    SB_ONEOF_PCIEPFMEMRSVD15
+    SB_ONEOF_PCIEPFMEMRSVD16
+    SB_ONEOF_PCIEPFMEMRSVD17
+    SB_ONEOF_PCIEPFMEMRSVD18
+    SB_ONEOF_PCIEPFMEMRSVD19
+    SB_ONEOF_PCIEPFMEMRSVD20
+    SB_ONEOF_PCIEPFMEMRSVD21
+    SB_ONEOF_PCIEPFMEMRSVD22
+    SB_ONEOF_PCIEPFMEMRSVD23
+    SB_ONEOF_PCIEMEMRSVDALIG00
+    SB_ONEOF_PCIEMEMRSVDALIG01
+    SB_ONEOF_PCIEMEMRSVDALIG02
+    SB_ONEOF_PCIEMEMRSVDALIG03
+    SB_ONEOF_PCIEMEMRSVDALIG04
+    SB_ONEOF_PCIEMEMRSVDALIG05
+    SB_ONEOF_PCIEMEMRSVDALIG06
+    SB_ONEOF_PCIEMEMRSVDALIG07
+    SB_ONEOF_PCIEMEMRSVDALIG08
+    SB_ONEOF_PCIEMEMRSVDALIG09
+    SB_ONEOF_PCIEMEMRSVDALIG10
+    SB_ONEOF_PCIEMEMRSVDALIG11
+    SB_ONEOF_PCIEMEMRSVDALIG12
+    SB_ONEOF_PCIEMEMRSVDALIG13
+    SB_ONEOF_PCIEMEMRSVDALIG14
+    SB_ONEOF_PCIEMEMRSVDALIG15
+    SB_ONEOF_PCIEMEMRSVDALIG16
+    SB_ONEOF_PCIEMEMRSVDALIG17
+    SB_ONEOF_PCIEMEMRSVDALIG18
+    SB_ONEOF_PCIEMEMRSVDALIG19
+    SB_ONEOF_PCIEMEMRSVDALIG20
+    SB_ONEOF_PCIEMEMRSVDALIG21
+    SB_ONEOF_PCIEMEMRSVDALIG22
+    SB_ONEOF_PCIEMEMRSVDALIG23
+    SB_ONEOF_PCIEPFMEMRSVDALIG00
+    SB_ONEOF_PCIEPFMEMRSVDALIG01
+    SB_ONEOF_PCIEPFMEMRSVDALIG02
+    SB_ONEOF_PCIEPFMEMRSVDALIG03
+    SB_ONEOF_PCIEPFMEMRSVDALIG04
+    SB_ONEOF_PCIEPFMEMRSVDALIG05
+    SB_ONEOF_PCIEPFMEMRSVDALIG06
+    SB_ONEOF_PCIEPFMEMRSVDALIG07
+    SB_ONEOF_PCIEPFMEMRSVDALIG08
+    SB_ONEOF_PCIEPFMEMRSVDALIG09
+    SB_ONEOF_PCIEPFMEMRSVDALIG10
+    SB_ONEOF_PCIEPFMEMRSVDALIG11
+    SB_ONEOF_PCIEPFMEMRSVDALIG12
+    SB_ONEOF_PCIEPFMEMRSVDALIG13
+    SB_ONEOF_PCIEPFMEMRSVDALIG14
+    SB_ONEOF_PCIEPFMEMRSVDALIG15
+    SB_ONEOF_PCIEPFMEMRSVDALIG16
+    SB_ONEOF_PCIEPFMEMRSVDALIG17
+    SB_ONEOF_PCIEPFMEMRSVDALIG18
+    SB_ONEOF_PCIEPFMEMRSVDALIG19
+    SB_ONEOF_PCIEPFMEMRSVDALIG20
+    SB_ONEOF_PCIEPFMEMRSVDALIG21
+    SB_ONEOF_PCIEPFMEMRSVDALIG22
+    SB_ONEOF_PCIEPFMEMRSVDALIG23
+#endif // CONTROLS_WITH_DEFAULTS
+//---------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------
+#ifdef CHIPSET_FORM_SET
+    #ifndef SUPPRESS_GRAYOUT_ENDIF //old Core
+    #define SUPPRESS_GRAYOUT_ENDIF endif;
+    #endif
+
+    #ifdef FORM_SET_ITEM
+    // Define controls to be added to the main page of the formset
+    #endif
+
+    #ifdef FORM_SET_GOTO
+    // Define goto commands for the forms defined in this file
+    #endif
+
+    #ifdef FORM_SET_FORM
+    // Define forms
+//----------------------------------------------------------------------------
+//                  SB Porting Configuration Form
+//----------------------------------------------------------------------------   
+    #ifndef SB_FORM_PORTING_CONFIGURATION
+    #define SB_FORM_PORTING_CONFIGURATION
+        form formid = AUTO_ID(SB_PORTING_FORM_ID),
+            title = STRING_TOKEN(STR_SB_PORTING_CONFIGURATION_FORM);
+       
+            SUBTITLE(STRING_TOKEN (STR_SB_PORTING_FORM_FORM_TITLE))
+
+
+            SEPARATOR
+        
+        endform; // SB_PORTING_FORM_ID
+    #endif // SB_FORM_PORTING_CONFIGURATION
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#01 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP0_OPTIONS
+    #define SB_FORM_PCIERP0_OPTIONS
+        form formid = AUTO_ID(PCIERP0_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD00
+            SB_ONEOF_PCIEPFMEMRSVD00
+            SB_ONEOF_PCIEMEMRSVDALIG00
+            SB_ONEOF_PCIEPFMEMRSVDALIG00
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP0_OPTIONS
+    #endif // SB_FORM_PCIERP0_OPTIONS   
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#02 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP1_OPTIONS
+    #define SB_FORM_PCIERP1_OPTIONS
+        form formid = AUTO_ID(PCIERP1_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD01
+            SB_ONEOF_PCIEPFMEMRSVD01
+            SB_ONEOF_PCIEMEMRSVDALIG01
+            SB_ONEOF_PCIEPFMEMRSVDALIG01
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP1_OPTIONS
+    #endif // SB_FORM_PCIERP1_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#03 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP2_OPTIONS
+    #define SB_FORM_PCIERP2_OPTIONS
+        form formid = AUTO_ID(PCIERP2_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD02
+            SB_ONEOF_PCIEPFMEMRSVD02
+            SB_ONEOF_PCIEMEMRSVDALIG02
+            SB_ONEOF_PCIEPFMEMRSVDALIG02
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP2_OPTIONS
+    #endif // SB_FORM_PCIERP2_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#04 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP3_OPTIONS
+    #define SB_FORM_PCIERP3_OPTIONS
+        form formid = AUTO_ID(PCIERP3_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD03
+            SB_ONEOF_PCIEPFMEMRSVD03
+            SB_ONEOF_PCIEMEMRSVDALIG03
+            SB_ONEOF_PCIEPFMEMRSVDALIG03
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP3_OPTIONS
+    #endif // SB_FORM_PCIERP3_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#05 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP4_OPTIONS
+    #define SB_FORM_PCIERP4_OPTIONS
+        form formid = AUTO_ID(PCIERP4_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD04
+            SB_ONEOF_PCIEPFMEMRSVD04
+            SB_ONEOF_PCIEMEMRSVDALIG04
+            SB_ONEOF_PCIEPFMEMRSVDALIG04
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP4_OPTIONS
+    #endif // SB_FORM_PCIERP4_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#06 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP5_OPTIONS
+    #define SB_FORM_PCIERP5_OPTIONS
+        form formid = AUTO_ID(PCIERP5_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD05
+            SB_ONEOF_PCIEPFMEMRSVD05
+            SB_ONEOF_PCIEMEMRSVDALIG05
+            SB_ONEOF_PCIEPFMEMRSVDALIG05
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP5_OPTIONS
+    #endif // SB_FORM_PCIERP5_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#07 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP6_OPTIONS
+    #define SB_FORM_PCIERP6_OPTIONS
+        form formid = AUTO_ID(PCIERP6_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD06
+            SB_ONEOF_PCIEPFMEMRSVD06
+            SB_ONEOF_PCIEMEMRSVDALIG06
+            SB_ONEOF_PCIEPFMEMRSVDALIG06
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP6_OPTIONS
+    #endif // SB_FORM_PCIERP6_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#08 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP7_OPTIONS
+    #define SB_FORM_PCIERP7_OPTIONS
+        form formid = AUTO_ID(PCIERP7_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD07
+            SB_ONEOF_PCIEPFMEMRSVD07
+            SB_ONEOF_PCIEMEMRSVDALIG07
+            SB_ONEOF_PCIEPFMEMRSVDALIG07
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP7_OPTIONS
+    #endif // SB_FORM_PCIERP7_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#09 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP8_OPTIONS
+    #define SB_FORM_PCIERP8_OPTIONS
+        form formid = AUTO_ID(PCIERP8_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD08
+            SB_ONEOF_PCIEPFMEMRSVD08
+            SB_ONEOF_PCIEMEMRSVDALIG08
+            SB_ONEOF_PCIEPFMEMRSVDALIG08
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP8_OPTIONS
+    #endif // SB_FORM_PCIERP8_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#10 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP9_OPTIONS
+    #define SB_FORM_PCIERP9_OPTIONS
+        form formid = AUTO_ID(PCIERP9_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD09
+            SB_ONEOF_PCIEPFMEMRSVD09
+            SB_ONEOF_PCIEMEMRSVDALIG09
+            SB_ONEOF_PCIEPFMEMRSVDALIG09
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP9_OPTIONS
+    #endif // SB_FORM_PCIERP9_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#11 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP10_OPTIONS
+    #define SB_FORM_PCIERP10_OPTIONS
+        form formid = AUTO_ID(PCIERP10_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD10
+            SB_ONEOF_PCIEPFMEMRSVD10
+            SB_ONEOF_PCIEMEMRSVDALIG10
+            SB_ONEOF_PCIEPFMEMRSVDALIG10
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP10_OPTIONS
+    #endif // SB_FORM_PCIERP10_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#12 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP11_OPTIONS
+    #define SB_FORM_PCIERP11_OPTIONS
+        form formid = AUTO_ID(PCIERP11_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD11
+            SB_ONEOF_PCIEPFMEMRSVD11
+            SB_ONEOF_PCIEMEMRSVDALIG11
+            SB_ONEOF_PCIEPFMEMRSVDALIG11
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP11_OPTIONS
+    #endif // SB_FORM_PCIERP11_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#3 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP12_OPTIONS
+    #define SB_FORM_PCIERP12_OPTIONS
+        form formid = AUTO_ID(PCIERP12_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD12
+            SB_ONEOF_PCIEPFMEMRSVD12
+            SB_ONEOF_PCIEMEMRSVDALIG12
+            SB_ONEOF_PCIEPFMEMRSVDALIG12
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP12_OPTIONS
+    #endif // SB_FORM_PCIERP12_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#14 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP13_OPTIONS
+    #define SB_FORM_PCIERP13_OPTIONS
+        form formid = AUTO_ID(PCIERP13_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD13
+            SB_ONEOF_PCIEPFMEMRSVD13
+            SB_ONEOF_PCIEMEMRSVDALIG13
+            SB_ONEOF_PCIEPFMEMRSVDALIG13
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP13_OPTIONS
+    #endif // SB_FORM_PCIERP13_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#15 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP14_OPTIONS
+    #define SB_FORM_PCIERP14_OPTIONS
+        form formid = AUTO_ID(PCIERP14_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD14
+            SB_ONEOF_PCIEPFMEMRSVD14
+            SB_ONEOF_PCIEMEMRSVDALIG14
+            SB_ONEOF_PCIEPFMEMRSVDALIG14
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP14_OPTIONS
+    #endif // SB_FORM_PCIERP14_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#16 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP15_OPTIONS
+    #define SB_FORM_PCIERP15_OPTIONS
+        form formid = AUTO_ID(PCIERP15_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD15
+            SB_ONEOF_PCIEPFMEMRSVD15
+            SB_ONEOF_PCIEMEMRSVDALIG15
+            SB_ONEOF_PCIEPFMEMRSVDALIG15
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP15_OPTIONS
+    #endif // SB_FORM_PCIERP15_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#17 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP16_OPTIONS
+    #define SB_FORM_PCIERP16_OPTIONS
+        form formid = AUTO_ID(PCIERP16_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD16
+            SB_ONEOF_PCIEPFMEMRSVD16
+            SB_ONEOF_PCIEMEMRSVDALIG16
+            SB_ONEOF_PCIEPFMEMRSVDALIG16
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP16_OPTIONS
+    #endif // SB_FORM_PCIERP16_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#18 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP17_OPTIONS
+    #define SB_FORM_PCIERP17_OPTIONS
+        form formid = AUTO_ID(PCIERP17_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD17
+            SB_ONEOF_PCIEPFMEMRSVD17
+            SB_ONEOF_PCIEMEMRSVDALIG17
+            SB_ONEOF_PCIEPFMEMRSVDALIG17
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP17_OPTIONS
+    #endif // SB_FORM_PCIERP17_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#19 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP18_OPTIONS
+    #define SB_FORM_PCIERP18_OPTIONS
+        form formid = AUTO_ID(PCIERP18_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD18
+            SB_ONEOF_PCIEPFMEMRSVD18
+            SB_ONEOF_PCIEMEMRSVDALIG18
+            SB_ONEOF_PCIEPFMEMRSVDALIG18
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP18_OPTIONS
+    #endif // SB_FORM_PCIERP18_OPTIONS
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#20 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP19_OPTIONS
+    #define SB_FORM_PCIERP19_OPTIONS
+        form formid = AUTO_ID(PCIERP19_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD19
+            SB_ONEOF_PCIEPFMEMRSVD19
+            SB_ONEOF_PCIEMEMRSVDALIG19
+            SB_ONEOF_PCIEPFMEMRSVDALIG19
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP19_OPTIONS
+    #endif // SB_FORM_PCIERP19_OPTIONS                                                                              
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#21 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP20_OPTIONS
+    #define SB_FORM_PCIERP20_OPTIONS
+        form formid = AUTO_ID(PCIERP20_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD20
+            SB_ONEOF_PCIEPFMEMRSVD20
+            SB_ONEOF_PCIEMEMRSVDALIG20
+            SB_ONEOF_PCIEPFMEMRSVDALIG20
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP20_OPTIONS
+    #endif // SB_FORM_PCIERP20_OPTIONS    
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#22 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP21_OPTIONS
+    #define SB_FORM_PCIERP21_OPTIONS
+        form formid = AUTO_ID(PCIERP21_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD21
+            SB_ONEOF_PCIEPFMEMRSVD21
+            SB_ONEOF_PCIEMEMRSVDALIG21
+            SB_ONEOF_PCIEPFMEMRSVDALIG21
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP21_OPTIONS
+    #endif // SB_FORM_PCIERP21_OPTIONS 
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#23 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP22_OPTIONS
+    #define SB_FORM_PCIERP22_OPTIONS
+        form formid = AUTO_ID(PCIERP22_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD22
+            SB_ONEOF_PCIEPFMEMRSVD22
+            SB_ONEOF_PCIEMEMRSVDALIG22
+            SB_ONEOF_PCIEPFMEMRSVDALIG22
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP22_OPTIONS
+    #endif // SB_FORM_PCIERP22_OPTIONS       
+    
+//----------------------------------------------------------------------------
+//                  CHIPSET - SB PCI-E Root Port#24 Form
+//----------------------------------------------------------------------------
+    #ifndef SB_FORM_PCIERP23_OPTIONS
+    #define SB_FORM_PCIERP23_OPTIONS
+        form formid = AUTO_ID(PCIERP23_OPTIONS_FORM_ID),
+            title   = STRING_TOKEN (STR_EXTRA_OPTIONS_FORM_TITLE);
+            
+            grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;
+
+            SB_ONEOF_PCIEROOTPORTDNCD23
+            SB_ONEOF_PCIEPFMEMRSVD23
+            SB_ONEOF_PCIEMEMRSVDALIG23
+            SB_ONEOF_PCIEPFMEMRSVDALIG23
+
+            endif; // End of SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER
+        endform; // End of SB_FORM_PCIERP23_OPTIONS
+    #endif // SB_FORM_PCIERP23_OPTIONS        
+    
+    #endif // end FORM_SET_FORM
+#endif // end CHIPSET_SET_FORM
+

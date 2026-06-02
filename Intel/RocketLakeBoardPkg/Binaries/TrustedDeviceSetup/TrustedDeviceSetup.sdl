@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "BINARIES_TRUSTED_DEVICE_SETUP_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Binaries TrustedDeviceSetupi FW support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "Intel_TrustedDeviceSetup_SUPPORT" "=" "1"   
+End
+
+PATH
+    Name  = "BINARIES_TRUSTED_DEVICE_SETUP_PATH"
+End
+
+TOKEN
+    Name  = "INTEL_TDS_EXTENSION_BINARY"
+    Value  = "$(BINARIES_TRUSTED_DEVICE_SETUP_PATH)/Intel_TDS_Extension.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+End
+
+FFS_FILE
+    Name  = "Intel_TDS_ExtensionFdfFileStatement"
+    FD_AREA = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_TRUSTED_DEVICE_SETUP_PATH)/Intel_TDS_ExtensionFdfFileStatement.txt"
+End

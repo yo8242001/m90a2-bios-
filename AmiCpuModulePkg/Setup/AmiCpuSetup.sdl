@@ -1,0 +1,38 @@
+TOKEN
+	Name  = "AmiCpuSetup_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Cpu Setup support in Project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+	Name  = "CpuSetupPreserveLib_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable CpuSetupPreserveLib support in Project"
+	TokenType = Boolean
+End
+
+PATH
+	Name  = "CPU_SETUP_DIR"
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg/PlatformPkg.dec"
+    Parent  = "ADDITIONAL_AMITSE_Packages"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "AmiCpuModulePkg/AmiCpuModulePkg.dec"
+	Parent  = "AdditionalSetupPackages"
+	InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "AmiCpuFeaturesDxe"
+	File  = "AmiCpuFeaturesDxe.inf"
+	Package  = "AmiCpuModulePkg"
+	ModuleTypes  = "DXE_DRIVER"	
+End
+

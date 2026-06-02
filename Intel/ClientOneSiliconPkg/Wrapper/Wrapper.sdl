@@ -1,0 +1,41 @@
+TOKEN
+    Name = "ClientOneSiliconPkg_Wrapper_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable Silicon Package support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "CLIENT_ONE_SI_PKG_WRAPPER_DIR"
+End
+
+INFComponent
+    Name  = "AmiUpdateDxePolicyCallback"
+    File  = "AmiUpdateDxePolicyCallback/AmiUpdateDxePolicyCallback.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+FFS_FILE
+    Name = "AmiUpdateDxePolicyCallback"
+    FD_AREA = "FV_MAIN"
+    INFComponent = "ClientOneSiliconPkg.AmiUpdateDxePolicyCallback"
+    Index = "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+OUTPUTREGISTER
+    Name  = "AmiPcieDeviceOverrideTable"
+    Path  = "Build"
+    File  = "AmiPcieDeviceOverrideTable.h"
+    Template  = "Include/AmiPcieDeviceOverrideTableSample.h"
+End
+
+TOKEN
+    Name  = "====== Internal Configuration ======"
+    TokenType = Expression
+End

@@ -1,0 +1,30 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMTCGLibSample
+FILE_GUID                       = dd13203c-67d7-4f4c-91fe-ac439e63a1db
+MODULE_TYPE                     = DXE_DRIVER
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMTCGLib|DXE_DRIVER
+
+[Sources]
+  LEMTCGLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  
+[Protocols]
+  
+[Guids]

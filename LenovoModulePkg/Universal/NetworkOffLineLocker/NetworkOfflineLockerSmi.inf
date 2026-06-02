@@ -1,0 +1,61 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#  
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = NetworkOfflineLockerSmi
+  FILE_GUID                      = 99e06ca1-3779-48b4-8d0a-8a496230e10f
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = NetworkOfflineLockerSmiEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  NetworkOfflineLockerSmi.c
+  NetworkOfflineLockerSmi.h
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  AmiBufferValidationLib
+
+[Protocols]
+  gEfiOemSwSmiDispatchProtocolGuid
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+
+[Guids]
+  gLenovoGlobalVariableGuid
+
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid   AND
+  gEfiOemSwSmiDispatchProtocolGuid AND
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+

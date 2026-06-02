@@ -1,0 +1,51 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file AmiBiosGuardDGRSmmLib.inf
+#  AmiPpamPlatformSmm library 
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = AmiBiosGuardDGRSmmLib
+  FILE_GUID                      = b20e7a09-6785-453d-84e7-cd5c08c891a8
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  LIBRARY_CLASS                  = AmiBiosGuardDGRSmmLib|DXE_SMM_DRIVER
+  CONSTRUCTOR                    = AmiBiosGuardDGRSmmLibConstructor
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  AmiBiosGuardDGRSmmLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  SmmServicesTableLib
+  DebugLib
+  CpuPlatformLib
+  
+[Guids]
+  
+[Protocols]
+  gEfiSmmEndOfDxeProtocolGuid
+  gSmmResourceConfigProtocolGuid
+  gBiosGuardNvsAreaProtocolGuid

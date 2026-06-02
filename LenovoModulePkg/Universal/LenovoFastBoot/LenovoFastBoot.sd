@@ -1,0 +1,48 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoModulePkg\Universal\LenovoFastBoot\LenovoFastBoot.sd $
+//
+// 1. 2020/07/31
+//   Lenovo FastBoot module with common patch code changes (EIP495746(LenovoFastBoot Item))
+//
+//******************************************************************************
+
+#ifdef SETUP_DATA_DEFINITION
+// Put NVRAM data definitions here.
+// For example:	UINT8 Data1;
+// These definitions will be converted by the build process
+// to a definitions of SETUP_DATA fields.
+UINT8   LNVFastBoot;
+#endif
+
+//Select Top level menu itmem (forset) for you pages
+#ifdef BOOT_FORM_SET //BOOT_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+//	Define controls to be added to the top level page of the formset
+//	checkbox varid = SETUP_DATA.MyCombobox,
+//		prompt = STRING_TOKEN(...),
+//		help = STRING_TOKEN(...),  
+//		flags = 0, // Flags behavior for checkbox is overloaded so that it equals a DEFAULT value.  1 = ON, 0 = off
+//	endcheckbox;
+//EP579031 There are 2 "Fast Boot" BIOS Item in Startup page. >>-
+//-        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;//CN_2 0191031_CW_EIP500877
+//-	        oneof varid = SETUP_DATA.LNVFastBoot,
+//-                prompt = STRING_TOKEN(STR_LNV_FAST_BOOT),
+//-                help = STRING_TOKEN(STR_LNV_FAST_BOOT_HELP),
+//-                option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+//-                option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED;
+//-            endoneof;
+//-        endif;
+//EP579031 There are 2 "Fast Boot" BIOS Item in Startup page. <<-
+#endif
+
+#endif

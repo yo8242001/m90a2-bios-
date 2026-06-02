@@ -1,0 +1,58 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+	INF_VERSION 			= 0x00010005
+	VERSION_STRING 			= 1.0
+	BASE_NAME 			= NVMeSecurityTSECallBack
+	MODULE_TYPE 			= DXE_DRIVER
+	LIBRARY_CLASS 			= NVMeSecurityTSECallBack
+	FILE_GUID 			= b48a8ed6-a890-41d4-9cf7-c0830aa14121
+	PI_SPECIFICATION_VERSION 	= 0x0001000A
+
+[Sources]
+	NVMeSecurityTSECallBack.c
+	NVMeSetupStringID.c
+	NVMeSetupStringID.h
+
+[LibraryClasses]
+	AmiDxeLib
+	
+[Protocols]
+	gLEMHddPasswordStringProtocolGuid
+#	gEfiLEMSataPortOverrideProtocolGuid
+	gLemPasswordStoreProtocolGuid
+	gEfiLenovoPasswordEncodeProtocolGuid
+	gAmiNvmeControllerProtocolGuid
+	gAmiHddSecurityProtocolGuid
+	gLemHdpBackupToNvramProtocolGuid
+	gEfiLEMDiskRelated2ProtocolGuid
+	gEfiLEMSataPortOverride2ProtocolGuid
+	
+[Packages]
+	IntelFrameworkPkg\IntelFrameworkPkg.dec
+	AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+	MdePkg\MdePkg.dec
+	AmiTsePkg/AmiTsePkg.dec
+	AmiTsePkg/AmiTsePrivatePkg.dec
+	LenovoPkg\LenovoPkg.dec
+	AmiModulePkg\AmiModulePkg.dec
+
+[Depex.common.DXE_DRIVER]
+	gEfiVariableArchProtocolGuid  AND
+	gEfiVariableWriteArchProtocolGuid
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /DTSE_FOR_APTIO_4_50  
+  GCC:*_*_*_CC_FLAGS = -DTSE_FOR_APTIO_4_50  
+  *_*_*_BUILD_FLAGS=-s

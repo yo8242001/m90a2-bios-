@@ -1,0 +1,43 @@
+TOKEN
+    Name  = "LnvWlanPxeBoot_SUPPORT"
+    Value  = "1"
+    Help  = "Switch to enable LnvWlanPxeBoot support"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "LnvWlanPxeBoot"
+    File  = "LnvWlanPxeBoot.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "WifiFmacDriver"
+    File  = "WifiFmacDriver.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "UEFI_DRIVER"
+    Token = "LnvWlanPxeBoot_SUPPORT" "=" "1"
+End
+
+
+##EIP575215 Disable crb wifi driver >> 
+TOKEN
+    Name  = "INTEL_WIFI_FMAC_BINARY"
+    Value  = "$(BINARIES_UEFIDRIVER_WLANDRIVER_PATH)/FmacDriver/FmacDrv.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes 
+    Disable = Yes
+End
+
+FFS_FILE
+    Name  = "FmacDrvFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_WLANDRIVER_PATH)/FmacDrvFdfFileStatement.txt"
+    Disable = Yes
+End
+##EIP575215 Disable crb wifi driver << 

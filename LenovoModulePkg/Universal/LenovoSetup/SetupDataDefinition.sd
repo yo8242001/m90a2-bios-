@@ -1,0 +1,212 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\SetupDataDefinition.sd 2015/11/02 15:50:11  $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\SetupDataDefinition.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: SetupDataDefinition.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+
+#ifdef SETUP_DATA_DEFINITION
+/***********************************************************/
+/* Put NVRAM data definitions here.
+/* For example:	UINT8 Data1;
+/* These definitions will be converted by the build process
+/* to a definitions of SETUP_DATA fields.
+/***********************************************************/
+#include "Token.h"
+
+#if LEM_NetworkSetup_Support
+UINT8   NetworkWirelessLan;
+//UINT8   HttpsBoot;//EIP570574 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Device Page 03(End)--
+#endif  //#if LEM_NetworkSetup_Support
+
+UINT8   WirelessLanPxeBoot;    //EIP575215
+
+//Advanced
+UINT8   HDDPreDelayTime;
+UINT8   DustFilterAlter;
+
+//Power
+UINT8   LEMWakeOnLanS5;
+UINT8   AC_Support;
+UINT8   WakeOnLanLockHide;
+UINT8   WakeOnPciS5;
+UINT8   WakeOnRingS5;
+UINT8   WakeOnPCIDev;
+UINT8   PsuOverLoad;
+
+//Security
+UINT8   AccessSecuritySettings;
+UINT8   AccessSMP;
+UINT8   AllowPPResetSVP;
+UINT8   RollBackSupport;    //do not use any more
+UINT8   SecureRollBackPrevention;
+//LEM_D201800516_CZ_CusPSWMode Start
+UINT8   MaxPasswordRetry;
+UINT8   CustomPasswordMode;
+UINT8   PasswordChangeTime;
+//LEM_D201800516_CZ_CusPSWMode End
+UINT8   Flashing_Check_PAP_Enable;
+UINT8   ReqPOPonSystemBoot;
+UINT8   ReqPOPonRstQuestion;
+UINT8   POPChangeable;
+UINT8   ReqPapBeforePopupMenu;
+UINT8   UsbMassAccessProtection;
+UINT8   LEMDeviceGuard;
+UINT8   LEMCredentialGuard;
+UINT8   LEMELock;
+UINT8   Chassis_Intrusion_Enable;
+UINT8   ConfigChangeDetectEnable;
+UINT8   Post0199ErrorEnable;
+UINT8   Require_HDP_On_SystemBoot;
+UINT8   FingerPrintEn;
+UINT8   FingerPrintClear;
+UINT8   ComputraceAction;
+UINT8   NOLSwitch;
+UINT8   PcDoctorSupport;
+UINT8   LSE_Enable;
+UINT8   WindowsUEFIFirmwareUpdate;
+//tinglu SecureWipe >>
+UINT8   SecureWipeEnable;
+//tinglu SecureWipe<<
+
+//Startup
+UINT8   FirstBootDevice;
+UINT8   FirstSATADevice;
+UINT8   FirstNetworkDevice;
+UINT8   FirstPCIEDevice;
+UINT8   FirstM2Device;
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)   
+UINT8   FirstVMDDevice;
+#endif
+UINT8   ManufacturingBootOptions;
+UINT8   ManufacturingSATAPriority;
+UINT8   ManufacturingNetworkPriority;
+UINT8   ManufacturingPCIEPriority;
+UINT8   ManufacturingM2Priority;
+#if (defined LEM_VMDRaid_SUPPORT && LEM_VMDRaid_SUPPORT == 1) || (defined VmdVrocWrapper_SUPPORT && VmdVrocWrapper_SUPPORT == 1)   
+UINT8   ManufacturingVMDPriority;
+#endif
+UINT8   QuickBoot;
+//UINT8   OpromDisplay;
+UINT8   DiskError;
+UINT8   KbdError;
+UINT8   UsbTimingEX;
+UINT8   LNVBootPriority;
+UINT8   STARTUP_OPTKEYDISP;
+UINT8   STARTUP_OPTKEYDISPSTYLE;
+UINT8   STARTUP_DEVMENUPROMPT;
+UINT8   SilentBoot;
+UINT8   Serial_Num_Style;
+//LEM_Customized_PostLogo_MOD >>
+UINT8   OEM_LOGO_SUPPORT;   
+UINT8   WINDOWS_BGRT_SUPPORT; 
+UINT8   OEM_LOGO_RESOLUTION;   
+UINT8   OEM_LOGO_FEATURE_SUPPORT;
+//LEM_Customized_PostLogo_MOD <<
+//EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function >>++
+//Lenovo_Innovation_Selfhealing >>>
+UINT8   LNVSelfHealing;
+//Lenovo_Innovation_Selfhealing <<<
+//EIP585832 [USI][Lenovo-AIO][M90a-2] Add Top Swap function <<++
+
+//Exit
+UINT8   OsOptimize;
+
+//Others
+//UINT8   UEFIBootSelect;   //remove start from LEM 20.03.01
+//UINT8   LenovoProductType;
+//UINT8   LNVBoardId;
+UINT32  OemDataRegionBuffer;
+UINT8   OemDataRegionSmiData;
+UINT8   LEM_HIDE_ITEM;  //THIS ITEM BE USED IN WMI
+UINT8   SetMinimumPasswordLength;
+UINT8   SetStrongPassword;
+
+UINT8   PasswordEncryptionAlgorithm;
+//Lenovo_Innovation_Odometer >>>
+UINT8   LNVOdometer;
+//Lenovo_Innovation_Odometer <<<
+//-UINT8   LNVFastBoot;    //LEM added in LenovoFastBoot module //EIP567555 Startup Page Setup Layout ++
+
+//EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function>>++
+UINT8   TouchScreenDetect ;
+//UINT8   CameraDetect ; //EIP578983 [USI][Lenovo-AIO][M90a-2] BIOS Item "Integrated Camera" set Disabled and test fail --
+//EIP570233	[USI][Lenovo-AIO][M90a-2][Internal] WMI draft - ListALL function<<++
+//EIP573159[USI][Lenovo-AIO][M90a-2] Change AMD Graphic Card detect rule.>>++
+UINT8   GpuDetect;
+//EIP573159[USI][Lenovo-AIO][M90a-2] Change AMD Graphic Card detect rule.<<++
+UINT8   TpmDeviceSelectionHidden;		//EIP570586 [USI][Lenovo-AIO][M90a-2][Internal] Setup Layout porting review and function implement - Security ++
+//Reserved
+UINT8   TxtRestFlag; //EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code 
+UINT8   SecureCorePCLevelThr;   //EIP602718 [Lenovo][M90a-2] Add Block SID & MS L3 patch code +
+UINT8   Allow3rdPartyUEFICA;
+UINT8   LenovoSetupReserved[3];
+#endif
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

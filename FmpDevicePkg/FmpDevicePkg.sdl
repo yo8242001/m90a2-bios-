@@ -1,0 +1,53 @@
+TOKEN
+	Name  = "FmpDevicePkg_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable FmpDevicePkg support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "FMPDEVICEPKG_DIR"
+End
+
+TOKEN
+    Name  = "ENABLE_FMP_DXE_DRIVER"
+    Value  = "0"
+    Help  = "Enable/Disable FmpDxe driver in project"
+    TokenType = Boolean
+End
+
+TOKEN
+    Name  = "ENABLE_FMP_DXE_LIB"
+    Value  = "0"
+    Help  = "Enable/Disable FmpDxe library in project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name = "FmpDxe"
+    File = "FmpDxe/FmpDxe.inf"
+    Package = "FmpDevicePkg"
+    ModuleTypes = "DXE_DRIVER"
+    Token = "ENABLE_FMP_DXE_DRIVER" "=" "1"
+End
+
+INFComponent
+    Name = "FmpDxe"
+    File = "FmpDxe/FmpDxeLib.inf"
+    Package = "FmpDevicePkg"
+    Token = "ENABLE_FMP_DXE_LIB" "=" "1"
+End
+
+INFComponent
+	Name  = "FmpPayloadHeaderLib"
+	File  = "Library/FmpPayloadHeaderLibV1/FmpPayloadHeaderLibV1.inf"
+	Package  = "FmpDevicePkg"
+End
+
+LibraryMapping
+	Class  = "FmpPayloadHeaderLib"
+	Instance  = "FmpDevicePkg.FmpPayloadHeaderLib"
+End

@@ -1,0 +1,68 @@
+
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+!!! please add LEM_FV_DATA to your project's rom layout
+add new FV will impact rom layout !!!
+请注意 REBUILD_FSP 的影响
+
+please modify below token case by case
+"LEM_FV_OFFSET"
+"LEM_FV_ADDRESS"
+"LEM_FV_SIZE"
+
+
+--- Sample Start >>>  Sample, PLEASE project case by case add LEM_FV_DATA FV
+offset: 0x0
+   |                 |
+   |       ...       |
+   |                 |
+   |-----------------|
+   |                 |
+   |  NVRAM_BACKUP   |
+   |                 |
+   |-----------------|
+   |                 |
+   |   LEM_FV_DATA   |
+   |                 |
+   |-----------------|
+   |                 |
+   |       ...       |
+   |                 |
+offset: FLASH_SIZE
+
+在 rom layout 中将 LEM_FV_DATA 排放在 CRB 的 NVRAM_BACKUP 下面 (紧挨着)
+在*.sdl 中搜索 label: NVRAM_OFFSET , 只要通过TOKEN NVRAM_OFFSET 计算其他 FV offset 的 
+(
+除了"NVRAM_OFFSET", "NVRAM_ADDRESS", "NVRAM", "NVRAM_BACKUP", "AMI_ROM_LAYOUT_NVRAM_OFFSET", "AMI_ROM_LAYOUT_NVRAM_BACKUP_OFFSET", 
+和 "LEM_FV_OFFSET"
+
+之外
+)
+都需要算上  LEM_FV_SIZE 的值
+
+   举例:
+   TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(OEM_NCB_SIZE)"    
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+   
+   需要 clone & 修改成 ->
+   
+   TOKEN
+    Name  = "FV_MAIN_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2+$(OEM_NCB_SIZE)+$(LEM_FV_SIZE)"    
+    Help  = "Offset to the start of the FV_MAIN area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+--- Sample End <<<
+
+

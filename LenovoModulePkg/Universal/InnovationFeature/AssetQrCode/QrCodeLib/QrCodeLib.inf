@@ -1,0 +1,54 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file QrCodeLib.inf
+#
+##
+
+[Defines]
+  INF_VERSION           = 0x00010015
+  VERSION_STRING        = 1.0
+  BASE_NAME             = QrCodeLib
+  MODULE_TYPE           = BASE
+  LIBRARY_CLASS         = QrCodeLib
+
+[Sources]
+  qrencode.c
+  qrencode.h
+  bitstream.c
+  bitstream.h
+  mask.c
+  mask.h
+  mmask.c
+  mmask.h
+  mqrspec.c
+  mqrspec.h
+  qrencode_inner.h
+  qrinput.c
+  qrinput.h
+  qrspec.c
+  qrspec.h
+  rsecc.c
+  rsecc.h
+  split.c
+  split.h   
+  stdio.h
+  stdlib.h
+  limits.h
+  errno.h
+  string.h
+  AmiQrCodeSupportLib.h
+  README
+  License.txt
+  
+[Packages]
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib

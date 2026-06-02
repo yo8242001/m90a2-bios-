@@ -1,0 +1,59 @@
+TOKEN
+    Name  = "FSP_WRAPPER_ENABLE"
+    Value  = "1"
+    Help  = "Main switch to enable FSP Wrapper."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "FSP_BIN_PKG_DIR"
+End
+
+TOKEN
+    Name  = "FSP_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable common code support for FSP"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Lock = Yes
+End
+
+TOKEN
+    Name = "USE_INTEL_FSP_BIN"
+    Value = "0"
+    Help = "Switch for support AMI or Intel FSP binary support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "====== SecCore LibraryMapping ======"
+    TokenType = Expression
+End
+
+#
+# Intel use BaseDebugLibNull for SEC phase
+#
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibSerialPort"
+    Override  = "UefiCpuPkg.SecCore"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+PcdMapping
+    Name  = "PcdAcpiS3Enable"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicExDefault"
+    Value  = "1"
+    TargetDSC = Yes
+End
+
+TOKEN
+    Name  = " "
+    TokenType = Integer
+End

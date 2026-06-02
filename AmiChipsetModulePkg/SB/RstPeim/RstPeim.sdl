@@ -1,0 +1,66 @@
+TOKEN
+    Name  = "RstPeim_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RstPeim support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "RST_PEIM_DIR"
+End
+
+INFComponent
+    Name  = "RecoveryDeviceDependencyLib"
+    File  = "RecoveryDeviceDependencyLib.inf"
+    Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+    Class    = "NULL"
+    Instance = "AmiChipsetModulePkg.RecoveryDeviceDependencyLib"
+    Override = "AmiModulePkg.NvmeRecovery"
+    Token = "NvmeRecovery_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "RecoveryControl"
+    File  = "RecoveryControl.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "RecoveryControl"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiChipsetModulePkg.RecoveryControl"
+    Rule_Override  = "Compressed"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.AmiChipsetInitDoneLib"
+    Override  = "AmiChipsetModulePkg.RecoveryControl"
+End
+
+INFComponent
+    Name  = "RstResourcePei"
+    File  = "RstResourcePei.inf"
+    Package  = "AmiChipsetModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "RstResourcePei"
+    FD_AREA  = "FV_BB_AFTER_MEMORY"
+    INFComponent  = "AmiChipsetModulePkg.RstResourcePei"
+    Rule_Override  = "Compressed"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "CrbPkg.AmiChipsetInitDoneLib"
+    Override  = "AmiChipsetModulePkg.RstResourcePei"
+End

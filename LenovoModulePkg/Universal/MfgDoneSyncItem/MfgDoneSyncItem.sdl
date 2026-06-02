@@ -1,0 +1,112 @@
+TOKEN
+	Name  = "MfgDoneSyncItem_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable BIOSLock support in Project"
+	TokenType = Boolean
+	TargetH = Yes
+	Master = Yes
+	TOKEN = "L_Intel_Platform" "=" "1"
+End
+
+PATH
+    Name  = "MfgDoneSyncItem_DIR"
+End
+
+MODULE
+    Help  = "Includes MfgDoneSyncItem.mak into project"
+    Path  = "$(MfgDoneSyncItem_DIR)"
+    File  = "MfgDoneSyncItem.mak"
+End
+
+ELINK
+    Name  = "MfgDoneSyncItem_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MfgDoneSyncItem_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MfgDoneSyncItem_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MfgDoneSyncItem_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MfgDoneSyncItem_DEPEX"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "MfgDoneSyncItem"
+    File  = "../../../Build/MfgDoneSyncItem.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+ELINK
+    Name  = "$(WARM_RESET_SHELL_BSU_DIR)/WarmResetFlagShell.c"
+    Parent  = "MfgDoneSyncItem_SOURCES"
+    InvokeOrder = AfterParent
+    TOKEN = "WARM_RESET_FALG_EFISHELL_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "RocketLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "RocketLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "TigerLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "TigerLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CometLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "CometLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "IceLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "IceLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+
+ELINK
+    Name  = "CannonLakePlatSamplePkg\PlatformPkg.dec"
+    Parent  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "CannonLakePlatSamplePkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "CannonLakeSiliconPkg\SiPkg.dec"
+    Parent  = "MfgDoneSyncItem_PACKAGES"
+    InvokeOrder = AfterParent
+    TOKEN = "CannonLakeSiliconPkg_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "gPchSetupVariableGuid"
+    Parent  = "MfgDoneSyncItem_GUIDS"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "MinPlatform_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for MinPlatform Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiLib"
+    File  = "PeiLib/PeiLib.inf"
+    Package  = "MinPlatformPkg"
+End
+
+LibraryMapping
+    Class  = "PeiLib"
+    Instance  = "MinPlatformPkg.PeiLib"
+End
+
+INFComponent
+    Name  = "SetCacheMtrrLibNull"
+    File  = "SetCacheMtrrLib/SetCacheMtrrLibNull.inf"
+    Package  = "MinPlatformPkg"
+End
+
+#
+# Use Null library instance to skip MTRR initialization from MinPlatformPkg PlatformInit modules.
+# MTRR configuration will be done by FSP or PlatformInitAdvanced modules.
+#
+LibraryMapping
+    Class  = "SetCacheMtrrLib"
+    Instance  = "MinPlatformPkg.SetCacheMtrrLibNull"
+    Arch  = "IA32"    
+End

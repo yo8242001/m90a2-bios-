@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "SmbiosType2_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SmbiosType2 support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "SmbiosType2_Product"
+    Value  = "Lenovo Type2 Product"
+    Help  = "4-digit Subsystem ID"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "SmbiosType2"
+    File  = "SmbiosType2.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End

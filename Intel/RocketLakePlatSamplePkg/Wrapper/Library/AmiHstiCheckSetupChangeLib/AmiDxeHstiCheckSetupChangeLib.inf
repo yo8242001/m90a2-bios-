@@ -1,0 +1,33 @@
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = AmiDxeHstiCheckSetupChangeLib
+  FILE_GUID                      = c59350c2-19aa-4921-ae92-6a6efa52d096
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_DRIVER
+  LIBRARY_CLASS                  = AmiDxeHstiCheckSetupChangeLib|DXE_DRIVER
+#
+# The following information is for reference only and not required by the build tools.
+#
+# VALID_ARCHITECTURES = IA32 X64 IPF
+#
+
+[LibraryClasses]
+  UefiRuntimeServicesTableLib
+  DebugLib
+  BaseMemoryLib
+  HobLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+
+[Sources]
+  AmiDxeHstiCheckSetupChangeLib.c
+
+[Guids]
+  gSetupVariableGuid
+  
+  
+

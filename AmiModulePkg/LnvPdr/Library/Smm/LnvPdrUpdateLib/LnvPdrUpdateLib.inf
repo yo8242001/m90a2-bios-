@@ -1,0 +1,27 @@
+[Defines]
+    INF_VERSION     = 0x00010005
+    BASE_NAME       = LnvPdrUpdateLib
+    FILE_GUID       = 7D69605B-5096-4A74-91FD-0AAE40CC8CC7
+    MODULE_TYPE     = DXE_SMM_DRIVER
+    LIBRARY_CLASS   = LnvPdrUpdateLib | DXE_SMM_DRIVER
+
+[Sources]  
+    LnvPdrUpdateLib.c
+    LnvPdrUpdateLibInc.h
+
+[Packages]
+    MdeModulePkg/MdeModulePkg.dec
+    MdePkg/MdePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+    BaseMemoryLib
+    DebugLib
+    MemoryAllocationLib
+    SmmServicesTableLib
+    AmiFlashLib
+
+[Protocols]
+    gEfiSmmVariableProtocolGuid
+
+[Guids]

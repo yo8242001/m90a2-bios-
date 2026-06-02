@@ -1,0 +1,75 @@
+TOKEN
+	    Name  = "OEMAcpiDriver_SUPPORT"
+	    Value  = "1"
+	    TokenType = Boolean
+	    TargetEQU = Yes
+	    TargetMAK = Yes
+	    Master = Yes
+	    Help  = "Main switch to enable OEM ModulePart - Lenovo Bios Acpi Driver Support support in Project"
+        Token = "AMI_FSP_BIN_SUPPORT" "=" "0" #EIP573868+
+End
+
+PATH
+	    Name  = "OEM_Acpi_DRIVER_DIR"
+End
+
+TOKEN
+        Name  = "SKWB"
+        Value  = "0xffe80000"
+        Help  = "Acpi driver data buffer with ASL "
+        TokenType = Integer
+        TargetASL = Yes
+        TargetH = Yes
+        Token = "OEMAcpiDriver_SUPPORT" "=" "1"
+End
+
+TOKEN
+        Name  = "SMIP"
+        Value  = "$(SW_SMI_IO_ADDRESS)"
+        Help  = "PLEASE CHANGE THIS VALUE AS PER PM_BASE_ADDRESS"
+        TokenType = Integer
+        TargetASL = Yes
+End
+
+TOKEN
+        Name  = "IO5C"
+        Value  = "$(IT8638_BRAM_BASE_ADDRESS)"
+        Help  = "Base Address of HWM Controller."
+        TokenType = Integer
+        TargetASL = Yes
+        TargetH = Yes
+End
+
+TOKEN
+        Name  = "THEM"
+        Value  = "0xFFFFFFFF"
+        Help  = "Acpi driver data buffer with ASL "
+        TokenType = Integer
+        TargetASL = Yes
+End
+
+PCIDEVICE
+        Title  = "OEMAcpiDriver_SUPPORT Container"
+        Parent  = "PciHost (Virtual)"
+        Attribute  = "0x0"
+        Dev_type  = "Container"
+        Dev  = 00h
+        Fun  = 00h
+        SleepNum  = 01h
+        ASLfile  = "'OemPkg\OEMAcpiDriver\OEMAcpiDriver.asl;After Pci Tree'"
+        Token = "OEMAcpiDriver_SUPPORT" "=" "1"
+        DeviceType = OnBoard
+        PCIBusSize = 32bit
+        ROMMain = No
+        Virtual = Yes
+End
+
+INFComponent
+        Name  = "OEMAcpiDriver"
+        File  = "OEMAcpiDriver.inf"
+        Package  = "OemPkg"
+        ModuleTypes = "DXE_SMM_DRIVER"
+        Token = "OEMAcpiDriver_SUPPORT" "=" "1"
+End
+
+

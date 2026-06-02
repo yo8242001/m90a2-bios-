@@ -1,0 +1,596 @@
+TOKEN
+	Name  = "CustomLayoutsBin_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable Custom Layouts support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+	TOKEN = "ESA_CUSTOM_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "CustomLayoutsBin_DIR"
+End
+
+MODULE
+    Help  = "Includes CustomLayouts.mak to Project"
+    File  = "CustomLayoutsBin.mak"
+End
+
+ELINK
+    Name  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "ESA_HII_CONTROL_VALUE_FOR_MAIN_PAGE_MAP"
+    InvokeOrder = ReplaceParent
+End
+
+##################################################################
+
+#TOKEN
+#    Name  = "MOUSE_POINTER_SIZE_WIDTH"
+#    Value  = "16"
+#    Help  = "Default width of the mouse pointer image"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "MOUSE_POINTER_SIZE_HEIGHT"
+#    Value  = "24"
+#    Help  = "Default height of the mouse pointer image"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+##################################################################
+
+#COLOR
+#TOKEN
+#    Name  = "CUSTOM_ESA_MSGBOX_BGCOLOR_NORMAL"
+#    Value  = "COLOR_WHITE"
+#    Help  = "Popups text background color"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "CUSTOM_MSGBOX_LABEL_FGCOLOR"
+#    Value  = "0xff8246af"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "CUSTOM_MSGBOX_TEXT_FGCOLOR"
+#    Value  = "0xff000000"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "CUSTOM_MSGBOX_STROKE_COLOR"
+#    Value  = "0xff3e8ddd"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "CUSTOM_MSGBOX_SEPARATOR_COLOR"
+#    Value  = "0xff8246af"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "CUSTOM_MSGBOX_COLOR_LIGHTGRAY"
+#    Value  = "0xffe5e5e5"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "LISTBOX_ITEM_BGCOLORFOCUS"
+#    Value  = "0xffcfe3f2"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "POST_MENU_TEXT_FGCOLOR"
+#    Value  = "0xff3e8ddd"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "POST_MENU_TIP_TEXT_FGCOLOR"
+#    Value  = "0xff3e8ddd"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+##################################################################
+
+#TOKEN
+#    Name  = "ESA_BACKBUTTON_PARENT_SUBTITLE_DISPLAY"
+#    Value  = "0"
+#    Help = "0 (default) => Not to display the subtitle of the parent on the back button, 1 => Display the subtitle of the parent on the back button"
+#    TokenType = Expression
+#    TargetH = Yes
+#End
+
+##################################################################
+
+ELINK
+    Name  = "{_GuiBackButtonCallback, 0,0,GUI_VIEW_BUTTON_CONTROL, NodeID_Page,NodeID_BackButton, DisplayID_BackButton},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+# Remove Navigation App Bar
+###############
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_MOVING_CONTROL_CONTAINER, NodeID_Page,NodeID_NavigationLayout, DisplayID_NavigationLayout},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+ELINK
+    Name  = "{_GuiPreviousValuesCallback, STR_APP_PREVIOUS_VALUES,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout, NodeID_PreviousValues,DisplayID_PreviousValues},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+ELINK
+    Name  = "{_GuiOptimizedDefaultsCallback, STR_APP_OPTIMIZED_DEFAULS,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_OptimizedDefaults, DisplayID_OptimizedDefaults},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+ELINK
+    Name  = "{_GuiBackButtonCallback, STR_APP_BACK,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_NavLayoutBackButton, DisplayID_NavLayout_BackButton},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+ELINK
+    Name  = "{_GuiSoftkbdCallback, STR_APP_SOFT_KBD,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_SoftKBD, DisplayID_SoftKBD},"
+    Parent  = "LAYOUT_NODE_LIST"
+    Token = "SoftKbd_SUPPORT" "=" "1"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+ELINK
+    Name  = "{_GuiSaveandExitCallback, STR_APP_SAVE_EXIT,GUI_VALUE_TYPE_STRING,GUI_VIEW_BUTTON_CONTROL, NodeID_NavigationLayout,NodeID_SaveandExit, DisplayID_SaveandExit},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    disable = yes
+End
+
+
+#Change Title String
+###############
+ELINK
+    Name  = "{NULL, STR_SETUP_TITLE_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_Title, DisplayID_Title},"
+    Parent  = "{NULL, STR_SETUP_TEXT,GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page,NodeID_Title, DisplayID_Title},"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage, DisplayID_TitleImage},"
+    Parent  = "{NULL, 0,0,GUI_VIEW_IMAGE_CONTROL, NodeID_Page,NodeID_Image, DisplayID_Image},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage2, DisplayID_TitleImage2},"
+    Parent  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage, DisplayID_TitleImage},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage_WS, DisplayID_TitleImage_WS},"
+    Parent  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage2, DisplayID_TitleImage2},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage_EDGE, DisplayID_TitleImage_EDGE},"
+    Parent  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage_WS, DisplayID_TitleImage_WS},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage_ODM, DisplayID_TitleImage_ODM},"
+    Parent  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage_EDGE, DisplayID_TitleImage_EDGE},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_LogoImage, DisplayID_LogoImage},"
+    Parent  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_TitleImage2, DisplayID_TitleImage2},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_LogoImage_ODM, DisplayID_LogoImage_ODM},"
+    Parent  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_LogoImage, DisplayID_LogoImage},"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_VerticalSeparator, DisplayID_VerticalSeparator},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_HorizontalSeparator, DisplayID_HorizontalSeparator},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+#Add General Help items
+###############
+ELINK
+    Name  = "{NULL, STR_HELP_HELP_KEY, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpHelpKey, DisplayID_HelpHelpKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_HELP_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpHelpText, DisplayID_HelpHelpText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_HelpSelectItemKey, DisplayID_HelpSelectItemKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_SELECTITEM_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpSelectItemText, DisplayID_HelpSelectItemText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_CHANGEVALUE_KEY, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpChangeValueKey, DisplayID_HelpChangeValueKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_CHANGEVALUE_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpChangeValueText, DisplayID_HelpChangeValueText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_DEFAULTS_KEY, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpDefaultsKey, DisplayID_HelpDefaultsKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_DEFAULTS_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpDefaultsText, DisplayID_HelpDefaultsText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_EXIT_KEY, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpExitKey, DisplayID_HelpExitKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_EXIT_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpExitText, DisplayID_HelpExitText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_HelpSelectMenuKey, DisplayID_HelpSelectMenuKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_SELECTMENU_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpSelectMenuText, DisplayID_HelpSelectMenuText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_SELECTSUBMENU_KEY, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpSelectSubMenuKey, DisplayID_HelpSelectSubMenuKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_SELECTSUBMENU_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpSelectSubMenuText, DisplayID_HelpSelectSubMenuText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_SAVEEXIT_KEY, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpSaveExitKey, DisplayID_HelpSaveExitKey},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "{NULL, STR_HELP_SAVEEXIT_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpSaveExitText, DisplayID_HelpSaveExitText},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_CUSTOM_IMAGE_CONTROL, NodeID_Page, NodeID_Setup_ESC_SOFTKBD_Frame, DisplayID_Setup_ESC_SOFTKBD_Frame},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    Token = "ESACustom_ESC_SOFTKBD_Button_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = "{_GuiBackButtonCallback, STR_SETUP_ESC_BUTTON_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_CUSTOM_BUTTON, NodeID_Page, NodeID_Setup_ESC_Button, DisplayID_Setup_ESC_Button},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    Token = "ESACustom_ESC_SOFTKBD_Button_SUPPORT" "=" "1"
+End
+ELINK
+    Name  = "{_GuiSoftkbdCallback, STR_SETUP_SOFTKBD_BUTTON_TEXT, GUI_VALUE_TYPE_STRING,GUI_VIEW_CUSTOM_BUTTON, NodeID_Page, NodeID_Setup_SOFTKBD_Button, DisplayID_Setup_SOFTKBD_Button},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+    Token = "ESACustom_ESC_SOFTKBD_Button_SUPPORT" "=" "1"
+End
+
+#Add Gaming items
+###############
+ELINK
+    Name  = "{_GuiSetupPageGamingBackButtonCallback, STR_SETUP_BACK_BUTTON_GAMING, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_BUTTON_CONTROL, NodeID_Page, NodeID_BackBtn_Gaming, DisplayID_BackBtn_Gaming},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_Page, NodeID_LogoImage_Gaming, DisplayID_LogoImage_Gaming},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_HELP_EXIT_TEXT_GAMING, GUI_VALUE_TYPE_STRING,GUI_VIEW_TEXT_CONTROL, NodeID_Page, NodeID_HelpExitText_Gaming, DisplayID_HelpExitText_Gaming},"
+    Parent  = "LAYOUT_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+##############################################################
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER_EX, NodeID_Page, NodeID_MainLayout, DisplayID_MainLayout},"
+    Parent  = "{NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER, NodeID_Page, NodeID_MainLayout, DisplayID_MainLayout},"
+    InvokeOrder = ReplaceParent
+End
+
+##############################################################
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,MAIN_MAIN, DisplayID_CustomMainButton },"
+#    Parent  = "{SETUP_FORM_SET_GUID,MAIN_MAIN, DisplayID_MainButton },"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomImgButtonControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,ADVANCED_MAIN, DisplayID_CustomAdvancedButton },"
+#    Parent  = "{SETUP_FORM_SET_GUID,ADVANCED_MAIN, DisplayID_AdvancedButton },"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomImgButtonControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,CHIPSET_MAIN, DisplayID_CustomChipsetButton },"
+#    Parent  = "{SETUP_FORM_SET_GUID,CHIPSET_MAIN, DisplayID_ChipsetButton },"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomImgButtonControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,BOOT_MAIN, DisplayID_CustomBootButton },"
+#    Parent  = "{SETUP_FORM_SET_GUID,BOOT_MAIN, DisplayID_BootButton },"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomImgButtonControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,SECURITY_MAIN, DisplayID_CustomSecurityButton },"
+#    Parent  = "{SETUP_FORM_SET_GUID,SECURITY_MAIN, DisplayID_SecurityButton },"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomImgButtonControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,EXIT_MAIN, DisplayID_CustomExitButton },"
+#    Parent  = "{SETUP_FORM_SET_GUID,EXIT_MAIN, DisplayID_ExitButton },"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomImgButtonControl_SUPPORT" "=" "1"
+#End
+
+##############################################################
+## Lenovo Setup Form Override
+##############################################################
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID, LEM_MAIN_MAIN, DisplayID_CustomMainButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID, LEM_ADVANCED_MAIN, DisplayID_CustomAdvancedButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID, LEM_CHIPSET_MAIN, DisplayID_CustomChipsetButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID,LEM_SECURITY_MAIN, DisplayID_CustomSecurityButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID, LEM_BOOT_MAIN, DisplayID_CustomBootButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID, LEM_EXIT_MAIN, DisplayID_CustomExitButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+
+#ELINK
+#    Name  = "{SETUP_FORM_SET_GUID, LEM_POWER_MAIN, DisplayID_CustomPowerButton },"
+#    Parent  = "MENU_DISPLAY_LIST"
+#    InvokeOrder = AfterParent
+#    Token = "Lenovo_Setup_SUPPORT" "=" "1"
+#End
+
+###############
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_TEXT, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_MainPage_TextLabel, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "0"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_CHECKBOX, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_MainPage_checkbox_label, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "0"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_POPUPSEL, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_MainPage_ComboControl_label, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "0"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_ORDERED_LIST, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_MainPage_OrderList_label, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "0"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_TEXT, GUI_VIEW_ASSOCIATE_CONTROL, GUICtrlDisplayID_MainPage_TextLabel, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_CHECKBOX, GUI_VIEW_ASSOCIATE_CONTROL, GUICtrlDisplayID_MainPage_checkbox_label, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_POPUPSEL, GUI_VIEW_ASSOCIATE_CONTROL, GUICtrlDisplayID_MainPage_ComboControl_label, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_ORDERED_LIST, GUI_VIEW_ASSOCIATE_CONTROL, GUICtrlDisplayID_MainPage_OrderList_label, 0},"
+#    Parent  = "ESA_HII_CONTROL_LABEL_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#    Token = "AssociateControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_TEXT, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_MainPage_TextValue, 0},"
+#    Parent  = "ESA_HII_CONTROL_VALUE_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_LABEL, GUI_VIEW_TEXT_CONTROL, GUICtrlDisplayID_MainPage_Normal, 0},"
+#    Parent  = "ESA_HII_CONTROL_VALUE_FOR_MAIN_PAGE_MAP"
+#    InvokeOrder = AfterParent
+#End
+
+###############
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_POPUPSEL, GUI_VIEW_CUSTOM_COMBO_CONTROL, GUICtrlDisplayID_CustomComboControl, 0},"
+#    Parent  = "{CONTROL_TYPE_POPUPSEL, GUI_VIEW_COMBO_CONTROL, GUICtrlDisplayID_ComboControl, 0},"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomComboControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_DATE, GUI_VIEW_CUSTOM_DATE_CONTROL, GUICtrlDisplayID_CustomDateControl, 1},"
+#    Parent  = "{CONTROL_TYPE_DATE, GUI_VIEW_DATE_CONTROL, GUICtrlDisplayID_DateControl, 0},"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomDateControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_TIME, GUI_VIEW_CUSTOM_TIME_CONTROL, GUICtrlDisplayID_CustomTimeControl, 1},"
+#    Parent  = "{CONTROL_TYPE_TIME, GUI_VIEW_TIME_CONTROL, GUICtrlDisplayID_TimeControl, 0},"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomTimeControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_NUMERIC,GUI_VIEW_CUSTOM_EDITBOX, GUICtrlDisplayID_EditBox, 1},"
+#    Parent  = "{CONTROL_TYPE_NUMERIC,GUI_VIEW_EDITBOX_CONTROL, GUICtrlDisplayID_EditBox, 0},"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomEditBoxControl_SUPPORT" "=" "1"
+#End
+
+#ELINK
+#    Name  = "{CONTROL_TYPE_POPUP_STRING, GUI_VIEW_CUSTOM_EDITBOX, GUICtrlDisplayID_EditBox, 1},"
+#    Parent  = "{CONTROL_TYPE_POPUP_STRING, GUI_VIEW_EDITBOX_CONTROL, GUICtrlDisplayID_EditBox, 0},"
+#    InvokeOrder = ReplaceParent
+#    Token = "CustomEditBoxControl_SUPPORT" "=" "1"
+#End
+
+#password - POP_UP_PASSWORD_NODE_LIST
+#ELINK
+#    Name  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_PWD,GUI_VIEW_CUSTOM_EDITBOX,PWD_BF1,PWD_OLD_EDITBOX, DisplayID_OldPwd_EditBox},"   #edit box for old password
+#    Parent  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_PWD,GUI_VIEW_EDITBOX_CONTROL,PWD_BF1,PWD_OLD_EDITBOX, DisplayID_OldPwd_EditBox},"                                                   #parent is best fit 1
+#    InvokeOrder = ReplaceParent
+#End
+
+#ELINK
+#    Name  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_PWD,GUI_VIEW_CUSTOM_EDITBOX,PWD_BF2,PWD_NEW_EDITBOX, DisplayID_New_Pwd_EditBox},"   #edit box for new password
+#    Parent  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_PWD,GUI_VIEW_EDITBOX_CONTROL,PWD_BF2,PWD_NEW_EDITBOX, DisplayID_New_Pwd_EditBox},"                                                                   #parent is best fit container2
+#    InvokeOrder = ReplaceParent
+#End
+
+#ELINK
+#    Name  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_PWD,GUI_VIEW_CUSTOM_EDITBOX,PWD_BF3, PWD_CNFRM_EDITBOX,DisplayID_Cnfrm_Pwd_EditBox},"   #edit box for confirm password
+#    Parent  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_PWD,GUI_VIEW_EDITBOX_CONTROL,PWD_BF3, PWD_CNFRM_EDITBOX,DisplayID_Cnfrm_Pwd_EditBox},"                                                                                       #parent is best fit 3
+#    InvokeOrder = ReplaceParent
+#End
+

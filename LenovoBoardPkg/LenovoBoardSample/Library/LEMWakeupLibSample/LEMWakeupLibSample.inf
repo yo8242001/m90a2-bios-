@@ -1,0 +1,31 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+INF_VERSION                     = 0x00010005
+BASE_NAME                       = LEMWakeupLibSample
+FILE_GUID                       = aba41f3d-8ce0-4db3-adeb-e5598d6a3372
+MODULE_TYPE                     = PEIM
+VERSION_STRING                  = 1.0
+LIBRARY_CLASS                   = LEMWakeupLib|PEIM
+
+[Sources]
+  LEMWakeupLibSample.c
+
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  AmiPeiLib
+  
+[Protocols]
+  
+[Guids]

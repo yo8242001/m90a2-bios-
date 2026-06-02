@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "SaAcpiTables_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling SaAcpiTables support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SaSsdt"
+    File  = "SaSsdt/SaSsdt.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+    Name  = "SaSsdt"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.SaSsdt"
+    Rule_Override  = "ACPITABLE"
+End
+
+ELINK
+    Name  = "/FIAutoGen.h"
+    Parent  = "MSFT:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "-include AutoGen.h"
+    Parent  = "GCC:*_*_*_ASLPP_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+End

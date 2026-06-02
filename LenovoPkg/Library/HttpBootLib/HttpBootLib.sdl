@@ -1,0 +1,19 @@
+TOKEN
+    Name = "LnvHttpBootLib_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+    Help = "The library will provide basic instance for HTTP boot, it meet LENOVO request, if you needn't it, turn the switch off."
+End
+
+INFComponent
+    Name = "LnvHttpBootLibBase"
+    File = "HttpBootLibBase.inf"
+    Package = "LenovoPkg"
+End
+
+LibraryMapping
+    Class = "LnvHttpBootLib"
+    Instance = "LenovoPkg.LnvHttpBootLibBase"
+End

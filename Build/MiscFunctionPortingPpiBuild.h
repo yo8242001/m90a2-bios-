@@ -1,0 +1,3 @@
+#define ENHANCE_CHECK_CMOS_LIST IsCMOSBad,
+#define ENHANCE_CHECK_WAKEUP_LIST CheckWakeEventRoutine,
+

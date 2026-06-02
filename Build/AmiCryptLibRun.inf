@@ -1,0 +1,88 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+## @file
+#  Cryptographic Library Instance for DXE_DRIVER.
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiCryptLibRun
+  FILE_GUID                      = 72D5A6BC-0A3D-41C8-9B88-25A204F60296
+  MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCryptLib|DXE_RUNTIME_DRIVER
+  CONSTRUCTOR                    = AmiCryptLibRunConstructor
+  DESTRUCTOR                     = AmiCryptLibRunDestructor
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF ARM
+#
+
+[Sources]
+ ../AmiCryptoPkg/CryptoLib/CryptLibInitRun.c
+ ../AmiCryptoPkg/CryptoLib/BaseCryptLib.c
+ ../AmiCryptoPkg/CryptoLib/RSAKeyImport.c
+ ../AmiCryptoPkg/CryptoLib/Pkcs1_sigDecode.c
+ ../AmiCryptoPkg/CryptoLib/Memalloc.c
+ ../AmiCryptoPkg/CryptoLib/Scrtlib.c
+ ../AmiCryptoPkg/CryptoLib/TimeWrapper.c
+ ../AmiCryptoPkg/CryptoLib/wpa_debug.c
+ ../AmiCryptoPkg/CryptoLib/wpa_debug.h
+ ../AmiCryptoPkg/CryptoLib/Pkcs7.c
+ ../AmiCryptoPkg/CryptoLib/Pkcs7.h
+ ../AmiCryptoPkg/CryptoLib/includes.h
+ ../AmiCryptoPkg/CryptoLib/build_config.h
+ ../AmiCryptoPkg/CryptoLib/common.h
+ ../AmiCryptoPkg/CryptoLib/os.h
+ ../AmiCryptoPkg/CryptoLib/crypto.h
+ ../AmiCryptoPkg/CryptoLib/libtommath.h
+ ../AmiCryptoPkg/CryptoLib/bignum.c
+ ../AmiCryptoPkg/CryptoLib/bignum.h
+ ../AmiCryptoPkg/CryptoLib/asn1.c
+ ../AmiCryptoPkg/CryptoLib/asn1.h
+ ../AmiCryptoPkg/CryptoLib/rsa.c
+ ../AmiCryptoPkg/CryptoLib/rsa.h
+ ../AmiCryptoPkg/CryptoLib/md5.h
+ ../AmiCryptoPkg/CryptoLib/md5.c
+ ../AmiCryptoPkg/CryptoLib/sha1.h
+ ../AmiCryptoPkg/CryptoLib/sha1.c
+ ../AmiCryptoPkg/CryptoLib/sha256.c
+ ../AmiCryptoPkg/CryptoLib/sha256.h
+ ../AmiCryptoPkg/CryptoLib/sha384.c
+ ../AmiCryptoPkg/CryptoLib/sha512.c
+ ../AmiCryptoPkg/CryptoLib/x509v3.c
+ ../AmiCryptoPkg/CryptoLib/x509v3.h
+
+[Packages]
+ MdePkg/MdePkg.dec
+ AmiModulePkg/AmiModulePkg.dec
+ AmiCryptoPkg/AmiCryptoPkg.dec
+ 
+[LibraryClasses]
+ BaseLib
+ MemoryAllocationLib
+ UefiBootServicesTableLib
+ UefiRuntimeServicesTableLib
+ DebugLib
+ PrintLib
+ 
+[LibraryClasses.IA32]
+ AmiCryptIntrinsicLib
+ 
+[Pcd]
+ gAmiCryptoPkgTokenSpaceGuid.AmiPcdCpMaxHeapSize
+
+[BuildOptions]
+#Don't define LTM_FAST if intend to support RSA operations with 8192bit key or larger
+MSFT:*_*_X64_CC_FLAGS     = -DLTM_FAST -wd4267 -wd4334
+
+GCC:*_*_X64_CC_FLAGS      = -DLTM_FAST
+GCC:*_*_AARCH64_CC_FLAGS  = -D_MSC_VER  -DLTM_FAST

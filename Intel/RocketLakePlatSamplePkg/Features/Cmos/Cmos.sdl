@@ -1,0 +1,20 @@
+TOKEN
+    Name  = "RC_Cmos_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Help  = "Main switch to enable BoardReworkCompliance support in Project"
+End
+
+INFComponent
+    Name  = "PlatformNvRamHookLibCmos"
+    File  = "Library/PlatformNvRamHookLibCmos/PlatformNvRamHookLibCmos.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PlatformNvRamHookLib"
+    Instance  = "RocketLakePlatSamplePkg.PlatformNvRamHookLibCmos"
+End

@@ -1,0 +1,177 @@
+TOKEN
+    Name  = "KeyboardLayouts_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable KeyboardLayouts support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "MAX_KEYBOARD_LAYOUTS"
+    Value  = "20"
+    Help  = "Max number of keyboard layouts supported by the setup question"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+
+TOKEN
+    Name  = "ENGLISH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SPANISH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FRENCH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "PORTUGUESE_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DUTCH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "GERMAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "ITALIAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SWEDISH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DANISH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "FINNISH_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "NORWEGIAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "RUSSIAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "JAPANESE_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "KOREAN_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "CHINESE_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SUPPORTED_LANGUAGES"
+    Value  = "en-US;es-ES;fr-FR;pt-BR;nl-NL;de-DE;it-IT;sv-FI;da-DK;fi-FI;nb-NO;ru-RU;ja-JP;ko-KR;zh-CN"
+    Help  = "Semicolon separated list of names of the languages that the firmware can support in RFC 4646 format."
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+PATH
+    Name  = "KEYBOARD_LAYOUTS_DIR"
+End
+
+ELINK
+    Name = "$(KEYBOARD_LAYOUTS_DIR)\KeyboardLayouts.sd"
+    Parent = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(KEYBOARD_LAYOUTS_DIR)\KeyboardLayoutsCallback.c"
+    Parent = "SetupCallbackFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(KEYBOARD_LAYOUTS_DIR)\KeyboardLayouts.uni"
+    Parent = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "HiiLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "KeyboardCallbackInitializers"
+    Parent = "SetupInstallHiiPackagesHook"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "KEYBOARD_LAYOUT_TRANSLATIONS"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name = "KeyboardLayouts"
+    File = "KeyboardLayouts.inf"
+    Package = "AmiModulePkg"
+	PreProcess = Yes
+    ModuleTypes = "DXE_DRIVER"
+End

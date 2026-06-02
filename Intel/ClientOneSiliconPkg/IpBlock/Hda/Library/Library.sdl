@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Hda_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Hda Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeHdaNhltLib"
+    File  = "DxeHdaNhltLib/DxeHdaNhltLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeHdaNhltLib"
+    Instance  = "ClientOneSiliconPkg.DxeHdaNhltLib"
+End
+
+INFComponent
+    Name  = "HdaLib"
+    File  = "HdaLib/HdaLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "HdaLib"
+    Instance  = "ClientOneSiliconPkg.HdaLib"
+End

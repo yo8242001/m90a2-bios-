@@ -1,0 +1,3191 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "CPUSSDT.aml",
+  "SSDT",
+  0x02,
+  "CpuRef",
+  "CpuSsdt",
+  0x3000
+  )
+{
+  External(\_SB.OSCP, IntObj)
+  External(\_SB.PR00, DeviceObj)
+  External(\_SB.PR01, DeviceObj)
+  External(\_SB.PR02, DeviceObj)
+  External(\_SB.PR03, DeviceObj)
+  External(\_SB.PR04, DeviceObj)
+  External(\_SB.PR05, DeviceObj)
+  External(\_SB.PR06, DeviceObj)
+  External(\_SB.PR07, DeviceObj)
+  External(\_SB.PR08, DeviceObj)
+  External(\_SB.PR09, DeviceObj)
+  External(\_SB.PR10, DeviceObj)
+  External(\_SB.PR11, DeviceObj)
+  External(\_SB.PR12, DeviceObj)
+  External(\_SB.PR13, DeviceObj)
+  External(\_SB.PR14, DeviceObj)
+  External(\_SB.PR15, DeviceObj)
+  External(\_SB.PR16, DeviceObj)
+  External(\_SB.PR17, DeviceObj)
+  External(\_SB.PR18, DeviceObj)
+  External(\_SB.PR19, DeviceObj)
+  External(\_SB.PR20, DeviceObj)
+  External(\_SB.PR21, DeviceObj)
+  External(\_SB.PR22, DeviceObj)
+  External(\_SB.PR23, DeviceObj)
+  External(OSYS)
+
+Scope(\)
+{
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Name(SSDT,Package()
+  {
+    "CPU0IST ", 0x80000000, 0x80000000,
+    "APIST   ", 0x80000000, 0x80000000,
+    "CPU0CST ", 0x80000000, 0x80000000,
+    "APCST   ", 0x80000000, 0x80000000,
+    "CPU0HWP ", 0x80000000, 0x80000000,
+    "APHWP   ", 0x80000000, 0x80000000,
+    "HWPLVT  ", 0x80000000, 0x80000000,
+    "CPU0PSD ", 0x80000000, 0x80000000,
+    "APPSD   ", 0x80000000, 0x80000000
+  })
+
+  Name(\PF00,0x80000000)  
+  Name(\PF01,0x80000000)  
+  Name(\PF02,0x80000000)  
+  Name(\PF03,0x80000000)  
+  Name(\PF04,0x80000000)  
+  Name(\PF05,0x80000000)  
+  Name(\PF06,0x80000000)  
+  Name(\PF07,0x80000000)  
+  Name(\PF08,0x80000000)  
+  Name(\PF09,0x80000000)  
+  Name(\PF10,0x80000000)  
+  Name(\PF11,0x80000000)  
+  Name(\PF12,0x80000000)  
+  Name(\PF13,0x80000000)  
+  Name(\PF14,0x80000000)  
+  Name(\PF15,0x80000000)  
+  Name(\PF16,0x80000000)  
+  Name(\PF17,0x80000000)  
+  Name(\PF18,0x80000000)  
+  Name(\PF19,0x80000000)  
+  Name(\PF20,0x80000000)  
+  Name(\PF21,0x80000000)  
+  Name(\PF22,0x80000000)  
+  Name(\PF23,0x80000000)  
+
+  Name(\SDTL,0x00)        
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+Scope(\_SB)
+{
+  Name(CTPC, 0 )           
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+  
+  
+    OperationRegion(PNVS,SystemMemory,0xFFFF0000,0xAA55)
+    Field(PNVS,AnyAcc,Lock,Preserve)
+    {  Offset(0),      PGRV, 8,  
+    Offset(1),      CFGD, 32, 
+    Offset(6),                
+    Offset(6),      ACRT, 8,  
+    Offset(7),      APSV, 8,  
+    Offset(8),      AAC0, 8,  
+    Offset(9),      CPID, 32, 
+    Offset(13),     CPPC, 8,  
+    Offset(14),     CLVL, 8,  
+    Offset(15),     CBMI, 8,  
+    Offset(16),     PL10, 16, 
+    Offset(18),     PL11, 16, 
+    Offset(20),     PL12, 16, 
+    Offset(22),     PL20, 16, 
+    Offset(24),     PL21, 16, 
+    Offset(26),     PL22, 16, 
+    Offset(28),     PLW0, 8,  
+    Offset(29),     PLW1, 8,  
+    Offset(30),     PLW2, 8,  
+    Offset(31),     CTC0, 8,  
+    Offset(32),     CTC1, 8,  
+    Offset(33),     CTC2, 8,  
+    Offset(34),     TAR0, 8,  
+    Offset(35),     TAR1, 8,  
+    Offset(36),     TAR2, 8,  
+    Offset(37),     PPC0, 8,  
+    Offset(38),     PPC1, 8,  
+    Offset(39),     PPC2, 8,  
+    Offset(41),               
+    Offset(41),     C6MW, 8,  
+    Offset(42),     C7MW, 8,  
+    Offset(43),     CDMW, 8,  
+    Offset(46),               
+    Offset(46),     C6LT, 16, 
+    Offset(48),     C7LT, 16, 
+    Offset(50),     CDLT, 16, 
+    Offset(52),     CDLV, 16, 
+    Offset(54),     CDPW, 16, 
+    Offset(56),     MPMF, 8,  
+    Offset(57),     DTSE, 8,  
+    Offset(58),     DTSF, 8,  
+    Offset(59),     PDTS, 8,  
+    Offset(60),     PKGA, 8,  
+    Offset(61),     DSIA, 16, 
+    Offset(63),     DSIL, 8,  
+    Offset(64),     DSAE, 8,  
+    Offset(65),     EPCS, 8,  
+    Offset(66),     EMNA, 64, 
+    Offset(74),     ELNG, 64, 
+    Offset(82),     HWPV, 8,  
+    Offset(83),     HWPI, 8,  
+    Offset(84),     DTSI, 8,  
+    Offset(85),               
+    Offset(85),     LMPS, 8,  
+    Offset(86),     ITBM, 8,  
+    Offset(87),     ITBD, 8,  
+    Offset(88),     ITBI, 8,  
+    Offset(89),     ITBS, 8,  
+    Offset(90),     OBIN, 8,  
+    Offset(91),     TXTE, 8,  
+    Offset(92),     HWPE, 8,  
+    Offset(93),     HTRO, 8,  
+    Offset(94),     CORE, 32, 
+    Offset(98),     MDID, 8,  
+    Offset(99),     SCNT, 8,  
+    Offset(100),    BCNT, 8,  
+    }
+
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+  
+  
+    OperationRegion(BGNV,SystemMemory,0xFFFF0000,0xAA55)
+    Field(BGNV,AnyAcc,Lock,Preserve)
+    {  Offset(0),      BGMA, 64, 
+    Offset(8),      BGMS, 8,  
+    Offset(9),      BGIA, 16, 
+    Offset(11),     BGIL, 16, 
+    }
+  
+  
+  
+  
+  
+  
+  
+  OperationRegion(IO_D, SystemIO, \_SB.DSIA, \_SB.DSIL)
+  Field(IO_D,ByteAcc,NoLock,Preserve) {
+    TRPD,  8  
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  If(CondRefOf(\_SB.BGIL)) {
+    If(LNotEqual(\_SB.BGIL, 0)) {
+      OperationRegion (IO_P, SystemIO, \_SB.BGIA, \_SB.BGIL)
+      Field (IO_P, ByteAcc, NoLock, Preserve) {
+        TRPF, 8  
+      }
+    }
+  }
+}
+
+Scope (\_SB.PR00)
+{
+  
+  
+  
+  Name(HI0,0)    
+  Name(HC0,0)    
+  Name(HW0,0)    
+  Name(HW2,0)    
+  Name(HP0,0)    
+
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(CPDC(Arg0), Local0)
+    
+    
+    
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    
+    
+    
+    GCAP(Local0)
+    
+    
+    
+
+    Return (Local0)
+  }
+
+  
+  
+  
+  
+  
+  
+  Method(CPDC,1)
+  {
+    CreateDwordField (Arg0, 0, REVS)
+    CreateDwordField (Arg0, 4, SIZE)
+
+    
+    
+    
+    Store (SizeOf (Arg0), Local0)
+
+    
+    
+    
+    Store (Subtract (Local0, 8), Local1)
+
+    
+    
+    
+    CreateField (Arg0, 64, Multiply (Local1, 8), TEMP)
+
+    
+    
+    
+    
+    
+    Store(Buffer () {0x00, 0x00, 0x00, 0x00}, Local3)
+
+    
+    
+    
+    
+    Concatenate (Local3, TEMP, Local2)
+
+    Return(COSC (ToUUID("4077A616-290C-47BE-9EBD-D87058713953"), REVS, SIZE, Local2))
+  }
+
+  
+  
+  
+  
+  Method(COSC, 4)
+  {
+    
+    
+    
+    CreateDWordField(Arg3, 0, STS0)
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    CreateDwordField(Arg0, 0x0, IID0)
+    CreateDwordField(Arg0, 0x4, IID1)
+    CreateDwordField(Arg0, 0x8, IID2)
+    CreateDwordField(Arg0, 0xC, IID3)
+    
+    
+    
+    Store (ToUUID("4077A616-290C-47BE-9EBD-D87058713953"), Local0)
+    CreateDwordField(Local0, 0x0, EID0)
+    CreateDwordField(Local0, 0x4, EID1)
+    CreateDwordField(Local0, 0x8, EID2)
+    CreateDwordField(Local0, 0xC, EID3)
+    
+    
+    
+    If(LNot(LAnd(LAnd(LEqual(IID0, EID0),LEqual(IID1, EID1)),LAnd(LEqual(IID2, EID2),LEqual(IID3, EID3)))))
+    {
+      
+      
+      
+      Store (0x6, STS0)
+      Return (Arg3)
+    }
+
+    If(LNot(LEqual(Arg1,1)))
+    {
+      
+      
+      
+      Store (0xA, STS0)
+      Return (Arg3)
+    }
+
+    Return (Arg3)
+  }
+
+  
+  
+  
+  Method (GCAP, 1, Serialized)
+  {
+    
+    
+    
+    CreateDWordField(Arg0, 0, STS0)
+    
+    
+    
+    CreateDwordField(Arg0, 4, CAP0)
+    
+    
+    
+    
+    If(LOr(LEqual(STS0,0x6),LEqual(STS0,0xA)))
+    {
+      Return()
+    }
+    
+    
+    
+    
+    If (And(STS0, 1))
+    {
+      And(CAP0, 0xBFF, CAP0)
+      Return()
+    }
+    
+    
+    
+    
+    
+    
+    Or(And(PF00, 0x7FFFFFFF), CAP0, PF00)
+
+    
+    
+    
+    If (And(CFGD, 0x72))
+    {
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      If (LAnd(LAnd(And(CFGD, 0x00000200),And(PF00,0x0018)),LNot(And(SDTL,0x02))))
+      {
+        
+        
+        
+        Or(SDTL, 0x02, SDTL)
+        OperationRegion(CST0,SystemMemory,DeRefOf(Index(SSDT,7)),DeRefOf(Index(SSDT,8)))
+        Load(CST0, HC0)  
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF00, 0x0009), 0x0009))
+    {
+      
+      
+      
+      
+      
+      
+      
+      
+      If (LAnd(And(CFGD,0x00000001),LNot(And(SDTL,0x08))))
+      {
+        
+        
+        
+        Or(SDTL, 0x08, SDTL)
+        OperationRegion(IST0,SystemMemory,DeRefOf(Index(SSDT,1)),DeRefOf(Index(SSDT,2)))
+        Load(IST0, HI0)  
+      }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If (LAnd(LOr(And(CFGD, 0x00000001), And(CFGD, 0x00400000)), LNot(And(SDTL, 0x100))))
+    {
+      
+      
+      
+      Or(SDTL, 0x100, SDTL)
+      OperationRegion(PSD0,SystemMemory,DeRefOf(Index(SSDT,22)),DeRefOf(Index(SSDT,23)))
+      Load(PSD0, HP0)  
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If (LGreaterEqual(OSYS, 2015)) {
+      If (LAnd(And(CFGD, 0x00400000),LNot(And(SDTL,0x40)))) {
+        If (And(\_SB.OSCP,0x0040)) {
+          
+          
+          
+          Or(SDTL, 0x40, SDTL)
+          OperationRegion(HWP0,SystemMemory,DeRefOf(Index(SSDT,13)),DeRefOf(Index(SSDT,14)))
+          Load(HWP0, HW0)  
+        }
+        
+        
+        
+        
+        
+        
+        If (And(\_SB.OSCP,0x0020)) {
+          If (LNot(And(\_SB.OSCP,0x0040))) {
+            
+            
+            
+            Store(0x0, HWPV)
+          }
+        }
+        If (And(\_SB.OSCP,0x0040)) {
+          Store(0x2, HWPV)
+        }
+      }
+    }
+
+    
+    
+    
+    OperationRegion (SMIP, SystemIO, 0xB2, 1)
+    Field (SMIP, ByteAcc, NoLock, Preserve)
+    {
+      IOB2, 8
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    If (LAnd(LAnd(And(\_SB.CFGD, 0x02000000), And(\_SB.CFGD, 0x00400000)), LNotEqual(\_SB.OBIN, 0))) {
+
+      If (And(\_SB.OSCP,0x1000)) { 
+
+        
+        
+        
+        
+        
+        
+        
+        If (Not(And(PF00, 0x4000))) {  
+          
+          
+          
+          Store (ITBS, IOB2)
+        }
+
+      } 
+
+    }
+    Return ()
+
+  } 
+
+} 
+
+Scope(\_SB.PR01)
+{
+  
+  
+  
+  Name(HI1,0)    
+  Name(HC1,0)    
+  Name(HW1,0)    
+  Name(HP1,0)    
+
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  
+  
+  
+  Method(GCAP, 1)
+  {
+    
+    
+    
+    CreateDWordField(Arg0, 0, ST01)
+    
+    
+    
+    CreateDwordField(Arg0, 4, CP01)
+    
+    
+    
+    
+    If(LOr(LEqual(ST01,0x6),LEqual(ST01,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST01, 1))
+    {
+      And(CP01, 0xBFF, CP01)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF01, 0x7FFFFFFF), CP01, PF01)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF01, 0x0009), 0x0009))
+    {
+      APPT()
+    }
+
+    
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      HWPT()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF01, 0x0009), 0x0009), And(\_SB.OSCP,0x0020))) {
+      APPS()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF01,0x0018))
+    {
+      APCT()
+    }
+
+    Store (PF01, PF00)
+
+    Return()
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(APCT, 0, Serialized)
+  {
+    If(LAnd(And(CFGD,0x72),LNot(And(SDTL,0x20))))
+    {
+      
+      
+      
+      Or(SDTL, 0x20, SDTL)
+      
+      
+      
+      OperationRegion(CST1,SystemMemory,DeRefOf(Index(SSDT,10)),DeRefOf(Index(SSDT,11)))
+      Load(CST1, HC1)
+    }
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(APPT, 0, Serialized)
+  {
+    If(LAnd(And(CFGD,0x00000001),LNot(And(SDTL,0x10))))
+    {
+      
+      
+      
+      Or(SDTL, 0x10, SDTL)
+
+      OperationRegion(IST1,SystemMemory,DeRefOf(Index(SSDT,4)),DeRefOf(Index(SSDT,5)))
+      Load(IST1, HI1)  
+    }
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(APPS, 0, Serialized)
+  {
+    If (LAnd(LOr(And(CFGD, 0x00000001), And(CFGD, 0x00400000)), LNot(And(SDTL, 0x200))))
+    {
+      
+      
+      
+      Or(SDTL, 0x200, SDTL)
+      OperationRegion(PSD1,SystemMemory,DeRefOf(Index(SSDT,25)),DeRefOf(Index(SSDT,26)))
+      Load(PSD1, HP1)  
+    }
+  }
+
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(HWPT, 0, Serialized)
+  {
+    If ( LGreaterEqual(OSYS, 2015) ) {
+      If(LAnd(And(CFGD, 0x00400000),LNot(And(SDTL,0x80)))) {
+        
+        
+        
+        Or(SDTL, 0x80, SDTL)
+        OperationRegion(HWP1,SystemMemory,DeRefOf(Index(SSDT,16)),DeRefOf(Index(SSDT,17)))
+        Load(HWP1, HW1)  
+      }
+    }
+  }
+}  
+
+
+Scope(\_SB.PR02)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST02)
+
+    
+    CreateDwordField(Arg0, 4, CP02)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST02,0x6),LEqual(ST02,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST02, 1))
+    {
+      And(CP02, 0xBFF, CP02)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF02, 0x7FFFFFFF), CP02, PF02)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF02, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF02, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF02,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF02, PF00)
+    Return()
+  }
+}  
+
+Scope(\_SB.PR03)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST03)
+
+    
+    CreateDwordField(Arg0, 4, CP03)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST03,0x6),LEqual(ST03,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST03, 1))
+    {
+      And(CP03, 0xBFF, CP03)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF03, 0x7FFFFFFF), CP03, PF03)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF03, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF03, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF03,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF03, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR04)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST04)
+
+    
+    CreateDwordField(Arg0, 4, CP04)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST04,0x6),LEqual(ST04,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST04, 1))
+    {
+      And(CP04, 0xBFF, CP04)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF04, 0x7FFFFFFF), CP04, PF04)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF04, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF04, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF04,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF04, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR05)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST05)
+
+    
+    CreateDwordField(Arg0, 4, CP05)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST05,0x6),LEqual(ST05,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST05, 1))
+    {
+      And(CP05, 0xBFF, CP05)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF05, 0x7FFFFFFF), CP05, PF05)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF05, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF05, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF05,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF05, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR06)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST06)
+
+    
+    CreateDwordField(Arg0, 4, CP06)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST06,0x6),LEqual(ST06,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST06, 1))
+    {
+      And(CP06, 0xBFF, CP06)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF06, 0x7FFFFFFF), CP06, PF06)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF06, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF06, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF06,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF06, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR07)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST07)
+
+    
+    CreateDwordField(Arg0, 4, CP07)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST07,0x6),LEqual(ST07,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST07, 1))
+    {
+      And(CP07, 0xBFF, CP07)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF07, 0x7FFFFFFF), CP07, PF07)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF07, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF07, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF07,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF07, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR08)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST08)
+
+    
+    CreateDwordField(Arg0, 4, CP08)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST08,0x6),LEqual(ST08,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST08, 1))
+    {
+      And(CP08, 0xBFF, CP08)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF08, 0x7FFFFFFF), CP08, PF08)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF08, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF08, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF08,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF08, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR09)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST09)
+
+    
+    CreateDwordField(Arg0, 4, CP09)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST09,0x6),LEqual(ST09,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST09, 1))
+    {
+      And(CP09, 0xBFF, CP09)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF09, 0x7FFFFFFF), CP09, PF09)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF09, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF09, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF09,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF09, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR10)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST10)
+
+    
+    CreateDwordField(Arg0, 4, CP10)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST10,0x6),LEqual(ST10,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST10, 1))
+    {
+      And(ST10, 0xBFF, CP10)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF10, 0x7FFFFFFF), CP10, PF10)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF10, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF10, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF10,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF10, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR11)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST11)
+
+    
+    CreateDwordField(Arg0, 4, CP11)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST11,0x6),LEqual(ST11,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST11, 1))
+    {
+      And(ST11, 0xBFF, CP11)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF11, 0x7FFFFFFF), CP11, PF11)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF11, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF11, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF11,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF11, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR12)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST12)
+
+    
+    CreateDwordField(Arg0, 4, CP12)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST12,0x6),LEqual(ST12,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST12, 1))
+    {
+      And(ST12, 0xBFF, CP12)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF12, 0x7FFFFFFF), CP12, PF12)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF12, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF12, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF12,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF12, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR13)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST13)
+
+    
+    CreateDwordField(Arg0, 4, CP13)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST13,0x6),LEqual(ST13,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST13, 1))
+    {
+      And(ST13, 0xBFF, CP13)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF13, 0x7FFFFFFF), CP13, PF13)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF13, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF13, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF13,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF13, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR14)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST14)
+
+    
+    CreateDwordField(Arg0, 4, CP14)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST14,0x6),LEqual(ST14,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST14, 1))
+    {
+      And(ST14, 0xBFF, CP14)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF14, 0x7FFFFFFF), CP14, PF14)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF14, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF14, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF14,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF14, PF00)
+    Return()
+  }
+} 
+
+Scope(\_SB.PR15)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST15)
+
+    
+    CreateDwordField(Arg0, 4, CP15)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST15,0x6),LEqual(ST15,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST15, 1))
+    {
+      And(ST15, 0xBFF, CP15)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF15, 0x7FFFFFFF), CP15, PF15)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF15, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF15, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF15,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF15, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR16)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST16)
+
+    
+    CreateDwordField(Arg0, 4, CP16)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST16,0x6),LEqual(ST16,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST16, 1))
+    {
+      And(ST16, 0xBFF, CP16)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF15, 0x7FFFFFFF), CP16, PF16)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF16, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF16, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF16,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF16, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR17)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST17)
+
+    
+    CreateDwordField(Arg0, 4, CP17)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST17,0x6),LEqual(ST17,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST17, 1))
+    {
+      And(ST17, 0xBFF, CP17)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF17, 0x7FFFFFFF), CP17, PF17)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF17, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF17, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF17,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF17, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR18)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST18)
+
+    
+    CreateDwordField(Arg0, 4, CP18)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST18,0x6),LEqual(ST18,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST18, 1))
+    {
+      And(ST18, 0xBFF, CP18)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF18, 0x7FFFFFFF), CP18, PF18)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF18, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF18, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF18,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF18, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR19)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST19)
+
+    
+    CreateDwordField(Arg0, 4, CP19)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST19,0x6),LEqual(ST19,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST19, 1))
+    {
+      And(ST19, 0xBFF, CP19)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF19, 0x7FFFFFFF), CP19, PF19)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF19, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF19, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF19,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF19, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR20)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST20)
+
+    
+    CreateDwordField(Arg0, 4, CP20)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST20,0x6),LEqual(ST20,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST20, 1))
+    {
+      And(ST20, 0xBFF, CP20)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF20, 0x7FFFFFFF), CP20, PF20)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF20, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF20, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF20,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF20, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR21)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST21)
+
+    
+    CreateDwordField(Arg0, 4, CP21)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST21,0x6),LEqual(ST21,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST21, 1))
+    {
+      And(ST21, 0xBFF, CP21)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF21, 0x7FFFFFFF), CP21, PF21)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF21, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0021)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF21, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF21,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF21, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR22)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST22)
+
+    
+    CreateDwordField(Arg0, 4, CP22)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST22,0x6),LEqual(ST22,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST22, 1))
+    {
+      And(ST22, 0xBFF, CP22)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF22, 0x7FFFFFFF), CP22, PF22)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF22, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF22, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF22,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF22, PF00)
+    Return()
+  }
+} 
+Scope(\_SB.PR23)
+{
+  Method(_PDC,1)
+  {
+    
+    
+    
+    Store(\_SB.PR00.CPDC(Arg0), Local0)
+    GCAP(Local0)
+  }
+
+  Method(_OSC, 4)
+  {
+    
+    
+    
+    Store(\_SB.PR00.COSC(Arg0, Arg1, Arg2, Arg3), Local0)
+    GCAP(Local0)
+    Return (Local0)
+  }
+
+  Method(GCAP,1)
+  {
+    
+    CreateDWordField(Arg0, 0, ST23)
+
+    
+    CreateDwordField(Arg0, 4, CP23)
+
+    
+    
+    
+    
+    If(LOr(LEqual(ST23,0x6),LEqual(ST23,0xA)))
+    {
+      Return()
+    }
+
+    
+    
+    
+    
+    if (And(ST23, 1))
+    {
+      And(ST23, 0xBFF, CP23)
+      Return()
+    }
+
+    
+    
+    
+    
+    
+    
+    Or(And(PF23, 0x7FFFFFFF), CP23, PF23)
+    
+    
+    
+    
+    
+    
+    
+    
+    If(LEqual(And(PF23, 0x0009), 0x0009))
+    {
+      \_SB.PR01.APPT()
+    }
+    
+    
+    
+    if(And(\_SB.OSCP,0x0020)) {
+      \_SB.PR01.HWPT()
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    If(Lor(LEqual(And(PF23, 0x0009), 0x0009), And(\_SB.OSCP,0x0020)))
+    {
+      \_SB.PR01.APPS()
+    }
+    
+    
+    
+    
+    
+    
+    
+    If(And(PF23,0x0018))
+    {
+      \_SB.PR01.APCT()
+    }
+
+    Store (PF23, PF00)
+    Return()
+  }
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+} 
+

@@ -1,0 +1,60 @@
+TOKEN
+	Name  = "SetupModeItem_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable SetupModeItem_SUPPORT support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	TOKEN = "SwitchSetupItem_SUPPORT" "=" "1"
+End
+
+#Lenovo_eModule_Files_Override Start
+TOKEN
+    Name  = "DEFAULT_SETUP_MODE_POLICY"
+    Value  = "1"
+    Help  = "Default value of Setup policy setup control; 1 - Graphic, 0 - Text"
+    TokenType = Integer
+    TargetH = Yes
+End
+#Lenovo_eModule_Files_Override End
+
+PATH
+	Name  = "SetupModeItem_DIR"
+End
+
+ELINK
+    Name  = "$(SetupModeItem_DIR)/SetupModeItem.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+   	TOKEN = "SetupModeItem_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(SetupModeItem_DIR)/SetupModeItem.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+   	TOKEN = "SetupModeItem_SUPPORT" "=" "1"
+End
+
+ELINK
+	Name  = "$(SetupModeItem_DIR)/SetupModeItem.c"
+	Parent  = "SetupCallbackFiles"
+	InvokeOrder = AfterParent
+	TOKEN = "SetupModeItem_SUPPORT" "=" "1"
+#Lenovo_eModule_Files_Override Start
+	Disable = Yes
+#Lenovo_eModule_Files_Override End
+End
+
+ELINK
+    Name  = "ITEM_CALLBACK(MAIN_FORM_SET_CLASS,0,TSE_ESA_SWITCH_KEY,TseEsaSwitchCallback),"
+    Parent  = "SetupItemCallbacks"
+    InvokeOrder = AfterParent
+   	TOKEN = "SetupModeItem_SUPPORT" "=" "1"
+#Lenovo_eModule_Files_Override Start
+   	Disable = Yes
+#Lenovo_eModule_Files_Override End
+End
+

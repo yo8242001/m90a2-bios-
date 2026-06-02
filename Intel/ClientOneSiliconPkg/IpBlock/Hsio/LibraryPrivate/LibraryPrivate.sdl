@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "HSIO_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling HSIO LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "ChipsetInitLib"
+    File  = "ChipsetInitLib/ChipsetInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "ChipsetInitLib"
+    Instance  = "ClientOneSiliconPkg.ChipsetInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiHsioLib"
+    File  = "PeiHsioLib/PeiHsioLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHsioLib"
+    Instance  = "ClientOneSiliconPkg.PeiHsioLib"
+    ModuleTypes  = "PEIM"
+End
+

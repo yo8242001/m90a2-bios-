@@ -1,0 +1,105 @@
+ #***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+
+ [Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Ofbd
+  FILE_GUID                      = 57E56594-CE95-46ad-9531-3C49310CA7CE
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 2.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = AmiOFBDEntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../AmiModulePkg\BiosGuard\BiosGuardFlashInterface\BiosGuardOfbdHook/BiosGuardOfbdHook.c
+ ../AmiModulePkg\Ofbd\SecureFlash/SecureFlash.c
+ ../AmiModulePkg\Ofbd\Meud/Meud.c
+ ../AmiModulePkg\Ofbd\Meud/Platform/CspMeud.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OFBDInSmmFunctionInit/OFBDInSmmFunctionInit.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OFBDSMIHandlerPreEnd/OFBDSMIHandlerPre.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OFBDSMIHandlerPreEnd/OFBDSMIHandlerEnd.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\DefCfg/DefCfg.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\DefCfg/OAUpdateCfg.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\DefCfg/LogoHoleUpdateCfg.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\DefCfg/OemDataRegionCfg.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\DefCfg/MFGDoneRuntimeFlashforbidden.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemCmd/OemCmd.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemRomId/OemRomId.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemPwdCk/OemPwdCk.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemSetup/OemSetup.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemSetup/OFBDStoreRestoreSetup.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemOaHandle/OemOaHandle.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\BatteryCheck/BatteryCheck.c
+ ../LenovoModulePkg\Universal\ofbdWrapper\OemGetPattern/OemGetPattern.c
+  ../AmiModulePkg\Ofbd/Ofbd.c
+
+[Packages] 
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+ ClientOneSiliconPkg/SiPkg.dec
+ AmiCryptoPkg/AmiCryptoPkg.dec
+ MdeModulePkg/MdeModulePkg.dec
+ AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+ LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiLib
+  UefiDriverEntryPoint
+  AmiBufferValidationLib
+ DebugLib
+ AmiFlashLib
+ PciLib
+ PchInfoLib
+ AmiCryptLib
+ AfuCommunication
+ LenManufactureLib
+ LEMPostErrorLib
+ LEMPostFlagLib
+ LEMComputraceLib
+ LEMBoardIdsLib
+ FlashLib
+ LEMBSPLib
+ LEMNvramLib
+ OEMEMLib
+ SHA1Lib
+  
+[Guids]
+  gEfiCapsuleVendorGuid
+ gLenovoGlobalVariableGuid
+ gExBootManagerGuid
+ gLEMRomIdFFSGuid
+ gAmiSmbiosNvramGuid
+  
+[Protocols]
+  gEfiSmmVariableProtocolGuid
+ gEfiSmmBase2ProtocolGuid
+ gEfiSmmSwDispatch2ProtocolGuid
+ gSmramRomHoleK0ProtocolGuid
+ gEfiLEMPostFlagSmmProtocolGuid
+ gSmmLemRomLayoutProtocolGuid
+ gRomHoleReplacementSmmProtocolGuid
+  
+[Pcd]
+  gAmiModulePkgTokenSpaceGuid.AmiPcdSmmCommInterfaceProperties
+  
+[Depex]
+  gEfiSmmBase2ProtocolGuid AND
+gEfiSmmSwDispatch2ProtocolGuid
+
+
+

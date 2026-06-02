@@ -1,0 +1,47 @@
+TOKEN
+    Name  = "CpuPcieRp_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuPcieRp Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuPcieInitCommonLib"
+    File  = "PeiDxeSmmCpuPcieInitCommonLib/PeiDxeSmmCpuPcieInitCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuPcieInitCommonLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuPcieInitCommonLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuPcieRpLib"
+    File  = "PeiDxeSmmCpuPcieRpLib/PeiDxeSmmCpuPcieRpLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuPcieRpLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuPcieRpLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmItbtPcieRpLib"
+    File  = "PeiDxeSmmItbtPcieRpLib/PeiDxeSmmItbtPcieRpLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmItbtPcieRpLibNull"
+    File  = "PeiDxeSmmItbtPcieRpLibNull/PeiDxeSmmItbtPcieRpLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "ItbtPcieRpLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmItbtPcieRpLibNull"
+End
+

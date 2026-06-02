@@ -1,0 +1,50 @@
+TOKEN
+    Name = "FspGlobalDataInit_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable FspGlobalDataInit support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FspGlobalDataInitPei"
+    File  = "Pei/FspGlobalDataInitPei.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.MmPciCf8Lib"
+    Override  = "ClientOneSiliconPkg.FspGlobalDataInitPei" 
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    Override  = "ClientOneSiliconPkg.FspGlobalDataInitPei" 
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibSerialPort"
+    Override  = "ClientOneSiliconPkg.FspGlobalDataInitPei"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseDebugLibNull"
+    File  = "../../../MdePkg/Library/BaseDebugLibNull/BaseDebugLibNull.inf"
+    Package  = "MdePkg"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "MdePkg.BaseDebugLibNull"
+    Override  = "ClientOneSiliconPkg.FspGlobalDataInitPei"
+    Token = "DEBUG_MODE" "=" "0"
+End
+

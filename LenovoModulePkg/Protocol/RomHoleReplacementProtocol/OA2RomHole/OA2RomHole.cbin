@@ -1,0 +1,102 @@
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+
+//*****************************************************************************
+/** @file 
+    This file contains the OA2 Data Structure definition.  This structure
+    is filled out a build time token definitions that give information about the current 
+    BIOS code.
+*/
+
+// Module specific Includes
+#include <Token.h>
+#include <AmiLib.h>
+#include <OA2RomHoleData.h>
+
+
+/// This data structure is completed at build time and stored in a binary file in the ROM image.
+LE_SLP20_ROMHOLE_DATA_P2  OA2RomHoleDataP2 = {
+    {
+        0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+    },                                          //UINT8   Reserve0[10];
+    SW_SMI_IO_ADDRESS,                          //UINT16  SMI_Port
+    {
+        0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,
+        0x00,0x00,0x00,0x00
+    },                                          //UINT8   Reserve1[14];
+    {
+        0x01,0x02,0x03,0x04,0x05,0x06,0x07,0x08
+    },                                          //UINT8   Random_Number[RANDOM_NUMBER_LEN]; //if not define, 0x00 as default
+    {
+        0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+    },                                          //UINT8   Reserve2[8];
+    0x00,                                       //UINT8   MFG_Done_Old;
+    0x00,                                       //UINT8   Language;
+    (UINT32)(0                                           //SYSTEM_MANUFACTURER_SETTING  SysManuSettingWord;
+#if (defined SysManuSetting_TPM_type) && (SysManuSetting_TPM_type == 1)
+    | BIT0
+#endif
+#if (defined SysManuSetting_Dual_Mode_Selection) && (SysManuSetting_Dual_Mode_Selection == 1)
+    | BIT1
+#endif
+#if (defined SysManuSetting_TPM_Permanently_Disable) && (SysManuSetting_TPM_Permanently_Disable == 1)
+    | BIT2
+#endif
+#if (defined SysManuSetting_MFGDone) && (SysManuSetting_MFGDone == 1)
+    | BIT5
+#endif
+#if (defined SysManuSetting_LockMTSN) && (SysManuSetting_LockMTSN == 1)
+    | BIT11
+#endif
+#if (defined SysManuSetting_Brand_Type) && (SysManuSetting_Brand_Type == 1)
+    | BIT13
+#endif
+#if (defined SysManuSetting_Disketteless_support) && (SysManuSetting_Disketteless_support == 1)
+    | BIT14
+#endif
+#if (defined SysManuSetting_EDUcation_Mode) && (SysManuSetting_EDUcation_Mode == 1)
+    | BIT15
+#endif
+    ),
+    {
+        0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+    },                                          //UINT8   Reserve3[10];
+    {
+        0x00,0x00,0x00,0x00,0x00
+    },                                          //UINT8   Reserve4[5];
+    0xFFFFFFFF,                                 //UINT32  HoleStart;
+    SLP20_ROMHOLE_SIZE,                         //UINT16  HoleSize;
+    0x10,                                       //UINT8   HeaderSize;
+    0x244C5348,                                 //UINT32  Signature;    "$LSH"
+    {
+        0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+    },                                          //UINT8   MTM_String[8];
+    {
+        0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
+    }                                          //UINT8   SN_String[8];
+};
+
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2016, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

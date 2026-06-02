@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "ITbtInit_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable ITbtInit support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "ITbtDxe"
+    File  = "Dxe/ITbtDxe.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes  ="DXE_DRIVER"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+    Token = "Integrated_TBT_SUPPORT" "=" "1"
+End
+

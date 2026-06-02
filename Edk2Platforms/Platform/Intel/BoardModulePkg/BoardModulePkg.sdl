@@ -1,0 +1,23 @@
+TOKEN
+    Name  = "BoardModulePkg_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable BoardModulePkg support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "FirmwareBootMediaInfoPei"
+    File  = "FirmwareBootMediaInfo/FirmwareBootMediaInfoPei.inf"
+    Package  = "BoardModulePkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "FirmwareBootMediaInfoPei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "BoardModulePkg.FirmwareBootMediaInfoPei"
+    Index  = "1"
+End

@@ -1,0 +1,44 @@
+TOKEN
+    Name  = "Cnvi_LibraryPrivate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Cnvi Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "PeiCnviLibVer2"
+    File  = "PeiCnviLib/PeiCnviLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiCnviLib"
+    Instance  = "ClientOneSiliconPkg.PeiCnviLibVer2"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiCnviLibNull"
+    File  = "PeiCnviLibNull/PeiCnviLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiCnviPolicyLib"
+    File  = "PeiCnviPolicyLib/PeiCnviPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiCnviPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiCnviPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiCnviPolicyLibNull"
+    File  = "PeiCnviPolicyLibNull/PeiCnviPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End

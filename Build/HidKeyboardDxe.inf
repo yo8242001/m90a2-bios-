@@ -1,0 +1,59 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = HidKeyboardDxe
+  FILE_GUID                      = 043a3340-7cd0-4338-b7fe-7a6aeb790a28
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeAmiKeyboard
+
+[Sources]
+ ../AmiHidPkg/Drivers/HidKeyboardDxe/ComponentName.c
+ ../AmiHidPkg/Drivers/HidKeyboardDxe/HidKeyboardDxe.c
+ ../AmiHidPkg/Drivers/HidKeyboardDxe/HidKeyboardDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiHidPkg/AmiHidPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiLib
+  DebugLib
+  BaseHidParseReportLib
+  MemoryAllocationLib
+  BaseLib
+
+[Guids]
+
+
+[Protocols]
+  gAmiHidIoProtocolGuid
+  gAmiHidDeviceProtocolGuid
+  gEfiSimpleTextInProtocolGuid
+  gEfiSimpleTextInputExProtocolGuid
+  gAmiEfiKeycodeProtocolGuid
+
+
+[Depex]
+  TRUE
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2019, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

@@ -1,0 +1,14 @@
+!if $(Tpm12_Provision_Support) == 1
+FILE FREEFORM = 67ef90c3-9815-454e-bffa-701072b9ba04 {
+  SECTION $(COMPRESSION_SECTION) {
+      SECTION RAW = $(Tpm12ProvisionTable)
+  }
+}
+!endif
+!if $(Tpm20_Provision_Support) == 1
+FILE FREEFORM = 7dbac6b6-4b71-4953-90bf-392181c1a95c {
+  SECTION $(COMPRESSION_SECTION) {
+      SECTION RAW = $(Tpm20ProvisionTable)
+  }
+}
+!endif

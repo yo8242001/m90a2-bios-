@@ -1,0 +1,57 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+#{76D1059D-2E22-40ef-A31F-C49DBBC0DBCE}
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SetupCheckSumPei
+  FILE_GUID                      = 76D1059D-2E22-40ef-A31F-C49DBBC0DBCE
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = CalSetupCheckSumPeiEntry
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+  
+[Sources]
+  SetupCheckSumPei.c
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  LenovoPkg/LenovoPkg.dec
+  
+[LibraryClasses]
+  AmiPeiLib
+  PeimEntryPoint
+  OEMEMLib
+
+[Ppis]
+  gEfiPeiReadOnlyVariablePpiGuid
+  gEfiLemPostFlagPpiGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+
+[Depex]
+  gEfiPeiReadOnlyVariablePpiGuid AND
+  gEfiLemPostFlagPpiGuid
+  
+  
+  

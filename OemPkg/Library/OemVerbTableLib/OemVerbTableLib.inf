@@ -1,0 +1,40 @@
+ 
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = OemVerbTableLib
+  FILE_GUID                      = F4493D0A-FDCB-4e25-9F11-6416B1514F0E
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiOemVerbTableLibSample|PEIM
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64
+#
+# 
+#
+
+[Sources]
+  OemVerbTableLib.c
+  OemVerbTableLib.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  ClientSiliconPkg/ClientSiliconPkg.dec
+  
+[Guids]
+
+
+[LibraryClasses]  
+  DebugLib
+  AmiCspLib
+  AmiPeiLib
+
+[Pcd]
+
+

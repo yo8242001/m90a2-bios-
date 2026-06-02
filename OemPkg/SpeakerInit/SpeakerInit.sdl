@@ -1,0 +1,15 @@
+TOKEN
+	Name  = "SpeakerInit_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable SpeakerInit support in Project"
+	TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+	Name  = "SpeakerInit"
+	File  = "SpeakerInit.inf"
+	Package  = "AmiModulePkg"
+	ModuleTypes  = "PEIM"
+	Token = "SpeakerInit_SUPPORT" "=" "1"
+End

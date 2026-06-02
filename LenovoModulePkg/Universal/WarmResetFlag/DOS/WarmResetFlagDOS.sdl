@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "WARM_RESET_FALG_DOS_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable WarmResetFlag on DOS support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "WARM_RESET_FALG_DOS_DIR"
+End
+
+ELINK
+    Name  = "WarmResetINT09"
+    Parent  = "CsmOemInterrupts"
+    ProcID  = 09h
+    SrcFile  = "$(WARM_RESET_FALG_DOS_DIR)\WarmResetFlagDOS.csm16"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WARM_RESET_FALG_DOS_DIR)\WarmResetFlagDOS.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+End

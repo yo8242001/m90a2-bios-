@@ -1,0 +1,144 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Main_SystemTimeDate.sd 2015/11/02 15:50:11  $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Main_SystemTimeDate.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Main_SystemTimeDate.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+
+//**********************************************************************
+//                              MAIN
+//**********************************************************************
+#ifdef MAIN_FORM_SET
+
+#ifdef FORM_SET_FORM
+
+    form formid = AUTO_ID(SYSTEM_DATE_TIME_FORM_ID),    //System Time & Date
+        title     = STRING_TOKEN(STR_SYSTEM_DATE_AND_TIME);
+
+        grayoutif NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+            grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+                time
+                    hour varid  = Time.Hours ,
+                        prompt  = STRING_TOKEN(STR_TIME) ,
+                        help    = STRING_TOKEN(STR_TIME_HELP) ,
+                        minimum = 0 ,
+                        maximum = 23 ,
+                        step    = 1 , default = 0 ,
+                    minute varid = Time.Minutes ,
+                        prompt  = STRING_TOKEN(STR_TIME) ,
+                        help    = STRING_TOKEN(STR_TIME_HELP) ,
+                        minimum = 0 ,
+                        maximum = 59 ,
+                        step    = 1 ,
+                        default = 0 ,
+                    second varid = Time.Seconds ,
+                        prompt  = STRING_TOKEN(STR_TIME) ,
+                        help    = STRING_TOKEN(STR_TIME_HELP) ,
+                        minimum = 0 ,
+                        maximum = 59 ,
+                        step    = 1 ,
+                        default = 0 ,
+                endtime ;
+
+                date 
+                    year varid  = Date.Year ,
+                        prompt  = STRING_TOKEN(STR_DATE) ,
+                        help    = STRING_TOKEN(STR_DATE_HELP) ,
+                        minimum = 1999 ,
+                        maximum = 2099 ,
+                        step    = 1 ,
+                        default = 2004 ,
+                    month varid = Date.Month ,
+                        prompt  = STRING_TOKEN(STR_DATE) ,
+                        help    = STRING_TOKEN(STR_DATE_HELP) ,
+                        minimum = 1 ,
+                        maximum = 12 ,
+                        step    = 1 ,
+                        default = 1 ,
+                    day varid   = Date.Day ,
+                        prompt  = STRING_TOKEN(STR_DATE) ,
+                        help    = STRING_TOKEN(STR_DATE_HELP) ,
+                        minimum = 1 ,
+                        maximum = 31 ,
+                        step    = 1 ,
+                        default = 1 ,
+                enddate ;
+            endif ;
+        endif ;
+    endform ;
+        
+#endif  //#ifdef FORM_SET_FORM
+
+#endif  //#ifdef MAIN_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

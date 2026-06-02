@@ -1,0 +1,191 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+
+TOKEN
+    Name  = "LastSDL_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OEM Project support"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+MODULE
+	File  = "LastSDL.mak"
+	Help  = "Includes LastSDL.mak to Project"
+End
+
+PATH
+    Name  = "LastSDL_DIR"
+    Path  = "LastSDL"
+End
+
+#======================================================
+
+
+TOKEN
+    Name  = "AMI_FSP_BIN_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to build FSP source."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "OemPkg_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OEM Project support"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+TOKEN
+    Name      = "WIFI_SUPPORT"
+    Value     = "0"
+    Help      = "Main switch to enable Wifi support in Project"
+    TokenType = Boolean
+    TargetH   = Yes
+    TargetMAK = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "IT8638_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable IT8738 support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "RsdpPlus_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable RsdpPlus support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "PdrRecovery_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable PdrRecovery support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LnvPdr_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable LnvPdr support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SoftKbd_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable SoftKeyboard support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "KeyboardLayouts_SUPPORT"
+    Value = "0"
+    Help  = "Main switch to enable KeyboardLayouts support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OemCloudBootMenu_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling OemCloudBootMenu support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SceBootOrderSaveRestore_Support"
+    Value  = "0"
+    Help  = "Main switch to enable SceBootOrderSaveRestore support in Project"
+    TokenType = Boolean
+    TargetH  = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "CertificateStorage_Support"
+    Value  = "0"
+    Help  = "Main switch to enable CertificateStorage support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "AmiAfuProtocol_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AMIAFUProtocol support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "OdometerMetrics_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable OdometerMetrics support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+##EIP N\A FSP build error fix >>++
+TOKEN
+    Name  = "WIFI_BIN_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable Wifi support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "EcRegionAccessSupport"
+    Value  = "0"
+    Help  = "Main switch to enable EcRegionAccess support in Project"
+    TokenType = Boolean
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"
+End
+##EIP N\A FSP build error fix <<++

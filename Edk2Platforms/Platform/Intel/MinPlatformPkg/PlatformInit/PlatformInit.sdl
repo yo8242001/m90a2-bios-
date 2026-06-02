@@ -1,0 +1,80 @@
+TOKEN
+    Name  = "MinPlatformPkg_PlatformInit_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MinPlatformPkg PlatformInit support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PlatformInitPostMem"
+    File  = "PlatformInitPei/PlatformInitPostMem.inf"
+    Package  = "MinPlatformPkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class = "BaseCryptLib"
+    Instance = "CryptoPkg.PeiCryptLib"
+    ModuleTypes = "PEIM"
+    Override = "MinPlatformPkg.PlatformInitPostMem"
+End
+
+INFComponent
+    Name  = "PlatformInitPreMem"
+    File  = "PlatformInitPei/PlatformInitPreMem.inf"
+    Package  = "MinPlatformPkg"
+    ModuleTypes  = "PEIM"
+End
+
+LibraryMapping
+    Class = "BaseCryptLib"
+    Instance = "CryptoPkg.PeiCryptLib"
+    ModuleTypes = "PEIM"
+    Override = "MinPlatformPkg.PlatformInitPreMem"
+End
+
+INFComponent
+    Name  = "PlatformInitDxe"
+    File  = "PlatformInitDxe/PlatformInitDxe.inf"
+    Package  = "MinPlatformPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "SiliconPolicyDxe"
+    File  = "SiliconPolicyDxe/SiliconPolicyDxe.inf"
+    Package  = "MinPlatformPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+FFS_FILE
+    Name  = "PlatformInitPreMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "MinPlatformPkg.PlatformInitPreMem"
+    Index  = "2"
+End
+
+FFS_FILE
+    Name  = "PlatformInitPostMem"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "MinPlatformPkg.PlatformInitPostMem"
+End
+
+PcdMapping
+    Name  = "PcdFlashAreaBaseAddress"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_ADDRESS)"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdFlashAreaSize"
+    GuidSpace  = "gMinPlatformPkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Uint32"
+    Value  = "$(FLASH_SIZE)"
+    TargetDSC = Yes
+End

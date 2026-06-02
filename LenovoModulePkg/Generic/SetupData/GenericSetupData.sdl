@@ -1,0 +1,88 @@
+TOKEN
+	Name  = "GENERIC_SETUP_DATA_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes	
+	Master = Yes
+	Help  = "Main switch to enable GenericSetupData support in Project"
+End
+
+PATH
+	Name  = "GENERIC_SETUP_DATA_PATH"
+	Help  = "Lenovo generic setup DATA"
+End
+
+TOKEN
+	Name  = "FIXED_SETUP_DATA_SUPPORT"
+	Value  = "0"
+    Help  = "Enable it if the project enter ship support(SIT Exit)"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+TOKEN
+    Name  = "FIXED_SETUP_DATA_SUPPORT"
+    Value  = "1"
+    Help  = "Enable it if the project enter ship support(SIT Exit)"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SHIP_SUPPORT" "=" "1"
+End
+
+TOKEN
+	Name  = "OEM_RESERVED_DATA_SIZE"
+	Value  = "20"
+	Help  = "Pad OEM reserved data in the end of SETUP_DATA structure, number should be less than 1000"
+	TokenType = Integer
+	TargetMAK = Yes
+	Range  = "0-999"
+End
+
+TOKEN
+	Name  = "ONLY_COMPARE_OLD_SETUP"
+	Value  = "0"
+	Help  = "Switch to determine if only compare old setup data size"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "KS_SETUP_DATA_FILE"
+	Value  = "$(GENERIC_SETUP_DATA_PATH)\SETUP_DATA.h"
+	Help  = "The OemSetupData header file. Use it to compare with different version Bios before release"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "LAST_OEM_SETUP_DATA_FILE"
+	Value  = "$(GENERIC_SETUP_DATA_PATH)\LAST_SETUP_DATA.h"
+	Help  = "The OemSetupData header file. Use it to compare with different version Bios before release"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+TOKEN
+	Name  = "LAST_NVRAM_BIN_FILE"
+	Value  = "$(GENERIC_SETUP_DATA_PATH)\LAST_NVRAM.BIN"
+	Help  = "The OemSetupData header file. Use it to compare with different version Bios before release"
+	TokenType = File
+	TargetMAK = Yes
+End
+
+MODULE
+	Help  = "Includes GenericSetupData.mak to Project"
+	File  = "GenericSetupData.mak"
+End
+
+ELINK
+	Name  = "$(GENERIC_SETUP_DATA_PATH)\ReservedSetupData.sd"
+	Parent  = "SETUP_DEFINITIONS"
+	Priority  = -1000
+	Help  = "Let this file priority lowest"
+	InvokeOrder = AfterParent
+End

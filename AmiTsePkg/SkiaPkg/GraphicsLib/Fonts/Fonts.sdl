@@ -1,0 +1,44 @@
+TOKEN
+	Name  = "Font_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Help  = "Switch for Enabling multiple font support in the project"
+	TokenType = Boolean
+	Master = Yes
+	Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+PATH
+	Name  = "GLOS_APP_FONTS_DIR"
+End
+
+ELINK
+	Name  = "FONT_LIST"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "FONT_LIST_ORDER"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "FONT_LIST_NAME"
+	InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "{{0},  (CHAR8*)STRINGIZE(0)},"       
+	Parent  = "FONT_LIST"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+	Name  = "OPTIMIZED_FONT_SUPPORT"
+	Value  = "1"
+	Help  = "Include the pre existing packs from metro into build"
+	TokenType = Boolean
+	TargetMAK = Yes
+	TargetH = Yes
+End

@@ -1,0 +1,90 @@
+TOKEN
+    Name  = "BINARIES_NIFTYROCK_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Binaries NiftyRock support in Project"
+    TokenType = Boolean
+    Master = Yes
+    Token = "PlatSamplePkg_NiftyRock_SUPPORT" "=" "1"
+End
+
+PATH
+    Name  = "BINARIES_NIFTYROCK_FILE_PATH"
+End
+
+TOKEN
+    Name  = "Ppam11BinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Release/Ppam11.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "Ppam11ManifestBinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Release/Ppam11Manifest.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "SpsBinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Release/Sps.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "SpsSmmEntryPointBinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Release/SpsSmmEntryPoint.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+TOKEN
+    Name  = "Ppam11BinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Debug/Ppam11.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "Ppam11ManifestBinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Debug/Ppam11Manifest.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "SpsBinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Debug/Sps.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+TOKEN
+    Name  = "SpsSmmEntryPointBinFile"
+    Value  = "$(BINARIES_NIFTYROCK_FILE_PATH)/Debug/SpsSmmEntryPoint.bin"
+    TokenType = File
+    TargetFDF = Yes
+    TargetMAK = Yes
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+FFS_FILE
+    Name  = "NiftyRockFdfFileStatement"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_NIFTYROCK_FILE_PATH)/NiftyRockFdfFileStatement.txt"
+End

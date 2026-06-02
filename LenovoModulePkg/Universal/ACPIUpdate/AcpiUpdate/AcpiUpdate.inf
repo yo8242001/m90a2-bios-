@@ -1,0 +1,43 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2010, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+    INF_VERSION     =  0x00010005
+    BASE_NAME       =  AcpiUpdate
+    FILE_GUID       =  6f902a6d-97f1-42dd-a717-8add6170c365
+    MODULE_TYPE     =  DXE_DRIVER
+    VERSION_STRING  =  1.0
+    ENTRY_POINT     =  SleepStateEntryPoint
+[Sources]
+    SleepState.c
+    
+[LibraryClasses]
+    UefiDriverEntryPoint
+    UefiBootServicesTableLib
+    UefiRuntimeServicesTableLib
+    AmiDxeLib
+    
+[Packages]
+    AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+    MdePkg\MdePkg.dec
+    LenovoPkg\LenovoPkg.dec
+    
+[Guids]
+    gLenovoGlobalVariableGuid
+    
+[Protocols]
+
+[Depex]
+  gEfiAcpiSupportGuid
+

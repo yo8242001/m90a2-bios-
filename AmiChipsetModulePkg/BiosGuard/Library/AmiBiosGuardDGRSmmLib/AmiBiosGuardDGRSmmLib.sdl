@@ -1,0 +1,23 @@
+TOKEN
+    Name = "AmiBiosGuardDGRSmmLib_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable AmiBiosGuardDGRSmmLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "PlatSamplePkg_NiftyRock_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "AmiBiosGuardDGRSmmLib"
+    File  = "AmiBiosGuardDGRSmmLib.inf"
+    Package  = "AmiChipsetModulePkg"
+End
+
+LibraryMapping
+    Class = "NULL"
+    Instance = "AmiChipsetModulePkg.AmiBiosGuardDGRSmmLib"
+    ModuleTypes = "DXE_SMMI_DRIVER"
+    Override = "UefiCpuPkg.PiSmmCpuDxeSmm"
+End

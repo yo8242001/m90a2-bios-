@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "PlatSamplePkg_Txt_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Platform Txt Library support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "TpmPlatformHierarchyLib"
+    File  = "TpmPlatformHierarchyLib/TpmPlatformHierarchyLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "TpmPlatformHierarchyLib"
+    Instance  = "RocketLakePlatSamplePkg.TpmPlatformHierarchyLib"
+    ModuleTypes  = "DXE_DRIVER"
+End

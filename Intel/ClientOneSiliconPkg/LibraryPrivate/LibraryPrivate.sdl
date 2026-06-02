@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "Common_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Common LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeSiFviInitLib"
+    File  = "DxeSiFviInitLib/DxeSiFviInitLib.inf"
+    Package  = "ClientOneSiliconPkg"  
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SiFviInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeSiFviInitLib"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiSiPolicyOverrideLib"
+    File  = "PeiPolicyOverrideLib/PeiSiPolicyOverrideLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiPolicyOverrideLib"
+    Instance  = "ClientOneSiliconPkg.PeiSiPolicyOverrideLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiSiFviInitLib"
+    File  = "PeiSiFviInitLib/PeiSiFviInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SiFviInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiSiFviInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiSiSsidLib"
+    File  = "PeiSiSsidLib/PeiSiSsidLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSiSsidLib"
+    Instance  = "ClientOneSiliconPkg.PeiSiSsidLib"
+    ModuleTypes  = "PEIM"
+End

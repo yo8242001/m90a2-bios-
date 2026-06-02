@@ -1,0 +1,87 @@
+TOKEN
+    Name  = "ASSETID_ON_RECOVERY_MODE_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AssetIDOnRecoveryMode support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "ASSETID_ON_RECOVERY_MODE_DIR"
+End
+
+ELINK
+    Name  = "$(ASSETID_ON_RECOVERY_MODE_DIR)\AssetIDOnRecoveryMode.ssp"
+    Parent  = "ADDON_SSP_FILES"
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+    Token = "ASSETID_SUPPORT" "=" "1" 
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "ASSETID_ON_RECOVERY_FLAG_REG"
+    Value  = "0x52"
+    Help  = "AssetID flag on recovery mode CMOS REG"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "ASSETID_ON_RECOVERY_FLAG_VALUE"
+    Value  = "0xAD"
+    Help  = "AssetID flag value on recovery mode CMOS REG"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+    Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+End
+ 
+ELINK
+    Name  = '{L\"LenovoAssetIDBloc6\", {0x9282df0a, 0xc050, 0x42be, 0x86, 0xec, 0xf4, 0x89, 0x87, 0x76, 0xb8, 0x21},FALSE, NULL},'
+    Parent  = "SMIFlashSaveVarsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7" 
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+ELINK
+    Name  = '{L\"LenovoRecoveryFlag\", {0x724c78e6, 0xca69, 0x46cc, 0xaf, 0x1b, 0x43, 0xc6, 0x3f, 0xa4, 0xb0, 0x41}, FALSE, NULL},'
+    Parent  = "SMIFlashSaveVarsList"
+    InvokeOrder = AfterParent
+    Token = "NVRAM_VERSION" "<" "7" 
+    Token = "SMI_FLASH_INTERFACE_VERSION" "<" "14"
+End
+
+ELINK
+    Name  = '{L"LenovoAssetIDBloc6", {0x9282df0a, 0xc050, 0x42be, 0x86, 0xec, 0xf4, 0x89, 0x87, 0x76, 0xb8, 0x21}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = '{L"LenovoRecoveryFlag", {0x724c78e6, 0xca69, 0x46cc, 0xaf, 0x1b, 0x43, 0xc6, 0x3f, 0xa4, 0xb0, 0x41}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "AssetIDOnRecoveryModePei"
+    File  = "AssetIDOnRecoveryModePei.inf"
+    ModuleTypes  = "PEIM"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "AssetIDOnRecoveryModeDxe"
+    File  = "AssetIDOnRecoveryModeDxe.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+FFS_FILE
+    Name  = "AssetIDOnRecoveryModePei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "LenovoModulePkg.AssetIDOnRecoveryModePei"
+    Apriori_Index  = "0"
+End

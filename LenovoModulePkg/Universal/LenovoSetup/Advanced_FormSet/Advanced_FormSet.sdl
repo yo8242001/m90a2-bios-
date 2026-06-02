@@ -1,0 +1,33 @@
+PATH
+    Name  = "Lenovo_Advanced_DIR"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_DUST_FILTER"
+    Value  = "0"
+    Help  = "default value of Dust Shield Alert"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disable, 1 - Enable"
+End
+
+TOKEN
+    Name  = "LEM_SETUP_DEFAULT_HDD_PRE_DELAY"
+    Value  = "0"
+    Help  = "default value of Hard Disk Pre-delay"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0 - Disable, 3 - 3s, 6 - 6s, 9 - 9s, 12 - 12s, 15 - 15s, 21 - 21s, 30 - 30s"
+End
+
+ELINK
+    Name  = "$(Lenovo_Advanced_DIR)/Advanced_FormSet.sd"
+    Parent  = "SETUP_DEFINITIONS"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(Lenovo_Advanced_DIR)/Advanced_FormSet.uni"
+    Parent  = "SetupStringFiles"
+    InvokeOrder = AfterParent
+End

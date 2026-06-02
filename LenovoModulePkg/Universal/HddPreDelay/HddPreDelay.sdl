@@ -1,0 +1,33 @@
+TOKEN
+	Name  = "HddPreDelay_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable HddPreDelay support in Project"
+End
+
+PATH
+    Name  = "HDD_PRE_DELAY_DIR"
+End
+
+ELINK
+    Name  = "HddPreDelayFunction,"
+    Parent  = "InstallConInStartedProtocol,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "HddPreDelay"
+    File  = "HddPreDelay.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.HddPreDelay"
+    Override  = "AmiModulePkg.Bds"
+End

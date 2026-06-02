@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "HostBridge_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling HostBridge LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiHostBridgeInitLib"
+    File  = "PeiHostBridgeInitLib/PeiHostBridgeInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHostBridgeInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiHostBridgeInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiHostBridgePolicyLib"
+    File  = "PeiHostBridgePolicyLib/PeiHostBridgePolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiHostBridgePolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiHostBridgePolicyLib"
+    ModuleTypes  = "PEIM"
+End
+

@@ -1,0 +1,80 @@
+TOKEN
+    Name  = "HybridGraphics_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling HybridGraphics LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeHybridGraphicsInitLib"
+    File  = "DxeHybridGraphicsInitLib/DxeHybridGraphicsInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+#INFComponent
+#    Name  = "DxeHybridGraphicsInitLibNull"
+#    File  = "DxeHybridGraphicsInitLibNull/DxeHybridGraphicsInitLibNull.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+LibraryMapping
+    Class  = "DxeHybridGraphicsInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeHybridGraphicsInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+# LibraryMapping
+#     Class  = "DxeHybridGraphicsInitLib"
+#     Instance  = "ClientOneSiliconPkg.DxeHybridGraphicsInitLibNull"
+#     ModuleTypes  = "DXE_DRIVER"
+#     Token = "TPV_SUPPORT" "=" "0"
+# End
+
+INFComponent
+    Name  = "PeiHybridGraphicsInitLib"
+    File  = "PeiHybridGraphicsInitLib/PeiHybridGraphicsInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+#INFComponent
+#    Name  = "PeiHybridGraphicsInitLibNull"
+#    File  = "PeiHybridGraphicsInitLibNull/PeiHybridGraphicsInitLibNull.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+LibraryMapping
+    Class  = "PeiHybridGraphicsInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiHybridGraphicsInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+#LibraryMapping
+#    Class  = "PeiHybridGraphicsInitLib"
+#    Instance  = "ClientOneSiliconPkg.PeiHybridGraphicsInitLibNull"
+#    ModuleTypes  = "PEIM"
+#End
+
+INFComponent
+    Name  = "PeiHybridGraphicsPolicyLib"
+    File  = "PeiHybridGraphicsPolicyLib/PeiHybridGraphicsPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+#INFComponent
+#    Name  = "PeiHybridGraphicsPolicyLibNull"
+#    File  = "PeiHybridGraphicsPolicyLibNull/PeiHybridGraphicsPolicyLibNull.inf"
+#    Package  = "ClientOneSiliconPkg"
+#End
+
+LibraryMapping
+    Class  = "PeiHybridGraphicsPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiHybridGraphicsPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+#LibraryMapping
+#    Class  = "PeiHybridGraphicsPolicyLib"
+#    Instance  = "ClientOneSiliconPkg.PeiHybridGraphicsPolicyLibNull"
+#    ModuleTypes  = "PEIM"
+#End

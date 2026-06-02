@@ -1,0 +1,86 @@
+TOKEN
+	Name  = "OemThermalPolicy_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemThermalPolicy support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "OemThermalPolicy"
+    File  = "OemThermalPolicy.inf"
+    Package  = "OemPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+TOKEN
+    Name  = "BIOS_DATA_VAULT_FILE"
+    Value  = 'Include("..\..\..\..\..\OemPkg\OemThermalPolicy\20201113_gddv.asl")'
+    Help  = "The ASL file which contains the data vault of Method GDDV."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "BiosDataVaultFile"
+    Path  = "Build"
+    File  = "BiosDataVaultFile.asl"
+    Template  = "BiosDataVaultFile.txt"
+End
+
+#EIP578713 >>>
+##EIP607958 [USI][Lenovo-AIO][M90a-2] DIS/UMA import the same DTT setting >>*
+TOKEN
+    Name  = "BIOS_DATA_VAULT_FILE_UMA"
+    Value  = 'Include("..\..\..\..\..\OemPkg\OemThermalPolicy\20210323_gddv_dis.asl")'
+    Help  = "The ASL file which contains the data vault of Method GDDV."
+    TokenType = Expression
+    TargetH = Yes
+End
+##EIP607958 [USI][Lenovo-AIO][M90a-2] DIS/UMA import the same DTT setting <<*
+
+OUTPUTREGISTER
+    Name  = "BiosDataVaultFileUma"
+    Path  = "Build"
+    File  = "BiosDataVaultFileUma.asl"
+    Template  = "BiosDataVaultFileUma.txt"
+End
+
+#EIP602431 >>>
+#EIP583148 >>>
+TOKEN
+    Name  = "BIOS_DATA_VAULT_FILE_DIS"
+    Value  = 'Include("..\..\..\..\..\OemPkg\OemThermalPolicy\20210323_gddv_dis.asl")'
+    Help  = "The ASL file which contains the data vault of Method GDDV."
+    TokenType = Expression
+    TargetH = Yes
+End
+#EIP583148 <<<
+#EIP602431 <<<
+
+OUTPUTREGISTER
+    Name  = "BiosDataVaultFileDis"
+    Path  = "Build"
+    File  = "BiosDataVaultFileDis.asl"
+    Template  = "BiosDataVaultFileDis.txt"
+End
+#EIP578713 <<<#EIP698784 [USI][Lenovo-AIO][M90a-2] Update DPTF table only for M838z2 >>>
+TOKEN
+    Name  = "BIOS_DATA_VAULT_FILE_M838Z2_CML"
+    Value  = 'Include("..\..\..\..\..\OemPkg\OemThermalPolicy\20220803-Agddv.asl")'
+    Help  = "The ASL file which contains the data vault of Method GDDV."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+OUTPUTREGISTER
+    Name  = "BiosDataVaultFileM838z2Cml"
+    Path  = "Build"
+    File  = "BiosDataVaultFileM838z2Cml.asl"
+    Template  = "BiosDataVaultFileM838z2Cml.txt"
+End
+#EIP698784 [USI][Lenovo-AIO][M90a-2] Update DPTF table only for M838z2 <<<

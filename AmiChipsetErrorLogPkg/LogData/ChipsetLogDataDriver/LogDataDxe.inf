@@ -1,0 +1,42 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LogDataDxe
+  FILE_GUID                      = 2AB4A35F-C2AF-ABCD-A22B-4AD3C58B7960
+  MODULE_TYPE                    = DXE_RUNTIME_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = LogDataInstall
+
+[Sources]
+  LogDataDxe.c
+  LogDataDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetErrorLogPkg/AmiChipsetErrorLogPkg.dec
+  
+[LibraryClasses]
+  UefiDriverEntryPoint
+  UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  MemoryAllocationLib
+  BaseMemoryLib
+  DebugLib
+  UefiLib
+  BaseLib
+  HobLib
+
+[Protocols]
+  gAmiChipsetErrorReportProtocolGuid
+  gAmiDxeChipsetErrorStoreProtocolGuid
+  gEfiGenericElogProtocolGuid
+  
+[Guids]
+  gAmiChipsetErrorLogHobGuid
+  gAmiSmmChipsetErrorStoreGuid
+  
+[Depex]
+  gEfiRedirElogProtocolGuid

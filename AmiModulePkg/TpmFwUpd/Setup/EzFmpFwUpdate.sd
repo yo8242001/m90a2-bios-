@@ -1,0 +1,114 @@
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************
+
+#include <Token.h>
+#define EZ_FMP_FW_UPDATE_SD_COMPILER_ONLY
+#include <EzFmpUpdElinks.h>
+#undef EZ_FMP_FW_UPDATE_SD_COMPILER_ONLY
+
+#ifdef SETUP_DATA_DEFINITION
+// Put Setup Declare Variable
+    UINT8   EzFmpUpdDevType;
+#endif
+
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+ 
+#define EZFMPOPT_ONEOF_DEV_SELECT_TYPE\
+    oneof varid = SETUP_DATA.EzFmpUpdDevType,\
+        prompt = STRING_TOKEN(STR_EZFMPOPT_DEV_TYPE_BANNER ),\
+        help = STRING_TOKEN(STR_EZFMPOPT_DEV_TYPE_BANNER_HELP),\
+        default = DEFAULT_EZFMPOPT_DEV_SELECT_TYPE,\
+        option text = STRING_TOKEN(STR_EZFMPOPT_DEV_TYPE_NONE), value = 0, flags = RESET_REQUIRED | MANUFACTURING;\
+        EZFMPUPD_OEM_SETUP_SD_DEVICE_TYPES \
+    endoneof;
+    
+#endif
+
+#ifdef CONTROLS_WITH_DEFAULTS
+    EZFMPOPT_ONEOF_DEV_SELECT_TYPE
+#endif
+
+#ifdef ADVANCED_FORM_SET
+
+#ifdef FORM_SET_TYPEDEF
+//#include "EzFmpFwUpdate.h"
+#endif
+
+#ifdef FORM_SET_VARSTORE
+
+#endif  // FORM_SET_VARSTORE
+
+#ifdef FORM_SET_GOTO
+        goto EZFMPOPT_DEFAULT_PROVISION_FORM_ID, 
+            prompt = STRING_TOKEN(STR_EZFMPOPT_DEFAULT_PROVISION_FWUPD_FORM),
+            help = STRING_TOKEN(STR_EZFMPOPT_DEFAULT_PROVISION_FWUPD_FORM_HELP);
+#endif
+
+#ifdef FORM_SET_ITEM
+
+#endif
+
+#ifdef FORM_SET_FORM
+
+    #ifndef EZFMPOPT_DEFAULT_PROVISION_FORM
+    #define EZFMPOPT_DEFAULT_PROVISION_FORM
+    
+    
+        form formid = AUTO_ID(EZFMPOPT_DEFAULT_PROVISION_FORM_ID),
+        title = STRING_TOKEN(STR_EZFMPOPT_DEFAULT_PROVISION_FWUPD_FORM);    
+        SUBTITLE(STRING_TOKEN(EZFMPOPT_DEFAULT_PROVISION_FWUPD_CONFIGURATION))
+        
+        EZFMPOPT_ONEOF_DEV_SELECT_TYPE
+        
+#if defined(EzFmpUpdFileBrowser_SUPPORT) && EzFmpUpdFileBrowser_SUPPORT == 1
+        suppressif ideqval AMI_CALLBACK.Value == AUTO_ID(EZ_FMP_BIN_CALLBACK_KEY);
+        goto EZFMPOPT_DEFAULT_PROVISION_FORM_ID, 
+            prompt = STRING_TOKEN(STR_EZFMPOPT_BIN_OPT_BANNER),
+            help = STRING_TOKEN(STR_EZFMPOPT_BIN_OPT_BANNER_HELP),
+            flags = INTERACTIVE, key = EZ_FMP_BIN_CALLBACK_KEY;
+        endif;
+        
+        suppressif ideqval AMI_CALLBACK.Value == AUTO_ID(EZ_FMP_DRV_CALLBACK_KEY);
+        goto EZFMPOPT_DEFAULT_PROVISION_FORM_ID, 
+            prompt = STRING_TOKEN(STR_EZ_FMP_UPD_DRV_OPT_BANNER),
+            help = STRING_TOKEN(STR_EZ_FMP_UPD_DRV_OPT_BANNER_HELP),
+            flags = INTERACTIVE, key = EZ_FMP_DRV_CALLBACK_KEY;
+        endif;
+#endif
+        endform;
+        
+    #endif
+
+#endif // FORM_SET_FORM
+
+#endif  // ADVANCED_FORM_SET
+
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2018, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************

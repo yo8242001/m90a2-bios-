@@ -1,0 +1,20 @@
+TOKEN
+    Name  = "LnvSmbiosLib_INF_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LnvSmbiosLib support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+INFComponent
+    Name  = "LnvSmbiosLib"
+    File  = "LnvSmbiosLib.inf"
+    #ModuleTypes  = "BASE"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping 
+    Class  = "LnvSmbiosLib"
+    Instance  = "LenovoPkg.LnvSmbiosLib"
+End

@@ -1,0 +1,56 @@
+TOKEN
+    Name  = "IntelRoyalParkPkg_MdeModulePkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable IntelRoyalParkPkg MdeModulePkg Library support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseResetSystemLibNull"
+    File  = "BaseResetSystemLibNull/BaseResetSystemLibNull.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.BaseResetSystemLibNull" 
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"     
+End
+
+INFComponent
+    Name  = "PeiResetSystemLib"
+    File  = "PeiResetSystemLib/PeiResetSystemLib.inf"
+    Package  = "MdeModulePkg"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.PeiResetSystemLib" 
+    Arch  = "IA32"
+End
+
+TOKEN
+    Name = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable MdeModulePkg DxeResetSystemLib in Project"
+    TokenType = Boolean
+End
+
+INFComponent
+    Name  = "DxeResetSystemLib"
+    File  = "DxeResetSystemLib/DxeResetSystemLib.inf"
+    Package  = "MdeModulePkg"
+    Token = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT" "=" "1"    
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"      
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.DxeResetSystemLib" 
+    Arch  = "X64"
+    Token = "MdeModulePkg_Library_DxeResetSystemLib_SUPPORT" "=" "1"        
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "1"          
+End

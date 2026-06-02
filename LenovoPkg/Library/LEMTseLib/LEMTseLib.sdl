@@ -1,0 +1,44 @@
+##******************************************************************************
+##******************************************************************************
+##**                                                                          **
+##**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+##**                                                                          **
+##**                           All Rights Reserved.                           **
+##**                                                                          **
+##**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+##**                          Jiangsu, China 215301                           **
+##**                                                                          **
+##**                         Phone (86)-512-57360204                          **
+##**                                                                          **
+##******************************************************************************
+
+TOKEN
+    Name = "LEM_TSE_LIB_SUPPORT"
+End
+
+INFComponent
+    Name = "LEMTseDxeLib"
+    File = "LEMTseDxeLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+    Help = "Provide the instance used during DXE phase.\n"
+End
+
+LibraryMapping
+    Class = "LEMTseLib"
+    Instance = "LenovoPkg.LEMTseDxeLib"
+    ModuleTypes = "DXE_CORE DXE_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+ELINK
+    Name  = "LEMTseLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LEMTseLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+

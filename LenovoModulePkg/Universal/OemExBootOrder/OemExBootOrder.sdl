@@ -1,0 +1,251 @@
+TOKEN
+	Name  = "OemExBootOrder_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling OemExBootOrder support in the project"
+	TokenType = Boolean
+	TargetH = Yes
+	TargetMAK = Yes
+	Master = Yes
+End
+
+TOKEN
+    Name  = "DEPLOYMENT_BOOT_MODE_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+End
+TOKEN
+    Name  = "MAINTENANCE_BOOT_MODE_SUPPORT"
+    Value  = "0"
+    Help  = "DO NOT MODIFY !"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+	Name  = "OemExBootOrderSmiFlash_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemExBootOrderSmiFlash support in Project"
+	TokenType = Boolean
+End
+
+TOKEN
+    Name  = "ADJUST_SKYMENU_BOOTORDER"
+    Value  = "1"
+    Help  = "Whether Add function Adjustment SKYMENU BootOrder"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+PATH
+	Name  = "OEMEX_BOOTORDER_DIR"
+	Help  = "Path to oemex bootorder"
+End
+
+OUTPUTREGISTER
+    Name  = "OEM_EXBOOTORDER_ELINKS_H"
+    Path  = "Build"
+    File  = "OemExBootOrderElink.h"
+    Template  = "OemExBootOrderElinkTempl.txt"
+End
+
+#-----------------------------------------------------------------------------
+# Lenovo boot sequence stly setting >>>
+
+TOKEN
+	Name  = "FLEXBOOT"
+	Value  = "1"
+	Help  = "0 - Boot devices are grouped by the device type\1 - Flat list boot devices implementation."
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "OEM_EX_BOOT_ORDER_NUMBER"
+	Value  = "4"
+	TokenType = Boolean
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "EX_BOOT_ORDER_CAN_USE_ENTER_KEY"
+	Value  = "0"
+	Help  = "Enabled/Disabled enter in ExBootOrder"
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "EXCLUDE_ITEM_DISPLAYED_SUBMENU"
+	Value  = "1"
+	Help  = "Display submenu in exclude item."
+	TokenType = Integer
+	TargetH = Yes
+End
+# Lenovo boot sequence stly setting <<<
+#-----------------------------------------------------------------------------
+
+#-----------------------------------------------------------------------------
+# Lenovo boot sequence sata device default setting >>>
+TOKEN
+	Name  = "SUPPORT_RAID_BY_PORT"
+	Value  = "0"
+	Help  = "RAID HD BY PORT SHOW IN F12"
+	TokenType = Boolean
+	TargetH = Yes
+End
+# Lenovo boot sequence sata device default setting <<<
+#-----------------------------------------------------------------------------
+
+#-----------------------------------------------------------------------------
+# Lenovo boot sequence network device default setting >>>
+TOKEN
+	Name  = "NETWORK_DEVICE_GROUP_NUMBER"
+	Value  = "4"
+	Help  = "Display network device group number\0:Add all network device in same group.\other:Display network group number."
+	TokenType = Integer
+	TargetH = Yes
+End
+
+TOKEN
+	Name  = "NETWORK_DEVICE_GROUP_NUMBER"
+	Value  = "4"
+	Help  = "Display network device group number\0:Add all network device in same group.\other:Display network group number."
+	TokenType = Integer
+	TargetH = Yes
+    Token = "LNV_PRODUCT_TYPE" "=" "4"
+End
+
+# Lenovo boot sequence network device default setting <<<
+#-----------------------------------------------------------------------------
+
+ELINK
+	Name  = "$(OEMEX_BOOTORDER_DIR)\OemExBootOrderStr.uni"
+	Parent  = "TSE_STRING_FILES"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(OEMEX_BOOTORDER_DIR)\OemExBootOrderTokens.c"
+	Parent  = "TSE_STRING_CONSUMERS_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "LenovoPkg/LenovoPkg.dec"
+	Parent  = "ADDITIONAL_AMITSE_Packages"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "PopupMenuCapsuleUpdateDir"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+	Name  = "CreatExBootOrderNewUniHook,"
+	Parent  = "PostManagerHandShakeHook,"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "CreatLEMExBootOrderInitHook,"
+	Parent  = "PostManagerHandShakeHook,"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "ResetBootOrderBeforeBootLaunch,"
+	Parent  = "ProcessProceedToBootHook,"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ResetDeploymentBootMode,"
+    Parent  = "DrawOEMBootSequPopupMenu,"
+    InvokeOrder = BeforeParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "ResetBootOrderBeforeBootLaunch,"
+    Parent  = "DrawOEMBootSequPopupMenu,"
+    InvokeOrder = AfterParent
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "FiltrateUsbDevIfNOTBootable,"
+    Parent  = "BootOptionBootDeviceFilteringFunctions"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "ChangeUefiBootNames,"
+    Parent  = "ProcessEnterSetupHook,"
+    Disable = Yes
+    InvokeOrder = AfterParent 
+End
+
+INFComponent
+	Name  = "OemExBootOrderLib"
+	File  = "OemExBootOrder.inf"
+	Package  = "LenovoModulePkg"
+	ModuleTypes  = "BASE"
+End
+ELINK
+    Name  = "OemExBootOrderLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+LibraryMapping
+	Class  = "OemExBootOrderLib"
+	Instance  = "LenovoModulePkg.OemExBootOrderLib"
+End
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.OemExBootOrderLib"
+    Override  = "AmiModulePkg.Bds"
+End
+
+INFComponent
+    Name  = "OemExBootOrderEsaPageLib"
+    File  = "OemExBootOrderEsaPage.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "BASE"
+End
+LibraryMapping
+    Class  = "OemExBootOrderEsaPageLib"
+    Instance  = "LenovoModulePkg.OemExBootOrderEsaPageLib"
+End
+ELINK
+    Name  = "OemExBootOrderEsaPageLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+################################################
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\ExPopupErrorDisplay.h"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\ExPopupErrorDisplay.c"
+    Parent = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\ExPopupBox.h"
+    Parent = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "$(OEMEX_BOOTORDER_DIR)\ExPopupBox.c"
+    Parent = "LEM_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,60 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+[Defines]
+    INF_VERSION = 0x00010005
+    VERSION_STRING = 1.0
+    BASE_NAME = BootGuardTCG2
+    MODULE_TYPE = BASE
+    LIBRARY_CLASS = AmiTcgLibPei
+    FILE_GUID = BF634496-8E0C-42af-AF5D-2FC4A493E800
+
+[Sources]
+    ../AmiChipsetModulePkg/FIT/Library/BootGuardTCG2/BootGuardTCG2.c
+    ../AmiChipsetModulePkg/FIT/Library/BootGuardTCG2/BootGuardTCG2.h
+    ../AmiChipsetModulePkg/FIT/Library/BootGuardTCG2/CnlBootGuardTCG2.c
+    ../AmiChipsetModulePkg/FIT/Library/BootGuardTCG2/CnlBootGuardTCG2.h
+    ../AmiChipsetModulePkg/FIT/Library/BootGuardTCG2/BootGuardComm.c
+
+[Ppis]
+
+[LibraryClasses]
+    BaseMemoryLib
+    BootGuardLib
+    HobLib
+    AmiPeiLib
+    CpuPlatformLib
+
+[Packages]
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    MdePkg/MdePkg.dec
+    IntelFrameworkPkg/IntelFrameworkPkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCpuModulePkg/AmiCpuModulePkg.dec
+    ClientOneSiliconPkg/SiPkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+    
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************

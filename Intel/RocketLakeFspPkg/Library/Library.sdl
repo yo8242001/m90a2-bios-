@@ -1,0 +1,32 @@
+TOKEN
+    Name  = "RocketLakeFspPkg_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for RocketLakeFspPkg Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiPolicyUpdatePreMemLib"
+    File  = "PeiPolicyUpdatePreMemLib/PeiPolicyUpdatePreMemLib.inf"
+    Package  = "RocketLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyUpdatePreMemLib"
+    Instance  = "RocketLakeFspPkg.PeiPolicyUpdatePreMemLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiPolicyUpdateLib"
+    File  = "PeiPolicyUpdateLib/PeiPolicyUpdateLib.inf"
+    Package  = "RocketLakeFspPkg"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyUpdateLib"
+    Instance  = "RocketLakeFspPkg.PeiPolicyUpdateLib"
+    ModuleTypes  = "PEIM"
+End
+

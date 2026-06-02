@@ -1,0 +1,37 @@
+TOKEN
+    Name  = "Thc_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Thc LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiThcInitLib"
+    File  = "PeiThcInitLib/PeiThcInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiThcInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiThcInitLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiThcPolicyLib"
+    File  = "PeiThcPolicyLib/PeiThcPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiThcPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiThcPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiThcPolicyLibNull"
+    File  = "PeiThcPolicyLibNull/PeiThcPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End

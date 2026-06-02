@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "IntelSiliconPkg_VTd_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IntelSiliconPkg VTd support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "IntelVTdDxe"
+    File  = "IntelVTdDxe/IntelVTdDxe.inf"
+    Package  = "IntelSiliconPkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "IntelVTdPmrPei"
+    File  = "IntelVTdPmrPei/IntelVTdPmrPei.inf"
+    Package  = "IntelSiliconPkg"
+    ModuleTypes  = "PEIM"
+End

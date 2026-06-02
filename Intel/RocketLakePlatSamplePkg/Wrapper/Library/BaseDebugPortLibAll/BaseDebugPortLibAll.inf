@@ -1,0 +1,51 @@
+## @file
+#  Instance of Debug Port Library based on all platform supported HW Library.
+#
+#  Copyright (c) 2017, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php.
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = BaseDebugPortLibAll
+  MODULE_UNI_FILE                = BaseDebugPortLibAll.uni
+  FILE_GUID                      = F2F1E69E-1432-43F4-AB32-7B4316AEA266
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = DebugPortLib
+
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  BaseDebugPortLibAll.c
+
+
+[Packages]
+  MdePkg/MdePkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  Debugging/Usb3DebugFeaturePkg/Usb3DebugFeaturePkg.dec
+
+[LibraryClasses]
+  BaseLib
+  SerialPortLib
+  Usb3DebugPortLib
+  RamDebugLib
+  PchSerialIoUartLib
+  TraceHubDebugLib
+  SerialPortParameterLib # @todo Move GetDebugInterface() and SetDebugInterface() out of SerialPortParameterLib
+
+
+[Pcd]
+  gSiPkgTokenSpaceGuid.PcdSerialIoUartNumber                      ## CONSUMES

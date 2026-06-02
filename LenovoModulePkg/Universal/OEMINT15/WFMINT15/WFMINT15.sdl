@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "WFMINT15_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable WFMINT15 support in Project"
+	TokenType = Boolean
+	TargetMAK = Yes
+	Master = Yes
+End
+
+PATH
+	Name  = "WFMINT15_DIR"
+End
+
+ELINK
+	Name  = "WFMINT15Proc"
+	Parent  = "CsmOemInterrupts"
+	ProcID  = 015h
+	SrcFile  = "$(WFMINT15_DIR)\WFMINT15.csm16"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(WFMINT15_DIR)\WFMINT15.csm16"
+    Parent  = "CSM_OEMINT_SRC"
+    InvokeOrder = AfterParent
+End

@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "SmbiosType3_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Master = Yes
+	Help  = "Main switch to enable SmbiosType3 support in Project"
+	Token = "SmbiosDMIEdit_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_TPYE3_DEFAULT_SS"
+    Value  = "$(DEFAULT_STRING)"
+    Help  = "Specifies the System Manufacturer Name."
+    TokenType = Expression
+    Targeth = Yes
+End
+
+INFComponent
+	Name  = "SmbiosType3"
+	File  = "SmbiosType3.inf"
+	ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

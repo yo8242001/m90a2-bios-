@@ -1,0 +1,21 @@
+TOKEN
+    Name  = "RocketLakeBoardPkg_Setup_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable RocketLakeBoardPkg Setup support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SetupVariablePei"
+    File  = "SetupVariablePei/SetupVariablePei.inf"
+    Package  = "RocketLakeBoardPkg"
+    ModuleTypes  = "PEIM"
+End
+
+FFS_FILE
+    Name  = "SetupVariablePei"
+    FD_AREA  = "FV_BB"
+    INFComponent  = "RocketLakeBoardPkg.SetupVariablePei"
+    Index  = "1"
+End

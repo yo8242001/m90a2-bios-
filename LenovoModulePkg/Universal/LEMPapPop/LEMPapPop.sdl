@@ -1,0 +1,139 @@
+TOKEN
+	Name  = "LEMPapPop_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+	Help  = "Main switch to enable LEMPapPop support in Project"
+End
+
+PATH
+    Name  = "LEM_PAPPOP_DIR"
+End
+
+ELINK
+    Name  = "LEMRemoveProcessConInAvailability,"
+    Parent  = "ProcessConInAvailability,"
+    InvokeOrder = ReplaceParent
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "LEMRemoveProcessConInAvailability,"
+    Parent  = "FastBootConInAvailHook,"
+    InvokeOrder = ReplaceParent
+    Token = "POST_TIME_TUNING_SUPPORT" "=" "1"
+End
+
+ELINK
+    Name  = "$(LEM_PAPPOP_DIR)\LEMRemoveProcessConInAvailability.c"
+    Parent  = "TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "LEM_PAP_KEY"
+    Value  = "0xE000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_POP_KEY"
+    Value  = "$(LEM_PAP_KEY)+1"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "LEM_SMP_KEY"
+    Value  = "$(LEM_POP_KEY)+1"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "PapPopFormCallback,"
+    Parent  = "PasswordFormCallbackHook"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "RequestPOPOnReset"
+    File  = "RequestPOPOnReset.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+INFComponent
+    Name  = "PapPopTSECallBack"
+    File  = "PapPopTseCallBack.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "PapPopTSECallBack"
+    Instance  = "LenovoModulePkg.PapPopTSECallBack"
+End
+
+ELINK
+    Name  = "PapPopTSECallBack"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+#LEM_D20140123_IH_SetupCheckPassword >>>
+ELINK
+    Name  = "SetupUnlockPAPEntry,"
+    Parent  = "ProcessEnterSetup,"
+    InvokeOrder = BeforeParent
+End
+
+INFComponent
+    Name  = "SetupUnlockPAP"
+    File  = "SetupUnlockPAP.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "SetupUnlockPAP"
+    Instance  = "LenovoModulePkg.SetupUnlockPAP"
+End
+
+ELINK
+    Name  = "SetupUnlockPAP"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+#LEM_D20140123_IH_SetupCheckPassword <<<
+
+## --------- Post Unlock Password Start -------------------- ##
+
+#DXE handshake to BDS
+ELINK
+    Name  = "PostUnlockPasswordEntry,"
+    Parent  = "PostManagerHandShakeHookHook,"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "PostUnlockPassword"
+    File  = "PostUnlockPassword.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "PostUnlockPassword"
+    Instance  = "LenovoModulePkg.PostUnlockPassword"
+End
+
+ELINK
+    Name  = "PostUnlockPassword"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+## --------- Post Unlock Password End -------------------- ##

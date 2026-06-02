@@ -1,0 +1,62 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+
+
+[Defines]
+  INF_VERSION                = 0x00010005
+  VERSION_STRING             = 1.0
+  BASE_NAME                  = CptBds
+  MODULE_TYPE                = DXE_DRIVER
+  FILE_GUID                  = E53485A0-3BF3-40d2-934B-3DB0FF405737
+#  ENTRY_POINT                = CptBdsEntry
+  LIBRARY_CLASS              = CptBds
+  PI_SPECIFICATION_VERSION   = 0x0001000A
+
+[Sources]
+  ComputraceBds.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  LEMBSPLib
+
+[Protocols]
+  gEfiSmbusHcProtocolGuid
+  gAssetIDProtocolGuid
+  gEfiPciRootBridgeIoProtocolGuid
+  gEfiLEMSataPortOverrideProtocolGuid
+  gEfiLEMSataPortOverride2ProtocolGuid
+  gEfiLEMDiskRelatedProtocolGuid
+  gEfiLenovoPasswordEncodeProtocolGuid
+  gRomHoleReplacementProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+  gEfiLEMDiskRelated2ProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+
+#[Depex.common.DXE_DRIVER]
+#  gAmiConInStartedProtocolGuid
+

@@ -1,0 +1,105 @@
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "AcpiDebug.aml",
+  "SSDT",
+  2,
+  "Intel ",
+  "ADebTabl",
+  0x1000
+  )
+{
+  Scope(\)
+  {
+    
+    
+    
+    Name (DPTR, 0x80000000) 
+    Name (EPTR, 0x80000000) 
+    Name (CPTR, 0x80000000) 
+
+    
+    
+    
+    Mutex (MMUT, 0)
+
+    
+    
+    
+    OperationRegion (ADBP, SystemIO, 0xB2, 2)
+    Field (ADBP, ByteAcc, NoLock, Preserve)
+    {
+        B2PT, 8,
+        B3PT, 8,
+    }
+
+    
+    
+    
+    Method (MDBG, 1, Serialized)
+    {
+      OperationRegion (ADHD, SystemMemory, DPTR, 32) 
+      Field (ADHD, ByteAcc, NoLock, Preserve)
+      {
+        Offset (0x0),
+        ASIG, 128,      
+        Offset (0x10),
+        ASIZ, 32,       
+        ACHP, 32,       
+                        
+        ACTP, 32,       
+        SMIN, 8,        
+        WRAP, 8,        
+        SMMV, 8,        
+        TRUN, 8         
+      }
+
+      Store (Acquire (MMUT, 1000), Local0) 
+      If (LEqual (Local0, Zero)) 
+      {
+        OperationRegion (ABLK, SystemMemory, CPTR, 32) 
+        Field (ABLK, ByteAcc, NoLock, Preserve)
+        {
+          Offset (0x0),
+          AAAA, 256 
+        }
+        ToHexString (Arg0, Local1) 
+        Store (0, TRUN)
+        If (LGreaterEqual (SizeOf (Local1), 32))
+        {
+          Store (1, TRUN) 
+        }
+        Mid (Local1, 0, 31, AAAA) 
+
+        Add (CPTR, 32, CPTR) 
+        If (LGreaterEqual (CPTR, EPTR) ) 
+        {
+          Add (DPTR, 32, CPTR) 
+          Store (1, WRAP)
+        }
+        Store (CPTR, ACTP)
+
+        If (SMMV)
+        {
+          
+          
+          
+          Store (SMIN, B2PT)
+        }
+        Release (MMUT)
+      }
+
+      Return (Local0) 
+    }
+
+  } 
+} 

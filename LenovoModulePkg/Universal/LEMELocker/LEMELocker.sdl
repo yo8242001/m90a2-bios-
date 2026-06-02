@@ -1,0 +1,39 @@
+TOKEN
+    Name  = "LEM_E_LOCKER_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for E Locker feature"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "LEM_E_LOCKER_DIR"
+End
+
+OUTPUTREGISTER
+    Name  = "LEM_E_LOCKER_ELINKS_H"
+    Path  = "Build"
+    File  = "LEMELockerElinks.h"
+    Template  = "LEMELockerElinkTempl.txt"
+End
+
+ELINK
+    Name  = "LEMELockerLockList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LEMELockerUnlockList"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "LEMELocker"
+    File  = "LEMELocker.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+

@@ -1,0 +1,18 @@
+TOKEN
+    Name  = "CpuDmi_Library_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling CpuDmi Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiDxeSmmCpuDmiInfoFruLib"
+    File  = "PeiDxeSmmCpuDmiInfoFruLib/PeiDxeSmmCpuDmiInfoFruLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "CpuDmiInfoFruLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmCpuDmiInfoFruLib"
+End

@@ -1,0 +1,70 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+    INF_VERSION                = 0x00010005
+    BASE_NAME                  = BiosGuardPeiApRecoveryCapsuleLib
+    FILE_GUID                  = b04a2b5b-5ec9-411f-8bd9-a65628f70ddf
+    MODULE_TYPE                = PEIM
+    VERSION_STRING             = 1.0
+    PI_SPECIFICATION_VERSION   = 0x0001000A
+    LIBRARY_CLASS              = BiosGuardPeiApRecoveryCapsuleLib|PEIM
+
+[Sources]
+    BiosGuardPeiApRecoveryCapsuleLib.c
+    BiosGuardPeiApRecoveryCapsuleLib.h
+
+[Packages]
+    MdePkg/MdePkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+    AmiModulePkg/AmiModulePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    AmiChipsetPkg/AmiChipsetPkg.dec
+    AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+    AmiCryptoPkg/AmiCryptoPkg.dec
+    ClientOneSiliconPkg/SiPkg.dec
+    RocketLakePlatSamplePkg/PlatformPkg.dec
+    RocketLakeFspBinPkg/RocketLakeFspBinPkg.dec
+    IntelFsp2Pkg/IntelFsp2Pkg.dec  
+
+
+[LibraryClasses]
+    PeimEntryPoint
+    PeiServicesLib
+    DebugLib
+    BaseMemoryLib
+    PcdLib
+    ConfigBlockLib
+    AmiBiosGuardMiscLib
+    MmPciLib
+    IoLib
+    
+[Pcd]
+    gAmiModulePkgTokenSpaceGuid.PcdRecoveryImageName
+    gAmiChipsetModulePkgTokenSpaceGuid.PcdAmiBiosGuard
+
+[FixedPcd]
+    gSiPkgTokenSpaceGuid.PcdBiosGuardEnable
+    
+[Ppis]
+    gEfiPeiReadOnlyVariable2PpiGuid
+    gEfiPeiMasterBootModePpiGuid
+    gEfiPeiBootInRecoveryModePpiGuid
+    gFlashUpdBootModePpiGuid
+    gAmiPeiEndOfMemDetectGuid
+    gAmiPeiAfterMrcGuid
+    gEfiPeiCapsulePpiGuid
+    gSiPreMemPolicyPpiGuid
+
+[Guids]
+    gCpuSecurityPreMemConfigGuid
+    gCpuSetupVariableGuid
+
+[Depex]
+    gEfiPeiReadOnlyVariable2PpiGuid
+

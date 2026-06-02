@@ -1,0 +1,18 @@
+TOKEN
+    Name = "LNV_PROGRESS_BAR_LIB_SUPPORT"
+    Value = "1"
+    TokenType = Boolean
+    Master = Yes
+    Help = "The library will provide the progress bar when flash BIOS or devices according to the LENOVO request."
+End
+
+INFComponent
+    Name = "LnvProgressBarLibBase"
+    File = "ProgressBarLibBase.inf"
+    Package = "LenovoPkg"
+End
+
+LibraryMapping
+    Class = "LnvProgressBarLib"
+    Instance = "LenovoPkg.LnvProgressBarLibBase"
+End

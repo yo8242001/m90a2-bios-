@@ -1,0 +1,79 @@
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**        5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+#
+##  @file PldmLibraryBinBT32.inf
+#   This module is used as base for Pldm library
+##
+[Defines]
+INF_VERSION 	= 0x00010015
+VERSION_STRING 	= 1.0
+BASE_NAME 	= PldmLibraryBT32
+MODULE_TYPE 	= BASE
+LIBRARY_CLASS 	= PldmLibrary
+
+ 
+[binaries.IA32]
+ LIB | PldmLibrary.lib	
+ 
+[binaries.X64]
+ LIB | PldmLibraryx64.lib|*|*|MYTOOLS
+ LIB | PldmLibraryx64.lib|*|*|MSFT
+ LIB | PldmLibraryVS2015x64.lib|*|*|VS2015
+
+[Sources]
+ 
+[LibraryClasses]
+PcdLib
+PldmSupportLib
+
+[Guids]
+gAmiTseSetupEnterGuid
+
+[Packages]
+PldmPkg/PldmLibraryBin/PldmLibraryBin.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+MdeModulePkg/MdeModulePkg.dec
+MdePkg/MdePkg.dec
+AmiModulePkg/AmiModulePkg.dec
+AmiTsePkg/AmiTsePkg.dec
+
+[Protocols]
+ gEfiLoadedImageProtocolGuid
+ gEfiHiiDatabaseProtocolGuid
+ gEfiHiiConfigRoutingProtocolGuid
+
+[Pcd]
+  gEfiPldmTokenGuid.PcdPldmDonotLoadPasswordForDefaults
+  gEfiPldmTokenGuid.PcdDoSystemResetForPldm
+  gEfiPldmTokenGuid.PcdBootOrderPreserveSupport
+  gEfiPldmTokenGuid.PcdLegacyDevOrderPreserveSupport
+  gEfiPldmTokenGuid.PcdPasswordPreserveSupport
+  gEfiPldmTokenGuid.PcdBootVariablesPreserveSupport
+  gAmiModulePkgTokenSpaceGuid.PcdUseNewImageOnFlashUpdate
+  
+#*************************************************************************
+#*************************************************************************
+#**                                                                     **
+#**        (C)Copyright 1985-2019, American Megatrends, Inc.            **
+#**                                                                     **
+#**                       All Rights Reserved.                          **
+#**                                                                     **
+#**        5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093         **
+#**                                                                     **
+#**                       Phone: (770)-246-8600                         **
+#**                                                                     **
+#*************************************************************************
+#*************************************************************************
+
+

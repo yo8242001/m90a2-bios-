@@ -1,0 +1,69 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AmiCspLibDxe
+  FILE_GUID                      = 94F399A7-C224-40AD-B695-FDF7EFDE4805
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = AmiCspLib|DXE_DRIVER DXE_CORE DXE_RUNTIME_DRIVER UEFI_DRIVER SMM_CORE DXE_SMM_DRIVER UEFI_APPLICATION
+
+[Sources]
+  ../AmiCompatibilityPkg\Board/OemPort.c
+ ../Build/OemPortList.c
+ ../OemModuleWrapperPkg\OemProtocol\OemProtocol.h
+ ../LenovoBoardPkg\MiscFunction/CheckRecovery.C
+  
+[Pcd.common]
+  gEfiMdePkgTokenSpaceGuid.PcdPciExpressBaseAddress
+ gSiPkgTokenSpaceGuid.PcdPciExpressRegionLength
+ gAmiChipsetModulePkgTokenSpaceGuid.PcdSbWakeType
+ gAmiChipsetModulePkgTokenSpaceGuid.PcdSbPwrLossData
+ gAmiChipsetModulePkgTokenSpaceGuid.PcdSbPwrLossDataMask
+  
+
+[Packages] 
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  AmiChipsetPkg/AmiChipsetPkg.dec
+  Intel/RocketLakePlatSamplePkg/PlatformPkg.dec
+ Intel/RocketLakeBoardPkg/BoardPkg.dec
+ Intel/ClientOneSiliconPkg/SiPkg.dec
+ AmiChipsetPkg/AmiChipsetPkg.dec
+  
+[Protocols]
+  gEfiAcpiTableProtocolGuid
+  gEfiAcpiTableProtocolGuid
+ gEfiSmmBase2ProtocolGuid
+  
+[Guids]
+  
+  
+  
+[LibraryClasses]
+  AmiNbMiscLib
+ AmiShadowLib
+ PciLib
+ PmcLib
+ AmiChipsetIoLib
+ PchPcrLib
+ PchCycleDecodingLib
+ AmiIoDecodeLib
+ AmiGpioLib
+ GpioLib
+ AmiCmosLib
+ AmiSmmLib
+ AmiSmbiosLib
+ AmiHpetApicLib
+ AmiSbMiscLib
+ CrbLib
+ OemSioLib
+ OemBoardIdLib
+  AmiDxeLib
+ UefiBootServicesTableLib
+ AmiCspFlashLib
+ AmiPirqRouterLib
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS = /D AMI_CSP_DXE_SUPPORT
+  GCC:*_*_*_CC_FLAGS = -DAMI_CSP_DXE_SUPPORT
+

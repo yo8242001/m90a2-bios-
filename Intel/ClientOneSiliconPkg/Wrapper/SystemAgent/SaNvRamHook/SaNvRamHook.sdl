@@ -1,0 +1,75 @@
+TOKEN
+    Name = "SaNvRamHook_SUPPORT"
+    Value = "1"
+    Help  = "Main switch to enable SaNvRamHook support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "SA_NVRAM_HOOK_DIR"
+End
+
+ELINK
+    Name  = "PeiSaGetVariable,"
+    Parent  = "PeiGetVariableHook"
+    InvokeOrder = AfterParent
+End
+
+#
+# Follow Intel setting with PcdPlatformEfiAcpiReclaimMemorySize/PcdPlatformEfiAcpiNvsMemorySize ...
+#
+PcdMapping
+    Name  = "AmiPcdRuntimeServicesCodePages"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "gMinPlatformPkgTokenSpaceGuid.PcdPlatformEfiRtCodeMemorySize"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "AmiPcdRuntimeServicesDataPages"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "gMinPlatformPkgTokenSpaceGuid.PcdPlatformEfiRtDataMemorySize"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "AmiPcdAcpiMemoryNvsPages"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "gMinPlatformPkgTokenSpaceGuid.PcdPlatformEfiAcpiNvsMemorySize"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "AmiPcdAcpiReclaimMemoryPages"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "gMinPlatformPkgTokenSpaceGuid.PcdPlatformEfiAcpiReclaimMemorySize"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "AmiPcdReservedMemoryTypePages"
+    GuidSpace  = "gAmiModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "gMinPlatformPkgTokenSpaceGuid.PcdPlatformEfiReservedMemorySize"  #0x2500, After checking debug message, the value of Intel is larger than Aptio BIOS.
+    TargetDSC = Yes
+End
+
+INFComponent
+    Name  = "SaNvRamHook"
+    File  = "SaNvRamHook.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.SaNvRamHook"
+    Override  = "AmiModulePkg.NvramPei"
+End
+

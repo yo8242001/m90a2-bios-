@@ -1,0 +1,38 @@
+TOKEN
+        Name  = "SyncPHRandomization_INF_SUPPORT"
+        Value  = "1"
+        Help  = "Main switch to enable SyncPHRandomization support in Project"
+        TokenType = Boolean
+        TargetEQU = Yes
+        TargetMAK = Yes
+        Master = Yes
+End
+
+INFComponent
+    Name  = "SyncPHRandomization"
+    File  = "SyncPHRandomization.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "AmiModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "AmiModulePkg.SyncPHRandomization"
+    Override  = "AmiModulePkg.Bds"
+End
+
+ELINK
+    Name  = "SyncPHRandomizationSetupItemHook,"
+    Parent  = "SignalAllDriversConnectedEvent,"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name = "TPM2_DISABLE_PLATFORM_HIERARCHY_RANDOMIZATION"
+    Value  = "1"
+    Help  = "Question to disable Platform Hierarchy randomization to facilitate TXT testing during development"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetH   = Yes
+    TargetMAK = Yes
+End

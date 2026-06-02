@@ -1,0 +1,421 @@
+TOKEN
+    Name  = "SoftKbd_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SoftKeyboard support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name  = "KEYBOARD_NUM_OF_ROWS"
+    Value  = "5"
+    TokenType = Integer
+    Help  = "Number of Rows in SoftKeyboard"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_DESIGN_SELECTION"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "2- Get Single Key as Input and forms Keyboard Layout based on requirement. 1 - Get the complete layout picture as input and insert key on top it. 0- Frame key buffer dynamically by updating pixel map of each key"
+    TargetH = Yes
+    TargetFDF = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_DESIGN_SELECTION"
+    Value  = "0"
+    TokenType = Integer
+    TargetH = Yes
+    TargetFDF = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "0"
+End
+
+TOKEN
+    Name  = "SOFTKBD_ALPHA_LAYERS_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "ESA setup will consider the fourth reserved byte of EFI_GRAPHICS_OUTPUT_BLT_PIXEL as an indication for transparency support. That value should be 0xFF for ESA to get the accurate color appearance with Softkbd module. 1- sets the value to 0xFF , 0 - sets the value to 0."
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_CLOSE_KEY"
+    Value  = "0"
+    Help  = "1- Softkeyboard Close key supported in setup for SOFT_KEY_LAYOUT_FULL_US_KEYBOARD layout. 0- Softkeyboard Close key not supported in setup"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "0"
+End
+
+TOKEN
+    Name  = "BITLOCKER_CLOSE_KEY"
+    Value  = "0"
+    Help  = "1- Softkeyboard Close key supported in Bitlocker screen. 0- Softkeyboard Close key not supported in Bitlocker screen"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+    Token = "BITLOCKER_SOFTKBD_SUPPORT" "=" "1"
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "0"
+End
+
+TOKEN
+    Name  = "NUM_OF_ENTRIES_IN_ROW"
+    Value  = "12"
+    TokenType = Integer
+    Help  = "Number of Key in a ROW"
+    TargetH = Yes
+    Token = "WINDOWS8_KEYBOARD_LAYOUT" "=" "1"
+    Token = "SOFTKBD_DESIGN_SELECTION" "=" "0"
+End
+
+TOKEN
+    Name  = "NUM_OF_ENTRIES_IN_ROW"
+    Value  = "16"
+    TokenType = Integer
+    Help  = "Number of Key in a ROW"
+    TargetH = Yes
+    Token = "WINDOWS8_KEYBOARD_LAYOUT" "=" "0"
+End
+
+TOKEN
+    Name  = "NUM_OF_ENTRIES_IN_ROW"
+    Value  = "13"
+    TokenType = Integer
+    Help  = "Number of Key in a ROW"
+    TargetH = Yes
+    Token = "WINDOWS8_KEYBOARD_LAYOUT" "=" "1"
+    Token = "SOFTKBD_DESIGN_SELECTION" ">" "0"
+End
+
+TOKEN
+    Name  = "SOFTKBD_ICON_SUPPORT"
+    Value  = "0"
+    Help  = "1- SETUP, BBS POPUP, ACT_DEACT, ESC Icons will be displayed. 0- Icons will not be displayed"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SETUP_ICON_WIDTH"
+    Value  = "70"
+    Help  = "Num of Columns the Setup icon to be displayed in POST screen"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "SOFTKBD_ICON_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SETUP_ICON_HEIGHT"
+    Value  = "50"
+    Help  = "Nun of rows the Setup icon to be displayed in POST screen"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "SOFTKBD_ICON_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "BBS_ICON_WIDTH"
+    Value  = "70"
+    Help  = "Num of Columns the BBS icon should be displayed in POST screen"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "BBS_ICON_HEIGHT"
+    Value  = "50"
+    Help  = "Nun of rows the BBS icon should be displayed in POST screen"
+    TokenType = Expression
+    TargetH = Yes
+    Token = "SETUP_BBS_POPUP_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = "TIMEOUT_FOR_SHIFT_KEY_STATE"
+    Value  = "50000000"
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_TAB_KEY"
+    Value  = "0"
+    TokenType = BOOLEAN
+    Help  = "1- Include TAB key in Softkbd Layout . 0- Do not include TAB key in Softkbd Layout"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DYNAMIC_ALPHABET_KEY"
+    Value  = "1"
+    TokenType = BOOLEAN
+    Help  = "1- Alphabet keys will be drawn using GetGlyph function. 0- Keys will be drawn as defined in SoftKbdShape.h"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "DISPLAY_ALT_SPECIAL_CHAR"
+    Value  = "0"
+    Help  = " If the selected language keyboard layout supports ALT key combinations, then enabling this token will display the ALT state characters, whenever ALT key is clicked."
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "BITLOCKER_SOFTKBD_SUPPORT"
+    Value  = "0"
+    TokenType = BOOLEAN
+    Help  = "Support for Softkbd in OS bitlocker recovery screen"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "ESC_ICON_SUPPORT"
+    Value  = "1"
+    Help  = "1- ESC ICON will be displayed in the upper right corner of the screen. 0- ESC ICON will not be displayed"
+    TokenType = Boolean
+    TargetH = Yes
+    Token = "SOFTKBD_ICON_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SOFTKBD_KEY_WIDTH"
+    Value  = "32"
+    TokenType = Integer
+    Help  = "Key width in Softkeyboard in SETUP, Cannot be less than 32"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_KEY_HEIGHT"
+    Value  = "38"
+    TokenType = Integer
+    Help  = "Key height in Softkeyboard in SETUP, Cannot be less than 38"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_KEY_WIDTH_POST"
+    Value  = "32"
+    TokenType = Integer
+    Help  = "Key width in Softkeyboard in POST, Cannot be less than 32"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_KEY_HEIGHT_POST"
+    Value  = "38"
+    TokenType = Integer
+    Help  = "Key height in Softkeyboard in POST, Cannot be less than 38"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_KEY_WIDTH_BITLOCKER"
+    Value  = "32"
+    TokenType = Integer
+    Help  = "Key width in Softkeyboard in POST, Cannot be less than 32"
+    TargetH = Yes
+    Token = "BITLOCKER_SOFTKBD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SOFTKBD_KEY_HEIGHT_BITLOCKER"
+    Value  = "38"
+    TokenType = Integer
+    Help  = "Key height in Softkeyboard in POST, Cannot be less than 38"
+    TargetH = Yes
+    Token = "BITLOCKER_SOFTKBD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "WINDOWS8_KEYBOARD_LAYOUT"
+    Value  = "1"
+    TokenType = BOOLEAN
+    Help  = "1- Displays Special twin keyboard layout 0- Default FULL_US_KEYBOARD"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "WINDOWS8_KEYBOARD_LAYOUT"
+    Value  = "0"
+    TokenType = BOOLEAN
+    Help  = "DO NOT MODIFY THIS TOKEN"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "0"
+End
+
+TOKEN
+    Name  = "FONT_SIZE_POST"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Size of font in soft keyboard, Available font Sizes are 20, 22, 28, 36, 0-For system default font, For respective font sizes FONTX_SUPPORT Token in TseSoftKbd.sdl should be enabled and SOFTKBD_KEY_WIDTH_POST should be increased for bigger fonts"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "FONT_SIZE_SETUP"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Size of font in soft keyboard, Available font Sizes are 20, 22, 28, 36, 0-For system default font, For respective font sizes FONTX_SUPPORT Token in TseSoftKbd.sdl should be enabled  and SOFTKBD_KEY_WIDTH should be increased for bigger fonts"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "MULTICHAR_FONT_SIZE_POST"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Size of font in soft keyboard for the multichar keys like Shift, Clt etc., Available font Sizes are 20, 22, 28, 36, 0-For system default font, For respective font sizes FONTX_SUPPORT Token in TseSoftKbd.sdl should be enabled and SOFTKBD_KEY_WIDTH_POST should be increased for bigger fonts. Set the value of this token less than FONT_SIZE_POST"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "MULTICHAR_FONT_SIZE_SETUP"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Size of font in soft keyboard for the multichar keys like Shift, Clt etc., Available font Sizes are 20, 22, 28, 36, 0-For system default font, For respective font sizes FONTX_SUPPORT Token in TseSoftKbd.sdl should be enabled  and SOFTKBD_KEY_WIDTH should be increased for bigger fonts. Set the value of this token less than FONT_SIZE_SETUP"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+TOKEN
+    Name  = "FONT_SIZE_BITLOCKER"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Size of font in soft keyboard, Available font Sizes are 20, 22, 28, 36, 0-For system default font, For respective font sizes FONTX_SUPPORT Token in TseSoftKbd.sdl should be enabled and SOFTKBD_KEY_WIDTH_POST should be increased for bigger fonts"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+    Token = "BITLOCKER_SOFTKBD_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "MULTICHAR_FONT_SIZE_BITLOCKER"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Size of font in soft keyboard for multichar keys, Set this value less than FONT_SIZE_BITLOCKER.For eg: If FONT_SIZE_BITLOCKER=28 then set this token to 20"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+    Token = "BITLOCKER_SOFTKBD_SUPPORT" "=" "1"    
+End
+
+TOKEN
+    Name  = "UPDATE_SOFTKBD_SIZE_DYNAMIC"
+    Value  = "0"
+    TokenType = Integer
+    Help  = "Changes the SoftKbd size dynamically with change in resolution, the height of the softkbd will be set to 1/3 of the screen resolution height and the width will be 1/2 of the screen resolution Width. NOTE:Right now the dynamic changing of font size is not supported as only 4 set of fonts are available in the softkbd module, we'll add this feature once we have a wider range in font sizes available for use"
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SOFTKBD_RESTORE_SUPPORT"
+    Value  = "0"
+    TokenType = BOOLEAN
+    Help  = "1- SoftKbd Screen corruption is checked in timerly basis. 0-Screen Corruption should be handled by application"
+    TargetH = Yes
+End
+
+PATH
+    Name  = "SoftKbd_DIR"
+End
+INFComponent
+    Name  = "SoftKbd"
+    File  = "SoftKbd.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_RUNTIME_DRIVER"
+    Token = "SoftKbd_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FONT1_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 22"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"    
+End
+
+INFComponent
+    Name  = "SoftKbdFont1"
+    File  = "SoftKbdFont1.inf"
+    ModuleTypes = "USER_DEFINED"
+    Package = AmiModulePkg
+    Token = "FONT1_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FONT2_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 20"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+INFComponent
+    Name  = "SoftKbdFont2"
+    File  = "SoftKbdFont2.inf"
+    ModuleTypes = "USER_DEFINED"
+    Package = AmiModulePkg
+    Token = "FONT2_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FONT3_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 28"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+INFComponent
+    Name  = "SoftKbdFont3"
+    File  = "SoftKbdFont3.inf"
+    ModuleTypes = "USER_DEFINED"
+    Package = AmiModulePkg
+    Token = "FONT3_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "FONT4_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    Help  = "Provides support for font SegoeUI with FONT SIZE = 36"
+    TargetH = Yes
+    Token = "DYNAMIC_ALPHABET_KEY" "=" "1"
+End
+
+INFComponent
+    Name  = "SoftKbdFont4"
+    File  = "SoftKbdFont4.inf"
+    ModuleTypes = "USER_DEFINED"
+    Package = AmiModulePkg
+    Token = "FONT4_SUPPORT" "=" "1"
+End
+
+PcdMapping
+    Name  = "PcdFixedDebugPrintErrorLevel"
+    GuidSpace  = "gEfiMdePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x80000044"
+    Override  = "AmiModulePkg.SoftKbd"
+    Offset  = 00h
+    Length  = 00h
+    Help  = "Displays all debug messages when DEBUG_MODE is enabled.Make sure project Pcd Mapping for PcdDebugPrintErrorLevel should be same as this value in order to print all debug messages."
+    TargetDSC = Yes
+End
+
+

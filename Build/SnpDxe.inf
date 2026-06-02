@@ -1,0 +1,97 @@
+
+#//***********************************************************************
+#//*                                                                     *
+#//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#//*                                                                     *
+#//*      All rights reserved. Subject to AMI licensing agreement.       *
+#//*                                                                     *
+#//***********************************************************************
+## @file
+#  This module produces EFI SNP Protocol.
+#
+#  This module produces Simple Network Protocol upon EFI Network Interface
+#  Identifier Protocol, to provide a packet level interface to a network adapter.
+#
+#  Copyright (c) 2006 - 2019, Intel Corporation. All rights reserved.<BR>
+#  SPDX-License-Identifier: BSD-2-Clause-Patent
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SnpDxe
+  FILE_GUID                      = A2f436EA-A127-4EF8-957C-8048606FF670
+  MODULE_TYPE                    = UEFI_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = InitializeSnpNiiDriver
+  UNLOAD_IMAGE                   = NetLibDefaultUnload
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 EBC
+#
+#  DRIVER_BINDING                =  mSimpleNetworkDriverBinding
+#  COMPONENT_NAME                =  gSimpleNetworkComponentName
+#  COMPONENT_NAME2               =  gSimpleNetworkComponentName2
+#
+
+[Sources]
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Receive.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Snp.h
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Nvdata.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Get_status.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Start.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Snp.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Stop.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Statistics.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Reset.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Shutdown.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Mcast_ip_to_mac.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Transmit.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/WaitForPacket.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Receive_filters.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Initialize.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/ComponentName.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Callback.c
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/Station_address.c
+#AMI PORTING START  
+ ../AmiNetworkPkg/UefiNetworkStack/Common/SnpDxe/AmiNwsShutdownNotify.c
+#AMI PORTING ENDS
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiModulePkg/AmiModulePkg.dec
+AmiNetworkPkg/AmiNetworkPkg.dec
+
+
+[LibraryClasses]
+  UefiLib
+  BaseLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  BaseMemoryLib
+  DebugLib
+  NetLib
+  AmiNetworkCommonLib
+
+
+[Guids]
+  gEfiEventExitBootServicesGuid                 ## SOMETIMES_CONSUMES ## Event
+  gAmiResetSystemEventGuid
+
+[Protocols]
+  gEfiSimpleNetworkProtocolGuid                 ## BY_START
+  gEfiDevicePathProtocolGuid                    ## TO_START
+  gEfiNetworkInterfaceIdentifierProtocolGuid_31 ## TO_START
+  gEfiPciIoProtocolGuid                         ## TO_START
+  gAmiNwsShutdownNotifyProtocolGuid
+                   
+ 
+[Pcd]
+  gEfiNetworkPkgTokenSpaceGuid.PcdSnpCreateExitBootServicesEvent   ## CONSUMES 
+  
+[Depex]
+  gEfiVariableArchProtocolGuid
+ 

@@ -1,0 +1,84 @@
+TOKEN
+    Name  = "OEM_SECURE_BOOT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name = "OEM_SEC_BOOT_DIR"
+End
+
+#======================================================================================#
+#                                    SECURE_BOOT_VARS                                  #
+#======================================================================================#
+#EIP506065 [USI][Lenovo-AIO][M90a] SecureBoot test fail +>>
+ELINK #Fixed WHCK-Secure Boot Logo test+
+    Name  = "$(OemCert_DIR)$(PATH_SLASH)PK_AmiTestPk.cer"
+    Parent = "CertList_PK"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+
+ELINK #Fixed WHCK-Secure Boot Logo test+
+    Name  = "$(OemCert_DIR)$(PATH_SLASH)dummy$(PATH_SLASH)dbx_hash0.cer"
+    Parent = "CertList_dbx"
+    InvokeOrder = AfterParent
+    Disable = Yes
+End
+#EIP506065 [USI][Lenovo-AIO][M90a] SecureBoot test fail +<<
+
+ELINK
+    Name  = "$(OEM_SEC_BOOT_DIR)\M3M_M3L_PK_M90a-2_M940z_M848z.cer"
+    Parent = "CertList_PK"
+    InvokeOrder = AfterParent
+End
+
+TOKEN   #Need add SecureBoot,Create OEM Variables module
+    Name  = "Certificates_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable build rules to create secure variables in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+ELINK 
+    Name  = "$(OEM_SEC_BOOT_DIR)\Desktop_DB_Common.cer"
+    Parent = "CertList_db"
+    InvokeOrder = AfterParent
+End
+
+ELINK 
+    Name  = "$(OEM_SEC_BOOT_DIR)\Lenovo_DB_CA.cer"
+    Parent = "CertList_db"
+    InvokeOrder = AfterParent
+End
+
+TOKEN 
+    Name  = "PkVarFile"
+    Value  = "$(OEM_SEC_BOOT_DIR)\M3M_M3L_PK_M90a-2_M940z_M848z.bin"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+#======================================================================================#
+#                                    SECURE_FLASH_KEY                                  #
+#======================================================================================#
+#TOKEN
+#    Name  = "FWpriv"
+#    Value  = "$(OEM_SEC_BOOT_DIR)\M2R_pri_M90a.bin"
+#    Help  = "Root of trust Key for signed BIOS verification.\Public portion of the Key is inserted as ffs file inside BIOS RTU (FV_BB)\An RSA Key formatted as PKCS#1v2.1 ASN.1 or X.509 DER file."
+#    TokenType = Expression
+#    TargetMAK = Yes
+#End
+
+#TOKEN
+#    Name  = "FWpub"
+#    Value  = "$(OEM_SEC_BOOT_DIR)\M2R_pub_M90a.bin"
+#    Help  = "A Signer Certificate key in the FwCapsule Hdr.\Used as upgrade(new) key in 2-key signing model\An RSA Key formatted as PKCS#1v2.1 ASN.1 or PKCS#12 PFX file."
+#    TokenType = Expression
+#    TargetMAK = Yes
+#End

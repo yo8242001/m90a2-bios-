@@ -1,0 +1,333 @@
+TOKEN
+    Name  = "ClientOneSiliconPkg_FSP_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for ClientOneSiliconPkg Fsp Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DebugLibDebugPortDxe"
+    File  = "DebugLibDebugPort\Dxe\DebugLibDebugPort.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "ClientOneSiliconPkg.DebugLibDebugPortDxe"
+    Arch  = "X64"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "DebugLibDebugPortPei"
+    File  = "DebugLibDebugPort\Pei\DebugLibDebugPort.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "ClientOneSiliconPkg.DebugLibDebugPortPei"
+    ModuleTypes  = "SEC PEI_CORE"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "FspDebugPrintErrorLevelLib"
+    File  = "DebugPrintErrorLevelLib/FspDebugPrintErrorLevelLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DebugPrintErrorLevelLib"
+    Instance  = "ClientOneSiliconPkg.FspDebugPrintErrorLevelLib"
+End
+
+INFComponent
+    Name  = "FspDebugLibService"
+    File  = "FspDebugLibService/FspDebugLibService.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DebugLib"
+    Instance  = "ClientOneSiliconPkg.FspDebugLibService"
+    ModuleTypes  = "PEIM"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "FspEmptyLib"
+    File  = "FspEmptyLib/FspEmptyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.PcdPei"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.PcatSingleSegmentPciCfg2Pei"
+End
+
+LibraryMapping
+    Class = "DebugAgentLib"
+    Instance = "MdeModulePkg.DebugAgentLibNull"
+    Override  = "MdeModulePkg.DxeIpl"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.DxeIpl"
+End
+
+LibraryMapping
+    Class  = "ResetSystemLib"
+    Instance  = "MdeModulePkg.BaseResetSystemLibNull"
+    Override  = "MdeModulePkg.DxeIpl"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "ClientOneSiliconPkg.FspEmptyLib"
+    ModuleTypes  = "PEIM"
+    Override  = "MdeModulePkg.ResetSystemPei"
+End
+
+INFComponent
+    Name  = "FspHelperLib"
+    File  = "FspHelperLib/FspHelperLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FspHelperLib"
+    Instance  = "ClientOneSiliconPkg.FspHelperLib"
+    Arch  = "IA32"
+End
+
+INFComponent
+    Name  = "FspInfoLib"
+    File  = "FspInfoLib/FspInfoLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FspInfoLib"
+    Instance  = "ClientOneSiliconPkg.FspInfoLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "FspSerialIoUartDebugHelperLib"
+    File  = "FspSerialIoUartDebugHelperLib/FspSerialIoUartDebugHelperLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "FspSerialIoUartDebugHelperLib"
+    Instance  = "ClientOneSiliconPkg.FspSerialIoUartDebugHelperLib"
+End
+
+INFComponent
+    Name  = "MmPciCf8Lib"
+    File  = "MmPciCf8Lib/MmPciCf8Lib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.MmPciCf8Lib"
+    ModuleTypes  = "SEC"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.MmPciCf8Lib"
+    Override  = "IntelFsp2Pkg.FspSecCoreT"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.MmPciCf8Lib"
+    Override  = "IntelFsp2Pkg.FspSecCoreM"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.MmPciCf8Lib"
+    Override  = "IntelFsp2Pkg.Fsp22SecCoreS"
+End
+
+LibraryMapping
+    Class  = "MmPciLib"
+    Instance  = "ClientOneSiliconPkg.MmPciCf8Lib"
+    Override  = "MdeModulePkg.PeiMain"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    Override  = "IntelFsp2Pkg.FspSecCoreT"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    Override  = "IntelFsp2Pkg.Fsp22SecCoreS"
+End
+
+LibraryMapping
+    Class  = "PciLib"
+    Instance  = "MdePkg.BasePciLibCf8"
+    Override  = "IntelFsp2Pkg.FspSecCoreM"
+End
+
+
+INFComponent
+    Name  = "MonoStatusCode"
+    File  = "MonoStatusCode/MonoStatusCode.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "MonoStatusCodeLib"
+    Instance  = "ClientOneSiliconPkg.MonoStatusCode"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "MonoStatusCodeNull"
+    File  = "MonoStatusCodeNull/MonoStatusCodeNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "MonoStatusCodeLib"
+    Instance  = "ClientOneSiliconPkg.MonoStatusCodeNull"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "SecFspSiliconLib"
+    File  = "SecFspSiliconLib/SecFspSiliconLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SecFspSiliconLib"
+    Instance  = "ClientOneSiliconPkg.SecFspSiliconLib"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+End
+
+INFComponent
+    Name  = "SecSerialPortInitLib"
+    File  = "SecSerialPortInitLib/SecSerialPortInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SecSerialPortLib"
+    Instance  = "ClientOneSiliconPkg.SecSerialPortInitLib"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "SecSerialPortInitLibNull"
+    File  = "SecSerialPortInitLib/SecSerialPortInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SecSerialPortLib"
+    Instance  = "ClientOneSiliconPkg.SecSerialPortInitLibNull"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "SerialPortLib"
+    File  = "SerialPortLib/SerialPortLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "ClientOneSiliconPkg.SerialPortLib"
+    Arch  = "IA32"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+    Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseSerialPortLibNull"
+    File  = "Library/BaseSerialPortLibNull/BaseSerialPortLibNull.inf"
+    Package  = "MdePkg"
+    Path  = "MDEPKG_DIR"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "MdePkg.BaseSerialPortLibNull"
+    Arch  = "IA32"
+    ModuleTypes  = "PEI_CORE PEIM SEC"
+    Token = "DEBUG_MODE" "=" "0"
+End
+
+INFComponent
+    Name  = "DxeTscTimerLib"
+    File  = "TscAcpiTimerLib/DxeTscTimerLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "ClientOneSiliconPkg.DxeTscTimerLib"
+    Arch  = "x64"
+    Token = "X64_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiTscTimerLib"
+    File  = "TscAcpiTimerLib/PeiTscTimerLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "ClientOneSiliconPkg.PeiTscTimerLib"
+    ModuleTypes  = "PEIM PEI_CORE"
+End
+
+INFComponent
+    Name  = "SecTscTimerLib"
+    File  = "TscAcpiTimerLib/SecTscTimerLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "TimerLib"
+    Instance  = "ClientOneSiliconPkg.SecTscTimerLib"
+    ModuleTypes  = "SEC"
+End

@@ -1,0 +1,257 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "CPU0CST.aml",
+  "SSDT",
+  2,
+  "PmRef",
+  "Cpu0Cst",
+  0x3001
+  )
+{
+External(\_SB.PR00, DeviceObj)
+External(PWRS)
+External(CFGD)
+External(PF00)
+External(FMBL)
+External(FEMD)
+External(PFLV)
+External(C6MW)       
+External(C7MW)       
+External(CDMW)       
+External(C6LT)       
+External(C7LT)       
+External(CDLT)       
+External(CDLV)       
+External(CDPW)       
+
+Scope(\_SB.PR00)
+{
+  
+  
+  
+  
+  
+  Name ( C1TM, Package()
+  {
+    ResourceTemplate () {Register(FFixedHW, 0, 0, 0)},
+    1,
+    1,
+    0x3E8
+  })
+
+  
+  
+  
+  Name ( C6TM, Package()
+  {
+     ResourceTemplate () {Register(SystemIO, 8, 0, 0x1815)},
+     2,
+     0,
+     0x15E
+   })
+
+  
+  
+  
+  Name ( C7TM, Package()
+  {
+     ResourceTemplate () {Register(SystemIO, 8, 0, 0x1816)},
+     2,
+     0,
+     0xC8
+   })
+
+  
+  
+  
+  Name ( CDTM, Package()
+  {
+     ResourceTemplate () {Register(SystemIO, 8, 0, 0x1816)},
+     3,
+     0,
+     0
+   })
+  
+  
+  
+  Name ( MWES, ResourceTemplate(){Register(FFixedHW, 1, 2, 0x00, 1)})
+  
+  
+  
+  Name (AC2V, 0)
+  Name (AC3V, 0)
+  
+  
+  
+  Name ( C3ST, Package()
+  {
+    3,
+    Package() {},
+    Package() {},
+    Package() {}
+  })
+  
+  
+  
+  Name ( C2ST, Package()
+  {
+    2,
+    Package() {},
+    Package() {}
+  })
+  
+  
+  
+  Name ( C1ST, Package()
+  {
+    1,
+    Package() {}
+  })
+  
+  
+  
+  Name(CSTF, 0)
+  
+  
+  
+  
+  Method (_CST, 0, Serialized)
+  {
+    If(LNot(CSTF))
+    {
+     
+     
+     
+     
+     Store (C6LT, Index(C6TM, 2))
+     Store (C7LT, Index(C7TM, 2))
+     Store (CDLT, Index(CDTM, 2))
+     
+     
+     
+     Store (CDPW, Index(CDTM, 3))
+     Store (CDLV, Index (DerefOf (Index (CDTM, 0)),7))
+     
+     
+     
+     
+     
+
+     If(LAnd(And(CFGD, 0x00000800), And(PF00,0x200)))
+     {
+      
+      
+      
+      
+      
+
+      Store (MWES, Index (C1TM, 0))
+      Store (MWES, Index (C6TM, 0))
+      Store (MWES, Index (C7TM, 0))
+      Store (MWES, Index (CDTM, 0))
+
+      Store (C6MW, Index (DerefOf (Index (C6TM, 0)),7))
+      Store (C7MW, Index (DerefOf (Index (C7TM, 0)),7))
+      Store (CDMW, Index (DerefOf (Index (CDTM, 0)),7))
+     }
+     ElseIf (LAnd(And(CFGD, 0x00000800), And(PF00,0x100)))
+     {
+      
+      
+      
+      Store (MWES, Index (C1TM, 0))
+     }
+
+     Store (Ones, CSTF)
+    }
+    
+    
+    
+    Store(Zero, AC2V)
+    Store(Zero, AC3V)
+    
+    
+    
+    
+    Store (C1TM, Index (C3ST,1))
+
+    If(And(CFGD,0x00000020))
+    {
+      Store (C7TM, Index (C3ST,2))
+      Store (Ones, AC2V)
+    }ElseIf(And(CFGD,0x00000010))
+    {
+      Store (C6TM, Index (C3ST,2))
+      Store (Ones, AC2V)
+    }
+    If(And(CFGD,0x00004000)) {
+      Store (CDTM, Index (C3ST,3))
+      Store (Ones, AC3V)
+    }
+
+    
+    
+    
+    If(LAnd(AC2V, AC3V))
+    {
+    Return (C3ST)
+    }
+    ElseIf(AC2V)
+    {
+     Store (DerefOf (Index (C3ST,1)), Index (C2ST,1))
+     Store (DerefOf (Index (C3ST,2)), Index (C2ST,2))
+     Return (C2ST)
+    }
+    ElseIf(AC3V)
+    {
+    Store (DerefOf (Index (C3ST,1)), Index (C2ST,1))
+    Store (DerefOf (Index (C3ST,3)), Index (C2ST,2))
+    Store (2, Index (DerefOf (Index (C2ST, 2)),1))
+    Return (C2ST)
+    }
+    Else
+    {
+    Store (DerefOf (Index (C3ST,1)), Index (C1ST,1))
+    Return (C1ST)
+    }
+  }
+}
+}

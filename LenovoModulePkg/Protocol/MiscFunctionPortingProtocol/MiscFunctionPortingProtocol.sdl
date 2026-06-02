@@ -1,0 +1,70 @@
+TOKEN
+    Name  = "MISC_FUNCTION_PORTING_PROTOCOL_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable MiscFunctionPortingProtocol support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "MISC_FUNCTION_PORTING_PROTOCOL_DIR"
+End  
+
+MODULE
+    File  = "MiscFunctionPortingProtocol.mak"
+End
+
+ELINK
+    Name  = "CheckBatteryLevelList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "GetCpuSpeedList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "GetCpuFsbList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "GetCpuCoreCountList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "GetMemorySpeedList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "GetMemorySizeList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MainSystemSummaryOnboardEthernetList"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "MainSystemSummaryOnboardAudioList"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name  = "MiscFunctionPortingProtocol"
+    File  = "MiscFunctionPortingProtocol.inf"
+    ModuleTypes  = "DXE_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+FFS_FILE
+    Name  = "MiscFunctionPortingProtocol"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "LenovoModulePkg.MiscFunctionPortingProtocol"
+    Apriori_Index  = "3"
+End

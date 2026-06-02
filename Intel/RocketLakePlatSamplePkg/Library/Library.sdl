@@ -1,0 +1,600 @@
+TOKEN
+    Name  = "Platform_Library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Platform Library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+ELINK
+    Name  = "-D AMI_DEBUG_INTERFACE_PARAMETER=0x82"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "0"    
+End
+
+ELINK
+    Name  = "-D AMI_DEBUG_INTERFACE_PARAMETER=0x90"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "DEBUG_MESSAGES_INTERFACE" "=" "1"    
+End
+
+TOKEN
+    Name  = "AMI_SMBUS_BUSY_WAIT_DELAY_SUPPORT"
+    Value  = "0"
+    Help  = "1: Wait smbus host busy delay, 0: Normal."
+    TokenType = Boolean
+End
+
+ELINK
+    Name  = "-D SMBUS_BUSY_WAIT_DELAY"
+    Parent  = "*_*_*_CC_FLAGS"
+    Type  = "BuildOptions"
+    InvokeOrder = AfterParent
+    Token = "AMI_SMBUS_BUSY_WAIT_DELAY_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiPolicyInitLib"
+    File  = "PeiPolicyInitLib/PeiPolicyInitLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyInitLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiPolicyInitLib"
+    File  = "PeiPolicyInitLib/PeiPolicyInitLibFsp.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyInitLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+# INFComponent
+#     Name  = "PeiPlatformRecoveryLib"
+#     File  = "PeiPlatformRecoveryLib/PeiPlatformRecoveryLib.inf"
+#     Package  = "RocketLakePlatSamplePkg"
+# End
+
+# LibraryMapping
+#     Class  = "PeiPlatformRecoveryLib"
+#     Instance  = "RocketLakePlatSamplePkg.PeiPlatformRecoveryLib"
+#     ModuleTypes  = "PEIM"
+# End
+
+INFComponent
+    Name  = "PeiPolicyBoardConfigLib"
+    File  = "PeiPolicyBoardConfigLib/PeiPolicyBoardConfigLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyBoardConfigLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyBoardConfigLib"
+    ModuleTypes  = "PEIM PEI_CORE SEC"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiPolicyBoardConfigLib"
+    File  = "PeiPolicyBoardConfigLib/PeiPolicyBoardConfigLibFsp.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyBoardConfigLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyBoardConfigLib"
+    ModuleTypes  = "PEIM PEI_CORE SEC"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiPolicyDebugLib"
+    File  = "PeiPolicyDebugLib/PeiPolicyDebugLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyDebugLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyDebugLib"
+    ModuleTypes  = "PEIM PEI_CORE SEC"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+#INFComponent
+#    Name  = "PeiSerialPortParameterLib"
+#    File  = "PeiSerialPortParameterLib/PeiSerialPortParameterLib.inf"
+#    Package  = "RocketLakePlatSamplePkg"
+#End
+
+#LibraryMapping
+#    Class  = "SerialPortParameterLib"
+#    Instance  = "RocketLakePlatSamplePkg.PeiSerialPortParameterLib"
+#    ModuleTypes  = "PEI_CORE PEIM"
+#End
+
+INFComponent
+    Name  = "PeiPolicyDebugLib"
+    File  = "PeiPolicyDebugLib/PeiPolicyDebugLibFsp.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyDebugLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyDebugLib"
+    ModuleTypes  = "PEIM PEI_CORE SEC"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiPolicyUpdateLib"
+    File  = "PeiPolicyUpdateLib/PeiPolicyUpdateLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyUpdateLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyUpdateLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiPolicyUpdateLib"
+    File  = "PeiPolicyUpdateLib/PeiPolicyUpdateLibFsp.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "PeiPolicyUpdateLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiPolicyUpdateLib"
+    ModuleTypes  = "PEIM"
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseBmpSupportLib"
+    File  = "../../../MdeModulePkg/Library/BaseBmpSupportLib/BaseBmpSupportLib.inf"
+    Package  = "MdeModulePkg"
+    Help  = "For PeiPolicyUpdateLib"
+End
+
+LibraryMapping
+    Class  = "BmpSupportLib"
+    Instance  = "MdeModulePkg.BaseBmpSupportLib"
+End
+
+INFComponent
+    Name  = "PeiWdtAppLib"
+    File  = "PeiWdtAppLib/PeiWdtAppLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiWdtAppLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiWdtAppLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PlatformInitLib"
+    File  = "PlatformInitLib/PlatformInitLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "PlatformInitLib"
+    Instance  = "RocketLakePlatSamplePkg.PlatformInitLib"
+    Token = "FSP_WRAPPER_ENABLE" "=" "1"
+    Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "DxePssLib"
+    File  = "PssLib/PssLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PssLib"
+    Instance  = "RocketLakePlatSamplePkg.DxePssLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiI2cAccessLib"
+    File  = "PeiI2cAccessLib/PeiI2cAccessLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "I2cAccessLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiI2cAccessLib"
+End
+
+INFComponent
+    Name  = "PeiWdtAppLibNull"
+    File  = "PeiWdtAppLibNull/PeiWdtAppLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+INFComponent
+    Name  = "DxeFirmwareVersionInfoLib"
+    File  = "DxeFirmwareVersionInfoLib/DxeFirmwareVersionInfoLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeFirmwareVersionInfoLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeFirmwareVersionInfoLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DxePolicyBoardConfigLib"
+    File  = "DxePolicyBoardConfigLib/DxePolicyBoardConfigLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxePolicyBoardConfigLib"
+    Instance  = "RocketLakePlatSamplePkg.DxePolicyBoardConfigLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DxePolicyUpdateLib"
+    File  = "DxePolicyUpdateLib/DxePolicyUpdateLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxePolicyUpdateLib"
+    Instance  = "RocketLakePlatSamplePkg.DxePolicyUpdateLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DxeSmmAcpiCustomLib"
+    File  = "DxeSmmAcpiCustomLib/DxeSmmAcpiCustomLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeSmmAcpiCustomLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeSmmAcpiCustomLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+#INFComponent
+#    Name  = "DxeSmmSerialPortParameterLib"
+#    File  = "DxeSmmSerialPortParameterLib/DxeSmmSerialPortParameterLib.inf"
+#    Package  = "RocketLakePlatSamplePkg"
+#End
+
+#LibraryMapping
+#    Class  = "SerialPortParameterLib"
+#    Instance  = "RocketLakePlatSamplePkg.DxeSmmSerialPortParameterLib"
+#    ModuleTypes  = "DXE_DRIVER DXE_SMM_DRIVER SMM_CORE UEFI_APPLICATION UEFI_DRIVER DXE_RUNTIME_DRIVER"
+#    Arch  = "X64"
+#End
+
+INFComponent
+    Name  = "DxeSmmScriptLib"
+    File  = "DxeSmmScriptLib/DxeSmmScriptLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeSmmScriptLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeSmmScriptLib"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiGetFvInfoLib"
+    File  = "PeiGetFvInfoLib/PeiGetFvInfoLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "PeiGetFvInfoLib"
+    Instance  = "RocketLakePlatSamplePkg.PeiGetFvInfoLib"
+    ModuleTypes  = "PEIM"
+End
+
+# INFComponent
+#     Name  = "BasePlatformCmosLib"
+#     File  = "BasePlatformCmosLib/BasePlatformCmosLib.inf"
+#     Package  = "RocketLakePlatSamplePkg"
+# End
+
+# LibraryMapping
+#     Class  = "BasePlatformCmosLib"
+#     Instance  = "RocketLakePlatSamplePkg.BasePlatformCmosLib"
+# End
+
+INFComponent
+    Name  = "BootGuardRevocationLib"
+    File  = "BootGuardRevocationLib/BootGuardRevocationLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "BootGuardRevocationLib"
+    Instance  = "RocketLakePlatSamplePkg.BootGuardRevocationLib"
+End
+
+INFComponent
+    Name  = "DxeAcpiGnvsInitLib"
+    File  = "DxeAcpiGnvsInitLib/DxeAcpiGnvsInitLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeAcpiGnvsInitLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeAcpiGnvsInitLib"
+End
+
+#INFComponent
+#    Name  = "DxeCoreSerialPortParameterLib"
+#    File  = "DxeCoreSerialPortParameterLib/DxeCoreSerialPortParameterLib.inf"
+#    Package  = "RocketLakePlatSamplePkg"
+#End
+
+#LibraryMapping
+#    Class  = "SerialPortParameterLib"
+#    Instance  = "RocketLakePlatSamplePkg.DxeCoreSerialPortParameterLib"
+#    ModuleTypes  = "DXE_CORE"
+#    Arch  = "X64"
+#End
+
+# INFComponent
+#     Name  = "SmmIoLib"
+#     File  = "SmmIo/SmmIoLib.inf"
+#     Package  = "RocketLakePlatSamplePkg"
+# End
+
+# LibraryMapping
+#     Class  = "SmmIoLib"
+#     Instance  = "RocketLakePlatSamplePkg.SmmIoLib"
+#     ModuleTypes  = "DXE_SMM_DRIVER"
+# End
+
+INFComponent
+    Name  = "BaseSerialPortLib"
+    File  = "BaseSerialPortLib/BaseSerialPortLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "SerialPortLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseSerialPortLib"
+End
+
+INFComponent
+    Name  = "BaseSerialPortParameterLibPcd"
+    File  = "BaseSerialPortParameterLibPcd/BaseSerialPortParameterLibPcd.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "SerialPortParameterLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseSerialPortParameterLibPcd"
+End
+
+INFComponent
+    Name  = "BaseUsb3DebugPortParameterLibCmos"
+    File  = "BaseUsb3DebugPortParameterLibCmos/BaseUsb3DebugPortParameterLibCmos.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "Usb3DebugPortParameterLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseUsb3DebugPortParameterLibCmos"
+End
+
+INFComponent
+    Name  = "BaseGpioExpanderLibNull"
+    File  = "BaseGpioExpanderLibNull/BaseGpioExpanderLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "GpioExpanderLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseGpioExpanderLibNull"
+End
+
+INFComponent
+  Name  = "BaseSerialIoUartDebugHelperLib"
+  File  = "BaseSerialIoUartDebugHelperLib/BaseSerialIoUartDebugHelperLib.inf"
+  Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+  Class  = "SerialIoUartDebugHelperLib"
+  Instance  = "RocketLakePlatSamplePkg.BaseSerialIoUartDebugHelperLib"
+End
+
+INFComponent
+  Name  = "BaseSerialIoUartDebugPropertyLib"
+  File  = "SerialIoUartDebugPropertyLib/BaseSerialIoUartDebugPropertyLib.inf"
+  Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+  Class  = "SerialIoUartDebugPropertyLib"
+  Instance  = "RocketLakePlatSamplePkg.BaseSerialIoUartDebugPropertyLib"
+End
+
+INFComponent
+  Name  = "PeiSerialIoUartDebugPropertyLib"
+  File  = "SerialIoUartDebugPropertyLib/PeiSerialIoUartDebugPropertyLib.inf"
+  Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+  Class  = "SerialIoUartDebugPropertyLib"
+  Instance  = "RocketLakePlatSamplePkg.PeiSerialIoUartDebugPropertyLib"
+  ModuleTypes  = "PEI_CORE PEIM"
+  Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+  Name  = "DxeCoreSerialIoUartDebugPropertyLib"
+  File  = "SerialIoUartDebugPropertyLib/DxeCoreSerialIoUartDebugPropertyLib.inf"
+  Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+  Class  = "SerialIoUartDebugPropertyLib"
+  Instance  = "RocketLakePlatSamplePkg.DxeCoreSerialIoUartDebugPropertyLib"
+  ModuleTypes  = "DXE_CORE"
+  Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+  Name  = "DxeSmmSerialIoUartDebugPropertyLib"
+  File  = "SerialIoUartDebugPropertyLib/DxeSmmSerialIoUartDebugPropertyLib.inf"
+  Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+  Class  = "SerialIoUartDebugPropertyLib"
+  Instance  = "RocketLakePlatSamplePkg.DxeSmmSerialIoUartDebugPropertyLib"
+  ModuleTypes  = "DXE_DRIVER DXE_SMM_DRIVER SMM_CORE UEFI_APPLICATION UEFI_DRIVER DXE_RUNTIME_DRIVER"
+  Token = "DEBUG_MODE" "=" "1"
+End
+
+INFComponent
+    Name  = "HidI2cPlatformSupportLib"
+    File  = "DxeHidI2cPlatformSupportLib/DxeHidI2cPlatformSupportLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "HidI2cPlatformSupportLib"
+    Instance  = "RocketLakePlatSamplePkg.HidI2cPlatformSupportLib"
+End
+
+INFComponent
+    Name  = "DxeInstallNhltTableLib"
+    File  = "DxeInstallNhltTableLib/DxeInstallNhltTableLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "DxeInstallNhltTableLib"
+    Instance  = "RocketLakePlatSamplePkg.DxeInstallNhltTableLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "BaseEcHwLib"
+    File  = "BaseEcHwLib/BaseEcHwLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+End
+
+LibraryMapping
+    Class  = "EcHwLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseEcHwLib"
+End
+
+INFComponent
+    Name  = "BaseEcLib"
+    File  = "BaseEcLib/BaseEcLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseEcLib"
+    File  = "BaseEcLibNull/BaseEcLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "EcLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseEcLib"
+End
+
+INFComponent
+    Name  = "BaseEcMiscLib"
+    File  = "BaseEcMiscLib/BaseEcMiscLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseEcMiscLib"
+    File  = "BaseEcMiscLibNull/BaseEcMiscLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "EcMiscLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseEcMiscLib"
+End
+
+INFComponent
+    Name  = "BaseEcTcssLib"
+    File  = "BaseEcTcssLib/BaseEcTcssLib.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "CRB_EC_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "BaseEcTcssLib"
+    File  = "BaseEcTcssLibNull/BaseEcTcssLibNull.inf"
+    Package  = "RocketLakePlatSamplePkg"
+    Token = "CRB_EC_SUPPORT" "=" "0"
+End
+
+LibraryMapping
+    Class  = "EcTcssLib"
+    Instance  = "RocketLakePlatSamplePkg.BaseEcTcssLib"
+End
+
+PcdMapping
+    Name  = "PcdSourceDebugUseUsb"
+    GuidSpace  = "gPlatformModuleTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdRecoveryFileName"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsDynamicDefault"
+    DataType  = "Pointer"
+    Length  = 20h
+    Value  = 'L"FVMAIN.FV"'
+    TargetDSC = Yes
+End

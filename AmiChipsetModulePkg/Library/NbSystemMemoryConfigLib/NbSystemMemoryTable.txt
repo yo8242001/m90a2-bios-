@@ -1,0 +1,28 @@
+#ifndef  __AMI_OEM_SYSTEM_MEMORY_TABLE_H__   //To Avoid this header get compiled twice
+#define  __AMI_OEM_SYSTEM_MEMORY_TABLE_H__
+
+//
+// Memory SPD data.
+//
+static const UINT8 mOemDimm0SpdTable[] = @Token(NB_OEM_DIMM0_SPD_DATA);
+static const UINT8 mOemDimm1SpdTable[] = @Token(NB_OEM_DIMM1_SPD_DATA);
+static const UINT8 mOemDimm2SpdTable[] = @Token(NB_OEM_DIMM2_SPD_DATA);
+static const UINT8 mOemDimm3SpdTable[] = @Token(NB_OEM_DIMM3_SPD_DATA);
+
+//
+// DQ mapping to CMD/CTL/CLK, from the CPU side.
+//
+static const UINT8 mOemDqByteMap[2][6][2] = @Token(NB_OEM_DQ_MAP_CPU2DRAM_MAP);
+
+//
+// DQS byte swizzling between CPU and DRAM.
+//
+static const UINT8 mOemDqsMapCpu2Dram[2][8] = @Token(NB_OEM_DQS_MAP_CPU2DRAM);
+
+//
+// RCOMP target values for RdOdt, WrDS, WrDSCmd, WrDSCtl, WrDSClk.
+//
+static const UINT16 mOemRcompTargetCml[5] = @Token(NB_OEM_RCOMP_TARGET_CML);
+static const UINT16 mOemRcompTargetRkl[5] = @Token(NB_OEM_RCOMP_TARGET_RKL);
+
+#endif // __AMI_OEM_SYSTEM_MEMORY_TABLE_H__

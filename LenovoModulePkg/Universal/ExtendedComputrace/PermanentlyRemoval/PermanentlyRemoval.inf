@@ -1,0 +1,55 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+
+
+[Defines]
+  INF_VERSION                = 0x00010005
+  VERSION_STRING             = 1.0
+  BASE_NAME                  = PermanentlyRemoval
+  MODULE_TYPE                = DXE_DRIVER
+  FILE_GUID                  = 57D16189-7A07-4efd-9701-5A19FE120E73
+  ENTRY_POINT                = PermanentlyRemovalEntryPoint
+  PI_SPECIFICATION_VERSION   = 0x0001000A
+
+[Sources]
+  PermanentlyRemoval.c
+
+[Packages]
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  OEMEMLib
+  LEMPostFlagLib
+  LEMComputraceLib
+  LEMBoardIdsLib
+
+[Protocols]
+  gRomHoleReplacementProtocolGuid
+  gLEMComputraceDxeProtocolGuid
+
+[Guids]
+  gLemTseSetupSaveAndResetEventGuid
+  
+[Depex.common.DXE_DRIVER]
+  gEfiLEMPostFlagProtocolGuid
+

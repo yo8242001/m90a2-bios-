@@ -1,0 +1,15 @@
+#if (NV_OP_SUPPORT == 1)
+include("../TpvNvs.asl")
+include("PchPowerResource.asl")
+include("NvdGPUPch.asl")
+include("NviGPUPch.asl")
+include("NvGC6v2Pch.asl")
+include("NvGPSPch.asl")
+include("NvWmiPch.asl")
+#else
+include("../TpvNvs.asl")
+include("PchPowerResource.asl")
+include("AtidGPUPch.asl")
+include("AtiGPUPch.asl")
+include("AtiGDmiscPch.asl")
+#endif

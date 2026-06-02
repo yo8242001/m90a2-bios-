@@ -1,0 +1,79 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+
+## @file
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SwSmi534D0140
+  FILE_GUID                      = 6F9B3CFA-1AF2-4174-A1C7-8F6310D68BE4
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  VERSION_STRING                 = 1.0
+  PI_SPECIFICATION_VERSION       = 0x0001000A
+  ENTRY_POINT                    = BiosSwSmi534D0140EntryPoint
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  ../BiosSwSmiCommon.c
+  ../BiosSwSmiCommon.h
+  SwSmi534D0140.c
+  SwSmi534D0140.h
+  CheckForPresenceofPassword.c
+  ChangeRequirementofPasswordforAFU.c
+  ChangeClearBiosPassword.c
+  ComputeHash.c
+  CheckPassword.c
+  ../SwSmi534D0040/HdpEraseUnitAppSmi.c
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  MdePkg/MdePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  AmiTsePkg/AmiTsePrivatePkg.dec
+  
+[LibraryClasses]
+  AmiDxeLib
+  UefiDriverEntryPoint
+  LEMBSPLib
+  OEMEMLib
+  AmiBufferValidationLib
+  LEMBoardIdsLib
+  
+[Protocols]
+  gEfiSmmBase2ProtocolGuid
+  gEfiOemSwSmiDispatchProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  gAssetIDSmmProtocolGuid
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+  gRomHoleReplacementSmmProtocolGuid
+  gLemPasswordSmmStoreProtocolGuid
+  
+[Guids]
+  gLenovoGlobalVariableGuid
+  gAmiTseSetupVarGuid
+
+[Depex.common.DXE_SMM_DRIVER]
+  gEfiSmmBase2ProtocolGuid       AND
+  gEfiOemSwSmiDispatchProtocolGuid AND
+  gAssetIDSmmProtocolGuid AND
+  gEfiLenovoPasswordEncodeSmmProtocolGuid
+  

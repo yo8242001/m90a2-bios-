@@ -1,0 +1,140 @@
+TOKEN
+    Name  = "Graphics_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Graphics LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "DxeGraphicsInitLib"
+    File  = "DxeGraphicsInitLib/DxeGraphicsInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeGraphicsInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeGraphicsInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "DxeGraphicsPolicyLib"
+    File  = "DxeGraphicsPolicyLib/DxeGraphicsPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeGraphicsPolicyLib"
+    Instance  = "ClientOneSiliconPkg.DxeGraphicsPolicyLib"
+End
+
+INFComponent
+    Name  = "DxeGraphicsPolicyLibNull"
+    File  = "DxeGraphicsPolicyLibNull/DxeGraphicsPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "DxeIgdOpRegionInitLib"
+    File  = "DxeIgdOpRegionInitLib/DxeIgdOpRegionInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DxeIgdOpRegionInitLib"
+    Instance  = "ClientOneSiliconPkg.DxeIgdOpRegionInitLib"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "PeiDisplayInitLib"
+    File  = "PeiDisplayInitLibGen12/PeiDisplayInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_IGD_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "DisplayInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiDisplayInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_IGD_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiDisplayInitLibNull"
+    File  = "PeiDisplayInitLibNull/PeiDisplayInitLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_IGD_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "DisplayInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiDisplayInitLibNull"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_IGD_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiDisplayLib"
+    File  = "PeiDisplayLib/PeiDisplayLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiDisplayLibNull"
+    File  = "PeiDisplayLibNull/PeiDisplayLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "DisplayLib"
+    Instance  = "ClientOneSiliconPkg.PeiDisplayLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiGraphicsDisableInitLib"
+    File  = "PeiGraphicsDisableInitLib/PeiGraphicsDisableInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_IGD_ENABLE" "=" "0"
+End
+
+LibraryMapping
+    Class  = "GraphicsInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiGraphicsDisableInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_IGD_ENABLE" "=" "0"
+End
+
+INFComponent
+    Name  = "PeiGraphicsInitLib"
+    File  = "PeiGraphicsInitLibGen12/PeiGraphicsInitLib.inf"
+    Package  = "ClientOneSiliconPkg"
+    Token = "PCD_IGD_ENABLE" "=" "1"
+End
+
+LibraryMapping
+    Class  = "GraphicsInitLib"
+    Instance  = "ClientOneSiliconPkg.PeiGraphicsInitLib"
+    ModuleTypes  = "PEIM"
+    Token = "PCD_IGD_ENABLE" "=" "1"
+End
+
+INFComponent
+    Name  = "PeiGraphicsPolicyLib"
+    File  = "PeiGraphicsPolicyLibGen12/PeiGraphicsPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiGraphicsPolicyLibNull"
+    File  = "PeiGraphicsPolicyLibNull/PeiGraphicsPolicyLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiGraphicsPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiGraphicsPolicyLib"
+    ModuleTypes  = "PEIM"
+End

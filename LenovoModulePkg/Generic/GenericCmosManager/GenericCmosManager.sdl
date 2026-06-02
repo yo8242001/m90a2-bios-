@@ -1,0 +1,50 @@
+TOKEN
+	Name  = "GENERIC_CMOS_MANAGER_SUPPORT"
+	Value  = "1"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes	
+	Master = Yes
+	Token = "CMOS_MANAGER_SUPPORT" "=" "1"
+	Help  = "Main switch to enable GenericCmosManager support in Project"
+End
+
+PATH
+	Name  = "GENERIC_CMOS_MANAGER_PATH" 
+	Help  = "Lenovo generic Cmos Manager"
+End
+
+ELINK
+	Name  = "$(GENERIC_CMOS_MANAGER_PATH)\GenericCmosManager.ssp"
+	Parent  = "ADDON_SSP_FILES"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "CMOS_RECOVERY_0162_ERROR"
+    Value  = "0xe9"
+    Help  = "LEM_D20140723_FL_EIP176109 cmos Second bank flag for recovery fail report 0162 ,project owner check offset not be used"
+    TokenType = Integer
+    TargetH = Yes
+    TargetEQU = Yes
+    Range  = "0x80 - 0xFF"
+End
+
+#TOKEN
+#    Name  = "LEM_CMOS_MANAGER_TEST_REG_00"
+#    Value  = "0x60"
+#    Help  = "AssetID flag on recovery mode CMOS REG"
+#    TokenType = Integer
+#    TargetEQU = Yes
+#    TargetH = Yes
+#End
+
+#TOKEN
+#    Name  = "LEM_CMOS_MANAGER_TEST_REG_01"
+#    Value  = "0x8F"
+#    Help  = "AssetID flag on recovery mode CMOS REG"
+#    TokenType = Integer
+#    TargetEQU = Yes
+#    TargetH = Yes
+#End

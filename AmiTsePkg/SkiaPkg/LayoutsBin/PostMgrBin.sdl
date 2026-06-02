@@ -1,0 +1,313 @@
+TOKEN
+	Name  = "PostMgrBin_SUPPORT"
+	Value  = "1"
+	TargetMAK = Yes
+    TargetH = Yes
+	Help  = "Switch for Enabling PasswordMgrBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+ELINK
+    Name  = "PostMgr"
+    Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "Non_Hii_View_Type_ProgressBar_Page,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_ListBox_Page,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_PostMgr_TextBox_Page,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_PostMgr_InfoBox_Page,"
+    Parent  = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name = "Non_Hii_View_Type_Popup_Protocol_MsgBox_Page,"
+    Parent = "ESA_POPUP_PAGES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_ProgressBar_Page,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_ListBox_Page,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_PostMgr_TextBox_Page,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Non_Hii_View_Type_PostMgr_InfoBox_Page,"
+    Parent  = "ESA_SKIP_PAGES_FOR_SOFTKBD"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "LIST_CONTROL_ADD_PATH"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0,LIST_BOX_PAGE, 0x4001},"   #page container
+    Parent  = "LIST_CONTROL_ADD_PATH"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL,LIST_BOX_PAGE,LIST_BOX__IMAGE1, DisplayID_LisboxPopup_Image1},"       #backgroundimage
+    Parent  = "LIST_CONTROL_ADD_PATH"                       #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL,LIST_BOX_PAGE,LIST_BOX_IMAGE3, DisplayID_LisboxPopup_Image3},"       #backgroundimage
+    Parent  = "LIST_CONTROL_ADD_PATH"                       #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,LIST_BOX_PAGE,LIST_BOX__IMAGE2, DisplayID_LisboxPopup_Image2},"   #popup password image
+    Parent  = "LIST_CONTROL_ADD_PATH"                                                 #parent is page container
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STRING_TOKEN(STR_FILE_SYSTEM),GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,LIST_BOX_PAGE,LIST_BOX_TITLE,DisplayID_LisboxPopup_Title},"  #list box page title
+    Parent  = "LIST_CONTROL_ADD_PATH"                                                                      #parent is list box node
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_BESTFIT_CONTROL_CONTAINER,LIST_BOX_PAGE,LIST_BOX_BF1, DisplayID_LisboxPopup_BF1},"  #best fit container1
+    Parent  = "LIST_CONTROL_ADD_PATH"                                                                                               #parent is list box node
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STRING_TOKEN(STR_FILE_SYSTEM),GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,LIST_BOX_BF1,LIST_BOX_HELP,DisplayID_LisboxPopup_Help},"  #list box page title
+    Parent  = "LIST_CONTROL_ADD_PATH"                                                                      #parent is best fit container1 
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,GUI_VALUE_TYPE_OPTION_SELECTION,GUI_VIEW_LISTBOX_CONTROL,LIST_BOX_BF1, LIST_BOX_CONTROL,DisplayID_LisboxPopup_ListControl},"   #list container
+    Parent  = "LIST_CONTROL_ADD_PATH"                                                           #parent is best fit container1 
+    InvokeOrder = AfterParent
+End
+
+#removed because of the redundacy - selection has to be done through the listbox. Ok can't get currently selected item.
+#ELINK
+#    Name  = "{AddBootPathListBoxOkCallback, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, LIST_BOX_PAGE,LIST_BOX_BUTTON1,DisplayID_LisboxPopup_Button1},"   #ok button parent is page container
+#    Parent  = "LIST_CONTROL_ADD_PATH"
+#    InvokeOrder = AfterParent
+#End
+
+
+ELINK
+    Name  = "{AddBootPathListBoxCancelCallback, STR_CTRL_CANCEL,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, LIST_BOX_PAGE,LIST_BOX_BUTTON2,DisplayID_LisboxPopup_Button2},"  #cancel button parent is page container
+    Parent  = "LIST_CONTROL_ADD_PATH"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0, PROGRESS_BAR_PAGE,DisplayID_ProgressBar_Page},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,PROGRESS_BAR_PAGE, PROGRESS_BAR_IMAGE1,DisplayID_ProgressBar_Image1},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL, PROGRESS_BAR_PAGE, PROGRESS_BGIMAGE, DisplayID_PostMgr_ProgressBar_BGImage},"       #backgroundimage
+    Parent  = "PROGRESS_BAR_NODE_LIST"                      #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,PROGRESS_BAR_PAGE,PROGRESS_BAR_IMAGE2, DisplayID_ProgressBar_Image2},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,PROGRESS_BAR_PAGE,PROGRESS_BAR_TITLE,DisplayID_ProgressBar_Title},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,PROGRESS_BAR_PAGE,PROGRESS_BAR_DISPLAY_TEXT,DisplayID_ProgressBar_Text},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL,0,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,PROGRESS_BAR_PAGE,PROGRESS_BAR_DISPLAY_PERCENT,DisplayID_ProgressBar_Text_Percentage},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0,0, GUI_VIEW_PROGRESS_BAR_CONTROL,PROGRESS_BAR_PAGE,PROGRESS_BAR_DISPLAY_PROGRESS,DisplayID_ProgrssBarControl},"
+    Parent  = "PROGRESS_BAR_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "INFOBOX_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0, NodeID_PostMgr_InfoBox_Page, DisplayID_PostMgr_InfoBox_Page},"   #page container
+    Parent  = "INFOBOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL, NodeID_PostMgr_InfoBox_Page, NodeID_PostMgr_InfoBox_Background_Image, DisplayID_PostMgr_InfoBox_Background_Image},"       #backgroundimage
+    Parent  = "INFOBOX_NODE_LIST"                      #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL, NodeID_PostMgr_InfoBox_Page, NodeID_PostMgr_InfoBox_BGImage, DisplayID_PostMgr_InfoBox_BGImage},"       #backgroundimage
+    Parent  = "INFOBOX_NODE_LIST"                      #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,NodeID_PostMgr_InfoBox_Page, NodeID_PostMgr_InfoBox_Panel_Image, DisplayID_PostMgr_InfoBox_Panel_Image},"   #debug messages image
+    Parent  = "INFOBOX_NODE_LIST"                                                 #parent is page container
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_EMPTY_STRING,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_PostMgr_InfoBox_Page,NodeID_PostMgr_InfoBox_Title,DisplayID_PostMgr_InfoBox_Title},"  #pop up page title
+    Parent  = "INFOBOX_NODE_LIST"                                                                      #parent is pagecontainer
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{NULL,STR_EMPTY_STRING,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_PostMgr_InfoBox_Page,NodeID_PostMgr_InfoBox_Text,DisplayID_PostMgr_InfoBox_Text},"
+    Parent  = "INFOBOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "TEXTBOX_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_PAGE_CONTAINER,0, NodeID_PostMgr_TextBox_Page, DisplayID_PostMgr_TextBox_Page},"   #page container
+    Parent  = "TEXTBOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL, NodeID_PostMgr_TextBox_Page, NodeID_PostMgr_TextBox_Background_Image, DisplayID_PostMgr_TextBox_Background_Image},"       #backgroundimage
+    Parent  = "TEXTBOX_NODE_LIST"                      #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "{0,0, 0,GUI_VIEW_IMAGE_CONTROL, NodeID_PostMgr_TextBox_Page, NodeID_PostMgr_TextBox_BGImage, DisplayID_PostMgr_TextBox_BGImage},"       #backgroundimage
+    Parent  = "TEXTBOX_NODE_LIST"                      #parent is pagecontainer   
+    InvokeOrder = AfterParent   
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,0, 0,GUI_VIEW_IMAGE_CONTROL,NodeID_PostMgr_TextBox_Page, NodeID_PostMgr_TextBox_Panel_Image, DisplayID_PostMgr_TextBox_Panel_Image},"   #debug messages image
+    Parent  = "TEXTBOX_NODE_LIST"                                                 #parent is page container
+    InvokeOrder = AfterParent
+End
+
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL,STR_EMPTY_STRING,GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL,NodeID_PostMgr_TextBox_Page,NodeID_PostMgr_TextBox_Title,DisplayID_PostMgr_TextBox_Title},"  #pop up page title
+    Parent  = "TEXTBOX_NODE_LIST"                                                                      #parent is pagecontainer
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_VERTICAL_LIST_CONTROL_CONTAINER,NodeID_PostMgr_TextBox_Page, NodeID_PostMgr_TextBox_VContainer, DisplayID_PostMgr_TextBox_VContainer},"   # vertical container
+    Parent  = "TEXTBOX_NODE_LIST"                                                                                                                                  # parent is page container
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{  PostMgrTextBoxPageExitCallback, STR_CTRL_OK,GUI_VALUE_TYPE_STRING, GUI_VIEW_BUTTON_CONTROL, NodeID_PostMgr_TextBox_Page,NodeID_PostMgr_TextBox_ButtonOk,DisplayID_PostMgr_TextBox_ButtonOk},"
+    Parent  = "TEXTBOX_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{(ESA_CALLBACK)NULL, 0,0,GUI_VIEW_BESTFIT_CONTROL_CONTAINER, NodeID_PostMgr_TextBox_VContainer, NodeID_PostMgr_TextBox_BestFit, DisplayID_PostMgr_TextBox_BestFit}," #best fit 2
+    Parent  = "TEXTBOX_NODE_LIST"                                                                                              # parent is vertical container
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "PostMgr"
+	File  = "PostMgrBin.inf"
+	Package  = "SkiaPkg"
+    Token = "ESA_SOURCES_SUPPORT" "=" "0"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+
+LibraryMapping
+	Class  = "PostMgr"
+	Instance  = "SkiaPkg.PostMgr"
+    Token = "ESA_BINARY_TEMPLATE_SUPPORT" "=" "1"
+End
+

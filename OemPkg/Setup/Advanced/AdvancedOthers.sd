@@ -1,0 +1,223 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\OemPkg\Setup\Advanced\AdvancedOthers.sd $
+//
+// $Revision: 1 $
+//
+// $Date:    $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\OemPkg\Setup\Advanced\AdvancedOthers.sd $
+//
+// 1.  $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: AdvancedOthers.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Advanced
+//**********************************************************************
+#ifdef ADVANCED_FORM_SET
+
+#ifdef LEM_FORM_SET_ITEM
+
+        suppressif ideqval LEM_PRODUCT_TYPE.ProductType == LNV_PRODUCT_CONSUMER ; 
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+        // Gray out below if not administrator
+        oneof varid     = SETUP_DATA.IntelSippSupport, questionid = AUTO_ID(INTEL_SIPP_SUUPORT_KEY),
+                prompt      = STRING_TOKEN(INTEL_SIPP_SUPPORT),
+                help        = STRING_TOKEN(INTEL_SIPP_SUPPORT_HELP),
+                option text = STRING_TOKEN(ADVANCED_ENABLED), value = VALUE_INTEL_SIPP_SUPPORT_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(ADVANCED_DISABLED), value = VALUE_INTEL_SIPP_SUPPORT_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        // Gray out above if not administrator
+        endif ;
+
+        suppressif TRUE;	//EIP567547 Advanced Page Setup Layout ++
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+        // Gray out below if not administrator
+        oneof varid     = SETUP_DATA.ActiveProtectionSystem,
+                prompt      = STRING_TOKEN(ACTIVE_PROTECTION_SYSTEM),
+                help        = STRING_TOKEN(ACTIVE_PROTECTION_SYSTEM_HELP),
+                option text = STRING_TOKEN(ADVANCED_ENABLED), value = VALUE_ACTIVE_PROTECTION_SYSTEM_ENABLED, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+                option text = STRING_TOKEN(ADVANCED_DISABLED), value = VALUE_ACTIVE_PROTECTION_SYSTEM_DISABLED, flags = RESET_REQUIRED;
+        endoneof;
+        // Gray out above if not administrator
+        endif ;
+        endif;			//EIP567547 Advanced Page Setup Layout ++
+
+    #if defined DustFilterAlert_SUPPORT && DustFilterAlert_SUPPORT == 1	//EIP567547 Advanced Page Setup Layout ++
+        grayoutif ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER ;
+        // Gray out below if not administrator
+        oneof varid     = SETUP_DATA.DustFilterAlter,
+                prompt      = STRING_TOKEN(DUST_SHIELD_ALERT),
+                help        = STRING_TOKEN(DUST_SHIELD_ALERT_HELP),
+                option text = STRING_TOKEN(ADVANCED_ENABLED), value = VALUE_DUST_SHIELD_ALERT_ENABLED, flags = RESET_REQUIRED;
+                option text = STRING_TOKEN(ADVANCED_DISABLED), value = VALUE_DUST_SHILED_ALERT_DISABLED, flags = RESET_REQUIRED | DEFAULT | MANUFACTURING;
+        endoneof;
+        // Gray out above if not administrator
+        endif ;
+    #endif								//EIP567547 Advanced Page Setup Layout ++
+        endif ;
+
+//EIP572783 [USI][Lenovo-AIO][M90a-2] The "Windows Modern standby" BIOS not auto link "low power S0 idle capability". >>        
+//EIP576648 	[USI][Lenovo-AIO][M90a2] Set SVP/POP/SMP, some BIOS items not be gray. >>*
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID >>*
+        suppressif ideqval SETUP_DATA.CometlakeCpuPresent == 1; //EIP599568 [USI][Lenovo-AIO][M90a-2] CML_S CPU, C State Support will be limited to C7 or below.++ 
+        suppressif ideqval LEM_DM_VAR.EDUFlag == 1 ;
+        suppressif NOT ideqval SETUP_DATA.OemBoardID == 1 AND NOT ideqval SETUP_DATA.OemBoardID == 4;
+//EIP580094 [USI][Lenovo-AIO][M90a-2] Windows Modern Standby Item not link MFGDown >>*
+        //grayoutif  ideqval SMBIOS_MANUFACTURE_MODE.ManufactureMode == 0;  
+        grayoutif ideqval LEM_SETUP_MFGDONE.MFGDone == 1; 
+//EIP580094 [USI][Lenovo-AIO][M90a-2] Windows Modern Standby Item not link MFGDown <<*           
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings1 == C_S_SETS_1_N ;
+        grayoutif ideqval PASS_OPERATION_PRIVILEGE.ChgSecuritySettings1 == C_S_SETS_1_ACL_1 AND
+                                  ideqval SETUP_DATA.AccessSecuritySettings == 0 ;    
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. >>				     
+#if LEM_SMP_SUPPORT
+        grayoutif NOT ideqval AMITSESETUP.SystemPassword == 0;
+#endif         
+        oneof varid   = SETUP_DATA.LowPowerS0Idle, questionid = AUTO_ID(LOW_POWER_S0_IDLE_KEY),      
+          prompt      = STRING_TOKEN(STR_LEM_LOW_POWER_S0_IDLE),
+          help        = STRING_TOKEN(STR_LEM_LOW_POWER_S0_IDLE_HELP),
+          option text = STRING_TOKEN(STR_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+          option text = STRING_TOKEN(STR_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE | DEFAULT | MANUFACTURING ;         
+        endoneof;
+#if LEM_SMP_SUPPORT
+        endif ; //AMITSESETUP.SystemPassword == 0   
+#endif
+//EIP588949 [USI][Lenovo-AIO][M90a-2]After setting SMP Password, some BIOS items still be selected. <<      
+        endif; //grayoutif
+        endif;
+        endif;
+        endif;
+        endif;
+        endif; //EIP599568 [USI][Lenovo-AIO][M90a-2] CML_S CPU, C State Support will be limited to C7 or below.++
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID <<*
+//EIP576648 	[USI][Lenovo-AIO][M90a2] Set SVP/POP/SMP, some BIOS items not be gray. <<*
+
+	//EIP567547 Advanced Page Setup Layout >> ++
+	//Modern Standby
+//        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;      
+//            oneof varid    = SETUP_DATA.EnableModernStandby,
+//              prompt      = STRING_TOKEN(STR_MODERN_STANDBY_PROMPT),
+//              help        = STRING_TOKEN(STR_MODERN_STANDBY_HELP),
+//              option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+//              option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED | INTERACTIVE | DEFAULT | MANUFACTURING ;
+//            endoneof;
+//        endif; //grayoutif
+	//EIP567547 Advanced Page Setup Layout << ++
+//EIP572783 [USI][Lenovo-AIO][M90a-2] The "Windows Modern standby" BIOS not auto link "low power S0 idle capability". <<
+
+//EIP588104 [USI][Lenovo-AIO][M90a-2] BIOS Item "Intel DPTF Support" default set enable >>*
+//EIP562205 [USI][Lenovo-AIO][M90a-2] Add DTT function >+        
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID >>*
+//EIP582152 [Lenovo][USI][M90a-2] The DPTF option is Disabled after doing Load Default. >>
+ 	suppressif ideqval LEM_DM_VAR.EDUFlag == 1 
+ 	          OR ideqval LEM_SETUP_MFGDONE.MFGDone == 1; //EIP580233+
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;      
+            oneof varid    = SETUP_DATA.EnableDptf, questionid = AUTO_ID(OEM_KEY_DPTF_SUPPORT),  
+              prompt      = STRING_TOKEN(STR_DPTF_PROMPT),
+              help        = STRING_TOKEN(STR_DPTF_HELP),
+              option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+              option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED | INTERACTIVE | DEFAULT | MANUFACTURING;
+            endoneof;
+        endif; //grayoutif
+	endif; //suppressif
+//EIP582152 [Lenovo][USI][M90a-2] The DPTF option is Disabled after doing Load Default. <<
+//EIP576580 [USI][Lenovo-AIO][M90a2] Windows Modern Standby Item default not link Board ID <<*	
+//EIP562205 [USI][Lenovo-AIO][M90a-2] Add DTT function <+
+//EIP588104 [USI][Lenovo-AIO][M90a-2] BIOS Item "Intel DPTF Support" default set enable <<*
+	//EIP567547 Advanced Page Setup Layout >> ++
+	//Enable Self Heating
+//EIP576619    [USI][Lenovo-AIO][M90a2] After MFGDdone, BIOS Self-healing item not be hidden. >>* 	
+	suppressif ideqval LEM_SETUP_MFGDONE.MFGDone == 1;
+        grayoutif  ideqval SYSTEM_ACCESS.Access == SYSTEM_PASSWORD_USER;      
+            oneof varid    = SETUP_DATA.EnableSelfHeating,
+              prompt      = STRING_TOKEN(STR_SELF_HEATING_PROMPT),
+              help        = STRING_TOKEN(STR_SELF_HEATING_HELP),
+              option text = STRING_TOKEN(STR_DISABLED),  value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+              option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags = RESET_REQUIRED | INTERACTIVE | DEFAULT | MANUFACTURING ;
+            endoneof;
+        endif; //grayoutif
+    endif;    
+//EIP576619    [USI][Lenovo-AIO][M90a2] After MFGDdone, BIOS Self-healing item not be hidden. <<*          
+	//EIP567547 Advanced Page Setup Layout << ++
+
+//Setup layout spec v1.2 update >>++
+    suppressif ideqval LEM_SETUP_MFGDONE.MFGDone == 1; //This Item need to be hidden after MFGDone had been set.
+        oneof varid = SETUP_DATA.LNVOdometer,
+            prompt = STRING_TOKEN(STR_LNV_ODOMETER),
+            help = STRING_TOKEN(STR_LNV_ODOMETER_HELP),
+            option text = STRING_TOKEN(STR_ENABLE),  value = 1, flags = RESET_REQUIRED| DEFAULT | MANUFACTURING;
+            option text = STRING_TOKEN(STR_DISABLE), value = 0, flags = RESET_REQUIRED;
+        endoneof;
+    endif;      
+//Setup layout spec v1.2 update <<++
+
+//        SEPARATOR
+#endif  //#ifdef FORM_SET_ITEM
+
+#endif // ADVANCED_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

@@ -1,0 +1,60 @@
+#**********************************************************************
+#**********************************************************************
+#**                                                                  **
+#**        (C)Copyright 1985-2012, American Megatrends, Inc.         **
+#**                                                                  **
+#**                       All Rights Reserved.                       **
+#**                                                                  **
+#**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093        **
+#**                                                                  **
+#**                       Phone: (770)-246-8600                      **
+#**                                                                  **
+#**********************************************************************
+#**********************************************************************
+## @file
+#
+##
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+
+[Defines]
+  INF_VERSION = 0x00010005
+  VERSION_STRING = 1.0
+  BASE_NAME = CopyRight
+  MODULE_TYPE = DXE_DRIVER
+  FILE_GUID = 1BA0ADA4-526B-4f11-A9BD-3F83EE17EA30
+  ENTRY_POINT = CopyRightEntryPoint
+  PI_SPECIFICATION_VERSION = 0x0001000A
+
+[Sources]
+  CopyRight.c
+
+[LibraryClasses]
+  AmiDxeLib
+  LEMBSPLib
+  LEMCSPLib
+  OEMEMLib
+  UefiDriverEntryPoint
+  LEMBoardIdsLib
+  
+[Protocols]
+  gEfiLegacyBiosProtocolGuid
+  gEfiLEMPostFlagProtocolGuid
+ 
+#[Guids]
+
+[Packages]
+  IntelFrameworkPkg\IntelFrameworkPkg.dec
+  IntelFrameworkModulePkg\IntelFrameworkModulePkg.dec
+  AmiCompatibilityPkg\AmiCompatibilityPkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdePkg\MdePkg.dec
+  LenovoPkg\LenovoPkg.dec
+
+[Depex.common.DXE_DRIVER]
+  gAmiConInStartedProtocolGuid
+	

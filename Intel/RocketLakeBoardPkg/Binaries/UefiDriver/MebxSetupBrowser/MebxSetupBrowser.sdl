@@ -1,0 +1,26 @@
+TOKEN
+    Name  = "BINARIES_UEFIDRIVER_MEBXSETUPBROWSER_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable Mebx Setup Browser support in Project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+PATH
+    Name  = "BINARIES_UEFIDRIVER_MEBXSETUPBROWSER_PATH"
+End
+
+TOKEN
+    Name  = "EFIMebxSetup_FILE_PATH"
+    Value  = "$(BINARIES_UEFIDRIVER_MEBXSETUPBROWSER_PATH)/MebxSetupBrowser.efi"
+    TokenType = Expression
+    TargetMAK = Yes
+    TargetFDF = Yes
+    Help  = "Mebx File name and path"
+End
+
+FFS_FILE
+    Name  = "MebxSetupBrowser"
+    FD_AREA  = "FV_MAIN"
+    FILE_Stmt  = "$(BINARIES_UEFIDRIVER_MEBXSETUPBROWSER_PATH)/MebxSetupBrowserRuleOverride.txt"
+End

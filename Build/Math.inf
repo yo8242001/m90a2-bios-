@@ -1,0 +1,115 @@
+#//*************************************************************************
+#//*************************************************************************
+#//**                                                                     **
+#//**        (C)Copyright 1985-2015, American Megatrends, Inc.            **
+#//**                                                                     **
+#//**                       All Rights Reserved.                          **
+#//**                                                                     **
+#//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+#//**                                                                     **
+#//**                       Phone: (770)-246-8600                         **
+#//**                                                                     **
+#//*************************************************************************
+#//*************************************************************************
+## @file
+#  Standard C library: Math Library.
+#
+#  Copyright (c) 2010, Intel Corporation. All rights reserved.<BR>
+#
+#  This program and the accompanying materials
+#  are licensed and made available under the terms and conditions of the BSD License
+#  which accompanies this distribution. The full text of the license may be found at
+#  http://opensource.org/licenses/bsd-license.php.
+#  THE PROGRAM IS DISTRIBUTED UNDER THE BSD LICENSE ON AN "AS IS" BASIS,
+#  WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+#
+#
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LibMath
+  FILE_GUID                      = a9dc6f60-f861-47d1-8751-ecaae7d27291
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = LibMath
+
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF
+#
+
+[Sources]
+  # ieee 754 specific
+ ../StdLib/LibC/Math/e_acos.c
+ ../StdLib/LibC/Math/e_asin.c
+ ../StdLib/LibC/Math/e_atan2.c
+ ../StdLib/LibC/Math/e_cosh.c
+ ../StdLib/LibC/Math/e_exp.c
+ ../StdLib/LibC/Math/e_sinh.c
+ ../StdLib/LibC/Math/e_log.c
+ ../StdLib/LibC/Math/e_log2.c
+ ../StdLib/LibC/Math/e_log10.c
+ ../StdLib/LibC/Math/e_pow.c
+ ../StdLib/LibC/Math/e_sqrt.c
+ ../StdLib/LibC/Math/e_fmod.c
+ ../StdLib/LibC/Math/e_rem_pio2.c
+
+  # kernel functions
+ ../StdLib/LibC/Math/k_cos.c
+ ../StdLib/LibC/Math/k_sin.c
+ ../StdLib/LibC/Math/k_tan.c
+ ../StdLib/LibC/Math/k_rem_pio2.c
+
+  # Simple, unadorned, functions
+ ../StdLib/LibC/Math/s_atan.c
+ ../StdLib/LibC/Math/s_cos.c
+ ../StdLib/LibC/Math/s_sin.c
+ ../StdLib/LibC/Math/s_tan.c
+ ../StdLib/LibC/Math/s_expm1.c
+ ../StdLib/LibC/Math/s_tanh.c
+ ../StdLib/LibC/Math/s_frexp.c
+ ../StdLib/LibC/Math/s_ldexp.c
+ ../StdLib/LibC/Math/s_scalbn.c
+ ../StdLib/LibC/Math/s_copysign.c
+ ../StdLib/LibC/Math/s_finite.c
+ ../StdLib/LibC/Math/s_infinity.c
+ ../StdLib/LibC/Math/s_modf.c
+ ../StdLib/LibC/Math/s_fabs.c
+ ../StdLib/LibC/Math/s_ceil.c
+ ../StdLib/LibC/Math/s_floor.c
+
+  # wrapper functions
+ ../StdLib/LibC/Math/w_acos.c
+ ../StdLib/LibC/Math/w_asin.c
+ ../StdLib/LibC/Math/w_atan2.c
+ ../StdLib/LibC/Math/w_cosh.c
+ ../StdLib/LibC/Math/w_sinh.c
+ ../StdLib/LibC/Math/w_exp.c
+ ../StdLib/LibC/Math/w_log.c
+ ../StdLib/LibC/Math/w_log2.c
+ ../StdLib/LibC/Math/w_log10.c
+ ../StdLib/LibC/Math/w_pow.c
+ ../StdLib/LibC/Math/w_sqrt.c
+ ../StdLib/LibC/Math/w_fmod.c
+
+[Packages]
+  StdLib/StdLib.dec
+  StdLibPrivateInternalFiles/DoNotUse.dec
+  MdePkg/MdePkg.dec
+
+[LibraryClasses]
+  LibC
+
+################################################################
+# The Build Options, below, are only used when building the C library.
+# DO NOT use them when building your application!
+# Nasty things could happen if you do.
+#
+# /Oi- is required for Microsoft VC++ to allow "intrinsic" functions to be
+# defined in this library.
+# /GL- is required so that LTCG generated references to functions in this library,
+# such as memcpy(), can be resolved.
+#
+[BuildOptions]
+  MSFT:*_*_*_CC_FLAGS     = /Oi- /GL- /DMINI_LIB_SUPPORT=1 # AMI PORTING
+  GCC:*_*_*_CC_FLAGS      = -DMINI_LIB_SUPPORT=1 # AMI PORTING

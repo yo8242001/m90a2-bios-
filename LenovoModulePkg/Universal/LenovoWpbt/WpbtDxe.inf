@@ -1,0 +1,45 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = WpbtDxe
+  FILE_GUID                      = 0996199f-2ce2-4d97-830b-077a7b28588a
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+#  ENTRY_POINT                    = WpbtInitialEntry
+  LIBRARY_CLASS                  = WpbtInitialEntry
+
+[Sources]
+  WpbtDxe.c
+  WpbtDxe.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  LenovoPkg/LenovoPkg.dec
+
+[LibraryClasses]
+  UefiLib
+  BaseLib
+  #UefiBootServicesTableLib
+  UefiRuntimeServicesTableLib
+  UefiDriverEntryPoint
+  BaseMemoryLib
+  AmiDxeLib
+  #DebugLib
+  #IoLib
+  LEMComputraceLib
+
+[Protocols]
+  gEfiAcpiTableProtocolGuid
+  gEfiFirmwareVolume2ProtocolGuid
+  gEfiAcpiSupportGuid
+  
+[Guids]
+#  gLenovoUltraFunctionTableInstalledGuid
+
+[Pcd]
+
+#[Depex]
+#  gEfiAcpiTableProtocolGuid AND
+#  gEfiFirmwareVolume2ProtocolGuid
+

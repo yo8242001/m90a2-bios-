@@ -1,0 +1,50 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file
+#  DxeWifCfgRwLib.inf
+##
+
+[Defines]
+    INF_VERSION       = 0x00010005
+    BASE_NAME         = DxeWifiCfgRwLib
+    FILE_GUID         = 11057984-782D-4206-8DA2-4D3A2B986285
+    MODULE_TYPE       = DXE_DRIVER
+    VERSION_STRING    = 1.0
+    LIBRARY_CLASS     = WifiCfgRwLib|DXE_DRIVER UEFI_DRIVER
+
+[Sources]
+    DxeWifiCfgRwLib.c
+    WifiCfgRwLib.h
+
+[Packages]
+    AmiModulePkg/AmiModulePkg.dec
+    CryptoPkg/CryptoPkg.dec
+    MdePkg/MdePkg.dec
+
+[LibraryClasses]
+    BaseLib
+    DebugLib
+    BaseCryptLib
+    MemoryAllocationLib
+    UefiRuntimeServicesTableLib
+
+[BuildOptions]
+    MSFT:DEBUG_*_*_CC_FLAGS = /Z7 /Gm-
+
+[Depex]
+    gEfiVariableArchProtocolGuid AND
+    gEfiVariableWriteArchProtocolGuid
+
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************

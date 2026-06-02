@@ -1,0 +1,34 @@
+TOKEN
+    Name  = "SyncCptVariable_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable SyncCptVariable support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "Computrace_Version" "=" "2"
+End
+
+ELINK
+    Name  = "SyncCptVariableHook,"
+    Parent  = "SetVariableHook"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+    Name  = "SyncCptVariable"
+    File  = "SyncCptVariable.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SyncCptVariable"
+    Override  = "AmiModulePkg.NvramDxe"
+    
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.SyncCptVariable"
+    Override  = "AmiModulePkg.NvramSmm"
+End

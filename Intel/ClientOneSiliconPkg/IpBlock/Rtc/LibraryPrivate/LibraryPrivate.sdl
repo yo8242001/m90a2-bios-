@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Rtc_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Rtc LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiRtcLib"
+    File  = "PeiRtcLib/PeiRtcLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiRtcLib"
+    Instance  = "ClientOneSiliconPkg.PeiRtcLib"
+End
+
+INFComponent
+    Name  = "PeiRtcPolicyLib"
+    File  = "PeiRtcPolicyLib/PeiRtcPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiRtcPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiRtcPolicyLib"
+End

@@ -1,0 +1,79 @@
+/** @file
+  String definitions for HTTP Boot configuration.
+
+  Copyright (c) 2016, Intel Corporation. All rights reserved.<BR>
+
+  SPDX-License-Identifier: BSD-2-Clause-Patent
+
+**/
+
+//EIP BIOS Setup Layout language >>/*
+#langdef en-US "English"
+#langdef fr-FR "Français"    // French
+#langdef ru-RU "Русский"     // Russian
+#langdef zh-chs "中文 (简体)" // Chinese simplified
+
+#string STR_NULL_STRING                       #language en-US  ""
+#string STR_HTTP_BOOT_CONFIG_FORM_TITLE       #language en-US  "HTTP Boot Configuration"
+#string STR_HTTP_BOOT_CONFIG_FORM_HELP        #language en-US  "Configure HTTP Boot parameters."
+#string STR_HTTP_BOOT_IP_VERSION_PROMPT       #language en-US  "Internet Protocol"
+                                              #language fr-FR  "Protocole Internet"
+                                              #language ru-RU  "Интернет-протокол"
+                                              #language zh-chs "网络协议"
+#string STR_HTTP_BOOT_IP_VERSION_HELP         #language en-US  "Select the version of Internet Protocol."
+                                              #language fr-FR  "Sélectionnez la version du protocole Internet."
+                                              #language ru-RU  "Выберите версию интернет-протокола."
+                                              #language zh-chs "选择协议版本."
+#string STR_HTTP_BOOT_IP_VERSION_4            #language en-US  "IPv4"
+#string STR_HTTP_BOOT_IP_VERSION_6            #language en-US  "IPv6"
+//EIP590559 [USI][Lenovo-AIO][M90a-2] Network page layout has error >>/*
+#string STR_BOOT_URI_PROMPT                   #language en-US  "Boot URL"
+                                              #language fr-FR  "URL de démarrage"
+                                              #language ru-RU  "URL загрузки"
+                                              #language zh-chs "网络启动地址/URL"
+//EIP590559 [USI][Lenovo-AIO][M90a-2] Network page layout has error <<*/
+//EIP590559 [USI][Lenovo-AIO][M90a-2] Network page layout has error >>/*
+#string STR_BOOT_URI_HELP                     #language en-US  "A new Boot Option will be created according to this Boot URL.\r\n"
+                                                               "\"https://\" support only. (e.g., https://webserver/boot.efi)\r\n"
+                                                               "Please using the [Tls Auth Configuration] to import the CA to support the HTTPs boot."
+                                              #language fr-FR  "Une nouvelle option de démarrage sera créée en fonction de cette URL de démarrage.\r\n"
+                                                               "Prise en charge « https:// » uniquement. (par ex., https://webserver/boot.efi)\r\n"
+                                                               "Utilisation de [Configuration auth TLS] pour importer le certificat afin de prendre en charge le démarrage HTTPs."
+                                              #language ru-RU  "В зависимости от этого URL загрузки будет создан новый вариант загрузки.\r\n"
+                                                               "\"https://\" только поддержка. (например, https://webserver/boot.efi)\r\n"
+                                                               "Используйте параметр [Конфигурация аутентификации TLS], чтобы импортировать центр сертификации для поддержки загрузки HTTPS."
+                                              #language zh-chs "输入 URL后,新的启动项将被创建.\r\n"
+                                                               "仅支持\"https://\" 启动. (例如, https://webserver/boot.efi)\r\n"
+                                                               "如果支持 HTTPs 启动,需要通过[Tls 配置]项导入服务器证书."
+//EIP590559 [USI][Lenovo-AIO][M90a-2] Network page layout has error <</*
+#string STR_BOOT_DESCRIPTION_PROMPT           #language en-US  "Input the description"
+                                              #language fr-FR  "Entrer la description"
+                                              #language ru-RU  "Введите описание"
+                                              #language zh-chs "输入描述"
+
+
+//EIP580255 [Lenovo][USI][M90a Gen2 SDV FVT Win10 20H2]Input the description help message lost menu string >>++
+#string STR_BOOT_DESCRIPTION_HELP             #language en-US "Press <Entre> to input a label for new created URL and it will be displayed in the boot sequence menu."
+                                              #language fr-FR "Appuyez sur <Entrée> pour entrer la description de la nouvelle URL créée. Elle s'affichera dans le menu de séquence de démarrage."
+                                              #language ru-RU "Нажмите <Ввод>, чтобы ввести метку для нового созданного URL. Метка будет отображаться в меню последовательности загрузки."
+                                              #language zh-chs "按回车键,为新增的 URL输入标签. 标签会显示在启动菜单里."
+//EIP580255 [Lenovo][USI][M90a Gen2 SDV FVT Win10 20H2]Input the description help message lost menu string >>++
+
+// Lenovo_eModule_Files_Override START
+#string STR_LEM_HTTP_BOOT_CONFIG_FORM_TITLE   #language en-US  "HTTPs Boot Configuration"
+                                              #language fr-FR  "Configuration du démarrage HTTPs"
+                                              #language ru-RU  "Конфигурация загрузки HTTPS"
+                                              #language zh-chs "输入描述"
+
+#string STR_LEM_EMPTY                         #language en-US  ""
+#string STR_LEM_DEL_BOOT_OPTION               #language en-US  "Delete HTTPs Boot Option from List"
+                                              #language fr-FR  "Supprimer l'option de démarrage HTTPs de la liste"
+                                              #language ru-RU  "Удалить вариант загрузки HTTPS из списка"
+                                              #language zh-chs "删除HTTPs 启动项"
+//EIP590422 [USI][Lenovo-AIO][M90a-2] "Delete HTTPs Boot Option from List" item help has error. >>/*
+#string STR_LEM_DEL_BOOT_OPTION_HELP          #language en-US  "The list of HTTPs Boot options.\nSelect and Press <Enter> to remove an EFI HTTPs boot option."
+                                              #language fr-FR  "Liste des options de démarrage HTTPs.\nSélectionner et appuyer sur <Entrée> pour retirer une option de démarrage HTTPs EFI."
+                                              #language ru-RU  "Список вариантов загрузки HTTPS.\nВыберите и нажмите <Ввод>, чтобы удалить вариант загрузки HTTPS EFI."
+                                              #language zh-chs "按回车键移除不用的启动项."
+//EIP590422 [USI][Lenovo-AIO][M90a-2] "Delete HTTPs Boot Option from List" item help has error. <</*
+// Lenovo_eModule_Files_Override END

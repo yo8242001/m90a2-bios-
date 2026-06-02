@@ -1,0 +1,135 @@
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**  (C)Copyright 1985-2012, American Megatrends Software(KunShan) Co.,Ltd.  **
+//**                                                                          **
+//**                           All Rights Reserved.                           **
+//**                                                                          **
+//**           15F,180 QianJin Road(M) KunShan City, JiangSu, China           **
+//**                                                                          **
+//**                         Phone (86)-512-57360204                          **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+//******************************************************************************
+//**                                                                          **
+//**                     (C)Copyright 1984-2009  Lenovo Group                 **
+//**                                                                          **
+//**                               All Rights Reserved                        **
+//**                                                                          **
+//**           No.6 Chuang Ye Road, Haidian District,Beijing China  100085    **
+//**                                                                          **
+//**                            Phone: 86-10-58868888                         **
+//**                                                                          **
+//******************************************************************************
+//******************************************************************************
+
+//******************************************************************************
+// $Header:\LenovoPkg\Universal\LenovoSetup\Security_FingerprintSetup.sd 2015/11/02 15:50:11 $
+//
+// $Revision: 1 $
+//
+// $Date: 2015/11/02 15:50:11   $
+//******************************************************************************
+// Revision History
+// ----------------
+// $Log:\LenovoPkg\Universal\LenovoSetup\Security_FingerprintSetup.sd $
+//
+// 1. 2015/11/02 15:50:11 $
+//   Initial Version.
+// 
+//******************************************************************************
+//<AMI_FHDR_START>
+//
+// Name: Security_FingerprintSetup.sd
+//
+// Description: 
+//
+//<AMI_FHDR_END>
+//******************************************************************************
+//------------------------------------------------------------------------------
+// Include(s)
+//------------------------------------------------------------------------------
+
+//**********************************************************************
+//                              Security
+//**********************************************************************
+#ifdef SECURITY_FORM_SET
+
+
+#ifdef FORM_SET_FORM
+
+    
+        form formid = AUTO_ID(COMPUTRACE_MODULE_ACTIVATION),
+        title = STRING_TOKEN(STR_COMPUTRACE_MODULE_ACTIVATION);   
+        
+        text 
+           help   = STRING_TOKEN(STR_EMPTY),      
+           text   = STRING_TOKEN(STR_COMPUTRACE_MODULE_ACTIVATION),
+           text   = STRING_TOKEN(STR_EMPTY),
+           flags  = 0, key = 0;
+              
+    grayoutif  NOT ideqval PASS_OPERATION_PRIVILEGE.ChgGeneralSettings == C_G_SETS_Y ;
+    grayoutif  ideqval ESCKEYPRESS_FLAG.ESCKeyPressFlag == 0x01 ;
+    grayoutif ideqval SETUP_DATA.ComputraceAction == 2;
+    grayoutif ideqval COMPUTRACE_STATE.CurrentState == 1;
+       oneof varid   = SETUP_DATA.ComputraceAction, questionid = AUTO_ID(CPT_PERMANENTLY_DISABLED_KEY),
+         prompt      = STRING_TOKEN(STR_COMPUTRACE_SET),
+         help        = STRING_TOKEN(STR_COMPUTRACE_SET_HELP),
+         default     = LEM_SETUP_DEFAULT_COMPUTRACE_SET,
+         option text = STRING_TOKEN(STR_COMPUTRACE_DISABLED), value = 0, flags = RESET_REQUIRED | INTERACTIVE;
+         option text = STRING_TOKEN(STR_COMPUTRACE_ENABLED), value = 1, flags = RESET_REQUIRED | INTERACTIVE |MANUFACTURING;
+         option text = STRING_TOKEN(STR_COMPUTRACE_PERMANENTLY_DISABLED), value = 2, flags = RESET_REQUIRED | INTERACTIVE;
+       endoneof;
+    endif;
+    endif;
+    endif ;
+    endif;
+    
+    suppressif ideqval COMPUTRACE_STATE.CurrentState == 0; 
+        text 
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(STR_COMPUTRACE_STATUS),
+            text   = STRING_TOKEN(STR_COMPUTRACE_ACTIVATED),
+            flags  = 0,
+            key    = 0;
+    endif;
+            
+    suppressif ideqval COMPUTRACE_STATE.CurrentState == 1;
+        text 
+            help   = STRING_TOKEN(STR_EMPTY),
+            text   = STRING_TOKEN(STR_COMPUTRACE_STATUS),
+            text   = STRING_TOKEN(STR_COMPUTRACE_NOT_ACTIVATED),
+            flags  = 0,
+            key    = 0;
+    endif;
+        endform;
+        
+#endif  //FORM_SET_FORM
+
+#endif // SECURITY_FORM_SET
+
+//*************************************************************************
+//**                                                                     **
+//**                 (C)Copyright 1984-2009  Lenovo Group                **
+//**                                                                     **
+//**                       All Rights Reserved                           **
+//**                                                                     **
+//**   No.6 Chuang Ye Road, Haidian District,Beijing China  100085       **
+//**                                                                     **
+//**                       Phone: 86-10-58868888                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************
+//*************************************************************************
+//**                                                                     **
+//**        (C)Copyright 1985-2008, American Megatrends, Inc.            **
+//**                                                                     **
+//**                       All Rights Reserved.                          **
+//**                                                                     **
+//**      5555 Oakbrook Parkway, Suite 200, Norcross, GA 30093           **
+//**                                                                     **
+//**                       Phone: (770)-246-8600                         **
+//**                                                                     **
+//*************************************************************************
+//*************************************************************************

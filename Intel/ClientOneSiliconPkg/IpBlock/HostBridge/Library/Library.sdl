@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "HostBridge_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling HostBridge LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "HostBridgeDataLib"
+    File  = "HostBridgeDataLib/HostBridgeDataLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "HostBridgeDataLib"
+    Instance  = "ClientOneSiliconPkg.HostBridgeDataLib"
+#    ModuleTypes  = "DXE_DRIVER"
+    Arch  = "common"
+End
+
+INFComponent
+    Name  = "SecHostBridgeLib"
+    File  = "SecHostBridgeLib/SecHostBridgeLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SecHostBridgeLib"
+    Instance  = "ClientOneSiliconPkg.SecHostBridgeLib"
+    Arch  = "IA32"
+    ModuleTypes  = "SEC PEIM PEI_CORE"
+End

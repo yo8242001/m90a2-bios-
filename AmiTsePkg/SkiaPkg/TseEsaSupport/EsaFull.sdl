@@ -1,0 +1,123 @@
+TOKEN
+	Name  = "TSEESA_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to contribute BootOnly Binary files for TSE"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH   = Yes
+	Master    = Yes
+	Token = "ESA_TSE_FULL_SUPPORT" "=" "1"
+End
+
+PATH
+	Name  = "TSEESA_BIN_DIR"
+End
+
+MODULE
+	Help  = "Includes EsaFull.mak to Project"
+	File  = "EsaFull.mak"
+End
+
+ELINK
+	Name  = "$(TSEESA_BIN_DIR)/TSE_Override.c"
+	Parent  = "TSE_STRING_FILES"
+	InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "OVERRIDE_ESAInitFvHook"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    Lock = Yes
+End
+
+ELINK
+    Name  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "$(TSE_ADVANCED_DIR)/Bbs.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(TSELITESRC_DIR)/variable.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(TSELITESRC_DIR)/AddBootOption.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "$(TSELITESRC_DIR)/callback.c"
+    Parent  = "ESA_TSE_SOURCE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "IsTseBuild,"
+    Parent  = "DefaultEntryStatus,"
+    InvokeOrder = ReplaceParent
+    Help  = "Build TSE and ESA with the same logic determining the winning driver. -> ESA wins"
+#[AMIASP_MOD] +>>>
+    TOKEN = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    TOKEN = "ESA_TSE_FULL_SUPPORT" "=" "1"
+    TOKEN = "ESA_CUSTOM_SUPPORT" "=" "0"
+    TOKEN = "SETUP_DEFAULT_MODE_SWITCH" "=" "1"
+#[AMIASP_MOD] +<<<
+End
+
+ELINK
+    Name  = "DefaultEntryStatus,"
+    Parent  = "SetupEntryHook,"
+    InvokeOrder = AfterParent
+    Help  = "Build TSE and ESA with the same logic determining the winning driver. Default -> TSE wins."
+#[AMIASP_MOD] +>>>
+    TOKEN = "ESA_BUILD_AS_SEPARATE_DRIVER" "=" "0"
+    TOKEN = "ESA_TSE_FULL_SUPPORT" "=" "1"
+    TOKEN = "ESA_CUSTOM_SUPPORT" "=" "0"
+    TOKEN = "SETUP_DEFAULT_MODE_SWITCH" "=" "1"
+#[AMIASP_MOD] +<<<
+End
+
+#ELINK
+#    Name  = "EsaSrc"
+#    Parent  = "ADDITIONAL_ESA_LibraryClasses"
+#    InvokeOrder = AfterParent
+#End
+
+ELINK
+    Name  = "EsaBin"
+    Parent  = "ADDITIONAL_ESA_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "GraphicsLib"
+    Parent  = "ADDITIONAL_ESA_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+INFComponent
+	Name  = "ESA-Gr"
+	File  = "../../../Build/EsaFull.inf"
+	Package  = "SkiaPkg"
+	ModuleTypes  = "DXE_DRIVER"
+End
+
+LibraryMapping
+	Class  = "NULL"
+	Instance  = "CryptoPkg.BaseCryptLib"
+	Override  = "SkiaPkg.ESA-Gr"
+	Token = "TSE_HASH_PASSWORD" "=" "1"
+	Token = "BaseCryptLib_SUPPORT" "=" "1"
+End
+

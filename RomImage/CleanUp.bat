@@ -1,0 +1,1 @@
+forfiles /s /p . /m CSME_FW_* /c "cmd /c if @ISDIR==TRUE rd /s /q @path"

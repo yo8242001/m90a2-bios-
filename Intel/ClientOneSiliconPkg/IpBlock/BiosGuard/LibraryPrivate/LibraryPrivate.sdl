@@ -1,0 +1,27 @@
+TOKEN
+    Name  = "BiosGuard_LibraryPrivate_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable BiosGuard Library support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "PeiBiosGuardLib"
+    File  = "PeiBiosGuardLib/PeiBiosGuardLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+INFComponent
+    Name  = "PeiBiosGuardLibNull"
+    File  = "PeiBiosGuardLibNull/PeiBiosGuardLibNull.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "BiosGuardLib"
+    Instance  = "ClientOneSiliconPkg.PeiBiosGuardLib"
+    ModuleTypes  = "PEIM"
+End
+

@@ -1,0 +1,47 @@
+TOKEN
+	Name  = "CustomEditBoxBin_SUPPORT"
+	Value  = "1"
+	Help  = "Switch for Enabling Custom EditBox support in the project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Master = Yes
+End
+
+ELINK
+	Name  = "CustomEditBox"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+#	Parent  = "REQUIRED_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+
+PATH
+    Name  = "CUSTOM_EXITBOX_DIR"
+End
+
+ELINK
+    Name  = "$(CUSTOM_EXITBOX_DIR)/CustomEditBoxDefault.h"
+    Parent  = "AMIESA_OEM_HEADER_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{GUI_VIEW_CUSTOM_EDITBOX, CreateCCustomEditBoxControlWrapper, 0},"
+    Parent  = "ESA_CONTROL_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "CUSTOM_EDITBOX_ATTRIBUTE_MAP_LIST"
+    Parent  = "ESA_NEW_ATTRIBUTE_MAP_LIST"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "GUI_VIEW_CUSTOM_EDITBOX"
+    Value  = "ESA_CUSTOM_CONTROL_10"
+    TokenType = Expression
+    TargetH = Yes
+End

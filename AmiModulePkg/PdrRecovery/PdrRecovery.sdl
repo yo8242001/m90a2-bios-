@@ -1,0 +1,17 @@
+TOKEN
+    Name  = "PdrRecovery_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable PdrRecovery support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+    Token = "AMI_CRB_INTEL_TOP_SWAP2_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "PdrRecoveryPei"
+    File  = "Pei/PdrRecoveryPei.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "PEIM"
+End

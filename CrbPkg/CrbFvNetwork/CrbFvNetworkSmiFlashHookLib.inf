@@ -1,0 +1,32 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = FvNetworkSmiFlashHookLib
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = CrbFvNetworkSmiFlashHookLib
+  
+[Sources]
+  CrbFvNetworkSmiFlashHookLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec 
+  MdeModulePkg/MdeModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiNetworkPkg/AmiNetworkPkg.dec 
+  CrbPkg/CrbPkg.dec
+  
+[LibraryClasses]  
+  BaseLib
+  DebugLib
+  
+[Protocols]
+  
+[Guids] 

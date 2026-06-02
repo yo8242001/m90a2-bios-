@@ -1,0 +1,40 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+[Defines]
+  INF_VERSION                    = 0x00010017
+  BASE_NAME                      = BaseAmiClearBootStateAfterFlashLib
+  FILE_GUID                      = 6A8784f8-6c16-6ecf-a237-1986e06c3CA3
+  VERSION_STRING                 = 1.0
+  MODULE_TYPE                    = DXE_SMM_DRIVER
+  LIBRARY_CLASS                  = AmiClearBootStateAfterFlashLib
+
+[LibraryClasses]
+  BaseLib
+  DebugLib
+  BaseMemoryLib
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  
+[Pcd]
+
+[Protocols]
+  gEfiSmmSwDispatch2ProtocolGuid
+  gEfiSmmSxDispatch2ProtocolGuid
+  gEfiSmmVariableProtocolGuid    
+  gEfiSmmVariableProtocolGuid
+  
+[Guids]
+  gBootStateGuid                                ## CONSUMES    
+
+[Sources]
+  AmiClearBootStateAfterFlashLib.c

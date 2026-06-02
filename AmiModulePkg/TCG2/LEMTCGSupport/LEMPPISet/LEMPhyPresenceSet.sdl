@@ -1,0 +1,33 @@
+TOKEN
+    Name  = "LEMPPSet_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable LEMPPSet support in Project"
+    TokenType = Boolean
+    TargetEQU = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+TOKEN
+    Name   = "TPM2_PP4C_DEFAULT_VALUE"
+    Value  = "0"
+    Help   = "default for TPM2 PP4C Item"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "LEMPhyPresenceSet12"
+    File  = "LEMPhyPresenceSet12.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+INFComponent
+    Name  = "LEMPhyPresenceSet20"
+    File  = "LEMPhyPresenceSet20.inf"
+    Package  = "AmiModulePkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+

@@ -1,0 +1,26 @@
+TOKEN
+	Name  = "OemSmi_SUPPORT"
+	Value  = "1"
+	Help  = "Main switch to enable OemSmi support in Project"
+	TokenType = Boolean
+	Master = Yes
+	Token = "AMI_FSP_BIN_SUPPORT" "=" "0"
+End
+
+INFComponent
+    Name  = "OemSmi"
+    File  = "OemSmi.inf"
+    Package  = "OemPkg"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+End
+
+#EIP581809 >>>
+TOKEN
+    Name  = "SetDptfFailSwSmi"
+    Value  = "0x91"
+    Help  = "SW smi for setup under OS"
+    TokenType = Integer
+    TargetH = Yes
+    Range  = "0-0xffffffff"
+End
+#EIP581809 <<<

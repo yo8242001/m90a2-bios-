@@ -1,0 +1,3 @@
+#define FONT_LIST {{0},  (CHAR8*)STRINGIZE(0)}, {FONT1_GUID, (CHAR8*)STRINGIZE(Amble-Regular.ttf)}, {FONT2_GUID, STRINGIZE(DroidSansFallback.ttf)},
+#define FONT_LIST_ORDER FONT1_GUID, FONT2_GUID,
+

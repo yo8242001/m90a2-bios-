@@ -1,0 +1,3 @@
+
+#define BEFORE_SRTOOL_F9_LOAD_DEFAULT_LIST  OemBeforeSrToolF9LoadDefaultList,
+#define AFTER_SRTOOL_F9_LOAD_DEFAULT_LIST  OemAfterSrToolF9LoadDefaultList,

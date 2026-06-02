@@ -1,0 +1,22 @@
+TOKEN
+    Name  = "RKL_Corporate_A_OEM_M930z2_SUPPORT"
+    Value  = "0"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "RKL_Corporate_A_OEM_M930z2_DIR"
+End
+
+ELINK
+    Name  = "$(RKL_Corporate_A_OEM_M930z2_DIR)"
+    Parent  = "ROMIMAGE_BUILD_PATHS"
+    InvokeOrder = AfterParent
+End
+ELINK
+    Name  = "$(RKL_Corporate_A_OEM_M930z2_DIR)$(PATH_SLASH)RKL_Corporate_A_OEM_M930z2.xml"
+    Parent  = "FIT_XML_FILES"
+    InvokeOrder = AfterParent
+End

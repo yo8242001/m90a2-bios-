@@ -1,0 +1,73 @@
+TOKEN
+	Name  = "English_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	Help  = "Switch for Enabling this font support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+TOKEN
+    	Name  = "FONT1_GUID"
+    	Value  = "{0x10131007, 0x9edd, 0x469f, {0xa0, 0x7a, 0x6d, 0x87, 0x5c, 0x1f, 0xf8, 0x5f}}"
+    	Help  = "GUID used to identify Font data file"
+    	TokenType = Expression   
+    	TargetH = Yes   
+End
+
+#MODULE
+#	Help  = "Includes English.mak to Project"
+#	File  = "English.mak"
+#End
+
+PATH
+	Name  = "ENGLISH_FONTS_DIR"
+	Path = "English"
+End
+
+ELINK
+	Name  = "FONT1_GUID,"
+	Parent  = "FONT_LIST_ORDER"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "{FONT1_GUID, (CHAR8*)STRINGIZE(Amble-Regular.ttf)},"       
+	Parent  = "FONT_LIST"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+	Name  = "$(ENGLISH_FONTS_DIR)$(PATH_SLASH)$(ENGLISH_FONT1_FILE_NAME)"
+	Parent  = "FONT_LIST_NAME"
+	InvokeOrder = AfterParent
+End
+
+
+INFComponent
+    	Name  = "FONT1"
+    	File  = "FONT1.inf"
+    	ModuleTypes = "USER_DEFINED"
+    	Package = AmiTsePkg
+    	Token = "OPTIMIZED_FONT_SUPPORT" "=" "0"
+End
+
+TOKEN
+    	Name  = "ENGLISH_FONT1_FILE_NAME"
+    	Value  = "Amble-Regular.ttf"
+    	Help  = "Specifies the font data file for English"
+    	Token = "OPTIMIZED_FONT_SUPPORT" "=" "1"
+    	TokenType = Expression
+    	TargetFDF = Yes
+    	TargetMAK = Yes   
+    	TargetH = Yes   
+End
+
+FFS_FILE
+	Name  = "ESAFontFile1Statement"
+	FD_AREA  = "FV_MAIN"
+	FILE_Stmt  = "AmiTsePkg/SkiaPkg/GraphicsLib/Fonts/English/ESAFontFile1Statement.txt"
+	Token = "OPTIMIZED_FONT_SUPPORT" "=" "1"
+End
+

@@ -1,0 +1,156 @@
+//**********************************************************************
+//**********************************************************************
+//**                                                                  **
+//**        (C)Copyright 1985-2009, American Megatrends, Inc.         **
+//**                                                                  **
+//**                       All Rights Reserved.                       **
+//**                                                                  **
+//**         5555 Oakbrook Pkwy, Suite 200, Norcross, GA 30093        **
+//**                                                                  **
+//**                       Phone: (770)-246-8600                      **
+//**                                                                  **
+//**********************************************************************
+//**********************************************************************
+//**********************************************************************
+// $Header: \Lenovo\OEMEM\SpecialItems\StringTokens.c $
+// $Revision: 1 $
+//
+// $Date:  $
+//**********************************************************************
+// Revision History
+// ----------------
+// $Log: \Lenovo\OEMEM\SpecialItems\StringTokens.c $
+// 
+// 
+//**********************************************************************
+//<AMI_FHDR_START>
+//
+// Name:		StringTokens.c
+//
+// Description:
+//
+//<AMI_FHDR_END>
+//**********************************************************************
+#if 0
+STRING_TOKEN(STR_OEM_NAV_STRINGS)
+STRING_TOKEN(STR_LEM_NO_BOOT_OPTIONS)
+STRING_TOKEN(STR_CTRL_USER_OEM)
+STRING_TOKEN(STR_CTRL_MASTER_OEM)
+STRING_TOKEN(STR_CTRL_CANCEL_OEM)
+STRING_TOKEN(STR_CTRL_UHDP_OEM)
+STRING_TOKEN(STR_CTRL_MHDP_OEM)
+STRING_TOKEN(STR_CTRL_ANVP_OEM)
+STRING_TOKEN(STR_CTRL_UNVP_OEM)
+STRING_TOKEN(STR_CTRL_ADMIN_OEM)
+STRING_TOKEN(STR_CTRL_ADMIN_USER_OEM)
+STRING_TOKEN(STR_CTRL_CONTINUE)
+STRING_TOKEN(STR_HDP_USER)
+STRING_TOKEN(STR_HDP_USER_MASTER)
+STRING_TOKEN(STR_CHANGE_USER_MASTER_MSG)
+STRING_TOKEN(STR_SELECT_USER_MASTER_MSG)
+STRING_TOKEN(STR_SETUP_CONFIRMATION)
+STRING_TOKEN(STR_NEW_PWD)
+STRING_TOKEN(STR_CONFIRM_PWD)
+STRING_TOKEN(STR_SETUP_WARNING)
+STRING_TOKEN(STR_CHECK_FAIL_PSWD)
+STRING_TOKEN(STR_HD_FROZEN_WARNING_MSG)
+STRING_TOKEN(STR_SETUP_NOTICE)
+STRING_TOKEN(STR_SET_UHDP_FIRST_MSG)
+STRING_TOKEN(STR_CTRL_CONTINUE_OEM)
+STRING_TOKEN(STR_SET_MHDP_THEN_MSG)
+STRING_TOKEN(STR_SET_UHDP_THEN_MSG)
+STRING_TOKEN(STR_SET_MHDP_FIRST_MSG)
+STRING_TOKEN(STR_SET_ANVP_FIRST_MSG)
+STRING_TOKEN(STR_SET_UNVP_THEN_MSG)
+STRING_TOKEN(STR_SAVE_UHDP_MHDP_MSG)
+STRING_TOKEN(STR_COMFIRM_OLD_PSWD)
+STRING_TOKEN(STR_SET_USER_PASSWORD)
+STRING_TOKEN(STR_SET_MASTER_PASSWORD)
+STRING_TOKEN(STR_HDP_NEW_PSWD)
+STRING_TOKEN(STR_SET_PASSWORD_FAIL)
+STRING_TOKEN(STR_REQ_MASTER_DISABLE_PSWD)
+STRING_TOKEN(STR_REQ_AMDIN_DISABLE_PSWD)
+STRING_TOKEN(STR_HDP_CONFIRM_NEW_PSWD)
+STRING_TOKEN(STR_ADMIN_PASSWORD_PROMPT)
+STRING_TOKEN(STR_SUPER_PASSWORD_PROMPT)
+STRING_TOKEN(STR_USER_PASSWORD_PROMPT)
+STRING_TOKEN(STR_CLEAR_POP_WARNING)
+STRING_TOKEN(STR_SYSTEM_PASSWORD_PROMPT)
+STRING_TOKEN(STR_SETUP_WARNING)
+STRING_TOKEN(STR_LEM_NO_BOOT_OPTIONS)
+STRING_TOKEN(STR_LOAD_OPTIMAL_MSG_WIN8)
+STRING_TOKEN(STR_LOAD_OPTIMAL_MSG_OTHEROS)
+STRING_TOKEN(STR_LEM_GENERAL_HELP_MSG)
+STRING_TOKEN(STR_HDP_ERASE_WARNING)
+STRING_TOKEN(STR_MHDP_ERASE_INPUT_PASSWORD)
+STRING_TOKEN(STR_UHDP_ERASE_INPUT_PASSWORD)
+STRING_TOKEN(STR_ERASE_CONFIRM)
+STRING_TOKEN(STR_MAKE_EFFECT)
+
+STRING_TOKEN(STR_MHDP_CHANGE_BY_POP_WARNING)
+STRING_TOKEN(STR_UHDP_CLEAR_BY_POP_WARNING)
+
+STRING_TOKEN(STR_SECURITY_ERASE_FAIL_MSG)
+
+
+STRING_TOKEN(STR_COMPUTRACE_ENABLE)
+STRING_TOKEN(STR_COMPUTRACE_ENABLETITLE)
+STRING_TOKEN(STR_CONFIRM_NEW_ENTER) //LEM_D201500716_FL_EnterStringforPapPop
+STRING_TOKEN(STR_SET_STRONG_PASSWORD_FAIL)
+STRING_TOKEN(STR_LEM_HDP_FATAL_ERROR)
+//Multiple language support during Post
+STRING_TOKEN(STR_TSE_POST_PASSWORD_ADMIN_LABEL)
+STRING_TOKEN(STR_TSE_POST_PASSWORD_POWERON_LABEL)
+STRING_TOKEN(STR_TSE_POST_PASSWORD_POWERON_TITLE)
+STRING_TOKEN(STR_TSE_POST_PASSWORD_ADMIN_TITLE)
+STRING_TOKEN(STR_LEM_TSE_ERROR_PSWD)
+STRING_TOKEN(STR_LEM_F1_SWITCH_HDP_PART1)
+STRING_TOKEN(STR_LEM_F1_SWITCH_HDP_PART2)
+STRING_TOKEN(STR_LEM_NVME_PWD_REQUIRED)
+STRING_TOKEN(STR_LEM_HDD_PWD_REQUIRED)
+STRING_TOKEN(STR_LEM_ESC_WITH_NVME_LOCK)
+STRING_TOKEN(STR_LEM_ESC_WITH_HDD_LOCK)
+//Multiple language support during Post
+//STRING_TOKEN()
+STRING_TOKEN(STRING_PAUSE_WARNING)
+STRING_TOKEN(STRING_PAUSE_NOSYSTEM)
+STRING_TOKEN(STRING_PAUSE_PRESS_F1)
+STRING_TOKEN(STRING_PAUSE_PRESS_POWER)
+STRING_TOKEN(STRING_PAUSE_RESTART)
+STRING_TOKEN(STR_PAUSE_EMPTY)
+STRING_TOKEN(STR_PSB_POPUP_TITLE)
+STRING_TOKEN(STR_PSB_POPUP_MESSAGE)
+
+STRING_TOKEN(STR_SET_NVME1_ADMIN_PASSWORD)
+STRING_TOKEN(STR_SET_NVME2_ADMIN_PASSWORD)
+STRING_TOKEN(STR_SET_NVME3_ADMIN_PASSWORD)
+STRING_TOKEN(STR_SET_NVME1_PASSWORD)
+STRING_TOKEN(STR_SET_NVME2_PASSWORD)
+STRING_TOKEN(STR_SET_NVME3_PASSWORD)
+STRING_TOKEN(STR_SET_NVME1_USER_PASSWORD)
+STRING_TOKEN(STR_SET_NVME2_USER_PASSWORD)
+STRING_TOKEN(STR_SET_NVME3_USER_PASSWORD)
+STRING_TOKEN(STR_SET_HDD1_PASSWORD)
+STRING_TOKEN(STR_SET_HDD2_PASSWORD)
+STRING_TOKEN(STR_SET_HDD3_PASSWORD)
+STRING_TOKEN(STR_SET_HDD1_MASTER_PASSWORD)
+STRING_TOKEN(STR_SET_HDD2_MASTER_PASSWORD)
+STRING_TOKEN(STR_SET_HDD3_MASTER_PASSWORD)
+STRING_TOKEN(STR_SET_HDD1_USER_PASSWORD)
+STRING_TOKEN(STR_SET_HDD2_USER_PASSWORD)
+STRING_TOKEN(STR_SET_HDD3_USER_PASSWORD)
+#endif
+
+//*****************************************************************//
+//*****************************************************************//
+//**                                                             **//
+//**         (C)Copyright 2009, American Megatrends, Inc.        **//
+//**                                                             **//
+//**                     All Rights Reserved.                    **//
+//**                                                             **//
+//**           5555 Oakbrook Pkwy, Norcross, Georgia 30093       **//
+//**                                                             **//
+//**                     Phone (770)-246-8600                    **//
+//**                                                             **//
+//*****************************************************************//
+//*****************************************************************//

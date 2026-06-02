@@ -1,0 +1,59 @@
+TOKEN
+    Name  = "AmiTraceHubDebugger_Support"
+    Value  = "1"
+    Help  = "Main switch to enable AMITraceHubDebugger support in Project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    Master = Yes
+    Token = "AMI_DEBUGGER_SUPPORT" "=" "0"
+End
+
+TOKEN
+    Name  = "export EXTERNAL_GENFW_FLAGS"
+    Value  = "--keepexceptiontable"
+    Help  = "helps with call stack and step out feature."
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "SEND_CHECKPOINT_SUPPORT"
+    Value  = "1"
+    Help  = "Token to enable/disable Checkpoint sending support."
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "TracePeCoffExtraActionLib"
+    File  = "TracePeCoffExtraActionLib.inf"
+    Package  = "AmiTraceHubDebugger"
+End
+
+LibraryMapping
+    Class  = "PeCoffExtraActionLib"
+    Instance  = "AmiTraceHubDebugger.TracePeCoffExtraActionLib"
+End
+
+PcdMapping
+    Name  = "PcdCpuSmmEnableBspElection"
+    GuidSpace  = "gUefiCpuPkgTokenSpaceGuid"
+    PcdType  = "PcdsFeatureFlag"
+    DataType  = "Boolean"
+    Value  = "FALSE"
+    Offset  = 032132106h
+    Length  = 01h
+    TargetDSC = Yes
+End
+
+PcdMapping
+    Name  = "PcdImageProtectionPolicy"
+    GuidSpace  = "gEfiMdeModulePkgTokenSpaceGuid"
+    PcdType  = "PcdsFixedAtBuild"
+    Value  = "0x00000000"
+    Offset  = 00h
+    Length  = 00h
+    TargetDSC = Yes
+End
+

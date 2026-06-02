@@ -1,0 +1,49 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+## @file MultipleVBiosVbtLib.c
+#  Support multiple VBIOS and VBT library 
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = MultipleVBiosVbtLib
+  FILE_GUID                      = 72C99D7E-686B-4f5a-9EEC-6CB97BAF9B43
+  MODULE_TYPE                    = PEIM
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = MultipleVBiosVbtLib|PEIM
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = IA32 X64 IPF EBC
+#
+
+[Sources]
+  MultipleVBiosVbtLib.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  RocketLakePlatSamplePkg/PlatformPkg.dec
+  RocketLakeBoardPkg/BoardPkg.dec
+  IntelSiliconPkg/IntelSiliconPkg.dec
+  ClientOneSiliconPkg/SiPkg.dec
+
+[LibraryClasses]
+  DebugLib
+  PcdLib
+  AmiBoardInfoLib
+  GraphicsInfoFruLib
+  
+[Pcd]
+  gAmiChipsetModulePkgTokenSpaceGuid.PcdIntelGraphicsVBiosFileGuid
+  gIntelSiliconPkgTokenSpaceGuid.PcdIntelGraphicsVbtFileGuid
+  gPlatformModuleTokenSpaceGuid.PcdCmlVbtFileGuid

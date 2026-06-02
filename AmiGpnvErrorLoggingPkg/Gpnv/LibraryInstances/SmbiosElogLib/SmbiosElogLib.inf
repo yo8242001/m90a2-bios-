@@ -1,0 +1,41 @@
+#***********************************************************************
+#*                                                                     *
+#*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+#*                                                                     *
+#*      All rights reserved. Subject to AMI licensing agreement.       *
+#*                                                                     *
+#***********************************************************************
+
+# @file MigrateGpnvErrorLogLib.inf
+#
+# INF description file for MigrateGpnvErrorLogLib Library
+#
+
+[Defines]
+    INF_VERSION  =  0x00010005
+    VERSION_STRING  =  1.0
+    BASE_NAME  = SmbiosElogLib
+    MODULE_TYPE = DXE_DRIVER
+    FILE_GUID  = 2764F2D6-CAEC-497F-9F80-29847E47BBDA
+    LIBRARY_CLASS = SmbiosElogLib | DXE_DRIVER DXE_RUNTIME_DRIVER DXE_SMM_DRIVER UEFI_APPLICATION
+
+[Sources]
+    SmbiosElog.c
+    SmbiosElogFlashFuncs.c
+    SmbiosElogRedirFuncs.c    
+
+[Packages]
+    AmiGpnvErrorLoggingPkg/AmiGpnvErrorLoggingPkg.dec
+    MdePkg/MdePkg.dec
+    AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+    MdeModulePkg/MdeModulePkg.dec
+
+[LibraryClasses]
+    AmiDxeLib
+    MemoryAllocationLib
+    UefiRuntimeServicesTableLib
+    UefiBootServicesTableLib
+    DebugLib
+    BaseLib
+    IoLib
+    TimerLib

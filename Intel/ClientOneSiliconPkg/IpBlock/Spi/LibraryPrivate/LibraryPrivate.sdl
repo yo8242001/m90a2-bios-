@@ -1,0 +1,54 @@
+TOKEN
+    Name  = "Spi_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Spi LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "BaseSpiCommonLib"
+    File  = "BaseSpiCommonLib/BaseSpiCommonLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SpiCommonLib"
+    Instance  = "ClientOneSiliconPkg.BaseSpiCommonLib"
+End
+
+INFComponent
+    Name  = "PeiDxeSmmSpiAccessPrivateLib"
+    File  = "PeiDxeSmmSpiAccessPrivateLib/PeiDxeSmmSpiAccessPrivateLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SpiAccessPrivateLib"
+    Instance  = "ClientOneSiliconPkg.PeiDxeSmmSpiAccessPrivateLib"
+End
+
+INFComponent
+    Name  = "PeiSpiExtendedDecodeLib"
+    File  = "PeiSpiExtendedDecodeLib/PeiSpiExtendedDecodeLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSpiExtendedDecodeLib"
+    Instance  = "ClientOneSiliconPkg.PeiSpiExtendedDecodeLib"
+    ModuleTypes  = "PEIM"
+End
+
+INFComponent
+    Name  = "PeiSpiPolicyLib"
+    File  = "PeiSpiPolicyLib/PeiSpiPolicyLib.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiSpiPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiSpiPolicyLib"
+    ModuleTypes  = "PEIM"
+End
+

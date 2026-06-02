@@ -1,0 +1,107 @@
+TOKEN
+    Name  = "OEMEMLib_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling OEMEMLib support in the project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "OEMEMLib_DIR"
+End
+
+TOKEN
+    Name = "CMOS_STD_INDEX"
+    Value = "0x70"
+    Help = "CMOS Address port for Standard Bank."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "CMOS_STD_DATA"
+    Value = "0x71"
+    Help = "CMOS Data port for Standard Bank."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "CMOS_EXT_INDEX"
+    Value = "0x72"
+    Help = "CMOS Address port for Bank2."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+TOKEN
+    Name = "CMOS_EXT_DATA"
+    Value = "0x73"
+    Help = "CMOS Data port for Bank2."
+    TokenType = Integer
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "OEMEMLibPei"
+    File  = "OEMEMLibPei.inf"
+    Package  = "LenovoPkg"
+End
+
+INFComponent
+    Name  = "OEMEMLibDxe"
+    File  = "OEMEMLibDxe.inf"
+    Package  = "LenovoPkg"
+End
+
+INFComponent
+    Name  = "OEMEMLibSmm"
+    File  = "OEMEMLibSmm.inf"
+    Package  = "LenovoPkg"
+End
+
+LibraryMapping
+    Class  = "OEMEMLib"
+    Instance  = "LenovoPkg.OEMEMLibPei"
+    ModuleTypes  = "PEIM PEI_CORE SEC"
+End
+
+LibraryMapping
+    Class  = "OEMEMLib"
+    Instance  = "LenovoPkg.OEMEMLibDxe"
+    ModuleTypes  = "DXE_CORE DXE_DRIVER DXE_RUNTIME_DRIVER UEFI_DRIVER UEFI_APPLICATION"
+End
+
+LibraryMapping
+    Class  = "OEMEMLib"
+    Instance  = "LenovoPkg.OEMEMLibSmm"
+    ModuleTypes  = "SMM_CORE DXE_SMM_DRIVER"
+End
+
+#ELINK
+#    Name  = "$(Lenovo_PKG_DIR)\Include\Library\OEMEMLib.h"
+#    Parent  = "TSE_SOURCE_FILES"
+#    InvokeOrder = AfterParent
+#End
+
+TOKEN
+    Name  = "-- AMITSE --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "OEMEMLib"
+    Parent  = "ADDITIONAL_AMITSE_LibraryClasses"
+    InvokeOrder = AfterParent
+End
+
+TOKEN
+    Name  = "-- Setup --"
+    TokenType = Integer
+End
+ELINK
+    Name  = "OEMEMLib"
+    Parent  = "AdditionalSetupLibraryClasses"
+    InvokeOrder = AfterParent
+End
+

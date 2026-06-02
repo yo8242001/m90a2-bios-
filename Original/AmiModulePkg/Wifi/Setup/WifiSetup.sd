@@ -1,0 +1,580 @@
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************
+/**
+    @file WifiSetup.sd
+    This is the setup page 'Wi-Fi Configuration.'
+    The link to the page is in the setup 'Advanced' tab. 
+**/
+
+#if defined(VFRCOMPILE) && !defined(CONTROLS_ARE_DEFINED)
+#define CONTROL_DEFINITION
+#endif
+
+#ifdef CONTROL_DEFINITION
+
+#define WIFI_BUTTON(FORM_ID, PROMPT, HELP, KEY)\
+    goto FORM_ID,\
+        prompt = PROMPT,\
+        help   = HELP,\
+        flags  = INTERACTIVE,\
+        key    = KEY;
+
+#define WIFI_SHOW_VALID_NODE(INDEX, PROMPT, KEY)\
+    suppressif ideqval WIFI_SETUP_CONFIGURATION.ValidList[INDEX] == 0;\
+        grayoutif ideqval WIFI_SETUP_CONFIGURATION.SupportList[INDEX] == 0;\
+            WIFI_BUTTON(WIFI_CONFIG_FORM_ID, PROMPT, STRING_TOKEN(STR_WIFI_VALID_NODE_HELP), KEY)\
+        endif;\
+    endif;
+
+#define WIFI_CONNECT_STATE\
+    grayoutif ideqvallist WIFI_SETUP_CONFIGURATION.ConnectState ==\
+                          WIFI_CONNECT_STATE_FAILED\
+                          WIFI_CONNECT_STATE_NO_DEVICE\
+                          WIFI_CONNECT_STATE_INIT\
+                          WIFI_CONNECT_STATE_BUSY;\
+        text\
+            help   = STRING_TOKEN(STR_WIFI_CURRENT_CONNECT_STATE_HELP),\
+            text   = STRING_TOKEN(STR_WIFI_CURRENT_CONNECT_STATE),\
+            flags  = INTERACTIVE,\
+            key    = AUTO_ID(WIFI_CONNECT_STATE_KEY);\
+    endif;
+
+#define WIFI_AUTO_CONNECT_SUPPORT\
+    oneof varid     = WIFI_SETUP_CONFIGURATION.AutoConnectSupport,\
+        prompt      = STRING_TOKEN(STR_WIFI_AUTO_CONNECT_SUPPORT),\
+        help        = STRING_TOKEN(STR_WIFI_AUTO_CONNECT_SUPPORT_HELP),\
+        default     = WIFI_AUTO_CONNECT_DEFAULT_VALUE,\
+        option text = STRING_TOKEN(STR_DISABLED), value = 0, flags =  RESET_REQUIRED;\
+        option text = STRING_TOKEN(STR_ENABLED),  value = 1, flags =  RESET_REQUIRED;\
+    endoneof;
+
+#define WIFI_RETRY_MAXIMUM_TIMES\
+    numeric varid   = WIFI_SETUP_CONFIGURATION.MaxRetry,\
+        prompt      = STRING_TOKEN(STR_WIFI_RETRY_MAXIMUM_TIMES),\
+        help        = STRING_TOKEN(STR_WIFI_RETRY_MAXIMUM_TIMES_HELP),\
+        flags       = RESET_REQUIRED,\
+        minimum     = 0,\
+        maximum     = 30,\
+        step        = 1,\
+        default     = WIFI_RETRY_MAXIMUM_DEFAULT_VALUE,\
+        default     = 0, defaultstore = AmiMfgDefault,\
+    endnumeric;
+
+#define WIFI_CONNECT_TIMEOUT\
+    numeric varid   = WIFI_SETUP_CONFIGURATION.ConnectTimeout,\
+        prompt      = STRING_TOKEN(STR_WIFI_CONNECTION_TIMEOUT),\
+        help        = STRING_TOKEN(STR_WIFI_CONNECTION_TIMEOUT_HELP),\
+        flags       = RESET_REQUIRED,\
+        minimum     = 5,\
+        maximum     = 100,\
+        step        = 1,\
+        default     = WIFI_CONNECT_TIMEOUT_DEFAULT_VALUE,\
+        default     = 5, defaultstore = AmiMfgDefault,\
+    endnumeric;
+
+#define WIFI_ADD_NETWORK_CONFIG\
+    suppressif ideqval WIFI_SETUP_CONFIGURATION.ConnectState == WIFI_CONNECT_STATE_NO_DEVICE OR\
+               ideqval WIFI_SETUP_CONFIGURATION.AutoConnectSupport == 0 OR\
+               ideqval WIFI_SETUP_CONFIGURATION.HiPriApSupport == 0;\
+        WIFI_BUTTON(\
+            WIFI_ADD_NETWORK_CONFIG_FORM_ID,\
+            STRING_TOKEN(STR_WIFI_ADD_NETWORK_CONFIG_TITLE),\
+            STRING_TOKEN(STR_WIFI_ADD_NETWORK_CONFIG_HELP),\
+            AUTO_ID(WIFI_ADD_NETWORK_CONFIG_KEY))\
+    endif;
+
+#define WIFI_ADD_NETWORK\
+    WIFI_BUTTON(\
+        WIFI_ADD_NETWORK_FORM_ID,\
+        STRING_TOKEN(STR_WIFI_ADD_NETWORK),\
+        STRING_TOKEN(STR_WIFI_ADD_NETWORK_HELP),\
+        AUTO_ID(WIFI_ADD_NETWORK_KEY))\
+
+#define WIFI_MANAGE_NETWORK\
+    WIFI_BUTTON(\
+        WIFI_MANAGE_NETWORK_FORM_ID,\
+        STRING_TOKEN(STR_WIFI_MANAGE_NETWORK),\
+        STRING_TOKEN(STR_WIFI_MANAGE_NETWORK_HELP),\
+        AUTO_ID(WIFI_MANAGE_NETWORK_KEY))\
+
+#define WIFI_MANAGE_AP_OPT_ITEM(INDEX, STR_TKN, KEY)\
+            suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[INDEX] == 1;\
+                oneof varid = WIFI_SETUP_MANAGE_NETWORK.ApOption[INDEX],\
+                questionid  = KEY,\
+                prompt      = STR_TKN,\
+                help        = STRING_TOKEN(STR_WIFI_AP_OPTIONS_ITEM_HELP),\
+                suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[0] == 1;\
+                    option text = STRING_TOKEN(STR_WIFI_AP_OPTION0), value = 0, flags = INTERACTIVE;\
+                endif;\
+                suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[1] == 1;\
+                    option text = STRING_TOKEN(STR_WIFI_AP_OPTION1), value = 1, flags = INTERACTIVE;\
+                endif;\
+                suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[2] == 1;\
+                    option text = STRING_TOKEN(STR_WIFI_AP_OPTION2), value = 2, flags = INTERACTIVE;\
+                endif;\
+                suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[3] == 1;\
+                    option text = STRING_TOKEN(STR_WIFI_AP_OPTION3), value = 3, flags = INTERACTIVE;\
+                endif;\
+                suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[4] == 1;\
+                    option text = STRING_TOKEN(STR_WIFI_AP_OPTION4), value = 4, flags = INTERACTIVE;\
+                endif;\
+                default = 0,\
+                default = 0, defaultstore = AmiMfgDefault,\
+                endoneof;\
+            endif;
+
+#define WIFI_MANAGE_AP_OPT_IS_UNACTIVATED\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[0] == 1 AND\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[1] == 1 AND\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[2] == 1 AND\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[3] == 1 AND\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[4] == 1
+
+#define WIFI_MANAGE_AP_OPT_IS_ACTIVED\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[0] == 0 OR\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[1] == 0 OR\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[2] == 0 OR\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[3] == 0 OR\
+    ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[4] == 0
+
+#define WIFI_ADD_SELECT_ENCRYPT_TYPE\
+    oneof varid     = WIFI_SETUP_ADD_NETWORK.EncryptType,\
+        prompt      = STRING_TOKEN(STR_WIFI_ADD_ENCRYPTION),\
+        help        = STRING_TOKEN(STR_WIFI_ADD_ENCRYPTION_HELP),\
+        default     = WIFI_ENCRYPT_TYPE_WPA2_PSK,\
+        option text = STRING_TOKEN(STR_WIFI_ENCRYPT_TYPE_WPA2_PSK), value = WIFI_ENCRYPT_TYPE_WPA2_PSK, flags = 0;\
+        option text = STRING_TOKEN(STR_WIFI_ENCRYPT_TYPE_WPA2_ENT), value = WIFI_ENCRYPT_TYPE_WPA2_ENT, flags = 0;\
+    endoneof;
+
+#define WIFI_ADD_SELECT_EAP_METHOD\
+    suppressif NOT ideqval WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_WPA2_ENT;\
+        oneof varid     = WIFI_SETUP_ADD_NETWORK.EapMethod,\
+            prompt      = STRING_TOKEN(STR_WIFI_EAP_METHOD_TITLE),\
+            help        = STRING_TOKEN(STR_WIFI_EAP_METHOD_HELP),\
+            default     = WIFI_EAP_METHOD_TLS,\
+            option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_TLS),  value = WIFI_EAP_METHOD_TLS, flags = 0;\
+            option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_TTLS), value = WIFI_EAP_METHOD_TTLS, flags = 0;\
+            option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_PEAP), value = WIFI_EAP_METHOD_PEAP, flags = 0;\
+        endoneof;\
+    endif;
+
+#define WIFI_ADD_SELECT_PHASE2_AUTH\
+    suppressif NOT ideqval WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_WPA2_ENT OR\
+               ideqval WIFI_SETUP_ADD_NETWORK.EapMethod == WIFI_EAP_METHOD_TLS;\
+        oneof varid     = WIFI_SETUP_ADD_NETWORK.EapPhase2Auth,\
+            prompt      = STRING_TOKEN(STR_WIFI_EAP_PHASE2_AUTH_TITLE),\
+            help        = STRING_TOKEN(STR_WIFI_EAP_PHASE2_AUTH_HELP),\
+            default     = WIFI_EAP_METHOD_MSCHAPV2,\
+            option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_MSCHAPV2), value = WIFI_EAP_METHOD_MSCHAPV2, flags = 0;\
+        endoneof;\
+    endif;
+
+#define WIFI_EAP_CONFIGURATION\
+    suppressif ideqval WIFI_SETUP_CONFIGURATION.EapSupport == 0;\
+        WIFI_BUTTON(\
+            WIFI_EAP_CONFIG_FORM_ID,\
+            STRING_TOKEN(STR_WIFI_EAP_CONFIGURATION),\
+            STRING_TOKEN(STR_WIFI_EAP_CONFIGURATION_HELP),\
+            AUTO_ID(WIFI_EAP_CONFIGURATION_KEY))\
+    endif;
+
+#define WIFI_SELECT_EAP_METHOD\
+    oneof varid     = WIFI_SETUP_CONFIGURATION.EapMethod,\
+        prompt      = STRING_TOKEN(STR_WIFI_EAP_METHOD_TITLE),\
+        help        = STRING_TOKEN(STR_WIFI_EAP_METHOD_HELP),\
+        default     = WIFI_EAP_METHOD_TLS,\
+        option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_TLS),  value = WIFI_EAP_METHOD_TLS, flags = 0;\
+        option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_TTLS), value = WIFI_EAP_METHOD_TTLS, flags = 0;\
+        option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_PEAP), value = WIFI_EAP_METHOD_PEAP, flags = 0;\
+    endoneof;
+
+#define WIFI_SELECT_PHASE2_AUTH\
+    suppressif ideqval WIFI_SETUP_CONFIGURATION.EapMethod == WIFI_EAP_METHOD_TLS;\
+        oneof varid     = WIFI_SETUP_CONFIGURATION.EapPhase2Auth,\
+            prompt      = STRING_TOKEN(STR_WIFI_EAP_PHASE2_AUTH_TITLE),\
+            help        = STRING_TOKEN(STR_WIFI_EAP_PHASE2_AUTH_HELP),\
+            default     = WIFI_EAP_METHOD_MSCHAPV2,\
+            option text = STRING_TOKEN(STR_WIFI_EAP_METHOD_MSCHAPV2), value = WIFI_EAP_METHOD_MSCHAPV2, flags = 0;\
+        endoneof;\
+    endif;
+
+#endif //End of CONTROL_DEFINITION
+
+#ifdef FORM_SET_TYPEDEF
+    #include "WifiSetup.h"
+#endif
+
+#ifdef FORM_SET_VARSTORE
+    varstore WIFI_SETUP_CONFIGURATION,
+        varid = AUTO_ID(WIFI_SETUP_VARIABLE_KEY),
+        name  = WifiSetup,
+        guid  = SETUP_GUID;
+
+    varstore WIFI_SETUP_ADD_NETWORK,
+        varid = AUTO_ID(WIFI_SETUP_ADD_NETWORK_VARIABLE_KEY),
+        name  = WifiSetupAddNetwork,
+        guid  = SETUP_GUID;
+
+    varstore WIFI_SETUP_MANAGE_NETWORK,
+        varid = AUTO_ID(WIFI_SETUP_MANAGE_NETWORK_VARIABLE_KEY),
+        name  = WifiSetupManageNetwork,
+        guid  = SETUP_GUID;
+#endif // end of FORM_SET_VARSTORE
+
+//**********************************************************************
+//                ADVANCED - Wi-Fi Configuration Form
+//**********************************************************************
+#ifdef ADVANCED_FORM_SET
+
+    #ifdef FORM_SET_ITEM
+        //
+        // Define controls to be added to the main page of the formset
+        //
+    #endif
+
+    #ifdef FORM_SET_GOTO
+        //
+        // Define goto commands for the forms defined in this file
+        //
+    goto WIFI_CONFIG_FORM_ID,
+        prompt  = STRING_TOKEN(STR_WIFI_CONFIGURATION),
+        help    = STRING_TOKEN(STR_WIFI_CONFIGURATION_HELP);
+    #endif
+
+
+    #ifdef FORM_SET_FORM
+        //
+        // Define forms
+        //
+        form formid = AUTO_ID(WIFI_CONFIG_FORM_ID),
+            title = STRING_TOKEN(STR_WIFI_CONFIGURATION);
+
+            SUBTITLE(STRING_TOKEN(STR_WIFI_CONFIGURATION))
+            SEPARATOR
+
+            WIFI_AUTO_CONNECT_SUPPORT
+
+            WIFI_ADD_NETWORK_CONFIG
+
+            WIFI_RETRY_MAXIMUM_TIMES
+
+            WIFI_CONNECT_TIMEOUT
+
+            SEPARATOR
+
+            SUBTITLE(STRING_TOKEN(STR_WIFI_CURRENT_CONNECT_TITLE))
+
+            WIFI_CONNECT_STATE
+
+            SEPARATOR
+
+            WIFI_EAP_CONFIGURATION
+
+            WIFI_BUTTON(
+                WIFI_CONFIG_FORM_ID,
+                STRING_TOKEN(STR_WIFI_SCAN),
+                STRING_TOKEN(STR_WIFI_SCAN_HELP),
+                AUTO_ID(WIFI_SCAN_KEY))
+
+            SEPARATOR
+            text
+                help   = STRING_TOKEN(STR_WIFI_SCAN_LIST_HELP),
+                text   = STRING_TOKEN(STR_WIFI_SCAN_LIST),
+                flags  = 0,
+                key    = 0;
+
+            SEPARATOR
+
+            // dynamic content here
+            WIFI_SHOW_VALID_NODE(0, STRING_TOKEN(STR_WIFI_VALID_NODE_1), AUTO_ID(WIFI_VALID_NODE_1_KEY))
+
+            WIFI_SHOW_VALID_NODE(1, STRING_TOKEN(STR_WIFI_VALID_NODE_2), AUTO_ID(WIFI_VALID_NODE_2_KEY))
+
+            WIFI_SHOW_VALID_NODE(2, STRING_TOKEN(STR_WIFI_VALID_NODE_3), AUTO_ID(WIFI_VALID_NODE_3_KEY))
+
+            WIFI_SHOW_VALID_NODE(3, STRING_TOKEN(STR_WIFI_VALID_NODE_4), AUTO_ID(WIFI_VALID_NODE_4_KEY))
+
+            WIFI_SHOW_VALID_NODE(4, STRING_TOKEN(STR_WIFI_VALID_NODE_5), AUTO_ID(WIFI_VALID_NODE_5_KEY))
+
+            WIFI_SHOW_VALID_NODE(5, STRING_TOKEN(STR_WIFI_VALID_NODE_6), AUTO_ID(WIFI_VALID_NODE_6_KEY))
+
+            WIFI_SHOW_VALID_NODE(6, STRING_TOKEN(STR_WIFI_VALID_NODE_7), AUTO_ID(WIFI_VALID_NODE_7_KEY))
+
+            WIFI_SHOW_VALID_NODE(7, STRING_TOKEN(STR_WIFI_VALID_NODE_8), AUTO_ID(WIFI_VALID_NODE_8_KEY))
+
+            WIFI_SHOW_VALID_NODE(8, STRING_TOKEN(STR_WIFI_VALID_NODE_9), AUTO_ID(WIFI_VALID_NODE_9_KEY))
+
+            WIFI_SHOW_VALID_NODE(9, STRING_TOKEN(STR_WIFI_VALID_NODE_10), AUTO_ID(WIFI_VALID_NODE_10_KEY))
+
+            WIFI_SHOW_VALID_NODE(10, STRING_TOKEN(STR_WIFI_VALID_NODE_11), AUTO_ID(WIFI_VALID_NODE_11_KEY))
+
+            WIFI_SHOW_VALID_NODE(11, STRING_TOKEN(STR_WIFI_VALID_NODE_12), AUTO_ID(WIFI_VALID_NODE_12_KEY))
+
+            WIFI_SHOW_VALID_NODE(12, STRING_TOKEN(STR_WIFI_VALID_NODE_13), AUTO_ID(WIFI_VALID_NODE_13_KEY))
+
+            WIFI_SHOW_VALID_NODE(13, STRING_TOKEN(STR_WIFI_VALID_NODE_14), AUTO_ID(WIFI_VALID_NODE_14_KEY))
+
+            WIFI_SHOW_VALID_NODE(14, STRING_TOKEN(STR_WIFI_VALID_NODE_15), AUTO_ID(WIFI_VALID_NODE_15_KEY))
+
+            WIFI_SHOW_VALID_NODE(15, STRING_TOKEN(STR_WIFI_VALID_NODE_16), AUTO_ID(WIFI_VALID_NODE_16_KEY))
+
+            WIFI_SHOW_VALID_NODE(16, STRING_TOKEN(STR_WIFI_VALID_NODE_17), AUTO_ID(WIFI_VALID_NODE_17_KEY))
+
+            WIFI_SHOW_VALID_NODE(17, STRING_TOKEN(STR_WIFI_VALID_NODE_18), AUTO_ID(WIFI_VALID_NODE_18_KEY))
+
+            WIFI_SHOW_VALID_NODE(18, STRING_TOKEN(STR_WIFI_VALID_NODE_19), AUTO_ID(WIFI_VALID_NODE_19_KEY))
+
+            WIFI_SHOW_VALID_NODE(19, STRING_TOKEN(STR_WIFI_VALID_NODE_20), AUTO_ID(WIFI_VALID_NODE_20_KEY))
+        endform; // WIFI_CONFIG_FORM_ID
+
+        //
+        // Define WPA2-enterprise configuration forms
+        //
+        form formid = AUTO_ID(WIFI_EAP_CONFIG_FORM_ID),
+            title = STRING_TOKEN(STR_WIFI_CONFIGURATION);
+
+            SUBTITLE(STRING_TOKEN(STR_WIFI_EAP_CONFIGURATION))
+
+            SEPARATOR
+
+            WIFI_SELECT_EAP_METHOD
+
+            WIFI_SELECT_PHASE2_AUTH
+
+            SEPARATOR
+
+            WIFI_BUTTON(
+                WIFI_EAP_CONFIG_FORM_ID,
+                STRING_TOKEN(STR_WIFI_EAP_IDENTITY_TITLE),
+                STRING_TOKEN(STR_WIFI_EAP_IDENTITY_HELP),
+                AUTO_ID(WIFI_EAP_IDENTITY))
+
+            suppressif NOT ideqvallist WIFI_SETUP_CONFIGURATION.EapMethod == WIFI_EAP_METHOD_TTLS
+                                                                             WIFI_EAP_METHOD_PEAP;
+
+                WIFI_BUTTON(
+                    WIFI_EAP_CONFIG_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_PASSWORD),
+                    STRING_TOKEN(STR_WIFI_EAP_PASSWORD_HELP),
+                    AUTO_ID(WIFI_EAP_PASSWORD))
+            endif;
+
+            WIFI_BUTTON(
+                WIFI_EAP_CONFIG_FORM_ID,
+                STRING_TOKEN(STR_WIFI_EAP_CA_CERT),
+                STRING_TOKEN(STR_WIFI_EAP_CA_CERT_HELP),
+                AUTO_ID(WIFI_SELECT_CA_CERT_FILE))
+
+            suppressif NOT ideqval WIFI_SETUP_CONFIGURATION.EapMethod == WIFI_EAP_METHOD_TLS;
+                WIFI_BUTTON(
+                    WIFI_EAP_CONFIG_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_CLIENT_CERT),
+                    STRING_TOKEN(STR_WIFI_EAP_CLIENT_CERT_HELP),
+                    AUTO_ID(WIFI_SELECT_CLIENT_CERT_FILE))
+
+                WIFI_BUTTON(
+                    WIFI_EAP_CONFIG_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY),
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY_HELP),
+                    AUTO_ID(WIFI_EAP_PRIVATE_KEY))
+
+                WIFI_BUTTON(
+                    WIFI_EAP_CONFIG_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY_PWD),
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY_PWD_HELP),
+                    AUTO_ID(WIFI_EAP_PRIVATE_KEY_PASSWORD))
+            endif;
+        endform; // WIFI_EAP_CONFIG_FORM_ID
+
+        //
+        // Define Wi-Fi Add Network forms
+        //
+        form formid = AUTO_ID(WIFI_ADD_NETWORK_FORM_ID),
+            title = STRING_TOKEN(STR_WIFI_CONFIGURATION);
+
+            SUBTITLE(STRING_TOKEN(STR_WIFI_ADD_NETWORK))
+
+            SEPARATOR
+
+            string varid = WIFI_SETUP_ADD_NETWORK.Ssid,
+                prompt  = STRING_TOKEN(STR_WIFI_ADD_SSID),
+                help    = STRING_TOKEN(STR_WIFI_ADD_SSID_HELP),
+                flags   = 0,
+                minsize = 1,
+                maxsize = 32,
+            endstring;
+
+            WIFI_ADD_SELECT_ENCRYPT_TYPE
+
+            suppressif NOT ideqval WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_WPA2_PSK;
+                WIFI_BUTTON(
+                    WIFI_ADD_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_ADD_PASSWORD),
+                    STRING_TOKEN(STR_WIFI_ADD_PASSWORD_HELP),
+                    AUTO_ID(WIFI_ADD_PASSWORD))
+            endif;
+
+            WIFI_ADD_SELECT_EAP_METHOD
+
+            WIFI_ADD_SELECT_PHASE2_AUTH
+
+            suppressif NOT ideqval WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_WPA2_ENT;
+
+            SEPARATOR
+
+            WIFI_BUTTON(
+                WIFI_ADD_NETWORK_FORM_ID,
+                STRING_TOKEN(STR_WIFI_EAP_IDENTITY_TITLE),
+                STRING_TOKEN(STR_WIFI_EAP_IDENTITY_HELP),
+                AUTO_ID(WIFI_ADD_EAP_IDENTITY))
+
+            endif;
+
+            suppressif ideqvallist WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_OPEN WIFI_ENCRYPT_TYPE_WPA2_PSK OR
+                       ideqval WIFI_SETUP_ADD_NETWORK.EapMethod == WIFI_EAP_METHOD_TLS;
+
+                WIFI_BUTTON(
+                    WIFI_ADD_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_PASSWORD),
+                    STRING_TOKEN(STR_WIFI_EAP_PASSWORD_HELP),
+                    AUTO_ID(WIFI_ADD_EAP_PASSWORD))
+            endif;
+
+            suppressif NOT ideqval WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_WPA2_ENT;
+                WIFI_BUTTON(
+                    WIFI_ADD_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_CA_CERT),
+                    STRING_TOKEN(STR_WIFI_EAP_CA_CERT_HELP),
+                    AUTO_ID(WIFI_ADD_SELECT_CA_CERT_FILE))
+            endif;
+
+            suppressif  ideqvallist WIFI_SETUP_ADD_NETWORK.EncryptType == WIFI_ENCRYPT_TYPE_OPEN WIFI_ENCRYPT_TYPE_WPA2_PSK OR
+                        ideqvallist WIFI_SETUP_ADD_NETWORK.EapMethod == WIFI_EAP_METHOD_TTLS WIFI_EAP_METHOD_PEAP;
+                WIFI_BUTTON(
+                    WIFI_ADD_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_CLIENT_CERT),
+                    STRING_TOKEN(STR_WIFI_EAP_CLIENT_CERT_HELP),
+                    AUTO_ID(WIFI_ADD_SELECT_CLIENT_CERT_FILE))
+
+                WIFI_BUTTON(
+                    WIFI_ADD_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY),
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY_HELP),
+                    AUTO_ID(WIFI_ADD_EAP_PRIVATE_KEY))
+
+                WIFI_BUTTON(
+                    WIFI_ADD_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY_PWD),
+                    STRING_TOKEN(STR_WIFI_EAP_PRIVATE_KEY_PWD_HELP),
+                    AUTO_ID(WIFI_ADD_EAP_PRIVATE_KEY_PASSWORD))
+            endif;
+
+            SEPARATOR
+
+            WIFI_BUTTON(
+                WIFI_ADD_NETWORK_FORM_ID,
+                STRING_TOKEN(STR_WIFI_ADD_COMMIT_AND_SAVE_TITLE),
+                STRING_TOKEN(STR_WIFI_ADD_COMMIT_AND_SAVE_HELP),
+                AUTO_ID(WIFI_ADD_COMMIT_AND_SAVE))
+
+        endform; // WIFI_ADD_NETWORK_FORM_ID
+
+        //
+        // Define Wi-Fi Manage Network forms
+        //
+        form formid = AUTO_ID(WIFI_MANAGE_NETWORK_FORM_ID),
+            title = STRING_TOKEN(STR_WIFI_CONFIGURATION);
+
+            SUBTITLE(STRING_TOKEN(STR_WIFI_MANAGE_NETWORK))
+            SEPARATOR
+
+            suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsListEmpty == 1;
+                suppressif WIFI_MANAGE_AP_OPT_IS_UNACTIVATED;
+                    WIFI_MANAGE_AP_OPT_ITEM(0, STRING_TOKEN(STR_WIFI_AP_OPTIONS_ITEM0), AUTO_ID(WIFI_AP_OPTION0_KEY))
+                    WIFI_MANAGE_AP_OPT_ITEM(1, STRING_TOKEN(STR_WIFI_AP_OPTIONS_ITEM1), AUTO_ID(WIFI_AP_OPTION1_KEY))
+                    WIFI_MANAGE_AP_OPT_ITEM(2, STRING_TOKEN(STR_WIFI_AP_OPTIONS_ITEM2), AUTO_ID(WIFI_AP_OPTION2_KEY))
+                    WIFI_MANAGE_AP_OPT_ITEM(3, STRING_TOKEN(STR_WIFI_AP_OPTIONS_ITEM3), AUTO_ID(WIFI_AP_OPTION3_KEY))
+                    WIFI_MANAGE_AP_OPT_ITEM(4, STRING_TOKEN(STR_WIFI_AP_OPTIONS_ITEM4), AUTO_ID(WIFI_AP_OPTION4_KEY))
+                    SEPARATOR
+                    oneof varid = WIFI_SETUP_MANAGE_NETWORK.ApDeletion,
+                        questionid  = AUTO_ID(STR_WIFI_AP_OPTION_DELETION_KEY),
+                        prompt      = STRING_TOKEN(STR_WIFI_AP_OPTION_DELETION),
+                        help        = STRING_TOKEN(STR_WIFI_AP_OPTION_DELETION_HELP),
+                        default     = 5,
+                            option text = STRING_TOKEN(STR_WIFI_AP_OPTION_DELETION_SEL), value = 5, flags = 0;
+                        suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[0] == 1;
+                            option text = STRING_TOKEN(STR_WIFI_AP_OPTION0), value = 0, flags = INTERACTIVE;
+                        endif;
+                        suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[1] == 1;
+                            option text = STRING_TOKEN(STR_WIFI_AP_OPTION1), value = 1, flags = INTERACTIVE;
+                        endif;
+                        suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[2] == 1;
+                            option text = STRING_TOKEN(STR_WIFI_AP_OPTION2), value = 2, flags = INTERACTIVE;
+                        endif;
+                        suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[3] == 1;
+                            option text = STRING_TOKEN(STR_WIFI_AP_OPTION3), value = 3, flags = INTERACTIVE;
+                        endif;
+                        suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsHideOption[4] == 1;
+                            option text = STRING_TOKEN(STR_WIFI_AP_OPTION4), value = 4, flags = INTERACTIVE;
+                        endif;
+                    endoneof;
+                endif;
+
+                suppressif WIFI_MANAGE_AP_OPT_IS_ACTIVED;
+                    text
+                        help   = STRING_TOKEN(STR_NULL_STRING),         // Help string
+                        text   = STRING_TOKEN(STR_WIFI_AP_OPTION_NONE); // Prompt string
+                    SEPARATOR
+                endif;
+            endif;
+
+            suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsListEmpty == 1;
+                WIFI_BUTTON(
+                    WIFI_MANAGE_NETWORK_FORM_ID,
+                    STRING_TOKEN(STR_WIFI_ADD_COMMIT_AND_SAVE_TITLE),
+                    STRING_TOKEN(STR_WIFI_ADD_COMMIT_AND_SAVE_HELP),
+                    AUTO_ID(WIFI_AP_OPTION_COMMIT_AND_SAVE))
+            endif;
+
+            suppressif ideqval WIFI_SETUP_MANAGE_NETWORK.IsListEmpty == 0;
+                text
+                    help   = STRING_TOKEN(STR_NULL_STRING),         // Help string
+                    text   = STRING_TOKEN(STR_WIFI_AP_OPTION_NONE); // Prompt string
+            endif;
+
+            SEPARATOR
+
+        endform; // WIFI_MANAGE_NETWORK_FORM_ID
+
+        //
+        // Define Wi-Fi Add Network Configuration forms
+        //
+        form formid = AUTO_ID(WIFI_ADD_NETWORK_CONFIG_FORM_ID),
+            title = STRING_TOKEN(STR_WIFI_CONFIGURATION);
+
+            SUBTITLE(STRING_TOKEN(STR_WIFI_ADD_NETWORK_CONFIG_TITLE))
+
+            SEPARATOR
+
+            WIFI_ADD_NETWORK
+
+            WIFI_MANAGE_NETWORK
+
+        endform; // WIFI_ADD_NETWORK_CONFIG_FORM_ID
+
+    #endif // FORM_SET_FORM
+
+#endif  // ADVANCED_FORM_SET
+
+//***********************************************************************
+//*                                                                     *
+//*   Copyright (c) 1985-2020, American Megatrends International LLC.   *
+//*                                                                     *
+//*      All rights reserved. Subject to AMI licensing agreement.       *
+//*                                                                     *
+//***********************************************************************

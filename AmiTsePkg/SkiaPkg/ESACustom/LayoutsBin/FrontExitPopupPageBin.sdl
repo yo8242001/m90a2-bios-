@@ -1,0 +1,86 @@
+TOKEN
+	Name  = "FrontExitPopupPageBin_SUPPORT"
+	Value  = "1"
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes
+	Help  = "Switch for Enabling FrontExitPopupPageBin_SUPPORT support in the project"
+	TokenType = Boolean
+	Master = Yes
+End
+
+PATH
+	Name  = "FRONT_EXIT_POPUPPAGE_BIN_DIR"
+End
+
+
+MODULE
+    Help  = "Includes FrontExitPopupPage.mak to Project"
+    File  = "FrontExitPopupPageBin.mak"
+End
+
+ELINK
+	Name  = "FrontExitPopupPage"
+	Parent  = "ADDITIONAL_GRAPHICSLIB_LibraryClasses"
+	InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FrontExitPopupPageEscCallback,"
+    Parent  = "MsgBoxEscCallbackHook,"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "FreeFrontExitPopupPageTreeNodes,"
+    Parent  = "FreePageTreeNodesHook,"
+    InvokeOrder = AfterParent
+    Token = "ESA_GUI_DRIVER_SUPPORT" "=" "0"
+End
+
+ELINK
+    Name  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_PAGE_CONTAINER, 0, NodeID_FrontExit_PopupPage, DisplayID_FrontExit_PopupPage},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, 0, 0, GUI_VIEW_IMAGE_CONTROL, NodeID_FrontExit_PopupPage, NodeID_FrontExit_PopupPage_BG, DisplayID_FrontExit_PopupPage_BG},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL,0, 0,GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_FrontExit_PopupPage, NodeID_FrontExit_MsgBox, DisplayID_FrontExit_MsgBox},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{NULL, STR_FRONTEXIT_POPUPPAGE_TITLE, GUI_VALUE_TYPE_STRING, GUI_VIEW_TEXT_CONTROL, NodeID_FrontExit_PopupPage, NodeID_FrontExit_PopupPage_Title, DisplayID_FrontExit_Title},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{FrontExitPopupPageSaveCallback, STR_FRONTEXIT_POPUPPAGE_SAVE, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_FrontExit_PopupPage, NodeID_FrontExit_PopupPage_ButtonSave, DisplayID_FrontExit_ButtonSave},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{FrontExitPopupPageDiscardCallback, STR_FRONTEXIT_POPUPPAGE_DISCARD, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_FrontExit_PopupPage, NodeID_FrontExit_PopupPage_ButtonDiscard, DisplayID_FrontExit_ButtonDiscard},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "{FrontExitPopupPageCancelCallback, STR_FRONTEXIT_POPUPPAGE_CANCEL, GUI_VALUE_TYPE_STRING, GUI_VIEW_CUSTOM_IMG_ROUND_BTN_CONTROL, NodeID_FrontExit_PopupPage, NodeID_FrontExit_PopupPage_ButtonCancel, DisplayID_FrontExit_ButtonCancel},"
+    Parent  = "FRONT_EXIT_POPUPPAGE_NODE_LIST"
+    InvokeOrder = AfterParent
+End

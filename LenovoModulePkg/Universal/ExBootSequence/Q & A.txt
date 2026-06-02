@@ -1,0 +1,48 @@
+
+
+TODO 
+设置pap,pop press ESC 进入setup 界面. boot sequence 灰显
+
+
+----------------------- Q & A -----------------------
+
+
+1.> 修改 Setup\Primary Boot Sequence 将 HDD 排到第一启动项
+重启, 发现USB Device 在第一启动项
+A: 请先 amide tool 更新 /ss /sp 进入非工厂模式
+工厂模式第一启动项 Setup\Manufacturing Boot Options [Netowk/USB HDD/HDD]
+
+
+----------------------------------------------------
+
+增加注释
+typedef struct _EX_BOOT_SEQUENCE_ITEM {
+UINT8 ItemType;          //它包含两种，一种是指示标题类型（如下面default table中的EX_UEFI_SUBTITLE），另一种是指示device类型（如EX_STAT_DEVICE）
+  union {                
+      UINT8 Junction;     //Junction是给标题类型使用的，用来指明下一个item的offset,指向的item一定还是标题类       型。
+      UINT8 Index;        //Index是Boot item使用的，用来做device的标号
+  }ItemLinked;
+  UINT8 PreIndex;        
+  UINT8 PostIndex;        //PreIndex PostIndex是用来描述该item之间的相对顺序的，我们显示顺序就会follow这个相对顺序。
+  UINT16 OptionNum;       //BootXXXX
+  UINT16 Status : 2;      //Search //Define UINT16 Status : 2
+  UINT16 Block : 2;       //Search //Define UINT16 Block : 2
+  UINT16 Reserved : 12;
+} EX_BOOT_SEQUENCE_ITEM;
+
+
+下面是我们的defalut table，没有任何外接device的table，这种情况下只会显示出3个标题和3个空行，符合对结构体的注释。
+
+EX_BOOT_SEQUENCE_ITEM gDefaultExBootSequence_Table[] = 
+{
+// BlockType/Devicetype Junction  PreIndex PostIndex OptionNum  Status  Offset
+    {EX_UEFI_SUBTITLE,    0xff,    0xff,    0x01,    0xFFFF,    0xFFF0}, //00
+    {EX_BALANK_SUBTITLE,  0x02,    0x00,    0xff,    0xFFFF,    0xFFF1}, //01
+    {EX_LEFACY_SUBTITLE,  0x01,    0xff,    0x03,    0xFFFF,    0xFFF0}, //02
+    {EX_BALANK_SUBTITLE,  0x04,    0x02,    0xff,    0xFFFF,    0xFFF1}, //03
+    {EX_EXCLUDE_SUBTITLE, 0x03,    0xff,    0x05,    0xFFFF,    0xFFF0}, //04
+    {EX_BALANK_SUBTITLE,  0xff,    0x04,    0xff,    0xFFFF,    0xFFF1}, //05
+};
+
+----------------------------------------------------
+

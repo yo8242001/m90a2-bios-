@@ -1,0 +1,29 @@
+TOKEN
+    Name  = "Itss_LibraryPrivate_RC_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Itss LibraryPrivate support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiItssLibVer2"
+    File  = "PeiItssLib/PeiItssLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiItssLib"
+    Instance  = "ClientOneSiliconPkg.PeiItssLibVer2"
+End
+
+INFComponent
+    Name  = "PeiItssPolicyLib"
+    File  = "PeiItssPolicyLib/PeiItssPolicyLibVer2.inf"
+    Package  = "ClientOneSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "PeiItssPolicyLib"
+    Instance  = "ClientOneSiliconPkg.PeiItssPolicyLib"
+End

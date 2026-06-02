@@ -1,0 +1,38 @@
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LemCspLib32
+  FILE_GUID                      = E63334C3-E2B6-414f-B2A8-1781949EC5BA
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS					 = LemCspLib32
+[Sources]
+  ..\LenovoPkg\Library\LEMCSPLib\LemCspLibFiles\LEMCspCommon.C
+  ../LenovoPkg\Library\LEMCSPLib\LemCspLibFiles\L_SkyLake.C
+
+  
+[Packages]
+  AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+  AmiChipsetModulePkg\AmiChipsetModulePkg.dec
+  MdePkg/MdePkg.dec
+  AmiModulePkg/AmiModulePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  IntelFrameworkModulePkg/IntelFrameworkModulePkg.dec
+  IntelFrameworkPkg/IntelFrameworkPkg.dec
+  AmiTsePkg/AmiTsePkg.dec
+  LenovoPkg/LenovoPkg.dec
+  AmiChipsetModulePkg/AmiChipsetModulePkg.dec
+  
+[LibraryClasses]
+  AmiShadowLib
+  AmiSbMiscLib
+  LEMBSPLib
+  
+  
+[Guids]
+  
+[Depex]
+  TRUE
+[BuildOptions]
+MSFT:*_*_*_CC_FLAGS = /D TSE_FOR_APTIO_4_50 /D BUILD_LEMCSP_PEI_LIB
+
+

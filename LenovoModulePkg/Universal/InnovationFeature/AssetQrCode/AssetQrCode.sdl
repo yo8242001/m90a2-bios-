@@ -1,0 +1,127 @@
+TOKEN
+    Name  = "AssetQrCode_SUPPORT"
+    Value  = "1"
+    Help  = "Main switch to enable AssetQrCode support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "ASSET_QR_CODE_DIR"
+End
+
+MODULE
+    Help  = "Includes AssetQrCode.mak to Project"
+    File  = "AssetQrCode.mak"
+End
+
+TOKEN
+	Name  = "LENOVO_INNOVATION_SMARTASSETTAG_VERSION"
+	Value  = "1.1"
+	Help   = "Version Number of Lenovo Innovation AssetQRcode module."
+	TokenType = Expression
+	TargetH   = Yes
+	TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "ASSET_INFO_HOTKEY"
+    Value  = "SCAN_F5"
+    Help  = "HOT KEY to display Asset information screen during POST"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "QR_CODE_VERSION"
+    Value  = "15"
+    Help  = "Version number of QR code"
+    TokenType = Integer
+    TargetH = Yes
+    Range = "1,2,3...40"
+End
+
+TOKEN
+    Name  = "QR_CODE_EC_LEVEL"
+    Value  = "QR_ECLEVEL_L"
+    Help  = "Error Correction Level"
+    TokenType = Expression
+    TargetH = Yes
+    Range = "QR_ECLEVEL_L,QR_ECLEVEL_M,QR_ECLEVEL_Q,QR_ECLEVEL_H"
+End
+
+TOKEN
+    Name  = "BMP_FILE_LIST"
+    Value  = "Images/LenovoLogo.bmp Images/NecLogo.bmp Images/QrScanImg.bmp Images/RestartMsg.bmp Images/TitleImage.bmp"
+    Help  = "Add BMP images name with folder name. Mention multiple BMP files with space between them"
+    TokenType = Expression
+    TargetMAK = Yes
+End
+
+TOKEN
+    Name  = "AssetQrCodeApp_SUPPORT"
+    Value  = "0"
+    Help  = "Main switch to enable AssetQrCodeApp support in Project"
+    TokenType = Boolean
+    TargetH = Yes
+End
+
+INFComponent
+    Name  = "AssetQrCode"
+    File  = "AssetQrCode.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "DXE_DRIVER"
+End
+
+INFComponent
+    Name  = "AssetQrCodeApp"
+    File  = "AssetQrCodeApp.inf"
+    Package  = "LenovoModulePkg"
+    ModuleTypes  = "UEFI_APPLICATION"
+    Token = "AssetQrCodeApp_SUPPORT" "=" "1"
+End
+
+INFComponent
+    Name  = "QrCodeLib"
+    File  = "QrCodeLib/QrCodeLib.inf"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "QrCodeLib"
+    Instance  = "LenovoModulePkg.QrCodeLib"
+End
+
+# BmpSupportLib LibraryMapping is not done in MdeModulePkg
+#INFComponent
+#    Name  = "BmpSupportLib"
+#    File  = "../../../MdeModulePkg/Library/BaseBmpSupportLib/BaseBmpSupportLib.inf"
+#    Package  = "MdeModulePkg"
+#End
+
+#LibraryMapping
+#    Class  = "BmpSupportLib"
+#    Instance  = "MdeModulePkg.BmpSupportLib"
+#End
+
+INFComponent
+    Name  = "BmpSupportLib"
+    File  = "Library\BaseBmpSupportLib\BaseBmpSupportLib.inf"
+    Package  = "MdeModulePkg"
+    Path  = "MDEMODULEPKG_DIR"
+End
+
+LibraryMapping
+    Class  = "BmpSupportLib"
+    Instance  = "MdeModulePkg.BmpSupportLib"
+End
+
+TOKEN
+    Name  = "CHASSIS_ASSET_DEFAULT_LENGTH"
+    Value  = "20"
+    Help  = "Modify this value according length of SYS_CHASSIS_ASSET_TAG_NUM"
+    TokenType = Integer
+    TargetH = Yes
+    Range = "According spec 20 or 25"
+End

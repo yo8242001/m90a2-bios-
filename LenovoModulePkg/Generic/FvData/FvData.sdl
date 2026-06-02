@@ -1,0 +1,80 @@
+TOKEN
+	Name  = "LEM_FV_DATA_SUPPORT"
+	Value  = "0"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetMAK = Yes
+	TargetH = Yes	
+	Master = Yes
+	Help  = "Main switch to enable LEM FV DATA support in Project"
+End
+
+PATH
+	Name  = "LEM_FV_DATA_PATH"
+End
+
+TOKEN
+    Name  = "LEM_FV_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)"
+    Help  = "Offset to the start of the LEM_FV_DATA area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+TOKEN
+    Name  = "LEM_FV_OFFSET"
+    Value  = "$(NVRAM_OFFSET)+$(NVRAM_SIZE)*2"
+    Help  = "Offset to the start of the LEM_FV_DATA area from the start of the ROM image"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FAULT_TOLERANT_NVRAM_UPDATE" "=" "1"
+End
+
+TOKEN
+    Name  = "LEM_FV_ADDRESS"
+    Value  = "$(NVRAM_ADDRESS) + $(NVRAM_SIZE)"
+    Help  = "Starting address of the LEM_FV_DATA flash area"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Range  = "From: 4G - FLASH_SIZE To: 4G"
+End
+TOKEN
+    Name  = "LEM_FV_ADDRESS"
+    Value  = "$(NVRAM_ADDRESS) + $(NVRAM_SIZE)*2"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "FAULT_TOLERANT_NVRAM_UPDATE" "=" "1"
+End
+
+#\LenovoModulePkg\Universal\ExtendedComputrace\Computrace\ComputraceDxe\efiinstnats64.efi - 68K, over 64K
+TOKEN
+    Name  = "LEM_FV_SIZE"
+    Value  = "0x20000"
+    Help  = "0x10000-64K, 0x20000-128K"
+    TokenType = Integer
+    TargetEQU = Yes
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+# {45B57064-737A-465e-8536-C75F8B7AAA5C}
+# 0x45b57064, 0x737a, 0x465e, 0x85, 0x36, 0xc7, 0x5f, 0x8b, 0x7a, 0xaa, 0x5c);
+FD_AREA
+    Name  = "LEM_FV_DATA"
+    TYPE  = "FV"
+    FD_INFO  = "AMIROM"
+    Offset  = "$(LEM_FV_OFFSET)"
+    Size  = "$(LEM_FV_SIZE)"
+    Layout_Attribute  = "0x009"
+#    Layout_Attribute  = "0x109"    # ROM_AREA_SIGNED 0x100
+    Attributes  = "0xffff"
+    Alignment  = "16"
+    Guid  = "45B57064-737A-465e-8536-C75F8B7AAA5C"
+End

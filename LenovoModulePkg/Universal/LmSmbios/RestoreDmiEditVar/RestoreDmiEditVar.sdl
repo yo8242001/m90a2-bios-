@@ -1,0 +1,101 @@
+TOKEN
+    Name  = "RESTORE_DMI_EDIT_VAR_SUPPORT"
+    Value  = "1"
+    TokenType = Boolean
+    TargetH = Yes
+    TargetMAK = Yes
+    Master = Yes
+End
+
+PATH
+    Name  = "RESTORE_DMI_EDIT_VAR_DIR"
+End
+
+TOKEN
+    Name  = "SMBIOS_DMIEDIT_DATA_LOC"
+    Value  = "2"
+    Help  = "Override this token to 0, as we need locate the smbios to BB.SMBIOS DMIEdit data location: \0 = Boot Block \2 = NVRAM"
+    TokenType = Integer
+    TargetMAK = Yes
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "SMBIOS_PRESERVE_NVRAM"
+    Value  = "1"
+    Help = "DMIEdit data is to be preserved across BIOS update using AMI AFU utility. \ON -> AMI DMIEdit data in NVRAM to be preserved \OFF -> No preservation"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "2"
+End
+
+ELINK
+    Name = "{ 0x4b3082a3, 0x80c6, 0x4d7e, 0x9c, 0xd0, 0x58, 0x39, 0x17, 0x26, 0x5d, 0xf1 },"
+    Parent = "SMIFlashSaveGuidsList"
+    Help = "AMI Smbios Nvram Variable"
+    InvokeOrder = AfterParent
+    Token = "SMBIOS_PRESERVE_NVRAM" "=" "1"
+    Disable = Yes
+End
+
+ELINK
+    Name  = '{L"*", {0x4b3082a3, 0x80c6, 0x4d7e, 0x9c, 0xd0, 0x58, 0x39, 0x17, 0x26, 0x5d, 0xf1}},'
+    Parent  = "NvramPersistentVariables"
+    InvokeOrder = AfterParent
+    Token = "SMBIOS_PRESERVE_NVRAM" "=" "1"
+    Token = "NVRAM_VERSION" ">=" "7"
+    Disable = Yes
+End
+
+TOKEN
+	Name  = "SmbiosRecoveryDMIEdit_SUPPORT"
+	Value  = "0"
+	Help  = "Main switch to enable AMI DMIEdit for SMBIOS support in Project"
+	TokenType = Boolean
+	TargetEQU = Yes
+	TargetH = Yes
+End
+
+ELINK
+    Name  = "RecoveryPreserveDmiEditData,"
+    Parent  = "OemBeforeFlashUpdateList"
+    InvokeOrder = AfterParent
+    Token = "SmbiosDMIEdit_SUPPORT" "=" "1"
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "2"
+    Disable = Yes
+End
+
+ELINK
+    Name  = "RecoveryRestoreDmiEditData,"
+    Parent  = "OemAfterFlashUpdateList"
+    InvokeOrder = AfterParent    
+    Token = "SmbiosDMIEdit_SUPPORT" "=" "1"
+    Token = "SMBIOS_DMIEDIT_DATA_LOC" "=" "2"
+    Disable = Yes
+End
+
+INFComponent
+    Name  = "RestoreDmiEditVar"
+    File  = "RestoreDmiEditVar.inf"
+    ModuleTypes  = "DXE_SMM_DRIVER"
+    Package  = "LenovoModulePkg"
+End
+
+LibraryMapping
+    Class  = "NULL"
+    Instance  = "LenovoModulePkg.RestoreDmiEditVar"
+    Override  = "AmiModulePkg.SMIFlash"
+End
+
+ELINK
+    Name  = "PreserveDmiEditVariables,"
+    Parent  = "SMIFlashPreUpdateList"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "RestoreDmiEditVariables,"
+    Parent  = "SMIFlashEndUpdateList"
+    InvokeOrder = AfterParent
+End

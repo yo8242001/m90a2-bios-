@@ -1,0 +1,35 @@
+[Defines]
+INF_VERSION = 0x00010005
+VERSION_STRING = 1.0
+BASE_NAME = ProcessorStartup
+MODULE_TYPE = SEC
+LIBRARY_CLASS = AmiSecPlatformLib
+FILE_GUID = bf020d84-5da0-4ed9-a58d-217bf7be379e
+
+[Sources]
+ProcessorStartup.c
+
+[Sources.Ia32]
+Ia32/mbiosmac.mac   | MSFT
+Ia32/mbiosequ.equ   | MSFT
+Ia32/equates.equ    | MSFT
+Ia32/SecCoreGcc.h   | GCC
+Ia32/mbiosequGcc.equ| GCC
+Ia32/mbiosmacGcc.inc| GCC
+$(SEC_CORE_FILES)
+
+[LibraryClasses]
+
+[Ppis]
+
+[Packages]
+MdePkg/MdePkg.dec
+MdeModulePkg/MdeModulePkg.dec
+AmiCompatibilityPkg/AmiCompatibilityPkg.dec
+AmiCpuModulePkg/AmiCpuModulePkg.dec
+
+[Pcd]
+
+[BuildOptions.IA32]
+GCC:*_*_IA32_ASM_FLAGS = -Wa,-I$(WORKSPACE)/AmiCpuModulePkg/Library/ProcessorStartup/Ia32 -I$(WORKSPACE)/Build
+

@@ -1,0 +1,177 @@
+TOKEN
+    Name  = "PlatformBiosGuard_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling Platform BiosGuard support in the project"
+    TokenType = Boolean
+    TargetMAK = Yes
+    TargetH = Yes
+    Master = Yes
+    Token = "BiosGuard_SUPPORT" "=" "1"
+End
+
+TOKEN
+    Name  = "SMMBIOSGUARD_PROTOCOL_GUID"
+    Value  = "{0x17565311, 0x4b71, 0x4340, {0x88, 0xaa, 0xdc, 0x9f, 0x44, 0x22, 0xe5, 0x3a}}"
+    Help  = "The GUID of the SMM BiosGuard Protocol."
+    TokenType = Expression
+    TargetH = Yes
+End
+
+TOKEN
+    Name  = "BIOSGUARD_HOB_GUID"
+    Value  = "{0x66f0c42d, 0x0d0e, 0x4c23, {0x93, 0xc0, 0x2d, 0x52, 0x95, 0xdc, 0x5e, 0x21}}"
+    Help  = "This GUID is gBiosGuardHobGuid"
+    TokenType = Expression
+    TargetH = Yes
+End
+
+ELINK
+    Name  = "ClientOneSiliconPkg/SiPkg.dec"
+    Parent  = "ADDITIONAL_BiosGuard_Packages"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+ELINK
+    Name  = "gEndOfSiInitPpiGuid AND"
+    Parent  = "BIOSGUARD_INITDONE_GUID"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "0"
+End
+
+ELINK
+    Name  = "IntelFsp2WrapperPkg/IntelFsp2WrapperPkg.dec"
+    Parent  = "ADDITIONAL_BiosGuard_Packages"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+ELINK
+    Name  = "gFspSiliconInitDonePpiGuid AND"
+    Parent  = "BIOSGUARD_INITDONE_GUID"
+    InvokeOrder = AfterParent
+    OutDSC = Yes
+    Token = "AMI_FSP_API_MODE_ENABLE" "=" "1"
+End
+
+TOKEN
+    Name  = " "
+    Value  = "0"
+    TokenType = Integer
+End
+
+TOKEN
+    Name  = "====== BiosGuardReocveryMap Setting ======"
+    TokenType = Expression
+End
+
+ELINK
+    Name  = "Intel$(PATH_SLASH)ClientOneSiliconPkg$(PATH_SLASH)Include$(PATH_SLASH)BiosGuard.h"
+    Parent  = "AMI_BIOSGUARD_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+ELINK
+    Name  = "Intel$(PATH_SLASH)ClientOneSiliconPkg$(PATH_SLASH)Include$(PATH_SLASH)Protocol$(PATH_SLASH)BiosGuard.h"
+    Parent  = "AMI_BIOSGUARD_INCLUDE_FILES"
+    InvokeOrder = AfterParent
+End
+
+OUTPUTREGISTER
+        Name = "BiosGuardSfamRangeMap"
+        File = "BiosGuardSfamRangeMapElink.h"
+        Path = "Build"
+        Template = "BiosGuardSfamRangeMapElink.txt"
+End
+
+ELINK
+        Name = "BiosGuardSfamRangeMapList"
+        Help = "The map Must match your ROM layout for BIOS Guard recovery \ example '{FV_MAIN_WRAPPER}' \'For example:{$(FV_BB_BASE) - $(BIOS_GUARD_FLASH_START_ADDRESS), $(FV_BB_SIZE)} like {0x30000,0x30000}' "
+        InvokeOrder = ReplaceParent
+End
+
+ELINK
+        Name  = '{FV_MAIN_WRAPPER}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '{FV_DATA}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '{FV_BB_AFTER_MEMORY_WRAPPER}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '{FV_FSP_S}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+        Name  = '{FV_FSP_M}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+        Name  = '{FV_FSP_T}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+        Token = "FSP_WRAPPER_ENABLE" "=" "1"
+End
+
+ELINK
+        Name  = '{FV_BB}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '{FV_BB1_BACKUP}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '{FV_BB1}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+End
+
+ELINK
+        Name  = '{FV_NETWORK_WRAPPER}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+        Token = "FvNetwork_SUPPORT" "=" "1"
+End
+
+ELINK
+        Name  = '{FV_DATA_BACKUP}'
+        Parent  = "BiosGuardSfamRangeMapList"
+        Help = "Put the need to setting to SFAM range FV name"
+        InvokeOrder = AfterParent
+        Token = "FV_DATA_BUILD_TIME_BACKUP" "=" "1"
+End
+

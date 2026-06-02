@@ -1,0 +1,1911 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DefinitionBlock (
+  "DTbtSsdt.aml",
+  "SSDT",
+  2,
+  "INTEL ",
+  "DTbtSsdt",
+  0x1000
+  )
+{
+  
+  
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+    
+    
+    
+  
+  
+    OperationRegion(DTNV,SystemMemory,0xFFFF0000,0xAA55)
+    Field(DTNV,AnyAcc,Lock,Preserve)
+    {  Offset(0),      DTWI, 8,  
+    Offset(1),      DTHN, 8,  
+    Offset(2),      DTAR, 8,  
+    Offset(3),      DTWA, 8,  
+    Offset(4),      TBTS, 8,  
+    Offset(5),      GP5F, 8,  
+    Offset(6),      FPEN, 32, 
+    Offset(10),     FPG0, 32, 
+    Offset(14),     FP0L, 8,  
+    Offset(15),     CPG0, 32, 
+    Offset(19),     RSG0, 32, 
+    Offset(23),     RS0L, 8,  
+    Offset(24),     DTCP, 8,  
+    Offset(25),     RPS0, 8,  
+    Offset(26),     RPT0, 8,  
+    Offset(27),     RPS1, 8,  
+    Offset(28),     RPT1, 8,  
+    Offset(29),     RPN0, 8,  
+    Offset(30),     RPN1, 8,  
+    Offset(31),     FPG1, 32, 
+    Offset(35),     FP1L, 8,  
+    Offset(36),     CPG1, 32, 
+    Offset(40),     RSG1, 32, 
+    Offset(44),     RS1L, 8,  
+    Offset(45),     CGST, 8,  
+    Offset(46),     DTPT, 8,  
+    Offset(47),     TRWA, 8,  
+    Offset(48),     ACDC, 8,  
+    Offset(49),     DT0E, 8,  
+    Offset(50),     DT1E, 8,  
+    Offset(51),     DTRT, 8,  
+    Offset(52),     DTRO, 16, 
+    Offset(54),     DTRC, 8,  
+    Offset(55),     DTRD, 16, 
+    
+    
+    
+    Offset(57),     TREV, 8,  
+    Offset(58),     TBDC, 8,  
+    Offset(59),     TCPN, 8,  
+    }
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+
+
+  
+  
+  External(\_SB.PC00, DeviceObj)
+  External(\_SB.PC00.GPCB, MethodObj)
+  External(\_SB.SPC0, MethodObj)
+  External(\ADBG, MethodObj)
+  External(\RPA1, MethodObj)
+  External(\RPA2, MethodObj)
+  External(\RPA3, MethodObj)
+  External(\RPA4, MethodObj)
+  External(\RPA5, MethodObj)
+  External(\RPA6, MethodObj)
+  External(\RPA7, MethodObj)
+  External(\RPA8, MethodObj)
+  External(\RPA9, MethodObj)
+  External(\RPAA, MethodObj)
+  External(\RPAB, MethodObj)
+  External(\RPAC, MethodObj)
+  External(\RPAD, MethodObj)
+  External(\RPAE, MethodObj)
+  External(\RPAF, MethodObj)
+  External(\RPAG, MethodObj)
+  External(\RPAH, MethodObj)
+  External(\RPAI, MethodObj)
+  External(\RPAJ, MethodObj)
+  External(\RPAK, MethodObj)
+  External(\RPAL, MethodObj)
+  External(\RPAM, MethodObj)
+  External(\RPAN, MethodObj)
+  External(\RPAO, MethodObj)
+  External(WFEV)
+  External(\_SB.PC00.PEG0, DeviceObj)
+  External(\_SB.PC00.PEG1, DeviceObj)
+  External(\_SB.PC00.PEG2, DeviceObj)
+  External(\_SB.PC00.PEG3, DeviceObj)
+  External(\_SB.PC00.RP01, DeviceObj)
+  External(\_SB.PC00.RP02, DeviceObj)
+  External(\_SB.PC00.RP03, DeviceObj)
+  External(\_SB.PC00.RP04, DeviceObj)
+  External(\_SB.PC00.RP05, DeviceObj)
+  External(\_SB.PC00.RP06, DeviceObj)
+  External(\_SB.PC00.RP07, DeviceObj)
+  External(\_SB.PC00.RP08, DeviceObj)
+  External(\_SB.PC00.RP09, DeviceObj)
+  External(\_SB.PC00.RP10, DeviceObj)
+  External(\_SB.PC00.RP11, DeviceObj)
+  External(\_SB.PC00.RP12, DeviceObj)
+  External(\_SB.PC00.RP13, DeviceObj)
+  External(\_SB.PC00.RP14, DeviceObj)
+  External(\_SB.PC00.RP15, DeviceObj)
+  External(\_SB.PC00.RP16, DeviceObj)
+  External(\_SB.PC00.RP17, DeviceObj)
+  External(\_SB.PC00.RP18, DeviceObj)
+  External(\_SB.PC00.RP19, DeviceObj)
+  External(\_SB.PC00.RP20, DeviceObj)
+  External(P8XH, MethodObj)
+  External(OSUM)
+  External(\_SB.CAGS, MethodObj)
+  External(\_SB.SGOV, MethodObj)
+  External(\_SB.PC00.RP02.L23D, MethodObj)
+  External(\_SB.PC00.RP03.L23D, MethodObj)
+  External(\_SB.PC00.RP04.L23D, MethodObj)
+  External(\_SB.PC00.RP05.L23D, MethodObj)
+  External(\_SB.PC00.RP06.L23D, MethodObj)
+  External(\_SB.PC00.RP07.L23D, MethodObj)
+  External(\_SB.PC00.RP08.L23D, MethodObj)
+  External(\_SB.PC00.RP09.L23D, MethodObj)
+  External(\_SB.PC00.RP10.L23D, MethodObj)
+  External(\_SB.PC00.RP11.L23D, MethodObj)
+  External(\_SB.PC00.RP12.L23D, MethodObj)
+  External(\_SB.PC00.RP13.L23D, MethodObj)
+  External(\_SB.PC00.RP14.L23D, MethodObj)
+  External(\_SB.PC00.RP15.L23D, MethodObj)
+  External(\_SB.PC00.RP16.L23D, MethodObj)
+  External(\_SB.PC00.RP17.L23D, MethodObj)
+  External(\_SB.PC00.RP18.L23D, MethodObj)
+  External(\_SB.PC00.RP19.L23D, MethodObj)
+  External(\_SB.PC00.RP20.L23D, MethodObj)
+  External(\_SB.PC00.RP21.L23D, MethodObj)
+  External(\_SB.PC00.RP22.L23D, MethodObj)
+  External(\_SB.PC00.RP23.L23D, MethodObj)
+  External(\_SB.PC00.RP24.L23D, MethodObj)
+  
+  External(\_SB.PC00.RP01.DL23, MethodObj)
+  External(\_SB.PC00.RP02.DL23, MethodObj)
+  External(\_SB.PC00.RP03.DL23, MethodObj)
+  External(\_SB.PC00.RP04.DL23, MethodObj)
+  External(\_SB.PC00.RP05.DL23, MethodObj)
+  External(\_SB.PC00.RP06.DL23, MethodObj)
+  External(\_SB.PC00.RP07.DL23, MethodObj)
+  External(\_SB.PC00.RP08.DL23, MethodObj)
+  External(\_SB.PC00.RP09.DL23, MethodObj)
+  External(\_SB.PC00.RP10.DL23, MethodObj)
+  External(\_SB.PC00.RP11.DL23, MethodObj)
+  External(\_SB.PC00.RP12.DL23, MethodObj)
+  External(\_SB.PC00.RP13.DL23, MethodObj)
+  External(\_SB.PC00.RP14.DL23, MethodObj)
+  External(\_SB.PC00.RP15.DL23, MethodObj)
+  External(\_SB.PC00.RP16.DL23, MethodObj)
+  External(\_SB.PC00.RP17.DL23, MethodObj)
+  External(\_SB.PC00.RP18.DL23, MethodObj)
+  External(\_SB.PC00.RP19.DL23, MethodObj)
+  External(\_SB.PC00.RP20.DL23, MethodObj)
+  External(\_SB.PC00.RP21.DL23, MethodObj)
+  External(\_SB.PC00.RP22.DL23, MethodObj)
+  External(\_SB.PC00.RP23.DL23, MethodObj)
+  External(\_SB.PC00.RP24.DL23, MethodObj)
+  External(\_SB.PEPD.DEVY, PkgObj)
+  
+  External(\_SB.PC00.RTEN, MethodObj)
+  External(\_SB.PC00.RTDS, MethodObj)
+  External(\_SB.PC00.RP01.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP02.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP03.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP04.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP05.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP06.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP07.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP08.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP09.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP10.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP11.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP12.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP13.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP14.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP15.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP16.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP17.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP18.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP19.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP20.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP21.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP22.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP23.PXP._ON, MethodObj)
+  External(\_SB.PC00.RP24.PXP._ON, MethodObj)
+  External(\_SB.PEPD.PARS, MethodObj)
+  External(\_SB.PEPD.DSDF, MethodObj)
+  
+  Name(TRDO, 0) 
+  Name(TRD3, 0) 
+  Name(TBPE, 0) 
+  Name(TOFF, 0) 
+  Name(TEDC, 0) 
+  
+    Method (TBON, 0, Serialized) {
+      
+      Switch (ToInteger(\RPS0)) { 
+        Case (1) {
+          If (CondRefOf(\_SB.PC00.RP01.PXP._ON)) {
+            \_SB.PC00.RP01.PXP._ON()
+          }
+        }
+        Case (2) {
+          If (CondRefOf(\_SB.PC00.RP02.PXP._ON)) {
+            \_SB.PC00.RP02.PXP._ON()
+          }
+        }
+        Case (3) {
+          If (CondRefOf(\_SB.PC00.RP03.PXP._ON)) {
+            \_SB.PC00.RP03.PXP._ON()
+          }
+        }
+        Case (4) {
+          If (CondRefOf(\_SB.PC00.RP04.PXP._ON)) {
+            \_SB.PC00.RP04.PXP._ON()
+          }
+        }
+        Case (5) {
+          If (CondRefOf(\_SB.PC00.RP05.PXP._ON)) {
+            \_SB.PC00.RP05.PXP._ON()
+          }
+        }
+        Case (6) {
+          If (CondRefOf(\_SB.PC00.RP06.PXP._ON)) {
+            \_SB.PC00.RP06.PXP._ON()
+          }
+        }
+        Case (7) {
+          If (CondRefOf(\_SB.PC00.RP07.PXP._ON)) {
+            \_SB.PC00.RP07.PXP._ON()
+          }
+        }
+        Case (8) {
+          If (CondRefOf(\_SB.PC00.RP08.PXP._ON)) {
+            \_SB.PC00.RP08.PXP._ON()
+          }
+        }
+        Case (9) {
+          If (CondRefOf(\_SB.PC00.RP09.PXP._ON)) {
+            \_SB.PC00.RP09.PXP._ON()
+          }
+        }
+        Case (10) {
+          If (CondRefOf(\_SB.PC00.RP10.PXP._ON)) {
+            \_SB.PC00.RP10.PXP._ON()
+          }
+        }
+        Case (11) {
+          If (CondRefOf(\_SB.PC00.RP11.PXP._ON)) {
+            \_SB.PC00.RP11.PXP._ON()
+          }
+        }
+        Case (12) {
+          If (CondRefOf(\_SB.PC00.RP12.PXP._ON)) {
+            \_SB.PC00.RP12.PXP._ON()
+          }
+        }
+        Case (13) {
+          If (CondRefOf(\_SB.PC00.RP13.PXP._ON)) {
+            \_SB.PC00.RP13.PXP._ON()
+          }
+        }
+        Case (14) {
+          If (CondRefOf(\_SB.PC00.RP14.PXP._ON)) {
+            \_SB.PC00.RP14.PXP._ON()
+          }
+        }
+        Case (15) {
+          If (CondRefOf(\_SB.PC00.RP15.PXP._ON)) {
+            \_SB.PC00.RP15.PXP._ON()
+          }
+        }
+        Case (16) {
+          If (CondRefOf(\_SB.PC00.RP16.PXP._ON)) {
+            \_SB.PC00.RP16.PXP._ON()
+          }
+        }
+        Case (17) {
+          If (CondRefOf(\_SB.PC00.RP17.PXP._ON)) {
+            \_SB.PC00.RP17.PXP._ON()
+          }
+        }
+        Case (18) {
+          If (CondRefOf(\_SB.PC00.RP18.PXP._ON)) {
+            \_SB.PC00.RP18.PXP._ON()
+          }
+        }
+        Case (19) {
+          If (CondRefOf(\_SB.PC00.RP19.PXP._ON)) {
+            \_SB.PC00.RP19.PXP._ON()
+          }
+        }
+        Case (20) {
+          If (CondRefOf(\_SB.PC00.RP20.PXP._ON)) {
+            \_SB.PC00.RP20.PXP._ON()
+          }
+        }
+        Case (21) {
+          If (CondRefOf(\_SB.PC00.RP21.PXP._ON)) {
+            \_SB.PC00.RP21.PXP._ON()
+          }
+        }
+        Case (22) {
+          If (CondRefOf(\_SB.PC00.RP22.PXP._ON)) {
+            \_SB.PC00.RP22.PXP._ON()
+          }
+        }
+        Case (23) {
+          If (CondRefOf(\_SB.PC00.RP23.PXP._ON)) {
+            \_SB.PC00.RP23.PXP._ON()
+          }
+        }
+        Case (24) {
+          If (CondRefOf(\_SB.PC00.RP24.PXP._ON)) {
+            \_SB.PC00.RP24.PXP._ON()
+          }
+        }
+      }
+    } 
+  
+    
+    
+    
+    
+    
+    
+    
+    Method(TBTD,2,Serialized)
+    {
+      If (LEqual(Arg1, 0x01)) {
+        Switch(ToInteger(Arg0))
+        {
+          Case (Package () {1, 2, 3, 4, 5, 6, 7, 8})
+          {
+            Store(0x1C, Local0) 
+          }
+          Case (Package () {9, 10, 11, 12, 13, 14, 15, 16})
+          {
+            Store(0x1D, Local0) 
+          }
+          Case (Package () {17, 18, 19, 20, 21, 22, 23, 24})
+          {
+            Store(0x1B, Local0) 
+          }
+        }
+      } ElseIf (LEqual(Arg1, 0x02)) {
+        Switch(ToInteger(Arg0))
+        {
+          Case (Package () {1, 2, 3})
+          {
+            Store(0x1, Local0) 
+          }
+          Case (Package () {4})
+          {
+            Store(0x6, Local0) 
+          }
+        }
+      } Else {
+        Store(0xFF, Local0)
+      }
+  
+  
+      Return(Local0)
+    } 
+  
+    
+    
+    
+    
+    
+    
+    
+    Method(TBTF,2,Serialized)
+    {
+      If (LEqual(Arg1, 0x01)) {
+        Switch(ToInteger(Arg0))
+        {
+          Case (1)
+          {
+            Store(And(\RPA1,0xF), Local0) 
+          }
+          Case (2)
+          {
+            Store(And(\RPA2,0xF), Local0) 
+          }
+          Case (3)
+          {
+            Store(And(\RPA3,0xF), Local0) 
+          }
+          Case (4)
+          {
+            Store(And(\RPA4,0xF), Local0) 
+          }
+          Case (5)
+          {
+            Store(And(\RPA5,0xF), Local0) 
+          }
+          Case (6)
+          {
+            Store(And(\RPA6,0xF), Local0) 
+          }
+          Case (7)
+          {
+            Store(And(\RPA7,0xF), Local0) 
+          }
+          Case (8)
+          {
+            Store(And(\RPA8,0xF), Local0) 
+          }
+          Case (9)
+          {
+            Store(And(\RPA9,0xF), Local0) 
+          }
+          Case (10)
+          {
+            Store(And(\RPAA,0xF), Local0) 
+          }
+          Case (11)
+          {
+            Store(And(\RPAB,0xF), Local0) 
+          }
+          Case (12)
+          {
+            Store(And(\RPAC,0xF), Local0) 
+          }
+          Case (13)
+          {
+            Store(And(\RPAD,0xF), Local0) 
+          }
+          Case (14)
+          {
+            Store(And(\RPAE,0xF), Local0) 
+          }
+          Case (15)
+          {
+            Store(And(\RPAF,0xF), Local0) 
+          }
+          Case (16)
+          {
+            Store(And(\RPAG,0xF), Local0) 
+          }
+          Case (17)
+          {
+            Store(And(\RPAH,0xF), Local0) 
+          }
+          Case (18)
+          {
+            Store(And(\RPAI,0xF), Local0) 
+          }
+          Case (19)
+          {
+            Store(And(\RPAJ,0xF), Local0) 
+          }
+          Case (20)
+          {
+            Store(And(\RPAK,0xF), Local0) 
+          }
+          Case (21)
+          {
+            Store(And(\RPAL,0xF), Local0) 
+          }
+          Case (22)
+          {
+            Store(And(\RPAM,0xF), Local0) 
+          }
+          Case (23)
+          {
+            Store(And(\RPAN,0xF), Local0) 
+          }
+          Case (24)
+          {
+            Store(And(\RPAO,0xF), Local0) 
+          }
+        }
+      } ElseIf (LEqual(Arg1, 0x02)) {
+        Switch(ToInteger(Arg0))
+        {
+          Case (1)
+          {
+            Store(0x0, Local0) 
+          }
+          Case (2)
+          {
+            Store(0x1, Local0) 
+          }
+          Case (3)
+          {
+            Store(0x2, Local0) 
+          }
+          Case (4)
+          {
+            Store(0x0, Local0) 
+          }
+        }
+      } Else {
+        Store(0xFF, Local0)
+      }
+  
+  
+      Return(Local0)
+    } 
+  
+    
+    
+    
+    
+    
+    
+  
+    Method(MMRP, 2, Serialized)
+    {
+      Store(\_SB.PC00.GPCB(), Local0) 
+      Add(Local0, ShiftLeft(TBTD(Arg0, Arg1), 15), Local0) 
+      Add(Local0, ShiftLeft(TBTF(Arg0, Arg1), 12), Local0) 
+  
+      Return(Local0)
+    } 
+  
+    
+    
+    
+    
+    
+    
+    Method(MMTB, 2, Serialized)
+    {
+  
+      Store(\_SB.PC00.GPCB(), Local0) 
+  
+      Add(Local0, ShiftLeft(TBTD(Arg0, Arg1), 15), Local0) 
+      Add(Local0, ShiftLeft(TBTF(Arg0, Arg1), 12), Local0) 
+  
+      OperationRegion (MMMM, SystemMemory, Local0, 0x1A)
+      Field (MMMM, AnyAcc, NoLock, Preserve)
+      {
+        Offset(0x19),
+        SBUS, 8
+      }
+      Store(SBUS, Local2)
+      Store(\_SB.PC00.GPCB(), Local0)
+      Multiply(Local2, 0x100000, Local2)
+      Add(Local2, Local0, Local0) 
+  
+  
+      Return(Local0)
+    } 
+    
+    
+    
+    
+    
+    
+    
+    Method(FFTB, 2, Serialized)
+    {
+  
+      Add(MMTB(Arg0, Arg1), 0x548, Local0)
+      OperationRegion(PXVD,SystemMemory,Local0,0x08)
+      Field(PXVD,DWordAcc, NoLock, Preserve)
+      {
+        TB2P, 32,
+        P2TB, 32
+      }
+  
+      Store(TB2P, Local1)
+  
+      If(LEqual(Local1, 0xFFFFFFFF))
+      {
+        Return (1)
+      }
+      Else
+      {
+        Return (0)
+      }
+    } 
+  
+    
+    
+    
+    
+    
+    
+    Method (TPTS, 1, Serialized)
+    {
+      If(LEqual (RPS0, 0)) { 
+        Return (1)
+      }
+      Store(\MMTB(RPS0, RPT0), Local5)
+      OperationRegion(TBD1, SystemMemory, Local5, 0x550)
+      Field(TBD1, DWordAcc, NoLock, Preserve) {
+        Offset(0x548),
+        T2P1, 32,
+        P2T1, 32
+      }
+      Store(\MMRP(RPS0, RPT0), Local6)
+      OperationRegion(RP0P, SystemMemory, Local6, 0xB0)
+      Field(RP0P, WordAcc, NoLock, Preserve)
+      {
+        Offset(0xA4),
+        PS0V, 2, 
+      }
+      Store(PS0V, Local3)
+      if(LEqual(Local3, 0x3))
+      {
+        Store(0, PS0V)
+      }
+      
+      
+      
+      If(LAnd(LLess(Arg0, 5), LGreater(Arg0, 2)))
+      {
+        
+        
+        
+        If(LEqual(DTWA, 1)) {
+          
+          Store(0x05, Local4)  
+        } Else {
+          
+          Store(0x07, Local4)  
+        }
+  
+        
+        
+        
+        Store(T2P1, Local5)
+        If(LEqual(Local5, 0xFFFFFFFF)) {
+          
+          
+          \_SB.SPC0(CPG0, 0)
+          
+          \_SB.TBFP(1, 1)
+  
+          Store(200, Local1)
+          
+          
+          
+          While(LGreater(Local1, 0)) {
+            Decrement(Local1)
+            Store(T2P1, Local2)
+            If(LNotEqual(Local2, 0xFFFFFFFF)) {
+              Break
+            } Else {
+              Sleep(1)
+            }
+          }
+        }
+        
+        
+        
+        Store(50, Local1)
+        Store(Local4, P2T1) 
+        While(LGreater(Local1, 0))
+        {
+          Decrement(Local1)
+          Store(T2P1, Local2)
+          If(LAnd(LEqual(Local2, 0xFFFFFFFF), LEqual(Local1, 0x1)))
+          {
+            Return(0)
+          }
+          If(LAnd(LNotEqual(Local2, 0xFFFFFFFF), And(Local2, 1)))
+          {
+            Break
+          }
+          Sleep(100)
+        }
+        Store(0x00, P2T1) 
+  
+        
+        
+        
+        If(LNot(FPEN)) {
+          \_SB.TBFP(0, 1)
+        }
+  
+        
+        Store(Local3, PS0V)
+  
+        
+        
+        
+        If(LEqual (RPS1, 0)) { 
+          Return (1)
+        }
+        Store(\MMTB(RPS1, RPT1), Local6)
+        OperationRegion(TBD2, SystemMemory, Local6, 0x550)
+        Field(TBD2, DWordAcc, NoLock, Preserve) {
+          Offset(0x548),
+          T2P2, 32,
+          P2T2, 32
+        }
+        Store(\MMRP(RPS1, RPT1), Local6)
+        OperationRegion(RP1S, SystemMemory, Local6, 0xB0)
+        Field(RP1S, WordAcc, NoLock, Preserve)
+        {
+          Offset(0xA4),
+          PS1V, 2, 
+        }
+        Store(PS1V, Local3)
+        if(LEqual(Local3, 0x3))
+        {
+          Store(0, PS1V)
+        }
+  
+        
+        
+        
+        Store(T2P2, Local5)
+        If(LEqual(Local5, 0xFFFFFFFF)) {
+          
+          
+          \_SB.SPC0(CPG1, 0)
+          
+          \_SB.TBFP(1, 0)
+  
+          Store(200, Local1)
+          
+          
+          
+          While(LGreater(Local1, 0)) {
+            Decrement(Local1)
+            Store(T2P2, Local2)
+            If(LNotEqual(Local2, 0xFFFFFFFF)) {
+              Break
+            } Else {
+              Sleep(1)
+            }
+          }
+        }
+        
+        
+        
+        Store(200, Local1)
+        Store(Local4, P2T2) 
+        While(LGreater(Local1, 0))
+        {
+          Decrement(Local1)
+          Store(T2P2, Local2)
+          If(LEqual(Local2, 0xFFFFFFFF))
+          {
+            Return(0)
+          }
+          If(And(Local2, 1))
+          {
+            Break
+          }
+          Sleep(5)
+        }
+        Store(0x00, P2T2) 
+  
+      
+      
+      
+      If(LNot(FPEN)) {
+        \_SB.TBFP(0, 0)
+      }
+  
+      
+      Store(Local3, PS1V)
+  
+  
+      } ElseIf (LEqual (Arg0, 5)) { 
+        
+        
+        
+        If (LNot (FPEN)) {
+          \_SB.TBFP (0, 0)
+        }
+      }
+  
+      Return(1)
+    }
+  
+  Scope(\_GPE)
+  {
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    Method(DTOU, 1, Serialized)
+    {
+  
+      Add(Arg0, 0x540, Local0)
+      OperationRegion(PXVD,SystemMemory,Local0,0x10)
+      Field(PXVD,DWordAcc, NoLock, Preserve)
+      {
+        Offset(0x08),
+        DT2P, 32,
+        DP2T, 32
+      }
+  
+      Store(100, Local1)
+      Store(0x0D, DP2T) 
+      While(LGreater(Local1, 0))
+      {
+        Store(Subtract(Local1, 1), Local1)
+        Store(DT2P, Local2)
+        
+        If(LEqual(Local2, 0xFFFFFFFF))
+        {
+          Return(2)
+        }
+        If(And(Local2, 1)) 
+        {
+          break
+        }
+        Sleep(50)
+      }
+      
+  
+  
+      Return(1)
+    } 
+  
+    
+    
+    
+    
+    
+  
+    Method(TBFF, 2, Serialized)
+    {
+  
+      Store(MMTB(Arg0, Arg1), Local0)
+      OperationRegion(PXVD,SystemMemory,Local0,0x4)
+      Field(PXVD,DWordAcc, NoLock, Preserve)
+      {
+        VEDI, 32 
+      }
+      Store(VEDI, Local1)
+  
+      If(LEqual(Local1, 0xFFFFFFFF))
+      {
+        Return (DTOU(Local0))
+      }
+      Else
+      {
+        Return (0)
+      }
+    } 
+  
+    
+    
+    
+    
+    
+  
+    Method(TSUP, 2, Serialized)
+    {
+  
+      Store(\_SB.PC00.GPCB(), Local0) 
+  
+      Add(Local0, ShiftLeft(TBTD(Arg0, Arg1), 15), Local0) 
+      Add(Local0, ShiftLeft(TBTF(Arg0, Arg1), 12), Local0) 
+  
+  
+      OperationRegion (MMMM, SystemMemory, Local0, 0x30)
+      Field (MMMM, AnyAcc, NoLock, Preserve)
+      {
+        CMDS, 32,
+        Offset(0x19),
+        SBUS, 8,
+        SBU5, 8,
+        Offset(0x1C),
+        SEIO, 32,
+        MMBL, 32,
+        PMBL, 32,
+  
+      }
+  
+  
+      Return(PMBL)
+    } 
+  
+    
+    
+    
+    
+    
+  
+    Method(WSUB, 2, Serialized)
+    {
+  
+      Store(0, Local0)
+      Store(0, Local1)
+      While(1)
+      {
+        Store(TSUP(Arg0, Arg1), Local1)
+        If(LGreater(Local1, 0x1FFF1))
+        {
+          Break
+        }
+        Else
+        {
+          Add(Local0, 1, Local0)
+          If(LGreater(Local0, 1000))
+          {
+            Sleep(1000)
+          }
+          Else
+          {
+            Sleep(16)
+          }
+        }
+      }
+    } 
+  
+    
+    Method(WWAK)
+    {
+  
+      Wait(WFEV, 0xFFFF)
+      Signal(WFEV) 
+    } 
+  
+    Method(NTFY, 2, Serialized)
+    {
+  
+      If(LEqual(DTHN,1))
+      {
+        If (LEqual(Arg1, 0x01)) {
+          Switch(ToInteger(Arg0)) 
+          {
+            Case (1)
+            {
+              Notify(\_SB.PC00.RP01,0)
+            }
+            Case (2)
+            {
+              Notify(\_SB.PC00.RP02,0)
+            }
+            Case (3)
+            {
+              Notify(\_SB.PC00.RP03,0)
+            }
+            Case (4)
+            {
+              Notify(\_SB.PC00.RP04,0)
+            }
+            Case (5)
+            {
+              Notify(\_SB.PC00.RP05,0)
+            }
+            Case (6)
+            {
+              Notify(\_SB.PC00.RP06,0)
+            }
+            Case (7)
+            {
+              Notify(\_SB.PC00.RP07,0)
+            }
+            Case (8)
+            {
+              Notify(\_SB.PC00.RP08,0)
+            }
+            Case (9)
+            {
+              Notify(\_SB.PC00.RP09,0)
+            }
+            Case (10)
+            {
+              Notify(\_SB.PC00.RP10,0)
+            }
+            Case (11)
+            {
+              Notify(\_SB.PC00.RP11,0)
+            }
+            Case (12)
+            {
+              Notify(\_SB.PC00.RP12,0)
+            }
+            Case (13)
+            {
+              Notify(\_SB.PC00.RP13,0)
+            }
+            Case (14)
+            {
+              Notify(\_SB.PC00.RP14,0)
+            }
+            Case (15)
+            {
+              Notify(\_SB.PC00.RP15,0)
+            }
+            Case (16)
+            {
+              Notify(\_SB.PC00.RP16,0)
+            }
+            Case (17)
+            {
+              Notify(\_SB.PC00.RP17,0)
+            }
+            Case (18)
+            {
+              Notify(\_SB.PC00.RP18,0)
+            }
+            Case (19)
+            {
+              Notify(\_SB.PC00.RP19,0)
+            }
+            Case (20)
+            {
+              Notify(\_SB.PC00.RP20,0)
+            }
+            Case (21)
+            {
+              Notify(\_SB.PC00.RP21,0)
+            }
+            Case (22)
+            {
+              Notify(\_SB.PC00.RP22,0)
+            }
+            Case (23)
+            {
+              Notify(\_SB.PC00.RP23,0)
+            }
+            Case (24)
+            {
+              Notify(\_SB.PC00.RP24,0)
+            }
+          }
+        } ElseIf (LEqual(Arg1, 0x02)) {
+          Switch(ToInteger(Arg0))
+          {
+            Case (1)
+            {
+              Notify(\_SB.PC00.PEG0,0)
+            }
+            Case (2)
+            {
+              Notify(\_SB.PC00.PEG1,0)
+            }
+            Case (3)
+            {
+              Notify(\_SB.PC00.PEG2,0)
+            }
+            Case (4)
+            {
+              If (CondRefOf(\_SB.PC00.PEG3)) {
+                Notify(\_SB.PC00.PEG3,0)
+              }
+            }
+          }
+        }
+      }
+      P8XH(0,0xC2)
+      P8XH(1,0xC2)
+    }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    Method(GNIS,2, Serialized)
+    {
+  
+      If(LEqual(GP5F, 0))
+      {
+        Return(0)
+      }
+      
+      
+      
+      Add(MMTB(Arg0, Arg1), 0x544, Local0)
+      OperationRegion(PXVD,SystemMemory,Local0,0x08)
+  
+      Field(PXVD,DWordAcc, NoLock, Preserve)
+      {
+        HPFI, 1,
+        Offset(0x4),
+        TB2P, 32
+      }
+      Store(TB2P, Local1)
+      ADBG (Concatenate ("TB2P=", ToHexString (Local1)))
+      If(LEqual(Local1, 0xFFFFFFFF)) 
+      {
+        Return(0)
+      }
+      Store(HPFI, Local2)
+      If(LEqual(Local2, 0x01))
+      {
+        Store(0x00, HPFI)
+        Return(0)
+      }
+      
+      Return(1)
+    }
+  
+    
+    
+    
+    Method(XTBT,2, Serialized)
+    {
+      Store(Arg0, DTCP) 
+      Store(Arg1, DTPT)   
+      If(LNotEqual(Arg0, RPS0) && LNotEqual(Arg0, RPS1)) {
+        Return ()
+      }
+  
+      WWAK()
+      WSUB(Arg0, Arg1)
+      If(GNIS(Arg0, Arg1))
+      {
+        Return()
+      }
+  
+      OperationRegion(SPRT,SystemIO, 0xB2,2)
+      Field (SPRT, ByteAcc, Lock, Preserve)
+      {
+        SSMP, 8
+      }
+  
+  
+      Acquire(OSUM, 0xFFFF)
+      Store(TBFF(Arg0, Arg1), Local1)
+      If(LEqual(Local1, 1))
+      {
+        Sleep(16)
+        Release(OSUM)
+        Return ()
+      }
+      If(LEqual(Local1, 2)) 
+      {
+        NTFY(Arg0, Arg1)
+        Sleep(16)
+        Release(OSUM)
+        Return ()
+      }
+  
+      NTFY(Arg0, Arg1)
+      Sleep(16)
+      Release(OSUM)
+  
+    } 
+  
+    
+    
+    
+    
+    
+    Method(DINI, 2, Serialized)
+    {
+      Store(MMRP(Arg0, Arg1), Local0)
+      OperationRegion(RP_X,SystemMemory,Local0,0x20)
+      Field(RP_X,DWordAcc, NoLock, Preserve)
+      {
+        REG0, 32,
+        REG1, 32,
+        REG2, 32,
+        REG3, 32,
+        REG4, 32,
+        REG5, 32,
+        REG6, 32,
+        REG7, 32
+      }
+      Store(REG6, Local1)
+  
+  
+
+      Store(Add(0, ShiftLeft(0x3f, 8)), Local3)
+      Store(Add(Local3, ShiftLeft(0x3f, 16)), REG6)
+
+  
+      Store(MMTB(Arg0, Arg1), Local2)
+      DTOU(Local2)
+      Store(Local1, REG6)
+    }
+  
+  } 
+  
+  Scope (\_SB)
+  {
+    
+    
+    
+    
+    
+    
+    
+    Method(CGWR, 2, Serialized)
+    {
+      
+      If (CondRefOf(\_SB.SGOV))
+      {
+        \_SB.SGOV(Arg0, Arg1)
+      }
+    } 
+  
+    
+    Method(TBFP, 2)
+    {
+      If(Arg0)
+      {
+        
+        If(LEqual(Arg1, 1)) {
+          CGWR(FPG0, FP0L)
+        }
+        Else {
+          CGWR(FPG1, FP1L)
+        }
+      }
+      Else
+      {
+        
+        If(LEqual(Arg1, 1)) {
+          CGWR(FPG0, LNot(FP0L))
+        }
+        Else {
+          CGWR(FPG1, LNot(FP1L))
+        }
+      }
+    }
+  
+    
+    Device(WMTF)
+    {
+      
+      Name(_HID, "PNP0C14")
+      Name(_UID, "TBFP")
+  
+      Name(_WDG, Buffer() {
+        
+        0x48, 0xFD, 0xCC, 0x86,
+        0x5E, 0x20,
+        0x77, 0x4A,
+        0x9C, 0x48,
+        0x20, 0x21, 0xCB, 0xED, 0xE3, 0x41,
+        0x54, 0x42,
+        1,         
+        0x02       
+      })
+  
+      
+      
+      Method(WMTB, 3)
+      {
+        CreateByteField(Arg2,0,FP)
+  
+        If(FP)
+        {
+          TBFP(1, 1)
+        }
+        Else
+        {
+          TBFP(0, 1)
+        }
+      }
+    }
+  } 
+  
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 1),LEqual(RPS1, 1))))
+  {
+    Scope(\_SB.PC00.RP01)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 2),LEqual(RPS1, 2))))
+  {
+    Scope(\_SB.PC00.RP02)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 3),LEqual(RPS1, 3))))
+  {
+    Scope(\_SB.PC00.RP03)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 4),LEqual(RPS1, 4))))
+  {
+    Scope(\_SB.PC00.RP04)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 5),LEqual(RPS1, 5))))
+  {
+    Scope(\_SB.PC00.RP05)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 6),LEqual(RPS1, 6))))
+  {
+    Scope(\_SB.PC00.RP06)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 7),LEqual(RPS1, 7))))
+  {
+    Scope(\_SB.PC00.RP07)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 8),LEqual(RPS1, 8))))
+  {
+    Scope(\_SB.PC00.RP08)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 9),LEqual(RPS1, 9))))
+  {
+    Scope(\_SB.PC00.RP09)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 10),LEqual(RPS1, 10))))
+  {
+    Scope(\_SB.PC00.RP10)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 11),LEqual(RPS1, 11))))
+  {
+    Scope(\_SB.PC00.RP11)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 12),LEqual(RPS1, 12))))
+  {
+    Scope(\_SB.PC00.RP12)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 13),LEqual(RPS1, 13))))
+  {
+    Scope(\_SB.PC00.RP13)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 14),LEqual(RPS1, 14))))
+  {
+    Scope(\_SB.PC00.RP14)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 15),LEqual(RPS1, 15))))
+  {
+    Scope(\_SB.PC00.RP15)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 16),LEqual(RPS1, 16))))
+  {
+    Scope(\_SB.PC00.RP16)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 17),LEqual(RPS1, 17))))
+  {
+    Scope(\_SB.PC00.RP17)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 18),LEqual(RPS1, 18))))
+  {
+    Scope(\_SB.PC00.RP18)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 19),LEqual(RPS1, 19))))
+  {
+    Scope(\_SB.PC00.RP19)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 20),LEqual(RPS1, 20))))
+  {
+    Scope(\_SB.PC00.RP20)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 21),LEqual(RPS1, 21))))
+  {
+    Scope(\_SB.PC00.PEG0)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 22),LEqual(RPS1, 22))))
+  {
+    Scope(\_SB.PC00.PEG1)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  If(LAnd(LEqual(TBTS, 1),LOr(LEqual(RPS0, 23),LEqual(RPS1, 23))))
+  {
+    Scope(\_SB.PC00.PEG2)
+    {
+      Device(HRUS)
+      {
+        Name(_ADR, 0x00000000)
+  
+        Method(_RMV)
+        {
+          Return(DTAR)
+        } 
+      }
+    }
+  }
+  
+  
+  
+  
+  
+  Method (STPC, 0, Serialized) {
+    Name (DEVI, 0)  
+  
+    Store (0, Local0) 
+    If (LAnd (LGreater (RPS0, 0), RPN0)) 
+    {
+      If (LEqual (RPT0, 0x01)) {
+        If (LLess (RPS0, 10))
+        {
+          Store (Concatenate("RP0", ToDecimalString(RPS0)), Local1)
+          Store (1, Local0) 
+        } Else {
+          If (LLess (RPS0, 25))
+          {
+            Store (Concatenate("RP", ToDecimalString(RPS0)), Local1)
+            Store (1, Local0) 
+          }
+        }
+      }
+      If (LEqual (RPT0, 0x02)) {
+        If (LLess (RPS0, 3))
+        {
+          Store (Concatenate("PEG", ToDecimalString(RPS0)), Local1)
+          Store (1, Local0) 
+        }
+      }
+    }
+    If (LEqual (Local0, 1)) 
+    {
+      Store(\_SB.PEPD.PARS(Concatenate("\\_SB.PC00.", Local1)), DEVI) 
+      \_SB.PEPD.DSDF(3, DEVI) 
+    }
+  
+    
+    Store (0, Local0) 
+    If (LAnd (LGreater (RPS1, 0), RPN1)) 
+    {
+      If (LEqual (RPT1, 0x01)) {
+        If (LLess (RPS1, 10))
+        {
+          Store (Concatenate("RP0", ToDecimalString(RPS1)), Local1)
+          Store (1, Local0) 
+        } Else {
+          If (LLess (RPS1, 25))
+          {
+            Store (Concatenate("RP", ToDecimalString(RPS1)), Local1)
+            Store (1, Local0) 
+          }
+        }
+      }
+      If (LEqual (RPT1, 0x02)) {
+        If (LLess (RPS1, 3))
+        {
+          Store (Concatenate("PEG", ToDecimalString(RPS1)), Local1)
+          Store (1, Local0) 
+        }
+      }
+    }
+    If (LEqual (Local0, 1)) 
+    {
+      Store(\_SB.PEPD.PARS(Concatenate("\\_SB.PC00.", Local1)), DEVI) 
+      \_SB.PEPD.DSDF(3, DEVI) 
+    }
+    Return (1)
+  } 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(TVCF,4)
+  {
+  
+    
+    If (LGreaterEqual (Arg0, TCPN)) {
+      Return (Arg3)
+    }
+  
+  
+    
+    Multiply (TCPN, Arg2, Local3) 
+    If (LGreater (Local3, 32)) {
+      Return (Arg3)
+    }
+  
+    
+    Multiply (Arg0, Arg2, Local0)
+  
+    
+    ShiftLeft (0x1, Arg2, Local1)
+    Decrement (Local1)
+  
+    
+    And (Arg1, Local1, Local2)
+    ShiftLeft (Local2, Local0, Local2)
+    ShiftLeft (Local1, Local0, Local1)
+  
+    
+    Not (Local1, Local1)
+    
+    And (Arg3, Local1, Local1)
+    
+    Or (Local1, Local2, Local2)
+  
+  
+    Return (Local2)
+  } 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  Method(TVRF,3)
+  {
+  
+    
+    If (LGreaterEqual (Arg0, TCPN)) {
+      Return (0XFFFF)
+    }
+  
+  
+    
+    Multiply (TCPN, Arg1, Local3) 
+    If (LGreater (Local3, 32)) {
+      Return (0XFFFF)
+    }
+  
+    
+    Multiply (Arg0, Arg1, Local0)
+  
+    
+    ShiftLeft (0x1, Arg1, Local1)
+    Decrement (Local1)
+  
+    
+    ShiftRight (Arg2, Local0, Local2)
+    And (Local2, Local1, Local2)
+  
+    Return (Local2)
+  } 
+
+}
+

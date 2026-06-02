@@ -1,0 +1,19 @@
+TOKEN
+    Name  = "IntelSiliconPkg_SmmAccess_library_SUPPORT"
+    Value  = "1"
+    Help  = "Switch for Enabling IntelSiliconPkg SmmAccess library support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "PeiSmmAccessLib"
+    File  = "PeiSmmAccessLib/PeiSmmAccessLib.inf"
+    Package  = "IntelSiliconPkg"
+End
+
+LibraryMapping
+    Class  = "SmmAccessLib"
+    Instance  = "IntelSiliconPkg.PeiSmmAccessLib"
+    ModuleTypes  = "PEIM"
+End

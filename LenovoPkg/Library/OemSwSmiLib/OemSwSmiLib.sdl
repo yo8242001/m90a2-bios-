@@ -1,0 +1,76 @@
+#******************************************************************************
+#******************************************************************************
+#**                                                                          **
+#**  (C)Copyright 1985-2019, American Megatrends Software(KunShan) Co.,Ltd.  **
+#**                                                                          **
+#**                           All Rights Reserved.                           **
+#**                                                                          **
+#**   Room 2101, Building 1, No. 198, Changjiang Middle Road, Kunshan City,  **
+#**                          Jiangsu, China 215301                           **
+#**                                                                          **
+#**                         Phone (86)-512-57360204                          **
+#**                                                                          **
+#******************************************************************************
+
+PATH
+    Name = "LNV_OEM_SWSMI_LIB_DIR"
+    Help = "Provide the interface for LnvOemSwSmiLib"
+End
+
+MODULE
+    Help  = "Includes OemSwSmiLib.mak into project"
+    Path  = "$(LNV_OEM_SWSMI_LIB_DIR)"
+    File  = "OemSwSmiLib.mak"
+End
+
+OUTPUTREGISTER
+    Name  = "LNV_OEM_SWSMI_SUB_FUNCTION_ELINKS"
+    Path  = "Build"
+    File  = "LnvOemSwSmiSubFunctions.h"
+    Template  = "OemSwSmiSubFunctionElinks.txt"
+End
+
+ELINK
+    Name  = "LNV_OEM_SWSMI_SUB_FUNCTION_LIST"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LNV_OEM_SWSMI_LIB_SOURCES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LNV_OEM_SWSMI_LIB_LIBRARIES"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LNV_OEM_SWSMI_LIB_PROTOCOLS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LNV_OEM_SWSMI_LIB_GUIDS"
+    InvokeOrder = ReplaceParent
+End
+
+ELINK
+    Name  = "LNV_OEM_SWSMI_LIB_PACKAGES"
+    InvokeOrder = ReplaceParent
+End
+
+INFComponent
+    Name = "LnvOemSwSmiLib"
+    File = "../../../Build/LnvOemSwSmiLib.inf"
+    Package = "LenovoPkg"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+    Help = "Provide the instance used during runtime phase.\n"
+End
+
+LibraryMapping
+    Class = "LnvOemSwSmiLib"
+    Instance = "LenovoPkg.LnvOemSwSmiLib"
+    ModuleTypes = "DXE_SMM_DRIVER SMM_CORE"
+End
+

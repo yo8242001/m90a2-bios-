@@ -1,0 +1,35 @@
+TOKEN
+    Name  = "TcssAcpiTables_RC_SUPPORT"
+    Value  = "0"
+    Help  = "Switch for Enabling TcssAcpiTables support in the project"
+    TokenType = Boolean
+    Master = Yes
+End
+
+INFComponent
+    Name  = "SegSsdt"
+    File  = "SegSsdt/SegSsdt.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+    Name  = "SegSsdt"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.SegSsdt"
+    Rule_Override  = "ACPITABLE"
+End
+
+INFComponent
+    Name  = "TcssSsdt"
+    File  = "TcssSsdt/TcssSsdt.inf"
+    Package  = "ClientOneSiliconPkg"
+    ModuleTypes="USER_DEFINED"
+End
+
+FFS_FILE
+    Name  = "TcssSsdt"
+    FD_AREA  = "FV_MAIN"
+    INFComponent  = "ClientOneSiliconPkg.TcssSsdt"
+    Rule_Override  = "ACPITABLE"
+End
